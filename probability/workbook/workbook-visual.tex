@@ -1,0 +1,62 @@
+% Probability workbook chapter and example visuals only.
+% Source is the accepted reading edition: shared vector clouds, genuine author ink,
+% and the original bookexampletitle visual. No ordinary page/body is read.
+\providecommand\BookInkDirectory{\ProbWorkbookSourceRoot/assets-original/ink/}
+\RequirePackage{bookink}
+\input{series-numbered-chapter-clouds.tex}
+\newcommand\ProbWorkbookHoldHeading{%
+  % Keep the first worksheet stem safely below the original title ink (y ≤145bp).
+  \par\vspace*{34mm}\par
+}
+\newcommand\ProbWorkbookDrawLecture[9]{%
+  \nointerlineskip\hbox to 0pt{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \SeriesNumberedChapterCloudsAt{probability}{#1}%
+        {([xshift=#3bp,yshift=-#4bp]current page.north west)}%
+        {([xshift=#5bp,yshift=-#6bp]current page.north west)}%
+        {32.5mm}{17.9mm}{29.5mm}{19.5mm}%
+      \node[anchor=north west,inner sep=0pt,outer sep=0pt] at
+        ([xshift=#7bp,yshift=-#8bp]current page.north west)
+        {\hyperref[probtoc]{\BookInkNatural[#9]{prob-0#1-title}}};
+    \end{tikzpicture}\hss
+  }%
+  \ProbWorkbookHoldHeading
+}
+\newcommand\ProbWorkbookDrawAppendix{%
+  \nointerlineskip\hbox to 0pt{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=north west,inner sep=0pt,outer sep=0pt] at
+        ([xshift=206.929bp,yshift=-58.107bp]current page.north west)
+        {\hyperref[probtoc]{\BookInkNatural[32mm]{prob-app-title}}};
+    \end{tikzpicture}\hss
+  }%
+  \par\vspace*{16mm}\par
+}
+\newcommand\ProbWorkbookNativeTitle[1]{%
+  \edef\ProbWorkbookTitleID{\ZYWorkbookCurrentChapter}%
+  \IfStrEqCase{\ProbWorkbookTitleID}{%
+    {problectureA}{\ProbWorkbookDrawLecture{1}{#1}{110.6405}{105.7615}{348.1320}{62.8420}{115.092}{57.940}{85.94mm}}%
+    {problectureB}{\ProbWorkbookDrawLecture{2}{#1}{79.3765}{105.0685}{395.5590}{63.2100}{83.829}{58.308}{113.70mm}}%
+    {problectureC}{\ProbWorkbookDrawLecture{3}{#1}{69.3055}{105.9625}{412.3600}{63.5790}{73.757}{58.676}{123.18mm}}%
+    {problectureD}{\ProbWorkbookDrawLecture{4}{#1}{78.9515}{107.6485}{399.1020}{65.6560}{83.403}{60.754}{115.1mm}}%
+    {problectureE}{\ProbWorkbookDrawLecture{5}{#1}{71.1705}{106.4895}{412.0140}{64.6820}{75.622}{59.779}{122.4mm}}%
+    {problectureF}{\ProbWorkbookDrawLecture{6}{#1}{154.1525}{106.5425}{305.4410}{64.0360}{158.604}{59.133}{55.53mm}}%
+    {problectureG}{\ProbWorkbookDrawLecture{7}{#1}{46.5485}{106.1875}{412.6210}{63.2110}{51.000}{58.308}{131.3mm}}%
+    {problectureH}{\ProbWorkbookDrawLecture{8}{#1}{93.4795}{104.8885}{345.8820}{63.2110}{97.931}{58.308}{91.2mm}}%
+    {problectureI}{\ProbWorkbookDrawLecture{9}{#1}{73.7085}{104.5675}{382.5910}{63.2100}{78.160}{58.308}{315bp}}%
+    {probappendix}{\ProbWorkbookDrawAppendix}%
+  }[\begin{center}{\BookSectionHeadingFont\Large#1}\end{center}\medskip]%
+}
+\newcommand\ProbWorkbookTop[1]{\clearpage\markboth{#1}{#1}}
+% Core offers an early outline pointer on the same page, before reserving title area.
+\ifdefined\ZYWorkbookAnchorChapterBeforeHeading
+  \ZYWorkbookAnchorChapterBeforeHeading
+  \renewcommand\ZYWorkbookChapterTop[1]{\ProbWorkbookTop{#1}}
+  \renewcommand\ZYWorkbookChapterHeading[1]{\ProbWorkbookNativeTitle{#1}}
+\else
+  \renewcommand\ZYWorkbookChapterHeading[1]{\ProbWorkbookTop{#1}\ProbWorkbookNativeTitle{#1}}
+\fi
+\renewcommand\ZYWorkbookQuestionLabel[1]{%
+  \setcounter{ProbWorkbookSub}{0}%
+  \ZYWorkbookOriginalExampleLabel{#1}%
+}

@@ -1,0 +1,9 @@
+% source-page: pages-119. Exercise 12: tetrahedron projection, BD is hidden.
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.42bp,every node/.style={inner sep=0pt,font=\pbsize{8.7}{10.2}}]
+ \coordinate(A) at(0,15.6); \coordinate(B) at(-7.2,4.7);
+ \coordinate(C) at(0,0); \coordinate(D) at(8,7.8);
+ \draw (A)--(B)--(C)--(D)--cycle (A)--(C);
+ \draw[dash pattern=on 1.65bp off 2.05bp] (B)--(D);
+ \node[above=.85mm]at(A){\phantomsection\label{pbAppendixTetra}$A$};
+ \node[left=.85mm]at(B){$B$};\node[below=.85mm]at(C){$C$};\node[right=.85mm]at(D){$D$};
+\end{tikzpicture}

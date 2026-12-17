@@ -1,0 +1,15 @@
+% Verified drawing only: no source-page, solution, bitmap or style dependencies.
+\begingroup
+%
+ \begin{tikzpicture}[x=13mm,y=13mm,>=Latex,font=\scriptsize,line width=.5bp]
+ \draw[->] (-.25,0)--(1.67,0) node[right] {$x$};
+ \draw[->] (0,-.22)--(0,1.29) node[above] {$y$};
+ \draw[line width=.72bp] (0,0)-- node[below,inner sep=1.2pt]{$L_1$}(1,0)
+  --node[right,inner sep=2pt]{$L_2$}(1,1);
+ \fill (0,0) circle (1.25bp) (1,0) circle (1.25bp) (1,1) circle (1.25bp);
+ \node[below left,inner sep=1pt] at (0,0) {$A$};
+ \node[below,inner sep=1pt] at (1,0) {$B$};
+ \node[above left,inner sep=1pt] at (1,1) {$C$};
+ \node[right,inner sep=1pt] at (1,1) {$(1,1)$};
+ \end{tikzpicture}
+\endgroup

@@ -1,0 +1,80 @@
+% Only formula or table-cell definitions required by question stems.
+% pbAppendixTail.tex
+\newcommand\pbAppDensity{\frac{4x^2}{a^3\sqrt\pi}\mathrm e^{-\frac{x^2}{a^2}}}
+% pbAppendixTail.tex
+\newcommand\pbAppMaxThree{\max_{1\leqslant i\leqslant3}\{X_i\}}
+% pbAppendixTail.tex
+\newcommand\pbAppMinThree{\min_{1\leqslant i\leqslant3}\{X_i\}}
+% pbAppendixTail.tex
+\newcommand\pbAppTri[4]{\node[inner sep=0pt]at({.18*#1},{.77*#2}){$#3$};
+ \node[inner sep=0pt]at({.82*#1},{.27*#2}){$#4$};\draw(0,0)--(#1,#2);}
+% pbAppendixTail.tex
+\newcommand\pbAppY{\frac{2}{n(n+1)}\pbGsum iX_i}
+% pbBsupport.tex
+\newcommand\pbBCov{\operatorname{Cov}}
+% pbDEsupport.tex
+\newcommand\pbDFRatio{\frac{(X_1-X_2)^2}{(X_1+X_2)^2}}
+% pbDEsupport.tex
+\newcommand\pbDGXY{\sqrt{\frac2{3\pi}}\mathrm e^{-\frac23\left(x-\frac y2\right)^2}}
+% pbDEsupport.tex
+\newcommand\pbDGYX{\sqrt{\frac2{3\pi}}\mathrm e^{-\frac23\left(y-\frac x2\right)^2}}
+% pbEsupport.tex
+\newcommand\pbEPair[4]{\left(\begin{array}{@{}cc@{}}#1&#2\\[3bp]#3&#4\end{array}\right)}
+% pbFMore.tex
+\newcommand\pbFAbs{E(|X-Y|)}
+% pbFMore.tex
+\newcommand\pbFDiffCov{\pbBCov(X-Y,XY)}
+% pbFMore.tex
+\newcommand\pbFExY{E(X\mid Y)}
+% pbFMore.tex
+\newcommand\pbFEyX{E(Y\mid X)}
+% pbFMore.tex
+\newcommand\pbFMaxZ{\max\{Z_1,Z_2\}}
+% pbFMore.tex
+\newcommand\pbFMinZ{\min\{Z_1,Z_2\}}
+% pbFsupport.tex
+\newcommand\pbFMint{\int_{-\infty}^{+\infty}}
+% pbFsupport.tex
+\newcommand\pbFMmn{\min\{X,Y\}}
+% pbFsupport.tex
+\newcommand\pbFMmx{\max\{X,Y\}}
+% pbFsupport.tex
+\newcommand\pbFMrho{\rho_{XY}}
+% pbFMore.tex
+\newcommand\pbFStdC{\frac1{\sqrt{2\pi}\sqrt{2(1-\rho)}}}
+% pbFMore.tex
+\newcommand\pbFStdQ{\mathrm e^{-\frac{z^2}{4(1-\rho)}}}
+% pbGHsupport.tex
+\newcommand\pbGavg{\frac1n\pbGsum X_i}
+% pbGHsupport.tex
+\newcommand\pbGavgSq{\frac1n\pbGsum X_i^2}
+% pbGHsupport.tex
+\newcommand\pbGnlim{\lim_{n\to\infty}}
+% pbGHsupport.tex
+\newcommand\pbGp{\xrightarrow{\ \ P\ \ }}
+% pbGHsupport.tex
+\newcommand\pbGsum{\sum_{i=1}^n}
+% pbGHsupport.tex
+\newcommand\pbHX{\overline X}
+% pbHIsupport.tex
+\newcommand\pbHXX{S_X^2+S_Y^2}
+% pbHIsupport.tex
+\newcommand\pbHY{\overline Y}
+% pbGHsupport.tex
+\newcommand\pbHmax{X_{(n)}=\max\{X_1,X_2,\cdots,X_n\}}
+% pbGHsupport.tex
+\newcommand\pbHmean{\pbHX=\pbGavg}
+% pbGHsupport.tex
+\newcommand\pbHmin{X_{(1)}=\min\{X_1,X_2,\cdots,X_n\}}
+% pbHIsupport.tex
+\newcommand\pbHratio{\frac{S_X^2}{S_Y^2}}
+% pbHIsupport.tex
+\newcommand\pbIAbsX{\frac1{2\theta}\mathrm e^{-\frac{|x|}{\theta}}}
+% pbHIsupport.tex
+\newcommand\pbIShift{\mathrm e^{-\frac1\lambda(x-\theta)}}
+% pbIAppendix.tex
+\newcommand\pbLateIsum{\sum_{i=1}^4a_iN_i}
+% pbIAppendix.tex
+\newcommand\pbLateIth{\hat\theta}
+% pbIAppendix.tex
+\newcommand\pbLateIx{\overline x}

@@ -1,0 +1,92 @@
+% Only the source verified question figure, not the figure library.
+\newcommand{\IntApplyWellDiagram}{%
+ \begin{tikzpicture}[x=7.5mm,y=6.8mm,>=Stealth,line width=.52bp,
+    font=\fontsize{8.2bp}{10bp}\selectfont]
+   \draw (.30,3.34)--(1.18,3.34) (1.18,0)--(2.16,0)--(2.16,3.06)--(3,3.06);
+   \draw (1.18,0)--(1.18,2.97)--(.42,2.97)--(1.18,3.27);
+   \draw (1.28,3.31) circle (.082);
+   \draw (1.37,3.30)--(1.37,.87);
+   \draw (1.25,.87) rectangle (1.49,.52);
+   \draw[<->] (1.05,.04)--(1.05,.68) node[midway,left,inner sep=.35pt] {\IntApplyBack{well}{$x$}};
+   \draw (.98,0)--(1.23,0) (.98,.68)--(1.23,.68);
+ \end{tikzpicture}}
+% Only the source verified question figure, not the figure library.
+\newcommand{\IntApplyGateDiagram}{%
+ \begin{tikzpicture}[x=10.5mm,y=7.3mm,>=Stealth,line width=.50bp,
+    font=\fontsize{8.9bp}{10.7bp}\selectfont]
+   \draw[->] (-2.2,0)--(3.12,0) node[right,inner sep=.64pt] {$x$};
+   \draw[->] (0,-.25)--(0,4.1) node[above,inner sep=.64pt] {$y$};
+   \draw (-2.37,2.83)--(2.50,2.83);
+   \draw (-1,2.83)--(-1,1) (1,2.83)--(1,1);
+   \draw (-1,1)--(1,1);
+   \draw[domain=-1:1,variable=\x,samples=42,smooth] plot(\x,{\x*\x});
+   \draw[<->] (-1,3.08)--(1,3.08) node[midway,above,inner sep=.6pt] {\IntApplyBack{gate}{$2$}};
+   \draw (-1,2.83)--(-1,3.29) (1,2.83)--(1,3.29);
+   \draw[<->] (-1.60,1)--(-1.60,2.83) node[midway,left,inner sep=.6pt] {$H$};
+   \draw (-1.78,1)--(-1,1);
+   \node[below left,inner sep=.65pt] at (0,0) {$O$};
+   \node[below right,inner sep=.7pt] at (1,1) {$(1,1)$};
+ \end{tikzpicture}}
+% Only the source verified question figure, not the figure library.
+\newcommand{\IntApplyDitchDiagram}[1]{%
+ \begin{tikzpicture}[x=9.5mm,y=7.3mm,>=Stealth,line width=.50bp,
+    font=\fontsize{8.9bp}{10.7bp}\selectfont]
+  \draw (-2,{sqrt(3)})--(-1,0)--(1,0)--(2,{sqrt(3)});
+  \draw[densely dashed] (-2,{sqrt(3)})--(2,{sqrt(3)});
+  \node[left,inner sep=.65pt] at (-2,{sqrt(3)}) {$A$};
+  \node[right,inner sep=.65pt] at (2,{sqrt(3)}) {$D$};
+  \node[below left,inner sep=.65pt] at (-1,0) {$B$};
+  \node[below right,inner sep=.65pt] at (1,0) {$C$};
+  \node[left,inner sep=.65pt] at (-1.46,.79) {$2$};
+  \node[right,inner sep=.65pt] at (1.46,.79) {$2$};
+  \ifstrequal{#1}{trap}{%
+   \draw[densely dashed] (-1,0)--(-1,{sqrt(3)}) (1,0)--(1,{sqrt(3)}) (-1.8,0)--(-1,0) (1,0)--(1.8,0);
+   \draw[<->] (-.98,-.22)--(.98,-.22) node[midway,below,inner sep=.4pt] {$2$};
+   \draw (-1.25,0) arc (180:122:.25);
+   \draw (1.25,0) arc (0:58:.25);
+  }{%
+   \draw[->] (-1.88,0)--(2.46,0) node[right,inner sep=.65pt] {$x$};
+   \draw[->] (0,-.48)--(0,2.86) node[above,inner sep=.65pt] {$y$};
+   \draw[domain=-2:2,samples=62,smooth,variable=\t] plot (\t,{sqrt(3)*\t*\t/4});
+   \node[below left,inner sep=.6pt] at (0,0) {$O$};
+   \node[below,inner sep=.6pt] at (-.57,0) {$1$};
+   \node[below,inner sep=.6pt] at (.56,0) {$1$};
+  }%
+ \end{tikzpicture}}
+% Only the source verified question figure, not the figure library.
+\newcommand{\DoubleFourteenWedgeChangeFigure}{%
+ \vcenter{\hbox{\tikz[x=14.1mm,y=14.1mm,every node/.append style={double14 closing label}]{
+ \draw[double14 closing axis] (-.48,0)--(2.91,0) node[right] {$x$};
+ \draw[double14 closing axis] (0,-.46)--(0,2.57) node[above] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \draw[double14 closing line] (0,2)--(2,0) node[pos=.73,above right] {$x+y=2$};
+ \draw[double14 closing line] (0,1)--(1,0);
+ \draw[double14 closing line] (.67,.33)--(.75,-.27) node[below right] {$x+y=1$};
+ \draw[double14 closing line] (0,0)--(1.24,2.48) node[right] {$y=2x$};
+ \draw[double14 closing line] (0,0)--(1.34,1.34) node[right] {$y=x$};
+ \node at (.56,.86) {$D$};
+ }}}}
+% Only the source verified question figure, not the figure library.
+\NewDocumentCommand{\AppendixTriangleCentroid}{}
+ {%
+  \par\smallskip\noindent\makebox[\linewidth][c]{%
+    \makebox[0pt][l]{\raisebox{74bp}[0pt][0pt]{\phantomsection\label{appendix_fig_centroid_triangle}}}%
+    \begin{tikzpicture}[x=13mm,y=13mm,>=Stealth,line cap=round,line join=round]
+      \fill[orange!13] (-1,.63)--(1,.63)--(0,0)--cycle;
+      \begin{scope}
+        \clip (-1,.63)--(1,.63)--(0,0)--cycle;
+        \foreach \xx in {-10,-9,...,10}
+          \foreach \yy in {1,...,7}
+            \fill[orange!55!black,opacity=.36]
+              ({\xx/10+mod(\yy+\xx+20,3)*.008},{.075*\yy+mod(\xx+20,3)*.012}) circle[radius=.12pt];
+      \end{scope}
+      \draw[bookblack,line width=.62bp] (-1,.63)--(1,.63)--(0,0)--cycle;
+      \draw[bookblack,dash pattern=on 3bp off 2.8bp,line width=.58bp]
+        (-.6552,.4128)--(.6552,.4128) (-.52,.3276)--(.52,.3276);
+      \draw[->,bookblack,line width=.62bp] (-1.32,0)--(1.3,0) node[right,inner sep=1.2bp] {$x$};
+      \draw[->,bookblack,line width=.62bp] (0,-.56)--(0,1.21) node[right,inner sep=1.2bp] {$y$};
+      \node[anchor=north east,inner sep=1.6bp] at (0,0) {$O$};
+      \node[anchor=south west,inner sep=1.45bp] at (0,.63) {$k$};
+    \end{tikzpicture}%
+  }\par\smallskip
+ }

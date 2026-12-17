@@ -1,0 +1,19 @@
+% Verified drawing only: no source-page, solution, bitmap or style dependencies.
+\begingroup
+\tikzset{intgeom axis/.style={-{Stealth[length=2.05mm,width=1.38mm]},line width=.45bp},
+ intgeom curve/.style={line width=.52bp},intgeom guide/.style={densely dashed,line width=.44bp}}
+%
+ \begin{tikzpicture}[x=12.4mm,y=12.4mm,font=\fontsize{8.6bp}{10bp}\selectfont,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-1.53,-1.02) rectangle (1.6,1.02);
+  
+   \draw[intgeom guide] (-1.07,0)--(0,0) (0,-.48)--(0,.50);
+   \draw[intgeom curve,smooth,domain=-45:45,samples=111,variable=\t]
+    plot ({sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)});
+   \draw[intgeom curve,smooth,domain=135:225,samples=111,variable=\t]
+    plot ({sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)});
+   \draw[intgeom axis] (0,0)--(1.49,0) node[below left=-.12mm] {$x$};
+   \node[above right=-.13mm] at (1,0) {$(a,0)$};
+   \node[below left=-.1mm] at (0,0) {$O$};
+  
+ \end{tikzpicture}
+\endgroup

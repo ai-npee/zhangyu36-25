@@ -1,0 +1,511 @@
+% source [414, 4]; original printed question 例16.1
+\ZYWorkbookQuestion{calc-016-ex-001}{例16.1}{standard}
+判别级数 $\sum_{n=2}^{\infty}\left(1-\frac1n\right)^n$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [414, 12]; original printed question 例16.2
+\ZYWorkbookQuestion{calc-016-ex-002}{例16.2}{standard}
+判别级数 $\sum_{n=2}^{\infty}\left(2-\frac2n\right)^n\ln\left(\frac1{2^n}+1\right)$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [414, 28]; original printed question 例16.3
+\ZYWorkbookQuestion{calc-016-ex-003}{例16.3}{standard}
+判别级数 $\sum_{n=1}^{\infty}\frac{3^n}{\mathrm e^n-1}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [414, 39]; original printed question 例16.4
+\ZYWorkbookQuestion{calc-016-ex-004}{例16.4}{standard}
+判别级数 $\sum_{n=2}^{\infty}\frac1{\ln\sqrt n}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [415, 2]; original printed question 例16.5
+\ZYWorkbookQuestion{calc-016-ex-005}{例16.5}{standard}
+判别级数 $\sum_{n=1}^{\infty}\frac1{\ln(\mathrm e^n+n)}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [415, 10]; original printed question 例16.6
+\ZYWorkbookQuestion{calc-016-ex-006}{例16.6}{standard}
+判别级数 $\sum_{n=2}^{\infty}\frac1{\ln(n!)}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [415, 24]; original printed question 例16.7
+\ZYWorkbookQuestion{calc-016-ex-007}{例16.7}{standard}
+判别级数 $\sum_{n=1}^{\infty}\sin\frac1n$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [415, 29]; original printed question 例16.8
+\ZYWorkbookQuestion{calc-016-ex-008}{例16.8}{standard}
+判别级数 $\sum_{n=1}^{\infty}\ln\left(1+\frac1{n^2}\right)$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [415, 35]; original printed question 例16.9
+\ZYWorkbookQuestion{calc-016-ex-009}{例16.9}{standard}
+判别级数 $\sum_{n=1}^{\infty}\left(1-\cos\frac an\right)$（$a$ 为非零常数）的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [415, 41]; original printed question 例16.10
+\ZYWorkbookQuestion{calc-016-ex-010}{例16.10}{standard}
+设常数 $a>0$，判别级数 $\sum_{n=1}^{\infty}\frac1{a^{\ln n}}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [415, 51]; original printed question 例16.11
+\ZYWorkbookQuestion{calc-016-ex-011}{例16.11}{standard}
+判别级数 $\sum_{n=4}^{\infty}\frac1{(\ln n)^{\ln n}}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [416, 11]; original printed question 例16.12
+\ZYWorkbookQuestion{calc-016-ex-012}{例16.12}{standard}
+判别级数 $\displaystyle\sum_{n=1}^\infty
+ \left(n^{\frac{n^2}{1+\frac1{n^2}}}-1\right)$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [416, 23]; original printed question 例16.13
+\ZYWorkbookQuestion{calc-016-ex-013}{例16.13}{standard}
+判别级数 $\displaystyle\sum_{n=1}^\infty
+ \left(\sqrt[n]{a}-\sqrt{1+\frac1n}\right)\ (a>0)$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [416, 42]; original printed question 例16.14
+\ZYWorkbookQuestion{calc-016-ex-014}{例16.14}{standard}
+判别级数 $\displaystyle\sum_{n=1}^\infty\left[
+ \left(n+\frac12\right)\ln\left(1+\frac1n\right)-1\right]$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [417, 2]; original printed question 例16.15
+\ZYWorkbookQuestion{calc-016-ex-015}{例16.15}{proof}
+设 $x_n$（$n=1,2,\ldots$）是方程 $\tan x=x$ 的正根，且从小到大排列。
+\begin{bookquestions}[label=（\arabic*）]
+ \item 求 $\displaystyle\lim_{n\to\infty}(x_n-n\pi)$；
+ \item 证明 $\displaystyle\sum_{n=1}^\infty\frac1{x_n^2}$ 收敛。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [417, 33]; original printed question 例16.16
+\ZYWorkbookQuestion{calc-016-ex-016}{例16.16}{calculation}
+设 $a_n(x)$ 满足
+\[
+ a_n'(x)-\frac{n}{(1+x)\ln(1+x)}a_n(x)+\ln^n(1+x)=0,\quad
+ x>0,\quad n=1,2,\ldots,\quad a_n(1)=0.
+\]
+\begin{bookquestions}[label=（\arabic*）]
+ \item 求 $a_n(x)$ 的表达式；
+ \item 判别 $\displaystyle\sum_{n=1}^\infty\int_0^1a_n(x)\,\mathrm dx$ 的敛散性。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [418, 24]; original printed question 例16.17
+\ZYWorkbookQuestion{calc-016-ex-017}{例16.17}{standard}
+设 $f(x)$ 在 $x=0$ 的某邻域内具有二阶连续导数，且 $\displaystyle\lim_{x\to0}\dfrac{f(x)}x=0$，
+判别级数 $\displaystyle\sum_{n=1}^\infty f\left(\dfrac1n\right)$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [419, 2]; original printed question 例16.18
+\ZYWorkbookQuestion{calc-016-ex-018}{例16.18}{standard}
+判别级数 $\displaystyle\sum_{n=1}^\infty\dfrac{(\sqrt2+\cos n\pi)^n}{3^n}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [419, 22]; original printed question 例16.19
+\ZYWorkbookQuestion{calc-016-ex-019}{例16.19}{proof}
+已知函数 $f(x)$ 二阶可导，且 $f'(x)>0$，$f''(x)<0$，$\displaystyle\lim_{x\to+\infty}f(x)=a$，
+证明级数 $\displaystyle\sum_{n=1}^\infty f'(n)$ 收敛。
+\ZYWorkbookEndQuestion
+
+% source [420, 2]; original printed question 例16.20
+\ZYWorkbookQuestion{calc-016-ex-020}{例16.20}{standard}
+设 $p$ 为常数，判别级数 $\displaystyle\sum_{n=1}^\infty
+ \dfrac{(\sqrt{n+1}-\sqrt n)^p}{n}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [420, 16]; original printed question 例16.21
+\ZYWorkbookQuestion{calc-016-ex-021}{例16.21}{standard}
+设 $p$ 为常数，判别级数 $\displaystyle\sum_{n=1}^\infty
+ \left[\frac1{n^p}-\frac1{(n+1)^p}\right]$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [420, 30]; original printed question 例16.22
+\ZYWorkbookQuestion{calc-016-ex-022}{例16.22}{choice}
+设 $a$ 为正数，若级数 $\displaystyle\sum_{n=1}^\infty\dfrac{a^nn!}{n^n}$ 收敛，而
+$\displaystyle\sum_{n=2}^\infty\dfrac{\sqrt{n+2}-\sqrt{n-2}}{n^a}$ 发散，则\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{$0<a\le\dfrac12$}{$\dfrac12<a<\mathrm e$}{$a>\mathrm e$}{$a=\mathrm e$}
+\ZYWorkbookEndQuestion
+
+% source [421, 6]; original printed question 例16.23
+\ZYWorkbookQuestion{calc-016-ex-023}{例16.23}{proof}
+设函数 $f(x)$ 是区间 $(-\infty,+\infty)$ 上的可导函数，$|f'(x)|<kf(x)$，其中 $0<k<1$。
+任取实数 $a_0$，定义 $a_n=\ln f(a_{n-1})$，$n=1,2,\ldots$，证明：
+$\displaystyle\sum_{n=1}^\infty(a_n-a_{n-1})$ 绝对收敛。
+\ZYWorkbookEndQuestion
+
+% source [421, 36]; original printed question 例16.24
+\ZYWorkbookQuestion{calc-016-ex-024}{例16.24}{standard}
+设数列 $\{a_n\}$ 收敛，且 $\displaystyle\lim_{n\to\infty}a_n=a$（$a>0$），
+判别级数 $\displaystyle\sum_{n=1}^\infty\dfrac1{(1+a_n)^n}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [422, 23]; original printed question 例16.25
+\ZYWorkbookQuestion{calc-016-ex-025}{例16.25}{standard}
+设正项级数 $\displaystyle\sum_{n=1}^\infty a_n$ 满足 $\displaystyle\lim_{n\to\infty}n^2a_n=\dfrac12$，
+判别级数 $\displaystyle\sum_{n=1}^\infty a_n$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [422, 37]; original printed question 例16.26
+\ZYWorkbookQuestion{calc-016-ex-026}{例16.26}{choice}
+设两个数列 $\{a_n\}$，$\{b_n\}$，若 $\displaystyle\lim_{n\to\infty}n^2(a_n-b_n)=k$，
+$k$ 为正常数，则 $\displaystyle\sum_{n=1}^\infty(a_n-b_n)$\bookchoiceblank。
+\bookchoices[mode=vertical,label=paren]
+ {收敛}{发散}{当 $k>1$ 时，发散；当 $0<k<1$ 时，收敛}
+ {当 $k>1$ 时，收敛；当 $0<k<1$ 时，发散}
+\ZYWorkbookEndQuestion
+
+% source [423, 20]; original printed question 例16.27
+\ZYWorkbookQuestion{calc-016-ex-027}{例16.27}{standard}
+判别级数 $\displaystyle\sum_{n=2}^\infty\int_0^{1/n}\sqrt{\dfrac{x}{1-x}}\,\mathrm dx$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [423, 31]; original printed question 例16.28
+\ZYWorkbookQuestion{calc-016-ex-028}{例16.28}{choice}
+设 $\{a_n\}$ 为正项数列，且 $\displaystyle\sum_{n=1}^\infty a_n$ 发散，则以下级数：
+\[
+ \bookcircled{1}\sum_{n=1}^\infty\frac{a_n}{1+a_n};\quad
+ \bookcircled{2}\sum_{n=1}^\infty\frac{a_n}{1-a_n};\quad
+ \bookcircled{3}\sum_{n=1}^\infty\frac{a_n}{1+a_n^2};\quad
+ \bookcircled{4}\sum_{n=1}^\infty\frac{a_n}{1+n^2a_n}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 一定收敛的个数为\bookchoiceblank。
+\end{bookcjkbody}
+\bookchoices[mode=four,label=paren]{1}{2}{3}{4}
+\ZYWorkbookEndQuestion
+
+% source [424, 17]; original printed question 例16.29
+\ZYWorkbookQuestion{calc-016-ex-029}{例16.29}{standard}
+判别级数 $\displaystyle\sum_{n=1}^\infty\dfrac1{n^{1+\frac1n}}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [424, 27]; original printed question 例16.30
+\ZYWorkbookQuestion{calc-016-ex-030}{例16.30}{standard}
+判别级数 $\displaystyle\sum_{n=2}^\infty\dfrac1{n^{1+\frac1{\sqrt{\ln n}}}}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [425, 6]; original printed question 例16.31
+\ZYWorkbookQuestion{calc-016-ex-031}{例16.31}{choice}
+设 $\{a_n\}$ 为正项数列，且 $\dfrac{a_{n+1}}{a_n}+\dfrac1n>1$。则以下 $4$ 个命题：
+\[
+ \bookcircled{1}\sum_{n=1}^\infty a_n\text{ 收敛；}\quad
+ \bookcircled{2}\sum_{n=1}^\infty a_n\text{ 发散；}\quad
+ \bookcircled{3}\lim_{n\to\infty}a_n=0\text{；}\quad
+ \bookcircled{4}\lim_{n\to\infty}a_n^2=+\infty.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 正确命题的个数为\bookchoiceblank。
+\end{bookcjkbody}
+\bookchoices[mode=four,label=paren]{1}{2}{3}{4}
+\bookneedspace{31mm}
+\ZYWorkbookEndQuestion
+
+% source [425, 35]; original printed question 例16.32
+\ZYWorkbookQuestion{calc-016-ex-032}{例16.32}{standard}
+设 $\{a_n\}$ 为正项数列，单调递增且有上界，判别级数
+$\displaystyle\sum_{n=1}^\infty\left(\sqrt{a_{n+1}}-\dfrac{a_n}{\sqrt{a_{n+1}}}\right)$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [426, 2]; original printed question 例16.33
+\ZYWorkbookQuestion{calc-016-ex-033}{例16.33}{standard}
+设正项数列 $\{a_n\}$ 满足 $a_{n+1}=\dfrac12\left(a_n+\dfrac1{a_n}\right)$，又 $a_1=2$，判别级数
+$\displaystyle\sum_{n=1}^{\infty}\left(\dfrac{a_n}{a_{n+1}}-1\right)$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [426, 27]; original printed question 例16.34
+\ZYWorkbookQuestion{calc-016-ex-034}{例16.34}{calculation}
+已知正项数列 $\{a_n\}$ 满足 $\displaystyle\lim_{n\to\infty}\dfrac{\ln(1+\mathrm e^n)}{a_n}=1$。
+\begin{bookquestions}
+ \item 计算 $\displaystyle\lim_{n\to\infty}\frac{\dfrac1{a_n}+\dfrac1{a_{n+1}}}{\dfrac1n}$；
+ \item 判别级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}
+       \left(\dfrac1{a_n}+\dfrac1{a_{n+1}}\right)$ 的敛散性。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [427, 15]; original printed question 例16.35
+\ZYWorkbookQuestion{calc-016-ex-035}{例16.35}{proof}
+设数列 $\{x_n\}$ 满足 $\sin^2x_n\sin x_{n+1}+2\sin x_{n+1}=1$，
+$x_0=\dfrac{\pi}{6}$，证明：
+\begin{bookquestions}
+ \item 级数 $\displaystyle\sum_{n=0}^{\infty}(\sin x_{n+1}-\sin x_n)$ 收敛；
+ \item $\displaystyle\lim_{n\to\infty}\sin x_n$ 存在，且其极限值 $c$ 是方程 $x^3+2x-1=0$ 的唯一正根。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [428, 2]; original printed question 例16.36
+\ZYWorkbookQuestion{calc-016-ex-036}{例16.36}{calculation}
+设 $a_1=1$，$a_{n+1}=\arctan a_n$（$n=1,2,\cdots$），判定下列级数的敛散性：
+\begin{bookquestions}
+ \item $\displaystyle\sum_{n=1}^{\infty}(-1)^na_n$；
+ \item $\displaystyle\sum_{n=1}^{\infty}\arctan(a_n-a_{n+1})$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [428, 41]; original printed question 例16.37
+\ZYWorkbookQuestion{calc-016-ex-037}{例16.37}{standard}
+若 $\displaystyle\sum_{n=1}^{\infty}na_n$ 绝对收敛，
+$\displaystyle\sum_{n=1}^{\infty}\dfrac{b_n}{n}$ 条件收敛，判别级数
+$\displaystyle\sum_{n=1}^{\infty}a_nb_n$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [429, 6]; original printed question 例16.38
+\ZYWorkbookQuestion{calc-016-ex-038}{例16.38}{choice}
+若 $a_n<b_n$，且 $\displaystyle\sum_{n=1}^{\infty}a_n$、
+$\displaystyle\sum_{n=1}^{\infty}b_n$ 均收敛，则 $\displaystyle\sum_{n=1}^{\infty}a_n$ 绝对收敛是
+$\displaystyle\sum_{n=1}^{\infty}b_n$ 绝对收敛的（\qquad）。
+\bookchoices[mode=two,label=paren]
+ {充分必要条件}{充分非必要条件}{必要非充分条件}{既不充分也不必要条件}
+\ZYWorkbookEndQuestion
+
+% source [429, 30]; original printed question 例16.39
+\ZYWorkbookQuestion{calc-016-ex-039}{例16.39}{proof}
+设数列 $\{a_n\}$、$\{b_n\}$ 满足 $\mathrm e^{b_n}=\mathrm e^{a_n}-a_n$（$n=1,2,3,\cdots$），证明：
+\begin{bookquestions}
+ \item 若 $a_n>0$，则 $b_n>0$；
+ \item 若 $a_n>0$，$\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛，则
+       $\displaystyle\sum_{n=1}^{\infty}\dfrac{b_n}{a_n}$ 收敛。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [430, 17]; original printed question 例16.40
+\ZYWorkbookQuestion{calc-016-ex-040}{例16.40}{proof}
+设数列 $\{a_n\}$、$\{b_n\}$，当 $a_n>0$、$b_n>0$ 且
+$\dfrac{a_{n+1}}{a_n}\le\dfrac{b_{n+1}}{b_n}$ 时，
+$\displaystyle\sum_{n=1}^{\infty}b_n$ 收敛，证明 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛。
+\ZYWorkbookEndQuestion
+
+% source [430, 35]; original printed question 例16.41
+\ZYWorkbookQuestion{calc-016-ex-041}{例16.41}{standard}
+设 $\displaystyle\sum_{n=1}^{\infty}a_n$ 为收敛的正项级数，常数 $p>\dfrac12$，判断级数
+$\displaystyle\sum_{n=1}^{\infty}\dfrac{\sqrt{a_n}}{n^p}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [430, 46]; original printed question 例16.42
+\ZYWorkbookQuestion{calc-016-ex-042}{例16.42}{standard}
+设 $\displaystyle\sum_{n=1}^{\infty}a_n^2$ 收敛，判断级数
+$\displaystyle\sum_{n=1}^{\infty}(-1)^n\dfrac{a_n}{n}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [431, 2]; original printed question 例16.43
+\ZYWorkbookQuestion{calc-016-ex-043}{例16.43}{standard}
+设常数 $\alpha>0$，正项级数 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛，判别级数
+$\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\dfrac{\sqrt{a_{2n-1}}}{\sqrt{n^2+\alpha}}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [431, 27]; original printed question 例16.44
+\ZYWorkbookQuestion{calc-016-ex-044}{例16.44}{proof}
+设 $\{a_n\}$ 是正项数列，记 $S_n=\displaystyle\sum_{k=1}^n a_k$，证明
+$\displaystyle\sum_{n=2}^{\infty}\dfrac{a_n}{S_n^2}$ 收敛。
+\ZYWorkbookEndQuestion
+
+% source [431, 50]; original printed question 例16.45
+\ZYWorkbookQuestion{calc-016-ex-045}{例16.45}{standard}
+设常数 $p>0$，判别级数 $\displaystyle\sum_{n=2}^{\infty}\ln\left[1+\dfrac{(-1)^n}{n^p}\right]$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [432, 36]; original printed question 例16.46
+\ZYWorkbookQuestion{calc-016-ex-046}{例16.46}{standard}
+判别级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^n\tan\dfrac{\pi}{3n}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [432, 51]; original printed question 例16.47
+\ZYWorkbookQuestion{calc-016-ex-047}{例16.47}{standard}
+判别级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{\sqrt n}\ln\dfrac{n+1}{n}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [433, 2]; original printed question 例16.48
+\ZYWorkbookQuestion{calc-016-ex-048}{例16.48}{standard}
+判别级数 $\displaystyle\sum_{n=2}^{\infty}
+ \dfrac{(-1)^n}{\sqrt{n+(-1)^n}}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [433, 22]; original printed question 例16.49
+\ZYWorkbookQuestion{calc-016-ex-049}{例16.49}{standard}
+设常数 $p>0$，判别级数 $\displaystyle\sum_{n=2}^{\infty}
+ \dfrac{(-1)^n}{[\sqrt n+(-1)^n]^p}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [433, 54]; original printed question 例16.50
+\ZYWorkbookQuestion{calc-016-ex-050}{例16.50}{fill}
+若 $\displaystyle\sum_{n=1}^{\infty}a_n$ 条件收敛，且
+$\displaystyle\lim_{n\to\infty}\dfrac{a_{n+1}}{a_n}=a$，则 $a=\bookblank[5em]$。
+\ZYWorkbookEndQuestion
+
+% source [434, 18]; original printed question 例16.51
+\ZYWorkbookQuestion{calc-016-ex-051}{例16.51}{proof}
+若级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n$（$a_n>0$）满足：
+\bookcircled{1}数列 $\{a_n\}$ 单调递减，即 $a_{n+1}\le a_n$；\newline
+\bookcircled{2}$\displaystyle\lim_{n\to\infty}a_n=0$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 证明：$\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n$ 收敛，且
+$a_1-a_2\le\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n\le a_1$。
+\end{bookcjkbody}
+\ZYWorkbookEndQuestion
+
+% source [434, 50]; original printed question 例16.52
+\ZYWorkbookQuestion{calc-016-ex-052}{例16.52}{standard}
+判断下列级数的敛散性：
+\SeriesSliceThreeQuestions
+ {$\displaystyle\sum_{n=2}^{\infty}(-1)^n\dfrac{\ln n}{n}$；}
+ {$\displaystyle\sum_{n=1}^{\infty}\sin(\pi\sqrt{n^2+1})$；}
+ {$\displaystyle\sum_{n=2}^{\infty}\dfrac{(-1)^n}{\sqrt{n+(-1)^n}}$。}
+\ZYWorkbookEndQuestion
+
+% source [435, 40]; original printed question 例16.53
+\ZYWorkbookQuestion{calc-016-ex-053}{例16.53}{standard}
+判断级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-2)^{1-n}\cdot n+2^n}{n\cdot 2^n}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [435, 57]; original printed question 例16.54
+\ZYWorkbookQuestion{calc-016-ex-054}{例16.54}{standard}
+判断级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\cdot\dfrac{n-1}{n+1}\cdot\dfrac1{\sqrt[10]{n}}$ 的敛散性。
+\ZYWorkbookEndQuestion
+
+% source [436, 3]; original printed question 例16.55
+\ZYWorkbookQuestion{calc-016-ex-055}{例16.55}{proof}
+若级数 $\SeriesSliceSum |a_n|$ 收敛，证明级数 $\SeriesSliceSum a_n$ 收敛。
+\ZYWorkbookEndQuestion
+
+% source [436, 13]; original printed question 例16.56
+\ZYWorkbookQuestion{calc-016-ex-056}{例16.56}{proof}
+设 $a_n^+=\dfrac12(a_n+|a_n|)\ge0$，$a_n^-=\dfrac12(a_n-|a_n|)\le0$。
+\begin{bookquestions}
+\item 证明：$\SeriesSliceSum a_n$ 绝对收敛 $\Leftrightarrow \SeriesSliceSum a_n^+$ 与 $\SeriesSliceSum a_n^-$ 均收敛；
+\item 若 $\SeriesSliceSum a_n$ 条件收敛，证明：$\SeriesSliceSum a_n^+=+\infty$，$\SeriesSliceSum a_n^-=-\infty$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [437, 4]; original printed question 例16.57
+\ZYWorkbookQuestion{calc-016-ex-057}{例16.57}{standard}
+若级数 $\SeriesSliceSumTwo(-1)^n\cdot\dfrac1{n^p\ln^2 n}$ 条件收敛，则 $p$ 的取值范围为\underline{\hspace{12mm}}。
+\ZYWorkbookEndQuestion
+
+% source [443, 2]; original printed question 例16.58
+\ZYWorkbookQuestion{calc-016-ex-058}{例16.58}{choice}
+设 $\SeriesSliceSum a_n(x+1)^n$ 在点 $x=1$ 处条件收敛，则幂级数 $\SeriesSliceSum na_n(x-1)^n$ 在点 $x=2$ 处\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{绝对收敛}{条件收敛}{发散}{敛散性不确定}
+\ZYWorkbookEndQuestion
+
+% source [443, 29]; original printed question 例16.59
+\ZYWorkbookQuestion{calc-016-ex-059}{例16.59}{calculation}
+设 $u_n(x)=\mathrm e^{-nx}+\dfrac{x^{n+1}}{n(n+1)}$（$n=1,2,\ldots$），求级数 $\SeriesSliceSum u_n(x)$ 的收敛域及和函数。
+\ZYWorkbookEndQuestion
+
+% source [444, 49]; original printed question 例16.60
+\ZYWorkbookQuestion{calc-016-ex-060}{例16.60}{long}
+已知幂级数 $\SeriesSliceSum a_{2n}x^{2n}$ 的收敛域为 $[-1,1]$，其和函数 $S(x)$ 满足方程 $xS'(x)-S(x)=\dfrac{x^2}{1+x^2}$，求：
+\begin{bookquestions}
+\item $S(x)$ 的解析式；
+
+
+                                   
+\item $S(x)$ 在 $x=0$ 处的 $n$ 阶导数 $S^{(n)}(0)$；
+\item 数项级数 $\SeriesSliceSum\dfrac{a_{2n}}n$ 的和。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [446, 4]; original printed question 例16.61
+\ZYWorkbookQuestion{calc-016-ex-061}{例16.61}{proof}
+设数列 $\{a_n\}$ 满足 $a_1=1$，$(n+1)a_{n+1}=\left(n+\frac12\right)a_n$，证明：当 $|x|<1$ 时，
+幂级数 $\sum_{n=1}^{\infty}a_nx^n$ 收敛，并求其和函数。
+\ZYWorkbookEndQuestion
+
+% source [447, 38]; original printed question 例16.62
+\ZYWorkbookQuestion{calc-016-ex-062}{例16.62}{fill}
+幂级数 $\sum_{n=0}^{\infty}(n^3-1)x^{2n}$ 在区间 $(-1,1)$ 内的和函数 $S(x)=\bookblank[4em]$。
+\ZYWorkbookEndQuestion
+
+% source [447, 50]; original printed question 例16.63
+\ZYWorkbookQuestion{calc-016-ex-063}{例16.63}{fill}
+幂级数 $\sum_{n=0}^{\infty}(n^2+2n-1)x^{2n+1}$ 在区间 $(-1,1)$ 内的和函数 $S(x)=\bookblank[4em]$。
+\ZYWorkbookEndQuestion
+
+% source [451, 17]; original printed question 例16.64
+\ZYWorkbookQuestion{calc-016-ex-064}{例16.64}{calculation}
+求幂级数 $\sum_{n=0}^{\infty}\frac{(n+1)^2}{n!}x^n$ 的收敛域及和函数 $S(x)$。
+\ZYWorkbookEndQuestion
+
+% source [451, 31]; original printed question 例16.65
+\ZYWorkbookQuestion{calc-016-ex-065}{例16.65}{calculation}
+求幂级数 $\sum_{n=0}^{\infty}\frac{(-4)^n+1}{4^n(2n+1)}x^{2n}$ 的收敛域及和函数 $S(x)$。
+\ZYWorkbookEndQuestion
+
+% source [452, 2]; original printed question 例16.66
+\ZYWorkbookQuestion{calc-016-ex-066}{例16.66}{calculation}
+求幂级数 $\sum_{n=0}^{\infty}\frac{x^{2n+2}}{(n+1)(2n+1)}$ 的收敛域及和函数。
+\ZYWorkbookEndQuestion
+
+% source [452, 34]; original printed question 例16.67
+\ZYWorkbookQuestion{calc-016-ex-067}{例16.67}{calculation}
+求幂级数 $\sum_{n=0}^{\infty}(n+1)(n+3)x^n$ 的收敛域及和函数。
+\ZYWorkbookEndQuestion
+
+% source [452, 54]; original printed question 例16.68
+\ZYWorkbookQuestion{calc-016-ex-068}{例16.68}{calculation}
+求幂级数 $\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{2n+1}}{n(2n-1)}$ 的收敛域及和函数 $S(x)$。
+\ZYWorkbookEndQuestion
+
+% source [453, 29]; original printed question 例16.69
+\ZYWorkbookQuestion{calc-016-ex-069}{例16.69}{calculation}
+求级数 $\sum_{n=0}^{\infty}\frac{(-1)^n(n^2-n+1)}{2^n}$ 的和。
+\ZYWorkbookEndQuestion
+
+% source [454, 9]; original printed question 例16.70
+\ZYWorkbookQuestion{calc-016-ex-070}{例16.70}{calculation}
+求幂级数 $\sum_{n=0}^{\infty}\frac{4n^2+4n+3}{2n+1}x^{2n}$ 的收敛域及和函数。
+\ZYWorkbookEndQuestion
+
+% source [456, 7]; original printed question 例16.71
+\ZYWorkbookQuestion{calc-016-ex-071}{例16.71}{standard}
+将函数 $y=\ln(1-x-2x^2)$ 展开成 $x$ 的幂级数，并指出其收敛区间。
+\ZYWorkbookEndQuestion
+
+% source [456, 41]; original printed question 例16.72
+\ZYWorkbookQuestion{calc-016-ex-072}{例16.72}{standard}
+将函数 $f(x)=\dfrac1{x^2-3x+2}$ 展开成 $x$ 的幂级数，并指出其收敛区间。
+\ZYWorkbookEndQuestion
+
+% source [457, 8]; original printed question 例16.73
+\ZYWorkbookQuestion{calc-016-ex-073}{例16.73}{choice}
+已知幂级数 $\displaystyle\sum_{n=0}^{\infty}a_nx^n$ 的和函数为 $\ln(2+x)$，
+则 $\displaystyle\sum_{n=0}^{\infty}na_{2n}=$（\qquad）。
+\bookchoices[mode=four,label=paren]{\(\displaystyle-\frac16\)}{\(\displaystyle-\frac13\)}
+ {\(\displaystyle\frac16\)}{\(\displaystyle\frac13\)}
+\ZYWorkbookEndQuestion
+
+% source [457, 31]; original printed question 例16.74
+\ZYWorkbookQuestion{calc-016-ex-074}{例16.74}{calculation}
+已知 $\cos 2x-\dfrac1{(1+x)^2}=\displaystyle\sum_{n=0}^{\infty}a_nx^n$（$-1<x<1$），求 $a_n$。
+\ZYWorkbookEndQuestion
+
+% source [461, 39]; original printed question 例16.75
+\ZYWorkbookQuestion{calc-016-ex-075}{例16.75}{choice}
+设
+\[
+ f(x)=\left|x-\frac12\right|,\qquad b_n=2\int_0^1 f(x)\sin n\pi x\,\mathrm dx
+  \quad(n=1,2,\cdots).
+\]
+令 $S(x)=\displaystyle\sum_{n=1}^{\infty}b_n\sin n\pi x$，则
+$S(-\dfrac94)=$（\qquad）。
+\bookchoices[mode=four,label=paren]{\(\displaystyle\frac34\)}{\(\displaystyle\frac14\)}
+ {\(\displaystyle-\frac14\)}{\(\displaystyle-\frac34\)}
+\ZYWorkbookEndQuestion
+
+% source [462, 2]; original printed question 例16.76
+\ZYWorkbookQuestion{calc-016-ex-076}{例16.76}{fill}
+已知函数 $f(x)=x+1$，若其傅里叶展开式
+$f(x)=\dfrac{a_0}{2}+\displaystyle\sum_{n=1}^{\infty}a_n\cos nx$，$x\in[0,\pi]$，则
+$\displaystyle\lim_{n\to\infty} n^2\sin a_{2n-1}=\bookblank[4em]$。
+\ZYWorkbookEndQuestion
+
+% source [462, 30]; original printed question 例16.77
+\ZYWorkbookQuestion{calc-016-ex-077}{例16.77}{proof}
+证明 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}\cos nx}{n^2}
+ =\dfrac{\pi^2}{12}-\dfrac{x^2}{4}$，$-\pi\le x\le\pi$，并求数项级数
+$\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{n^2}$ 的和。
+\ZYWorkbookEndQuestion
+

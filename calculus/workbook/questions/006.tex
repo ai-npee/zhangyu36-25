@@ -1,0 +1,346 @@
+% source [136, 11]; original printed question 例6.1
+\ZYWorkbookQuestion{calc-006-ex-001}{例6.1}{proof}
+已知函数 $f(x)$ 在 $[a,b]$ 上具有二阶导数，$f(a)=f(b)=0$，证明：
+\begin{bookquestions}
+\item 存在 $\zeta\in(a,b)$，使得 $f(\zeta)+f'(\zeta)=0$；
+\item 当 $f'(a)f'(b)>0$ 时，存在 $\xi,\eta\in(a,b)$，使得
+\[
+f''(\xi)=0,\quad f''(\eta)+2f'(\eta)+f(\eta)=0.
+\]
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [138, 41]; original printed question 例6.2
+\ZYWorkbookQuestion{calc-006-ex-002}{例6.2}{proof}
+已知函数 $f(x)$ 和 $g(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $g'(x)\ne0$，证明：存在 $\xi\in(a,b)$，使得
+\[
+\frac{f(\xi)-f(a)}{g(b)-g(\xi)}=\frac{f'(\xi)}{g'(\xi)}.
+\]
+\ZYWorkbookEndQuestion
+
+% source [139, 15]; original printed question 例6.3
+\ZYWorkbookQuestion{calc-006-ex-003}{例6.3}{proof}
+设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且满足
+$f(1)=k\displaystyle\int_0^{\frac1k}xe^{1-x}f(x)\,\mathrm dx\ (k>1)$，证明至少存在一点 $\xi\in(0,1)$，使得 $f'(\xi)=(1-\xi^{-1})f(\xi)$。
+\ZYWorkbookEndQuestion
+
+% source [139, 59]; original printed question 例6.4
+\ZYWorkbookQuestion{calc-006-ex-004}{例6.4}{proof}
+设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(1)=0$，证明存在 $\xi\in(0,1)$，使得
+\[
+(\xi+1)f(\xi)+\xi f'(\xi)=0.
+\]
+\ZYWorkbookEndQuestion
+
+% source [140, 14]; original printed question 例6.5
+\ZYWorkbookQuestion{calc-006-ex-005}{例6.5}{proof}
+设正值函数 $f(x),g(x)$ 在 $[a,b]$ 上连续，证明存在 $\xi\in(a,b)$，使得
+\[
+\frac{f(\xi)}{g(\xi)}=\frac{\displaystyle\int_a^\xi f(x)\,\mathrm dx}{\displaystyle\int_\xi^b g(x)\,\mathrm dx}.
+\]
+\ZYWorkbookEndQuestion
+
+% source [140, 31]; original printed question 例6.6
+\ZYWorkbookQuestion{calc-006-ex-006}{例6.6}{proof}
+证明：若 $f(x)$ 连续且满足 $\displaystyle\int_0^{\frac\pi2}f(x)\cos x\,\mathrm dx=0$，则存在 $\xi\in\left(0,\dfrac\pi2\right)$，使得 $f(\xi)=0$。
+\ZYWorkbookEndQuestion
+
+% source [140, 43]; original printed question 例6.7
+\ZYWorkbookQuestion{calc-006-ex-007}{例6.7}{proof}
+设函数 $f(x)$ 在 $[0,\pi]$ 上连续，且 $\displaystyle\int_0^\pi f(x)\,\mathrm dx=0$，$\displaystyle\int_0^\pi f(x)\cos x\,\mathrm dx=0$。证明：在 $(0,\pi)$ 内至少
+
+                                  
+存在两个不同的点 $\xi_1,\xi_2$，使得 $f(\xi_1)=f(\xi_2)=0$。
+\ZYWorkbookEndQuestion
+
+% source [141, 44]; original printed question 例6.8
+\ZYWorkbookQuestion{calc-006-ex-008}{例6.8}{proof}
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上具有一阶导数，$\displaystyle\lim_{x\to\infty}\dfrac{f(x)}{|x|}=+\infty$。证明：对任意 $a$，存在 $\xi\in(-\infty,+\infty)$，使 $f'(\xi)=a$。
+\ZYWorkbookEndQuestion
+
+% source [141, 60]; original printed question 例6.9
+\ZYWorkbookQuestion{calc-006-ex-009}{例6.9}{proof}
+设函数 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=0$，且 $f(x)$ 在 $(0,1)$ 内取得最大值 $2$，在 $(0,1)$ 内取得最小值，证明：
+
+                                  
+\begin{bookquestions}
+\item 存在 $\xi\in(0,1)$，使得 $f'(\xi)>2$；
+\item 存在 $\eta\in(0,1)$，使得 $f''(\eta)<-4$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [142, 32]; original printed question 例6.10
+\ZYWorkbookQuestion{calc-006-ex-010}{例6.10}{long}
+设函数 $f(x)$ 在 $[a,b]$ 上一阶可导，在 $(a,b)$ 内二阶可导，且 $f(a)=f(b)=0$，$f'(a)f'(b)>0$，证明：
+\begin{bookquestions}
+\item 存在 $\xi\in(a,b)$，使得$f(\xi)=0$；
+\item 存在 $\eta\in(a,b)$，使得$f''(\eta)=f'(\eta)$；
+\item 存在 $\zeta\in(a,b)$，使得$f''(\zeta)=f(\zeta)$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [143, 6]; original printed question 例6.11
+\ZYWorkbookQuestion{calc-006-ex-011}{例6.11}{proof}
+设函数 $f(x)$ 二阶可导，若 $f''(\xi)>0$，证明存在 $a,b$ 满足 $a<\xi<b$，使得
+\[
+\frac{f(b)-f(a)}{b-a}=f'(\xi).
+\]
+\ZYWorkbookEndQuestion
+
+% source [143, 55]; original printed question 例6.12
+\ZYWorkbookQuestion{calc-006-ex-012}{例6.12}{proof}
+\begin{bookquestions}
+\item 设 $f(x)$ 在 $[a,b]$ 上可导，若 $f'_+(a)\ne f'_-(b)$，证明：对于任意的介于 $f'_+(a)$ 与 $f'_-(b)$ 之间的 $\mu$，存在 $\xi\in(a,b)$，使得 $f'(\xi)=\mu$；
+\item 若 $f(x)$ 在 $(-\infty,+\infty)$ 上具有二阶导数，证明：对任意的 $a<c<b$，都存在 $\xi\in(a,b)$，使得
+\[
+\frac{f(a)}{(a-b)(a-c)}+\frac{f(b)}{(b-a)(b-c)}+\frac{f(c)}{(c-a)(c-b)}=\frac12f^{\prime\prime}(\xi).
+\]
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [144, 41]; original printed question 例6.13
+\ZYWorkbookQuestion{calc-006-ex-013}{例6.13}{proof}
+设函数 $f(x)$ 在 $[0,1]$ 上可导，$f(0)=0$，$f(1)=1$，且 $f(x)\ne x$，证明：存在 $\xi\in(0,1)$，使 $f'(\xi)>1$。
+\ZYWorkbookEndQuestion
+
+% source [145, 7]; original printed question 例6.14
+\ZYWorkbookQuestion{calc-006-ex-014}{例6.14}{proof}
+已知函数 $f(x)$ 在 $[x_0,x_0+\delta)$ 上连续，在 $(x_0,x_0+\delta)$ 内可导，$\delta>0$，证明：若 $\displaystyle\lim_{x\to x_0^+}f'(x)=A$，则 $f'_+(x_0)=A$。
+\ZYWorkbookEndQuestion
+
+% source [146, 8]; original printed question 例6.15
+\ZYWorkbookQuestion{calc-006-ex-015}{例6.15}{proof}
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上连续，且 $f(x)=\int_0^x f(t)\,\mathrm dt$。证明：$f(x)=0$。
+\ZYWorkbookEndQuestion
+
+% source [146, 19]; original printed question 例6.16
+\ZYWorkbookQuestion{calc-006-ex-016}{例6.16}{proof}
+设函数 $f(x)$ 在区间 $[a,b]$ 上满足：对任意 $x,y\in[a,b]$，有
+\[
+|f(x)-f(y)|\le M|x-y|^\alpha,
+\]
+其中 $M>0$，$\alpha>1$ 是常数。证明：$f(x)$ 在 $[a,b]$ 上恒为常数。
+\ZYWorkbookEndQuestion
+
+% source [146, 36]; original printed question 例6.17
+\ZYWorkbookQuestion{calc-006-ex-017}{例6.17}{proof}
+设函数 $f(x)$ 在 $[0,+\infty)$ 上连续。对任意的 $a>0$，求证：
+\begin{bookquestions}
+ \item $\int_0^a\left[\int_0^x f(t)\,\mathrm dt\right]\mathrm dx=\int_0^a f(x)(a-x)\,\mathrm dx$；
+ \item $\int_0^a\left[\int_0^x f(x)f(y)\,\mathrm dy\right]\mathrm dx=\frac12\left[\int_0^a f(x)\,\mathrm dx\right]^2$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [147, 33]; original printed question 例6.18
+\ZYWorkbookQuestion{calc-006-ex-018}{例6.18}{proof}
+\begin{bookquestions}
+ \item 若函数 $f(x)$ 在 $(a,+\infty)$ 上可导，且 $\lim_{x\to+\infty}f'(x)=A$，求极限 $\lim_{x\to+\infty}\frac{f(x)}x$；
+ \item 若函数 $f(x)$ 在 $(a,+\infty)$ 上可导，且 $\lim_{x\to+\infty}f'(x)=+\infty$，证明 $\lim_{x\to+\infty}f(x)=+\infty$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [147, 52]; original printed question 例6.19
+\ZYWorkbookQuestion{calc-006-ex-019}{例6.19}{proof}
+已知函数 $f(x)$ 在 $(-\infty,0)$ 上可导，且 $\lim_{x\to-\infty}f'(x)=A>0$，证明 $\lim_{x\to-\infty}f(x)=-\infty$。
+\ZYWorkbookEndQuestion
+
+% source [148, 5]; original printed question 例6.20
+\ZYWorkbookQuestion{calc-006-ex-020}{例6.20}{proof}
+已知函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=f(1)=0$，证明：存在 $\xi\in(0,1)$，使得 $|f'(\xi)|\ge2M$，其中 $M=\max_{0\le x\le1}\{|f(x)|\}$。
+\ZYWorkbookEndQuestion
+
+% source [148, 24]; original printed question 例6.21
+\ZYWorkbookQuestion{calc-006-ex-021}{例6.21}{fill}
+已知 $\int_0^x f(t)\,\mathrm dt=xf(\theta x)$，$x>0$，$f(x)=e^x$，则 $\lim_{x\to0^+}\theta=\bookblank$。
+\ZYWorkbookEndQuestion
+
+% source [149, 17]; original printed question 例6.22
+\ZYWorkbookQuestion{calc-006-ex-022}{例6.22}{proof}
+设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(x)>0$，$a>0$，证明存在 $\xi\in(a,b)$，使得
+\[
+\frac{b^2-a^2}{\int_a^b f(x)\,\mathrm dx}=\frac{2\xi}{f(\xi)}.
+\]
+\ZYWorkbookEndQuestion
+
+% source [149, 47]; original printed question 例6.23
+\ZYWorkbookQuestion{calc-006-ex-023}{例6.23}{proof}
+设函数 $f(x)=\int_1^x e^{t^2}\,\mathrm dt$。证明：
+\begin{bookquestions}
+ \item 存在 $\xi\in(1,2)$，使得 $f(\xi)=(2-\xi)e^{\xi^2}$；
+ \item 存在 $\eta\in(1,2)$，使得 $f(2)=\ln2\cdot\eta e^{\eta^2}$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [151, 6]; original printed question 例6.24
+\ZYWorkbookQuestion{calc-006-ex-024}{例6.24}{calculation}
+求极限 $\lim_{x\to0}\frac{(1+x)^{\frac32}-(1-x)^{-\frac32}}{\tan x^2}$。
+\ZYWorkbookEndQuestion
+
+% source [151, 18]; original printed question 例6.25
+\ZYWorkbookQuestion{calc-006-ex-025}{例6.25}{fill}
+已知 $\lim_{x\to0}\frac{(1+x)^{-\frac13}-(ax+b)}{\sin^2x}=c\ne0$，则 $(a,b,c)=\bookblank$。
+\ZYWorkbookEndQuestion
+
+% source [152, 10]; original printed question 例6.26
+\ZYWorkbookQuestion{calc-006-ex-026}{例6.26}{fill}
+已知 $\lim_{x\to0}\frac{e^{\arctan x}-(ax^2+bx+c)}{x^2\ln(1+x)}=d\ne0$，则 $(a,b,c,d)=\bookblank$。
+\ZYWorkbookEndQuestion
+
+% source [154, 49]; original printed question 例6.27
+\ZYWorkbookQuestion{calc-006-ex-027}{例6.27}{proof}
+设函数 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=f(1)$，且 $|f''(x)|\le2$，证明：$|f'(x)|\le1$，$x\in[0,1]$。\par
+\ZYWorkbookEndQuestion
+
+% source [155, 8]; original printed question 例6.28
+\ZYWorkbookQuestion{calc-006-ex-028}{例6.28}{proof}
+设函数 $f(x)$ 在 $[a,b]$ 上有二阶导数，且 $f'(a)=f'(b)=0$。
+证明：存在一点 $\xi\in(a,b)$，使得 $|f''(\xi)|\ge\frac4{(b-a)^2}|f(b)-f(a)|$。
+\ZYWorkbookEndQuestion
+
+% source [155, 41]; original printed question 例6.29
+\ZYWorkbookQuestion{calc-006-ex-029}{例6.29}{proof}
+设函数 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内二阶可导，\kern-1.0pt且\kern-1.2pt
+$|f''(x)|\ge1$，\kern-1.0pt\allowbreak
+$f(a)=f(b)=0$。\par 
+证明：$\max_{a\le x\le b}\{|f(x)|\}\ge\frac18(b-a)^2$。
+\ZYWorkbookEndQuestion
+
+% source [156, 20]; original printed question 例6.30
+\ZYWorkbookQuestion{calc-006-ex-030}{例6.30}{proof}
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 内具有二阶导数，若对任意的 $x\in\mathbb R$，都有 $|f(x)|\le1$，$|f''(x)|\le1$，证明：$|f'(x)|\le\sqrt2$。
+\ZYWorkbookEndQuestion
+
+% source [156, 42]; original printed question 例6.31
+\ZYWorkbookQuestion{calc-006-ex-031}{例6.31}{proof}
+设函数 $f(x)$ 在 $[0,1]$ 上存在二阶导数，且对于任意 $x\in[0,1]$，$|f''(x)|\le1$。若 $f(x)$ 在区间 $(0,1)$ 内取到最大值。证明：$|f'(0)|+|f'(1)|\le1$。
+\ZYWorkbookEndQuestion
+
+% source [157, 15]; original printed question 例6.32
+\ZYWorkbookQuestion{calc-006-ex-032}{例6.32}{proof}
+设函数 $f(x)$ 在 $[0,+\infty)$ 内具有三阶导数。若 $\displaystyle\lim_{x\to+\infty}f(x)$ 存在，$\displaystyle\lim_{x\to+\infty}f'''(x)=0$，证明：
+\[
+\lim_{x\to+\infty}f'(x)=0,\qquad \lim_{x\to+\infty}f''(x)=0.
+\]
+\ZYWorkbookEndQuestion
+
+% source [157, 36]; original printed question 例6.33
+\ZYWorkbookQuestion{calc-006-ex-033}{例6.33}{proof}
+设函数 $f(x)$ 具有二阶连续导数，$f(\xi)=0$，$f'(\xi)\ne0$。若 $\{x_n\}$ 以 $\xi$ 为极限，以 $x_0$ 为首项且满足
+\[
+x_n=x_{n-1}-\frac{f(x_{n-1})}{f'(x_{n-1})},\quad n=1,2,3,\ldots,
+\]
+证明：$\displaystyle\left\{\frac{x_n-x_{n-1}}{(x_{n-1}-x_{n-2})^2}\right\}$ 收敛于 $-\dfrac{f''(\xi)}{2f'(\xi)}$。
+\ZYWorkbookEndQuestion
+
+% source [158, 13]; original printed question 例6.34
+\ZYWorkbookQuestion{calc-006-ex-034}{例6.34}{proof}
+设函数 $f(x)$ 在闭区间 $[1,3]$ 上具有三阶导数，且
+$\displaystyle\int_1^2 f(x)\,\mathrm dx=\int_1^2 f(x+1)\,\mathrm dx$，$f'(2)=0$。证明：存在 $\xi\in(1,3)$，使得 $f'''(\xi)=0$。
+\ZYWorkbookEndQuestion
+
+% source [160, 11]; original printed question 例6.35
+\ZYWorkbookQuestion{calc-006-ex-035}{例6.35}{proof}
+设函数 $f(x)$ 在区间 $[0,1]$ 上连续，且 $\displaystyle a=\int_0^1 f(x)\,\mathrm dx\ne0$。证明：在区间 $(0,1)$ 内至少存在不同的两点 $\xi_1,\xi_2$，使得
+\[
+\frac1{f(\xi_1)}+\frac1{f(\xi_2)}=\frac2a.
+\]
+\ZYWorkbookEndQuestion
+
+% source [160, 37]; original printed question 例6.36
+\ZYWorkbookQuestion{calc-006-ex-036}{例6.36}{proof}
+设函数 $f(x)$ 在 $[a,b]$ 上连续，对任意的 $x\in[a,b]$，总存在 $y\in[a,b]$，使得 $|f(y)|\le\dfrac12|f(x)|$。证明：至少存在一点 $\eta\in[a,b]$，使得 $f(\eta)=0$。
+\ZYWorkbookEndQuestion
+
+% source [161, 9]; original printed question 例6.37
+\ZYWorkbookQuestion{calc-006-ex-037}{例6.37}{fill}
+设 $f(x)$ 在 $[a,b]$ 上可导，且 $f(a)f(b)<0$，又当 $x\in(a,b)$ 时，有 $f'(x)>-f(x)$，则 $f(x)$ 在 $[a,b]$ 上的零点个数为\bookblank。
+\ZYWorkbookEndQuestion
+
+% source [161, 20]; original printed question 例6.38
+\ZYWorkbookQuestion{calc-006-ex-038}{例6.38}{proof}
+设 $f(x)=\left(1-\dfrac ax\right)^x$，其中 $x>a>0$。
+\begin{bookquestions}
+\item 求 $f(x)$ 的水平渐近线；
+\item 证明 $e^a f(x)<1$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [164, 41]; original printed question 例6.39
+\ZYWorkbookQuestion{calc-006-ex-039}{例6.39}{proof}
+证明：$\displaystyle\ln x-\frac{2(x-1)}{x+1}\le\frac{(x-1)^3}{4}$（$x\ge1$）。
+\ZYWorkbookEndQuestion
+
+% source [165, 13]; original printed question 例6.40
+\ZYWorkbookQuestion{calc-006-ex-040}{例6.40}{proof}
+已知函数 $f(x)$ 在区间 $[a,+\infty)$ 上具有二阶导数，$f(a)=0$，$f'(x)>0$，$f''(x)>0$。设 $b>a$，曲线 $y=f(x)$ 在点 $(b,f(b))$ 处的切线与 $x$ 轴的交点是 $(x_0,0)$。证明：$a<x_0<b$。
+\ZYWorkbookEndQuestion
+
+% source [165, 29]; original printed question 例6.41
+\ZYWorkbookQuestion{calc-006-ex-041}{例6.41}{proof}
+设 $x\in(0,1)$，证明下面不等式：
+\begin{bookquestions}
+\item\label{chsix_ex41_q1} $(1+x)\ln^2(1+x)<x^2$；
+\item $\dfrac1{\ln2}-1<\dfrac1{\ln(1+x)}-\dfrac1x<\dfrac12$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [168, 10]; original printed question 例6.42
+\ZYWorkbookQuestion{calc-006-ex-042}{例6.42}{calculation}
+若方程 $x^x(1-x)^{1-x}=k$ 在区间 $(0,1)$ 内有且仅有两个不同的实根，求 $k$ 的取值范围。
+\ZYWorkbookEndQuestion
+
+% source [168, 42]; original printed question 例6.43
+\ZYWorkbookQuestion{calc-006-ex-043}{例6.43}{calculation}
+求方程 $(x+2)e^{\frac1x}-k=0$ 不同实根的个数，其中 $k$ 为参数。
+\ZYWorkbookEndQuestion
+
+% source [169, 35]; original printed question 例6.44
+\ZYWorkbookQuestion{calc-006-ex-044}{例6.44}{proof}
+已知常数 $k\ge\ln2-1$。证明：$(x-1)(x-\ln^2x+2k\ln x-1)\ge0$。
+\ZYWorkbookEndQuestion
+
+% source [170, 22]; original printed question 例6.45
+\ZYWorkbookQuestion{calc-006-ex-045}{例6.45}{calculation}
+设函数 $y=y(x)$ 由参数方程
+$\begin{cases}
+x=\dfrac13 t^3+t+\dfrac13,\\[.3em]
+y=\dfrac13 t^3-t+\dfrac13
+\end{cases}$ 确定。
+\begin{bookquestions}
+\item 求 $y(x)$ 的极值；
+\item 若 $\begin{cases}u=x,\\v=y+k,\end{cases}$ 且 $v=v(u)$ 恰有一个零点，求常数 $k$ 的取值范围。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [172, 41]; original printed question 例6.46
+\ZYWorkbookQuestion{calc-006-ex-046}{例6.46}{proof}
+设函数 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=f(1)=0$，$\displaystyle\min_{x\in[0,1]}\{f(x)\}=-1$，证明：存在 $\xi\in(0,1)$，使 $f''(\xi)\ge8$。
+\ZYWorkbookEndQuestion
+
+% source [173, 38]; original printed question 例6.47
+\ZYWorkbookQuestion{calc-006-ex-047}{例6.47}{proof}
+设函数 $f(x)$ 在区间 $[-1,1]$ 上具有三阶连续导数，且 $f(-1)=0$，$f(1)=1$，$f'(0)=0$。证明：在区间 $(-1,1)$ 内至少存在一点 $\xi$，使 $f'''(\xi)=3$。
+\ZYWorkbookEndQuestion
+
+% source [174, 37]; original printed question 例6.48
+\ZYWorkbookQuestion{calc-006-ex-048}{例6.48}{proof}
+设函数 $f(x)$ 在区间 $[0,1]$ 上具有二阶连续导数，且 $f(0)=0$，$f(1)=1$，$\displaystyle\int_0^1f(x)\,\mathrm dx=\dfrac23$，证明：存在 $\xi\in(0,1)$，使得 $f''(\xi)=-2$。
+\ZYWorkbookEndQuestion
+
+% source [177, 20]; original printed question 例6.49
+\ZYWorkbookQuestion{calc-006-ex-049}{例6.49}{choice}
+设函数 $f(x)$ 可导，则任给 $a<b$，均有
+$\dfrac1{b-a}\displaystyle\int_a^b f(x)\,\mathrm dx=f\left(\dfrac{a+b}2\right)$
+是 $f(x)$ 为直线的（\qquad）。
+\bookchoices[mode=two,label=paren]
+  {充分不必要条件}{必要不充分条件}{充要条件}{既不充分也不必要条件}
+\ZYWorkbookEndQuestion
+
+% source [178, 64]; original printed question 例6.50
+\ZYWorkbookQuestion{calc-006-ex-050}{例6.50}{proof}
+设 $f(x)$ 在 $[-a,a]$ 上具有三阶连续导数，证明：存在 $\xi\in(-a,a)$，使
+\[
+ \frac{f'''(\xi)}3=\frac{f(a)-f(-a)}{a^3}-\frac{2f'(0)}{a^2}.
+\]
+\ZYWorkbookEndQuestion
+

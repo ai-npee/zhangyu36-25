@@ -1,0 +1,15 @@
+% Verified drawing only: no source-page, solution, bitmap or style dependencies.
+\begingroup
+%
+ \begin{tikzpicture}[x=8.9mm,y=8.9mm,>=Latex,font=\scriptsize,line width=.48bp]
+ \draw[->] (.12,-.12)--(-1.52,-.84) node[below] {$x$};
+ \draw[->] (-1.65,0)--(1.64,0) node[right] {$y$};
+ \draw[->] (0,-.16)--(0,2.32) node[above] {$z$};
+ \node[above right,inner sep=1pt] at (0,0) {$O$};
+ \draw (0,1.65) ellipse (1.07 and .23);
+ \draw (-1.07,0)--(-1.07,1.65) (1.07,0)--(1.07,1.65);
+ \draw (1.07,0) arc [start angle=0,end angle=-180,x radius=1.07,y radius=.24];
+ \draw[dash pattern=on 2pt off 1.65pt] (1.07,0) arc [start angle=0,end angle=180,x radius=1.07,y radius=.24];
+ \node[above right,inner sep=1pt] at (0,1.65) {$2$};
+ \end{tikzpicture}%
+\endgroup

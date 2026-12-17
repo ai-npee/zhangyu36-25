@@ -1,0 +1,43 @@
+% Original series cover and contents typesetting; only the validated stem stream below is read.
+\documentclass{qianghua-proof}
+\input{series-profile.tex}
+\SeriesSetCoreRoles
+\BookSetupHeadings{chapter_label=讲}
+\BookSetIntegralFont{LibertinusMath-Regular.otf}
+\BookSetHierarchyIndent{false}
+\BookSetupOpening{-18.5mm}{40.8mm}{7mm}
+\BookSetPartOrnaments{5.5mm}{10mm}{1.55mm}{20.5bp}
+\BookSetupPage{width=180mm,height=260mm,inner=15mm,outer=15mm,top=25mm,bottom=15mm}
+\SeriesPrintGeometry
+\usepackage{needspace,bookmark,array}
+\usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing,positioning,matrix,shapes.geometric,patterns}
+\usepackage{zy36-workbook}
+\hypersetup{hidelinks,pdftitle={张宇线性代数9讲 做题本}}
+\providecommand\LinearWorkbookSourceRoot{.}
+\providecommand\LinearWorkbookSharedRoot{../shared}
+\providecommand\LinearWorkbookLeafRoot{workbook}
+\providecommand\SeriesCoverDirectory{\LinearWorkbookSharedRoot/cover}
+\providecommand\SeriesCoverVolumeDir{\LinearWorkbookSourceRoot/series-cover}
+\providecommand\SeriesCoverArtworkDir{\LinearWorkbookSourceRoot/series-cover/assets}
+\input{\SeriesCoverDirectory/series-cover-core.tex}
+\input{frontmatter/reconstructed-2025/frontmatter-components.tex}
+\input{\LinearWorkbookLeafRoot/linear-stem-math.tex}
+\renewcommand\ZYWorkbookChapterHeading[1]{%
+ \clearpage\thispagestyle{plain}\markboth{#1}{#1}%
+ {\par\large\BookSectionHeadingFont\hyperlink{la-workbook-toc-page}{#1}\par}\vspace{.75\baselineskip}}
+\providecommand\BookFrontPublishedContents[3]{#3}
+\renewcommand\BookFrontPublishedContents[3]{%
+ \ifcsname r@zywb:#1\endcsname\ZYWorkbookTOCLink{#1}{#3}\else #3\fi}
+\newcommand\LinearWorkbookChapterRow[3]{%
+  \FMTOCRow{#1}{#2}{#3}{\ifcsname r@zywb:#1\endcsname\pageref*{zywb:#1}\else\textemdash\fi}}
+\input{\LinearWorkbookLeafRoot/workbook-visual.tex}
+\begin{document}
+\pagenumbering{Roman}\hypersetup{pageanchor=false}
+\SeriesCoverRender{linear}{\pdfbookmark[0]{封面}{linear-question-workbook-cover}}
+\newgeometry{inner=17.5mm,outer=17.5mm,top=25mm,bottom=19mm}
+\input{\LinearWorkbookLeafRoot/contents.tex}
+\newgeometry{inner=15mm,outer=15mm,top=25mm,bottom=15mm,headheight=13mm,headsep=8mm,footskip=11mm}
+\clearpage\hypersetup{pageanchor=true}
+\pagenumbering{arabic}\pagestyle{plain}\raggedbottom
+\input{\LinearWorkbookLeafRoot/question-leaves.tex}
+\end{document}

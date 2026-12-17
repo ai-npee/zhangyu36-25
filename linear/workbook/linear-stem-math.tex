@@ -1,0 +1,147 @@
+% Narrow workbook-only bridges, no teaching examples or solutions.
+\ifcsname c@laSmall\endcsname\else\newcounter{laSmall}\fi
+\ifcsname c@laCircle\endcsname\else\newcounter{laCircle}\fi
+\ifcsname c@laItemKey\endcsname\else\newcounter{laItemKey}\fi
+\newcommand\LinearWBMeasure[2][]{#2}
+\NewDocumentCommand\LArow{O{0}+m}{#2\par}
+\NewDocumentCommand\LAeq{O{0}m}{\[#2\]}
+\newcommand\LATEq[1]{\[#1\]}
+\newcommand\LATPart[2]{\par\noindent\phantomsection\label{#1}#2\enspace}
+\newcommand\LATPa[1]{\par\noindent#1\par}
+\newcommand\LATPick{\bookchoiceblank}
+\newcommand\LAAppBlank{\bookblank[2.7em]}
+\newcommand\LATFill{\bookblank[3.0em]}
+\newcommand\LATOnlyOne{\textbf{（仅数学一）}\enspace}
+\newcommand\LATRectOpts[1]{\par\medskip#1\par}
+\newcommand\LATChoice[1]{（#1）}
+\newcommand\LATFour[4]{\bookchoices[mode=four,label=cnparen]{#1}{#2}{#3}{#4}}
+\newcommand\LATTwo[4]{\bookchoices[mode=two,label=cnparen]{#1}{#2}{#3}{#4}}
+\newcommand\LATVert[4]{\bookchoices[mode=vertical,label=cnparen]{#1}{#2}{#3}{#4}}
+\newcommand\LATM[1]{\symbfit{#1}}
+\newcommand\LATUpper[1]{\symbf{#1}}
+\newcommand\LATt{^{\mathrm T}}
+\newcommand\LATRank{\operatorname{r}}
+\newcommand\LATSpan{\operatorname{span}}
+\newcommand\LATMat[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand\LATDet[1]{\begin{vmatrix}#1\end{vmatrix}}
+\newcommand\LATC[1]{\bookcircled{#1}}
+\newcommand\LAupperpow{\LAPowTri}
+\newcommand\LAdigit[1]{\bookcircled{\number\numexpr #1\relax}}
+\newcommand\LAcircref[1]{\ifcsname r@#1\endcsname\hyperref[#1]{\LAdigit{\getrefnumber{#1}}}\else\textbf{?}\fi}
+\newcommand\LAfiftyIndented[1]{\par\noindent#1\par}
+\RenewDocumentCommand{\bookcrossref}{m m}{\ifcsname r@#1\endcsname\hyperref[#1]{#2}\else #2\fi}
+\newcommand\LinearGivenPlane{\begin{tikzpicture}[x=.24mm,y=.24mm,baseline=(current bounding box.center),line width=.41bp,line join=round,line cap=round]
+\draw (9,58)--(39,69) (68,62)--(92,56)--(65,44)--(9,58);
+\draw (4,29)--(36,40) (68,32)--(92,27)--(64,15)--(4,29);
+\draw (36,1)--(36,73)--(66,84)--(66,62);
+\draw (36,1)--(66,13)--(66,15);
+\draw (66,44)--(66,32);
+\draw[dash pattern=on 2.1bp off 1.7bp] (39,69)--(68,62) (36,40)--(68,32) (66,62)--(66,44) (66,32)--(66,15);
+\end{tikzpicture}}
+\providecommand\LAA{\LAma A}%    pages/figures/laformulas.tex
+\providecommand\LAAppAx{\LAA\LAma x}%    pages/figures/laappendixopening.tex
+\providecommand\LAAppB{\LAma b}%    pages/figures/laappendixopening.tex
+\providecommand\LAAppBx{\LAB\LAma x}%    pages/figures/laappendixopening.tex
+\providecommand\LAB{\LAma B}%    pages/figures/laformulas.tex
+\providecommand\LAC{\LAma C}%    pages/figures/laformulas.tex
+\providecommand\LAE{\LAma E}%    pages/figures/laformulas.tex
+\providecommand\LAMxy[2]{\LAcol{#1\\#2}}%    pages/figures/matrixdetail.tex
+\providecommand\LAO{\LAma O}%    pages/figures/laformulas.tex
+\providecommand\LAP{\LAma P}%    pages/figures/matrixmath.tex
+\providecommand\LAPowRank{\LAcol{2&6&-4\\-1&-3&2\\3&9&-6}}%    pages/figures/powerforms.tex
+\providecommand\LAPowTri[2]{\LAcol{1&#1&#2\\0&1&#1\\0&0&1}}%    pages/figures/powerforms.tex
+\providecommand\LAR[1]{r\!\left(#1\right)}%    pages/figures/rankforms.tex
+\providecommand\LARotF{\LAcol{\dfrac12&-\dfrac{\sqrt3}2\\[4bp]\dfrac{\sqrt3}2&\dfrac12}}%    pages/figures/matrixproof.tex
+\providecommand\LASolvA{\LAcol{1&2&a\\1&3&0\\2&7&-a}}%    pages/figures/matrixsolve.tex
+\providecommand\LASolvB{\LAcol{1&a&2\\0&1&1\\-1&1&1}}%    pages/figures/matrixsolve.tex
+\providecommand\LASolvEx{\LAcol{0&1&2\\0&0&3\\0&0&0}}%    pages/figures/matrixsolve.tex
+\providecommand\LASolvJ{\LAcol{0&1&0\\0&0&1\\0&0&0}}%    pages/figures/matrixsolve.tex
+\providecommand\LAT{^{\mathrm T}}%    pages/figures/laformulas.tex
+\providecommand\LAX{\LAma X}%    pages/figures/matrixmath.tex
+\providecommand\LAZ{\symbf{0}}%    pages/figures/laformulas.tex
+\providecommand\LAal{\LAma\alpha}%    pages/figures/laformulas.tex
+\providecommand\LAbe{\LAma\beta}%    pages/figures/laformulas.tex
+\providecommand\LAcarry{\LAcol{1&1&1\\0&1&1\\0&0&1}}%    pages/figures/matrixproof.tex
+\providecommand\LAcircle[1]{\LAstep{laCircle}{#1}\LAdigit{\value{laCircle}}}%    linear-map-semantics.tex
+\providecommand\LAcofdiag{A_{11}+A_{22}+A_{33}}%    pages/figures/cofmath.tex
+\providecommand\LAcofdiff[3]{\begin{vmatrix}a_{11}-a_{12}&a_{12}-a_{13}&#1\\
+a_{21}-a_{22}&a_{22}-a_{23}&#2\\a_{31}-a_{32}&a_{32}-a_{33}&#3\end{vmatrix}}%    pages/figures/cofmath.tex
+\providecommand\LAcofn[1]{\begin{vmatrix}a_{11}#1&a_{12}#1&\cdots&a_{1n}#1\\
+a_{21}#1&a_{22}#1&\cdots&a_{2n}#1\\\vdots&\vdots&&\vdots\\
+a_{n1}#1&a_{n2}#1&\cdots&a_{nn}#1\end{vmatrix}}%    pages/figures/cofmath.tex
+\providecommand\LAcofones{\LAcofdiff111}%    pages/figures/cofmath.tex
+\providecommand\LAcofsum[1]{\sum_{i=1}^{#1}\sum_{j=1}^{#1}A_{ij}}%    pages/figures/cofmath.tex
+\providecommand\LAcofthree[1]{\begin{vmatrix}a_{11}#1&a_{12}#1&a_{13}#1\\
+a_{21}#1&a_{22}#1&a_{23}#1\\a_{31}#1&a_{32}#1&a_{33}#1\end{vmatrix}}%    pages/figures/cofmath.tex
+\providecommand\LAcol[1]{\begin{bmatrix}#1\end{bmatrix}}%    pages/figures/laformulas.tex
+\providecommand\LAcompact[1]{{\setlength{\arraycolsep}{2.1bp}#1}}%    pages/figures/laformulas.tex
+\providecommand\LAcycle{\setcounter{laCircle}{0}}%    linear-map-semantics.tex
+\providecommand\LAfiftyAdjA{\LAcol{0&0&0\\0&1&a\\0&0&1}}%    pages/figures/matrixfollow.tex
+\providecommand\LAfiftyFactorA{\LAcol{1&1&1&1\\1&1&1&1\\2&1&0&-1\\-1&0&1&2}}%    pages/figures/matrixfollow.tex
+\providecommand\LAfiftyFactorB{\LAcol{1&1\\1&1\\0&1\\1&0}}%    pages/figures/matrixfollow.tex
+\providecommand\LAfiftyQ{\LAma Q}%    pages/figures/matrixfollow.tex
+\providecommand\LAfiftyStd{\LAm{\LAE_r}\LAO\LAO\LAO}%    pages/figures/matrixfollow.tex
+\providecommand\LAfracGrid{2&1&1&1&1\\[5bp]1&\frac32&1&1&1\\[5bp]1&1&\frac43&1&1\\[5bp]1&1&1&\frac54&1\\[5bp]1&1&1&1&\frac65}%    pages/figures/laformulas.tex
+\providecommand\LAhollow{\begin{vmatrix}0&1&\cdots&1\\1&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&1\\1&\cdots&1&0\end{vmatrix}_n}%    pages/figures/laformulas.tex
+\providecommand\LAhollowmat{\LAcol{0&1&\cdots&1\\1&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&1\\1&\cdots&1&0}_n}%    pages/figures/matrixproof.tex
+\providecommand\LAm[4]{\begin{bmatrix}#1&#2\\#3&#4\end{bmatrix}}%    pages/figures/laformulas.tex
+\providecommand\LAma[1]{\bookvector{#1}}%    pages/figures/laformulas.tex
+\providecommand\LAparen[1]{\LAstep{laSmall}{#1}（\arabic{laSmall}）}%    linear-map-semantics.tex
+\providecommand\LAprojThird{\LAcol{\dfrac23&-\dfrac13&-\dfrac13\\[8bp]-\dfrac13&\dfrac23&-\dfrac13\\[8bp]-\dfrac13&-\dfrac13&\dfrac23}}%    pages/figures/powerforms.tex
+\providecommand\LArankB{\LAcol{1&3&a\\-1&-2&1\\2&6&-1}}%    pages/figures/ranktail.tex
+\providecommand\LArankFst{\LAm{\LAO}{\LAA}{\LAB\LAC}{\LAE}}%    pages/figures/ranktail.tex
+\providecommand\LArankSnd{\LAm{\LAA\LAB}{\LAC}{\LAO}{\LAE}}%    pages/figures/ranktail.tex
+\providecommand\LArankTrd{\LAm{\LAE}{\LAA\LAB}{\LAA\LAB}{\LAO}}%    pages/figures/ranktail.tex
+\providecommand\LAstep[2]{\leavevmode \stepcounter{laItemKey}\refstepcounter{#1}\label{#2}}%    linear-map-semantics.tex
+\providecommand\LAtriLong{\begin{vmatrix}a^2+ab&a^2b&0&\cdots&0&0\\1&a+b&ab&\cdots&0&0\\0&1&a+b&\cdots&0&0\\\vdots&\vdots&\vdots&&\vdots&\vdots\\0&0&0&\cdots&a+b&ab\\0&0&0&\cdots&1&a+b\end{vmatrix}_n}%    pages/figures/laformulas.tex
+\providecommand\LAtriPair{\begin{vmatrix}\alpha+\beta&\alpha\beta&&\\1&\ddots&\ddots&\\&\ddots&\ddots&\alpha\beta\\&&1&\alpha+\beta\end{vmatrix}_n}%    pages/figures/laformulas.tex
+\providecommand\LAxsumfour{\LAcol{0&x_1+x_2&x_1+x_3&x_1+x_4\\
+x_2+x_1&0&x_2+x_3&x_2+x_4\\x_3+x_1&x_3+x_2&0&x_3+x_4\\
+x_4+x_1&x_4+x_2&x_4+x_3&0}}%    pages/figures/matrixproof.tex
+\providecommand\LETG{[\,\LETg\,]}%    pages/figures/eigentail.tex
+\providecommand\LETGr{[\,\LETga_3,\,\LETga_2,\,\LETga_1\,]}%    pages/figures/eigentail.tex
+\providecommand\LETg{\LETga_1,\,\LETga_2,\,\LETga_3}%    pages/figures/eigentail.tex
+\providecommand\LETga{\LAma\gamma}%    pages/figures/eigentail.tex
+\providecommand\LETth[3]{\begin{bmatrix}#1\\#2\\#3\end{bmatrix}}%    pages/figures/eigentail.tex
+\providecommand\LETv[2]{\LAcol{#1\\#2}}%    pages/figures/eigentail.tex
+\providecommand\LEp{\LAma P}%    pages/figures/eigenforms.tex
+\providecommand\LEs{\sum_{i=1}^nA_{ii}}%    pages/figures/eigenforms.tex
+\providecommand\LEz{\LAA^*}%    pages/figures/eigenforms.tex
+\providecommand\LQL{\LAma\Lambda}%    pages/figures/quadraticforms.tex
+\providecommand\LQQ{\LAma Q}%    pages/figures/quadraticforms.tex
+\providecommand\LQTab{\LAal\LAT\LAA\LAbe}%    pages/figures/quadtail.tex
+\providecommand\LQTax{\LAal\LAT\LAA\LAal}%    pages/figures/quadtail.tex
+\providecommand\LQTbx{\LAbe\LAT\LAA\LAbe}%    pages/figures/quadtail.tex
+\providecommand\LQTsum{\sum_{i=1}^n}%    pages/figures/quadtail.tex
+\providecommand\LQTxy{\LQf+\LQy\LAT\LAA^{-1}\LQy\ge2\LQx\LAT\LQy}%    pages/figures/quadtail.tex
+\providecommand\LQeta{\LAma\eta}%    pages/figures/quadraticforms.tex
+\providecommand\LQf{\LQx\LAT\LAA\LQx}%    pages/figures/quadraticforms.tex
+\providecommand\LQfun{f(x_1,\,x_2,\,\cdots,\,x_n)}%    pages/figures/quadraticforms.tex
+\providecommand\LQsum{\sum_{i=1}^n\sum_{j=1}^n}%    pages/figures/quadraticforms.tex
+\providecommand\LQthree{f(x_1,\,x_2,\,x_3)}%    pages/figures/quadraticforms.tex
+\providecommand\LQx{\LAma x}%    pages/figures/quadraticforms.tex
+\providecommand\LQxi{\LAma\xi}%    pages/figures/quadraticforms.tex
+\providecommand\LQxr{[\,x_1,\,x_2,\,\cdots,\,x_n\,]}%    pages/figures/quadraticforms.tex
+\providecommand\LQy{\LAma y}%    pages/figures/quadraticforms.tex
+\providecommand\LSBAj{\LAA\LSx=\LAbe}%    pages/figures/systembody.tex
+\providecommand\LSBC{\LAma C}%    pages/figures/similarbody.tex
+\providecommand\LSBDiii[3]{\begin{bmatrix}#1&&\\&#2&\\&&#3\end{bmatrix}}%    pages/figures/similarbody.tex
+\providecommand\LSBMat{\LAcol{2&1&-1\\1&-1&1\\4&5&-5}}%    pages/figures/systembody.tex
+\providecommand\LSBX{\LAma x}%    pages/figures/similarbody.tex
+\providecommand\LSb{\LAma b}%    pages/figures/systemmath.tex
+\providecommand\LSfull{\LAA\LSx=\LSb}%    pages/figures/systemmath.tex
+\providecommand\LSimA{\LAA\sim\LSimL}%    pages/figures/similarforms.tex
+\providecommand\LSimD{\begin{bmatrix}\lambda_1&&&\\&\lambda_2&&\\&&\ddots&\\&&&\lambda_n\end{bmatrix}}%    pages/figures/similarforms.tex
+\providecommand\LSimL{\LAma\Lambda}%    pages/figures/similarforms.tex
+\providecommand\LSimP{\LAma P}%    pages/figures/similarforms.tex
+\providecommand\LSx{\LAma x}%    pages/figures/systemmath.tex
+\providecommand\LVEc[3]{[\,#1,\,#2,\,#3\,]\LAT}%    pages/figures/vectorend.tex
+\providecommand\LVEu{\LAma\xi}%    pages/figures/vectorend.tex
+\providecommand\LVcol[3]{\LAcol{#1\\#2\\#3}}%    pages/figures/vectorforms.tex
+\providecommand\LVfour{\LVthree,\,\LAal_4}%    pages/figures/vectorforms.tex
+\providecommand\LVthree{\LAal_1,\,\LAal_2,\,\LAal_3}%    pages/figures/vectorforms.tex
+\providecommand\LVvfour{\LVcol{-2}2{-3}}%    pages/figures/vectorforms.tex
+\providecommand\LVvone{\LVcol110}%    pages/figures/vectorforms.tex
+\providecommand\LVvthree{\LVcol13{-1}}%    pages/figures/vectorforms.tex
+\providecommand\LVvtwo{\LVcol532}%    pages/figures/vectorforms.tex
+\providecommand\LVx{\LAma x}%    pages/figures/vectorforms.tex

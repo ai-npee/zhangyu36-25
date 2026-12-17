@@ -1,0 +1,76 @@
+% Probability question-only author leaf for 第2讲 一维随机变量及其分布.
+\ZYWorkbookChapter{problectureB}{第2讲 一维随机变量及其分布}
+% Original printed folios 25–26; source pages/pages-025.tex.
+\ZYWorkbookQuestion{probexBAA}{例2.1}{choice}%
+设连续型随机变量$X_1$，$X_2$的概率密度分别为$f_1(x)$，$f_2(x)$，其分布函数分别为$F_1(x)$，$F_2(x)$，记$g_1(x)=f_1(x)F_2(x)+f_2(x)F_1(x)$，$g_2(x)=f_1(x)F_1(x)+f_2(x)F_2(x)$，$g_3(x)=\dfrac12[f_1(x)+f_2(x)]$，$g_4(x)=\sqrt{f_1(x)f_2(x)}$，则$g_1(x)$，$g_2(x)$，$g_3(x)$，$g_4(x)$这$4$个函数中一定能作为概率密度的共有（\quad\quad）．
+\bookchoices[mode=four,label=cnparen]{$1$个}{$2$个}{$3$个}{$4$个}
+\ZYWorkbookEndQuestion
+
+% Original printed folios 27–27; source pages/pages-027.tex.
+\ZYWorkbookQuestion{probexBAB}{例2.2}{fill}%
+如果某篮球运动员每次投篮投中的概率是$0.8$，每次投篮的结果相互独立，则该运动员在$10$次投篮中，最有可能投中的次数为\bookblank[4em]．
+\ZYWorkbookEndQuestion
+
+% Original printed folios 27–27; source pages/pages-027.tex.
+\ZYWorkbookQuestion{pbBLead}{引例}{choice}%
+随机试验$E$有三种两两不相容的结果$A_1,A_2,A_3$，且每次试验三种结果发生的概率分别为$\dfrac12$，$\dfrac13$，$\dfrac16$．将试验$E$独立重复做$2$次，$X$表示$2$次试验中结果$A_1$发生的次数，$Y$表示$2$次试验中结果$A_2$发生的次数，则$X$与$Y$的相关系数为（\quad\quad）．
+\bookchoices[mode=four,label=cnparen]{$-\dfrac12$}{$-\dfrac{\sqrt2}2$}{$\dfrac12$}{$\dfrac{\sqrt2}2$}
+\ZYWorkbookEndQuestion
+
+% Original printed folios 29–29; source pages/pages-029.tex.
+\ZYWorkbookQuestion{probexBAC}{例2.3}{fill}%
+随机试验$E$有四种两两不相容的结果$A_1$，$A_2$，$A_3$，$A_4$，且四种结果发生具有等可能性，将试验$E$独立重复做$3$次，$X$表示$3$次试验中结果$A_2$发生的次数，$Y$表示$3$次试验中结果$A_3$发生的次数，$Z$表示$3$次试验中结果$A_4$发生的次数，则$X+Y$与$Z$的协方差为\bookblank[4em]．
+\ZYWorkbookEndQuestion
+
+% Original printed folios 30–30; source pages/pages-030.tex.
+\ZYWorkbookQuestion{probexBAD}{例2.4}{choice}%
+一本$500$页的书，共有$100$个错字，每个错字等可能出现在每页，按照泊松定理，在给定的一页上至少有$2$个错字的概率为（\quad\quad）．
+\bookchoices[mode=four,label=cnparen]{$1-\mathrm e^{-\frac25}$}{$1-\mathrm e^{-\frac15}$}{$1-\dfrac56\mathrm e^{-\frac15}$}{$1-\dfrac65\mathrm e^{-\frac15}$}
+\ZYWorkbookEndQuestion
+
+% Original printed folios 31–31; source pages/pages-031.tex.
+\ZYWorkbookQuestion{probexBAE}{例2.5}{calculation}%
+设随机变量$X$的概率分布为$P\{X=1\}=P\{X=2\}=\dfrac12$．在给定$X=i$的条件下，随机变量$Y$服从均匀分布$U(0,i)(i=1,2)$．求$Y$的分布函数$F_Y(y)$和概率密度$f_Y(y)$．
+\ZYWorkbookEndQuestion
+
+% Original printed folios 34–34; source pages/pages-034.tex.
+\ZYWorkbookQuestion{probexBAF}{例2.6}{calculation}%
+设某大型设备在任何长度为$t$的时间内发生故障的次数$N(t)$服从参数为$\lambda t$的泊松分布．
+
+\pbQuestion{pbBFqA}求相继出现两次故障之间的时间间隔$T$的概率分布；
+\pbQuestion{pbBFqB}求设备已经无故障工作$8\ \mathrm h$的情况下，再无故障工作$16\ \mathrm h$以上的概率．
+\ZYWorkbookEndQuestion
+
+% Original printed folios 34–34; source pages/pages-034.tex.
+\ZYWorkbookQuestion{probexBAG}{例2.7}{calculation}%
+设某种元件的使用寿命$T$的分布函数为
+
+\pbeq{F(t)=\pbBCase{1-\mathrm e^{-\left(\frac t\theta\right)^m},&t\geqslant0,\\[4bp]0,&\text{其他},}}
+\noindent 其中$\theta$，$m$为参数且大于零．\pbQitem{pbBGqA}求$P\{T>t\}$与$P\{T>s+t\mid T>s\}$，其中$s>0$，$t>0$；\pbQitem{pbBGqB}当$m=\dfrac13$时，求$ET$．
+\ZYWorkbookEndQuestion
+
+% Original printed folios 37–38; source pages/pages-037.tex.
+\ZYWorkbookQuestion{probexBAH}{例2.8}{choice}%
+设$X_1$，$X_2$，$X_3$是随机变量，且
+\pbeq{X_1\sim N(0,1),X_2\sim N(0,2^2),X_3\sim N(5,3^2)\ ,}
+\pbeq{p_i=P\{-2\leqslant X_i\leqslant2\}(i=1,2,3),}
+\noindent 则\bookchoiceblank[2em]．
+\bookchoices[mode=four,label=cnparen]{$p_1>p_2>p_3$}{$p_2>p_1>p_3$}{$p_3>p_1>p_2$}{$p_1>p_3>p_2$}
+\ZYWorkbookEndQuestion
+
+% Original printed folios 38–38; source pages/pages-038.tex.
+\ZYWorkbookQuestion{probexBAI}{例2.9}{choice}%
+已知$X$的概率密度为$f(x)=\dfrac1{2\sqrt\pi}\mathrm e^{-\left(\frac{x+1}2\right)^2}$，且$aX+b\sim N(0,1)(a>0)$，则$(a,b)={}$\bookchoiceblank[2em]．
+\par
+\bookchoices[mode=four,label=cnparen]{$\left(\dfrac{\sqrt2}2,\dfrac{\sqrt2}2\right)$}{$\left(\dfrac{\sqrt2}2,-\dfrac{\sqrt2}2\right)$}{$\left(\dfrac{\sqrt3}2,-\dfrac{\sqrt3}2\right)$}{$\left(\dfrac{\sqrt3}2,\dfrac{\sqrt3}2\right)$}
+\ZYWorkbookEndQuestion
+
+% Original printed folios 38–39; source pages/pages-038.tex.
+\ZYWorkbookQuestion{probexBAJ}{例2.10}{choice}%
+设随机变量$X$的分布函数
+
+\pbeq{F(x)=\pbBCase{0,&x<0,\\[3bp]\dfrac12,&0\leqslant x<1,\\[3bp]1-\mathrm e^{-x},&x\geqslant1,}}
+\noindent 记$p_1=P\{0\leqslant X\leqslant1\}$，\ $p_2=P\{0<X<1\}$，则$p_1$，$p_2$分别为\bookchoiceblank[2em]．
+\bookchoices[mode=four,label=cnparen]{$1-\mathrm e^{-1},\quad0$}{$1-\mathrm e^{-2},\quad1-\mathrm e^{-1}$}{$1-\mathrm e^{-3},\quad1-\mathrm e^{-2}$}{$1-\mathrm e^{-4},\quad1-\mathrm e^{-3}$}
+\ZYWorkbookEndQuestion
+

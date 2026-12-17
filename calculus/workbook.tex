@@ -1,0 +1,123 @@
+% The existing calculus class, exact cover and original TOC renderer are reused.
+% XeLaTeX cwd is LaTeX源码/calculus/layout. Add candidate run and shared dirs to TEXINPUTS.
+\documentclass{qianghua-proof}
+\usepackage{zy36-workbook}
+\input{project-settings.tex}
+\BookSetIntegralFont{LibertinusMath-Regular.otf}
+\BookSetupOpening{-18.5mm}{40.8mm}{7mm}
+\BookSetPartOrnaments{5.5mm}{10mm}{1.55mm}{20.5bp}
+\input{frontmatter/reconstructed-2025/frontmatter-components.tex}
+\input{../frontmatter/reconstructed-2025/front-015-contents.tex}
+\input{content/appendix-exercises.tex}
+\input{../content/appendix-551-560-shared.tex}
+% Local semantic expressions only; no lecture source is expanded.
+\renewcommand{\bookproseparagraph}{\par\noindent\hspace*{2em}\ignorespaces}
+\providecommand\bookneedspace[1]{\Needspace{#1}}
+\newcommand\MultiThirteenDLim[2]{\lim_{\substack{x\to #1\\y\to #2}}}
+\newcommand\MultiThirteenLimX{\lim_{x\to x_0}}
+\newcommand\MultiThirteenLimY{\lim_{y\to y_0}}
+\newcommand\MultiThirteenPart[2]{\frac{\partial #1}{\partial #2}}
+\newcommand\MultiThirteenDD[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand\MultiPrepV[1]{\bookvector{#1}}
+\newcommand\MultiPrepPD[2]{\frac{\partial #1}{\partial #2}}
+\newcommand\MultiPrepGrad{\operatorname{\mathbf{grad}}}
+\NewDocumentCommand\MultiPrepChoices{O{29bp}mmm m}{\bookchoices[mode=vertical,label=paren]{#2}{#3}{#4}{#5}}
+\newcommand\SeqConditionChoices{\bookchoices[mode=two,label=paren]{充分不必要条件}{必要不充分条件}{充分必要条件}{既不充分也不必要条件}}
+\newcommand\SeriesSliceSum{\displaystyle\sum_{n=1}^{\infty}}
+\newcommand\SeriesSliceSumTwo{\displaystyle\sum_{n=2}^{\infty}}
+\newcommand\SeriesSliceSumZero{\displaystyle\sum_{n=0}^{\infty}}
+\newcommand\SurfaceEighteenI[1]{\iint_{#1}}
+\newcommand\SurfaceEighteenClosed{\oiint_\Sigma}
+\newcommand\SurfaceEighteenDS{\,\mathrm dS}
+\newcommand\SurfaceEighteenDSmall{\,\mathrm ds}
+\newcommand\SurfaceEighteenDx{\,\mathrm dx}
+\newcommand\SurfaceEighteenDy{\,\mathrm dy}
+\newcommand\SurfaceEighteenDz{\,\mathrm dz}
+\pdfstringdefDisableCommands{\def\quad{\space}}
+\newcommand\SeriesCoverDirectory{../../shared/cover}
+\newcommand\SeriesCoverVolumeDir{../series-cover}
+\newcommand\SeriesCoverArtworkDir{../series-cover/assets}
+\input{\SeriesCoverDirectory/series-cover-core.tex}
+% Keep all original physical line measures including the hbox and dot leaders.
+% The running folio is fetched from the workbook's independently generated AUX.
+\RenewDocumentCommand\FMTOCRow{m m m m}{%
+  \noindent\IfRefUndefinedExpandable{zywb:calc-#1}{%
+      \hbox to .99\linewidth{\makebox[1.62cm][l]{{\BookSectionHeadingFont #2}}%
+      {\zhangyuHei\mdseries #3}\kern .25em\dotfill\kern .25em\textemdash}%
+  }{\ZYWorkbookTOCLink{calc-#1}{%
+      \hbox to .99\linewidth{\makebox[1.62cm][l]{{\BookSectionHeadingFont #2}}%
+      {\zhangyuHei\mdseries #3}\kern .25em\dotfill\kern .25em\pageref*{zywb:calc-#1}}}}%
+  \par\addvspace{5.0mm}}
+
+\input{series-numbered-chapter-clouds.tex}
+\usepackage{bookink}
+\renewcommand\BookInkDirectory{../ink/}
+\input{bookink-adapters.tex}
+\input{gaoshu-native-series-title-renderer.tex}
+\makeatletter
+\def\CalcWorkbookDropPrefix#1\quad#2\@nil{#2}
+\newcommand\CalcWorkbookSeventeenTitle{%
+ \vbox{\baselineskip=46bp\relax
+   \hbox{多元函数积分学的预备知识}%
+   \hbox{\hskip3mm（仅数学一）}}}
+\newcommand\CalcWorkbookNativeChapter[1]{%
+  \stepcounter{chapter}%
+  \begingroup
+    \ifnum\value{chapter}=2\relax
+      % Author opening override from printed page 66, visual parameters only.
+      \BookSetupOpening{-11.8mm}{47.3mm}{6mm}%
+      \renewcommand{\BookChapterNumberFont}{\qianghuaFolioFont\itshape}%
+    \fi
+    \ifnum\value{chapter}=8\relax
+      % Author's EightChapterHeading visual font override, no lecture input.
+      \renewcommand{\qianghua@chapterfont}{\fontsize{32bp}{42bp}\selectfont\zhangyuBrush}%
+    \fi
+    \ifnum\value{chapter}=17\relax
+      \BookChapterHeading{第\,{\BookChapterNumberFont\arabic{chapter}}\,\BookChapterLabel}{\CalcWorkbookSeventeenTitle}%
+    \else
+      \BookChapterHeading{第\,{\BookChapterNumberFont\arabic{chapter}}\,\BookChapterLabel}{\CalcWorkbookDropPrefix#1\@nil}%
+    \fi
+  \endgroup}
+\makeatother
+\ZYWorkbookAnchorChapterBeforeHeading
+\renewcommand\ZYWorkbookChapterTop[1]{\clearpage\thispagestyle{plain}}
+\ExplSyntaxOn
+\RenewDocumentCommand \ZYWorkbookChapterHeading {m}
+  {
+    \str_case_e:nnF {\ZYWorkbookCurrentChapter}
+      {
+        {calc-app}{\noindent{\large\BookSectionHeadingFont\hyperlink{zywb-calc-toc}{#1}}\par\medskip}
+        {calc-pref}{\noindent{\large\BookSectionHeadingFont\hyperlink{zywb-calc-toc}{#1}}\par\medskip}
+      }
+      {\CalcWorkbookNativeChapter{#1}}
+  }
+\RenewDocumentCommand \ZYWorkbookQuestionLabel {m}
+  {\ZYWorkbookOriginalExampleLabel{#1}}
+\ExplSyntaxOff
+
+
+\usetikzlibrary{arrows.meta,calc}
+\newcommand\SeriesSliceThreeQuestions[3]{\begin{bookquestions}\item #1\item #2\item #3\end{bookquestions}}
+\newcommand\IntApplyFigureMark[1]{\hypertarget{zywb-calc-fig-#1}{}}
+\newcommand\IntApplyRef[2]{\hyperlink{zywb-calc-fig-#1}{#2}}
+\newcommand\IntApplyBack[2]{\ifstrequal{#1}{well}{\hyperref[zywb:calc-012-ex-001]{#2}}{\ifstrequal{#1}{gate}{\hyperref[zywb:calc-012-ex-003]{#2}}{\hyperref[zywb:calc-012-ex-007]{#2}}}}
+\newcommand\DoubleFourteenCloseFigAnchor[1]{\hypertarget{zywb-calc-fig-#1}{}}
+\newcommand\DoubleFourteenCloseFigLink[2]{\hyperlink{zywb-calc-fig-#1}{#2}}
+\tikzset{double14 closing axis/.style={draw=bookblack,line width=.45bp,-{Stealth[length=1.75mm,width=1.32mm]}},
+ double14 closing line/.style={draw=bookblack,line width=.50bp,line cap=round,line join=round},
+ double14 closing label/.style={font=\fontsize{9bp}{10.1bp}\selectfont,inner sep=.55mm}}
+\input{projection-question-figures.tex}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\SeriesCoverRender{calc}{\pdfbookmark[0]{封面}{zywb-calc-cover}}
+\clearpage\thispagestyle{empty}\hypertarget{zywb-calc-toc}{}\hypertarget{book2025-toc}{}
+\pdfbookmark[0]{目录}{zywb-calc-toc-outline}
+\BookFrontHeading[4mm][-5.5mm]{目\quad 录}%
+\BookRestoredContentsBody
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\input{body.tex}
+\end{document}
+

@@ -1,0 +1,67 @@
+% Zhang Yu 2025 linear workbook; visual opt-in only. No正文/answer source is read.
+% Original relative widths come from numbered-clouds-overrides/pages/figures.
+% Origins were resolved against the final ordinary volume's vector PDF Form placement
+% (coordinates from physical upper left). Reuse all graphical source, not PDF page crops.
+\usepackage{bookink}
+\input{series-numbered-chapter-clouds.tex}
+\renewcommand\BookInkDirectory{\LinearWorkbookSourceRoot/ink/}
+\makeatletter
+\newcommand\LinearWorkbookDeclareOpener[5]{%
+  \@namedef{LinearWorkbookOpener@#1}{\LinearWorkbookPaintOpener{#2}{#3}{#4}{#5}}%
+}
+\LinearWorkbookDeclareOpener{la-det}{01}{213.0128}{85.4712}{113.9544}
+\LinearWorkbookDeclareOpener{la-cofactor}{02}{163.8104}{99.1953}{235.2833}
+\LinearWorkbookDeclareOpener{la-matrix}{03}{206.4364}{87.5345}{144.8597}
+\LinearWorkbookDeclareOpener{la-rank}{04}{210.8271}{82.5284}{153.0712}
+\LinearWorkbookDeclareOpener{la-sys}{05}{200.2769}{84.6996}{171.2210}
+\LinearWorkbookDeclareOpener{la-vec}{06}{204.4622}{86.7436}{118.4882}
+\LinearWorkbookDeclareOpener{la-eigen}{07}{172.0030}{95.6687}{238.1124}
+\LinearWorkbookDeclareOpener{la-similar}{08}{208.3032}{90.2929}{138.9090}
+\LinearWorkbookDeclareOpener{la-quad}{09}{208.3035}{81.1533}{138.9018}
+\newcommand\LinearWorkbookPaintOpener[4]{%
+  \noindent
+  \begin{tikzpicture}[remember picture,overlay,every node/.style={inner sep=0pt,outer sep=0pt}]
+    \node[anchor=north west] (LinearWorkbookTitleInk)
+      at ([xshift=#2bp,yshift=-#3bp]current page.north west)
+      {\hyperlink{la-workbook-toc-page}{\XeTeXLinkBox{%
+        \BookInkNatural[#4bp]{linear-#1-title}}}};
+    \SeriesNumberedChapterCloudsBehind{linear}{#1}{LinearWorkbookTitleInk}
+  \end{tikzpicture}%
+  \par\nobreak
+  % Reserve before the first question; the visible plate's lowest edge is at 166.3bp.
+  \vspace*{88bp}\nobreak
+}
+\ZYWorkbookAnchorChapterBeforeHeading
+\renewcommand\ZYWorkbookChapterTop[1]{%
+  \clearpage\markboth{#1}{#1}%
+  \ifcsname LinearWorkbookOpener@\ZYWorkbookCurrentChapter\endcsname
+    \thispagestyle{qianghua36-opening}\vspace*{-24bp}%
+  \else\thispagestyle{plain}\fi
+}
+\renewcommand\ZYWorkbookChapterHeading[1]{%
+  \ifcsname LinearWorkbookOpener@\ZYWorkbookCurrentChapter\endcsname
+    \vspace*{24bp}\csname LinearWorkbookOpener@\ZYWorkbookCurrentChapter\endcsname
+  \else
+    % Pure appendix exercises and the one real prefatory example are not numbered openers.
+    {\par\large\BookSectionHeadingFont\hyperlink{la-workbook-toc-page}{#1}\par}%
+    \vspace{.75\baselineskip}%
+  \fi
+}
+% Preface page actually uses the same original vector badge with a distinct
+% 20x6.25 mm box and white “示例”. Preserve “示例二” in the real PDF bookmark.
+% Visual recipe derives from FMPrefExample + the volume's exact front override.
+\newcommand\LinearWorkbookPrefBadge{%
+ \hspace*{\BookParagraphIndent}%
+ \tikz[baseline=(prefbadge.base)]{%
+   \node[anchor=base west,inner sep=0] (prefbadge) {%
+     \raisebox{-.24\height}{\includegraphics[width=20mm,height=6.25mm]{\ZhangyuAssetPath example-badge.pdf}}};
+   \node[anchor=center,inner sep=0,text=white,font=\zhangyuSong\fontsize{10bp}{11bp}\selectfont]
+        at ([xshift=12.5mm]prefbadge.west){示例};%
+ }\nobreak\hspace{.35em}%
+}
+\@namedef{LinearWorkbookPrefBadge@la-pref-02}{}
+\renewcommand\ZYWorkbookQuestionLabel[1]{%
+ \ifcsname LinearWorkbookPrefBadge@\ZYWorkbookCurrentQuestion\endcsname
+   \LinearWorkbookPrefBadge\else\ZYWorkbookOriginalExampleLabel{#1}\fi%
+}
+\makeatother

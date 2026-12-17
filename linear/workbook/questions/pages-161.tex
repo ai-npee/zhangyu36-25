@@ -1,0 +1,47 @@
+% 唯一原印页来源 161；只含真实题面与题设图。
+\ZYWorkbookQuestion{la-exer-appendix-29}{29.}{standard}
+设 $\LATM{\alpha}_i=[\,a_{i1},\,a_{i2},\,\cdots,\,a_{in}\,]$（$i=1,2,\cdots,m$）为齐次线性方程组
+\LATEq{\left\{\begin{aligned}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n&=0,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n&=0,\\[-.4ex]
+{\cdots\cdots}\hspace{.75em}\\[-.2ex]
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n&=0
+\end{aligned}\right.}
+的系数矩阵的行向量，已知方程组有非零解 $\LATM{\beta}=[\,b_1,\,b_2,\,\cdots,\,b_n\,]\LATt$，且行向量组的秩 $\LATRank(\LATM{\alpha}_1,\,\LATM{\alpha}_2,$\newline$\cdots,\,\LATM{\alpha}_m)=m$．证明：行向量组 $\LATM{\alpha}_1,\,\LATM{\alpha}_2,\,\cdots,\,\LATM{\alpha}_m,\,\LATM{\beta}\LATt$ 线性无关．
+\ZYWorkbookEndQuestion
+\ZYWorkbookQuestion{la-exer-appendix-30}{30.}{choice}
+设 $\LATM A$ 为 $4$ 阶实对称矩阵，$\LATRank(\LATM A)=2$，$\LATM{\beta}$ 为 $4$ 维非零列向量，$\LATM B=\LATMat{\LATM A&\LATM{\beta}\\\LATM{\beta}\LATt&0}$，则 $\LATRank(\LATM B)=2$ 是方程组
+\par\noindent $\left\{\begin{aligned}\LATM{Ax}&=\LATM{\beta},\\\LATM{\beta}\LATt\LATM x&=0\end{aligned}\right.$ 有解的 \LATPick．
+\LATTwo{充要条件}{充分非必要条件}{必要非充分条件}{既非充分也非必要条件}
+\ZYWorkbookEndQuestion
+\ZYWorkbookQuestion{la-exer-appendix-31}{31.}{fill}
+若方程组 $\LATM A_{m\times n}\LATM x=\LATM{\beta}$ 对所有的 $m$ 维非零向量 $\LATM{\beta}$ 都有解，则 $\LATRank(\LATM A)=\LATFill$．
+\ZYWorkbookEndQuestion
+\ZYWorkbookQuestion{la-exer-appendix-32}{32.}{choice}
+设 $\LATM A$ 是 $m\times n$ 实矩阵，则对任意 $m$ 维列向量 $\LATM b$，线性方程组 $\LATM A\LATt\LATM{Ax}=\LATM A\LATt\LATM b$ \LATPick．
+\LATFour{无解}{有解}{必有唯一解}{必有无穷多解}
+\ZYWorkbookEndQuestion
+\ZYWorkbookQuestion{la-exer-appendix-33}{33.}{choice}
+\LATOnlyOne 如\bookcrossref{la_app_fig33}{图}所示，有三张平面两两相交，且交线相互平行，它们的方程
+\LATEq{a_{i1}x+a_{i2}y+a_{i3}z=d_i\quad(i=1,\,2,\,3)}
+组成的线性方程组的系数矩阵和增广矩阵分别记为 $\LATM A,\,\overline{\LATM A}$，则 \LATPick．
+\LATRectOpts{%
+ \LATChoice{A} $\LATRank(\LATM A)=2,\,\LATRank(\overline{\LATM A})=3$\par\smallskip
+ \LATChoice{B} $\LATRank(\LATM A)=2,\,\LATRank(\overline{\LATM A})=2$\par\smallskip
+ \LATChoice{C} $\LATRank(\LATM A)=1,\,\LATRank(\overline{\LATM A})=2$\par\smallskip
+ \LATChoice{D} $\LATRank(\LATM A)=1,\,\LATRank(\overline{\LATM A})=1$}%
+\par\noindent\hfill\input{\LinearWorkbookLeafRoot/figures/appendix-33-givens.tex}\hfill\null\par
+\ZYWorkbookEndQuestion
+\ZYWorkbookQuestion{la-exer-appendix-34}{34.}{fill}
+已知 $3$ 维列向量组 $\LATM{\alpha}_1,\,\LATM{\alpha}_2,\,\LATM{\alpha}_3$ 线性无关，则向量组 $\LATM{\alpha}_1-\LATM{\alpha}_2,\,\LATM{\alpha}_2-k\LATM{\alpha}_3,\,\LATM{\alpha}_3-\LATM{\alpha}_1$ 也线性无关的充要条件是\LATFill．
+\ZYWorkbookEndQuestion
+\ZYWorkbookQuestion{la-exer-appendix-35}{35.}{choice}
+设 $\LATM A$ 是 $m\times n$ 矩阵，且 $n$ 维列向量组 $\LATM{\alpha}_1,\,\LATM{\alpha}_2,\,\cdots,\,\LATM{\alpha}_s$ 线性无关，则下列对 $m$ 维列向量组 $\LATM{A\alpha}_1,$\newline$\LATM{A\alpha}_2,\,\cdots,\,\LATM{A\alpha}_s$ 的描述
+\LATPart{la_app_q35_i}{\LATC{1}}若 $\LATRank(\LATM A)=n$，则向量组 $\LATM{A\alpha}_1,\,\LATM{A\alpha}_2,\,\cdots,\,\LATM{A\alpha}_s$ 必线性无关；
+\LATPart{la_app_q35_ii}{\LATC{2}}若 $\LATRank(\LATM A)<n$，则向量组 $\LATM{A\alpha}_1,\,\LATM{A\alpha}_2,\,\cdots,\,\LATM{A\alpha}_s$ 必线性相关．
+\LATPa{正确的是 \LATPick．}
+\LATTwo{\bookcrossref{la_app_q35_i}{\LATC{1}}正确，\bookcrossref{la_app_q35_ii}{\LATC{2}}也正确}{\bookcrossref{la_app_q35_i}{\LATC{1}}正确，但\bookcrossref{la_app_q35_ii}{\LATC{2}}不正确}{\bookcrossref{la_app_q35_i}{\LATC{1}}不正确，但\bookcrossref{la_app_q35_ii}{\LATC{2}}正确}{\bookcrossref{la_app_q35_i}{\LATC{1}}不正确，\bookcrossref{la_app_q35_ii}{\LATC{2}}也不正确}
+\ZYWorkbookEndQuestion
+\ZYWorkbookQuestion{la-exer-appendix-36}{36.}{long}
+设 $3$ 维向量组 $\LATM{\alpha}_1,\,\LATM{\alpha}_2$ 线性无关，$\LATM{\beta}_1,\,\LATM{\beta}_2$ 线性无关．
+\LATPart{la_app_q36_i}{（1）}证明：存在 $3$ 维非零向量 $\LATM{\xi}$，$\LATM{\xi}$ 既可由 $\LATM{\alpha}_1,\,\LATM{\alpha}_2$ 线性表示，也可由 $\LATM{\beta}_1,\,\LATM{\beta}_2$ 线性表示；

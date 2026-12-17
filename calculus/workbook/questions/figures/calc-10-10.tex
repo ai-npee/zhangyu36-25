@@ -1,0 +1,21 @@
+% Verified drawing only: no source-page, solution, bitmap or style dependencies.
+\begingroup
+%
+\begin{tikzpicture}[x=7mm,y=7mm,>=stealth]
+  \begin{scope}
+   \clip (-2.95,-2.82) rectangle (2.38,2.35);
+   \draw[dashed,line width=.42pt] (-3.5,2.5)--(2.6,-3.6);
+   \draw[line width=.52pt,smooth,samples=170,variable=\u,domain=0:.487]
+     plot ({-3*\u*(1-\u)^2/((1-\u)^3-\u^3)},{3*\u^2*(1-\u)/((1-\u)^3-\u^3)});
+   \draw[line width=.52pt,smooth,samples=170,variable=\u,domain=.513:1]
+     plot ({-3*\u*(1-\u)^2/((1-\u)^3-\u^3)},{3*\u^2*(1-\u)/((1-\u)^3-\u^3)});
+   \draw[line width=.52pt,smooth,samples=170,variable=\u,domain=0:1]
+     plot ({3*\u*(1-\u)^2/((1-\u)^3+\u^3)},{3*\u^2*(1-\u)/((1-\u)^3+\u^3)});
+  \end{scope}
+  \draw[->,line width=.43pt] (-2.79,0)--(2.83,0) node[right]{$x$};
+  \draw[->,line width=.43pt] (0,-2.82)--(0,2.57) node[above]{$y$};
+  \node[anchor=north east,inner sep=1pt] at (0,0){$O$};
+  \node[anchor=north,inner sep=1pt] at (-.92,0){$a$};
+  \node[anchor=east,inner sep=1pt] at (0,-1.0){$a$};
+\end{tikzpicture}
+\endgroup

@@ -1,0 +1,26 @@
+% Verified drawing only: no source-page, solution, bitmap or style dependencies.
+\begingroup
+\tikzset{intgeom axis/.style={-{Stealth[length=2.05mm,width=1.38mm]},line width=.45bp},
+ intgeom curve/.style={line width=.52bp},intgeom guide/.style={densely dashed,line width=.44bp}}
+%
+ \begin{tikzpicture}[x=9.3mm,y=9.3mm,font=\fontsize{8.6bp}{10bp}\selectfont,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-.58,-.39) rectangle (7.75,2.56);
+  \draw[intgeom curve,smooth,domain=-78:444,samples=231,variable=\t] plot ({rad(\t)-sin(\t)},{1-cos(\t)});
+  \draw[intgeom axis] (-.48,0)--(7.71,0) node[below left=-.11mm] {$x$};
+  \draw[intgeom axis] (0,-.28)--(0,2.48) node[right=-.12mm] {$y$};
+  \draw[intgeom guide] (pi,0)--(pi,2);
+  \node[above=-.12mm] at (pi,2) {$(\pi a,2a)$};
+  \coordinate (C) at (1.35,1);
+  \coordinate (A) at ({1.35-sin(deg(1.35))},{1-cos(deg(1.35))});
+  \coordinate (Q) at (1.35,0);
+  \draw[intgeom guide] (C) circle[radius=1];
+  \draw[intgeom guide] (A) -- (A |- Q) (A) -- (A -| C) -- (Q);
+  \draw[line width=.49bp] (A)--(C) node[midway,above=-.14mm] {$a$};
+  \draw[intgeom axis] ([yshift=-3.7mm]C)
+     arc[start angle=270,end angle={270-deg(1.35)}, radius=3.7mm];
+  \node at (1.04,.43) {$t$};
+  \node[below=-.1mm] at (Q) {$Q$};
+  \node[left=-.12mm] at (A) {$A$};
+  \node[below left=-.12mm] at (0,0) {$O$};
+ \end{tikzpicture}
+\endgroup

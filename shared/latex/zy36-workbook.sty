@@ -1,0 +1,203 @@
+% Standalone workbook layer for the Zhang Yu 2025 series only.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesExplPackage{zy36-workbook}{2026-12-17}{0.2}{Question-only layout for the three 36-lecture volumes}
+\RequirePackage{needspace}
+\RequirePackage{hyperref}
+\ExplSyntaxOn
+\prop_new:N \g__zywb_ids_prop
+\prop_new:N \g__zywb_answer_lines_prop
+\tl_new:N \g__zywb_question_tl
+\tl_new:N \g__zywb_lines_tl
+\int_new:N \g__zywb_bookmark_level_int
+\int_new:N \g__zywb_questions_int
+\dim_new:N \l__zywb_need_dim
+\dim_new:N \l__zywb_blank_dim
+\dim_new:N \l__zywb_room_dim
+
+\tl_new:N \g__zywb_chapter_tl
+\int_new:N \g__zywb_sheet_int
+\int_new:N \g__zywb_sheet_units_int
+\int_new:N \g__zywb_start_sheet_int
+\int_new:N \l__zywb_weight_int
+\dim_new:N \g__zywb_sheet_budget_dim
+\dim_new:N \g__zywb_starting_used_dim
+\dim_new:N \g__zywb_slot_dim
+\dim_new:N \l__zywb_used_dim
+\dim_new:N \l__zywb_target_dim
+\prop_new:N \g__zywb_type_units_prop
+\prop_gput:Nnn \g__zywb_type_units_prop {choice}{2}
+\prop_gput:Nnn \g__zywb_type_units_prop {fill}{2}
+\prop_gput:Nnn \g__zywb_type_units_prop {short}{2}
+\prop_gput:Nnn \g__zywb_type_units_prop {standard}{3}
+\prop_gput:Nnn \g__zywb_type_units_prop {calculation}{3}
+\prop_gput:Nnn \g__zywb_type_units_prop {proof}{3}
+\prop_gput:Nnn \g__zywb_type_units_prop {long}{6}
+\AddToHook{shipout/after}{%
+    \int_gincr:N \g__zywb_sheet_int
+    \int_gzero:N \g__zywb_sheet_units_int
+    \dim_gzero:N \g__zywb_sheet_budget_dim
+}
+\cs_new_protected:Npn \__zywb_measure_page:
+  {
+    \dim_compare:nNnTF {\pagegoal} < {\maxdimen}
+      {
+        \dim_set:Nn \l__zywb_used_dim {\pagetotal+\pagedepth}
+        \dim_set:Nn \l__zywb_room_dim {\pagegoal-\l__zywb_used_dim}
+      }
+      {
+        \dim_zero:N \l__zywb_used_dim
+        \dim_set_eq:NN \l__zywb_room_dim \textheight
+      }
+  }
+\NewExpandableDocumentCommand\ZYWorkbookCurrentChapter{}{\tl_use:N\g__zywb_chapter_tl}
+\NewExpandableDocumentCommand\ZYWorkbookCurrentQuestion{}{\tl_use:N\g__zywb_question_tl}
+\NewDocumentCommand\ZYWorkbookOriginalExampleLabel{m}
+  {
+    \regex_extract_once:nnNTF { \A 例 \s* ([0-9]+\.[0-9]+) \Z } {#1}\l_tmpa_seq
+      {
+        \group_begin:
+          \cs_set:Npx \thebookexample {\seq_item:Nn\l_tmpa_seq{2}}
+          \hspace*{\bookroleinset}\bookexampletitle\nobreak\hspace{.55em}
+        \group_end:
+      }
+      {\textbf{#1}\enspace}
+  }
+
+\msg_new:nnn{zy36-workbook}{id}{Invalid~or~repeated~question/chapter~key~'#1'.}
+\msg_new:nnn{zy36-workbook}{open}{Must~end~open~question~'#1'~before~another~record.}
+\msg_new:nnn{zy36-workbook}{no-open}{Question~end~without~an~open~question.}
+\msg_new:nnn{zy36-workbook}{type}{Unknown~question~type~'#1'.}
+\msg_new:nnn{zy36-workbook}{bad-length}{Number~of~answer~lines~must~be~between~1~and~18.}
+\msg_new:nnn{zy36-workbook}{chapter}{Question~or~section~appears~before~a~workbook~chapter.}
+
+\cs_new_protected:Npn \__zywb_unique:n #1
+  {
+    \regex_match:nnF { \A [a-zA-Z] [a-zA-Z0-9.:\-]* \Z } {#1}
+      { \msg_fatal:nnn {zy36-workbook}{id}{#1} }
+    \prop_if_in:NnT \g__zywb_ids_prop {#1}
+      { \msg_fatal:nnn {zy36-workbook}{id}{#1} }
+    \prop_gput:Nnn \g__zywb_ids_prop {#1}{used}
+  }
+\cs_new_protected:Npn \__zywb_closed:
+  { \tl_if_empty:NF \g__zywb_question_tl
+      { \msg_fatal:nnx {zy36-workbook}{open}{\g__zywb_question_tl} } }
+\cs_new_protected:Npn \__zywb_require_chapter:
+  { \int_compare:nNnF {\g__zywb_bookmark_level_int}>{0}
+      {\msg_fatal:nn{zy36-workbook}{chapter}} }
+\cs_new_protected:Npn \__zywb_anchor:nnn #1#2#3
+  {
+    % The named anchor is on the current (post-Needspace) line, not at parsing time.
+    \phantomsection \label{zywb:#2}
+    \pdfbookmark[#1]{#3}{zywb-outline-#2}
+  }
+
+\NewDocumentCommand \ZYWorkbookSetAnswerLines { m m }
+  {
+    \fp_compare:nTF { #2 >= 1 && #2 <= 18 }
+      { \prop_gput:Nnn \g__zywb_answer_lines_prop {#1}{#2} }
+      { \msg_fatal:nn {zy36-workbook}{bad-length} }
+  }
+\ZYWorkbookSetAnswerLines{choice}{2.4}
+\ZYWorkbookSetAnswerLines{fill}{3.4}
+\ZYWorkbookSetAnswerLines{short}{4.3}
+\ZYWorkbookSetAnswerLines{standard}{5.5}
+\ZYWorkbookSetAnswerLines{calculation}{6.6}
+\ZYWorkbookSetAnswerLines{proof}{8}
+\ZYWorkbookSetAnswerLines{long}{10.5}
+\bool_new:N \g__zywb_chapter_anchor_before_bool
+\NewDocumentCommand\ZYWorkbookAnchorChapterBeforeHeading{}{\bool_gset_true:N\g__zywb_chapter_anchor_before_bool}
+\NewDocumentCommand\ZYWorkbookChapterTop{m}{}
+\NewDocumentCommand\ZYWorkbookChapterHeading{m}{\chapter*{#1}}
+\NewDocumentCommand\ZYWorkbookSectionHeading{m}{\section*{#1}}
+\NewDocumentCommand\ZYWorkbookQuestionLabel{m}{\textbf{#1}\enspace}
+\NewDocumentCommand\ZYWorkbookChapter{m m}
+  {
+    \__zywb_closed: \__zywb_unique:n{#1}
+    \int_gset:Nn \g__zywb_bookmark_level_int {1}
+    \tl_gset:Nn \g__zywb_chapter_tl {#1}
+    \ZYWorkbookChapterTop{#2}
+    \bool_if:NTF \g__zywb_chapter_anchor_before_bool
+      {\__zywb_anchor:nnn{0}{#1}{#2}\ZYWorkbookChapterHeading{#2}}
+      {\ZYWorkbookChapterHeading{#2}\__zywb_anchor:nnn{0}{#1}{#2}}
+  }
+\NewDocumentCommand\ZYWorkbookSection{m m}
+  {
+    \__zywb_closed: \__zywb_require_chapter: \__zywb_unique:n{#1}
+    \int_gset:Nn \g__zywb_bookmark_level_int {2}
+    \par \Needspace{4\baselineskip}
+    \ZYWorkbookSectionHeading{#2}
+    \__zywb_anchor:nnn{1}{#1}{#2}
+  }
+\NewDocumentCommand\ZYWorkbookQuestion{m m m}
+  {
+    \__zywb_closed: \__zywb_require_chapter: \__zywb_unique:n{#1}
+    \prop_get:NnNTF \g__zywb_answer_lines_prop {#3}\l_tmpa_tl
+      {\tl_gset_eq:NN \g__zywb_lines_tl \l_tmpa_tl}
+      {\msg_fatal:nnn{zy36-workbook}{type}{#3}}
+    \tl_gset:Nn \g__zywb_question_tl {#1}
+    \int_gincr:N \g__zywb_questions_int
+    \par
+    \dim_set:Nn \l__zywb_need_dim {\fp_to_dim:n{(2.5+min(2,\g__zywb_lines_tl/4))*\baselineskip}}
+    % Six admission units per physical page: three short, two regular,
+    % or one author-designated long question. A real shipout starts new capacity.
+    \int_set:Nn \l__zywb_weight_int
+      {\prop_item:Nn\g__zywb_type_units_prop{#3}}
+    \int_compare:nNnT {\g__zywb_sheet_units_int+\l__zywb_weight_int} > {6}
+      {\newpage}
+    \Needspace{\l__zywb_need_dim}
+    \__zywb_measure_page:
+    \dim_compare:nNnT {\g__zywb_sheet_budget_dim} = {0pt}
+      {
+        \dim_gset:Nn \g__zywb_sheet_budget_dim
+          {\dim_max:nn{.64\textheight}{\dim_min:nn{\textheight}{\l__zywb_room_dim-1.5\baselineskip}}}
+      }
+    \int_gadd:Nn \g__zywb_sheet_units_int {\l__zywb_weight_int}
+    \int_gset_eq:NN \g__zywb_start_sheet_int \g__zywb_sheet_int
+    \dim_gset_eq:NN \g__zywb_starting_used_dim \l__zywb_used_dim
+    \dim_gset:Nn \g__zywb_slot_dim
+      {\fp_to_dim:n{\g__zywb_sheet_budget_dim*\l__zywb_weight_int/6}}
+    \__zywb_anchor:nnn{\int_use:N\g__zywb_bookmark_level_int}{#1}{#2}
+    \noindent \ZYWorkbookQuestionLabel{#2}
+    \ignorespaces
+  }
+\NewDocumentCommand\ZYWorkbookMoreAnswerLines{m}
+  {
+    \tl_if_empty:NT \g__zywb_question_tl {\msg_fatal:nn{zy36-workbook}{no-open}}
+    \fp_compare:nTF { #1 >= 1 && #1 <= 18 }
+      {\tl_gset:Nn \g__zywb_lines_tl{#1}}
+      {\msg_fatal:nn{zy36-workbook}{bad-length}}
+  }
+\NewDocumentCommand\ZYWorkbookEndQuestion{}
+  {
+    \tl_if_empty:NT \g__zywb_question_tl {\msg_fatal:nn{zy36-workbook}{no-open}}
+    \par
+    \__zywb_measure_page:
+    \dim_set:Nn \l__zywb_blank_dim {\fp_to_dim:n{\g__zywb_lines_tl*\baselineskip}}
+    \int_compare:nNnTF {\g__zywb_sheet_int} = {\g__zywb_start_sheet_int}
+      {
+        % Seat spacing by the vertical ink already placed on this page, and
+        % never wrap TeX in a measuring box or replay a question.
+        \dim_set:Nn \l__zywb_target_dim
+          {\g__zywb_slot_dim-\l__zywb_used_dim+\g__zywb_starting_used_dim}
+        \dim_set:Nn \l__zywb_blank_dim
+          {\dim_max:nn{\l__zywb_blank_dim}{\l__zywb_target_dim}}
+      }
+      {
+        % A stem that genuinely crossed a page cannot be measured against its
+        % original baseline. Reserve only the local minimum on its continuation.
+        \int_gset:Nn \g__zywb_sheet_units_int {3}
+      }
+    \dim_set:Nn \l__zywb_blank_dim
+      {\dim_max:nn{0pt}{\dim_min:nn{\l__zywb_room_dim-.7\baselineskip}{\l__zywb_blank_dim}}}
+    \vspace{\l__zywb_blank_dim}
+    \tl_gclear:N \g__zywb_lines_tl
+    \tl_gclear:N \g__zywb_question_tl
+  }
+\NewDocumentCommand\ZYWorkbookTOCPage{m}{\pageref{zywb:#1}}
+\NewDocumentCommand\ZYWorkbookTOCLink{m m}{\hyperref[zywb:#1]{#2}}
+\NewExpandableDocumentCommand\ZYWorkbookQuestionCount{}{\int_use:N\g__zywb_questions_int}
+\AtEndDocument
+  {\__zywb_closed: \iow_term:x{ZY36~workbook~questions:~\ZYWorkbookQuestionCount}}
+\ExplSyntaxOff
+\endinput
+

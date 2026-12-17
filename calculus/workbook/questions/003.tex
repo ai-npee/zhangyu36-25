@@ -1,0 +1,89 @@
+% source [87, 49]; original printed question 例3.1
+\ZYWorkbookQuestion{calc-003-ex-001}{例3.1}{proof}
+证明：函数 $f(x)$ 可微的充分必要条件是 $f(x)$ 可导，且 $\mathrm d[f(x)]=f'(x)\mathrm dx$。
+\ZYWorkbookEndQuestion
+
+% source [88, 50]; original printed question 例3.2
+\ZYWorkbookQuestion{calc-003-ex-002}{例3.2}{proof}
+设函数 $f(x)$ 在点 $x_0$ 处可导，$l(x)$ 为曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处的切线。
+\begin{bookquestions}
+\item 写出 $l(x)$ 的方程；
+\item 对于经过切点 $(x_0,f(x_0))$ 但不是 $l(x)$ 的其他任何直线 $L(x)=ax+b$，证明：存在 $\delta>0$，使得当 $0<|x-x_0|<\delta$ 时，有 $|f(x)-l(x)|<|f(x)-L(x)|$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [89, 30]; original printed question 例3.3
+\ZYWorkbookQuestion{calc-003-ex-003}{例3.3}{choice}
+设 $f(x)$，$g(x)$ 满足 $|f(x)|\le|g(x)|$，且 $g(0)=g'(0)=0$，则 $f(x)$ 在 $x=0$ 处\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{不一定连续}{连续但不一定可导}{可导且导数可能非零}{可导且导数为零}
+\ZYWorkbookEndQuestion
+
+% source [89, 46]; original printed question 例3.4
+\ZYWorkbookQuestion{calc-003-ex-004}{例3.4}{calculation}
+设函数 $f(x)$ 在区间 $(a,b)$ 内有定义，且 $f'(x_0)=c$，$x_0\in(a,b)$，又数列 $\{x_n\}$，$\{y_n\}$ 满足
+\[
+a<x_n<x_0<y_n<b,\quad \lim_{n\to\infty}x_n=x_0,\quad \lim_{n\to\infty}y_n=x_0.
+\]
+\bookproseparagraph 计算 $\lim_{n\to\infty}\frac{f(y_n)-f(x_n)}{y_n-x_n}$。
+\ZYWorkbookEndQuestion
+
+% source [90, 30]; original printed question 例3.5
+\ZYWorkbookQuestion{calc-003-ex-005}{例3.5}{long}
+设函数 $f(x)$ 在区间 $(-1,1)$ 内有定义，且在点 $x=0$ 处连续，则下列命题中
+\begin{bookcircleditems}
+\item 当 $\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}=0$ 时，$f(x)$ 在点 $x=0$ 处可导；
+\item 当 $\lim_{x\to0}\frac{f(x)}{x^2}=0$ 时，$f(x)$ 在点 $x=0$ 处可导；
+\item 当 $f(x)$ 在点 $x=0$ 处可导时，$\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}=0$；
+\item 当 $f(x)$ 在点 $x=0$ 处可导时，$\lim_{x\to0}\frac{f(x)}{x^2}=0$。
+\end{bookcircleditems}
+\bookproseparagraph 真命题的个数为\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{1}{2}{3}{4}
+\ZYWorkbookEndQuestion
+
+% source [93, 13]; original printed question 例3.6
+\ZYWorkbookQuestion{calc-003-ex-006}{例3.6}{choice}
+设函数 $f(x)$ 处处可导，$f(0)=-1$，$f'(0)=1$，令 $g(x)=|f(x-1)|$，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$g(x)$ 在 $x=0$ 处必可导}{$g(x)$ 在 $x=0$ 处必不可导}
+  {$g(x)$ 在 $x=1$ 处必可导}{$g(x)$ 在 $x=1$ 处必不可导}
+\ZYWorkbookEndQuestion
+
+% source [97, 6]; original printed question 例3.7
+\ZYWorkbookQuestion{calc-003-ex-007}{例3.7}{calculation}
+设 $f(x)=x^{\frac23}\sin x$，求 $f'(x)$。
+\ZYWorkbookEndQuestion
+
+% source [97, 34]; original printed question 例3.8
+\ZYWorkbookQuestion{calc-003-ex-008}{例3.8}{fill}
+设函数 $f(x)$ 处处可导，$f(0)=-1$，$f'(0)=1$，令 $g(x)=|f(x-1)|$，则 $g'(1)=\bookblank[4em]$。
+\ZYWorkbookEndQuestion
+
+% source [98, 8]; original printed question 例3.9
+\ZYWorkbookQuestion{calc-003-ex-009}{例3.9}{long}
+设 $f(x)=\begin{cases}x^\alpha\sin x^\beta,&x>0,\\0,&x\le0,\end{cases}$ 其中 $\alpha,\beta$ 是常数，且 $\beta<0$。
+\begin{bookquestions}
+\item 在什么情况下，$f(x)$ 不是连续函数？
+\item 在什么情况下，$f(x)$ 连续但不可微？
+\item 在什么情况下，$f(x)$ 可微，但 $f'(x)$ 在 $[-1,1]$ 上无界？
+\item 在什么情况下，$f(x)$ 可微，且 $f'(x)$ 在 $[-1,1]$ 上有界，但 $f'(x)$ 不连续？
+\item 在什么情况下，$f'(x)$ 连续？
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [99, 16]; original printed question 例3.10
+\ZYWorkbookQuestion{calc-003-ex-010}{例3.10}{choice}
+定义在 $[-1,1]$ 上的偶函数 $f(x)$ 满足 $f(x)=\dfrac1{n^2}$，$\dfrac1{(n+1)^2}<x\le\dfrac1{n^2}$，其中 $n\in\mathbb N^+$，则\bookchoiceblank。
+\bookchoices[mode=vertical,label=paren]
+  {无论 $f(0)$ 如何取值，$f(x)$ 在 $x=0$ 处都不连续}
+  {存在 $f(0)$ 的取值，使得 $f(x)$ 在 $x=0$ 处连续但不可导}
+  {存在唯一的 $f(0)$ 的取值，使得 $f(x)$ 在 $x=0$ 处可导}
+  {存在多个不同的 $f(0)$ 的取值，使得 $f(x)$ 在 $x=0$ 处可导}
+\ZYWorkbookEndQuestion
+
+% source [99, 48]; original printed question 例3.11
+\ZYWorkbookQuestion{calc-003-ex-011}{例3.11}{choice}
+已知函数 $y=y(x)$ 满足 $\begin{cases}x=2t+|t|,\\y=5t^2+3t|t|,\end{cases}$ 则 $\left.\dfrac{\mathrm dy}{\mathrm dx}\right|_{t=0}=$\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{0}{2}{$-15$}{不存在}
+\ZYWorkbookEndQuestion
+

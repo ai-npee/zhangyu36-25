@@ -1,0 +1,139 @@
+% source [191, 73]; original printed question 例8.1
+\ZYWorkbookQuestion{calc-008-ex-001}{例8.1}{calculation}
+求极限 $\displaystyle\lim_{n\to\infty}\frac1n\sqrt[n]{n(n+1)(n+2)\cdots[n+(n-1)]}$。
+\ZYWorkbookEndQuestion
+
+% source [192, 40]; original printed question 例8.2
+\ZYWorkbookQuestion{calc-008-ex-002}{例8.2}{choice}
+设 $f(x)=x^2$，$f[\varphi(x)]=-x^2+2x+3$ 且 $\varphi(x)\ge0$，则\par\nopagebreak[4]\noindent
+$\displaystyle\lim_{n\to\infty}\frac1{n^3}\sum_{i=1}^n i^2(n-i)\cdot\frac1{n+\varphi(x)}={}$\bookchoiceblank。
+\bookchoices[mode=four,label=paren]
+  {$\dfrac1{12}$}
+  {$\dfrac16$}
+  {$\dfrac13$}
+  {$\dfrac23$}
+\ZYWorkbookEndQuestion
+
+% source [193, 10]; original printed question 例8.3
+\ZYWorkbookQuestion{calc-008-ex-003}{例8.3}{fill}
+$\displaystyle\lim_{n\to\infty}\left[\frac n{n^2+1}+\frac n{n^2+1+1}+\frac n{n^2+1+2^2}+\cdots+\frac n{n^2+1+(n-1)^2}\right]={}$\bookblank。
+\ZYWorkbookEndQuestion
+
+% source [193, 36]; original printed question 例8.4
+\ZYWorkbookQuestion{calc-008-ex-004}{例8.4}{choice}
+设 $a\in(0,1)$，则 $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\frac i{ni+a}\sin\frac in={}$\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$a-\cos a$}
+  {$a-\sin a$}
+  {$1-\cos 1$}
+  {$1-\sin 1$}
+\ZYWorkbookEndQuestion
+
+% source [194, 15]; original printed question 例8.5
+\ZYWorkbookQuestion{calc-008-ex-005}{例8.5}{fill}
+设 $f(x)=\begin{cases}
+\displaystyle\lim_{n\to\infty}\frac1n\left(1+\cos\frac xn+\cos\frac{2x}n+\cdots+\cos\frac{n-1}nx\right), &x>0,\\[1mm]
+a,&x=0,\\
+f(-x),&x<0
+\end{cases}$
+连续，则 $a={}$\bookblank。
+\ZYWorkbookEndQuestion
+
+% source [194, 43]; original printed question 例8.6
+\ZYWorkbookQuestion{calc-008-ex-006}{例8.6}{calculation}
+求极限 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{\pi}{4n}\cos^2\frac{k\pi}{4n}$。
+\ZYWorkbookEndQuestion
+
+% source [195, 4]; original printed question 例8.7
+\ZYWorkbookQuestion{calc-008-ex-007}{例8.7}{choice}
+设函数 $f(x)$ 在区间 $[0,1]$ 上连续，则 $\displaystyle\int_0^1f(x)\,\mathrm dx={}$\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$\displaystyle\lim_{n\to\infty}\sum_{k=1}^n f\left(\frac{2k-1}{2n}\right)\frac1n$}
+  {$\displaystyle\lim_{n\to\infty}\sum_{k=1}^n f\left(\frac{2k-1}{2n}\right)\frac1{2n}$}
+  {$\displaystyle\lim_{n\to\infty}\sum_{k=1}^{2n}f\left(\frac{k-1}{2n}\right)\frac1n$}
+  {$\displaystyle\lim_{n\to\infty}\sum_{k=1}^{2n}f\left(\frac{k}{2n}\right)\frac2n$}
+\ZYWorkbookEndQuestion
+
+% source [195, 19]; original printed question 例8.8
+\ZYWorkbookQuestion{calc-008-ex-008}{例8.8}{calculation}
+求极限 $\displaystyle\lim_{n\to\infty}\frac{1^2+3^2+\cdots+(2n-1)^2}{n^3}$。
+\ZYWorkbookEndQuestion
+
+% source [200, 26]; original printed question 例8.9
+\ZYWorkbookQuestion{calc-008-ex-009}{例8.9}{choice}
+设常数 $p>0$，$q>0$，若 $\displaystyle\int_0^1\frac{\ln x}{x^p(1-x)^q}\,\mathrm dx$ 收敛，则\bookchoiceblank。
+\bookchoices[mode=two,content=math,label=cnparen]
+ {0<p<1,\ 1<q<2}{p>1,\ 1<q<2}{0<p<1,\ 0<q<1}{p>1,\ 0<q<1}
+\ZYWorkbookEndQuestion
+
+% source [201, 11]; original printed question 例8.10
+\ZYWorkbookQuestion{calc-008-ex-010}{例8.10}{choice}
+设 $p$ 为常数，若 $\displaystyle\int_0^1x^p(1-x)^{p-1}\ln x\,\mathrm dx$ 收敛，则\bookchoiceblank。
+\bookchoices[mode=two,content=math,label=cnparen]
+ {p<-1}{-1<p<0}{0<p<1}{p>1}
+\ZYWorkbookEndQuestion
+
+% source [201, 43]; original printed question 例8.11
+\ZYWorkbookQuestion{calc-008-ex-011}{例8.11}{long}
+判断下列反常积分的敛散性。
+\begin{bookquestions}
+\item $\displaystyle\int_0^{+\infty}\frac{\ln(1+x)}{x^p}\,\mathrm dx$（$p>0$）；
+\item $\displaystyle\int_1^{+\infty}\left|\ln\frac{x-1}{1+x}\right|^p\,\mathrm dx$（$p>0$）；
+\item $\displaystyle\int_0^{+\infty}\frac{x^p\arctan x}{2+x^q}\,\mathrm dx$；
+\item $\displaystyle\int_0^{\frac\pi2}\left(\ln\sin x+\frac1{\ln\sin x}\right)\,\mathrm dx$；
+\item $\displaystyle\int_0^{+\infty}\frac1{\sqrt[3]{x(x-2)^2(x-4)}}\,\mathrm dx$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [203, 29]; original printed question 例8.12
+\ZYWorkbookQuestion{calc-008-ex-012}{例8.12}{proof}
+\begin{bookquestions}
+\item 证明 $\displaystyle\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx$ 绝对收敛；
+\item 证明 $\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,\mathrm dx$ 收敛。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [205, 4]; original printed question 例8.13
+\ZYWorkbookQuestion{calc-008-ex-013}{例8.13}{proof}
+设 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$ 收敛，且 $\displaystyle\lim_{x\to+\infty}f(x)=b$ 存在，证明 $b=0$。
+\ZYWorkbookEndQuestion
+
+% source [205, 23]; original printed question 例8.14
+\ZYWorkbookQuestion{calc-008-ex-014}{例8.14}{proof}
+设 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$ 收敛，且 $f(x)$ 在 $[a,+\infty)$ 上单调增加，证明：
+\begin{bookquestions}
+\item $f(x)$ 有上界；
+\item $\displaystyle\lim_{x\to+\infty}f(x)=0$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [205, 44]; original printed question 例8.15
+\ZYWorkbookQuestion{calc-008-ex-015}{例8.15}{proof}
+设 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$ 收敛，且 $f(x)$ 在 $[a,+\infty)$ 上单调减少，证明：
+\begin{bookquestions}
+\item 对任意 $\varepsilon>0$，存在 $X>a$，当 $x>2X$ 时，$\displaystyle\int_{\frac x2}^x f(t)\,\mathrm dt<2\varepsilon$；
+\item $\displaystyle\lim_{x\to+\infty}xf(x)=0$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [206, 17]; original printed question 例8.16
+\ZYWorkbookQuestion{calc-008-ex-016}{例8.16}{proof}
+设 $f(x)$ 在 $[a,+\infty)$ 上可导，且 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$，$\displaystyle\int_a^{+\infty}f'(x)\,\mathrm dx$ 均收敛，证明 $\displaystyle\lim_{x\to+\infty}f(x)=0$。
+\ZYWorkbookEndQuestion
+
+% source [206, 28]; original printed question 例8.17
+\ZYWorkbookQuestion{calc-008-ex-017}{例8.17}{proof}
+设 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$ 收敛，$f(x)$ 在 $[a,+\infty)$ 上可导且单调减少，证明 $\displaystyle\int_a^{+\infty}xf'(x)\,\mathrm dx$ 收敛。
+\ZYWorkbookEndQuestion
+
+% source [206, 38]; original printed question 例8.18
+\ZYWorkbookQuestion{calc-008-ex-018}{例8.18}{proof}
+设函数 $f(x)$ 在 $[1,+\infty)$ 上二阶可导，且 $f(x)>0$，$\displaystyle\lim_{x\to+\infty}f''(x)=+\infty$，\par\noindent 证明 $\displaystyle\int_1^{+\infty}\frac1{f(x)}\,\mathrm dx$ 收敛。
+\ZYWorkbookEndQuestion
+
+% source [207, 3]; original printed question 例8.19
+\ZYWorkbookQuestion{calc-008-ex-019}{例8.19}{choice}
+设函数 $f(x)$ 在 $[0,+\infty)$ 上可导，且 $f'(x)>0$，$f(0)=1$，则 $\displaystyle\int_0^{+\infty}\frac1{f(x)+f'(x)}\,\mathrm dx$ 收敛是 $\displaystyle\int_0^{+\infty}\frac1{f(x)}\,\mathrm dx$ 收敛的\bookchoiceblank。
+\bookchoices[mode=two,label=paren]{充要条件}{充分非必要条件}{必要非充分条件}{既非充分也非必要条件}
+\ZYWorkbookEndQuestion
+

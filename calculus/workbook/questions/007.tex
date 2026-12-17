@@ -1,0 +1,106 @@
+% source [181, 23]; original printed question 例7.1
+\ZYWorkbookQuestion{calc-007-ex-001}{例7.1}{calculation}
+如图所示，长度为 $a\,\mathrm m$ 的绳子通过一个定滑轮 $P$ 将 $A$，$B$ 两辆小车连接在一起。滑轮到地面的垂足是 $Q$，$|PQ|=12\,\mathrm m$。在某个时刻 $t_0$，小车 $A$ 在距离 $Q$ 点 $5\,\mathrm m$ 处以 $2\,\mathrm{m/s}$ 的速度远离 $Q$ 点，若此时小车 $B$ 的速度为 $2\,\mathrm{m/s}$，求 $a$ 的值。
+\begin{center}
+\begin{tikzpicture}[x=7mm,y=7mm,line width=.48bp]
+  \coordinate (A) at (-1.15,0);
+  \coordinate (Q) at (0,0);
+  \coordinate (B) at (2.7,0);
+  \coordinate (P) at (0,2.48);
+  \path[overlay] (P) ++(0,.24) node[inner sep=0pt,outer sep=0pt]{};
+  \draw[dashed,dash pattern=on 2.6pt off 2.6pt] (-1.9,0)--(3.4,0) (P)--(Q);
+  \draw (A)--(P)--(B);
+  \foreach \pt/\side in {A/below,Q/below,B/below,P/above right}
+    {\fill (\pt) circle[radius=1.1pt] node[\side,inner sep=1.6pt] {$\pt$};}
+\end{tikzpicture}
+\end{center}
+\ZYWorkbookEndQuestion
+
+% source [182, 2]; original printed question 例7.2
+\ZYWorkbookQuestion{calc-007-ex-002}{例7.2}{standard}
+一个半球体状的雪堆，其体积融化的速率与半球面面积 $S$ 成正比，比例常数 $K>0$。假设在融化过程中雪堆始终保持半球体状，已知半径为 $r_0$ 的雪堆在开始融化的 $3$ 小时内，融化了其体积的 $\dfrac78$，问雪堆全部融化需要多少小时？
+\ZYWorkbookEndQuestion
+
+% source [182, 26]; original printed question 例7.3
+\ZYWorkbookQuestion{calc-007-ex-003}{例7.3}{standard}
+已知高温物体置于低温介质中，任一时刻该物体温度对时间的变化率与该时刻物体和介质的温差成正比。现将一初始温度为 $120\,^\circ\mathrm C$ 的物体在 $20\,^\circ\mathrm C$ 恒温介质中冷却，$30\,\mathrm{min}$ 后该物体温度降至 $30\,^\circ\mathrm C$，若要将该物体的温度继续降至 $21\,^\circ\mathrm C$，还需冷却多长时间？
+\ZYWorkbookEndQuestion
+
+% source [185, 26]; original printed question 例7.4
+\ZYWorkbookQuestion{calc-007-ex-004}{例7.4}{calculation}
+设某商品的需求函数 $Q=\mathrm e^{-\frac p5}$，分别求 $p=3$、$p=5$ 和 $p=6$ 时的需求弹性。
+\ZYWorkbookEndQuestion
+
+% source [185, 60]; original printed question 例7.5
+\ZYWorkbookQuestion{calc-007-ex-005}{例7.5}{fill}
+设生产 $x$ 件产品的成本为 $C=25\,000+200x+\dfrac{x^2}{40}$（元）。当平均成本最小时，应生产产品的件数为\bookblank[3.8em]。
+\ZYWorkbookEndQuestion
+
+% source [186, 14]; original printed question 例7.6
+\ZYWorkbookQuestion{calc-007-ex-006}{例7.6}{choice}
+某商品的需求量 $Q$ 与价格 $P$ 的函数关系为 $Q=aP^b$，其中 $a$ 和 $b$ 为常数，当需求量对价格 $P$ 的弹性为 $-\dfrac12$ 时，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$a\ne0,\ b=\dfrac12$}
+  {$a\ne0,\ b=-\dfrac12$}
+  {$a=1,\ b=2$}
+  {$a=1,\ b=-2$}
+\ZYWorkbookEndQuestion
+
+% source [186, 34]; original printed question 例7.7
+\ZYWorkbookQuestion{calc-007-ex-007}{例7.7}{calculation}
+设某产品的需求函数为 $Q=Q(P)$，收益函数为 $R=PQ$，其中 $P$ 为产品价格，$Q$ 为需求量（产品的产量），$Q(P)$ 是单调减函数，如果当价格为 $P_0$，对应产量为 $Q_0$ 时，边际收益 $\left.\dfrac{\mathrm dR}{\mathrm dQ}\right|_{Q=Q_0}=a>0$，收益对价格的边际效应 $\left.\dfrac{\mathrm dR}{\mathrm dP}\right|_{P=P_0}=c<0$，需求对价格的弹性为 $E_P=b>1$，求 $P_0$ 和 $Q_0$。
+\ZYWorkbookEndQuestion
+
+% source [187, 2]; original printed question 例7.8
+\ZYWorkbookQuestion{calc-007-ex-008}{例7.8}{calculation}
+一商家销售某种商品的价格满足关系 $p=7-0.2x$（万元/吨），$x$ 为销售量（单位：吨），商品的成本函数是 $C=3x+1$（万元）。
+\begin{bookquestions}
+\item 若每销售一吨商品，政府要征税 $t$（万元），求该商家获最大利润时的销售量；
+\item $t$ 为何值时，政府税收总额最大。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [187, 22]; original printed question 例7.9
+\ZYWorkbookQuestion{calc-007-ex-009}{例7.9}{fill}
+设某产品的需求函数为 $Q=Q(p)$，其对价格 $p$ 的弹性 $\varepsilon_p=0.2$，则当需求量为 $10\,000$ 件时，价格增加 1 元会使产品收益增加\bookblank 元。
+\ZYWorkbookEndQuestion
+
+% source [187, 40]; original printed question 例7.10
+\ZYWorkbookQuestion{calc-007-ex-010}{例7.10}{fill}
+设某商品的收益函数为 $R(p)$，收益弹性为 $1+p^3$，其中 $p$ 为价格，且 $R(1)=1$，则 $R(p)={}$\bookblank。
+\ZYWorkbookEndQuestion
+
+% source [188, 2]; original printed question 例7.11
+\ZYWorkbookQuestion{calc-007-ex-011}{例7.11}{fill}
+设某厂家生产某产品的产量为 $Q$，成本 $C(Q)=100+13Q$，该产品的单价为 $p$，需求量 $Q(p)=\dfrac{800}{p+3}-2$，则该厂家获得最大利润时的产量为\bookblank。
+\ZYWorkbookEndQuestion
+
+% source [188, 11]; original printed question 例7.12
+\ZYWorkbookQuestion{calc-007-ex-012}{例7.12}{fill}
+某产品的价格函数为 $P=\begin{cases}25-0.25Q,&Q\le20,\\35-0.75Q,&Q>20\end{cases}$（$P$ 为单价，单位：万元；$Q$ 为产量，单位：件），总成本函数为 $C=150+5Q+0.25Q^2$（万元），则经营该产品可获得的最大利润为\bookblank 万元。
+\ZYWorkbookEndQuestion
+
+% source [188, 32]; original printed question 例7.13
+\ZYWorkbookQuestion{calc-007-ex-013}{例7.13}{fill}
+设某公司的总成本函数为 $C=C(Q)=\dfrac12Q^2+36Q+9\,800$，则最低平均成本为\bookblank。
+\ZYWorkbookEndQuestion
+
+% source [188, 52]; original printed question 例7.14
+\ZYWorkbookQuestion{calc-007-ex-014}{例7.14}{long}
+设某商品的需求函数为 $Q=100-5P$（$Q$ 表示需求量，$P$ 表示价格），则下列结论：
+\begin{bookcircleditems}
+\item 当 $P=3$ 时，若价格上涨幅度为 $8.5\%$，则销售收入减少 $7\%$；
+\item 当 $P=3$ 时，若价格上涨幅度为 $8.5\%$，则销售收入增加 $7\%$；
+\item 当 $P=12$ 时，若价格上涨幅度为 $5\%$，则销售收入增加 $2.5\%$；
+
+                                                 
+\item 当 $P=12$ 时，若价格上涨幅度为 $5\%$，则销售收入减少 $2.5\%$。
+\end{bookcircleditems}
+其中所有正确结论的序号是\bookchoiceblank。
+\bookchoices[mode=four,label=paren]
+  {\bookcircled{1}\bookcircled{3}}
+  {\bookcircled{1}\bookcircled{4}}
+  {\bookcircled{2}\bookcircled{4}}
+  {\bookcircled{2}\bookcircled{3}}
+\ZYWorkbookEndQuestion
+

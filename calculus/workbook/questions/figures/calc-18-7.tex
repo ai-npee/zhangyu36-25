@@ -1,0 +1,16 @@
+% Verified drawing only: no source-page, solution, bitmap or style dependencies.
+\begingroup
+%
+ \begin{tikzpicture}[scale=.77,line width=.53bp,font=\fontsize{8.7bp}{11bp}\selectfont]
+  \coordinate (a) at (2.95,1.72);
+  \coordinate (m) at (1.10,.08);
+  \draw (.02,.10) arc[start angle=180,end angle=360,x radius=1.46cm,y radius=.20cm];
+  \draw[dashed] (.02,.10) arc[start angle=180,end angle=0,x radius=1.46cm,y radius=.20cm];
+  \draw (.02,.10)--(a)--(2.94,.10) (m)--(a);
+  \fill (a) circle (.8pt) (m) circle (.75pt);
+  \node[above right,inner sep=.1pt] at (a) {$A(0,1,1)$};
+  \node[below] at (m) {$M_1(x_1,y_1,0)$};
+  \node[above left,inner sep=.5pt] at (2.10,.98) {$M(x,y,z)$};
+  \node[below right,inner sep=.2pt] at (2.75,.07) {$x^2+y^2=1$};
+ \end{tikzpicture}
+\endgroup

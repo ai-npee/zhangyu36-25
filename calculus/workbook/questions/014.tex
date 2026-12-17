@@ -1,0 +1,164 @@
+% source [350, 2]; original printed question 例14.1
+\ZYWorkbookQuestion{calc-014-ex-001}{例14.1}{fill}
+$\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\sum_{j=1}^n\frac{i}{(n+i)(n^2+j^2)}=$\bookblank[4em]。
+\ZYWorkbookEndQuestion
+
+% source [362, 18]; original printed question 例14.2
+\ZYWorkbookQuestion{calc-014-ex-002}{例14.2}{fill}
+$\int_0^{\frac\pi6}\!\mathrm dy\int_y^{\frac\pi6}\frac{\cos x}{x}\,\mathrm dx=\bookblank[3.8em]$。
+\ZYWorkbookEndQuestion
+
+% source [362, 34]; original printed question 例14.3
+\ZYWorkbookQuestion{calc-014-ex-003}{例14.3}{calculation}
+求 $\int_0^2\!\mathrm dy\int_y^2\frac{y}{\sqrt{1+x^3}}\,\mathrm dx$。
+\ZYWorkbookEndQuestion
+
+% source [362, 46]; original printed question 例14.4
+\ZYWorkbookQuestion{calc-014-ex-004}{例14.4}{calculation}
+求函数 $f(x)=\int_1^x\sin t^2\,\mathrm dt$ 在区间 $[0,1]$ 上的平均值。
+\ZYWorkbookEndQuestion
+
+% source [363, 12]; original printed question 例14.5
+\ZYWorkbookQuestion{calc-014-ex-005}{例14.5}{calculation}
+求 $\int_0^1\!\mathrm dy\int_y^1\left(\frac{\mathrm e^{x^2}}x-\mathrm e^{y^2}\right)\,\mathrm dx$。
+\ZYWorkbookEndQuestion
+
+% source [363, 33]; original printed question 例14.6
+\ZYWorkbookQuestion{calc-014-ex-006}{例14.6}{choice}
+设函数 $f(x,y)$ 连续，则以下等式不成立的是\bookchoiceblank{}。
+\bookchoices[mode=display,content=math,label=paren]
+ {\int_0^1\!\mathrm dx\int_{-x}^{x^2}f(x,y)\,\mathrm dy
+ =\int_0^1\!\mathrm dy\int_{\sqrt y}^1f(x,y)\,\mathrm dx
+ +\int_{-1}^0\!\mathrm dy\int_{-y}^1f(x,y)\,\mathrm dx}
+ {\int_0^1\!\mathrm dx\int_0^{\sqrt{2x-x^2}}f(x,y)\,\mathrm dy
+ +\int_1^2\!\mathrm dx\int_0^{2-x}f(x,y)\,\mathrm dy
+ =\int_0^1\!\mathrm dy\int_{1-\sqrt{1-y^2}}^{2-y}f(x,y)\,\mathrm dx}
+ {\int_0^{\frac\pi3}\!\mathrm d\theta\int_0^1f(r\cos\theta,r\sin\theta)r\,\mathrm dr
+ =\int_0^1r\,\mathrm dr\int_0^{\frac\pi3}f(r\cos\theta,r\sin\theta)\,\mathrm d\theta}
+ {\int_{-\frac\pi2}^{\frac\pi2}\!\mathrm d\theta\int_0^{2\cos\theta} f(r\cos\theta,r\sin\theta)r\,\mathrm dr
+ =\int_0^2r\,\mathrm dr\int_{\pi-\arccos\frac r2}^{\arccos\frac r2}
+ f(r\cos\theta,r\sin\theta)\,\mathrm d\theta}
+\ZYWorkbookEndQuestion
+
+% source [365, 2]; original printed question 例14.7
+\ZYWorkbookQuestion{calc-014-ex-007}{例14.7}{calculation}
+已知 $f(x)$ 具有三阶连续的导数，且 $f(0)=f'(0)=f''(0)=-1$，$f(2)=-\frac12$，计算累次积分
+\[
+ I=\int_0^2\!\mathrm dx\int_0^x\sqrt{(2-x)(2-y)}f'''(y)\,\mathrm dy.
+\]
+\ZYWorkbookEndQuestion
+
+% source [365, 30]; original printed question 例14.8
+\ZYWorkbookQuestion{calc-014-ex-008}{例14.8}{calculation}
+确定积分区域 $D$，使得二重积分
+$I=\iint_D\left(1-x^2-\frac{y^2}{2}\right)\,\mathrm dx\mathrm dy$ 达到最大值。
+\ZYWorkbookEndQuestion
+
+% source [366, 2]; original printed question 例14.9
+\ZYWorkbookQuestion{calc-014-ex-009}{例14.9}{proof}
+设函数 $f(x)$ 连续，且 $1\leq f(x)\leq 2$，$x\in[0,1]$，证明：
+$\displaystyle\iint_D\frac{f(x)}{f(y)}\,\mathrm dx\,\mathrm dy\leq\frac98$，其中
+$D=\{(x,y)\mid 0\leq x\leq1,\,0\leq y\leq1\}$。
+\ZYWorkbookEndQuestion
+
+% source [366, 45]; original printed question 例14.10
+\ZYWorkbookQuestion{calc-014-ex-010}{例14.10}{proof}
+已知函数 $f(x,y)$ 具有二阶连续偏导数，且关于变量 $x$ 和 $y$ 的周期均为 $1$，记
+\[
+ I=\int_{-1}^1 \mathrm dx\int_{-1}^1 f(x,y)
+   \left[\frac{\partial^2f(x,y)}{\partial x^2}
+   +\frac{\partial^2f(x,y)}{\partial y^2}\right]\,\mathrm dy.
+\]
+\begin{bookquestions}
+ \item 证明 $\displaystyle I=-\iint_D
+ \left\{\left[\frac{\partial f(x,y)}{\partial x}\right]^2
+      +\left[\frac{\partial f(x,y)}{\partial y}\right]^2\right\}\mathrm dx\,\mathrm dy$，
+ 其中 $D=\{(x,y)\mid -1\leq x\leq1,\,-1\leq y\leq1\}$；
+ \item 若 $I\geq0$，证明 $f(x,y)$ 是常函数。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [370, 2]; original printed question 例14.11
+\ZYWorkbookQuestion{calc-014-ex-011}{例14.11}{calculation}
+设 $D=\{(r,\theta)\mid r\leq1,\,r\leq 2\cos\theta,\,\sin\theta\geq0\}$，
+计算 $\displaystyle\iint_D\left(2x-\dfrac12\right)\mathrm d\sigma$。
+\ZYWorkbookEndQuestion
+
+% source [370, 51]; original printed question 例14.12
+\ZYWorkbookQuestion{calc-014-ex-012}{例14.12}{choice}
+设 $J_i=\displaystyle\iint_{D_i}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy$（$i=1,2,3$），其中
+$D_1=\{(x,y)\mid0\leq x\leq1,\,0\leq y\leq1\}$，
+$D_2=\{(x,y)\mid0\leq x\leq1,\,0\leq y\leq\sqrt x\}$，
+$D_3=\{(x,y)\mid0\leq x\leq1,\,x^2\leq y\leq1\}$，则\bookchoiceblank。
+\bookchoices[mode=four,label=paren]
+ {$J_1<J_2<J_3$}{$J_3<J_1<J_2$}{$J_2<J_3<J_1$}{$J_2<J_1<J_3$}
+\ZYWorkbookEndQuestion
+
+% source [371, 41]; original printed question 例14.13
+\ZYWorkbookQuestion{calc-014-ex-013}{例14.13}{calculation}
+设 $D$ 是介于圆周 $x^2+y^2=4$ 与圆周 $(x+1)^2+y^2=1$ 之间的部分，计算二重积分
+$I=\displaystyle\iint_D(\sqrt{x^2+y^2}+y)\,\mathrm d\sigma$。
+\ZYWorkbookEndQuestion
+
+% source [372, 8]; original printed question 例14.14
+\ZYWorkbookQuestion{calc-014-ex-014}{例14.14}{calculation}
+已知
+$f(t)=\displaystyle\iint_{D(t):\,x^2+y^2\leq t^2}
+(\mathrm e^{x^2+y^2}-ky^2)\,\mathrm d\sigma$
+在 $t\in(0,+\infty)$ 内是单调增加函数，$k$ 为常数，求 $k$ 的取值范围。
+\ZYWorkbookEndQuestion
+
+% source [373, 25]; original printed question 例14.15
+\ZYWorkbookQuestion{calc-014-ex-015}{例14.15}{calculation}
+设 $D=\{(x,y)\mid |x|+|y|\leq2\}$，
+$f(x,y)=\begin{cases}
+ x^2,&|x|+|y|\leq1,\\[.3em]
+ \dfrac{1}{\sqrt{x^2+y^2}},&1<|x|+|y|\leq2,
+ \end{cases}$，计算二重积分
+$\displaystyle\iint_Df(x,y)\,\mathrm dx\,\mathrm dy$。
+\ZYWorkbookEndQuestion
+
+% source [374, 44]; original printed question 例14.16
+\ZYWorkbookQuestion{calc-014-ex-016}{例14.16}{standard}
+设 $D=\left\{(r,\theta)\mid0\leq\theta\leq\dfrac\pi4,\,0\leq r\leq\sec\theta\right\}$，
+则 $\displaystyle\iint_D\sqrt{1-(x-y)^2}\,\mathrm d\sigma=\underline{\phantom{\hspace{14mm}}}$。
+\ZYWorkbookEndQuestion
+
+% source [375, 45]; original printed question 例14.17
+\ZYWorkbookQuestion{calc-014-ex-017}{例14.17}{calculation}
+设平面有界区域 $D$ 位于第一象限，由曲线 $x^2+y^2-xy=1$，$x^2+y^2-xy=2$ 与直线
+$y=\sqrt3x$，$y=0$ 围成，计算 $\displaystyle\iint_D\frac{1}{3x^2+y^2}\,\mathrm dx\,\mathrm dy$。
+\ZYWorkbookEndQuestion
+
+% source [376, 9]; original printed question 例14.18
+\ZYWorkbookQuestion{calc-014-ex-018}{例14.18}{calculation}
+设函数 $f(x,y)$ 具有连续偏导数，记 $D_\delta=\{(x,y)\mid\delta^2\le x^2+y^2\le1\}$。
+当 $x^2+y^2=1$ 时，$f(x,y)=0$，$f(0,0)=a$。记 $g(r,\theta)=f(r\cos\theta,r\sin\theta)$。
+\begin{bookquestions}[label=（\arabic*）]
+\item 计算 $r\cdot\dfrac{\partial g(r,\theta)}{\partial r}$；
+\item 计算 $\displaystyle\lim_{\delta\to0^+}\iint\limits_{D_\delta}
+ \frac{x\frac{\partial f(x,y)}{\partial x}+y\frac{\partial f(x,y)}{\partial y}}{x^2+y^2}\,\mathrm dx\,\mathrm dy$。
+\end{bookquestions}
+\ZYWorkbookEndQuestion
+
+% source [378, 2]; original printed question 例14.19
+\ZYWorkbookQuestion{calc-014-ex-019}{例14.19}{calculation}
+\DoubleFourteenCloseFigLink{ex14-19-wedge}{如图所示}，平面区域 $D$ 由直线 $x+y=1$，$x+y=2$，$y=x$ 和 $y=2x$ 围成，计算二重积分
+$\displaystyle\iint\limits_D (x+y)\,\mathrm dx\,\mathrm dy$。
+\[
+ \DoubleFourteenCloseFigAnchor{ex14-19-wedge}\DoubleFourteenWedgeChangeFigure
+\]
+\ZYWorkbookEndQuestion
+
+% source [378, 22]; original printed question 例14.20
+\ZYWorkbookQuestion{calc-014-ex-020}{例14.20}{calculation}
+设 $D=\{(x,y)\mid(x-1)^2+(y-1)^2\le2,y\ge x\}$，计算二重积分
+$\displaystyle\iint\limits_D(x-y)\,\mathrm dx\,\mathrm dy$。
+\ZYWorkbookEndQuestion
+
+% source [379, 13]; original printed question 例14.21
+\ZYWorkbookQuestion{calc-014-ex-021}{例14.21}{fill}
+设 $a>0,b>0,\Gamma(a)=\displaystyle\int_0^{+\infty}x^{a-1}\mathrm e^{-x}\,\mathrm dx$，
+则 $\displaystyle\int_0^1x^{a-1}(1-x)^{b-1}\,\mathrm dx=$\bookblank[4em]。
+\ZYWorkbookEndQuestion
+
