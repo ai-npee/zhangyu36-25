@@ -1,0 +1,31 @@
+\LArow[5]{\hspace*{2em}又因$\LAA\LAT=[\LAal_1,\;\LAal_2,\;\cdots,\;\LAal_n]\LAT=\LAcol{\LAal_1\LAT\\\LAal_2\LAT\\\vdots\\\LAal_n\LAT}$，故满足方程组$\LAA\LAT\LAma y=\LAZ$的任何解向量$\LAal$，均有$\LAal_j\LAT\LAal=0$（$j=1,2,\cdots,n$）．}
+
+因此，
+\LAeq[4]{\LAal\LAT\LAbe=\LAbe\LAT\LAal=k_1\LAal_1\LAT\LAal+k_2\LAal_2\LAT\LAal+\cdots+k_n\LAal_n\LAT\LAal=0.}
+
+充分性．由于满足方程组$\LAA\LAT\LAma y=\LAZ$的任何解向量$\LAal$，均有$\LAal\LAT\LAbe=\LAbe\LAT\LAal=0$，所以满足方程组
+\LArow[5]{\null\hfill$\begin{cases}\LAA\LAT\LAma y=\LAZ,\\\LAbe\LAT\LAma y=0,\end{cases}\text{亦即 }\LAMxy{\LAA\LAT}{\LAbe\LAT}\LAma y=\LAZ$．\hfill\phantomsection\label{ex_sys_orthogonal_star}（*）}
+
+令$r(\LAA)=r$，则$r(\LAA\LAT)=r$，从而方程组$\LAA\LAT\LAma y=\LAZ$的基础解系含$m-r$个线性无关的解向量．因为满足方程组$\LAA\LAT\LAma y=\LAZ$的任何解向量$\LAal$都满足方程组\LSBstar，以及满足方程组\LSBstar 的任何解向量$\LAal$必满足方程组$\LAA\LAT\LAma y=\LAZ$，所以方程组\LSBstar 与方程组$\LAA\LAT\LAma y=\LAZ$同解，故方程组\LSBstar 的基础解系中解向量个数为$m-r$．于是
+\LAeq[4]{\LAR{\LSadj\LAA\LAbe}=\LAR{\LAMxy{\LAA\LAT}{\LAbe\LAT}}=m-(m-r)=r.}
+\LArow[4]{\hspace*{2em}因而$r(\LAA)=\LAR{\LSadj\LAA\LAbe}=r$，故非齐次线性方程组$\LSBAj$有解．}
+\end{bookproof}
+\end{bookexample}
+\begin{bookexample}[ex_sys_alt_aug]
+设$\LAA$是$m\times n$矩阵，$\LSb$是$m$维列向量，则$\LSfull$有解是方程组$\LAMxy{\LAA\LAT}{\LSb\LAT}\LSx=\LAMxy{\LAZ}1$无解的\bookchoiceblank{}．
+\bookchoices[mode=two,label=paren]{充分非必要条件}{必要非充分条件}{既非充分也非必要条件}{充要条件}
+\begin{booksolution}
+应选（D）．
+
+若$\LSfull$有解，则$r(\LAA)=\LAR{\LSaug}$，即$r(\LAA\LAT)=\LAR{\LAMxy{\LAA\LAT}{\LSb\LAT}}$，故
+\LAeq[4]{\LAR{\LAm{\LAA\LAT}\LAZ{\LSb\LAT}1}\ge r(\LAA\LAT)+1=\LAR{\LAMxy{\LAA\LAT}{\LSb\LAT}}+1>\LAR{\LAMxy{\LAA\LAT}{\LSb\LAT}},}
+即$\LAMxy{\LAA\LAT}{\LSb\LAT}\LSx=\LAMxy{\LAZ}1$无解．
+
+若方程组$\LAMxy{\LAA\LAT}{\LSb\LAT}\LSx=\LAMxy{\LAZ}1$无解，则$\LAR{\LAMxy{\LAA\LAT}{\LSb\LAT}}+1=\LAR{\LAm{\LAA\LAT}\LAZ{\LSb\LAT}1}$．
+
+又由$\LAm{\LAA\LAT}\LAZ{\LSb\LAT}1\LAm{\LAE_m}\LAZ{-\LSb\LAT}1=\LAm{\LAA\LAT}\LAZ\LAZ1$知，
+$\LAR{\LAm{\LAA\LAT}\LAZ{\LSb\LAT}1}=r(\LAA\LAT)+1$，于是
+\LAeq[3]{\LAR{\LAMxy{\LAA\LAT}{\LSb\LAT}}=r(\LAA\LAT),\quad r(\LAA)=\LAR{\LSaug},}
+即$\LSfull$有解，选（D）．
+\end{booksolution}
+\end{bookexample}

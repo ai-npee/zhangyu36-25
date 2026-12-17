@@ -1,0 +1,50 @@
+% Source page: pages-073
+\begin{bookexample}[example-2-9]
+已知 $x_1=\frac12$，$2x_{n+1}+x_n^2=1\ (n=1,2,\ldots)$，求 $\lim_{n\to\infty}x_n$。
+\bookrole{解}“先斩后奏”，以下打引号的过程不应出现在答题卡上，而应出现在草稿纸上。
+
+“若 $\lim_{n\to\infty}x_n=A$（存在），则 $2A+A^2=1$，即 $A^2+2A-1=0$，解得 $A=\frac{-2\pm\sqrt{4+4}}2=-1\pm\sqrt2$，由 $x_{n+1}=\frac{1-x_n^2}2$，得 $0<x_2=\frac{1-x_1^2}2=\frac38<\frac12$，设 $0<x_k<\frac12$，则 $0<x_{k+1}=\frac{1-x_k^2}2<\frac12$，于是 $x_n>0$，$A\ge0$，取 $A=\sqrt2-1$。”
+
+记 $A=\sqrt2-1$，于是 $A=\frac{1-A^2}2$，则
+\[
+|x_{n+1}-A|=\left|\frac{1-x_n^2}2-\frac{1-A^2}2\right|
+=\frac12|x_n^2-A^2|=\frac12|x_n+A|\cdot|x_n-A|.
+\]
+又当 $n>1$ 时，$x_n<\frac12$，故 $x_n+A<\frac12+\sqrt2-1=\sqrt2-\frac12$，于是
+\[
+\begin{aligned}
+|x_{n+1}-A|&<\frac12\left(\sqrt2-\frac12\right)\cdot|x_n-A|
+=\frac{2\sqrt2-1}4|x_n-A|\\
+&<\left(\frac{2\sqrt2-1}4\right)^2|x_{n-1}-A|
+<\cdots<\left(\frac{2\sqrt2-1}4\right)^n|x_1-A|,
+\end{aligned}
+\]
+当 $n\to\infty$ 时，$\left(\frac{2\sqrt2-1}4\right)^n\to0^+$，故 $\lim_{n\to\infty}x_{n+1}=A$，即 $\lim_{n\to\infty}x_n=\sqrt2-1$。
+\end{bookexample}
+
+\begin{bookquestions}[resume=seqRecurrence]
+\item \textbf{若 $x_{n+1}=f(x_n)$，$f(x)$ 不易求导或 $f'(x)$ 不满足 $|f'(x)|\le k<1$。}
+\end{bookquestions}
+
+\begin{bookcircleditems}[series=seqMonotone]
+\item \textbf{直接比较 $x_{n+1}$ 与 $x_n$ 大小，定单调。}
+\end{bookcircleditems}
+
+\begin{bookexample}[example-2-10]
+若 $0<x_n<1$，$x_{n+1}=1-\sqrt{1-x_n}\ (n=1,2,\ldots)$，求：
+\begin{bookquestions}
+\item $\lim_{n\to\infty}x_n$；
+\item $\lim_{n\to\infty}\frac{x_{n+1}}{x_n}$。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep\label{seq-210-first}由 $x_{n+1}=1-\sqrt{1-x_n}=\frac{x_n}{1+\sqrt{1-x_n}}<x_n$，$0<x_n<1$，知数列 $\{x_n\}$ 单调减少且有下界，故数列 $\{x_n\}$ 收敛。
+
+设 $\lim_{n\to\infty}x_n=a$，则有 $a=1-\sqrt{1-a}$，解得 $a=0$（$a=1$ 舍去），故 $\lim_{n\to\infty}x_n=0$。
+
+\bookanswerstep 由（\ref{seq-210-first}）可知，
+$\lim_{n\to\infty}\frac{x_{n+1}}{x_n}
+=\lim_{n\to\infty}\frac{1-\sqrt{1-x_n}}{x_n}
+=\lim_{n\to\infty}\frac1{1+\sqrt{1-x_n}}=\frac12$。
+\end{bookexample}
+
+\begin{bookexample}[example-2-11]
+设 $x_1>a>0$，$x_{n+1}=\sqrt{x_n^2-2ax_n+2a^2}\ (n=1,2,\ldots)$，求 $\lim_{n\to\infty}x_n$。

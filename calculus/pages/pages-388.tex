@@ -1,0 +1,52 @@
+% Original printed 388. Continues Example 15.4; opens Example 15.5 and its second proof.
+\begin{align*}
+ y&=\mathrm e^{\int\frac2x\,\mathrm dx}
+ \left(\int\frac{2\ln x-1}{2x}\,\mathrm e^{-\int\frac2x\,\mathrm dx}\,\mathrm dx+C\right)\\
+ &=x^2\left(\int\frac{2\ln x-1}{2x^3}\,\mathrm dx+C\right)
+ =x^2\left[-\frac14\int(2\ln x-1)\,\mathrm d\left(\frac1{x^2}\right)+C\right]\\
+ &=x^2\left(-\frac{\ln x}{2x^2}+C\right)=-\frac12\ln x+Cx^2.
+\end{align*}
+代入 $x=1,\ y=\frac14$，得 $C=\frac14$，所以 $y=-\frac12\ln x+\frac14x^2$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 根据弧长计算公式，得
+\begin{align*}
+ s&=\int_1^{\mathrm e}\sqrt{1+(y')^2}\,\mathrm dx
+ =\int_1^{\mathrm e}\sqrt{1+\left(-\frac1{2x}+\frac x2\right)^2}\,\mathrm dx\\
+ &=\frac12\int_1^{\mathrm e}\left(x+\frac1x\right)\,\mathrm dx
+ =\left.\frac12\left(\frac12x^2+\ln x\right)\right|_1^{\mathrm e}\\
+ &=\frac14\mathrm e^2+\frac14.
+\end{align*}
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-15-5]
+已知微分方程 $y'+y=f(x)$，其中 $f(x)$ 是 $\mathbb R$ 上的连续函数。
+\begin{bookquestions}
+\item 若 $f(x)=x$，求方程的通解；
+\item 若 $f(x)$ 是周期为 $T$ 的函数，证明：方程存在唯一的以 $T$ 为周期的解。
+\end{bookquestions}
+\bookanswersteprole{解}当 $f(x)=x$ 时，方程化为 $y'+y=x$，其通解为
+\begin{align*}
+ y&=\mathrm e^{-x}\left(C_1+\int x\mathrm e^x\,\mathrm dx\right)
+   =\mathrm e^{-x}(C_1+x\mathrm e^x-\mathrm e^x)\\
+  &=C_1\mathrm e^{-x}+x-1\quad\text{（$C_1$ 为任意常数）}.
+\end{align*}
+\bookanswersteprole{证}方程 $y'+y=f(x)$ 的通解为
+$y=\mathrm e^{-\int_0^x\mathrm dx}\left[C_2+\int_0^x\mathrm e^{\int_0^t\mathrm dx}f(t)\,\mathrm dt\right]$，即
+\[
+ y=\mathrm e^{-x}\left[C_2+\int_0^x\mathrm e^t f(t)\,\mathrm dt\right].
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $y(x)=\mathrm e^{-x}\left[C_2+\int_0^x\mathrm e^t f(t)\,\mathrm dt\right]$，得
+\[
+ y(x+T)-y(x)=\mathrm e^{-x}\left[\left(\frac1{\mathrm e^T}-1\right)C_2
+     +\frac1{\mathrm e^T}\int_0^{x+T}\mathrm e^t f(t)\,\mathrm dt-\int_0^x\mathrm e^t f(t)\,\mathrm dt\right].
+\]
+\bookproseparagraph 因为 $f(x)$ 是周期为 $T$ 的连续函数，所以
+\begin{align*}
+ \frac1{\mathrm e^T}\int_0^{x+T}\mathrm e^t f(t)\,\mathrm dt
+ &=\frac1{\mathrm e^T}\int_0^T\mathrm e^t f(t)\,\mathrm dt
+  +\frac1{\mathrm e^T}\int_T^{x+T}\mathrm e^t f(t)\,\mathrm dt\\
+ &=\frac1{\mathrm e^T}\int_0^T\mathrm e^t f(t)\,\mathrm dt
+  +\frac1{\mathrm e^T}\int_0^x\mathrm e^{u+T} f(u+T)\,\mathrm du
+\end{align*}

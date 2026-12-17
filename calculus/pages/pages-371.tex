@@ -1,0 +1,61 @@
+% Physical 388 / print 371. The original diagrams of Ex.14.12 and Ex.14.13.
+\begin{booktext}
+\hyperref[double14-fig-cuberoot-a]{如图(a)所示}，$D_1$ 被直线 $y=x$ 分成 $D_{11}$ 和 $D_{12}$ 两部分，故
+\[
+ \iint_{D_1}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy
+ =\iint_{D_{11}+D_{12}}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy,
+\]
+由于 $\sqrt[3]{x-y}=-\sqrt[3]{y-x}$，故由普通对称性，有
+$J_1=\displaystyle\iint_{D_1}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy=0$。
+
+\hyperref[double14-fig-cuberoot-b]{如图(b)所示}，作辅助线 $y=x^2$，将 $D_2$ 分为 $D_{21}$ 和 $D_{22}$ 两部分，
+由普通对称性知，
+\[
+ \iint_{D_{21}}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy=0.
+\]
+而在 $D_{22}$ 上，$\sqrt[3]{x-y}\geq0$，由保号性知，
+\[
+ J_2=\iint_{D_2}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy
+    =\iint_{D_{22}}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy>0.
+\]
+
+\hyperref[double14-fig-cuberoot-c]{如图(c)所示}，作辅助线 $y=\sqrt x$，将 $D_3$ 分为 $D_{31}$ 和 $D_{32}$ 两部分，
+由普通对称性知，
+\[
+ \iint_{D_{32}}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy=0.
+\]
+而在 $D_{31}$ 上，$\sqrt[3]{x-y}\leq0$，由保号性知，
+\[
+ J_3=\iint_{D_3}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy
+    =\iint_{D_{31}}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy<0.
+\]
+
+综上，$J_3<J_1<J_2$。
+\end{booktext}
+\bookneedspace{37mm}
+\begin{center}
+\DoubleCubeRootTriple
+\end{center}
+\end{bookexample}
+
+\begin{bookexample}[example-14-13]
+设 $D$ 是介于圆周 $x^2+y^2=4$ 与圆周 $(x+1)^2+y^2=1$ 之间的部分，计算二重积分
+$I=\displaystyle\iint_D(\sqrt{x^2+y^2}+y)\,\mathrm d\sigma$。
+\bookrole{解}\hyperref[double14-fig-tangent-disks]{如图所示}，
+由积分区域对称性和被积函数的奇偶性可知 $\displaystyle\iint_Dy\,\mathrm d\sigma=0$，所以
+\par\noindent
+\begin{minipage}[c]{.728\linewidth}
+\[
+\begin{aligned}
+ I&=\iint_D\sqrt{x^2+y^2}\,\mathrm d\sigma\\
+  &=2\left(\iint_{D_{\text{上}1}}\sqrt{x^2+y^2}\,\mathrm d\sigma+
+            \iint_{D_{\text{上}2}}\sqrt{x^2+y^2}\,\mathrm d\sigma\right)\\
+  &=2\left(\int_0^{\frac{\pi}2}\mathrm d\theta\int_0^2 r^2\,\mathrm dr+
+       \int_{\frac{\pi}2}^{\pi}\mathrm d\theta\int_{-2\cos\theta}^2 r^2\,\mathrm dr\right)
+\end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.246\linewidth}\centering
+\phantomsection\label{double14-fig-tangent-disks}\DoubleTangentDisks
+\end{minipage}\par
+% p372 evaluates the same integral, then closes the example.

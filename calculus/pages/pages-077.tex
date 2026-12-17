@@ -1,0 +1,43 @@
+% Source page: pages-077
+\par 由 $f_1(x)$ 严格单调增加，知 $f_1(\eta)<f_1(x)$，故 $f_2(x)<f_1(x)$，且
+\[
+f'_2(x)=\frac{xf_1(x)-\int_0^x f_1(t)\,\mathrm dt}{x^2}
+=\frac{f_1(x)-f_1(\eta)}{x}>0,
+\]
+\par\booklistcontinuation 故 $f_2(x)$ 严格单调增加。
+
+仿（1）的处理方法，当 $x>0$ 时，有
+\[
+\begin{aligned}
+f_2(x)&>\lim_{x\to0^+}f_2(x)
+=\lim_{x\to0^+}\frac{\int_0^x f_1(t)\,\mathrm dt}{x}
+\booklongequal{\text{洛必达法则}}\lim_{x\to0^+}f_1(x)
+=\lim_{x\to0^+}\frac{\int_0^x f_0(t)\,\mathrm dt}{x}\\
+&\booklongequal{\text{洛必达法则}}\lim_{x\to0^+}f_0(x)=f_0(0).
+\end{aligned}
+\]
+\par 于是有 $f_n(x)<f_{n-1}(x)<\cdots<f_0(x)$，即 $f_n(x)$ 随 $n$ 增大而减小，又由（2）知 $f_n(x)$ 是严格单调增加函数，且
+\[
+\begin{aligned}
+f_n(x)&>\lim_{x\to0^+}f_n(x)=\lim_{x\to0^+}\frac{\int_0^x f_{n-1}(t)\,\mathrm dt}{x}\\
+&=\lim_{x\to0^+}f_{n-1}(x)=\cdots=\lim_{x\to0^+}f_1(x)=\lim_{x\to0^+}f_0(x)=f_0(0),
+\end{aligned}
+\]
+\par\booklistcontinuation 即数列 $\{f_n(x)\}$ 单调减少且有下界，故对任意的 $x>0$，$\displaystyle\lim_{n\to\infty}f_n(x)$ 极限存在。
+\end{bookquestions}
+\end{bookexample}
+
+\SeqMappedSection{3}{见到递推项间的不等式关系}{见到 $f(x_n,x_{n+1})$，且其是含 $x_n,x_{n+1}$ 的不等式关系}
+比较 $x_n,x_{n+1}$ 的大小，定 $x_n$ 的上、下界。
+
+\begin{bookexample}[example-2-16]若 $x_{n+1}+\dfrac4{x_n}<4$，$x_n>0$，$n=1,2,\ldots$，证明数列 $\{x_n\}$ 收敛，并求 $\displaystyle\lim_{n\to\infty}x_n$。
+
+\bookrole{解}由 $x_{n+1}+\dfrac4{x_n}<4$，$x_n>0$，得 $0<x_n<4$，于是
+$x_{n+1}-x_n<4-\left(\dfrac4{x_n}+x_n\right)\leq4-4=0$，因此由单调有界准则知，数列 $\{x_n\}$ 收敛。
+
+设 $\displaystyle\lim_{n\to\infty}x_n=a$，则有 $a+\dfrac4a\leq4$，即 $(a-2)^2\leq0$，于是 $a=2$，即 $\displaystyle\lim_{n\to\infty}x_n=2$。
+\end{bookexample}
+
+\begin{bookexample}[example-2-17]若 $(1-x_{n+1})x_n>\dfrac14\ (n=1,2,\ldots)$，$0<x_n<1$，证明数列 $\{x_n\}$ 收敛，并求 $\displaystyle\lim_{n\to\infty}x_n$。
+
+\bookrole{解}由题设可知，$\dfrac12<\sqrt{(1-x_{n+1})x_n}\leq\dfrac{1-x_{n+1}+x_n}{2}$，故 $x_n\geq x_{n+1}$。又 $0<x_n<1$，因此由单调有界准则知，数列 $\{x_n\}$ 收敛。

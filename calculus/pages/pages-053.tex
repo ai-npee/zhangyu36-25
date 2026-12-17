@@ -1,0 +1,74 @@
+% Source page: pages-053
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 综上，
+\[
+f(x)=\begin{cases}e^{\frac{x}{x-1}},&x\ne1,\\0,&x=1.\end{cases}
+\]
+
+\bookproseparagraph 而 $\displaystyle\lim_{x\to1^+}e^{\frac{x}{x-1}}=+\infty$，故 $x=1$ 为无穷间断点。
+\end{bookcjkbody}
+\end{bookexample}
+\end{booktext}
+\begin{booktext}
+\bookmapheading{limit_13}
+
+\setcounter{booksmalltype}{0}
+\booksmalltypeheading{limit_small_1}{普通函数型。}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\to0$ 时，
+\end{bookcjkbody}
+\[
+\ChapterOneStandardEquivalents
+\]
+\begin{booknote}
+\begin{bookquestions}
+\item 当 $x\to0$ 时，$\ln(x+\sqrt{1+x^2})\sim x$。
+
+\textbf{证} 由于 $
+\lim_{x\to0}\frac{\ln(x+\sqrt{1+x^2})}{x}
+=\lim_{x\to0}\frac{\dfrac1{\sqrt{1+x^2}}}{1}=1$，
+于是当 $x\to0$ 时，$\ln(x+\sqrt{1+x^2})\sim x$。
+\item 当 $x\to0$ 时，$1-\cos^\alpha x\sim\frac\alpha2x^2$。
+
+\providecommand{\ChOnePrintedBlueReviewOn}{1}
+\vspace{4.0bp}
+\textbf{证} 当 $x\to0$ 时，$
+1-\cos^\alpha x=1-(1+\cos x-1)^\alpha
+\sim\mathord{\tikz[baseline=(cos-equivalent.base),x=1bp,y=1bp]{%
+  \node[inner sep=0pt,outer sep=0pt] (cos-equivalent) {$-\alpha(\cos x-1)$};
+  \ifnum\ChOnePrintedBlueReviewOn=1\relax
+    \begin{scope}[overlay]
+      \draw[bookblue,line width=.49bp,-{Stealth[length=1.1mm,width=1.12mm]}]
+        ([xshift=-31bp,yshift=1.3bp]cos-equivalent.north west)
+        .. controls ([xshift=-11bp,yshift=11.0bp]cos-equivalent.north west)
+           and ([xshift=9bp,yshift=8.8bp]cos-equivalent.north west)
+        .. ([xshift=18bp,yshift=1.85bp]cos-equivalent.north west);
+      \node[anchor=south,inner sep=.1bp,text=bookblue,font=\scriptsize]
+        at ([xshift=-5bp,yshift=8.3bp]cos-equivalent.north west)
+        {$(1+u)^\alpha-1\sim\alpha u,\ u\to0$};
+    \end{scope}
+  \fi
+}}
+\sim\frac\alpha2x^2$。
+\end{bookquestions}
+\end{booknote}
+
+\booksmalltypeheading{limit_small_2}{类型不同的差函数型。}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\to0$ 时，
+\end{bookcjkbody}
+\[
+\ChapterOneDifferenceEquivalents
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 亦可广义化：$x\to\text{狗}$。
+
+\bookproseparagraph 注意恒等变形创造差函数，例如
+\end{bookcjkbody}
+\begin{bookcircleditems}
+\item $x-\ln(1+\tan x)=x-\tan x+\tan x-\ln(1+\tan x)$；
+\item $\sin x+\ln(1-\sin x)=-[-\sin x-\ln(1-\sin x)]$；
+\item $f(x)-\tan x=f(x)-x+x-\tan x$。
+\end{bookcircleditems}
+\end{booktext}

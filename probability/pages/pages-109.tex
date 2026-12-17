@@ -1,0 +1,58 @@
+% source-page: pages-109
+\pbturn
+\begin{booktext}
+\pbECompact
+\pbIInline{pbIParam}{求参数}求参数$\pbBSystem{
+ \mbox{\pbIAnchor{pbIParamA}若似然函数有驻点，则令$\displaystyle\pbIStationary$，解出$\pbITheta$；}\\[4bp]
+ \mbox{\pbIAnchor{pbIParamB}若似然函数无驻点（单调），则用定义求$\pbITheta$；}\\[4bp]
+ \mbox{\pbIAnchor{pbIParamC}若似然函数为常数，则用定义求$\pbITheta$，此时$\pbITheta$不唯一．}}$
+\pbgap{4}
+\pbIInline{pbIInvariant}{最大似然估计量的不变性原则}最大似然估计量的不变性原则．
+\pbgap{7}
+设$\pbITheta$是总体分布中未知参数$\theta$的最大似然估计，函数$u=u(\theta)$\pbGnote{-.25}{3}{\draw[probarr](0,0)to[bend left=17](11.2,5.45);\pbGCue{12,4}{此为充分条件，考题中若出现且\\$u$可导，求导验其单调即可．}}具有单值的反函数$\theta=\theta(u)$，则$\hat u=u(\pbITheta)$是$u(\theta)$的最大似然估计．
+\end{booktext}
+\pbgap{4}
+\begin{bookexample}[probexIAC]
+\pbEDeriv
+设总体$X$服从参数$\lambda$（$\lambda>0$但未知）的\bookcrossref{pbBPoisson}{泊松分布}，$X_1,X_2,\cdots,X_n$是来自总体$X$的一个简单随机样本，则$P\{X=0\}$的最大似然估计量为\bookblank[4em]．
+\begin{booksolution}
+\pbEDeriv
+\pbESol{probexIAC}应填$\mathrm e^{-\pbHX}$．
+
+设$X_1,X_2,\cdots,X_n$对应的样本值为$x_1,x_2,\cdots,x_n$，则似然函数为
+\pbgap{3}
+\pbeq{\begin{pbAligned}
+ L(\lambda)&=P\{X=x_1\}P\{X=x_2\}\cdots P\{X=x_n\}\\[4bp]
+ &=\frac{\lambda^{x_1}}{x_1!}\mathrm e^{-\lambda}\cdot\frac{\lambda^{x_2}}{x_2!}\mathrm e^{-\lambda}\cdot\cdots\cdot\frac{\lambda^{x_n}}{x_n!}\mathrm e^{-\lambda}=\frac{\mathrm e^{-n\lambda}}{x_1!x_2!\cdots x_n!}\lambda^{\sum\limits_{i=1}^n x_i}\ ,
+\end{pbAligned}}
+\pbgap{3}
+\pbSo{即}{\ln L(\lambda)=-n\lambda-\pbGsum\ln(x_i!)+\left(\pbGsum x_i\right)\ln\lambda.}
+\pbgap{3}
+令$\dfrac{\mathrm d[\ln L(\lambda)]}{\mathrm d\lambda}=0$，即$-n+\dfrac{\displaystyle\pbGsum x_i}{\lambda}=0$，解得$\displaystyle\lambda=\frac1n\pbGsum x_i=\pbIBarX$，即$\lambda$的最大似然估计量为$\displaystyle\pbGavg=\pbHX$．代入$P\{X=0\}=\dfrac{\lambda^0}{0!}\mathrm e^{-\lambda}=\mathrm e^{-\lambda}$，由最大似然估计量的\bookcrossref{pbIInvariant}{不变性原则}，得$P\{X=0\}$的最大似然估计量为$\mathrm e^{-\pbHX}$．
+\end{booksolution}
+\begin{booknote}[top=5bp,bottom=6bp]
+\pbFNoteTight
+\pbIAnchor{pbICommonTable}常见分布的矩估计量和最大似然估计量．\par
+\begingroup
+\pbsize{7.53}{12.8}\renewcommand\arraystretch{1.01}\tabcolsep=0pt\arrayrulewidth=.46bp\relax
+\noindent\begin{tabular}{|c|c|c|}
+\hline
+\makebox[.246\linewidth]{$X$服从的分布}&\makebox[.346\linewidth]{\ProbLink{pbIMoment}{矩估计量}}&\makebox[.401\linewidth]{\ProbLink{pbIMLE}{最大似然估计量}}\\[1bp]\hline
+$0\text{—}1$分布&$\hat p=\pbHX$&$\hat p=\pbHX$\\[1bp]\hline
+$B(n,p)$&\rule{0pt}{14.5bp}$\hat p=\dfrac{\pbHX}n$&$\hat p=\dfrac{\pbHX}n$\\[5bp]\hline
+$G(p)$&\rule{0pt}{14.5bp}$\hat p=\dfrac1{\pbHX}$&$\hat p=\dfrac1{\pbHX}$\\[5bp]\hline
+$P(\lambda)$&$\pbILambda=\pbHX$&$\pbILambda=\pbHX$\\[1bp]\hline
+\rule[-26bp]{0pt}{56bp}$U(a,b)$&
+$\begin{pbAligned}\hat a&=\pbHX-\pbIStdRoot\\[5bp]\hat b&=\pbHX+\pbIStdRoot\end{pbAligned}$&
+$\begin{pbAligned}\hat a&=\min\{X_1,X_2,\cdots,X_n\}\\[4bp]\hat b&=\max\{X_1,X_2,\cdots,X_n\}\end{pbAligned}$\\[5bp]\hline
+$E(\lambda)$&\rule{0pt}{14bp}$\pbILambda=\dfrac1{\pbHX}$&$\pbILambda=\dfrac1{\pbHX}$\\[7bp]\hline
+$N(\mu,\sigma^2)$&$\displaystyle\hat\mu=\pbHX\ ,\quad\hat\sigma^2=\frac1n\pbGsum(X_i-\pbHX)^2$&
+{$\begin{array}{@{}l@{}}
+ \displaystyle\rule{0pt}{16.5bp}\mu\ ,\ \sigma^2\text{均未知：}\ \hat\mu=\pbHX\ ,\quad\hat\sigma^2=\frac1n\pbGsum(X_i-\pbHX)^2\ ;\\[5bp]
+ \displaystyle\quad\mu\text{已知，}\sigma^2\text{未知：}\ \hat\sigma^2=\frac1n\pbGsum(X_i-\mu)^2\ ;\\[6bp]
+ \displaystyle\qquad\quad\mu\text{未知，}\sigma^2\text{已知：}\ \hat\mu=\pbHX
+\end{array}$}\\[5bp]\hline
+\end{tabular}\par
+\endgroup
+\end{booknote}
+\end{bookexample}

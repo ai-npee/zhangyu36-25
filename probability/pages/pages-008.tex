@@ -1,0 +1,56 @@
+% source-page: pages-008
+\pbturn
+\begin{probexample}{probexAAG}
+在$1{\sim}100$的整数中随机地取一个数，则取到的整数既不能被$2$整除，又不能被$3$整除的概率为\pbblank．
+\pbgap{10}
+\begin{probsolution}
+应填$\dfrac{33}{100}$．\par
+设$A$为事件“取到的数能被$2$整除”，$B$为事件“取到的数能被$3$整除”，则
+\pbgap{8}
+\pbeq{\begin{pbAligned}p&=P(\bar A\bar B)=P(\overline{A\cup B})\\
+ &=1-P(A\cup B)\\
+ &=1-[P(A)+P(B)-P(AB)].\end{pbAligned}}
+\pbgap{6}
+由$\dfrac{100}2=50$，故$P(A)=\dfrac{50}{100}=\dfrac12$．又$33<\dfrac{100}3<34$，故$P(B)=\dfrac{33}{100}$．\par
+\pbgap{5}
+同时能被$2$与$3$整除，即能被$6$整除，由$16<\dfrac{100}6<17$，则
+\pbgap{6}
+\pbeq{P(AB)=\frac{16}{100}=\frac4{25}\ .}
+故
+\pbgap{10}
+\pbeq{p=1-\left(\frac12+\frac{33}{100}-\frac4{25}\right)=\frac{33}{100}\ .}
+\end{probsolution}
+\end{probexample}
+\pbgap{5}
+\begin{probexample}{probexAAH}
+已知$P(A)=P(B)=P(C)=a$，且$P(ABC)=P(\bar A\cap\bar B\cap\bar C)$．若
+\pbgap{5}
+\pbeq{2P(ABC)=P(AB)+P(AC)+P(BC)-\frac12\ ,}
+\noindent 则$a=$\pbblank．
+\pbgap{6}
+\begin{probsolution}
+应填$\dfrac12$．\par
+由$P(ABC)=P(\bar A\cap\bar B\cap\bar C)$，得
+\pbgap{8}
+\pbeq{\begin{pbAligned}
+ 2P(ABC)&=2P(\bar A\cap\bar B\cap\bar C)=2[1-P(\overline{\bar A\cap\bar B\cap\bar C})]\\
+ &=2-2P(A\cup B\cup C)\\
+ &=2-2[P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)]\\
+ &=2-6a+2P(AB)+2P(AC)+2P(BC)-2P(ABC),\end{pbAligned}}
+\noindent\makebox[0pt][l]{即}\makebox[\linewidth][c]{$\displaystyle\begin{pbAligned}[t]
+ 2P(ABC)&=1-3a+P(AB)+P(AC)+P(BC)\\
+ &=P(AB)+P(AC)+P(BC)-\dfrac12,\end{pbAligned}$}\par
+\pbgap{4}
+\noindent 于是$1-3a=-\dfrac12$，解得$a=\dfrac12$．
+\end{probsolution}
+\end{probexample}
+\pbgap{18}
+\pbtopic{pbDisjoint}{用互斥处理}
+\begin{probknowledge}
+\pbRule{pbDisjointUnion}$\,A\cup B=A\cup\bar AB=B\cup A\bar B=A\bar B\cup AB\cup\bar AB$．
+\pbgap{8}
+\begin{probnote}
+于是有$P(A\cup B)=P(A\cup\bar AB)=P(B\cup A\bar B)=P(A\bar B\cup AB\cup\bar AB)=P(A\bar B)+P(AB)+P(\bar AB)$．
+\end{probnote}
+\pbgap{9}
+\pbRule{pbPartition}若$B_1$，$B_2$，$B_3$为完备事件组，则$A=AB_1\cup AB_2\cup AB_3$．

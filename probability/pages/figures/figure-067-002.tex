@@ -1,0 +1,16 @@
+% source-page: pages-067  Curvilinear region (TikZ only).
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=0mm]
+\begin{scope}[shift={(8,0)},x=13.5mm,y=13.5mm]
+ \fill[pblight!63] plot[domain=0:1,samples=41] ({\x*\x},\x) -- plot[domain=1:0,samples=41] (\x,{\x*\x})--cycle;
+ \draw[probink,dashed] (0,1)node[probtxt,left=1mm]{$1$}--(1,1)--(1,0)node[probtxt,below=1mm]{$1$};
+ \draw[probarr] (-.16,0)--(1.38,0)node[probtxt,below=.5mm]{$x$};
+ \draw[probarr] (0,-.13)--(0,1.38)node[probtxt,left=.7mm]{$y$};
+ \node[probtxt,below left=.8mm]at(0,0){$O$};
+ \draw[probink] plot[domain=0:1,samples=41] ({\x*\x},\x)
+                 plot[domain=0:1,samples=41] (\x,{\x*\x});
+ \draw[probarr](.4,.632) to[out=142,in=170](.48,1.35)node[probtxt,right=.7mm]{$y=\sqrt x$};
+ \draw[probarr](.74,.548) to[out=3,in=195](1.42,.65)node[probtxt,right=.75mm]{$y=x^2$};
+ \draw[probarr](1,1)to[out=53,in=182](1.4,1.23)node[probtxt,right=.65mm]{$S=\int_0^1(\sqrt{x}-x^2)\mathrm dx=\dfrac13$};
+ \draw[probarr](-1.14,.07)to[out=66,in=182](-.45,.87);
+\end{scope}
+\end{tikzpicture}

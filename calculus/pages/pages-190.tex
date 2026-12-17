@@ -1,0 +1,38 @@
+% Source page: pages-190; scan physical page 207. Chapter 8 opening.
+\providecommand{\BookResearchCounterpart}[2]{#2}
+\EightChapterHeading{一元函数积分学的概念与性质}
+\bookpartheading[求连和、连积的极限]{\EightGoalMath}
+\bookmethod[18mm]{三向解题法}
+\vspace{3mm}
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{94}
+  \node[guidehead,guidefilled,minimum height=17mm] (goal) at (79,0) {\BookResearchCounterpart{c08-sum-product}{\EightGoalMath}};
+  \bookmapgoalprompt{goal}
+  \node[guideleaf,minimum width=13mm] (sum) at (49,25) {$\displaystyle\sum_{k=1}^n a_k$};
+  \node[guideleaf,minimum width=15mm] (prod) at (110,25) {$\displaystyle\prod_{k=1}^n a_k$};
+  \draw[guideedge] (goal.south)--(79,21) (sum.north)--(49,21)--(110,21)--(prod.north);
+  \draw[guideedge,-{Stealth[length=2.05mm]}] (prod.west)--(sum.east)
+    node[midway,above=.65mm,guidehint]{取对数};
+  \node[guideleaf,text width=19mm,minimum height=20mm] (basic) at (17.5,47)
+    {\EightMapLink{basic}{\shortstack{1. 基本型\\[1.5mm]（能凑成 $\dfrac in$）}}};
+  \node[guideleaf,text width=22mm,minimum height=20mm] (squeeze) at (56,47)
+    {\EightMapLink{squeeze}{\shortstack{2. 放缩型\\[1.5mm]（凑不成 $\dfrac in$）}}};
+  \node[guideleaf,text width=20mm,minimum height=20mm] (variable) at (96,47)
+    {\EightMapLink{variable}{\shortstack{3. 变量型\\[1.5mm] $\left(\dfrac xn i\right)$}}};
+  \node[guideleaf,text width=18mm,minimum height=13mm] (other) at (134,47)
+    {\EightMapLink{other}{4. 其他分\\割取高型}};
+  \draw[guideedge] (sum.south)--(49,42) (basic.north)--(17.5,42)--(134,42)--(other.north);
+  \foreach \concept in {squeeze,variable}
+    \draw[guideedge] (\concept.north)--(\concept.north |- 49,42);
+  \foreach \concept in {basic,squeeze,variable,other}
+    \draw[guideedge,line width=.56bp,-{Stealth[length=2.35mm,width=1.65mm]}]
+      ([xshift=15.5mm,yshift=-10mm]\concept.north east)--
+      ([yshift=-10mm]\concept.north east)
+      node[midway,above=.65mm,guidehint,font=\zhangyuHand\fontsize{8.1bp}{9.8bp}\selectfont]{细节处理};
+  \node[guidedetail,guidefilled,text width=17mm] (squeeze-rule) at (43,77)
+    {\EightMapLink{squeeze-rule}{夹逼准则}};
+  \node[guidedetail,guidefilled,text width=24mm] (squeeze-sum) at (68,77)
+    {\EightMapLink{squeeze-sum}{放缩后再凑 $\dfrac in$}};
+  \draw[guideedge] (squeeze.south)--(56,72) (squeeze-rule.north)--(43,72)--(68,72)--(squeeze-sum.north);
+\end{bookguidedmap}
+\end{booktext}

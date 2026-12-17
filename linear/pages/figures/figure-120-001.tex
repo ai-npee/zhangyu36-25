@@ -1,0 +1,9 @@
+% 三向解题法，第3张；同一根引出三条同时对角化结论。
+\begin{lamap}{184}{573}{188}
+\setcounter{laMapMain}{4}\setcounter{laMapSub}{0}
+\node[laroot](both)at(674,215){\LSHeading{both}{A、B 同时对角化的三大问题}{$\LAA$，$\LAB$同时对角化的三大问题}};
+\node[laleaf,anchor=north,text width=36mm](t1)at(358,287){\phantomsection\label{map_sim_both_1}\bookcrossref{sim_both_1}{$\LAA$，$\LAB$为实对称矩阵}，$\LAA\LAB=\LAB\LAA\Rightarrow$存在正交矩阵$\LSimQ$，使得$\LSimQ\LAT\LAA\LSimQ$，$\LSimQ\LAT\LAB\LSimQ$同时对角化};
+\node[laleaf,anchor=north,text width=38mm](t2)at(675,287){\phantomsection\label{map_sim_both_2}\bookcrossref{sim_both_2}{$\LAA$为正定矩阵，$\LAB$对称矩阵}$\Rightarrow$存在可逆矩阵$\LSimP$，使得$\LSimP\LAT\LAA\LSimP$，$\LSimP\LAT\LAB\LSimP$同时对角化};
+\node[laleaf,anchor=north,text width=47mm](t3)at(1036,287){\phantomsection\label{map_sim_both_3}\bookcrossref{sim_both_3}{若$f(\LAA)g(\LAB)=\LAE$，$\LSimA$}$\Rightarrow$存在可逆矩阵$\LSimP$，使得$\LSimP^{-1}\LAA\LSimP$，$\LSimP^{-1}\LAB\LSimP$同时对角化，其中$g(\lambda)\ne0$};
+\LSRail{both}{266}{t1,t2,t3}
+\end{lamap}

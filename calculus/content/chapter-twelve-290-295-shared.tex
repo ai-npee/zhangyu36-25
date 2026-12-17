@@ -1,0 +1,23 @@
+% Chapter 12 only: real p290–295 navigation and repeated source formulas.
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\newcommand{\IntApplyWorkTitle}{变力沿直线做功}
+\newcommand{\IntApplyPumpTitle}{抽水做功}
+\newcommand{\IntApplyHydroTitle}{静水压力}
+\newcommand{\IntApplyGravityTitle}{引力}
+\newcommand{\IntApplyElementTitle}{用微元法自行建立表达式}
+\newcommand{\IntApplyWorkFormula}{\int_a^b F(x)\,\mathrm dx}
+\newcommand{\IntApplyPumpFormula}{\rho g\int_a^b xA(x)\,\mathrm dx}
+\newcommand{\IntApplyHydroFormula}{\rho g\int_a^b x[f(x)-h(x)]\,\mathrm dx}
+\newcommand{\IntApplyGravityFormula}{\int_{-l}^0\frac{Gm\mu}{(a-x)^2}\,\mathrm dx}
+\newcommand{\IntApplySection}[2]{%
+  \BookMapSection[#2][intapply-map-#1][\booknavigationanchor{intapply-body-#1}\label{intapply-label-#1}]{#2}{}}
+\newcommand{\IntApplyMapAnchor}[1]{\booknavigationanchor{intapply-map-#1}\label{intapply-label-map-#1}}
+\newcommand{\IntApplyMapText}[2]{\booknavigationlink{intapply-body-#1}{#2}}
+\newcommand{\IntApplyShortPrompt}[1]{%
+  \draw[guideink,line width=.50bp,-{Stealth[length=1.55mm]}]
+   ([xshift=12mm]#1.east)--(#1.east)
+   node[guidehint,midway,above=.7mm,align=center,font=\zhangyuHand\fontsize{8.2bp}{9.7bp}\selectfont]{细节\\处理};}
+\newcommand{\IntApplyRef}[2]{\booknavigationanchor{intapply-text-#1}\hyperref[intapply-fig-#1]{#2}}
+\newcommand{\IntApplyMore}[2]{\hyperref[intapply-fig-#1]{#2}}
+\newcommand{\IntApplyBack}[2]{\booknavigationlink{intapply-text-#1}{#2}}
+\newcommand{\IntApplyFigureMark}[1]{\phantomsection\label{intapply-fig-#1}}

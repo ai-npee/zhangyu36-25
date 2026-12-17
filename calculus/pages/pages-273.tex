@@ -1,0 +1,44 @@
+% 2025 source physical 290, printed 273. Close the three nested owners from p271.
+\item 平移换元。
+
+平移换元是针对数学命题中经常将关于 $x=0$ 等标准对称的问题平移，使问题复杂化（事实上并非命题故意为难，而是要求考生掌握对称标准化的方法）。
+\end{bookcircleditems}
+\end{bookquestions}
+\end{booknote}
+
+\IntEqLocalBodySection{11}{定积分的分部积分法}
+\begin{booktext}
+\[
+ \int_a^b u(x)v'(x)\,\mathrm dx
+ =\left.u(x)v(x)\right|_a^b-\int_a^b v(x)u'(x)\,\mathrm dx ,
+\]
+这里要求 $u'(x)$、$v'(x)$ 在 $[a,b]$ 上连续。
+
+关于此方法的说明见\hyperref[inteq-substitution-note-method]{“十”的注}%
+\ref{inteq-substitution-note-method}，下面看“十、”“十一、”的综合使用。
+\end{booktext}
+
+\begin{booknumberedheadings}
+\booknumberedheading{还原对称性。}
+
+\begin{bookexample}[example-11-13]
+计算下列积分。
+\begin{bookquestions}
+\item $\displaystyle\int_0^2(x-1)\,\mathrm dx$；
+\item $\displaystyle\int_0^2x(x-1)(x-2)\,\mathrm dx$；
+\item $\displaystyle\int_0^{2n}x(x-1)(x-2)\cdots(x-n)\cdots[x-(2n-1)](x-2n)\,\mathrm dx$。
+\end{bookquestions}
+
+\bookrole{解}\bookanswerstep
+$\displaystyle\int_0^2(x-1)\,\mathrm dx
+\booklongequal{\scriptstyle\text{令 }x-1=t}\int_{-1}^1t\,\mathrm dt=0$。
+
+\begin{booknote}
+$\displaystyle\int_0^2(x-1)\,\mathrm dx$ 的几何背景如\IntEqSymmetryMention{linear-x}{图（a）}所示，为阴影面积。显然，0 到 1 上的负面积与 1 到 2 上的正面积相互抵消，面积为 0。事实上，$y=x-1$ 在区间 $[0,2]$ 上关于点 $(1,0)$ 对称，可以从换元后的结果再看一遍，令 $x-1=t$，得原式 $=\displaystyle\int_{-1}^1 t\,\mathrm dt$，
+它的几何背景如\IntEqSymmetryMention{linear-t}{图（b）}所示，为阴影面积，这是考生熟悉的情形，$y=t$ 在区间 $[-1,1]$ 上关于点 $(0,0)$ 对称，为奇函数。
+
+将考生熟知的定义在 $[-1,1]$ 上的奇函数 $y=t$ 平移为不熟悉的 $[0,2]$ 上的 $y=x-1$，这是一种可产生区分度的命题手法。
+
+\IntEqSymmetryPair{linear}
+\end{booknote}
+% Example 11.13 stays open; its answer-step counter is 1.

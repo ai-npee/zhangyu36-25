@@ -1,0 +1,81 @@
+% Source page: pages-143 (printed)
+$G'(\zeta)=0$，即 $[f''(\zeta)-f(\zeta)]e^\zeta=0$，故 $f''(\zeta)=f(\zeta)$。
+\end{bookquestions}
+\end{bookexample}
+
+\begin{bookexample}[example-6-11]设函数 $f(x)$ 二阶可导，若 $f''(\xi)>0$，证明存在 $a,b$ 满足 $a<\xi<b$，使得
+\[
+\frac{f(b)-f(a)}{b-a}=f'(\xi).
+\]
+\bookrole{证}当 $f'(\xi)=0$ 时，由于 $f''(\xi)>0$，于是 $\xi$ 为 $f(x)$ 的一个极小值点，所以存在 $x_1<\xi<x_2$，使得
+\[
+f(x_1)>f(\xi),\quad f(x_2)>f(\xi).
+\]
+不妨假设 $f(x_1)<f(x_2)$，如\hyperref[chsix_secant_equal_heights]{图}所示，根据连续函数的介值定理，存在 $x_3\in(\xi,x_2)$，使得
+
+\noindent\begin{minipage}[c]{.69\linewidth}
+\[
+f(x_3)=f(x_1).
+\]
+取 $a=x_1$，$b=x_3$，则 $a<\xi<b$，且
+\[
+\frac{f(b)-f(a)}{b-a}=0=f'(\xi).
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.30\linewidth}\centering\phantomsection\label{chsix_secant_equal_heights}
+\begin{tikzpicture}[x=8mm,y=9mm,>=Stealth,line width=.42bp]
+  \draw[->] (-.43,0)--(4.02,0) node[right] {$x$};
+  \draw[->] (0,-.55)--(0,2.25) node[above] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[domain=.70:3.53,samples=67,smooth] plot (\x,{.51+.43*(\x-1.50)^2});
+  \draw[dashed] (.70,0)--(.70,.7852)--(2.3,.7852)--(2.3,0);
+  \draw[dashed] (1.5,0)--(1.5,.7852) (3.05,0)--(3.05,1.5431);
+  \draw[dashed] (2.3,.7852)--(3.05,.7852);
+  \draw (1.22,.51)--(1.78,.51);
+  \foreach \x/\mark in {.70/x_1,1.5/\xi,2.3/x_3,3.05/x_2}
+    {\node[below,font=\scriptsize] at (\x,0) {$\mark$};}
+\end{tikzpicture}
+\end{minipage}\par
+
+当 $f'(\xi)\ne0$ 时，令 $g(x)=f(x)-f'(\xi)x$，则
+\[
+g'(\xi)=0,\quad g''(\xi)=f''(\xi)>0,
+\]
+所以存在 $a<\xi<b$，使得
+\[
+\frac{g(b)-g(a)}{b-a}=0,
+\]
+即
+\[
+\frac{f(b)-f'(\xi)b-f(a)+f'(\xi)a}{b-a}=0,
+\]
+故 $\dfrac{f(b)-f(a)}{b-a}=f'(\xi)$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-12]
+\begin{bookquestions}
+\item 设 $f(x)$ 在 $[a,b]$ 上可导，若 $f'_+(a)\ne f'_-(b)$，证明：对于任意的介于 $f'_+(a)$ 与 $f'_-(b)$ 之间的 $\mu$，存在 $\xi\in(a,b)$，使得 $f'(\xi)=\mu$；
+\item 若 $f(x)$ 在 $(-\infty,+\infty)$ 上具有二阶导数，证明：对任意的 $a<c<b$，都存在 $\xi\in(a,b)$，使得
+\[
+\begin{tikzpicture}[baseline=(ca.base),every node/.style={anchor=base west,inner sep=0pt}]
+  \node (ca) at (0,0) {$\displaystyle\frac{f(a)}{(a-b)(a-c)}$};
+  \node (cb) at ([xshift=1mm]ca.base east) {$\displaystyle+\frac{f(b)}{(b-a)(b-c)}$};
+  \node (cc) at ([xshift=1mm]cb.base east) {$\displaystyle+\frac{f(c)}{(c-a)(c-b)}$};
+  \node (cx) at ([xshift=1mm]cc.base east) {$\displaystyle=\frac12f''(\xi).$};
+  \node[anchor=west] (hint) at ([xshift=-7mm,yshift=4mm]cx.north east)
+    {\bookblueannotation[size=7.5bp]{见到点的函数值，考虑在此点展开。}};
+  \draw[bookblue,line width=.44bp,-{Stealth[length=1.18mm]}] ([yshift=-.2mm]ca.north) to[out=22,in=165] ([yshift=1.65mm]hint.west);
+  \draw[bookblue,line width=.44bp,-{Stealth[length=1.18mm]}] ([yshift=-.2mm]cb.north) to[out=30,in=170] (hint.west);
+  \draw[bookblue,line width=.44bp,-{Stealth[length=1.18mm]}] ([yshift=-.2mm]cc.north) to[out=20,in=185] ([yshift=-1.65mm]hint.west);
+\end{tikzpicture}
+\]
+\end{bookquestions}
+\begin{bookquestions}
+\item \bookrolelabel{证}\quad 因 $f'_+(a)\ne f'_-(b)$，不妨设 $f'_+(a)<f'_-(b)$，并设 $F(x)=f(x)-\mu x$，则函数 $F(x)$ 在 $[a,b]$ 上可导，且
+$F'_+(a)=f'_+(a)-\mu<0$，$F'_-(b)=f'_-(b)-\mu>0$，于是
+\[
+\begin{cases}
+F'_+(a)=\lim\limits_{x\to a^+}\dfrac{F(x)-F(a)}{x-a}<0,\\[.35em]
+F'_-(b)=\lim\limits_{x\to b^-}\dfrac{F(x)-F(b)}{x-b}>0,
+\end{cases}
+\]

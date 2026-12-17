@@ -1,0 +1,51 @@
+% Printed 428 / physical 445.
+\begin{bookexample}[example-16-36]
+设 $a_1=1$，$a_{n+1}=\arctan a_n$（$n=1,2,\cdots$），判定下列级数的敛散性：
+\begin{bookquestions}
+ \item $\displaystyle\sum_{n=1}^{\infty}(-1)^na_n$；
+ \item $\displaystyle\sum_{n=1}^{\infty}\arctan(a_n-a_{n+1})$。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep{}已知 $a_1=1>0$，假设 $a_n>0$，则 $a_{n+1}=\arctan a_n>0$。
+由归纳法原理知，对任意正整数 $n$，有 $a_n>0$，故数列 $\{a_n\}$ 有下界。
+由于 $a_{n+1}=\arctan a_n<a_n$，因此数列 $\{a_n\}$ 单调减少。
+根据单调有界准则知，$\displaystyle\lim_{n\to\infty}a_n$ 存在。设 $\displaystyle\lim_{n\to\infty}a_n=a$，
+则当 $n\to\infty$ 时，对等式 $a_{n+1}=\arctan a_n$ 两边取极限，得 $a=\arctan a$，故 $a=0$，
+从而得 $\displaystyle\lim_{n\to\infty}a_n=0$。根据交错级数的莱布尼茨判别法知，
+级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^na_n$ 收敛。
+
+\bookanswerstep{}设级数 $\displaystyle\sum_{n=1}^{\infty}(a_n-a_{n+1})$ 的部分和为 $S_n$，则
+\[
+ \lim_{n\to\infty}S_n=\lim_{n\to\infty}(a_1-a_2+a_2-a_3+\cdots+a_n-a_{n+1})
+ =\lim_{n\to\infty}(a_1-a_{n+1})=a_1=1,
+\]
+故级数 $\displaystyle\sum_{n=1}^{\infty}(a_n-a_{n+1})$ 收敛。
+由数列 $\{a_n\}$ 单调减少知，$\displaystyle\sum_{n=1}^{\infty}\arctan(a_n-a_{n+1})$ 与
+$\displaystyle\sum_{n=1}^{\infty}(a_n-a_{n+1})$ 均为正项级数。
+由于 $\displaystyle\lim_{n\to\infty}\dfrac{\arctan(a_n-a_{n+1})}{a_n-a_{n+1}}=1$，
+故由正项级数比较判别法的极限形式知，级数 $\displaystyle\sum_{n=1}^{\infty}\arctan(a_n-a_{n+1})$ 收敛。
+\end{bookexample}
+
+\SeriesSixteenTopic{two-sequences}{f(aₙ,bₙ)}{$f(a_n,b_n)$}
+\begin{bookcircleditems}
+ \item 将题设通项与欲判通项结合起来找关系：
+ \[
+ \left\{\begin{aligned}
+ &a_nb_n=na_n\cdot\frac{b_n}{n},\\
+ &a_n=a_n-b_n+b_n,\\
+ &\text{若 }0<a_n<\frac12,\ \text{则 }a_nb_n<\frac12 b_n,\\
+ &\text{若 }0<a_n<\frac12,\ 0<b_n<1,\ \text{则 }a_n^2b_n^2<\frac14b_n^2<\frac14b_n,
+ \end{aligned}\right.\quad\text{等等；}
+ \]
+ \item 令 $\dfrac{b_n}{a_n}=c_n$，转化成 $f(c_n)$ 处理。
+\end{bookcircleditems}
+\begin{bookexample}[example-16-37]
+若 $\displaystyle\sum_{n=1}^{\infty}na_n$ 绝对收敛，
+$\displaystyle\sum_{n=1}^{\infty}\dfrac{b_n}{n}$ 条件收敛，判别级数
+$\displaystyle\sum_{n=1}^{\infty}a_nb_n$ 的敛散性。
+\bookrole{解}由 $\displaystyle\sum_{n=1}^{\infty}\dfrac{b_n}{n}$ 条件收敛，则有
+$\displaystyle\lim_{n\to\infty}\dfrac{b_n}{n}=0$，因此当 $n\to\infty$ 时，有
+$\left|\dfrac{b_n}{n}\right|<\dfrac12$，从而有
+\[
+ |a_nb_n|=\left|na_n\cdot\frac{b_n}{n}\right|<\frac12|na_n|,
+\]
+% Only Example 16.37 is open into printed 429.

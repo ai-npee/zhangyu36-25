@@ -1,0 +1,17 @@
+\LArow[7]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node(a){$\LAcol{a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3}$};
+\node[anchor=east] at (a.west){$\LAA={}$};
+\node[anchor=west] at (a.east){，$\overline{\LAA}=\vphantom{\LAcol{a\\b\\c}}$};
+\node[anchor=west](b) at ([xshift=39bp]a.east){$\LAcol{a_1&b_1&c_1&d_1\\a_2&b_2&c_2&d_2\\a_3&b_3&c_3&d_3}$};
+\node[anchor=west] at (b.east){，};
+\node[anchor=east] at ([xshift=-110bp]a.west){记};
+\begin{scope}[draw=LAcyan,line width=.3bp]
+\foreach \y in {-11.5,0,11.5}{
+ \draw ([yshift=\y bp]a.center) ellipse[x radius=24bp,y radius=5.2bp]
+       ([xshift=-9bp,yshift=\y bp]b.east) ellipse[x radius=5.2bp,y radius=5.7bp];}
+\end{scope}
+\node[lanote,anchor=east](n1) at ([xshift=-29bp,yshift=13bp]a.west){表达平面$\Pi_i$的方向};
+\node[lanote,anchor=west](n2) at ([xshift=29bp,yshift=13bp]b.east){表达确定方向后$\Pi_i$的位置};
+\draw[latip]([xshift=-17bp,yshift=15bp]a.center) to[bend right=17](n1.east);
+\draw[latip]([xshift=-6bp,yshift=15bp]b.east) to[bend left=17](n2.west);
+\end{tikzpicture}}}

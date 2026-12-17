@@ -1,0 +1,21 @@
+% pages-004
+\LAfig{004-001}
+\end{lamindmap}
+\LApart{la_det_concrete}{具体型行列式计算大观}{：\LAref{topchange}\,$\sim$\,\LAfutureTopic{topblock}{11}}
+\begin{booktext}
+计算行列式，有三大法宝：
+
+\LAalphaStart\LAalpha 观察特点；\LAalpha 初等变换；\LAalpha 用好公式．
+\end{booktext}
+\LAtopic{topchange}{初等变换}
+\LAmethod{metdet}{行列式的初等变换法}
+\begin{bookcircleditems}
+\item\label{drswap}互换：行列式中两行（列）互换，行列式的值反号．
+
+\item\label{drmul}倍乘：行列式中某行（列）元素有公因子$k$（$k\ne0$），则$k$可提到行列式外面，即
+\LAeq{\LArowdet{ka_{i1}}{ka_{i2}}{ka_{in}}=k\LArowdet{a_{i1}}{a_{i2}}{a_{in}}.}
+\item\label{dradd}倍加：行列式中某行（列）的$k$倍加到另一行（列），行列式的值不变．
+\end{bookcircleditems}
+\begin{booknote}
+\LAparen{dettrans}行列互换，其值不变，即$|\LAA|=|\LAA\LAT|$．
+\LArow[10]{\LAparen{detzero}若行列式中某行（列）元素全为零，则行列式为零．}

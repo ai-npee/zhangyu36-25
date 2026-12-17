@@ -1,0 +1,42 @@
+% Original printed 524 / physical 541. Ends with "或"; no environment remains open.
+ \item $P\bookvector{i}+Q\bookvector{j}$ 为某二元函数 $u(x,y)$ 的梯度。
+ \item $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$ 在 $D$ 内处处成立。
+\end{enumerate}
+
+\begin{booknote}
+“c，d，e”中所涉及的 $u(x,y)$ 称为 $\TripleLinePD$ 的原函数。
+若存在一个原函数 $u(x,y)$，则 $u(x,y)+C$ 也是原函数。
+\end{booknote}
+
+一般说来，“f”是解题的关键点。
+
+若 $P,Q$ 已知，则考正向题：“验证 $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$，
+即‘f’成立，则‘a，b，c，d，e’成立”，“a至e”成立，再求 \(\int_L\) 或 $u$。
+
+若 $P,Q$ 中含有未知函数（或未知参数），则考反问题：“已知‘a，b，c，d，e’其中任一命题成立，则有
+‘f’成立，即 $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$”，用此式子求出未知量，
+再进一步求 \(\int_L\) 或 $u$。
+
+接下来，如何求 $u$？
+
+\bookprinciple{法一} 用可变终点 $(x,y)$ 的曲线积分求出 $u(x,y)$：
+\[
+ u(x,y)=\int_{(x_0,y_0)}^{(x,y)}P(x,y)\,\mathrm dx+Q(x,y)\,\mathrm dy,
+\]
+其中 $(x_0,y_0)$ 为 $D$ 内任意取定的一点，$(x,y)$ 为动点，则此式即为要求的一个 $u(x,y)$。
+不过在使用此方法前，必须先验证在所述单连通区域内是否满足与路径无关的充要条件
+$\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$。不满足时这种 $u(x,y)$ 是不存在的，
+更谈不上用曲线积分求 $u(x,y)$。
+
+至于这个可变终点 $(x,y)$ 的曲线积分如何计算？一种方法是找一条认为是方便的从点
+$(x_0,y_0)$ 到变点 $(x,y)$ 的全在 $D$ 内的路径计算。另一种方法是按折线
+$(x_0,y_0)\to(x,y_0)\to(x,y)$（见图\booknavigationlink{triple18-line-primitive-a}{(a)}）
+或按折线 $(x_0,y_0)\to(x_0,y)\to(x,y)$（见图\booknavigationlink{triple18-line-primitive-b}{(b)}）
+计算。计算公式分别如下：
+\TripleLineSideFig{.48}
+ {\centering\TripleLinePrimitive{0}\par\booknavigationanchor{triple18-line-primitive-a}(a)}
+ {\TripleLinePrimitive{1}\par\booknavigationanchor{triple18-line-primitive-b}(b)}
+\[
+ u(x,y)=\int_{x_0}^x P(x,y_0)\,\mathrm dx+\int_{y_0}^y Q(x,y)\,\mathrm dy
+\]
+或

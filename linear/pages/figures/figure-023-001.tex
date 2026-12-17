@@ -1,0 +1,22 @@
+% Column operations, using actual determinant nodes to bind the printed arrows.
+\LArow[8]{\makebox[\linewidth][c]{\begin{tikzpicture}[x=1bp,y=1bp,baseline=(left.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node (left) {$\LAcofthree{+1}$};
+\node[anchor=west] (mid) at (left.east) {$=\LAcofdiff{a_{13}+1}{a_{23}+1}{a_{33}+1}$};
+\node[anchor=west] at (mid.east) {$\displaystyle=|\LAA|+\LAcofsum3,$};
+\foreach \xa/\xb/\xc in {.45/.14/.23,.83/.51/.83}{
+\draw[latip] ($(left.north west)!\xa!(left.north east)+(0,1)$) to[bend right=13] ($(left.north west)!\xb!(left.north east)+(0,1)$);
+\node[lanote] at ($(left.north west)!\xc!(left.north east)+(0,10)$){（$-1$）倍加至};}
+\node[lanote] (txt) at ([xshift=-3bp,yshift=-11bp]mid.south east){按此列拆开};
+\draw[latip] (txt.north) to[out=160,in=275] ([xshift=-11bp]mid.south east);
+\end{tikzpicture}}}
+\LArow[8]{\hspace*{2em}由行列式可拆性，\begin{tikzpicture}[x=1bp,y=1bp,baseline=(left.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node (left) {$\LAcofdiff{a_{13}}{a_{23}}{a_{33}}$};
+\node[anchor=west] at (left.east) {$\displaystyle+\LAcofones=|\LAA|+\LAcofsum3,$};
+\foreach \xa/\xb/\xc in {.57/.24/.42,.96/.65/.82}{
+\draw[latip] ($(left.south west)!\xa!(left.south east)+(0,-1)$) to[bend left=13] ($(left.south west)!\xb!(left.south east)+(0,-1)$);
+\node[lanote] at ($(left.south west)!\xc!(left.south east)+(0,-10)$){$1$倍加至};}
+\end{tikzpicture}}
+\LArow[8]{\rlap{\hspace*{2em}得}\makebox[\linewidth][c]{\begin{tikzpicture}[x=1bp,y=1bp,baseline=(expr.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node (expr) {$\displaystyle|\LAA|+\LAcofones=|\LAA|+\LAcofsum3,$};
+\draw[latip] ([xshift=46bp,yshift=4bp]expr.north west)--([xshift=4bp,yshift=4bp]expr.north west);
+\end{tikzpicture}}}

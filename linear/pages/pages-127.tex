@@ -1,0 +1,32 @@
+% 原印127，物理143，例8.8法一承128。
+\input{pages/figures/simpower.tex}
+\LSBcaption{real_5}{实对称矩阵幂零}$\LAA$ 为 $n$ 阶实对称矩阵，$\LAA^2=\LAO\Rightarrow\LAA=\LAO$．
+\begin{bookexample}[ex_sim_8]
+设 $\LAA$ 是 $3$ 阶实对称矩阵，已知 $\LAA$ 的每行元素之和为 $3$，且有二重特征值 $\lambda_1=\lambda_2=1$．求 $\LAA$ 的全部特征值、特征向量，并求 $\LAA^n$．
+\begin{booksolution}
+\phantomsection\label{sim_ex8_method1}\LAmark{4}{法一：一般相似对角化}\textbf{法一}\quad $\LAA$ 是 $3$ 阶矩阵，每行元素之和为 $3$，即有
+\LAeq[2]{\LAA\LSBVi111=\LSBVi333=3\LSBVi111,}
+故知 $\LAA$ 有特征值 $\lambda_3=3$，对应的特征向量为 $\LSimXi_3=[1,1,1]\LAT$，所以对应于 $\lambda_3=3$ 的全部特征向量为 $k_3\LSimXi_3$（$k_3$ 为任意非零常数）．
+
+又 $\LAA$ 是实对称矩阵，不同特征值对应的特征向量正交，故设 $\lambda_1=\lambda_2=1$ 对应的特征向量为 $\LSimXi=[x_1,x_2,x_3]\LAT$，于是
+\LAeq[1]{\LSimXi_3\LAT\LSimXi=x_1+x_2+x_3=0,}
+解得 $\lambda_1=\lambda_2=1$ 的线性无关的特征向量为
+\LAeq[1]{\LSimXi_1=[-1,1,0]\LAT,\qquad \LSimXi_2=[-1,0,1]\LAT.}
+所以对应于 $\lambda_1=\lambda_2=1$ 的全部特征向量为 $k_1\LSimXi_1+k_2\LSimXi_2$（$k_1$、$k_2$ 为不全为零的任意常数）．
+
+取 $\LSimP=[\LSimXi_1,\,\LSimXi_2,\,\LSimXi_3]=\LSBP$，则 $\LSimP^{-1}\LAA\LSimP=\LSimL=\LSBDiii113$，故
+\LAeq[1]{\LAA=\LSimP\LSimL\LSimP^{-1},\quad
+ \LAA^n=\LSimP\LSimL\LSimP^{-1}\cdots\LSimP\LSimL\LSimP^{-1}=\LSimP\LSimL^n\LSimP^{-1},}
+其中 $\LSimP^{-1}$ 可如下求得：
+\begingroup\setlength\arraycolsep{1.9bp}
+\LAeq[1]{\begin{aligned}
+ &\LSBaug{-1&-1&1&1&0&0\\1&0&1&0&1&0\\0&1&1&0&0&1}
+ \xrightarrow[\color{LAcyan}R_1\leftrightarrow R_2]{\color{LAcyan}\text{互换}}\LSBaug{1&0&1&0&1&0\\-1&-1&1&1&0&0\\0&1&1&0&0&1}
+ \xrightarrow[\color{LAcyan}R_2\leftrightarrow R_3]{\color{LAcyan}\text{互换}}\LSBaug{1&0&1&0&1&0\\0&1&1&0&0&1\\-1&-1&1&1&0&0}\\
+ &\ \xrightarrow[\color{LAcyan}R_1\to R_3]{\color{LAcyan}\text{1倍加至}}\LSBaug{1&0&1&0&1&0\\0&1&1&0&0&1\\0&-1&2&1&1&0}
+ \xrightarrow[\color{LAcyan}R_2\to R_3]{\color{LAcyan}\text{1倍加至}}\LSBaug{1&0&1&0&1&0\\0&1&1&0&0&1\\0&0&3&1&1&1}
+ \xrightarrow[\color{LAcyan}R_3]{\color{LAcyan}\times\frac13}\LSBaug{1&0&1&0&1&0\\0&1&1&0&0&1\\0&0&1&\frac13&\frac13&\frac13}\\
+ &\ \xrightarrow[\color{LAcyan}R_3\to R_1,\,R_2]{\color{LAcyan}(-1)\text{倍分别加至}}\LSBaug{1&0&0&-\frac13&\frac23&-\frac13\\0&1&0&-\frac13&-\frac13&\frac23\\0&0&1&\frac13&\frac13&\frac13}.
+\end{aligned}}
+\endgroup
+则 $\LSimP^{-1}=\frac13\LSBPInv$，故

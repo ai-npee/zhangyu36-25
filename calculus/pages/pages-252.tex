@@ -1,0 +1,37 @@
+% Printed p252 = physical PDF p269.
+\[
+=2^6\pi\left(\frac\pi2-\frac34\cdot\frac12\cdot\frac\pi2\right)=20\pi^2.
+\]
+\end{bookexample}
+\begin{booknote}
+如果单独考查定积分计算能力，可直接命制成求 $\displaystyle\int_0^4 x^2\sqrt{4x-x^2}\,\mathrm dx$，但知识点比较单薄，综合性不强，故命题时将定积分的几何应用结合进来，用了绕 $y$ 轴旋转一周所得的旋转体的体积计算公式
+$V_y=2\pi\displaystyle\int_a^b x|y(x)|\,\mathrm dx$（柱壳法），为了得到 $x^2\sqrt{4x-x^2}$，命制 $y(x)=x\sqrt{4x-x^2}$ 即可得到此题的表述。
+\end{booknote}
+
+\begin{bookexample}[example-10-27]
+已知函数 $f(x)$ 在 $\left[0,\dfrac{3\pi}{2}\right]$ 上连续，在 $\left(0,\dfrac{3\pi}{2}\right)$ 内是函数 $\dfrac{\cos x}{2x-3\pi}$ 的一个原函数，且 $f(0)=0$。
+\begin{bookquestions}
+\item 求 $f(x)$ 在区间 $\left[0,\dfrac{3\pi}{2}\right]$ 上的平均值；
+\item 证明 $f(x)$ 在区间 $\left(0,\dfrac{3\pi}{2}\right)$ 内存在唯一零点。
+\end{bookquestions}
+\setcounter{bookanswerstep}{0}
+\bookanswersteprole{解}$f(x)$ 在区间 $\left[0,\dfrac{3\pi}{2}\right]$ 上的平均值为
+\[
+\begin{aligned}
+\overline f&=\frac{\int_0^{\frac{3\pi}{2}} f(x)\,\mathrm dx}{\frac32\pi}
+=\frac2{3\pi}\int_0^{\frac{3\pi}{2}}\left(\int_0^x\frac{\cos t}{2t-3\pi}\,\mathrm dt\right)\,\mathrm dx\\
+&=\frac2{3\pi}\int_0^{\frac{3\pi}{2}}\mathrm dt\int_t^{\frac{3\pi}{2}}\frac{\cos t}{2t-3\pi}\,\mathrm dx
+=-\frac1{3\pi}\int_0^{\frac{3\pi}{2}}\cos t\,\mathrm dt=\frac1{3\pi}.
+\end{aligned}
+\]
+\bookanswersteprole{证}由题意，得
+$f'(x)=\dfrac{\cos x}{2x-3\pi}$，$x\in\left(0,\dfrac{3\pi}{2}\right)$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $0<x<\dfrac\pi2$ 时，因为 $f'(x)<0$，所以 $f(x)<f(0)=0$，
+故 $f(x)$ 在 $\left(0,\dfrac\pi2\right)$ 内无零点，且 $f\left(\dfrac\pi2\right)<0$。
+
+\bookproseparagraph 由积分中值定理知，存在 $x_0\in\left[0,\dfrac{3\pi}{2}\right]$，使得 $f(x_0)=\overline f=\dfrac1{3\pi}>0$，
+由于当 $x\in\left(0,\dfrac\pi2\right]$ 时，$f(x)<0$，因此 $x_0\in\left(\dfrac\pi2,\dfrac32\pi\right]$。
+
+\bookproseparagraph 根据连续函数零点定理知，存在 $\xi\in\left(\dfrac\pi2,x_0\right)
+\subset\left(\dfrac\pi2,\dfrac{3\pi}{2}\right)$，使得 $f(\xi)=0$。又因为当 $\dfrac\pi2<x<\dfrac{3\pi}{2}$ 时，$f'(x)>0$，所以 $f(x)$ 在 $\left(\dfrac\pi2,\dfrac{3\pi}{2}\right)$ 内至多只有一个零点。

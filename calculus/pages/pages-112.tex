@@ -1,0 +1,37 @@
+% Source page: pages-112 (printed)
+\providecommand{\BookResearchMapCard}[2]{}
+\providecommand{\BookResearchCounterpart}[2]{#2}
+\chapter{一元函数微分学的应用（一）——几何应用}
+\bookmethod[12mm]{三向解题法}
+
+\begin{bookguidedmap}[bookblue!80!blue]{132}
+  \node[guidehead,guidefilled,text width=93mm,minimum height=13mm] (goal) at (88,0)
+    {计算图形的相关几何量（性态）};
+  \BookResearchMapCard{c05-geometry-nature}{goal}
+  \bookmapgoalprompt{goal}
+  \coordinate (topjunction) at (88,19);
+  \draw[guideedge] (goal.south)--(topjunction) (29,19)--(150,19);
+  \node[guideprimary,text width=33mm] (tangent) at (29,24)
+    {\hypertarget{geom-map-1}{}\hyperlink{geom-body-1}{1.切线、法线与截距}};
+  \node[guideprimary,text width=34mm] (nature) at (72,24)
+    {\hypertarget{geom-map-2}{}\hyperlink{geom-body-2}{2.单调性、极值、凹凸性与拐点}};
+  \node[guideprimary,text width=23mm] (asym) at (111,24)
+    {\hypertarget{geom-map-3}{}\hyperlink{geom-body-3}{3.渐近线}};
+  \node[guideprimary,text width=32mm] (range) at (150,24)
+    {\hypertarget{geom-map-4}{}\hyperlink{geom-body-4}{4.最值或值域}};
+  \foreach \name/\xx in {tangent/29,nature/72,asym/111,range/150}
+    {\draw[guideedge] (\xx,19)--(\name.north);}
+  \node[guideprimary,text width=33mm] (detail) at (87,56)
+    {\hyperlink{geom-body-1}{1.切线、法线与截距}};
+  \bookmapdetailprompt{detail}
+  \node[guidepanel,text width=75mm] (formulas) at (87,82) {%
+    \BookGeomTangentIntro\par
+    （1）切线方程：\BookGeomTangentEquation。\par
+    （2）法线方程：\BookGeomNormalEquation。\par
+    （3）切线方程在 $x$ 轴上的截距为\BookGeomTangentX；\par
+    \hspace{2em}切线方程在 $y$ 轴上的截距为\BookGeomTangentY；\par
+    \hspace{2em}法线方程在 $x$ 轴上的截距为\BookGeomNormalX；\par
+    \hspace{2em}法线方程在 $y$ 轴上的截距为\BookGeomNormalY
+  };
+  \draw[guideedge] (detail.south)--(formulas.north);
+\end{bookguidedmap}

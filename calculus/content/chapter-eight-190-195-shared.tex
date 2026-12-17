@@ -1,0 +1,29 @@
+% Chapter 8 batch-local vocabulary shared by printed pages 190--195.
+\usetikzlibrary{positioning,shapes.geometric}
+\newcommand{\EightPartitionName}{其他分割取高型}
+\newcommand{\EightNameBasic}{基本型（能凑成 $\dfrac{i}{n}$）}
+\newcommand{\EightNameSqueeze}{放缩型（凑不成 $\dfrac{i}{n}$）}
+\newcommand{\EightNameVariable}{变量型\(\left(\dfrac{x}{n}i\right)\)}
+\newcommand{\EightGoalMath}{求连和 \(\displaystyle\sum_{k=1}^{n}a_k\)、连积 \(\displaystyle\prod_{k=1}^{n}a_k\) 的极限}
+\newcommand{\EightMidpoint}{\frac{\dfrac{k-1}{n}+\dfrac{k}{n}}{2}}
+\newcommand{\EightConvex}{\lambda_1\frac{k-1}{n}+\lambda_2\frac{k}{n}}
+\newcommand{\EightGeometric}{\sqrt{\frac{k-1}{n}\cdot\frac{k}{n}}}
+\newcommand{\EightQuadratic}{\sqrt{\frac{\left(\dfrac{k-1}{n}\right)^2+\left(\dfrac{k}{n}\right)^2}{2}}}
+\newcommand{\EightHarmonic}{\frac{2}{\dfrac1{\frac{k-1}{n}}+\dfrac1{\frac{k}{n}}}}
+\newcommand{\EightMapLink}[2]{\hypertarget{riemann-map-#1}{}\hyperlink{riemann-body-#1}{#2}}
+\newcommand{\EightChoiceLink}[2]{\hypertarget{riemann-body-#1}{}\hyperlink{riemann-map-#1}{\textbf{#2}}}
+
+% Scope the slightly narrower brush setting to the actual chapter-opening
+% render; the short title, running marks, new-chapter reset and later titles
+% remain owned by \chapter/the class.
+\makeatletter
+\newcommand{\EightChapterHeading}[1]{%
+  \let\EightSavedChapterHeading\BookChapterHeading
+  \renewcommand{\BookChapterHeading}[2]{%
+    \begingroup
+    \renewcommand{\qianghua@chapterfont}{\fontsize{32bp}{42bp}\selectfont\zhangyuBrush}%
+    \EightSavedChapterHeading{##1}{##2}%
+    \endgroup}%
+  \chapter{#1}%
+  \let\BookChapterHeading\EightSavedChapterHeading}
+\makeatother

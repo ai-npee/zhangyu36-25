@@ -1,0 +1,29 @@
+% Continuation of case 3 of the trial-power method.
+\LAeq[9]{\LAcompact{\LAA^2=\LAPowTri{2a}{a^2+2b},\quad
+\LAA^3=\LAPowTri{3a}{\mathrm C_3^2a^2+3b},\;\cdots,\quad
+\LAA^n=\LAPowTri{na}{\mathrm C_n^2a^2+nb},\;n\ge2.}}
+
+\LAPowCase{binary}{二阶三角阵}{two}若$\LAA=\LAm 1a01$，则$\LAA^n=\LAm1{na}01$；
+\LArow[9]{\hspace*{2em}若$\LAA=\LAm{-1}a0{-1}$，则$\LAA^n=(-1)^n\LAm1{-na}01$；}
+\LArow[9]{\hspace*{2em}若$\LAA=\LAm1a0{-1}$，则$\LAA^{2n}=\LAm1001$，$\LAA^{2n+1}=\LAm1a0{-1}$；}
+\LArow[9]{\hspace*{2em}若$\LAA=\LAm{-1}a01$，则$\LAA^{2n}=\LAm1001$，$\LAA^{2n+1}=\LAm{-1}a01$．}
+
+\LAPowCase{cyclic}{循环移位阵}{cyclic}若$\LAA=\LAPowPerm$，则$\LAA^2=\LAPowShift2$，$\LAA^3=\LAPowShift3$，$\cdots$，$\LAA^n=\LAE_n$，$n\ge2$．
+\LArow[9]{\medmuskip=2mu\hspace*{2em}比如$\LAB=\LAcompact{\LAcol{
+a_0&a_1&a_2&\cdots&a_{n-2}&a_{n-1}\\
+a_{n-1}&a_0&a_1&\cdots&a_{n-3}&a_{n-2}\\
+a_{n-2}&a_{n-1}&a_0&\cdots&a_{n-4}&a_{n-3}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+a_2&a_3&a_4&\cdots&a_0&a_1\\
+a_1&a_2&a_3&\cdots&a_{n-1}&a_0}}
+=\LAcompact{a_0\LAE_n+a_1\LAPowPerm+a_2\LAPowShift2+\cdots+a_{n-1}\LAm{\LAZ}1{\LAE_{n-1}}{\LAZ}}$}
+\LArow[9]{\hspace*{5em}$=a_0\LAE_n+a_1\LAA+a_2\LAA^2+\cdots+a_{n-1}\LAA^{n-1}$}
+\LArow[11]{\hspace*{5em}$=\displaystyle\sum_{i=0}^{n-1}a_i\LAA^i$．}
+
+\LAPowCase{nilpotent}{幂零矩阵}{nilpotent}记2阶矩阵$\LAPowN_2=\LAm0100$，则$\LAPowN_2^2=\LAm0000$．
+\LArow[9]{\hspace*{2em}记3阶矩阵$\LAPowN_3=\LAcol{0&1&0\\0&0&1\\0&0&0}$，则$\LAPowN_3^2=\LAcol{0&0&1\\0&0&0\\0&0&0}$，$\LAPowN_3^3=\LAO$．}
+\LArow[9]{\hspace*{2em}……}
+\LAfig{039-001}
+\LArow[11]{\hspace*{2em}即当幂次$t$大于等于阶数$n$时，$\LAPowN_n^t=\LAO$，且$r\left(\LAPowN_n^i\right)=n-i$，$i=1,2,\cdots,n$．}
+
+\LAPowCase{shift_rank}{移位后幂的秩}{jordan}记

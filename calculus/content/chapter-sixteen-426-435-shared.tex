@@ -1,0 +1,20 @@
+% Local source-specific adjuncts for printed 426–435; keep shared project styles untouched.
+\let\SeriesSliceRule\SeriesSixteenCase
+\newcounter{SeriesSliceQuestionNo}
+\newcommand{\SeriesSliceOneQuestion}[1]{%
+ \stepcounter{SeriesSliceQuestionNo}（\arabic{SeriesSliceQuestionNo}）#1}
+\newcommand{\SeriesSliceThreeQuestions}[3]{%
+ \par\addvspace{.3em}\setcounter{SeriesSliceQuestionNo}{0}%
+ \noindent\hspace*{\BookListLabelIndent}%
+ \makebox[\dimexpr\linewidth-\BookListLabelIndent\relax][s]{%
+  \SeriesSliceOneQuestion{#1}\hfil\SeriesSliceOneQuestion{#2}\hfil\SeriesSliceOneQuestion{#3}}\par
+ \addvspace{.2em}%
+}
+\newcommand{\SeriesSliceTailCue}{%
+ \mathord{\rlap{\smash{\raisebox{-1.75em}{%
+   \begin{tikzpicture}[baseline=(s16small.base)]
+    \node[anchor=base west,inner sep=0,text=bookblue] (s16small) at (.20,0)
+      {\(\scriptstyle o\!\left(\dfrac{1}{n^{2p}}\right)\)};
+    \draw[bookblue,line width=.44bp] (.19,.34)--(.06,.47) (.22,.38)--(.09,.51);
+   \end{tikzpicture}}}}}%
+}

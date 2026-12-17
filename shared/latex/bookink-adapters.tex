@@ -1,0 +1,112 @@
+% Explicit adapters for bookink; this file alone changes neither chapter nor page style.
+% Call after the volume's own style, before first \pagestyle. The only newly installed
+% package is bookink. Native book targets stay owned by the volume.
+\RequirePackage{etoolbox}
+\newcommand{\BookInkForChapter}[2]{#1-\ifnum#2<10 0\fi\the\numexpr#2\relax}
+\ExplSyntaxOn
+\NewDocumentCommand\BookInkIfDeclaredTF{mmm}
+ { \tl_set:Ne \l_tmpb_tl {#1}\prop_if_in:NVTF \g_book_ink_record_prop \l_tmpb_tl {#2}{#3} }
+% Fully expandable asset IDs; use this entry when they come from counters.
+\NewDocumentCommand\BookInkSlot{O{} m m}
+ {
+  \tl_set:Ne \l_tmpb_tl {#2}
+  \prop_if_in:NVTF \g_book_ink_record_prop \l_tmpb_tl
+   { \exp_args:NV \book_ink_use:nnN \l_tmpb_tl {#1}\book_ink_face:nnnnnnnn }
+   {#3}
+ }
+\ExplSyntaxOff
+\makeatletter
+% Do not alter \booklecture, \pbLecture, counters, \pdfbookmark or the named targets.
+\newcommand\BookInkProbabilityHeads{%
+ \let\BookInkSavedProbBase\ps@pbbase
+ \renewcommand\ps@pbbase{%
+  \BookInkSavedProbBase
+  \let\BookInkFallbackOdd\@oddhead\let\BookInkFallbackEven\@evenhead
+  \def\@oddhead{\ifnum\value{pblecture}>0
+     \hfill\raisebox{0pt}[0pt][0pt]{\BookInkSlot{\BookInkForChapter{prob}{\value{pblecture}}-right}{%
+      \includegraphics{assets/\pbheadright.pdf}}}\hskip 7mm
+     \else\BookInkFallbackOdd\fi}%
+  \def\@evenhead{\hskip 5mm\raisebox{0pt}[0pt][0pt]{\BookInkSlot{prob-left}{%
+     \includegraphics{assets/probHeadL.pdf}}}\hfill}%
+ }%
+}
+% This helper substitutes ink only inside the existing (x, y) visual node.
+% Width comes from the caller's verified geometry; the branch to <fallback> is inert at unknown anchors.
+% Example \ProbLink{probtoc}{\BookInkTitleInSlot[85.94mm]{prob}{1}{\includegraphics[...]{...}}}
+\NewDocumentCommand\BookInkTitleInSlot{O{} m m m}{%
+ \BookInkSlot[#1]{\BookInkForChapter{#2}{#3}-title}{#4}%
+}
+% High-math: wrap the exact font node, not \chapter / BookChapterHeading.
+% Head fallback retained for front matter, Appendix or unknown special materials.
+\newcommand\BookInkQianghuaHeads{%
+ \patchcmd{\qianghua@evenhead}
+    {\color{qianghuaHeadInk}\qianghua@headfont\qianghuaEvenTitle}
+    {\BookInkSlot{calc-left}{\color{qianghuaHeadInk}\qianghua@headfont\qianghuaEvenTitle}}{}%
+    {\PackageError{bookink}{Even head adapter is out of date}{}}
+ \patchcmd{\qianghua@oddhead}
+    {\color{qianghuaHeadInk}\qianghua@headfont\qianghua@oddtitle}
+    {\ifnum\value{chapter}>0 \iftextbook@frontmatter
+       \color{qianghuaHeadInk}\qianghua@headfont\qianghua@oddtitle
+     \else\iftextbook@appendix
+       \color{qianghuaHeadInk}\qianghua@headfont\qianghua@oddtitle
+     \else
+       \BookInkSlot{\BookInkForChapter{calc}{\value{chapter}}-right}{\color{qianghuaHeadInk}\qianghua@headfont\qianghua@oddtitle}%
+     \fi\fi\else\color{qianghuaHeadInk}\qianghua@headfont\qianghua@oddtitle\fi}{}%
+    {\PackageError{bookink}{Odd head adapter is out of date}{}}
+}
+
+% A second explicit opt-in, independent of the two running-head adapters.
+% #1 is the verified return-to-contents link wrapper, or \@firstofone for bare
+% specimens. The edition owns target names and chapter/TOC structure.
+\newcommand\BookInkQianghuaNumberedOpeners[1]{%
+ \let\BookInkSavedQianghuaChapter\BookChapterHeading
+ \def\BookInkChapterLinkWrapper{#1}%
+ \renewcommand\BookChapterHeading[2]{%
+  \iftextbook@appendix\BookInkSavedQianghuaChapter{##1}{##2}\else
+   \iftextbook@frontmatter\BookInkSavedQianghuaChapter{##1}{##2}\else
+    \BookInkIfDeclaredTF{\BookInkForChapter{calc}{\value{chapter}}-title}{%
+      \sbox{\qianghua@chaptertitlebox}{\qianghua@chapterfont ##2}%
+      \setlength{\qianghua@chapterwidth}{\wd\qianghua@chaptertitlebox}%
+      \ifdim\qianghua@chapterwidth>155mm\setlength{\qianghua@chapterwidth}{155mm}\fi
+      \setlength{\qianghua@chapterleft}{\dimexpr103mm-.5\qianghua@chapterwidth\relax}%
+      \sbox{\qianghua@chaptertitlebox}{%
+        \parbox{\qianghua@chapterwidth}{\centering\qianghua@chapterfont ##2\par}}%
+      % These two decorations retain their unchanged existing artwork,
+      % opacity, anchor and scale. Neither is embedded in the lettering.
+      \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+        \node[anchor=center,inner sep=0] at
+          ([xshift=\dimexpr\qianghua@chapterleft-2.3mm\relax,yshift=-48mm]current page.north west)
+          {\includegraphics[width=32.5mm,height=17.9mm]{\QianghuaAssetPath chapter-motif-left.pdf}};
+        \node[anchor=center,inner sep=0] at
+          ([xshift=\dimexpr\qianghua@chapterleft+\BookOpeningCloudOffset\relax,yshift=-36.4mm]current page.north west)
+          {\includegraphics[width=29.5mm,height=19.5mm]{\QianghuaAssetPath chapter-motif-right.pdf}};
+      \end{tikzpicture}%
+      \edef\BookInkActiveChapter{\BookInkForChapter{calc}{\value{chapter}}-title}%
+      \expandafter\BookInkQianghuaOverlay\expandafter{\BookInkActiveChapter}%
+      \setlength{\qianghua@chapterreserve}{47mm}%
+      \addtolength{\qianghua@chapterreserve}{\ht\qianghua@chaptertitlebox}%
+      \addtolength{\qianghua@chapterreserve}{\dp\qianghua@chaptertitlebox}%
+      \ifdim\qianghua@chapterreserve<61mm\setlength{\qianghua@chapterreserve}{61mm}\fi
+      \BookInkSetFootprint{\BookInkActiveChapter}%
+      \qianghua@reserveTitleTo{\qianghua@chapterreserve+\BookOpeningExtraSpace}%
+    }{\BookInkSavedQianghuaChapter{##1}{##2}}%
+   \fi
+  \fi
+ }%
+}
+\newcommand\BookInkQianghuaOverlay[1]{\BookInkAtSource[\BookInkChapterLinkWrapper]{#1}}
+% Reserve at least the bottom of measured ink plus six points. Ordinary
+% chapter layout continues unchanged when it already provides that clearance.
+\ExplSyntaxOn
+\cs_new_protected:Npn \book_ink_footprint:nnnnnnnn #1#2#3#4#5#6#7#8
+ {
+  \dimen@=\dimexpr#2bp+#4bp+6bp-\BookOpeningExtraSpace\relax
+  \ifdim\dimen@>\qianghua@chapterreserve\qianghua@chapterreserve=\dimen@\relax\fi
+ }
+\NewDocumentCommand\BookInkSetFootprint{m}
+ {
+  \tl_set:Ne \l_tmpb_tl {#1}
+  \exp_args:NV \book_ink_use:nnN \l_tmpb_tl {}\book_ink_footprint:nnnnnnnn
+ }
+\ExplSyntaxOff
+\makeatother

@@ -1,0 +1,283 @@
+% All printed Chapter 10 geometry in 231–235 stays vector/editable.
+% Small representative panels use analytic plots where the printed sketch implies them.
+\newcommand{\IntGeomStencilAxes}[4]{%
+  \draw[->] (#1,0)--(#2,0) node[below,inner sep=.55bp] {$x$};
+  \draw[->] (0,#3)--(0,#4) node[above,inner sep=.55bp] {$y$};
+  \node[below left,inner sep=.55bp] at (0,0) {$O$};}
+
+% Keep the established title click rectangles and diagram baselines. These
+% boxes are the measured dimensions of the existing p232 and p233 slots;
+% the editable ink is centered inside their dimensions, not page-positioned.
+\newsavebox{\IntGeomMapStrokeBox}
+\newcommand{\IntGeomMapStrokeSize}[5]{%
+  \sbox{\IntGeomMapStrokeBox}{#5}%
+  \makebox[#1][c]{%
+    \raisebox{\dimexpr(#2-#3-\ht\IntGeomMapStrokeBox+\dp\IntGeomMapStrokeBox)/2+#4\relax}[#2][#3]%
+      {\usebox{\IntGeomMapStrokeBox}}}}
+\newcommand{\IntGeomMapFixedStroke}[2]{\csname IntGeomMapSlot/#1\endcsname{#2}}
+\expandafter\def\csname IntGeomMapSlot/HeartSketch-0\endcsname{\IntGeomMapStrokeSize{35.88078pt}{34.2321pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/HeartSketch-180\endcsname{\IntGeomMapStrokeSize{24.84929pt}{34.2321pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/HeartSketch-90\endcsname{\IntGeomMapStrokeSize{29.89767pt}{25.2778pt}{0.0pt}{0.5pt}}
+\expandafter\def\csname IntGeomMapSlot/HeartSketch--90\endcsname{\IntGeomMapStrokeSize{29.89767pt}{40.21521pt}{0.0pt}{-2.0pt}}
+\expandafter\def\csname IntGeomMapSlot/LemniscateSketch-0\endcsname{\IntGeomMapStrokeSize{40.8554pt}{45.94592pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/LemniscateSketch-45\endcsname{\IntGeomMapStrokeSize{47.09428pt}{56.24007pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/SpiralSketch-1\endcsname{\IntGeomMapStrokeSize{29.03114pt}{31.94081pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/SpiralSketch-2\endcsname{\IntGeomMapStrokeSize{30.65535pt}{60.63414pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/SpiralSketch-3\endcsname{\IntGeomMapStrokeSize{33.62794pt}{59.5815pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/RoseSketch-3-0\endcsname{\IntGeomMapStrokeSize{34.04025pt}{73.05382pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/RoseSketch-3--30\endcsname{\IntGeomMapStrokeSize{33.45807pt}{61.8364pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/RoseSketch-2-0\endcsname{\IntGeomMapStrokeSize{33.45807pt}{61.8364pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/RoseSketch-2-45\endcsname{\IntGeomMapStrokeSize{33.45807pt}{61.8364pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/CycloidSketch\endcsname{\IntGeomMapStrokeSize{57.83424pt}{70.72833pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/AstroidSketch\endcsname{\IntGeomMapStrokeSize{39.94121pt}{63.71883pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/FoliumSketch\endcsname{\IntGeomMapStrokeSize{39.35544pt}{62.45396pt}{0.0pt}{0pt}}
+\expandafter\def\csname IntGeomMapSlot/AreaPolarFigure\endcsname{\IntGeomMapStrokeSize{123.79254pt}{75.64915pt}{0.0pt}{0pt}}
+
+% The rounded guide-panel node sets a geometric corner radius of 1.65mm.
+% Explicitly reset it inside the nested mini-plot: the radius is larger than
+% adjacent analytic samples and otherwise injects backwards cubic bends.
+% Screen-friendly round line joins do not geometrically bend the path.
+\tikzset{intgeom small curve/.style={sharp corners,line cap=round,line join=round},
+ intgeom small guide/.style={line width=.28bp}}
+\newcommand{\IntGeomHeartSketch}[1]{%
+ \IntGeomMapFixedStroke{HeartSketch-#1}{%
+  \begin{tikzpicture}[sharp corners,minimum size=0pt,inner sep=0pt,outer sep=0pt,every node/.style={minimum size=0pt,outer sep=0pt},x=3.0mm,y=3.0mm,>=Stealth,line width=.39bp,
+      font=\fontsize{6.6bp}{8bp}\selectfont]
+   \draw[intgeom small curve,rotate=#1]
+     plot[sharp plot,domain=0:360,variable=\t,samples=161]
+       ({(1-cos(\t))*cos(\t)},{(1-cos(\t))*sin(\t)});
+   \ifnum#1=180
+    \draw[->] (0,0)--(2.38,0) node[below,inner sep=.35bp] {$x$};
+   \else
+    \draw[->] (0,0)--(1.9,0) node[below,inner sep=.35bp] {$x$};
+   \fi
+   \ifnum#1=90
+    \node[above,inner sep=.70bp] at (0,0) {$O$};%
+   \else\ifnum#1=-90
+    \node[below,inner sep=.68bp] at (0,0) {$O$};%
+   \else
+    \node[left,inner sep=.53bp] at (0,0) {$O$};%
+   \fi\fi
+  \end{tikzpicture}}}
+\newcommand{\IntGeomLemniscateSketch}[1]{%
+ \IntGeomMapFixedStroke{LemniscateSketch-#1}{%
+  \begin{tikzpicture}[sharp corners,minimum size=0pt,inner sep=0pt,outer sep=0pt,every node/.style={minimum size=0pt,outer sep=0pt},x=5.4mm,y=5.4mm,>=Stealth,line width=.41bp,
+      font=\fontsize{6.4bp}{7.8bp}\selectfont]
+   \ifnum#1=0
+    \draw[intgeom small guide,densely dashed] (-.98,0)--(0,0) (0,-.49)--(0,.47);
+   \else
+    \draw[intgeom small guide,densely dashed] (-.86,-.86)--(.69,.69);
+   \fi
+   \draw[->] (0,0)--(1.39,0) node[below,inner sep=.35bp] {$x$};
+   \node[below,inner sep=.48bp] at (0,0) {$O$};
+   \ifnum#1=0
+    \node[above,inner sep=.4bp] at (1,0) {$(a,0)$};
+   \else
+    \node[above right,inner sep=.1bp] at (.62,.67) {$\left(a,\frac\pi4\right)$};
+   \fi
+   % This rational trigonometric parametrization satisfies
+   % x^2+y^2=(x^2-y^2)/(x^2+y^2); 45 degrees yields the sine form.
+   \draw[intgeom small curve,rotate=#1]
+    plot[sharp plot,domain=0:360,variable=\t,samples=201]
+       ({cos(\t)/(1+sin(\t)^2)},{sin(\t)*cos(\t)/(1+sin(\t)^2)});
+  \end{tikzpicture}}}
+\newcommand{\IntGeomRoseSketch}[2]{%
+ \IntGeomMapFixedStroke{RoseSketch-#1-#2}{%
+  \begin{tikzpicture}[sharp corners,minimum size=0pt,inner sep=0pt,outer sep=0pt,every node/.style={minimum size=0pt,outer sep=0pt},x=4.65mm,y=4.65mm,>=Stealth,line width=.37bp,
+      font=\fontsize{6.35bp}{7.6bp}\selectfont]
+   \draw[->] (-1.25,0)--(1.35,0) node[below,inner sep=.55bp] {$x$};
+   \draw[->] (0,-1.17)--(0,1.35) node[above,inner sep=.55bp] {$y$};
+   \ifnum#1=3
+    % Odd rose: (r(theta+pi),theta+pi) is the same point, so
+    % 180 degrees is a complete, single trace. Endpoints are a pole.
+    \ifnum#2=0
+     \node[below left,inner sep=.48bp] at (0,0) {$O$};
+     \draw[intgeom small guide] (240:.84)--(60:1.04) (300:.84)--(120:1.04);
+     \node[anchor=south west,inner sep=.3bp] at (60:1.07) {$\frac\pi3$};
+     \node[anchor=south east,inner sep=.3bp] at (120:1.07) {$\frac{2\pi}3$};
+     \node[anchor=north east,inner sep=.3bp] at (240:.90) {$\frac{4\pi}3$};
+     \node[anchor=north west,inner sep=.3bp] at (300:.90) {$\frac{5\pi}3$};
+     \draw[intgeom small curve] plot[sharp plot,domain=0:180,samples=145,variable=\t]
+        ({sin(3*\t)*cos(\t)},{sin(3*\t)*sin(\t)});
+    \else
+     \node[below right,inner sep=.48bp] at (0,0) {$O$};
+     \draw[intgeom small curve] plot[sharp plot,domain=30:210,samples=145,variable=\t]
+        ({cos(3*\t)*cos(\t)},{cos(3*\t)*sin(\t)});
+    \fi
+   \else
+    \node[below right,inner sep=.48bp] at (0,0) {$O$};
+    \ifnum#2=0
+     \draw[intgeom small curve] plot[sharp plot,domain=0:360,samples=201,variable=\t]
+       ({sin(2*\t)*cos(\t)},{sin(2*\t)*sin(\t)});
+    \else
+     \draw[intgeom small curve] plot[sharp plot,domain=45:405,samples=201,variable=\t]
+       ({cos(2*\t)*cos(\t)},{cos(2*\t)*sin(\t)});
+    \fi
+   \fi
+  \end{tikzpicture}}}
+\newcommand{\IntGeomSpiralSketch}[1]{%
+ \IntGeomMapFixedStroke{SpiralSketch-#1}{%
+  \begin{tikzpicture}[sharp corners,minimum size=0pt,inner sep=0pt,outer sep=0pt,every node/.style={minimum size=0pt,outer sep=0pt},x=3.7mm,y=3.7mm,>=Stealth,line width=.35bp,
+      font=\fontsize{6.35bp}{7.6bp}\selectfont]
+   \ifcase#1\relax
+   \or
+    % Archimedean spiral: one full turn and the short outer extension.
+    \draw[intgeom small curve] plot[sharp plot,domain=0:413,samples=161,variable=\t]
+       ({\t/360*cos(\t)},{\t/360*sin(\t)});
+    \draw[->] (0,0)--(1.43,0) node[below,inner sep=.4bp] {$x$};
+    \node[below left,inner sep=.48bp] at (0,0){$O$};
+   \or
+    % Logarithmic spiral; drawing inward indefinitely would blacken the pole.
+    \draw[intgeom small curve,line width=.30bp]
+      plot[sharp plot,domain=-392:407,samples=231,variable=\t]
+       ({exp(\t/292)/4.7*cos(\t)},{exp(\t/292)/4.7*sin(\t)});
+    \draw[->] (-1.10,0)--(1.43,0) node[below,inner sep=.4bp] {$x$};
+    \draw[->] (0,-.92)--(0,1.24) node[left,inner sep=.45bp] {$y$};
+    \node[below right,inner sep=.53bp] at (0,0){$O$};
+   \or
+    % r theta = a. One circle-free trace per parameter interval, with the
+    % printed leftward arrow on the outer arm and its horizontal asymptote.
+    \begin{scope}
+     \clip (-1.34,-.82) rectangle (1.66,1.05);
+     \draw[intgeom small curve,line width=.29bp,-{Stealth[length=.82mm,width=.63mm]}]
+       plot[sharp plot,domain=26:58,samples=41,variable=\t]
+        ({.96*cos(\t)/rad(\t)},{.96*sin(\t)/rad(\t)});
+     \draw[intgeom small curve,line width=.29bp]
+       plot[sharp plot,domain=58:955,samples=284,variable=\t]
+        ({.96*cos(\t)/rad(\t)},{.96*sin(\t)/rad(\t)});
+    \end{scope}
+    \draw (-.51,.96)--(1.64,.96);
+    \draw (0,-.59)--(0,.96);
+    \draw[->] (-.75,0)--(1.62,0) node[below,inner sep=.40bp] {$x$};
+    \node[above right,inner sep=.54bp] at (0,0){$O$};
+   \fi
+  \end{tikzpicture}}}
+\newcommand{\IntGeomCycloidSketch}{%
+ \IntGeomMapFixedStroke{CycloidSketch}{%
+  \begin{tikzpicture}[sharp corners,minimum size=0pt,inner sep=0pt,outer sep=0pt,every node/.style={minimum size=0pt,outer sep=0pt},x=2.5mm,y=3.35mm,>=Stealth,line width=.41bp,
+      font=\fontsize{6.8bp}{8bp}\selectfont]
+   \IntGeomStencilAxes{-.24}{6.82}{-.31}{2.6}
+   \draw[densely dashed,intgeom small guide] (pi,0)--(pi,2);
+   \draw[intgeom small curve] plot[sharp plot,domain=0:432,samples=157,variable=\t]
+        ({rad(\t)-sin(\t)},{1-cos(\t)});
+   \node[above,inner sep=.42bp] at (pi,2) {$(\pi a,2a)$};
+  \end{tikzpicture}}}
+\newcommand{\IntGeomAstroidSketch}{%
+ \IntGeomMapFixedStroke{AstroidSketch}{%
+  \begin{tikzpicture}[sharp corners,minimum size=0pt,inner sep=0pt,outer sep=0pt,every node/.style={minimum size=0pt,outer sep=0pt},x=5.0mm,y=5.0mm,>=Stealth,line width=.39bp,
+      font=\fontsize{6.9bp}{8bp}\selectfont]
+   \draw[->] (-1.22,0)--(1.38,0) node[below,inner sep=.55bp] {$x$};
+   \draw[->] (0,-1.15)--(0,1.25) node[above,inner sep=.55bp] {$y$};
+   \node[below right,inner sep=.56bp] at (0,0) {$O$};
+   \draw[intgeom small curve] plot[sharp plot,domain=0:360,samples=193,variable=\t]
+       ({pow(cos(\t),3)},{pow(sin(\t),3)});
+   \node[above right,inner sep=.42bp] at (.99,0) {$a$};
+  \end{tikzpicture}}}
+\newcommand{\IntGeomFoliumSketch}{%
+ \IntGeomMapFixedStroke{FoliumSketch}{%
+  \begin{tikzpicture}[sharp corners,minimum size=0pt,inner sep=0pt,outer sep=0pt,every node/.style={minimum size=0pt,outer sep=0pt},x=3.75mm,y=3.75mm,>=Stealth,line width=.38bp,
+      font=\fontsize{6.6bp}{8bp}\selectfont]
+   \begin{scope}
+    \clip (-1.72,-1.58) rectangle (1.61,1.61);
+    \draw[densely dashed,intgeom small guide] (-1.76,.76)--(.62,-1.62);
+    \draw[intgeom small curve]
+      plot[sharp plot,domain=-.96:0,samples=99,variable=\t]
+       ({3*\t/(1+\t^3)},{3*\t^2/(1+\t^3)});
+    \draw[intgeom small curve]
+      plot[sharp plot,domain=0:1,samples=81,variable=\t]
+       ({3*\t/(1+\t^3)},{3*\t^2/(1+\t^3)})
+      -- plot[sharp plot,domain=1:0,samples=81,variable=\t]
+       ({3*\t^2/(1+\t^3)},{3*\t/(1+\t^3)});
+    \draw[intgeom small curve]
+      plot[sharp plot,domain=0:-.96,samples=99,variable=\t]
+       ({3*\t^2/(1+\t^3)},{3*\t/(1+\t^3)});
+   \end{scope}
+   \draw[->] (-1.72,0)--(1.83,0) node[below,inner sep=.55bp] {$x$};
+   \draw[->] (0,-1.59)--(0,1.68) node[left,inner sep=.47bp] {$y$};
+   \node[below left,inner sep=.49bp] at (0,0) {$O$};
+   \node[above,inner sep=.22bp] at (-.76,0) {$a$};
+   \node[right,inner sep=.2bp] at (.12,-.59) {$a$};
+  \end{tikzpicture}}}
+\newcommand{\IntGeomAreaRectFigure}{%
+  \begin{tikzpicture}[x=8.4mm,y=8.15mm,>=Stealth,line width=.52bp,
+     font=\fontsize{9bp}{11bp}\selectfont]
+    \IntGeomStencilAxes{-.68}{3.38}{-.65}{2.75}
+    \path[draw,pattern=north east lines,pattern color=black!28]
+      (.58,2.09) .. controls (1.33,2.78) and (1.60,1.54) .. (2.55,2.05)
+      -- (2.55,.83) .. controls (1.63,.50) and (1.14,.71) .. (.58,1.09) -- cycle;
+    \draw[densely dashed] (.58,0)--(.58,1.09) (2.55,0)--(2.55,.83);
+    \node[above] at (1.47,2.30) {$f_1(x)$};
+    \node[below] at (1.54,.66) {$f_2(x)$};
+    \node[below] at (.58,0) {$a$};\node[below] at (2.55,0) {$b$};
+  \end{tikzpicture}}
+
+% Fine stipple matches the print's dotted tone; the pattern path itself has
+% no stroke. The radial endpoints are shared by the fill and both rays.
+\pgfdeclarepatternformonly{intgeom polar stipple}%
+  {\pgfqpoint{0bp}{0bp}}{\pgfqpoint{1.6bp}{1.6bp}}{\pgfqpoint{1.6bp}{1.6bp}}{%
+  \pgfpathcircle{\pgfqpoint{.4bp}{.4bp}}{.26bp}\pgfusepath{fill}%
+  \pgfpathcircle{\pgfqpoint{1.2bp}{1.2bp}}{.26bp}\pgfusepath{fill}}
+\newcommand{\IntGeomAreaPolarFigure}{%
+ \IntGeomMapFixedStroke{AreaPolarFigure}{%
+  \begin{tikzpicture}[x=9.4mm,y=9.4mm,>=Stealth,line width=.50bp,
+    font=\fontsize{8.9bp}{10.7bp}\selectfont,
+    declare function={intgeomrin(\a)=1.79+.06*sin(180*(\a-24)/24.5);
+                      intgeomrout(\a)=3.34+.20*sin(180*(\a-24)/24.5);}]
+   \coordinate (intgeom-O) at (0,0);
+   \coordinate (intgeom-Aouter) at (24:3.34);
+   \coordinate (intgeom-Bouter) at (48.5:3.34);
+   \path[pattern=intgeom polar stipple,pattern color=black!57]
+     plot[sharp plot,domain=24:48.5,samples=53,variable=\t]
+       ({intgeomrout(\t)*cos(\t)},{intgeomrout(\t)*sin(\t)})
+     -- plot[sharp plot,domain=48.5:24,samples=53,variable=\t]
+       ({intgeomrin(\t)*cos(\t)},{intgeomrin(\t)*sin(\t)}) -- cycle;
+   \draw[intgeom small curve] plot[sharp plot,domain=24:48.5,samples=53,variable=\t]
+       ({intgeomrout(\t)*cos(\t)},{intgeomrout(\t)*sin(\t)});
+   \draw[intgeom small curve] plot[sharp plot,domain=24:48.5,samples=53,variable=\t]
+       ({intgeomrin(\t)*cos(\t)},{intgeomrin(\t)*sin(\t)});
+   \draw (intgeom-O)--(intgeom-Aouter) (intgeom-O)--(intgeom-Bouter);
+   \draw[->] (intgeom-O)--(4.2,0) node[below,inner sep=.6pt] {$x$};
+   \draw[-{Stealth[length=1.42mm,width=1.02mm]},shorten >=-.75bp] (.99,0)
+     arc[start angle=0,end angle=24,radius=.99];
+   \draw[-{Stealth[length=1.42mm,width=1.02mm]},shorten >=-.75bp] (.63,0)
+     arc[start angle=0,end angle=48.5,radius=.63];
+   \node[below left,inner sep=.7pt] at (intgeom-O) {$O$};
+   \node at (1.20,.18) {$\alpha$};
+   \node at (.71,.54) {$\beta$};
+   \node at (3.48,2.15) {$r_2(\theta)$};
+   \node[font=\fontsize{8bp}{9.6bp}\selectfont] at (1.19,.87) {$r_1(\theta)$};
+  \end{tikzpicture}}}
+\newcommand{\IntGeomCartesianRotation}[1]{%
+  \begin{tikzpicture}[x=8.5mm,y=7.5mm,>=Stealth,line width=.49bp,
+       font=\fontsize{9bp}{11bp}\selectfont]
+   \IntGeomStencilAxes{-.45}{3.22}{-.67}{2.25}
+   \draw (.82,0)--(.82,.67) .. controls (1.22,1.53) and (1.81,.43) .. (2.18,1.2)--(2.18,0);
+   \node[below] at (.82,0) {$a$};\node[below] at (2.18,0) {$b$};
+   \node[above] at (1.47,1.26) {$f(x)$};
+   \ifstrequal{#1}{x}{%
+    \draw[->] (2.88,.73) to[out=-115,in=128] (2.91,-.42);%
+   }{%
+    \draw[->] (-.38,1.47) to[out=-45,in=-120] (.39,1.83);%
+   }
+  \end{tikzpicture}}
+\newcommand{\IntGeomObliqueRotation}{%
+  \begin{tikzpicture}[x=8.9mm,y=7.75mm,>=Stealth,line width=.50bp,
+    font=\fontsize{9bp}{11bp}\selectfont]
+   \IntGeomStencilAxes{-.38}{3.16}{-.49}{2.80}
+   \draw (.60,1.12)--(2.74,2.39) node[above right,inner sep=.75pt] {$L_0$};
+   \draw (1.02,1.37)--(1.23,.89) .. controls (1.62,1.62) and (2.04,.68) .. (2.33,1.21)--(2.06,1.99);
+   \draw[densely dashed] (1.23,0)--(1.23,.89) (2.33,0)--(2.33,1.21);
+   \node[below] at (1.23,0) {$a$};\node[below] at (2.33,0) {$b$};
+   \node[right,inner sep=.7pt] at (2.35,1.35) {$L$};
+   \draw[->] (.87,1.0) to[out=132,in=-160] (.89,1.67);
+  \end{tikzpicture}}
+\newcommand{\IntGeomPolarRotation}{%
+  \begin{tikzpicture}[x=8.8mm,y=7.8mm,>=Stealth,line width=.50bp,
+    font=\fontsize{9bp}{11bp}\selectfont]
+   \draw[->] (0,0)--(3.1,0) node[below,inner sep=.6pt] {$x$};
+   \node[below left,inner sep=.7pt] at (0,0) {$O$};
+   \draw[->] (0,0)--(1.62,1.88) node[above right,inner sep=1.2pt] {$\theta=\alpha$};
+   \draw[->] (0,0)--(-.84,2.15) node[above,inner sep=1pt] {$\theta=\beta$};
+   \draw (-.69,1.77) .. controls (-.17,2.20) and (.29,1.42) .. (1.40,1.62);
+   \node[above,inner sep=.4pt] at (.41,1.83) {$r=r(\theta)$};
+  \end{tikzpicture}}

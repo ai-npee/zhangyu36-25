@@ -1,0 +1,8 @@
+% Two side cues point to the lower and upper rank estimates.
+\LArow[1]{\hspace*{2em}\begin{tikzpicture}[baseline=(line.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node[anchor=west] (line) at (0,0) {因$|\LAA\LAB|=0$，$r(\LAA\LAB)=2$，又$2\leqslant r(\LAA)$，$r(\LAB)\leqslant2$，故$r(\LAA)=r(\LAB)=2$，即$\LAA$列满秩，$\LAB$行满秩．};
+\node[lanote,anchor=west] (lo) at ([xshift=95bp,yshift=25bp]line.west) {$2=r(\LAA\LAB)\leqslant r(\LAA)$，$r(\LAB)$};
+\node[lanote,anchor=west] (hi) at ([xshift=15bp]lo.east) {$r(\LAA)$，$r(\LAB)\leqslant$行数，列数};
+\draw[latip] ([xshift=123bp,yshift=6bp]line.west) to[bend left=15] ([xshift=11bp,yshift=-1bp]lo.south west);
+\draw[latip] ([xshift=184bp,yshift=6bp]line.west) to[bend left=5] ([xshift=9bp,yshift=-1bp]hi.south west);
+\end{tikzpicture}}

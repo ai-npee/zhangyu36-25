@@ -1,0 +1,34 @@
+% Specific matrix forms and their matching ten product diagrams, not a new page style.
+\newcommand\LAmBodyTitle[2]{\begingroup
+\renewcommand\LAconditional[2]{\bookcrossref{detail_mat_#1}{##2}}%
+\LApart{mat_#1_body}{#2}{}\endgroup}
+\newcommand\LABones{\LAcol{1\\1\\1}}
+\newcommand\LABxthree{\LAcol{x_{11}&x_{12}&x_{13}\\x_{21}&x_{22}&x_{23}\\x_{31}&x_{32}&x_{33}}}
+\newcommand\LABdiag{\LAcol{\lambda_1&&\\&\lambda_2&\\&&\lambda_3}}
+\newcommand\LABM{\tikz[baseline=-2.3bp]{\draw[line width=.36bp](0,0)rectangle(9.45mm,9.45mm);}}
+\newcommand\LABR{\tikz[baseline=-2.3bp]{\draw[line width=.36bp](0,0)rectangle(9.45mm,2.75mm);}}
+\newcommand\LABS{\tikz[baseline=-2.3bp]{\draw[line width=.36bp](0,0)rectangle(2.75mm,9.45mm);}}
+\newcommand\LABC{\tikz[baseline=-2.3bp]{\draw[line width=.36bp](0,0)rectangle(2.75mm,2.75mm);}}
+\newcommand\LABD[1]{\tikz[baseline=-2.3bp,x=.127mm,y=.127mm,line width=.36bp,line join=round]{
+  \draw (7,-37)--(0,-37)--(0,37)--(7,37) (67,-37)--(74,-37)--(74,37)--(67,37);
+  \begin{scope}[yscale=#1]\draw(3,-21)--(18,-36)--(71,17)--(56,32)--cycle;\end{scope}}}
+\newcommand\LABshape[3]{\par\addvspace{13.3bp}\noindent\hspace*{2em}\refstepcounter{laTopic}\label{mat_shape_#1_body}\LAmark{2}{\thelaTopic. #2}%
+ \bookcrossref{mat_shape_#1}{\textbf{\thelaTopic.}\,\LABproduct{#3}}\nobreak}
+\newcommand\LABproduct[1]{\csname LABproduct#1\endcsname}
+
+\newcommand\LABobj[1]{\raisebox{\dimexpr2.3bp-.5\height+.5\depth\relax}{#1}}
+\newcommand\LABprod[2]{\expandafter\def\csname LABproduct#1\endcsname{#2}}
+\LABprod{RS=C}{\LABobj\LABR\,\LABobj\LABS$=$\LABobj\LABC}
+\LABprod{SR=M}{\LABobj\LABS\,\LABobj\LABR$=$\LABobj\LABM}
+\LABprod{RM=R}{\LABobj\LABR\,\LABobj\LABM$=$\LABobj\LABR}
+\LABprod{MS=S}{\LABobj\LABM\,\LABobj\LABS$=$\LABobj\LABS}
+\LABprod{RMS=C}{\LABobj\LABR\,\LABobj\LABM\,\LABobj\LABS$=$\LABobj\LABC}
+\LABprod{MD=M}{\LABobj\LABM\,\LABobj{\LABD{-1}}$=$\LABobj\LABM}
+\LABprod{DM=M}{\LABobj{\LABD{-1}}\,\LABobj\LABM$=$\LABobj\LABM}
+\LABprod{DMD=M}{\LABobj{\LABD{-1}}\,\LABobj\LABM\,\LABobj{\LABD{-1}}$=$\LABobj\LABM}
+\LABprod{MJ=M}{\LABobj\LABM\,\LABobj{\LABD{1}}$=$\LABobj\LABM}
+\newcommand\LABspin[2]{\tikz[baseline=(mat.base)]{
+ \node[inner sep=0pt,outer sep=0pt](mat){\LABobj{#1}};
+ \node[lanote,below=4.2mm](why) at (mat.south){#2};
+ \draw[latip](mat.south)--(why.north);}}
+\LABprod{MDM=M}{\LABspin{\LABM}{旋转}\,\LABspin{\LABD{-1}}{缩放}\,\LABspin{\LABM}{旋转}$=$\LABobj\LABM}

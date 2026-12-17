@@ -1,0 +1,34 @@
+% source-page: pages-033
+\ifpbfolioalign\tcbbreak\pbBDense\pbsize{8.62}{14.6}\fi 不变，元件无损耗，才有无记忆性．
+\pbBType 若$X\sim E(1)$，则$2X\sim E\left(\dfrac12\right),2X\sim\chi^2(2)$．
+\pbBType 若$X\sim E(\lambda)$，则$2\lambda X\sim E\left(\dfrac12\right),2\lambda X\sim\chi^2(2)$．
+\par\noindent\begin{minipage}[t]{.717\linewidth}
+\pbBType 记$\widetilde F(x)=P\{X>x\}=1-P\{X\leqslant x\}=1-F(x)=\mathrm e^{-\lambda x}$，$x>0$，则称$\widetilde F(x)$为“存活函数”，也叫“残存函数”“余生函数”，是指$X>x$之后继续生存的概率，其图形如\bookcrossref{pbBSurvival}{图}所示，事实上即使$X$不是服从指数分布，$P\{X>x\}$亦称为“存活函数”，且可推广出关于“存活函数”的如下重要结论：
+\end{minipage}\hfill\begin{minipage}[t]{.265\linewidth}
+\vspace{0pt}\phantomsection\label{pbBSurvival}\input{pages/figures/figure-033-001}
+\end{minipage}\par
+\setcounter{pbring}{0}\noindent\pbId{pbBSurvCont}连续型．\par
+\noindent 设连续型随机变量$X$的分布函数为$F(x)$，且$EX$存在，则
+\pbeq{EX=\int_0^{+\infty}[1-F(x)]\mathrm dx-\int_{-\infty}^0 F(x)\mathrm dx\ .}
+\noindent\bookrolelabel[plain]{证}\quad
+{\raggedright\thinmuskip=1mu\medmuskip=1mu\thickmuskip=1.2mu\lineskiplimit=2.6bp\lineskip=2.6bp $EX=\int_{-\infty}^{+\infty}xf(x)\mathrm dx=\int_{-\infty}^0xf(x)\mathrm dx+\int_0^{+\infty}xf(x)\mathrm dx$，其中$\int_{-\infty}^0xf(x)=-\int_{-\infty}^0(\int_x^0\mathrm dy)f(x)\mathrm dx=-\int_{-\infty}^0\int_{-\infty}^y f(x)\mathrm dx\mathrm dy=-\int_{-\infty}^0 F(y)\mathrm dy$，又$\int_0^{+\infty}xf(x)\mathrm dx=\int_0^{+\infty}(\int_0^x\mathrm dy)f(x)\mathrm dx=\int_0^{+\infty}\left[\int_y^{+\infty}f(x)\mathrm dx\right]\mathrm dy=\int_0^{+\infty}[1-F(y)]\mathrm dy$．得证．\par}
+\noindent 当$X\geqslant0$时，$\int_0^{+\infty}[1-F(x)]\mathrm dx=EX$，可见$X$的数学期望是“存活函数”的积分，这是给定$F(x)$求$EX$的一种方法．\par
+\noindent\pbId{pbBSurvDisc}离散型．\par
+\noindent 设$X$为仅取非负整数值的随机变量，其$k$阶矩存在，$k=1,2,\cdots$，记$\widetilde F_i=P(X\geqslant i),i=0,1,2,\cdots$，则
+\pbeq{EX=\sum_{i=1}^\infty iP\{X=i\}=\sum_{i=1}^\infty P\{X\geqslant i\}=\sum_{i=1}^\infty\widetilde F(i).}
+\noindent\bookrolelabel[plain]{证}\quad
+$\begin{pbAligned}[t] EX&=\sum_{k=0}^\infty kP\{X=k\}\\[1bp]
+ &=\sum_{k=1}^\infty kP\{X=k\}=P\{X=1\}+2P\{X=2\}+3P\{X=3\}+\cdots\\
+ &=(P\{X=1\}+P\{X=2\}+\cdots)+(P\{X=2\}+P\{X=3\}+\cdots)+(P\{X=3\}+P\{X=4\}+\cdots)+\cdots\\
+ &=P\{X\geqslant1\}+P\{X\geqslant2\}+\cdots\\
+ &=\sum_{k=1}^\infty P\{X\geqslant k\}=\sum_{k=1}^\infty\widetilde F(k).
+\end{pbAligned}$
+\pbBType 若$X\sim f_X(x)=\dfrac12\mathrm e^{-|x|},-\infty<x<+\infty$，则$|X|\sim f_{|X|}(x)=\pbBCase{\mathrm e^{-x},&x\geqslant0,\\0,&x<0.}$
+\par\noindent\bookrolelabel[plain]{证}\quad 当$x\geqslant0$时，\quad
+$\begin{pbAligned}[t] F_{|X|}(x)&=P\{|X|\leqslant x\}=P\{-x\leqslant X\leqslant x\}\\
+ &=P\{X\leqslant x\}-P\{X\leqslant -x\}\\
+ &=F_X(x)-F_X(-x),
+\end{pbAligned}$\par
+\noindent 故$f_{|X|}(x)=f_X(x)+f_X(-x)=\dfrac12\mathrm e^{-x}+\dfrac12\mathrm e^{-x}=\mathrm e^{-x}$．\par
+\noindent 当$x<0$时，$F_{|X|}(x)=P\{|X|\leqslant x\}=0$，于是$|X|\sim f_{|X|}(x)=\pbBCase{\mathrm e^{-x},&x\geqslant0,\\0,&x<0.}$
+\end{booknote}

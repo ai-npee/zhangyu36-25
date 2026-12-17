@@ -1,0 +1,34 @@
+% pages-057; conclude Example 3.16.
+\LAeq[7]{\LAA^{10}=(\LAB\LAma C)^{10}=\LAB(\LAma C\LAB)^9\LAma C
+=\LAfiftyFactorB\LAm10{3^9-1}{3^9}\LAfiftyFactorC}
+\LAeq[7]{=\LAcol{3^9&3^9\\3^9&3^9\\3^9-1&3^9\\1&0}\LAfiftyFactorC
+ =\LAcol{3^9&3^9&3^9&3^9\\3^9&3^9&3^9&3^9\\3^9+1&3^9&3^9-1&3^9-2\\-1&0&1&2}.}
+\end{booksolution}
+\end{bookexample}
+\bookneedspace{4\baselineskip}
+\LAmBodyTitle{block}{分块矩阵的计算}
+\LAtopic{mat_block_one}{定义}
+\begin{booktext}
+用几条横线和纵线把一个矩阵分成若干小块，每一小块称为原矩阵的子块．把子块看作原矩阵的一个元素，就得到了分块矩阵．
+
+如矩阵$\LAA$按行分块：
+\LAeq[6]{\LAA=\LAfiftyDotted{horizontal}{a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}}
+=\LAcol{\LAA_1\\\LAA_2\\\vdots\\\LAA_m},}
+\LArow[0]{其中$\LAA_i=[a_{i1},a_{i2},\cdots,a_{in}]$（$i=1,2,\cdots,m$）是$\LAA$的子块．}
+
+矩阵$\LAB$按列分块：
+\LAeq[6]{\LAB=\LAfiftyDotted{vertical}{b_{11}&b_{12}&\cdots&b_{1n}\\b_{21}&b_{22}&\cdots&b_{2n}\\\vdots&\vdots&&\vdots\\b_{m1}&b_{m2}&\cdots&b_{mn}}
+=[\LAB_1,\LAB_2,\cdots,\LAB_n],}
+\LArow[0]{其中$\LAB_j=[b_{1j},b_{2j},\cdots,b_{mj}]\LAT$（$j=1,2,\cdots,n$）是$\LAB$的子块．}
+\end{booktext}
+\LAtopic{mat_block_two}{运算}
+\setcounter{laSmall}{0}
+\LAfiftyIndented{\textbf{\LAparen{matrix_block_transpose}}转置：$\LAfiftyTwoLines{horizontal}{\LAA&\LAB\\\LAma C&\LAma D}\LAT=
+\LAfiftyTwoLines{vertical}{\LAA\LAT&\LAma C\LAT\\\LAB\LAT&\LAma D\LAT}$．}
+\begin{booknote}
+如$[\LAA\quad\LAB]\LAT=\LAfiftyCol{\LAA\LAT}{\LAB\LAT}$．
+\end{booknote}
+\LAfiftyIndented{\textbf{\LAparen{matrix_block_add}}加法：同型，且分法一致，则$\LAm{\LAA_1}{\LAA_2}{\LAA_3}{\LAA_4}
++\LAm{\LAB_1}{\LAB_2}{\LAB_3}{\LAB_4}
+=\LAm{\LAA_1+\LAB_1}{\LAA_2+\LAB_2}{\LAA_3+\LAB_3}{\LAA_4+\LAB_4}$．}
+\LAfiftyIndented{\textbf{\LAparen{matrix_block_scaling}}数乘：$k\LAfiftyBlocksABCD=\LAm{k\LAA}{k\LAB}{k\LAma C}{k\LAma D}$．}

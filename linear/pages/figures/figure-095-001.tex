@@ -1,0 +1,38 @@
+\begin{lamap}{160}{1040}{183}
+\setcounter{laMapMain}{3}\setcounter{laMapSub}{0}
+\node[laroot](abs)at(815,201){\LVhead{abstract}{研究抽象型向量关系}};
+\node[laleaf](def)at(615,301){\LVdirect{bydef}{定义法}{定义法}};
+\node[laleaf](rank)at(1021,301){\LVdirect{rank}{用秩}{用秩}};
+\LVfan{abs}{254}{def,rank}
+\LVdetail{def}\LVdetail{rank}
+\begin{scope}[font=\LAsize{8.1}{12.3}]
+\node[laleaf,anchor=north](write)at(413,382){\phantomsection\label{map_vec_write}\bookcrossref{vec_write}{写定义式$\LVcn=\LAZ$}};
+\node[laleaf,anchor=north](check)at(758,382){\phantomsection\label{map_vec_check}\bookcrossref{vec_check}{考查$\LVkk n$}\\是否成立};
+\node[laleaf,anchor=north](r)at(1057,382){秩的公式见\bookcrossref{la_rank}{第4讲}的“\bookcrossref{la_rank_formulas}{二、}”};
+\LVfan{def}{361}{write,check}
+\draw[laedge](rank.south)--(rank.south |- r.north);
+\end{scope}
+\setcounter{laMapMain}{4}
+\node[laroot](equiv)at(712,527){\LVhead{equiv}{研究向量组等价}};
+\LVdetail{equiv}
+\node[laleaf,anchor=north,font=\LAsize{8.1}{13.6}](eqb)at(748,590){向量组（I）：$\LVal s$与向量组（II）：$\LVbt$等价\\
+ \phantomsection\label{map_vec_equiv_single}\bookcrossref{vec_equiv_single}{$\Leftrightarrow r(\mathrm{I})=r(\mathrm{II})$，且可单方向表示}\\
+ \phantomsection\label{map_vec_equiv_rank}\bookcrossref{vec_equiv_rank}{$\Leftrightarrow r(\mathrm{I})=r(\mathrm{II})=r(\mathrm{I},\;\mathrm{II})$}};
+\draw[laedge](equiv.south)--(equiv.south |- eqb.north);
+\setcounter{laMapMain}{5}\setcounter{laMapSub}{0}
+\node[laroot](space)at(721,778){\LVhead{space}{向量空间（仅数学一）}};
+\node[laleaf](idea)at(420,871){\LVdirect{concept}{概念}{概念}};
+\node[laleaf](matrix)at(720,871){\LVdirect{transition}{过渡矩阵}{过渡矩阵}};
+\node[laleaf](xy)at(1037,871){\LVdirect{coordinate}{坐标变换}{坐标变换}};
+\LVfan{space}{825}{idea,matrix,xy}
+\LVdetail{idea}\LVdetail{matrix}\LVdetail{xy}
+\begin{scope}[font=\LAsize{8.1}{12.2}]
+\node[laleaf](base)at(329,972){\bookcrossref{vec_basis}{基}};
+\node[laleaf](dim)at(420,972){\bookcrossref{vec_dimension}{维数}};
+\node[laleaf](coord)at(508,972){\bookcrossref{vec_coord}{坐标}};
+\LVfan{idea}{932}{base,dim,coord}
+\node[laleaf,anchor=north](matb)at(720,926){$[\,\LVlist\LVeta n\,]=$\\$[\,\LVlist\LVxi n\,]\LAC$};
+\node[laleaf,anchor=north](xyb)at(1037,926){$\begin{aligned}\LAal&=[\,\LVlist\LVxi n\,]\LVx\\&=[\,\LVlist\LVeta n\,]\LVy\\&=[\,\LVlist\LVxi n\,]\LAC\LVy\end{aligned}$};
+\draw[laedge](matrix.south)--(matb.north) (xy.south)--(xyb.north);
+\end{scope}
+\end{lamap}

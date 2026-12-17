@@ -1,0 +1,46 @@
+% source-page: pages-040
+\pbturn
+\stepcounter{chapter}
+\renewcommand\BookOutlineExample{\pbmark{3}{例\space\thebookexample}}
+\pbLecture{problectureC}{一维随机变量函数的分布}
+\begin{probmap}{102}{113}{1350}
+\node[anchor=north west,inner sep=0pt] (SeriesChapterBrush) at(170,114){\ProbLink{probtoc}{\includegraphics[width=123.18mm]{assets/probTitleC.pdf}}};
+\SeriesNumberedChapterCloudsBehind{probability}{\value{pblecture}}{SeriesChapterBrush}
+\node[text=pbblue,font=\sffamily\pbsize{15.2}{18}]at(666,470){\phantomsection\label{probmapC}\pbmark{1}{三向解题法}三\,向\,解\,题\,法};
+\pbRail{151}{594}{1423}
+\draw[pbwire](303,750)--(303,713)--(1015,713)--(1015,751);
+\draw[pbwire](534,749)--(534,713) (792,713)--(792,750) (671,678)--(671,713);
+\draw[pbwire](306,875)--(306,905) (796,875)--(796,903);
+\draw[pbwire](532,873)--(532,1125) (367,1163)--(367,1125)--(677,1125)--(677,1163);
+\draw[pbwire](371,1223)--(371,1260) (674,1223)--(674,1260);
+\draw[pbwire](1016,876)--(1016,1104) (862,1104)--(862,1066)--(1168,1066)--(1168,1104);
+\node[pbbig,draw=pbblue,rounded corners=3bp,line width=.85bp,minimum width=61.85mm,minimum height=10.75mm,font=\bfseries\pbsize{12.6}{15}]at(684,638)
+ {\phantomsection\label{probgoalC}\pbmark{2}{求一维随机变量函数的分布}\ProbLink{proboverviewE}{求一维随机变量函数的分布}};
+\draw[pbblue,line width=.57bp,-{Stealth[length=7bp,width=6bp]}](295,645)--(445,645)
+ node[midway,above=1.6bp,inner sep=0pt,text=pbblue,font=\kaishu\pbsize{8.9}{9}]{\ProbLink{proboverviewE}{盯住目标}};
+\pbTip{1071}{920}{638}
+\setcounter{pbmajor}{0}
+\pbCMenu{304}{812}{186}{pbCDisc}{离散型$\to$}{离散型}
+\pbCMenu{540}{811}{264}{pbCCont}{连续型$\to$连续型}{（或混合型）}
+\pbLeaf{372}{1193}{223}{60}{pbCCdf}{分布函数法}
+\pbLeaf{676}{1193}{174}{60}{pbCFormula}{公式法}
+\pbCMenu{786}{812}{193}{pbCToDisc}{连续型$\to$}{离散型}
+\pbCMenu{1018}{813}{226}{pbCTransforms}{几种重要的}{随机变量变换}
+\pbLeaf{863}{1157}{151}{108}{pbCCensor}{随机变\\量的截尾}
+\pbLeaf{1018}{1157}{126}{108}{pbCToUniform}{变换\\于 $U(0,1)$}
+\pbLeaf{1160}{1157}{130}{108}{pbCToExp}{变换\\于 $E(1)$}
+\pbBCard{309}{998}{289}{185}{\ProbLink{pbCDisc}{\shortstack[c]{$p_i=P\{X=x_i\},$\\[4bp]$Y=g(X),$\\[4bp]$Y\sim\pbBDist{g(x_1)&g(x_2)&\cdots}{p_1&p_2&\cdots}$}}}
+\pbBCard{794}{972}{342}{139}{\ProbLink{pbCToDisc}{\shortstack[c]{$X\sim f_X(x),\ Y=g(X)$ 离散，\\[4bp]确定 $Y$ 的可能取值 $a$，计算\\[4bp]$P\{Y=a\}$，求 $Y$ 的概率分布}}}
+\pbBCard{358}{1337}{272}{161}{\ProbLink{pbCCdf}{$\begin{pbAligned}
+ F_Y(y)&=P\{Y\leqslant y\}\\[2bp]
+ &=P\{g(X)\leqslant y\}\\[2bp]
+ &=\int_{g(x)\leqslant y} f_X(x)\mathrm dx
+\end{pbAligned}$}}
+\pbBCard{679}{1337}{354}{161}{\ProbLink{pbCFormula}{\shortstack[c]{$f_Y(y)={}$\\[3bp]$\pbBCase{f_X[h(y)]\cdot|h'(y)|,&\alpha<y<\beta,\\0,&\text{其他}}$}}}
+\end{probmap}
+\pbgap{13}
+\pbsec{pbCDisc}{\texorpdfstring{离散型$\to$离散型}{离散型→离散型}}
+\begin{booktext}
+设$X$为离散型随机变量，其概率分布为$p_i=P\{X=x_i\}(i=1,2,\cdots)$，则$X$的函数$Y=g(X)$也是离散型随机变量，其概率分布为$P\{Y=g(x_i)\}=p_i$，即
+\pbeq{Y\sim\pbBDist{g(x_1)&g(x_2)&\cdots}{p_1&p_2&\cdots}.}
+\end{booktext}

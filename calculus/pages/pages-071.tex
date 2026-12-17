@@ -1,0 +1,42 @@
+% Source page: pages-071
+\begin{booktext}
+\SeqMappedSection{2}{含相邻项的等式关系}{见到 $f(x_n,x_{n+1})$，且其是含 $x_n$、$x_{n+1}$ 的等式关系}
+\begin{bookquestions}[series=seqRecurrence]
+\item\label{seq-eq-contraction} \textbf{若} $\SeqBlueBox{x_{n+1}=f(x_n)}$，\textbf{$f(x)$ 易于求导，且} \SeqBlueOval{求导得 $f'(x)$ 满足 $|f'(x)|\le k<1$}，\textbf{则由压缩映射原理，可知数列 $\{x_n\}$ 收敛。}
+\end{bookquestions}
+\begin{bookexample}[example-2-4]
+若 $x_1=1$，$x_{n+1}=\sqrt{4+3x_n}$，$n=1,2,\ldots$，证明数列 $\{x_n\}$ 收敛，并求 $\lim_{n\to\infty}x_n$。
+\bookrole{解}令 $f(x)=\sqrt{4+3x}\ (x>0)$，则
+\[
+\SeqBlueBox{|f'(x)|=\frac3{2\sqrt{4+3x}}\le\frac3{2\sqrt4}=\frac34<1,\vphantom{1}}
+\]
+故由压缩映射原理，数列 $\{x_n\}$ 收敛。
+
+设 $\lim_{n\to\infty}x_n=a$，则有 $a=\sqrt{4+3a}$，解得 $a=4$（$a=-1$ 舍去），所以 $\lim_{n\to\infty}x_n=4$。
+\end{bookexample}
+
+\begin{bookexample}[example-2-5]
+若 $x_1=\frac13$，$x_{n+1}=\frac13+\frac13x_n^2$，$n=1,2,\ldots$，证明数列 $\{x_n\}$ 收敛，并求 $\lim_{n\to\infty}x_n$。
+\bookrole{解}令 $f(x)=\frac13+\frac13x^2$，由数学归纳法知 $0<x<1$，则
+\[
+\SeqBlueBox{|f'(x)|=\frac23x\le\frac23<1},
+\]
+故由压缩映射原理，数列 $\{x_n\}$ 收敛。
+
+设 $\lim_{n\to\infty}x_n=a$，则有 $a=\frac13+\frac13a^2$，解得 $a=\frac{3\pm\sqrt5}2$。由题意知 $0<x_n<1$，故 $a=\frac{3-\sqrt5}2$，所以
+\[
+\lim_{n\to\infty}x_n=\frac{3-\sqrt5}2.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-2-6]
+若 $x_{n+1}=\frac{a+ax_n}{a+x_n}\ (n=1,2,\ldots)$，且 $a>1$，$x_1=b>0$，证明数列 $\{x_n\}$ 收敛，并求 $\lim_{n\to\infty}x_n$。
+\bookrole{解}\textbf{法一}　令 $f(x)=\frac{a(1+x)}{a+x}$，$x>0$，则
+\[
+|f'(x)|=\frac{a(a-1)}{(a+x)^2}<\frac{a(a-1)}{a^2}=1-\frac1a<1,
+\]
+故由压缩映射原理，数列 $\{x_n\}$ 收敛。
+
+设 $\lim_{n\to\infty}x_n=A$，则有 $A=\frac{a+aA}{a+A}$，解得 $A=\pm\sqrt a$。由题意知 $A>0$，故 $A=\sqrt a$，即 $\lim_{n\to\infty}x_n=\sqrt a$。
+
+\textbf{法二}　由题设可知，

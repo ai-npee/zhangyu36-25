@@ -1,0 +1,44 @@
+% Local macros for the third part and the start of the fourth part of lecture 18.
+\usetikzlibrary{calc,arrows.meta,decorations.pathmorphing}
+\newcommand{\SurfaceEighteenI}[1]{\iint_{#1}}
+\newcommand{\SurfaceEighteenClosed}{\oiint_\Sigma}
+\newcommand{\SurfaceEighteenDS}{\,\mathrm dS}
+\newcommand{\SurfaceEighteenDSmall}{\,\mathrm ds}
+\newcommand{\SurfaceEighteenDx}{\,\mathrm dx}
+\newcommand{\SurfaceEighteenDy}{\,\mathrm dy}
+\newcommand{\SurfaceEighteenDz}{\,\mathrm dz}
+\newcommand{\SurfaceEighteenDxy}{\,\mathrm dx\,\mathrm dy}
+\newcommand{\SurfaceEighteenRho}{\rho(x,y,z)}
+\newcommand{\SurfaceEighteenOddEven}{\SurfaceEighteenI{\Sigma}f(x,y,z)\SurfaceEighteenDS
+ =\begin{cases}2\SurfaceEighteenI{\Sigma_1} f(x,y,z)\SurfaceEighteenDS,& f(x,y,z)=f(x,-y,z),\\
+ 0,& f(x,y,z)=-f(x,-y,z),\end{cases}}
+\newcommand{\SurfaceEighteenCenterFormula}[1]{\bar{#1}
+ =\frac{\SurfaceEighteenI{\Sigma}#1\SurfaceEighteenRho\SurfaceEighteenDS}
+ {\SurfaceEighteenI{\Sigma}\SurfaceEighteenRho\SurfaceEighteenDS}}
+\newcommand{\SurfaceEighteenMoment}[2]{I_{#1}=\SurfaceEighteenI{\Sigma}(#2)\SurfaceEighteenRho\SurfaceEighteenDS}
+\newcommand{\SurfaceEighteenFirstForm}{\SurfaceEighteenI{\Sigma}f(x,y,z)\SurfaceEighteenDS}
+\newcommand{\SurfaceEighteenFirstTitle}{计算第一型曲面积分}
+\newcommand{\SurfaceEighteenSecondTitle}{计算第二型线面积分}
+\newcommand{\SurfaceEighteenDefinitionTitle}{定义}
+\newcommand{\SurfaceEighteenSubstituteTitle}{代入曲面方程}
+\newcommand{\SurfaceEighteenGeometryTitle}{使用几何意义}
+\newcommand{\SurfaceEighteenCentroidTitle}{使用形心公式}
+\newcommand{\SurfaceEighteenSymmetryTitle}{使用对称性质}
+\newcommand{\SurfaceEighteenPhysicsTitle}{物理应用}
+\newcommand{\SurfaceEighteenDensityTitle}{重心（质心）或形心}
+\newcommand{\SurfaceEighteenMomentTitle}{转动惯量}
+\newcommand{\SurfaceEighteenPlaneTitle}{普通对称性}
+\newcommand{\SurfaceEighteenSwapTitle}{轮换对称性}
+\newcounter{SurfaceEighteenCaseNo}[section]
+\makeatletter
+\newcommand{\SurfaceEighteenGoMap}[2]{\@ifundefined{r@triple18-label-map-#1}{#2}{\booknavigationlink{triple18-map-#1}{#2}}}
+\newcommand{\SurfaceEighteenCase}[2]{%
+ \par\addvspace{.55em}\refstepcounter{SurfaceEighteenCaseNo}%
+ \BookOutlineHeading{\numexpr2+\BookOutlinePartOffset\relax}{（\arabic{SurfaceEighteenCaseNo}）#2}%
+ {\noindent\hspace*{\BookHeadingIndent}\zhangyuHei\TripleEighteenBodyMark{#1}%
+  \SurfaceEighteenGoMap{#1}{（\arabic{SurfaceEighteenCaseNo}）#2。}\par}\nobreak\smallskip}
+\newcommand{\SurfaceEighteenFigMark}[1]{\booknavigationanchor{surface18-figure-#1}\label{surface18-label-figure-#1}}
+\newcommand{\SurfaceEighteenFigRef}[2]{\@ifundefined{r@surface18-label-figure-#1}{#2}{\booknavigationlink{surface18-figure-#1}{#2}}}
+\makeatother
+\newcommand{\SurfaceEighteenPart}[1]{\bookpartheading{#1}\setcounter{section}{0}\setcounter{subsection}{0}\bookmethod{三向解题法}}
+

@@ -1,0 +1,61 @@
+% Original printed p536. Closes the cross-page example 18.49.
+\[
+\begin{aligned}
+ &=-\int_0^{2\pi}\mathrm d\theta\int_0^1
+ \bigl[2r^4(\cos^4\theta+\sin^4\theta)+5r^2+1\bigr]r\,\mathrm dr\\
+ &=-\int_0^{2\pi}\left[\frac13(\cos^4\theta+\sin^4\theta)+\frac74\right]\,\mathrm d\theta\\
+ &=-\frac{7\pi}{2}-\frac83\int_0^{\frac\pi2}\sin^4\theta\,\mathrm d\theta
+   =-\frac{7\pi}{2}-\frac83\times\frac34\times\frac12\times\frac\pi2=-4\pi.
+\end{aligned}
+\]
+\end{bookexample}
+
+\SecondSurfaceMethod{gauss}{高斯公式。}
+\begin{booktext}
+设空间有界闭区域 $\Omega$ 由有向分片光滑闭曲面 $\Sigma$ 围成，
+$P(x,y,z)$，$Q(x,y,z)$，$R(x,y,z)$ 在 $\Omega$ 上具有一阶连续偏导数，
+其中 $\Sigma$ 取外侧，则有公式
+\[
+ \oiint_\Sigma P\,\mathrm dy\,\mathrm dz+Q\,\mathrm dz\,\mathrm dx+R\,\mathrm dx\,\mathrm dy
+ =\iiint_\Omega\left(\SecondSurfaceTailDivergence\right)\,\mathrm dv.
+ \booknavigationanchor{sem-c18-gauss-formula}
+\]
+\end{booktext}
+
+\SecondSurfaceTailGaussCase{closed-regular}{封闭曲面且内部无奇点，直接用高斯公式。}{封闭曲面且内部无奇点，直接用高斯公式。}
+\begin{bookexample}[example-18-50]
+设 $\Sigma$ 是曲面 $|x-y+z|+|y-z+x|+|z-x+y|=1$ 的外侧，计算曲面积分
+\[
+ I=\oiint_\Sigma(x-y+z)\,\mathrm dy\,\mathrm dz
+ +(y-z+x)\,\mathrm dz\,\mathrm dx+(z-x+y)\,\mathrm dx\,\mathrm dy.
+\]
+\bookrole{解}设 $\Omega=\{(x,y,z)\mid |x-y+z|+|y-z+x|+|z-x+y|\le1\}$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 根据\booknavigationlink{sem-c18-gauss-formula}{高斯公式}，得
+\[
+ I=\iiint_\Omega3\,\mathrm dx\,\mathrm dy\,\mathrm dz.
+\]
+\bookproseparagraph 令 $\displaystyle\begin{cases}
+ x-y+z=u,\\ y-z+x=v,\\ z-x+y=w,
+\end{cases}$ 则
+\[
+ \frac{\partial(x,y,z)}{\partial(u,v,w)}
+ =\frac{1}{\dfrac{\partial(u,v,w)}{\partial(x,y,z)}}
+ =\frac{1}{\begin{vmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{vmatrix}}=\frac14,
+\]
+\end{bookcjkbody}
+所以
+\[
+\begin{aligned}
+ I&=\iiint_\Omega3\,\mathrm dx\,\mathrm dy\,\mathrm dz
+ =\iiint_{|u|+|v|+|w|\le1}3\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|
+     \,\mathrm du\,\mathrm dv\,\mathrm dw\\
+ &=\frac34\iiint_{|u|+|v|+|w|\le1}\mathrm du\,\mathrm dv\,\mathrm dw
+   =\frac34\times\frac43=1.
+\end{aligned}
+\]
+\end{bookexample}
+\begin{booknote}
+$|u|+|v|+|w|\le1$ 为八面体，体积为 $\dfrac43$。
+\end{booknote}

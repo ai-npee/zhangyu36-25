@@ -1,0 +1,72 @@
+% 029-001. The inverse overview has its own five-point sequence.
+\begin{lamap}{187}{1862}{195}
+\node[laleaf,minimum height=6.5mm] (pert) at (728,219){\LAmatDesc{adj_perturb}{扰动法}};
+\LAmatHint{pert}\draw[laedge](pert.south)--(728,296);
+\LAbox{341}{296}{1114}{440}{}
+\LAmatrows{356}{365}{15.3}{在$n$阶矩阵$\LAB$满足某条件$T$时，令$\LAA+t\LAE=\LAB$，显然$\LAA+t\LAE$亦满足条件$T$．由\\
+于在考研范围内，$\LAA+t\LAE$的元素均是$t$的多项式，也即是$t$的连续函数，故\\
+$t\to0$时，$\LAA+t\LAE\to\LAA$，即$\LAA$亦满足条件$T$}
+\node[laleaf,minimum height=6.5mm] (rank) at (728,519){\LAmatDesc{adj_rank}{秩}};
+\LAmatHint{rank}
+\draw[laedge](rank.south)--(728,573) (376,594)--(376,573)--(1080,573)--(1080,594) (728,573)--(728,594);
+\LAbox{224}{594}{533}{779}{}
+\LAbox{559}{594}{882}{765}{}
+\LAbox{905}{594}{1241}{890}{}
+\LAcycle
+\LAmatrows{235}{632}{13.1}{\LAcircle{mat_rank_forward}设$\LAA$是$n$阶方阵，$\LAA^*$是$\LAA$\\的伴随矩阵，则}
+\LAformula{235}{717}{278}{r(\LAA^*)=\left\{\begin{array}{@{}ll@{}}n,&r(\LAA)=n,\\1,&r(\LAA)=n-1,\\0,&r(\LAA)<n-1\end{array}\right.}
+\LAmatrows{570}{675}{15.1}{\LAcircle{mat_rank_backward}过程\LAcircref{mat_rank_forward}是可逆的，即\\
+$r\;(\LAA)=n\Leftrightarrow r\;(\LAA^*)=n,$\\
+$r\;(\LAA)=n-1\Leftrightarrow r\;(\LAA^*)=1,$\\
+$r\;(\LAA)<n-1\Leftrightarrow r\;(\LAA^*)=0$}
+\LAalphaStart
+\LAmatrows{917}{738}{13.4}{\LAcircle{mat_rank_double}进一步地，还有关于$(\LAA^*)^*$\\的如下结论．\\
+设$\LAA$为$n$（$n>1$）阶方阵，则\\
+\LAmatAlpha{two}当$n=2$时，$(\LAA^*)^*=\LAA$；\\
+\LAmatAlpha{yes}当$n>2$时，若$\LAA$是可逆矩阵，\\则$(\LAA^*)^*=|\LAA|^{n-2}\LAA$；\\
+\LAmatAlpha{no}当$n>2$时，若$\LAA$是不可逆\\矩阵，则$(\LAA^*)^*=\LAO$}
+\setcounter{laMapSub}{2}\setcounter{matMapPoint}{0}
+\node[laleaf,minimum height=6.5mm] (inv) at (714,970){\LAmatSection{inv}{A⁻¹}{$\LAA^{-1}$}};
+\node[laleaf,minimum height=6.5mm,anchor=north] (a) at (388,1040){\LAmatPoint{invdef}{定义}{定义}};
+\node[laleaf,minimum height=6.5mm,anchor=north] (b) at (551,1040){\LAmatPoint{invrules}{性质}{性质}};
+\node[laleaf,minimum height=6.5mm,anchor=north] (c) at (719,1040){\LAmatPoint{findinv}{求 A⁻¹}{求$\LAA^{-1}$}\LAmatWayMark{inv_concrete}{具体型}\LAmatWayMark{inv_abstract}{抽象型}};
+\node[laleaf,minimum height=6.5mm,anchor=north] (d) at (925,1040){\LAmatPoint{inviff}{A 可逆的充要条件大观}{$\LAA_{n\times n}$可逆的}\\[3bp]\bookcrossref{map_mat_inviff}{充要条件大观}};
+\node[laleaf,minimum height=6.5mm,anchor=north] (e) at (1140,1040){\LAmatPoint{invtwo}{两个重要的逆矩阵}{两个重}\\\bookcrossref{map_mat_invtwo}{要的逆矩阵}};
+\LAMatFan{inv}{1020}{a,b,c,d,e}
+\node[laleaf,minimum height=6.5mm] (defn) at (329,1240){\LAmatDesc{invdef}{定义}};
+\LAmatHint{defn}
+\node[laleaf,minimum height=6.5mm] (rules) at (898,1240){\LAmatDesc{invrules}{性质}};
+\LAmatHint{rules}
+\draw[laedge](defn.south)--(329,1293) (rules.south)--(898,1293) (540,1293)--(1168,1293);
+\foreach \xx in {540,725,898,1034,1168}{\draw[laedge](\xx,1293)--(\xx,1314);}
+\LAbox{212}{1293}{447}{1450}{}
+\LAmatrows{223}{1374}{12.9}{对于方阵$\LAA$，$\LAB$，若\\$\LAA\LAB=\LAE$，则$\LAA$，$\LAB$互\\为逆矩阵，且$\LAA^{-1}=\LAB$，\\$\LAB^{-1}=\LAA$，$\LAA\LAB=\LAB\LAA$}
+\LAbox{461}{1314}{620}{1365}{}
+\LAbox{629}{1314}{823}{1400}{}
+\LAbox{832}{1314}{958}{1458}{}
+\LAbox{971}{1314}{1092}{1415}{}
+\LAbox{1103}{1314}{1248}{1394}{}
+\LAcycle
+\LAmatrows{470}{1339}{12.4}{\LAcircle{mat_invinv}$(\LAA^{-1})^{-1}=\LAA$}
+\LAmatrows{637}{1356}{14.1}{\LAcircle{mat_invproduct}$(\LAA\LAB)^{-1}=\LAB^{-1}\LAA^{-1}$\\（穿脱原则）}
+\LAmatrows{842}{1385}{12.8}{\LAcircle{mat_invscale}$k\ne0$，\\$(k\LAA)^{-1}=$\\[2bp]$\dfrac1k\LAA^{-1}$}
+\LAmatrows{981}{1363}{14}{\LAcircle{mat_invtrans}$(\LAA\LAT)^{-1}=$\\$(\LAA^{-1})\LAT$}
+\LAmatrows{1109}{1354}{12.4}{\LAcircle{mat_invdet}$|\LAA^{-1}|=\dfrac1{|\LAA|}$}
+\node[laleaf,minimum height=6.5mm] (find) at (736,1542){\LAmatDesc{findinv}{求$\LAA^{-1}$}};
+\setcounter{matMapPoint}{3}\setcounter{matMapWay}{0}
+\node[laleaf,minimum height=6.5mm] (conc) at (460,1635){\LAmatWay{inv_concrete}{具体型}};
+\node[laleaf,minimum height=6.5mm] (abst) at (1039,1635){\LAmatWay{inv_abstract}{抽象型}};
+\LAMatFan{find}{1588}{conc,abst}\LAmatHint{conc}\LAmatHint{abst}
+\draw[laedge](conc.south)--(460,1680) (293,1700)--(293,1680)--(598,1680)--(598,1700);
+\draw[laedge](abst.south)--(1039,1680) (930,1700)--(930,1680)--(1147,1680)--(1147,1700);
+\LAbox{211}{1700}{375}{1775}{}
+\LAbox{385}{1700}{820}{1775}{}
+\LAbox{835}{1700}{1022}{1779}{}
+\LAbox{1049}{1700}{1242}{1819}{}
+\LAcycle
+\LAmatrows{221}{1737}{12.5}{\LAcircle{mat_invformula}$\LAA^{-1}=\dfrac1{|\LAA|}\LAA^*$}
+\LAmatrows{396}{1744}{12.5}{\LAcircle{mat_invgauss}$[\,\LAA\ \vdots\ \LAE\,]\ \xrightarrow{\quad\text{初等行变换}\quad}\ [\,\LAE\ \vdots\ \LAA^{-1}\,]$}
+\LAmatrows{845}{1739}{12.9}{\LAcircle{mat_invcreate}创造$\LAA\LAB=\LAE$，\\则$\LAA^{-1}=\LAB$}
+\LAmatrows{1060}{1759}{13.1}{\LAcircle{mat_invfactor}创造$\LAA=\LAB\LAC$，\\若$\LAB$，$\LAC$均可逆，\\则$\LAA^{-1}=\LAC^{-1}\LAB^{-1}$}
+\setcounter{matMapPoint}{5}\setcounter{laMapSub}{3}
+\end{lamap}

@@ -1,0 +1,95 @@
+% 2025 source physical 239, printed 222.
+\bookrole{解} （1）
+\[
+\begin{aligned}
+ \int\frac{\sin^5x}{\cos^4x}\,\mathrm dx
+ &=-\int\frac{(1-\cos^2x)^2}{\cos^4x}\,\mathrm d(\cos x)
+ \booklongequal{t=\cos x}-\int\frac{(t^2-1)^2}{t^4}\,\mathrm dt\\
+ &=-\int\left(1-\frac2{t^2}+\frac1{t^4}\right)\mathrm dt
+ =-t-\frac2t+\frac1{3t^3}+C
+ =-\cos x-2\sec x+\frac13\sec^3x+C.
+\end{aligned}
+\]
+（2）
+\[
+\begin{aligned}
+ \int\frac1{\sin x+\sin^3x}\,\mathrm dx
+ &=\int\frac{\sin x}{\sin^2x+\sin^4x}\,\mathrm dx
+ \booklongequal{t=\cos x}-\int\frac{\mathrm dt}{(1-t^2)+(1-t^2)^2}\\
+ &=-\int\frac{\mathrm dt}{(1-t^2)(2-t^2)}
+ =-\int\left(\frac1{1-t^2}-\frac1{2-t^2}\right)\mathrm dt\\
+ &=\frac12\ln\left|\frac{t-1}{t+1}\right|
+  +\frac1{2\sqrt2}\ln\left|\frac{t+\sqrt2}{t-\sqrt2}\right|+C\\
+ &=\frac12\ln\frac{1-\cos x}{\cos x+1}
+  +\frac1{2\sqrt2}\ln\frac{\cos x+\sqrt2}{\sqrt2-\cos x}+C.
+\end{aligned}
+\]
+\end{bookexample}
+
+\booknumberedheading{当 $R(\sin x,-\cos x)=-R(\sin x,\cos x)$ 时，令 $t=\sin x$。}
+\begin{bookexample}[example-9-18]
+求不定积分 $\displaystyle\int\sin^2x\cos^3x\,\mathrm dx$。
+
+\bookrole{解}
+\[
+ \int\sin^2x\cos^3x\,\mathrm dx
+ \booklongequal{t=\sin x}\int t^2(1-t^2)\,\mathrm dt
+ =\int(t^2-t^4)\,\mathrm dt
+ =\frac{t^3}3-\frac{t^5}5+C=\frac{\sin^3x}3-\frac{\sin^5x}5+C.
+\]
+\end{bookexample}
+
+\booknumberedheading{当 $R(-\sin x,-\cos x)=R(\sin x,\cos x)$，即 $R(\sin x,\cos x)=R(\tan x)$ 时，令 $t=\tan x$。}
+\end{booknumberedheadings}
+\begin{booknote}
+\[
+\begin{aligned}
+ R(\sin x,\cos x)
+ &=\frac12[R(\sin x,\cos x)-R(-\sin x,\cos x)]
+   +\frac12[R(-\sin x,\cos x)-R(-\sin x,-\cos x)]\\
+ &\quad+\frac12[R(-\sin x,-\cos x)+R(\sin x,\cos x)]\\
+ &=R_1(\sin x,\cos x)+R_2(\sin x,\cos x)+R_3(\sin x,\cos x),
+\end{aligned}
+\]
+其中
+\[
+\begin{gathered}
+ R_1(-\sin x,\cos x)=-R_1(\sin x,\cos x),\qquad
+ R_2(\sin x,-\cos x)=-R_2(\sin x,\cos x),\\
+ R_3(-\sin x,-\cos x)=R_3(\sin x,\cos x).
+\end{gathered}
+\]
+理论上来说，三角有理式是一定可以用全角换元法解决的，但事实上，有理式的分解却并非易事。
+\end{booknote}
+
+\begin{bookexample}[example-9-19]
+求不定积分 $\displaystyle\int\frac{2\sin x+\cos x}{\sin x+2\cos x}\,\mathrm dx$。
+
+\begingroup
+% Printed blue oval and outgoing arrow, repeated for the two instances.
+\newcommand{\IntCalcTrigDerivativeMark}{\vphantom{\cos x}\mathord{\text{%
+  \tikz[baseline=(trigt.base)]{
+    \node[inner sep=0pt,outer sep=0pt] (trigt) {$\cos x-2\sin x$};
+    \begin{scope}[overlay]
+      \draw[bookblue,line width=.38bp] (trigt.center) ellipse[x radius=11.9mm,y radius=2.8mm];
+      \node[anchor=west,inner sep=0pt] (trigh) at ([xshift=13mm,yshift=3.4mm]trigt.east)
+        {\bookblueannotation[size=8bp]{$(\sin x+2\cos x)'$}};
+      \draw[bookblue,line width=.38bp,-{Stealth[length=1.25mm]}]
+        ([xshift=-2mm]trigt.north east) to[out=25,in=146] ([xshift=-.8mm]trigh.west);
+    \end{scope}
+  }}}}
+\bookrole{解} 设
+\[
+ \int\frac{2\sin x+\cos x}{\sin x+2\cos x}\,\mathrm dx
+ =\int\left[\frac{A(\sin x+2\cos x)}{\sin x+2\cos x}
+          +\frac{B(\IntCalcTrigDerivativeMark)}{\sin x+2\cos x}\right]\mathrm dx.
+\]
+由 $2\sin x+\cos x=(A-2B)\sin x+(2A+B)\cos x$，得
+$\bookpiecewise{A-2B=2,\\2A+B=1,}$ 解得 $A=\dfrac45$，$B=-\dfrac35$。所以
+\[
+ \int\frac{2\sin x+\cos x}{\sin x+2\cos x}\,\mathrm dx
+ =\int\left[\frac{\frac45(\sin x+2\cos x)}{\sin x+2\cos x}
+          +\frac{-\frac35(\IntCalcTrigDerivativeMark)}{\sin x+2\cos x}\right]\mathrm dx
+\]
+\endgroup
+% p223 completes the equation and closes example 9.19.

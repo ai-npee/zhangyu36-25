@@ -1,0 +1,7 @@
+% Only the target phrase is underlined; the note never changes line width.
+\LArow[10]{故\begin{tikzpicture}[baseline=(m.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node (m) {$|\LAA|$中所有元素的代数余子式之和};
+\draw[LAcyan,line width=.32bp] ([yshift=-2bp]m.south west)--([yshift=-2bp]m.south east);
+\node[lanote,anchor=west,overlay] (txt) at ([xshift=5bp,yshift=16bp]m.north){即$\LAA^*$中元素之和};
+\draw[latip] ([xshift=-12bp,yshift=1bp]m.north) to[out=90,in=160] ([xshift=-1bp]txt.west);
+\end{tikzpicture}为$\displaystyle\LAcofsum{5}=-2\times2=-4$．}

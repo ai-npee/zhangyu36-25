@@ -1,0 +1,50 @@
+% Source page: pages-017
+\bookrole{解}应选（B）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由在 $x=0$ 处，满足 $\sqrt{\frac{1+x}{1-x}}=a+bx+cx^2+\cdots$，
+知 $\sqrt{1+x}=\sqrt{1-x}(a+bx+cx^2+\cdots)$。
+
+\bookproseparagraph 由 $\displaystyle\lim_{x\to0}\sqrt{1+x}=\lim_{x\to0}\sqrt{1-x}\cdot a$，可得 $a=1$。又
+\[
+(1+x)^{\frac12}=1+\frac12x+\frac{\frac12\left(\frac12-1\right)}2x^2+\cdots,
+\]
+\[
+(1-x)^{\frac12}=1-\frac12x+\frac{\frac12\left(\frac12-1\right)}2x^2+\cdots,
+\]
+故
+\[
+\begin{aligned}
+1+\frac12x-\frac18x^2+\cdots
+&=\left(1-\frac12x-\frac18x^2+\cdots\right)(1+bx+cx^2+\cdots)\\
+&=1+bx+cx^2-\frac12x-\frac b2x^2-\frac18x^2+\cdots\\
+&=1+\left(b-\frac12\right)x+\left(c-\frac b2-\frac18\right)x^2+\cdots,
+\end{aligned}
+\]
+解得 $b=1$，$c=\dfrac12$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}若 $f'(x)=1+x^2+x^3+o(x^3)\ (x\to0)$，$g(x)=\bookpiecewise{\dfrac{x}{f(x)-f(0)}, & x\ne0,\\ a, & x=0,}$，且 $g(x)$ 连续。
+\begin{bookquestions}
+\item 求 $a$ 的值；
+\item 当 $x\to0$ 时，计算 $g(x)$ 到三阶的带佩亚诺余项的泰勒公式。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep $\displaystyle\lim_{x\to0}g(x)=\dfrac1{f'(0)}=1$，因 $g(x)$ 连续，故 $a=1$。
+
+\noindent\hspace*{\BookRoleIndent}\bookanswerstep 由于 $f'(x)=1+x^2+x^3+o(x^3)\ (x\to0)$，则
+\[
+\begin{aligned}
+f(x)-f(0)&=\int_0^x f'(t)\,\mathrm dt
+=\int_0^x[1+t^2+t^3+o(t^3)]\,\mathrm dt\\
+&=x+\frac13x^3+\frac14x^4+o(x^4)\ (x\to0).
+\end{aligned}
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\to0$ 时，
+\[
+g(x)=\frac1{1+\frac13x^2+\frac14x^3+o(x^3)}
+=\left[1+\frac13x^2+\frac14x^3+o(x^3)\right]^{-1}
+\]
+\end{bookcjkbody}

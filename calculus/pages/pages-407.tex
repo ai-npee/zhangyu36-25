@@ -1,0 +1,57 @@
+% Original printed 407. Completes the tractrix; opens and continues the chase Example 15.28.
+\bookproseparagraph 因为当 $x=1$ 时，$y=0$，所以 $C=0$。故轨迹方程为
+\[
+ y=\ln\frac{1+\sqrt{1-x^2}}{x}-\sqrt{1-x^2}.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+该曲线叫曳物线，又叫追踪曲线，这是因为当 $P$ 沿已知路径逃跑时，追踪者 $Q$ 从某点出发，盯住 $P$ 追赶，
+则追踪者 $Q$ 跑过的路线就是曳物线。
+\end{booknote}
+
+\begin{bookexample}[example-15-28]
+（仅数学一、数学二）设位于坐标原点的甲追踪位于 $x$ 轴上点 $A(1,0)$ 处的乙，甲始终对准乙。
+已知乙以匀速 $v_0$ 沿平行于 $y$ 轴正向的方向前进，甲的速度是 $kv_0$，$k>0$，设甲追踪乙的曲线方程是 $y=y(x)$。
+\begin{bookquestions}
+ \item 证明 $y=y(x)$ 满足方程 $k(1-x)y''=\sqrt{1+(y')^2}$，且 $y(0)=0,\ y'(0)=0$；
+ \item $k$ 为何值时，甲可追上乙，并求出甲追上乙时的坐标。
+\end{bookquestions}
+\bookanswersteprole{证}\booknavigationlink{ode15-fig-chase}{如图所示}，设经过时间 $t$，甲位于点 $P(x,y)$ 处，乙位于点 $B(1,v_0t)$ 处。
+\par\noindent
+\begin{minipage}[c]{.64\linewidth}
+由于甲始终对准乙，故此时直线 $PB$ 即为追踪曲线 $y=y(x)$ 在 $P(x,y)$ 处的切线，于是有
+\[
+ y'=\frac{v_0t-y}{1-x},
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.34\linewidth}
+ \centering\OdeChaseFigure
+\end{minipage}\par
+\begin{equation}
+ v_0t=(1-x)y'+y.\tag*{\bookcircled{1}}\label{ode15_chase_first}
+\end{equation}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又由于甲的速度是乙的 $k$ 倍，故所走路程亦为其 $k$ 倍，也即 $\overset{\frown}{OP}$ 的长度是 $|AB|$ 的 $k$ 倍，于是
+\begin{equation}
+ \int_0^x\sqrt{1+[y'(u)]^2}\,\mathrm du=kv_0t.\tag*{\bookcircled{2}}\label{ode15_chase_second}
+\end{equation}
+由\hyperref[ode15_chase_first]{\bookcircled{1}}、\hyperref[ode15_chase_second]{\bookcircled{2}}消去 $v_0t$，得
+\[
+ k(1-x)y'+ky=\int_0^x\sqrt{1+[y'(u)]^2}\,\mathrm du,
+\]
+两边对 $x$ 求导并整理得
+\[
+ k(1-x)y''=\sqrt{1+[y'(x)]^2},\quad y(0)=0,\quad y'(0)=0.
+\]
+\end{bookcjkbody}
+\bookanswersteprole{解}令 $y'=p$，则 $y''=p'$，于是（1）中的方程化为
+$k(1-x)p'=\sqrt{1+p^2}$，分离变量，两边积分得
+\[
+ \int\frac{\mathrm dp}{\sqrt{1+p^2}}=\int\frac{\mathrm dx}{k(1-x)},
+\]
+于是有
+\[
+ \ln\left(p+\sqrt{1+p^2}\right)=-\frac1k\ln(1-x)+\ln C,
+\]
+即 $p+\sqrt{1+p^2}=C(1-x)^{-\frac1k}$，由 $p(0)=0$，得 $C=1$，即

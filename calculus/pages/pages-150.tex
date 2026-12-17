@@ -1,0 +1,30 @@
+% Source page: pages-150
+\bookrole{证}\bookanswerstep 因为 $f(1)=0$，$f'(x)=e^{x^2}>0$，所以 $f(2)>0$。
+
+令 $g(x)=f(x)-(2-x)e^{x^2}$，则 $g(1)<0$，$g(2)>0$。
+
+根据连续函数的零点定理知，存在 $\xi\in(1,2)$，使得 $g(\xi)=0$，即 $f(\xi)=(2-\xi)e^{\xi^2}$。
+
+\bookanswerstep 令 $h(x)=\ln x$，在区间 $[1,2]$ 上应用柯西中值定理，则存在 $\eta\in(1,2)$，使得
+\[
+\frac{f(2)-f(1)}{h(2)-h(1)}=\frac{f(2)-f(1)}{\ln2-\ln1}
+=\frac{f'(\eta)}{\frac1\eta}=\eta e^{\eta^2},
+\]
+即 $f(2)=\ln2\cdot\eta e^{\eta^2}$。
+\end{bookexample}
+
+\BookMapSection[用泰勒公式][mvt-map-taylor][\hypertarget{mvt-body-taylor}{}\label{mvt-label-taylor}]{用泰勒公式}{}
+\BookMapSubsection[常用泰勒展开式大观][mvt-map-taylor-common][\hypertarget{mvt-body-taylor-common}{}\label{mvt-label-taylor-common}]{常用泰勒展开式大观}{\SixTaylorHint}
+\begin{booknumberedheadings}
+\booknumberedheading[mvt-taylor-group1-map][mvt-taylor-group1-body][\BookDetailBookmark{c06-taylor-group-1}{第一组：二项式与有理函数}]{第一组。}
+\begin{bookcircleditems}
+ \item $\sqrt{1\pm x}=1\pm\frac12x-\frac18x^2+\cdots$，$|x|<1$；
+ \item $\frac1{\sqrt{1\pm x}}=1\mp\frac12x+\frac38x^2+\cdots$，$|x|<1$；
+ \item $(1\pm x)^{\frac13}=1\pm\frac13x-\frac19x^2+\cdots$，$|x|<1$；
+ \item $(1\pm x)^{-\frac13}=1\mp\frac13x+\frac29x^2+\cdots$，$|x|<1$；
+ \item $(1\pm x)^{\frac32}=1\pm\frac32x+\frac38x^2+\cdots$，$|x|<1$；
+ \item $(1\pm x)^{-\frac32}=1\mp\frac32x+\frac{15}8x^2+\cdots$，$|x|<1$；
+ \item $\frac1{1+x}=1-x+x^2+\cdots=\sum_{n=0}^\infty(-1)^nx^n$，$|x|<1$；
+ \item $\frac1{1-x}=1+x+x^2+\cdots=\sum_{n=0}^\infty x^n$，$|x|<1$；
+ \item $\frac1{(1-x)^2}=1+2x+3x^2+\cdots=\sum_{n=0}^\infty(n+1)x^n$，$|x|<1$；
+ \item $\frac1{(1+x)^2}=1-2x+3x^2+\cdots=\sum_{n=0}^\infty(-1)^n(n+1)x^n$，$|x|<1$；

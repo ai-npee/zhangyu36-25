@@ -1,0 +1,68 @@
+% Physical 355 / print 338. Exam problems 13.52 and beginning of 13.53.
+\begin{bookexample}[example-13-52]
+求 $f(x,y)=(1+\mathrm e^y)\cos x-y\mathrm e^y$ 的极值点和极值。
+\bookrole{解}
+\[
+ f'_x(x,y)=-(1+\mathrm e^y)\sin x,\qquad
+ f'_y(x,y)=(\cos x-y-1)\mathrm e^y.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令
+$\left\{\begin{aligned}f'_x(x,y)&=0,\\ f'_y(x,y)&=0,\end{aligned}\right.$
+解得驻点 $(k\pi,(-1)^k-1)$，$k=0,\pm1,\pm2,\ldots$。
+\[
+ \begin{gathered}
+ f''_{xx}(x,y)=-(1+\mathrm e^y)\cos x,\\
+ f''_{xy}(x,y)=-\mathrm e^y\sin x,\\
+ f''_{yy}(x,y)=(\cos x-y-2)\mathrm e^y.
+ \end{gathered}
+\]
+\bookproseparagraph 当 $k=2n$（$n=0,\pm1,\pm2,\ldots$）时，$x=2n\pi$，$y=0$，
+得驻点 $(2n\pi,0)$，则
+\[
+ A=\left.f''_{xx}(x,y)\right|_{(2n\pi,0)}=-2,\quad
+ B=\left.f''_{xy}(x,y)\right|_{(2n\pi,0)}=0,\quad
+ C=\left.f''_{yy}(x,y)\right|_{(2n\pi,0)}=-1,
+\]
+故 $AC-B^2=2>0$，$A=-2<0$，所以 $(2n\pi,0)$ 是 $f(x,y)$ 的极大值点，
+极大值为 $f(2n\pi,0)=2$。
+
+\bookproseparagraph 当 $k=2n+1$（$n=0,\pm1,\pm2,\ldots$）时，$x=(2n+1)\pi$，$y=-2$，
+得驻点 $((2n+1)\pi,-2)$，则
+\[
+ \begin{aligned}
+ A&=\left.f''_{xx}(x,y)\right|_{((2n+1)\pi,-2)}=1+\mathrm e^{-2},\quad
+ B=\left.f''_{xy}(x,y)\right|_{((2n+1)\pi,-2)}=0,\\
+ C&=\left.f''_{yy}(x,y)\right|_{((2n+1)\pi,-2)}=-\mathrm e^{-2},
+ \end{aligned}
+\]
+故 $AC-B^2=-(1+\mathrm e^{-2})\mathrm e^{-2}<0$，所以 $((2n+1)\pi,-2)$ 不是 $f(x,y)$ 的极值点。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-53]
+设 $a>0$，$b>0$，函数 $f(x,y)=2\ln|x|+\dfrac{(x-a)^2+by^2}{2x^2}$
+在 $x<0$ 时的极小值为 $2$，且 $f''_{yy}(-1,0)=1$。
+\begin{bookquestions}
+ \item 求 $a,b$ 的值；
+ \item 求 $f(x,y)$ 在 $x>0$ 时的极值。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep{}
+\[
+ f'_x(x,y)=\frac{2x^2+ax-a^2-by^2}{x^3},\quad f'_y(x,y)=\frac{by}{x^2}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $\left\{\begin{aligned}f'_x(x,y)&=0,\\ f'_y(x,y)&=0,\end{aligned}\right.$
+得驻点 $(-a,0)$，$\left(\dfrac a2,0\right)$。又
+\[
+ f''_{xx}(x,y)=\frac{-2x^2-2ax+3a^2+3by^2}{x^4},\quad
+ f''_{xy}(x,y)=\frac{-2by}{x^3},\quad f''_{yy}(x,y)=\frac b{x^2},
+\]
+由 $f''_{yy}(-1,0)=1$，知 $b=1$，故在点 $(-a,0)$ 处，
+\[
+ A=f''_{xx}(-a,0)=\frac3{a^2},\quad B=f''_{xy}(-a,0)=0,\quad C=f''_{yy}(-a,0)=\frac1{a^2}.
+\]
+\bookproseparagraph 由于 $AC-B^2=\dfrac3{a^4}>0$，且 $A>0$，
+因此 $(-a,0)$ 是函数 $f(x,y)$ 的极小值点，极小值为 $f(-a,0)=2\ln a+2=2$，故 $a=1$。
+\end{bookcjkbody}
+% p339 continues only Example 13.53, with solution part (2).

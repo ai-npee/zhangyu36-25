@@ -1,0 +1,22 @@
+% Original printed 485 / physical 502. Last six section-two figures, then section three.
+\TripleEighteenRegionPair
+ {coneLeftLast}{x^2+2x(1-z)+y^2=0,\ 0\le z\le1}
+ {sphereSlopeLast}{\begin{cases}x^2+y^2+z^2=1,\\6(x^2+y^2)=-z+4\end{cases}}
+\TripleEighteenRegionPair
+ {threeSurfacesLast}{\begin{cases}z=x^2+y^2+1,\\z=2x,\\(x-1)^2+y^2=1\end{cases}}
+ {rotateYLast}{\begin{cases}z=\sqrt{y-1},\\x=0\end{cases}\quad
+   \text{\footnotesize$(1\leq y\leq3)$（绕 $y$ 轴旋转）}}
+\TripleEighteenRegionPair
+ {rotateLineLast}{\begin{cases}x=1-z,\\y=z\end{cases}\quad\text{\footnotesize（绕 $z$ 轴旋转）}}
+ {rotateExpLast}{\begin{cases}z=\mathrm e^y,\\x=0\end{cases}\quad
+   \text{\footnotesize$(1\leq y\leq2)$（绕 $z$ 轴旋转）}}
+
+\TripleEighteenSection{order}{交换积分次序问题}
+将所给积分次序还原至 \(\displaystyle\TripleEighteenF\)，再换需求、选择新的积分次序。
+
+\begin{bookexample}[example-18-2]
+\bookexamplelead{设 $\TripleEighteenRiemannDomain$，求极限}
+\[
+ I=\lim_{u\to+\infty}\frac1{2\pi}\int_0^u\mathrm dz
+ \iint_D\TripleEighteenChangeIntegrand\,\mathrm dx\mathrm dy .
+\]

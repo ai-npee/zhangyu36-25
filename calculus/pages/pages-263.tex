@@ -1,0 +1,43 @@
+% 2025 scan physical p280, printed p263. Detail panels 10–12 and three first body headings.
+\begin{bookguidedmap}[bookblue!80!blue]{139}
+ \tikzset{eqdetails/.style={guidepanel,inner sep=1.6mm,font=\zhangyuSong\fontsize{9.5bp}{15bp}\selectfont},
+   eqhead/.style={guideprimary,font=\BookSectionHeadingFont\fontsize{11.6bp}{15bp}\selectfont}}
+ \node[eqhead,minimum width=55mm] (t10) at (51,1){\IntEqMapCard{10}{10. 定积分的换元积分法}};
+ \node[eqhead,minimum width=55mm] (t11) at (130,1){\IntEqMapCard{11}{11. 定积分的分部积分法}};
+ \IntEqDetails[13]{t10}\IntEqDetails[13]{t11}
+ \node[eqdetails,text width=73mm] (d10) at (51,17){%
+  设 $f(x)$ 在 $[a,b]$ 上连续，函数 $x=\varphi(t)$ 满足
+  \bookmapcircled{1} $\varphi(\alpha)=a$，$\varphi(\beta)=b$；
+  \bookmapcircled{2} $x=\varphi(t)$ 在 $[\alpha,\beta]$（或 $[\beta,\alpha]$）上有连续的导数，
+  且其值域为 $R_\varphi=[a,b]$，则有
+  $\displaystyle\int_a^b f(x)\,\mathrm dx=\int_\alpha^\beta f[\varphi(t)]\varphi'(t)\,\mathrm dt$};
+ \node[eqdetails,text width=68mm] (d11) at (130,17){%
+  \scalebox{.88}{$\displaystyle\int_a^b u(x)v'(x)\,\mathrm dx
+  =\left.u(x)v(x)\right|_a^b-\int_a^b v(x)u'(x)\,\mathrm dx$}，\\
+  这里要求 $u'(x)$，$v'(x)$ 在 $[a,b]$ 上连续};
+ \draw[guideedge](t10.south)--(d10.north) (t11.south)--(d11.north);
+ \node[eqdetails,text width=23mm] (m1) at (54,73){还原对称性};
+ \node[eqdetails,text width=22mm] (m2) at (85,73){用于判别定\\积分的正负};
+ \node[eqdetails,text width=29mm] (m3) at (121,73){实现等式两边\\$f(x)$ 的阶数升降};
+ \draw[guideedge](d10.south)|-(85,65)-|(d11.south) (85,65)--(85,69) (54,69)--(121,69);
+ \foreach \j in {1,2,3}{\draw[guideedge](m\j.north)--(m\j.north |- 0,69);}
+ \node[eqhead,minimum width=55mm] (t12) at (89,95){\IntEqMapCard{12}{12. 牛顿—莱布尼茨公式}};
+ \IntEqDetails[14]{t12}
+ \node[eqdetails,text width=96mm] (d12) at (89,111){%
+  设函数 $f(x)$ 在区间 $[a,b]$ 上连续（事实上可积即可），$F(x)$ 是 $f(x)$ 在区间 $[a,b]$ 上的一个原函数，则
+  \[\int_a^b f(x)\,\mathrm dx=F(b)-F(a)\]};
+ \draw[guideedge](t12.south)--(d12.north);
+\end{bookguidedmap}
+
+\IntEqBodySection{01}{与字母无关性}{与字母无关性}
+\[
+\IntEqLetter.
+\]
+\IntEqBodySection{02}{线性性}{线性性}
+\[
+\IntEqLinear.
+\]
+\IntEqBodySection{03}{方向性}{方向性}
+\[
+\IntEqOriented.
+\]

@@ -1,0 +1,53 @@
+% 2025 source physical 284, printed 267. Continue bookcircleditems at item ②.
+\[
+ =\left.\frac1{\sqrt2}\arctan\frac{t-\frac1t}{\sqrt2}\right|_0^{+\infty}
+  =\frac{\sqrt2}{2}\pi.
+\]
+\item $\displaystyle\int_a^b f(x)\,\mathrm dx
+=\int_a^{\frac{a+b}{2}}[f(x)+f(a+b-x)]\,\mathrm dx$。
+\item $\displaystyle\int_0^\pi xf(\sin x)\,\mathrm dx
+=\frac\pi2\int_0^\pi f(\sin x)\,\mathrm dx$。
+\item\label{inteq-mirroring-half-sine} $\displaystyle\int_0^\pi xf(\sin x)\,\mathrm dx
+=\pi\int_0^{\pi/2}f(\sin x)\,\mathrm dx$。
+\item\label{inteq-mirroring-sine-cosine} $\displaystyle\int_0^{\pi/2}f(\sin x)\,\mathrm dx
+=\int_0^{\pi/2}f(\cos x)\,\mathrm dx$。
+\item $\displaystyle\int_0^{\pi/2}f(\sin x,\cos x)\,\mathrm dx
+=\int_0^{\pi/2}f(\cos x,\sin x)\,\mathrm dx$。
+\end{bookcircleditems}
+
+\begin{bookexample}[example-11-7]
+设可导函数 $f(x)$ 的反函数为 $g(x)$，$f(0)=1$，又
+$\displaystyle\int_0^{f(x)}g(t)\,\mathrm dt
+=\int_0^x\frac{t^2\sin^3t}{\sin t+\cos t}\,\mathrm dt$，
+则 $f(\pi)=\bookblank$。
+
+\bookrole{解}应填 $1+\dfrac{\pi^2}{4}-\dfrac\pi4$。
+
+在 $\displaystyle\int_0^{f(x)}g(t)\,\mathrm dt=\int_0^x\frac{t^2\sin^3t}{\sin t+\cos t}\,\mathrm dt$ 两边对 $x$ 求导，得
+\[
+g[f(x)]f'(x)=\frac{x^2\sin^3x}{\sin x+\cos x},
+\]
+又 $g[f(x)]=x$，故
+\[
+f'(x)=\frac{x\sin^3x}{\sin x+\cos x},
+\]
+于是有
+\[
+f(x)-f(0)=\int_0^x\frac{t\sin^3t}{\sin t+\cos t}\,\mathrm dt,
+\]
+故
+\[
+\begin{aligned}
+ f(\pi)&=f(0)+\int_0^\pi x\cdot\frac{\sin^3x}{\sin x+\cos x}\,\mathrm dx
+   \booklongequal{\text{\hyperref[inteq-mirroring-half-sine]{公式\bookmapcircled{5}}}}
+     1+\pi\int_0^{\pi/2}\frac{\sin^3x}{\sin x+\cos x}\,\mathrm dx\\
+ &\booklongequal{\text{\hyperref[inteq-mirroring-sine-cosine]{公式\bookmapcircled{6}}}}
+     1+\pi\int_0^{\pi/2}\frac{\cos^3x}{\cos x+\sin x}\,\mathrm dx
+   =1+\frac\pi2\int_0^{\pi/2}\frac{\sin^3x+\cos^3x}{\sin x+\cos x}\,\mathrm dx\\
+ &=1+\frac\pi2\int_0^{\pi/2}(\sin^2x+\cos^2x-\sin x\cos x)\,\mathrm dx\\
+ &=1+\frac\pi2\left(\frac\pi2-\int_0^{\pi/2}\sin x\cos x\,\mathrm dx\right)
+   =1+\frac\pi2\left(\frac\pi2-\frac12\right)
+   =1+\frac{\pi^2}{4}-\frac\pi4 .
+\end{aligned}
+\]
+\end{bookexample}

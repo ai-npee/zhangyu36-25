@@ -1,0 +1,31 @@
+% pages-091. The caption and the two rows here belong to the genuine table (b) of 090.
+\Needspace{65mm}
+\begingroup
+\renewcommand\LSBgeomstrut{\rule[-13.2mm]{0pt}{26.4mm}}
+\LSBplanedef{parallel-three}{%
+ \foreach \x/\y in {0/0,12/35,24/70}{\draw (\x,\y)--++(57,0)--++(20,27)--++(-57,0)--cycle;}}
+\LArow[1]{\hfill\bookcrossref{sys_geo_table_b}{续表}\hspace*{10mm}}
+\begin{LSgeomtable}
+\LSgeomrow{parallel-three}{三张平面相互平行但\\不重合}{$r(\LAA)=1$，$r(\overline{\LAA})=2$，\\
+ 且\LSBgCue{$\LAbe_1$，$\LAbe_2$，$\LAbe_3$中任意两个向量都线性无关}{任何两个面\\都不重合}}
+\LSgeomrow{parallel-coincide}{两张平面重合，\\第三张平面与它们平行\\但不重合}{$r(\LAA)=1$，$r(\overline{\LAA})=2$，\\
+ 且\LSBgCue{$\LAbe_1$，$\LAbe_2$，$\LAbe_3$中有两个向量线性相关}{存在两个\\面重合}}
+\end{LSgeomtable}
+\endgroup
+\begin{bookexample}[ex_sys_geo_parallel]
+如\bookcrossref{fig_sys_geo_parallel}{图}所示，有三张平面，其中有两张平面平行，第三张平面与它们相交，其方程
+\LAeq[4]{a_{i1}x+a_{i2}y+a_{i3}z=d_i\ (i=1,\;2,\;3)}
+\LArow[4]{组成的线性方程组的系数矩阵和增广矩阵分别记为$\LAA$，$\overline{\LAA}$，$\LAal_i=[\,a_{i1},\,a_{i2},\,a_{i3}\,]$，$i=1,\,2,\,3$；$j=1,\,2,\,3$，则\bookchoiceblank{}．}
+\LArow[5]{\hspace*{2em}\begin{minipage}[c]{113mm}
+\bookchoices[mode=vertical,label=cnparen,label-gap=.3em]
+ {$r(\LAA)=2$，$r(\overline{\LAA})=2$，且任给$i\ne j$，均有$r(\LAal_i,\;\LAal_j)=2$}
+ {$r(\LAA)=2$，$r(\overline{\LAA})=2$，且存在$i\ne j$，使得$r(\LAal_i,\;\LAal_j)=1$}
+ {$r(\LAA)=2$，$r(\overline{\LAA})=3$，且任给$i\ne j$，均有$r(\LAal_i,\;\LAal_j)=2$}
+ {$r(\LAA)=2$，$r(\overline{\LAA})=3$，且存在$i\ne j$，使得$r(\LAal_i,\;\LAal_j)=1$}
+\end{minipage}\hfill\phantomsection\label{fig_sys_geo_parallel}\bookcrossref{sys_geo_b_parallel_cut}{\XeTeXLinkBox{\LSplane{parallel-cut}}}}
+\begin{booksolution}
+应选（D）．
+
+由\bookcrossref{sys_geo_table_b}{表（b）}中\bookcrossref{sys_geo_b_parallel_cut}{第二种情形}可知，$r(\LAA)=2$，$r(\overline{\LAA})=3$，且在$\LAal_1$，$\LAal_2$，$\LAal_3$中存在两个向量线性相关，即存在$i\ne j$，使得$r(\LAal_i,\;\LAal_j)=1$．选（D）．
+\end{booksolution}
+\end{bookexample}

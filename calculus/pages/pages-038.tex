@@ -1,0 +1,83 @@
+% Source page: pages-038
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为
+\end{bookcjkbody}
+\[
+\lim_{n\to\infty}\left(\frac1{n^2}+\frac2{n^2}+\cdots+\frac n{n^2}\right)
+=\lim_{n\to\infty}\frac{\frac12n(n+1)}{n^2}=\frac12,
+\]
+\noindent 而
+\[
+\begin{aligned}
+o\left(\frac1{n^2}\right)+o\left(\frac2{n^2}\right)+\cdots+o\left(\frac n{n^2}\right)
+&=\mathord{\smash{\tikz[overlay,baseline=0bp,x=1bp,y=1bp,line cap=round]{%
+  \draw[bookblue,line width=.48bp,-{Stealth[length=3.4bp,width=3.6bp]}]
+    (3,13) .. controls (21,29) and (82,34) .. (119,26)
+    node[right=2.1bp,text=bookblue,font=\scriptsize,inner sep=0pt]{$o\left(\dfrac{k}{n^2}\right)\,(k=1,2,\ldots,n)$ 必是 $o\left(\dfrac n{n^2}\right)$};
+}}}\underbrace{o\left(\frac n{n^2}\right)+o\left(\frac n{n^2}\right)+\cdots+o\left(\frac n{n^2}\right)}_{n\text{个}}\\
+&=n\,o\left(\frac n{n^2}\right)=n\,o\left(\frac1n\right)=o(1),
+\end{aligned}
+\]
+\par\addvspace{12bp}
+\noindent 所以
+\[
+\lim_{n\to\infty}\left(\sin\frac1{n^2}+\sin\frac2{n^2}+\cdots+\sin\frac n{n^2}\right)=\frac12.
+\]
+
+\par{\zhangyuHei 法二}　由
+\[
+x-\frac16x^3<\sin x<x\quad(0<x<1),
+\]
+\noindent 故
+\[
+\begin{aligned}
+&\frac1{n^2}+\frac2{n^2}+\cdots+\frac n{n^2}
+-\frac16\left(\frac{1^3}{n^6}+\frac{2^3}{n^6}+\cdots+\frac{n^3}{n^6}\right)\\
+<&\sin\frac1{n^2}+\sin\frac2{n^2}+\cdots+\sin\frac n{n^2}\\
+<&\frac1{n^2}+\frac2{n^2}+\cdots+\frac n{n^2}.
+\end{aligned}
+\]
+\noindent 而
+\[
+\lim_{n\to\infty}\left(\frac1{n^2}+\frac2{n^2}+\cdots+\frac n{n^2}\right)
+=\lim_{n\to\infty}\frac{\frac12n(n+1)}{n^2}=\frac12,
+\]
+\[
+\lim_{n\to\infty}\left[
+\left(\frac1{n^2}+\frac2{n^2}+\cdots+\frac n{n^2}\right)
+-\frac16\left(\frac{1^3}{n^6}+\frac{2^3}{n^6}+\cdots+\frac{n^3}{n^6}\right)\mathord{\smash{\tikz[overlay,baseline=0bp,x=1bp,y=1bp,line cap=round]{%
+  \draw[bookblue,line width=.48bp,-{Stealth[length=3.4bp,width=3.6bp]}]
+    (-3,-13) .. controls (-7,-24) and (-1,-33) .. (16,-35)
+    node[right=2.1bp,text=bookblue,font=\scriptsize,inner sep=0pt]{$\displaystyle\frac{1^3+2^3+\cdots+n^3}{n^6}=\frac{\frac14n^4+R_3}{n^6}\to0$，无须计算};
+}}}
+\right]
+=\lim_{n\to\infty}\frac{\frac12n(n+1)}{n^2}-0=\frac12,
+\]
+\par\addvspace{18bp}
+\noindent 由夹逼准则，
+\[
+\lim_{n\to\infty}\left(\sin\frac1{n^2}+\sin\frac2{n^2}+\cdots+\sin\frac n{n^2}\right)=\frac12.
+\]
+\end{bookexample}
+
+\begin{booknote}
+另外，提醒考生，此题不是形如 $\displaystyle\lim_{n\to\infty}\sum f\left(\frac kn\right)\frac1n$ 的问题，不能用定积分定义。
+\end{booknote}
+
+\booknumberedheading[map-eq-3111][body-eq-3111][\BookDetailBookmark{c01-eq-method-11}{（11）三角公式法}]{三角公式法。}
+
+\begin{bookcircleditems}
+\item \makebox[\linewidth][c]{$\displaystyle\begin{aligned}[t]
+a\sin x+b\cos x
+&=\sqrt{a^2+b^2}\left(\sin x\cdot\frac a{\sqrt{a^2+b^2}}+\cos x\cdot\frac b{\sqrt{a^2+b^2}}\right)\\
+&=\sqrt{a^2+b^2}(\sin x\cos\varphi+\cos x\sin\varphi)\\
+&=\sqrt{a^2+b^2}\sin(x+\varphi),
+\end{aligned}$}
+\booklistcontinuation 其中 $\varphi$ 为向量 $(a,b)$ 的方向角。
+
+\item \makebox[\linewidth][c]{$\displaystyle\begin{aligned}[t]
+a\sin^2x+b\sin x\cos x+c\cos^2x
+&=a\frac{1-\cos2x}{2}+b\frac{\sin2x}{2}+c\frac{1+\cos2x}{2}\\
+&=\frac b2\sin2x+\frac{c-a}{2}\cos2x+\frac{a+c}{2}\\
+&=\sqrt{\left(\frac b2\right)^2+\left(\frac{c-a}{2}\right)^2}\sin(2x+\varphi)+\frac{a+c}{2},
+\end{aligned}$}

@@ -1,0 +1,33 @@
+% The fourth formula continues the list from printed 061.
+\LArow[3]{\hspace*{2em}\LAcircle{mat_solve_order}若$\LAA$可逆，$(\LAA^{-1})^*=(\LAA^*)^{-1}$，$(\LAA^{-1})\LAT=(\LAA\LAT)^{-1}$，$(\LAA^*)\LAT=(\LAA\LAT)^*$．}
+\LAtopic{mat_solve_three}{求解}
+\LASolvSub{inverse}{eq_inv}{可逆矩阵}若$\LAA$可逆或$\LAB$可逆，或$\LAA$，$\LAB$均可逆，则可得“\bookcrossref{mat_solve_two}{2.}”中方程的解分别为$\LAX=\LAA^{-1}\LAB$，$\LAX=\LAB\LAA^{-1}$，$\LAX=\LAA^{-1}\LAC\LAB^{-1}$．
+\LASolvSub{split}{eq_split}{按列分块}若$\LAA$不可逆，如$\LAA\LAX=\LAB$，则将$\LAX$和$\LAB$按列分块，得
+\LAeq[4]{\LAA[\LAxim_1,\;\LAxim_2,\;\cdots,\;\LAxim_n]=[\LAbe_1,\;\LAbe_2,\;\cdots,\;\LAbe_n],\quad
+\text{即 }\LAA\LAxim_i=\LAbe_i,\ i=1,2,\cdots,n.}
+\LArow[3]{\hspace*{2em}求解上述线性方程组，得解$\LAxim_i$，从而得$\LAX=[\LAxim_1,\;\LAxim_2,\;\cdots,\;\LAxim_n]$．}
+\LASolvSub{entries}{eq_entries}{待定元素法}若无法化成上述几种形式，则应该设未知矩阵为$\LAX=(x_{ij})$，直接代入方程得到含未知量为$x_{ij}$的线性方程组，求得$\LAX$的元素$x_{ij}$，从而求得未知矩阵（即用待定元素法求$\LAX$）．
+
+\begin{bookexample}[ex_mat_solve_column]
+已知$a$是常数，且矩阵$\LAA=\LASolvA$\begin{tikzpicture}[baseline=(f.base),inner sep=0pt,outer sep=0pt]
+\node(f){可经初等列变换化为矩阵};
+\node[lanote] (note) at ([yshift=-17bp,xshift=17bp]f.south){声东击西$\sim\!\sim$};
+\draw[latip] (note.north west) to[bend left=15] ([xshift=-12bp,yshift=-.7bp]f.south);
+\end{tikzpicture}$\LAB=\LASolvB$．
+\begin{bookquestions}
+\item\label{ex_mat_solve_column_a} 求$a$；
+\item\label{ex_mat_solve_column_P} 求满足$\LAA\LAP=\LAB$的可逆矩阵$\LAP$．
+\end{bookquestions}
+\begin{booksolution}
+\bookanswerstep 对矩阵$\LAA$，$\LAB$分别施以初等行变换，得
+\LAfig{062-001}
+\LArow[3]{\hspace*{2em}由题设知$r(\LAA)=r(\LAB)$，故$a=2$．}
+\noindent\hspace*{2em}\bookanswerstep 由\bookcrossref{ex_mat_solve_column_a}{（1）}知$a=2$．对矩阵$\LAMaug\LAA\LAB$施以初等行变换，得
+\LAfig{062-002}
+\LArow[3]{\hspace*{2em}记$\LAB=[\LAbe_1,\;\LAbe_2,\;\LAbe_3]$，由于}
+\LAeq[3]{\LAA\LAcol{-6\\2\\1}=\LAZ,\quad\LAA\LAcol{3\\-1\\0}=\LAbe_1,\quad\LAA\LAcol{4\\-1\\0}=\LAbe_2,\quad\LAA\LAcol{4\\-1\\0}=\LAbe_3,}
+\LArow[2]{故$\LAA\LAX=\LAB$的解为}
+\LAeq[3]{\LAX=\LASolvMatrix{k_1}{k_2}{k_3},}
+\LArow[3]{其中$k_1$，$k_2$，$k_3$为任意常数．}
+
+由于$|\LAX|=k_3-k_2$，因此满足$\LAA\LAP=\LAB$的可逆矩阵为

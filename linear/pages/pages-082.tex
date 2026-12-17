@@ -1,0 +1,33 @@
+$a_i$（$i=1,2,\cdots,n$）不全为零，不妨设$a_1\ne0$，得原方程组的一个基础解系为
+\LAeq[6]{\LAal_1=\left[-\dfrac{a_2}{a_1},1,0,\cdots,0\right]\LAT,\quad
+\LAal_2=\left[-\dfrac{a_3}{a_1},0,1,\cdots,0\right]\LAT,\quad\cdots,\quad
+\LAal_{n-1}=\left[-\dfrac{a_n}{a_1},0,0,\cdots,1\right]\LAT.}
+
+当$b=-\displaystyle\LSBsum$时，有$b\ne0$，原方程组的系数矩阵可化为
+\LAfig{082-001}
+\LArow[5]{由此得原方程组的同解方程组为$x_2=x_1$，$x_3=x_1$，$\cdots$，$x_n=x_1$，故原方程组的一个基础解系为$\LAal=[1,\;1,\;\cdots,\;1]\LAT$．}
+\end{booksolution}
+\begin{booknote}
+本题是$n$个方程$n$个未知数，且系数矩阵是特殊形式，故可利用行列式分析解的情况．
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[ex_sys_nilpotent_solutions]
+设$\LAA$是3阶非零矩阵，满足$\LAA^2=\LAO$，若非齐次线性方程组$\LSfull$有解，则其线性无关解向量的个数是\bookchoiceblank{}．
+\bookchoices[mode=four,label=paren]{1}{2}{3}{4}
+\begin{booksolution}
+应选（C）．
+
+由于$\LAA$是$3\times3$矩阵，$\LAA^2=\LAA\LAA=\LAO$，故$r(\LAA)+r(\LAA)\le3$，得$r(\LAA)\le1$．又$\LAA\ne\LAO$，故$r(\LAA)\ge1$，从而知$r(\LAA)=1$．故齐次方程组$\LSzero$的基础解系中线性无关解向量的个数为$n-r(\LAA)=3-1=2$，且由“\bookcrossref{sys_translate}{一、2.（5）\protect\bookcircled2}”可知，非齐次线性方程组$\LSfull$的线性无关解向量的个数是3，故选（C）．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_sys_rank_ac]
+已知矩阵
+\LAeq[5]{\LAA=\LSBMat.}
+\begin{bookquestions}
+\item\label{ex_sys_rank_ac_1} 求一个秩为1的3阶方阵$\LAC$，使得$\LAA\LAC$为零矩阵；
+\item\label{ex_sys_rank_ac_2} 证明：不存在秩为2的3阶方阵$\LAC$，使得$\LAA\LAC$为零矩阵．
+\end{bookquestions}
+\noindent\hspace*{2em}\bookcrossref{ex_sys_rank_ac_1}{\bookanswerstep}\bookitemrole{解}设$a$，$b$，$c$不全为0，且令$\LAC=\LAcol{a&a&a\\b&b&b\\c&c&c}$．由$\LAA\LAC=\LAO$，即$\LSBMat\LAcol{a\\b\\c}=\LAZ$，也即$\LSzero$．
+
+对$\LAA$作初等行变换得
+\LAfig{082-002}

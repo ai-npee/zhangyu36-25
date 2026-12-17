@@ -1,0 +1,54 @@
+% One semantic map. Each trunk occurs exactly once; no background raster.
+\begin{lamap}{197}{1859}{636}
+\node  (SeriesChapterBrush) at (692,335){\bookcrossref{toc}{\LinearTitleSlot{02}{83mm}}};
+\SeriesNumberedChapterCloudsBehind{linear}{\value{booklecture}}{SeriesChapterBrush}
+\node[font=\bfseries\LAsize{15}{18},text=LAcyan] at (695,552){三向解题法};
+\node[laroot,minimum width=57mm,minimum height=7.1mm] (main) at (674,657){\bookcrossref{la_front_task_la_cofactor}{余子式和代数余子式的计算}};
+\LAtarget{455}{657}
+\setcounter{laMapMain}{0}
+\renewcommand\theHlaMapMain{\arabic{booklecture}.\arabic{laMapMain}}
+\begin{scope}[every node/.append style={font=\bfseries\LAsize{10.1}{12.5},text=LAcyan}]
+\node[lacard,minimum height=6.3mm] (d) at (353,780){\LAmapMain{cof_det}{用行列式}};
+\node[lacard,minimum height=6.3mm] (m) at (548,780){\LAmapMain{cof_matrix}{用矩阵}};
+\node[lacard,minimum height=6.3mm] (e) at (758,780){\LAmapMain{cof_eigen}{用特征值}};
+\node[lacard,minimum height=6.3mm] (b) at (1037,780){\LAmapMain{cof_block}{用分块矩阵的行列式}};
+\coordinate (bar) at (674,736);
+\draw[laedge](main.south)--(bar) (d.north|-bar)--(b.north|-bar);
+\foreach \p in {d,m,e,b}{\draw[laedge](\p.north|-bar)--(\p.north);}
+\newcommand{\cofdetail}[2]{\phantomsection\label{detail_#1}\LAmark{1}{\getrefnumber{#1}. #2}%
+ \ifcsname r@#1_body\endcsname\hyperref[#1_body]{\ref*{#1}.\,#2}\else\hyperref[#1]{\ref*{#1}.\,#2}\fi}
+\node[lacard,minimum height=6.5mm] (dd) at (480,858){\cofdetail{cof_det}{用行列式}};
+\node[lacard,minimum height=6.5mm] (mm) at (999,858){\cofdetail{cof_matrix}{用矩阵}};
+\node[lacard,minimum height=6.5mm] (ee) at (732,1257){\cofdetail{cof_eigen}{用特征值}};
+\node[lacard,minimum height=6.5mm] (bb) at (611,1487){\cofdetail{cof_block}{用分块矩阵的行列式}};
+\end{scope}
+\foreach \p in {dd,mm,ee,bb}{\draw[latip] ([xshift=39bp]\p.east)--(\p.east);
+\node[lanote] at ([xshift=21bp,yshift=7bp]\p.east) {细节处理};}
+\draw[laedge](dd.south)--(480,913) (mm.south)--(999,913) (ee.south)--(732,1308);
+\LAbox{226}{913}{734}{1215}{}
+\LAbox{815}{913}{1216}{1025}{}
+\LAbox{399}{1308}{1087}{1408}{}
+\begin{scope}[font=\LAsize{8.1}{11}]
+\LAformula{241}{980}{422}{a_{i1}A_{i1}+a_{i2}A_{i2}+\cdots+a_{in}A_{in}=\begin{vmatrix}&*&&\\a_{i1}&a_{i2}&\cdots&a_{in}\\&*&&\end{vmatrix}}
+\LAformula{241}{1118}{390}{k_1A_{i1}+k_2A_{i2}+\cdots+k_nA_{in}=\begin{vmatrix}&*&&\\k_1&k_2&\cdots&k_n\\&*&&\end{vmatrix}}
+\foreach \from/\tip in {255/251,324/314,431/418}{\draw[latip](\from,1004)--(\tip,1097);}
+\node[anchor=east] at (715,1055){大$A$配小$a$，逆用展开式};
+\node[anchor=east] at (713,1190){大$A$配小$k$，$k$把小$a$吃};
+\node[anchor=west,align=left] at (827,968){当$|\LAA|\ne0$时，$\LAA^*=|\LAA|\LAA^{-1}$，即可求任一\\
+$A_{ij}$或行和、列和及$\displaystyle\sum_{i=1}^n\sum_{j=1}^nA_{ij}$};
+\node at (743,1337){设$\LAA$为3阶方阵，当$\LAA$为可逆矩阵时，记其特征值为$\lambda_1$，$\lambda_2$，$\lambda_3$，则};
+\LAformula{477}{1379}{529}{A_{11}+A_{22}+A_{33}=\operatorname{tr}(\LAA^*)=\lambda_1^*+\lambda_2^*+\lambda_3^*=\lambda_2\lambda_3+\lambda_1\lambda_3+\lambda_1\lambda_2}
+\draw[laedge](bb.south)--(611,1547) (307,1547)--(1009,1547);
+\foreach \pos in {307,611,1009}{\draw[laedge](\pos,1547)--(\pos,1568);}
+\LAbox{202}{1568}{467}{1815}{}
+\LAbox{476}{1568}{753}{1815}{}
+\LAbox{765}{1568}{1249}{1725}{}
+\LAformula{211}{1605}{244}{|\LAA+\LAbe\LAal\LAT|=|\LAA|+b\sum_{i=1}^3\sum_{j=1}^3A_{ij}}
+\LAformula{484}{1605}{263}{|\LAA+\LAma x\LAma y\LAT|=|\LAA|+\sum_{i=1}^3\sum_{j=1}^3A_{ij}x_iy_j}
+\draw[latip](262,1628)--(262,1704) (541,1628)--(541,1704);
+\node[anchor=west] at (211,1756){$\LAcol{b\\b\\b}[1,\,1,\,1]$};
+\node[anchor=west] at (484,1756){$\LAcol{x_1\\x_2\\x_3}[y_1,\,y_2,\,y_3]$};
+\node[anchor=west] at (774,1592){设矩阵$\LAA=(a_{ij})_{3\times3}$，$A_{ij}$是$a_{ij}$的代数余子式，则};
+\LAformula{855}{1668}{319}{\begin{vmatrix}a_{11}-a_{12}&a_{12}-a_{13}&1\\a_{21}-a_{22}&a_{22}-a_{23}&1\\a_{31}-a_{32}&a_{32}-a_{33}&1\end{vmatrix}=\sum_{i=1}^3\sum_{j=1}^3A_{ij}}
+\end{scope}
+\end{lamap}

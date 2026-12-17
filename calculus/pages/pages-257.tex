@@ -1,0 +1,72 @@
+% 2025 scan physical p274, printed p257. Completes 10.36, leaves example 10.37 open.
+\[
+\begin{aligned}
+y&=\mathrm e^{-\int p\,\mathrm dx}\left(\int\mathrm e^{\int p\,\mathrm dx}q\,\mathrm dx+C\right)
+=\mathrm e^{-x}\left(\int\mathrm e^x
+ \frac{\mathrm e^{-x}\cos x}{2\sqrt{\sin x}}\,\mathrm dx+C\right)
+=\mathrm e^{-x}\left(\int\frac{\cos x}{2\sqrt{\sin x}}\,\mathrm dx+C\right)\\
+&=\mathrm e^{-x}\left[\int\frac{\mathrm d(\sin x)}{2\sqrt{\sin x}}+C\right]
+=\mathrm e^{-x}(\sqrt{\sin x}+C),
+\end{aligned}
+\]
+又 $f(\pi)=\mathrm e^{-\pi}\cdot C=0$，得 $C=0$，故 $f(x)=\mathrm e^{-x}\sqrt{\sin x}$。
+
+\bookproseparagraph 故旋转体的体积为
+\[
+\begin{aligned}
+V&=\sum_{n=0}^\infty\pi\int_{2n\pi}^{(2n+1)\pi}\mathrm e^{-2x}\sin x\,\mathrm dx\\
+&\booklongequal{x=2n\pi+t}\sum_{n=0}^\infty\pi\int_0^\pi\mathrm e^{-4n\pi-2t}\sin t\,\mathrm dt
+=\sum_{n=0}^\infty\pi\mathrm e^{-4n\pi}\int_0^\pi\mathrm e^{-2t}\sin t\,\mathrm dt\\
+&=\frac{\pi(1+\mathrm e^{-2\pi})}{5}\sum_{n=0}^\infty\mathrm e^{-4n\pi}
+=\frac{\pi(1+\mathrm e^{-2\pi})}{5}\cdot\frac1{1-\mathrm e^{-4\pi}}
+=\frac{\pi}{5(1-\mathrm e^{-2\pi})}.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-37]
+求下列曲线与 $x$ 轴所围区域的面积。
+\par\noindent
+\begin{tabular*}{\linewidth}{@{}p{.47\linewidth}@{\extracolsep{\fill}}p{.47\linewidth}@{}}
+（1）$y=(x+1)(\mathrm e^{nx}-1)$（$n>1$）； &
+（2）$y=\dfrac{x^2}{2}\mathrm e^{-2x}$，$x\in[0,+\infty)$；\\[1.2mm]
+（3）$y=\mathrm e^{-x}\sin x$，$x\in[0,+\infty)$； &
+（4）$y=\dfrac{x}{\mathrm e}$，$y=\ln x$。
+\end{tabular*}\par
+\bookrole{解}（1）所求面积为
+\[
+\begin{aligned}
+S_n&=\int_{-1}^{0}|(x+1)(\mathrm e^{nx}-1)|\,\mathrm dx
+=\int_{-1}^{0}(x+1)(1-\mathrm e^{nx})\,\mathrm dx\\
+&=\int_{-1}^0(x+1)\,\mathrm dx-\int_{-1}^0(x+1)\mathrm e^{nx}\,\mathrm dx
+=\left.\frac12(x+1)^2\right|_{-1}^0-\frac1n\int_{-1}^0(x+1)\,\mathrm d(\mathrm e^{nx})\\
+&=\frac12-\frac1n\left[\left.(x+1)\mathrm e^{nx}\right|_{-1}^0-
+  \int_{-1}^0\mathrm e^{nx}\,\mathrm dx\right]
+=\frac12-\frac1n\left(1-\left.\frac1n\mathrm e^{nx}\right|_{-1}^0\right)\\
+&=\frac12-\frac1n+\frac1{n^2}(1-\mathrm e^{-n}).
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph （2）所求面积为
+\[
+\begin{aligned}
+S&=\int_0^{+\infty}y(x)\,\mathrm dx
+=\int_0^{+\infty}\frac{x^2}{2}\mathrm e^{-2x}\,\mathrm dx
+=-\frac12\int_0^{+\infty}\frac{x^2}{2}\,\mathrm d(\mathrm e^{-2x})\\
+&=-\frac12\left(\left.\frac{x^2}{2}\mathrm e^{-2x}\right|_0^{+\infty}
+ -\int_0^{+\infty}x\mathrm e^{-2x}\,\mathrm dx\right)
+=\frac12\int_0^{+\infty}x\mathrm e^{-2x}\,\mathrm dx=\frac18.
+\end{aligned}
+\]
+\bookproseparagraph （3）$y=\mathrm e^{-x}\sin x$ 在 $[0,+\infty)$ 上与 $x$ 轴的交点为
+$x=n\pi$（$n=0,1,2,\ldots$），故所求面积为
+\[
+S=\int_0^{+\infty}|\mathrm e^{-x}\sin x|\,\mathrm dx
+=\sum_{n=0}^\infty\left|\int_{n\pi}^{(n+1)\pi}\mathrm e^{-x}\sin x\,\mathrm dx\right|.
+\]
+又
+\[
+\int_{n\pi}^{(n+1)\pi}\mathrm e^{-x}\sin x\,\mathrm dx
+=-\left.\frac12\mathrm e^{-x}(\cos x+\sin x)\right|_{n\pi}^{(n+1)\pi}
+\]

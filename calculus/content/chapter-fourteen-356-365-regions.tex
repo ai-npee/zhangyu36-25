@@ -1,0 +1,139 @@
+% Chapter 14, continued true coordinate-region examples. Open axes and vector-only loci.
+\usetikzlibrary{arrows.meta,calc}
+\newcounter{DoubleLateRegionSeries}
+\newcounter{DoubleLateRegionNumber}
+\providecommand{\theHDoubleLateRegionNumber}{}
+\renewcommand{\theHDoubleLateRegionNumber}{\arabic{DoubleLateRegionSeries}.\arabic{DoubleLateRegionNumber}}
+\newcommand{\DoubleLateRegionPair}[4]{%
+  \par\addvspace{.78em}\noindent
+  \begin{minipage}[t]{.485\linewidth}\DoubleLateRegionItem{#1}{#2}\end{minipage}\hfill
+  \begin{minipage}[t]{.485\linewidth}\DoubleLateRegionItem{#3}{#4}\end{minipage}\par}
+\newcommand{\DoubleLateRegionItem}[2]{%
+  \refstepcounter{DoubleLateRegionNumber}\label{double14-label-region-#2}%
+  \noindent{\fontsize{9.5bp}{13bp}\selectfont （\arabic{DoubleLateRegionNumber}）#1\par}%
+  \par\nobreak\smallskip\centering\csname DoubleLatePlot#2\endcsname\par}
+\newcommand{\DoubleLatePlotDef}[2]{\expandafter\def\csname DoubleLatePlot#1\endcsname{#2}}
+\newenvironment{DoubleLateSketch}[1]{%
+ \begin{tikzpicture}[#1,font=\scriptsize,line cap=round,line join=round,
+  a/.style={line width=.43bp,-{Stealth[length=1.48mm,width=1.25mm]}},
+  f/.style={line width=.59bp},g/.style={line width=.4bp,densely dashed},
+  every node/.style={inner sep=1pt,outer sep=.2pt}]
+}{\end{tikzpicture}}
+\newcommand{\DoubleLateAxes}[4]{%
+ \draw[a] (#1,0)--(#2,0) node[below] {$x$};
+ \draw[a] (0,#3)--(0,#4) node[left] {$y$};
+ \node[below left] at (0,0) {$O$};}
+\newcommand{\DoubleLateXMark}[2]{\draw[f] ({#1},.037)--({#1},-.037) node[below] {$#2$};}
+\newcommand{\DoubleLateYMark}[2]{\draw[f] (.035,{#1})--(-.035,{#1}) node[left] {$#2$};}
+\DoubleLatePlotDef{c25}{\begin{DoubleLateSketch}{x=8.9mm,y=9.3mm}
+ \DoubleLateAxes{-.42}{4.35}{-.35}{2.43}
+ \draw[g] (0,1)--(pi/2,1)--(pi/2,0) (0,0) plot[domain=0:pi/2,samples=23] (\x,{sin(deg(\x))});
+ \draw[f] (pi/2,1)--(pi,1)--(pi,0)
+   (pi/2,1) plot[domain=pi/2:pi,samples=31] (\x,{sin(deg(\x))});
+ \DoubleLateXMark{pi/2}{\frac{\pi}{2}}\DoubleLateXMark{pi}{\pi}\DoubleLateYMark{1}{1}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c26}{\begin{DoubleLateSketch}{x=11mm,y=10mm}
+ \DoubleLateAxes{-2.25}{2.25}{-1.46}{1.49}
+ \draw[f] (-pi/2,-1)--(-pi/2,1)--(pi/2,1)
+   (-pi/2,-1) plot[domain=-pi/2:pi/2,samples=45] (\x,{sin(deg(\x))});
+ \draw[g] (pi/2,1)--(pi/2,0);
+ \DoubleLateXMark{-pi/2}{-\frac{\pi}{2}}\DoubleLateXMark{pi/2}{\frac{\pi}{2}}\DoubleLateYMark{1}{1}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c27}{\begin{DoubleLateSketch}{x=19.2mm,y=15.1mm}
+ \DoubleLateAxes{-.2}{1.88}{-.12}{2.02}
+ \draw[f] (0,0)--(1.2,{1.2*sqrt(3)}) node[above] {$y=\sqrt3x$}
+   (0,0)--(1.55,1.55) node[right] {$y=x$};
+ \draw[f] plot[domain=.268:1.66,samples=41] (\x,{.5/\x}) node[right] {$2xy=1$};
+ \draw[f] plot[domain=.137:1.56,samples=42] (\x,{.25/\x}) node[right] {$4xy=1$};
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c28}{\begin{DoubleLateSketch}{x=11.1mm,y=10.8mm}
+ \DoubleLateAxes{-2.05}{2.26}{-.4}{2.56}
+ \draw[f] plot[domain=-sqrt(2):sqrt(2),samples=43] (\x,{2-\x*\x});
+ \draw[f] (-1.57,1.57) node[above left=-1.2mm] {$y=-x$}--(0,0);
+ \node[right] at (.77,1.42) {$y=2-x^2$};
+ \draw[g] (-1,0)--(-1,1);
+ \DoubleLateXMark{-1}{-1}\DoubleLateYMark{2}{2}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c29}{\begin{DoubleLateSketch}{x=30mm,y=10mm}
+ \DoubleLateAxes{-.2}{1.35}{-.46}{2.85}
+ \draw[f] plot[domain=0:.534,samples=32] (\x,{9*\x*\x}) node[above] {$y=9x^2$};
+ \draw[f] plot[domain=0:.83,samples=32] (\x,{4*\x*\x}) node[right] {$y=4x^2$};
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c30}{\begin{DoubleLateSketch}{x=22mm,y=18.2mm}
+ \DoubleLateAxes{-.24}{1.87}{-.32}{1.78}
+ \draw[f] plot[domain=90:0,samples=43] ({sqrt(2)*cos(\x)},{sqrt(2)*sin(\x)});
+ \draw[f] plot[domain=0:1,samples=29] (\x,{\x*\x});
+ \draw[g] (0,1)--(1,1)--(1,0);
+ \DoubleLateXMark{1}{1}\DoubleLateXMark{sqrt(2)}{\sqrt2}
+ \DoubleLateYMark{1}{1}\DoubleLateYMark{sqrt(2)}{\sqrt2}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c31}{\begin{DoubleLateSketch}{x=13.1mm,y=13.1mm}
+ \DoubleLateAxes{-2.45}{.85}{-.4}{2.5}
+ \draw[f] (-2,0)--(-2,2)--(0,2) arc[start angle=90,end angle=270,radius=1];
+ \DoubleLateXMark{-2}{-2}\DoubleLateYMark{2}{2}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c32}{\begin{DoubleLateSketch}{x=27mm,y=22mm}
+ \DoubleLateAxes{-.16}{1.68}{-.24}{1.56}
+ \draw[f] (0,0)--(1.17,1.17);
+ \draw[f] plot[domain=0:1.04,samples=35] (\x,{\x*\x});
+ \node[above] at (.84,1.14) {$y=x^2$};
+ \node[right] at (1.15,1.18) {$y=x$};
+ \draw[g] (0,1)--(1,1)--(1,0) (0,.25)--(.5,.25)--(.5,0);
+ \DoubleLateXMark{.5}{\frac12}\DoubleLateXMark{1}{1}\DoubleLateYMark{.25}{\frac14}\DoubleLateYMark{1}{1}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c33}{\begin{DoubleLateSketch}{x=9.3mm,y=9.3mm}
+ \draw[f] (0,0) circle (2) (-1,0) circle (1);
+ \DoubleLateAxes{-2.58}{2.91}{-2.41}{2.62}
+ \fill (-1,0) circle (.75bp);
+ \DoubleLateXMark{-2}{-2}\DoubleLateXMark{-1}{-1}\DoubleLateXMark{2}{2}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c34}{\begin{DoubleLateSketch}{x=28mm,y=25mm}
+ \fill[black!13] (0,1)--(1,1)--(1,0)--plot[domain=0:90,samples=40] ({cos(\x)},{sin(\x)})--cycle;
+ \DoubleLateAxes{-.13}{1.39}{-.2}{1.4}
+ \draw[f] (0,1)--(1,1)--(1,0);
+ \draw[f] plot[domain=0:90,samples=40] ({cos(\x)},{sin(\x)});
+ \draw[f] (.86,.51)--(1.09,.59) node[right] {$x^2+y^2=1$};
+ \node at (.39,.40) {$D_1$}; \node at (.83,.9) {$D_2$};
+ \DoubleLateXMark{1}{1}\DoubleLateYMark{1}{1}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c35}{\begin{DoubleLateSketch}{x=19.5mm,y=12.7mm}
+ \DoubleLateAxes{-.24}{1.99}{-1.32}{1.46}
+ \draw[f] (0,0)--({sqrt(2)},1) node[pos=.55,above,sloped] {$x-\sqrt2y=0$};
+ \draw[f] (0,0)--({sqrt(2)},-1) node[pos=.63,below,sloped] {$x+\sqrt2y=0$};
+ \draw[f] plot[domain=-1:1,samples=42] ({sqrt(1+\x*\x)},\x);
+ \node[rotate=56] at (1.27,.41) {$x=\sqrt{1+y^2}$};
+ \draw[g] (0,1)--({sqrt(2)},1)--({sqrt(2)},-1)--(0,-1);
+ \DoubleLateYMark{1}{1}\DoubleLateYMark{-1}{-1}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c36}{\begin{DoubleLateSketch}{x=27mm,y=22mm}
+ \DoubleLateAxes{-.14}{1.42}{-.23}{1.41}
+ \draw[f] plot[domain=0:1,samples=34] ({\x*\x},\x) node[above right] {$y=\sqrt{x}$};
+ \draw[f] (1,1)--(1,0);
+ \draw[g] (0,1)--(1,1);
+ \DoubleLateXMark{1}{1}\DoubleLateYMark{1}{1}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c37}{\begin{DoubleLateSketch}{x=27mm,y=22mm}
+ \DoubleLateAxes{-.19}{1.46}{-.2}{1.42}
+ \draw[f] (0,1)--(1,1) node[right] {$y=x^2$};
+ \draw[f] plot[domain=0:1,samples=33] (\x,{\x*\x});
+ \draw[g] (1,0)--(1,1);
+ \DoubleLateXMark{1}{1}\DoubleLateYMark{1}{1}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c38}{\begin{DoubleLateSketch}{x=10.4mm,y=10.4mm}
+ \DoubleLateAxes{-.29}{4.91}{-.35}{2.76}
+ \draw[f] (1,1)--(2,2) node[midway,above,sloped] {$y=x$}--(4,2);
+ \draw[f] plot[domain=1:4,samples=38] (\x,{sqrt(\x)});
+ \node at (3.12,1.38) {$y=\sqrt{x}$};
+ \draw[g] (0,1)--(1,1)--(1,0) (0,2)--(2,2)--(2,0) (4,2)--(4,0);
+ \DoubleLateXMark{1}{1}\DoubleLateXMark{2}{2}\DoubleLateXMark{4}{4}
+ \DoubleLateYMark{1}{1}\DoubleLateYMark{2}{2}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{c39}{\csname DoubleLatePlotc38\endcsname}
+\DoubleLatePlotDef{c40}{\begin{DoubleLateSketch}{x=37mm,y=32mm}
+ \DoubleLateAxes{-.12}{1.03}{-.13}{.87}
+ \draw[f] plot[domain=0:.83,samples=34] (\x,{\x*\x}) node[above right] {$x=\sqrt y$};
+ \draw[f] (.5,.25)--(.5,.69) node[above] {$x=\frac12$}
+   (.5,.5)--(.96,.5) node[right] {$y=\frac12$};
+ \draw[g] (0,.25)--(.5,.25)--(.5,0) (0,.5)--(.5,.5);
+ \DoubleLateXMark{.5}{\frac12}\DoubleLateYMark{.25}{\frac14}\DoubleLateYMark{.5}{\frac12}
+ \end{DoubleLateSketch}}

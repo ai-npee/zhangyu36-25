@@ -1,0 +1,26 @@
+% pages-007
+\begin{bookexample}[ex_tripair]
+计算$\LAtriPair$．
+\begin{booksolution}
+由“\LAfrom{la_det_concrete}{topwide}”可知，$a=\alpha+\beta$，$b=\alpha\beta$，$c=1$，于是
+\LAeq{\LAtriPair=\left\{\begin{array}{@{}ll@{}}(n+1)\alpha^n,&\alpha=\beta,\\[5bp]
+\dfrac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta},&\alpha\ne\beta.\end{array}\right.}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_trilong]
+计算$\LAtriLong$．
+\begin{booksolution}
+第$1$行提出公因数，有
+\LAeq{\LAtriLong=a\LAtriShort=\left\{\begin{array}{@{}ll@{}}(n+1)a^{n+1},& a=b,\\[5bp]
+\dfrac{a^{n+2}-ab^{n+1}}{a-b},&a\ne b.\end{array}\right.}
+\end{booksolution}
+\end{bookexample}
+\LAtopic{topsym}{类对称行列式}
+\begin{booktext}
+\LAeq{\LAsymDet=\LAsymCases.}
+\end{booktext}
+\begin{booknote}
+当$b=c$时，可作如下思考：此矩阵可写为
+\LAeq{\LAA=\LAones[b,\,b,\,\cdots,\,b]-(b-a)\LAE,}
+\LArow[8]{其中矩阵$\LAones[b,\,b,\,\cdots,\,b]$的特征值为$0$（$n-1$重），$nb$（单重）．}
+\LArow[8]{故$\LAA$的特征值为$a-b$（$n-1$重），$a+(n-1)b$（单重），故$|\LAA|=(a-b)^{n-1}[a+(n-1)b]$．}

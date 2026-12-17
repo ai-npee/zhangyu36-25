@@ -1,0 +1,56 @@
+% Authorized original folio 550; leaves exercise 104 open for 551.
+\begin{appendixexercise}
+设 $D=\{(x,y)\mid x^2+y^2\leq2x,y\geq x\}$，求 $D$ 绕直线 $x=2$ 旋转一周而成的旋转体的体积 $V$。
+\end{appendixexercise}
+\begin{appendixexercise}
+设曲线方程为 $y=\mathrm{e}^{-x}\ (x\geq0)$。
+\begin{bookquestions}
+\item 把曲线 $y=\mathrm{e}^{-x}$，$x$ 轴，$y$ 轴和直线 $x=\xi\ (\xi>0)$ 所围平面图形绕 $x$ 轴旋转一周，得一旋转体，求此旋转体体积 $V(\xi)$，并求出满足 $\displaystyle V(a)=\frac12\lim_{\xi\to+\infty}V(\xi)$ 的 $a$；
+\item 在此曲线上找一点，使过该点的切线与两个坐标轴所围平面图形的面积最大，并求出该面积。
+\end{bookquestions}
+\end{appendixexercise}
+\begin{appendixexercise}
+求曲线 $\displaystyle f(x)=\int_0^{1-x}\mathrm{e}^{t(2-t)}\,\mathrm{d}t$，$x\in[0,1]$ 与 $x$ 轴所围区域的面积。
+\end{appendixexercise}
+\begin{appendixexercise}
+求曲线 $y=\sqrt{x}\mathrm{e}^{-x}$ 与 $x=t$，$x=2t\ (t>0)$ 及 $x$ 轴围成区域绕 $x$ 轴旋转一周的旋转体的体积。
+\end{appendixexercise}
+\begin{appendixexercise}
+设函数 $f(x)$ 在 $[-1,1]$ 上可积，$a,b\in(-1,1)$。若 $f(x)$ 在 $x=a$ 和 $x=b$ 处连续，证明
+\[
+\lim_{t\to0}\int_a^b\frac{f(x+t)-f(x)}t\,\mathrm{d}x=f(b)-f(a).
+\]
+\end{appendixexercise}
+\begin{appendixexercise}
+设函数 $f(x)$ 在 $[0,1]$ 上连续且大于零，求证：
+\begin{bookquestions}
+\item\label{appendix_ex100_equal_areas} 存在 $x_0\in(0,1)$，使得在区间 $[0,x_0]$ 上以\AppendixCuePoint{ex100_body} $f(x_0)$ 为高的矩形面积 $S_1$ 等于在区间 $[x_0,1]$ 上以 $y=f(x)$ 为曲边的曲边梯形面积 $S_2$；
+\AppendixPrintedCue{\AppendixCuePoint{ex100_note}\AppendixCueArrow{ex100_body}{ex100_note}{0mm,-.9mm}{out=-75,in=152}翻译成数学表达式：$\displaystyle x_0f(x_0)=\int_{x_0}^1 f(t)\,\mathrm{d}t$}
+\item 若 $f(x)$ 在 $(0,1)$ 内可导，并且 $\displaystyle f'(x)>-\frac{2f(x)}{x}$，则\bookcrossref{appendix_ex100_equal_areas}{（1）}中的 $x_0$ 是唯一的。
+\end{bookquestions}
+\end{appendixexercise}
+\AppendixPrintedCue[.44\linewidth]{$f(x)$ 连续，$\displaystyle\int_a^bf(x)\,\mathrm{d}x=0\Longrightarrow\text{\AppendixCuePoint{ex101_topnote}}f(\xi)=0$。\AppendixCueArrow[-2mm,-1.5mm]{ex101_hypothesis}{ex101_topnote}{-9mm,4.5mm}{out=120,in=-37}}
+\begin{appendixexercise}
+设函数 $f(x)$ 在区间 $\left[0,\frac{\pi}{2}\right]$ 上连续，在区间 $\left(0,\frac{\pi}{2}\right)$ 内可导，且满足 $\displaystyle\int_0^{\frac{\pi}{2}}f(x)\cos^2x\,\mathrm{d}x=0$\AppendixCuePoint{ex101_hypothesis}。证明：至少存在一点 $\xi\in\left(0,\frac{\pi}{2}\right)$，使得 $f'(\xi)=2f(\xi)\tan\xi$\AppendixCuePoint{ex101_conclusion}。
+\AppendixPrintedCue[.43\linewidth]{\AppendixCuePoint{ex101_lowernote}\AppendixCueArrow[-1.6mm,0mm]{ex101_conclusion}{ex101_lowernote}{-1.8mm,-1.45mm}{out=-35,in=189}反推是谁求导得到此形式。%
+\begin{bookcircleditems}
+\item \makebox[0pt][r]{\smash{\raisebox{-1.35em}{$\displaystyle\left\{\vphantom{\begin{matrix}1\\[-.45em]1\\[-.45em]1\end{matrix}}\right.$}}\hspace{1.75em}}观察法（凑法）
+\item 积分法
+\item 解微分方程
+\end{bookcircleditems}}
+\end{appendixexercise}
+\begin{appendixexercise}
+设函数 $f(x)$ 在 $[0,1]$ 上可导，且当 $x\in(0,1)$ 时，$0<f'(x)<1$，$f(0)=0$。证明：存在 $\eta\in(0,1)$，使
+\[
+\frac{\left[\int_0^1f(x)\,\mathrm{d}x\right]^2}{\int_0^1[f(x)]^3\,\mathrm{d}x}>\frac{2+f'(\eta)}{3f'(\eta)}.
+\]
+\end{appendixexercise}
+\begin{appendixexercise}
+设函数 $f(x)$ 与 $g(x)$ 在 $[a,b]$ 上均连续，证明：
+\[
+\left|\int_a^b f(x)g(x)\,\mathrm{d}x\right|
+\leq\sqrt{\int_a^b[f(x)]^2\,\mathrm{d}x}\sqrt{\int_a^b[g(x)]^2\,\mathrm{d}x}.
+\]
+\end{appendixexercise}
+\begin{appendixexercise}
+\AppendixMathOneTwo 设曲线 $L:\ y=\tan x^2\left(0\leq x\leq\sqrt{\dfrac{\pi}{4}}\right)$。

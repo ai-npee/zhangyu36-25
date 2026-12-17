@@ -1,0 +1,26 @@
+% Physical 416 / print 399. Original second model map, not an extra body section.
+\begin{bookguidedmap}[bookblue!80!blue]{175}
+ \node[ode15 local group,text width=47mm] (mod-geom) at (79,0)
+   {\OdeModelMapAnchor{geometry}\OdeModelTap{geometry}{2.用几何量表达式建方程}};
+ \bookmapdetailprompt{mod-geom}
+ \node[ode15 local card,text width=59mm] (mod-geom-source) at (79,15)
+   {信息点 $A,B$ 为几何量表达式，且为等量关系，令 $A=B$，建方程};
+ \node[guidedetail,inner sep=2mm,font=\zhangyuSong\fontsize{9.2bp}{12.4bp}\selectfont]
+   (mod-geom-lines) at (84,35) {%
+   \begin{minipage}[t]{105mm}
+    \OdeModelGeoRow{slope}{1}{用曲线的切线斜率。}{\OdeModelSlope}
+    \OdeModelGeoRow{pair-slope}{2}{用两曲线 $f(x)$ 与 $g(x)$ 的公切线斜率。}{\OdeModelPairSlope}
+    \par\noindent\OdeModelMapAnchor{geometry-intercept}\OdeModelTap{geometry-intercept}{（3）用截距。}\par
+    {\centering\(\displaystyle\OdeModelIntercept\)\par}
+    \noindent 如，令 $X=Y$，建等式（方程）。\par\smallskip
+    \OdeModelGeoRow{area}{4}{用面积。}{\OdeModelArea}
+    \OdeModelGeoRow{volume}{5}{用体积。}{\OdeModelVolume}
+    \OdeModelGeoRow{mean}{6}{用平均值。}{\OdeModelAverage}
+    \OdeModelGeoRow{arc}{7}{用弧长。 \OdeModelMathOneTwo}{\OdeModelArc}
+    \OdeModelGeoRow{surface}{8}{用侧面积。 \OdeModelMathOneTwo}{\OdeModelSurface}
+    \OdeModelGeoRow{curvature}{9}{用曲率。 \OdeModelMathOneTwo}{\OdeModelCurvature}
+    \OdeModelGeoRow{center}{10}{用形心。 \OdeModelMathOneTwo}{\OdeModelCenter}
+   \end{minipage}};
+ \draw[guideedge] (mod-geom.south)--(mod-geom-source.north);
+ \draw[guideedge] (mod-geom-source.south)--(mod-geom-source.south |- mod-geom-lines.north);
+\end{bookguidedmap}

@@ -1,0 +1,9 @@
+% source-page: pages-051. Conditional factorization: zero added width.
+\begin{tikzpicture}[baseline=(a.base),inner sep=0pt,outer sep=0pt,x=1bp,y=1bp]
+\node(a){$P\{X_1=1,X_2=1\}$};
+\begin{scope}[overlay]
+ \draw[probink]([yshift=-1bp]a.south west)--([yshift=-1bp]a.south east);
+ \draw[probarr](21,10.5)..controls(57,13.5)and(93,15)..(120,24);
+ \node[probtxt,anchor=west]at(122,24){$=P\{X_1=1\}P\{X_2=1\mid X_1=1\}$};
+\end{scope}
+\end{tikzpicture}

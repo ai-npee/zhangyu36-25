@@ -1,0 +1,65 @@
+% Original printed 335. Leave the original chief list at item (4) for p336.
+\bookneedspace{7\baselineskip}
+\MultiExtSection{free-extremum}{无条件极值}
+\begin{bookquestions}
+\item \MultiExtInline{necessary}{\MultiInlineHead{二元函数取极值的必要条件（类比一元函数）。}}
+
+设 $z=f(x,y)$ 在点 $(x_0,y_0)$ 处
+$\begin{cases}\text{一阶偏导数存在，}\\\text{取极值，}\end{cases}$ 则
+$\MultiExtNecessary$。
+\begin{booknote}
+\begin{enumerate}[label=（\arabic*）,leftmargin=*,labelsep=.35em,itemsep=0pt,topsep=0pt]
+\item 该必要条件同样适用于三元及三元以上函数。
+\item 偏导数不存在的点也可能是极值点。
+\end{enumerate}
+\end{booknote}
+
+\item \MultiExtInline{sufficient}{\MultiInlineHead{二元函数取极值的充分条件。}}
+\[
+ \text{记}\ \MultiExtHessian\text{则}\ \Delta=AC-B^2\MultiExtTests
+\]
+\begin{booknote}
+若 $\Delta=AC-B^2>0\Rightarrow AC>B^2\geq 0\Rightarrow A,C\text{ 同号}
+ \Rightarrow\begin{cases}A>0,C>0,\\A<0,C<0.\end{cases}$
+
+\noindent
+\begin{minipage}[c]{.645\linewidth}\small
+\[
+ \begin{array}{ll}
+ \text{“大鼻子爷爷”}&\Delta=0\Rightarrow\text{方法失效；}\\[.22em]
+ \text{“小哑巴猪”}&\Delta<0\Rightarrow\text{不是极值；}\\[.22em]
+ \multicolumn{2}{@{}l}{\text{开不开心少年团}
+  \begin{cases}
+   \text{“开心”}&\Delta>0,\ A>0\Rightarrow\text{极小值，}\\
+   \text{“不开心”}&\Delta>0,\ A<0\Rightarrow\text{极大值。}
+  \end{cases}}
+ \end{array}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.335\linewidth}
+ \centering\resizebox{.97\linewidth}{!}{\MultiExtMiniFigures}
+\end{minipage}
+\end{booknote}
+
+\item \MultiExtInline{steps}{\MultiInlineHead{求 $\left\{\begin{smallmatrix}\text{二元显函数}\\\text{二元隐函数}\end{smallmatrix}\right.$ 极值的步骤。}}
+\begin{bookcircleditems}
+\item \bookbluecallout[direction=right,flow=toward-note,gap=1.1mm,width=37mm]{求驻点。}{\MultiExtCaution}
+\[
+ \MultiExtStationary.
+\]
+\item 求 $f''_{xx}(P_i)=A$，$f''_{xy}(P_i)=B$，$f''_{yy}(P_i)=C$。
+\item 用 $\Delta$ 判别法。
+\item 关于 $\Delta=0$ 时，否定极值性。
+\begin{bookalphaitems}
+ \item 沿坐标轴，如沿 $x$ 轴，极小值；沿 $y$ 轴，极大值。
+ \item 沿 $y=kx$，有极大值，有极小值。
+ \item 看区域，邻域内不同区域，有极大值，有极小值均可否定极值性。
+\end{bookalphaitems}
+\end{bookcircleditems}
+
+\item \bookbluecallout[direction=right,flow=toward-note,gap=1.1mm,width=45mm]%
+ {\MultiExtInline{compare}{\MultiInlineHead{与一元函数结论的不同。}}}{\MultiExtContinuous}
+\begin{bookcircleditems}
+ \item 多元函数中唯一极值点不一定是最值点；
+ \item 可以只有多个极大值或只有多个极小值。
+\end{bookcircleditems}

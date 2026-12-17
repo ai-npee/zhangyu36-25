@@ -1,0 +1,56 @@
+% Physical PDF p012; prefatory folio 6, second example continues; end note continues p013.
+\par\noindent\makebox[\linewidth][c]{\FMPrefGoal[]{$\symbf{A}_{n\times n}$ 可逆的充要条件大观}%
+\begin{tikzpicture}[baseline=-.5ex,x=1mm]
+  \draw[FMink,-{Stealth[length=1.5mm]}] (15,0)--(1,0)
+    node[midway,above=.45mm,inner sep=0,font=\zhangyuHand\scriptsize,text=FMink]{细节处理};
+\end{tikzpicture}}\par\nobreak
+\begin{FMMatrixPanel}
+\setcounter{fmmatrix}{0}
+\noindent $\symbf{A}_{n\times n}$ 可逆
+\FMMatrixGroup{
+  \FMMatrixRow{存在方阵 $\symbf{B}$，使 $\symbf{AB}=\symbf{BA}=\symbf{E}$}\\
+  \FMMatrixRow{存在 $\symbf{B}$，使 $\symbf{BA}=\symbf{E}$}\\
+  \FMMatrixRow{存在 $\symbf{B}$，使 $\symbf{AB}=\symbf{E}$}
+}{与定义联系}
+\noindent\(\FMMatrixRow{$|\symbf{A}|\ne0$——与行列式联系}\)
+\FMMatrixGroup{
+  \FMMatrixRow{$\symbf{A}$ 的等价标准形为 $\symbf{E}$}\\
+  \FMMatrixRow{$\symbf{A}$ 可经初等行变换化为 $\symbf{E}$（即 $\symbf{P}_s\cdots\symbf{P}_1\symbf{A}=\symbf{E}$）}\\
+  \FMMatrixRow{$\symbf{A}$ 可经初等列变换化为 $\symbf{E}$（即 $\symbf{AP}_1\cdots\symbf{P}_s=\symbf{E}$）}\\
+  \FMMatrixRow{$\symbf{A}$ 可分解为若干个初等矩阵乘积}
+}{与初等变换、初等矩阵联系}
+\FMMatrixGroup{
+  \FMMatrixRow{$r(\symbf{A})=n$}\\
+  \FMMatrixRow{$\forall\symbf{C}_{n\times s}$，$r(\symbf{AC})=r(\symbf{C})$}\\
+  \FMMatrixRow{$\forall\symbf{C}_{n\times n}$，$r(\symbf{AC})=r(\symbf{C})$}\\
+  \FMMatrixRow{$\forall\symbf{C}_{n\times n}$，$r(\symbf{CA})=r(\symbf{C})$}\\
+  \FMMatrixRow{$\forall\symbf{C}_{s\times n}$，$r(\symbf{CA})=r(\symbf{C})$}
+}{与秩联系}
+\FMMatrixGroup{
+  \FMMatrixRow{$\symbf{Ax}=\symbf{0}$ 只有零解}\\
+  \FMMatrixRow{$\forall\symbfit{\beta}_{n\times1}$，$\symbf{Ax}=\symbfit{\beta}$ 有唯一解}\\
+  \FMMatrixRow{$\forall\symbfit{\beta}_{n\times1}$，$\symbf{Ax}=\symbfit{\beta}$ 有解}\\
+  \FMMatrixRow{$\symbf{AX}=\symbf{O}_{n\times s}$（$\forall s\in\mathbb Z^+$）只有零解}\\
+  \FMMatrixRow{$\forall\symbf{C}_{n\times s}$，$\symbf{AX}=\symbf{C}$ 有唯一解}\\
+  \FMMatrixRow{$\forall\symbf{C}_{n\times s}$，$\symbf{AX}=\symbf{C}$ 有解}
+}{与方程组的解联系}
+\FMMatrixGroup{
+  \FMMatrixRow{$\symbf{A}$ 的列向量组线性无关 $\Leftrightarrow\symbf{A}$ 的列向量组是 $\mathbb R^n$ 的一个基}\\
+  \FMMatrixRow{$\symbf{A}$ 的行向量组线性无关 $\Leftrightarrow\symbf{A}$ 的行向量组是 $\mathbb R^n$ 的一个基}
+}{与基联系}
+\noindent\(\FMMatrixRow{0 不是 $\symbf{A}$ 的特征值——与特征值联系}\)
+\FMMatrixGroup{
+  \FMMatrixRow{$\symbf{A}^{\mathrm T}\symbf{A}$ 正定}\\
+  \FMMatrixRow{$\symbf{AA}^{\mathrm T}$ 正定}\\
+  \FMMatrixRow{$\symbf{A}^{\mathrm T}\symbf{A}$ 的特征值全为正}\\
+  \FMMatrixRow{$\symbf{A}^{\mathrm T}\symbf{A}$ 与 $\symbf{E}$ 合同}\\
+  \FMMatrixRow{$\symbf{A}^{\mathrm T}\symbf{A}$ 的正惯性指数为 $n$}\\
+  \FMMatrixRow{$\symbf{A}^{\mathrm T}\symbf{A}$ 的顺序主子式全为正}
+}{与正定性联系}
+\end{FMMatrixPanel}
+故可解答此题。在本题中，命题\bookcircled{1}为细节处理中的\bookcircled{26}；命题\bookcircled{2}为细节处理中的\bookcircled{15}；命题\bookcircled{3}为细节处理中的\bookcircled{19}；命题\bookcircled{4}为细节处理中的\bookcircled{18}，即可选择(D)。
+
+\begin{booknote}
+详细说来，$n$ 阶实矩阵 $\symbf{A}$ 可分解为初等矩阵的乘积 $\Leftrightarrow\symbf{A}$ 可逆 $\Leftrightarrow\symbf{A}^{\mathrm T}\symbf{A}$ 正定 $\Leftrightarrow$ 存在可逆矩阵 $\symbf{P}$，使得 $\symbf{P}^{\mathrm T}(\symbf{A}^{\mathrm T}\symbf{A})\symbf{P}=\symbf{E}\Leftrightarrow$ 存在可逆矩阵 $\symbf{P}$，使得 $(\symbf{AP})^{\mathrm T}\symbf{AP}=\symbf{E}$，命题\bookcircled{1}正确。
+
+由 $\symbf{A}$ 可逆，得 $\symbf{AA}^{-1}\symbfit{\beta}=\symbf{E}\symbfit{\beta}=\symbfit{\beta}$，故 $\symbf{Ax}=\symbfit{\beta}$ 有解。又 $r(\symbf{A})=r([\symbf{A}\mathrel{\vdots}\symbfit{\beta}])=n$，故 $\symbf{Ax}=\symbfit{\beta}$ 有唯一解，即任意的 $n$ 维实列向量 $\symbfit{\beta}$，均可由 $\symbf{A}$ 的列向量组唯一线性表示，命题\bookcircled{2}正确。

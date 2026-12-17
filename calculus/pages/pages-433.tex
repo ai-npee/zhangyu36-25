@@ -1,0 +1,62 @@
+% Printed 433 / physical 450; Example 16.50 opens toward 434.
+\begin{bookexample}[example-16-48]
+判别级数 $\displaystyle\sum_{n=2}^{\infty}
+ \dfrac{(-1)^n}{\sqrt{n+(-1)^n}}$ 的敛散性。
+\bookrole{解}当 $n\to\infty$ 时，
+\[
+\begin{aligned}
+ \frac{(-1)^n}{\sqrt{n+(-1)^n}}
+ &=\frac{(-1)^n}{n^{1/2}}\cdot\frac1{[1+\dfrac{(-1)^n}{n}]^{1/2}}\\
+ &=\frac{(-1)^n}{n^{1/2}}\left[1-\frac12\frac{(-1)^n}{n}
+                      +o\left(\frac1n\right)\right]\\
+ &=\frac{(-1)^n}{n^{1/2}}-\frac12\cdot\frac1{n^{3/2}}
+                         +o\left(\frac1{n^{3/2}}\right).
+\end{aligned}
+\]
+对于 $\displaystyle\sum_{n=2}^{\infty}(-1)^n\dfrac1{n^{1/2}}$，显然条件收敛；\newline
+对于 $\displaystyle\sum_{n=2}^{\infty}
+ \left[-\dfrac12\cdot\dfrac1{n^{3/2}}+o\left(\dfrac1{n^{3/2}}\right)\right]$，显然绝对收敛，\newline
+所以 $\displaystyle\sum_{n=2}^{\infty}\dfrac{(-1)^n}{\sqrt{n+(-1)^n}}$ 条件收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-16-49]
+设常数 $p>0$，判别级数 $\displaystyle\sum_{n=2}^{\infty}
+ \dfrac{(-1)^n}{[\sqrt n+(-1)^n]^p}$ 的敛散性。
+\bookrole{解}当 $n\to\infty$ 时，
+\[
+\begin{aligned}
+ \frac{(-1)^n}{[\sqrt n+(-1)^n]^p}
+ &=\frac{(-1)^n}{n^{p/2}}\cdot
+       \frac1{[1+\dfrac{(-1)^n}{\sqrt n}]^p}\\
+ &=\frac{(-1)^n}{n^{p/2}}
+ \left[1-p\frac{(-1)^n}{\sqrt n}+\frac{p(p+1)}{2n}
+             +o\left(\frac1n\right)\right]\\
+ &=(-1)^n\frac1{n^{p/2}}-\frac{p}{n^{(p+1)/2}}
+  +(-1)^n\frac{p(p+1)}{2n^{1+p/2}}+o\left(\frac1{n^{1+p/2}}\right).
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于 $\displaystyle\sum_{n=2}^{\infty}(-1)^n\dfrac1{n^{p/2}}$，
+当 $p>2$ 时，绝对收敛；当 $0<p\le2$ 时，条件收敛。
+
+\bookproseparagraph 对于 $\displaystyle\sum_{n=2}^{\infty}
+ (-\dfrac{p}{n^{(p+1)/2}})$，当 $p>1$ 时，收敛；当 $0<p\le1$ 时，发散。
+
+\bookproseparagraph 对于 $\displaystyle\sum_{n=2}^{\infty}
+\left[(-1)^n\dfrac{p(p+1)}{2n^{1+p/2}}+o\left(\dfrac1{n^{1+p/2}}\right)\right]$，
+当 $p>0$ 时，绝对收敛。
+
+\bookproseparagraph 综上，当 $0<p\le1$ 时，原级数发散；当 $1<p\le2$ 时，原级数条件收敛；
+当 $p>2$ 时，原级数绝对收敛。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-50]
+若 $\displaystyle\sum_{n=1}^{\infty}a_n$ 条件收敛，且
+$\displaystyle\lim_{n\to\infty}\dfrac{a_{n+1}}{a_n}=a$，则 $a=\bookblank[5em]$。
+\bookrole{解}应填 $-1$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 若 $\displaystyle\lim_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|=|a|>1$，
+则 $\displaystyle\sum_{n=1}^{\infty}a_n$ 发散，不合题意。
+\end{bookcjkbody}
+% Only Example 16.50 remains open toward printed p434.

@@ -1,0 +1,50 @@
+% 三向解题法，第1张。主分支连接点均由实际节点确定。
+\begin{lamap}{190}{1857}{636}
+\node  (SeriesChapterBrush) at(682,333){\bookcrossref{toc}{\XeTeXLinkBox{\LSimInkTitle}}};
+\SeriesNumberedChapterCloudsBehind{linear}{\value{booklecture}}{SeriesChapterBrush}
+\node[font=\bfseries\LAsize{15.7}{18},text=LAcyan]at(683,549){\phantomsection\label{sim_map}\LAmark{1}{三向解题法}三向解题法};
+\node[laroot,minimum height=7.1mm](title)at(738,651){\bookcrossref{overview}{相似理论}};
+\begin{scope}[every node/.append style={font=\bfseries\LAsize{10.3}{13.6}}]
+\node[laroot,anchor=north](di)at(365,735){\LSMain{diag}{$\LAA$的\\相似对\\角化\\（$\LSimA$）}};
+\node[laroot,anchor=north](ev)at(637,735){\LSMain{equivalent}{$\LAA$相似于$\LAB$\\（$\LSimB$）}};
+\node[laroot,anchor=north](sy)at(920,735){\LSMain{symmetric}{实对称\\矩阵与正\\交矩阵}};
+\node[laroot,anchor=north](bt)at(1169,735){\LSMain{both}{$\LAA$，$\LAB$\\同时对\\角化的\\三大问\\题}};
+\end{scope}
+\LSRail{title}{710}{di,ev,sy,bt}
+\LSGoal{di}\LSGoal{ev}\LSGoal{sy}\LSGoal{bt}
+\setcounter{laMapMain}{1}
+\node[laroot](head)at(731,970){\LSHeading{diag}{A 的相似对角化}{$\LAA$的相似对角化（$\LSimA$）}};
+\node[laleaf](standard)at(295,1091){\LSSub{standard}{相似标准形}{相似\\标准形}};
+\node[laleaf](iff)at(444,1091){\LSSub{iff}{充要条件}{充要\\条件}};
+\node[laleaf](suf)at(683,1091){\LSSub{sufficient}{充分条件}{充分\\条件}};
+\node[laleaf](nec)at(923,1091){\LSSub{necessary}{必要条件}{必要\\条件}};
+\node[laleaf](neg)at(1068,1202){\LSSub{negative}{否定条件}{否定\\条件}};
+\LSRail{head}{1033}{standard,iff,suf,nec}
+\draw[laedge](nec.north|-0,1033)--(1128,1033)--(1128,1135)-|(neg.north);
+\LSTip{iff}{14}\LSTip{suf}{14}\LSTip{nec}{14}\LSTip{neg}{14}
+\begin{scope}[every node/.append style={font=\LAsize{8.3}{11.7}}]
+\node[laleaf,anchor=north west,text width=30.0mm,font=\LAsize{8.1}{11.1}](def)at(199,1161){设$\LAA$为$n$阶矩阵，若存在$n$阶可逆矩阵$\LSimP$，使得$\LSimP^{-1}\LAA\LSimP=\LSimL$，其中$\LSimL$是对角矩阵，则称$\LAA$可相似对角化，记作$\LSimA$，称$\LSimL$是$\LAA$的相似标准形};
+\draw[laedge](standard.south)--(standard.south|-def.north);
+\node[laleaf,anchor=north,text width=15.3mm](iffa)at(521,1190){\LSSym{iff}1 $\LAA$有$n$个线性无关的特征向量$\iff\LSimA$};
+\node[laleaf,anchor=north,text width=25mm](iffb)at(705,1190){\LSSym{iff}2 $n_i=n-r(\lambda_i\LAE-\LAA)$\\$\iff\LSimA$};
+\draw[laedge](iff.south)--(iff.south|-0,1153)-|(591,1172) (iffa.north)--(iffa.north|-0,1172)--(iffb.north|-0,1172)--(iffb.north);
+\node[laleaf,anchor=north,text width=15.2mm](na)at(930,1164){$\LSimA\Rightarrow$\\$r(\LAA)={}$非零特征值的个数（重根按重数算）};
+\draw[laedge](nec.south)--(nec.south|-na.north);
+\node[laleaf,anchor=north,text width=18mm](s1)at(349,1410){\LSSym{sufficient}1 $\LAA$是实对称矩阵$\Rightarrow\LSimA$};
+\node[laleaf,anchor=north,text width=17mm](s2)at(512,1410){\LSSym{sufficient}2 $\LAA$有$n$个互异特征值$\Rightarrow\LSimA$};
+\node[laleaf,anchor=north,text width=22mm](s3)at(689,1410){\LSSym{sufficient}3 $\LAA^k=\LAE$（$k$为正整数）$\Rightarrow\LSimA$};
+\node[laleaf,anchor=north,font=\LAsize{7.9}{11.2}](s4)at(903,1410){\LSSym{sufficient}4 \resizebox{22mm}{!}{$\LAA^2-(k_1+k_2)\LAA+{}$}\\
+$k_1k_2\LAE=\LAO$且$k_1\ne k_2$\\$\Rightarrow\LSimA$};
+\node[laleaf,anchor=north,text width=19.2mm](s5)at(1107,1410){\LSSym{sufficient}5 $r(\LAA)=1$\\且$\operatorname{tr}(\LAA)\ne0$\\$\Rightarrow\LSimA$};
+\draw[laedge](suf.south)--(suf.south|-0,1150)-|(834,1389) (349,1389)--(1107,1389);
+\foreach \i in {1,...,5}{\draw[laedge](s\i.north)--(s\i.north|-0,1389);}
+\node[laleaf,anchor=north,text width=28mm](n1)at(882,1555){\LSSym{negative}1 $\LAA\ne\LAO$，$\LAA^k=\LAO$（$k$为大于$1$的整数）$\Rightarrow$\\$\LAA$不可相似对角化};
+\node[laleaf,anchor=north,text width=26mm](n2)at(1127,1555){\LSSym{negative}2 $\LAA$的特征值全为$k$但$\LAA\ne k\LAE\Rightarrow\LAA$不可相似对角化};
+\draw[laedge](neg.south)--(neg.south|-0,1300)-|(1214,1536)-|(n1.north) (1127,1536)--(n2.north);
+\end{scope}
+\setcounter{laMapMain}{2}\setcounter{laMapSub}{0}
+\node[laroot](similar)at(726,1720){\LSHeading{equivalent}{A 相似于 B}{$\LAA$相似于$\LAB$（$\LSimB$）}};
+\node[laleaf](sp)at(609,1820){\LSIndex{properties}{六个性质}};
+\node[laleaf](sr)at(858,1820){\LSIndex{results}{重要结论}};
+\LSRail{similar}{1782}{sp,sr}
+\end{lamap}

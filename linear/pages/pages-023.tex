@@ -1,0 +1,19 @@
+% pages-023. First three displays are the column operations in example 2.4.
+\LAfig{023-001}
+\LAcofside[11]{故}{\LAcofsum3=\LAcofones=a\,.}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_cof_add]
+证明：
+\LAeq[9]{\LAcofthree{+x}=\LAcofthree{}+x\LAcofsum3,}
+\LArow[9]{其中$A_{ij}$是$(a_{ij})_{3\times3}$中元素$a_{ij}$的代数余子式．}
+\begin{bookproof}
+记所证等式左边的行列式为$D_3$．设$\LAA=(a_{ij})_{3\times3}$，则
+\LAeq[10]{D_3=\left|\LAA+\LAcol{x\\x\\x}[1,\,1,\,1]\right|=|\LAA|+[1,\,1,\,1]\,\LAA^*\LAcol{x\\x\\x}=\LAcofthree{}+x\LAcofsum3\,.}
+\LArow[9]{故结论成立．}
+\end{bookproof}
+\begin{booknote}
+仿\bookexampleref{ex_cof_add}，可证明$n$阶情况．
+\LAeq[9]{\LAcofn{+x}=\LAcofn{}+x\LAcofsum n,}
+\LArow[10]{其中$A_{ij}$是$(a_{ij})_{n\times n}$中元素$a_{ij}$的代数余子式．}
+\LArow[10]{\textbf{证}\quad 记所证等式左边的行列式为$D_n$．设$\LAA=(a_{ij})_{n\times n}$，则}

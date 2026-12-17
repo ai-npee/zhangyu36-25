@@ -1,0 +1,55 @@
+% Source physical 340 / printed 323. 13.38 solution on following sheet.
+\begin{bookexample}[example-13-36]
+设函数 $z=z(x,y)$ 由方程 $\mathrm e^z+xyz+x+\cos x=2$ 确定，求 $\left.\mathrm dz\right|_{(0,1)}$。
+\bookrole{解}\textbf{法一}\quad 在 $\mathrm e^z+xyz+x+\cos x=2$ 两边关于 $x$ 求导，得
+\[
+ \mathrm e^z\frac{\partial z}{\partial x}+yz+xy\frac{\partial z}{\partial x}+1-\sin x=0,
+\]
+所以 $\dfrac{\partial z}{\partial x}=\dfrac{\sin x-yz-1}{\mathrm e^z+xy}$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 同理可得
+\[
+ \frac{\partial z}{\partial y}=\frac{-xz}{\mathrm e^z+xy}.
+\]
+\bookproseparagraph 当 $x=0$，$y=1$ 时，$\mathrm e^z+1=2$，故 $z=0$。所以
+\[
+ \left.\frac{\partial z}{\partial x}\right|_{(0,1)}=-1,\quad
+ \left.\frac{\partial z}{\partial y}\right|_{(0,1)}=0.
+\]
+\bookproseparagraph 从而
+\[
+ \left.\mathrm dz\right|_{(0,1)}
+ =\left.\frac{\partial z}{\partial x}\right|_{(0,1)}\mathrm dx+
+  \left.\frac{\partial z}{\partial y}\right|_{(0,1)}\mathrm dy=-\mathrm dx.
+\]
+\bookproseparagraph \textbf{法二}\quad 在方程 $\mathrm e^z+xyz+x+\cos x=2$ 两端求全微分，利用一阶全微分形式不变性，得
+\[
+ \mathrm e^z\,\mathrm dz+yz\,\mathrm dx+xz\,\mathrm dy+xy\,\mathrm dz+\mathrm dx-\sin x\,\mathrm dx=0,
+\]
+所以 $(\mathrm e^z+xy)\,\mathrm dz=(\sin x-yz-1)\,\mathrm dx-xz\,\mathrm dy$。当 $x=0$，$y=1$ 时，$\mathrm e^z+1=2$，故 $z=0$。
+
+\bookproseparagraph 所以 $\left.\mathrm dz\right|_{(0,1)}=-\mathrm dx$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-37]
+已知函数 $f(u,v)$ 具有二阶连续偏导数，$f(1,1)=2$ 是 $f(u,v)$ 的极值，
+$z=f[x+y,f(x,y)]$，求 $\left.\dfrac{\partial^2z}{\partial x\partial y}\right|_{(1,1)}$。
+\bookrole{解}
+\[
+ \MultiThirteenExtremumDisplay
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题意知，$f'_1(1,1)=0$，
+$\bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+width=37mm,gap=1.5mm,side-gap=6.5mm,align=left]{f'_2(1,1)=0}{$f(1,1)$ 是 $f(u,v)$ 极值}$，从而
+\[
+ \left.\frac{\partial^2 z}{\partial x\partial y}\right|_{(1,1)}
+ =f''_{11}(2,2)+f'_2(2,2)f''_{12}(1,1).
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-38]
+设 $y=y(x)$，$z=z(x)$ 是由方程 $z=xf(x+y)$ 和 $F(x,y,z)=0$ 所确定的函数，
+其中 $f$ 和 $F$ 分别具有一阶连续导数和一阶连续偏导数，且 $F'_y+xf'F'_z\ne0$，求 $\dfrac{\mathrm dz}{\mathrm dx}$。

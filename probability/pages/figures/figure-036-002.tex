@@ -1,0 +1,8 @@
+% Standard normal density.
+\begin{tikzpicture}[pbBgrid,font=\pbsize{7.95}{9.6}]
+\draw[pbBa](-11.5,0)--(13,0)node[below=.3mm]{$x$};
+\draw[pbBa](0,-4)--(0,19.5)node[right=.6mm]{$\varphi(x)$};
+\node[below left=.4mm] at (0,0){$O$};
+\node[above right=.8mm]at(2.4,8.1){$\frac{1}{\sqrt{2\pi}}$};
+\draw[line width=.46bp]plot[domain=-10:10,samples=58](\x,{1.5+7.6*exp(-.042*(\x)*(\x))});
+\end{tikzpicture}

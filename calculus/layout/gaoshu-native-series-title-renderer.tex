@@ -1,0 +1,60 @@
+\makeatletter
+\newcommand\BookInkSuppressed[1]{\phantom{#1}}
+\newcommand\BookInkShadowLink[1]{#1}
+\newcommand\BookInkPlaceBox[4]{%
+ \begin{tikzpicture}[remember picture,overlay]%
+ \node[anchor=north west,inner sep=0pt,outer sep=0pt] at
+ ([xshift=#2bp,yshift=-#3bp]current page.north west){%
+ \BookInkShadowLink{\BookInkNatural[#4bp]{#1}}};\end{tikzpicture}%
+}
+\newcommand\BookInkPutChapter[1]{\csname BookInkPosition\romannumeral#1\endcsname}
+\newcommand\BookInkShadowHit[4]{\begin{tikzpicture}[remember picture,overlay]
+ \node[anchor=base west,outer sep=0pt,inner sep=0pt] at
+ ([xshift=#1bp,yshift=-#2bp]current page.north west){%
+  \special{pdf:ann width #3bp height 0bp depth #4bp << /Subtype /Link /Border [0 0 0] /A << /S /GoTo /D (book2025-toc) >> >>}};\end{tikzpicture}}
+
+
+\def\BookInkPositioni{\BookInkPlaceBox{calc-01-title}{128.3758}{71.6400}{274.9455}\BookInkShadowHit{117.2270}{69.6400}{116.1640}{44.1880}\BookInkShadowHit{169.4700}{120.0658}{245.0000}{40.4201}}
+\def\BookInkPositionii{\BookInkPlaceBox{calc-02-title}{192.6820}{71.6400}{165.3260}\BookInkShadowHit{188.7200}{69.6400}{116.1640}{44.1880}\BookInkShadowHit{221.9700}{120.2402}{140.0000}{40.2457}}
+\def\BookInkPositioniii{\BookInkPlaceBox{calc-03-title}{91.0164}{71.6400}{349.6632}\BookInkShadowHit{64.7270}{69.6400}{118.7938}{44.1880}\BookInkShadowHit{116.9690}{122.2741}{350.0000}{40.2769}}
+\def\BookInkPositioniv{\BookInkPlaceBox{calc-04-title}{84.8428}{71.6400}{362.0104}\BookInkShadowHit{64.7270}{69.6400}{116.1630}{44.1880}\BookInkShadowHit{115.5291}{121.2838}{351.4399}{41.5472}}
+\def\BookInkPositionv{\BookInkPlaceBox{calc-05-title}{69.2489}{71.6400}{411.8963}\BookInkShadowHit{20.0410}{69.6400}{141.5444}{44.1880}\BookInkShadowHit{75.3540}{120.5880}{454.9990}{41.9630}\BookInkShadowHit{98.6903}{169.5380}{298.2776}{39.0130}}
+\def\BookInkPositionvi{\BookInkPlaceBox{calc-06-title}{63.6052}{71.6400}{423.1836}\BookInkShadowHit{20.0410}{69.6400}{135.8181}{44.1880}\BookInkShadowHit{75.3540}{119.9319}{454.9990}{42.6201}\BookInkShadowHit{81.9690}{169.0196}{419.9990}{39.5324}\BookInkShadowHit{159.3889}{216.3670}{220.0791}{38.1850}}
+\def\BookInkPositionvii{\BookInkPlaceBox{calc-07-title}{68.1785}{71.6400}{414.0371}\BookInkShadowHit{20.0410}{69.6400}{137.7397}{44.1880}\BookInkShadowHit{75.3540}{119.6994}{454.9990}{42.0751}\BookInkShadowHit{99.4690}{167.3835}{384.9990}{41.1675}}
+\def\BookInkPositionviii{\BookInkPlaceBox{calc-08-title}{49.8557}{71.6400}{431.9837}\BookInkShadowHit{31.7260}{69.6400}{116.1640}{44.1880}\BookInkShadowHit{81.4244}{119.4137}{418.5446}{39.9123}}
+\def\BookInkPositionix{\BookInkPlaceBox{calc-09-title}{67.2270}{72.2297}{397.2420}\BookInkShadowHit{64.7270}{69.6400}{116.1630}{44.1880}\BookInkShadowHit{116.9690}{120.9893}{350.0000}{41.8417}}
+\def\BookInkPositionx{\BookInkPlaceBox{calc-10-title}{62.7419}{71.6400}{424.9101}\BookInkShadowHit{20.0410}{69.6400}{145.5831}{44.1880}\BookInkShadowHit{75.3540}{119.9029}{454.9990}{42.6481}\BookInkShadowHit{84.8799}{169.3571}{312.0881}{39.1939}}
+\def\BookInkPositionxi{\BookInkPlaceBox{calc-11-title}{63.9288}{71.6400}{422.5363}\BookInkShadowHit{20.0410}{69.6400}{145.1874}{44.1880}\BookInkShadowHit{75.3540}{120.6942}{454.9990}{41.8568}\BookInkShadowHit{81.9690}{170.3670}{419.9990}{38.1840}}
+\def\BookInkPositionxii{\BookInkPlaceBox{calc-12-title}{67.3875}{71.6400}{415.6190}\BookInkShadowHit{20.0410}{69.6400}{148.4773}{44.1880}\BookInkShadowHit{75.3540}{120.2279}{454.9990}{41.8064}\BookInkShadowHit{89.1150}{167.6605}{395.3530}{40.8904}}
+\def\BookInkPositionxiii{\BookInkPlaceBox{calc-13-title}{139.1202}{71.6400}{253.4566}\BookInkShadowHit{117.2270}{69.6400}{136.7420}{44.1880}\BookInkShadowHit{169.4700}{120.3221}{245.0000}{42.2289}}
+\def\BookInkPositionxiv{\BookInkPlaceBox{calc-14-title}{183.6566}{71.6400}{164.3848}\BookInkShadowHit{169.7280}{69.6400}{136.7410}{44.1880}\BookInkShadowHit{216.1512}{122.7210}{145.8188}{38.1850}}
+\def\BookInkPositionxv{\BookInkPlaceBox{calc-15-title}{184.6998}{71.6400}{162.2984}\BookInkShadowHit{169.7280}{69.6400}{136.7410}{44.1880}\BookInkShadowHit{212.8681}{122.6209}{149.1019}{38.2851}}
+\def\BookInkPositionxvi{\BookInkPlaceBox{calc-16-title}{22.5410}{88.4278}{476.9270}\BookInkShadowHit{22.3355}{89.4223}{120.3400}{44.9599}\BookInkShadowHit{55.3392}{144.7384}{444.7991}{44.0302}}
+\def\BookInkPositionxvii{\BookInkPlaceBox{calc-17-title}{60.7197}{71.6400}{410.2555}\BookInkShadowHit{60.3032}{72.0290}{102.6081}{38.6697}\BookInkShadowHit{91.4668}{119.7606}{380.3195}{38.2753}\BookInkShadowHit{101.7232}{168.6757}{166.1188}{37.4863}}
+\def\BookInkPositionxviii{\BookInkPlaceBox{calc-18-title}{58.3982}{71.6400}{434.0946}\BookInkShadowHit{20.0410}{69.6400}{141.3398}{44.1880}\BookInkShadowHit{75.8500}{120.7244}{455.0000}{41.8266}}
+
+\renewcommand{\qianghuaChapterTitle}[2]{%
+  \sbox{\qianghua@chaptertitlebox}{\qianghua@chapterfont #2}%
+  \setlength{\qianghua@chapterwidth}{\wd\qianghua@chaptertitlebox}%
+  \ifdim\qianghua@chapterwidth>155mm\setlength{\qianghua@chapterwidth}{155mm}\fi
+  \setlength{\qianghua@chapterleft}{\dimexpr103mm-.5\qianghua@chapterwidth\relax}%
+  \sbox{\qianghua@chaptertitlebox}{%
+    \parbox{\qianghua@chapterwidth}{\centering\qianghua@chapterfont #2\par}}%
+  \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+    \SeriesNumberedChapterCloudsAt{gaoshu}{\value{chapter}}%
+      {([xshift=\dimexpr\qianghua@chapterleft-2.3mm\relax,yshift=-48mm]current page.north west)}%
+      {([xshift=\dimexpr\qianghua@chapterleft+\BookOpeningCloudOffset\relax,yshift=-36.4mm]current page.north west)}%
+      {32.5mm}{17.9mm}{29.5mm}{19.5mm}%
+    \node[anchor=west,inner sep=0,text=bookblack,opacity=0,text opacity=0,
+      font=\fontsize{37bp}{40bp}\selectfont\zhangyuBrush]
+      at ([xshift=\dimexpr\qianghua@chapterleft+\BookOpeningNumberOffset\relax,yshift=-32.5mm]current page.north west) {\BookInkSuppressed{#1}};
+    \node[anchor=north,inner sep=0,text=bookblack,opacity=0,text opacity=0]
+      at ([xshift=103mm,yshift=-44mm]current page.north west) {\BookInkSuppressed{\usebox{\qianghua@chaptertitlebox}}};
+  \end{tikzpicture}%
+  \BookInkPutChapter{\arabic{chapter}}%
+  \setlength{\qianghua@chapterreserve}{47mm}%
+  \addtolength{\qianghua@chapterreserve}{\ht\qianghua@chaptertitlebox}%
+  \addtolength{\qianghua@chapterreserve}{\dp\qianghua@chaptertitlebox}%
+  \ifdim\qianghua@chapterreserve<61mm\setlength{\qianghua@chapterreserve}{61mm}\fi
+  \qianghua@reserveTitleTo{\qianghua@chapterreserve+\BookOpeningExtraSpace}}
+\makeatother

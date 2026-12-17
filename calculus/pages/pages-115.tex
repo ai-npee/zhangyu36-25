@@ -1,0 +1,45 @@
+% Source page: pages-115 (printed)
+\BookMapSection[切线、法线与截距][geom-map-1][\hypertarget{geom-body-1}{}\label{geom-label-1}]{切线、法线与截距}{}
+\BookGeomTangentIntro
+\begin{bookquestions}
+\item \textbf{切线方程：}\BookGeomTangentEquation。
+\item \textbf{法线方程：}\BookGeomNormalEquation。
+\item \textbf{切线方程在 $x$ 轴上的截距为}\BookGeomTangentX；
+
+\textbf{切线方程在 $y$ 轴上的截距为}\BookGeomTangentY；
+
+\textbf{法线方程在 $x$ 轴上的截距为}\BookGeomNormalX；
+
+\textbf{法线方程在 $y$ 轴上的截距为}\BookGeomNormalY。
+\end{bookquestions}
+
+\begin{bookexample}[example-5-1]曲线
+$\displaystyle\begin{cases}
+ x=\displaystyle\int_0^{1-t}e^{-u^2}\,\mathrm du,\\
+ y=t^2\ln(2-t^2)
+\end{cases}$ 在点 $(0,0)$ 处的切线方程为\bookblank[5em]。
+
+\bookrole{解}应填 $2x-y=0$。
+
+点 $(0,0)$ 对应于 $t=1$。因为
+\[
+\begin{aligned}
+\left.\frac{\mathrm dy}{\mathrm dt}\right|_{t=1}
+&=\left.\left[2t\ln(2-t^2)+t^2\cdot\frac{-2t}{2-t^2}\right]\right|_{t=1}=-2,\\
+\left.\frac{\mathrm dx}{\mathrm dt}\right|_{t=1}
+&=\left.-e^{-(1-t)^2}\right|_{t=1}=-1,
+\end{aligned}
+\]
+所以切线斜率为
+\[
+k=\left.\frac{\mathrm dy}{\mathrm dx}\right|_{t=1}
+=\left.\frac{\dfrac{\mathrm dy}{\mathrm dt}}{\dfrac{\mathrm dx}{\mathrm dt}}\right|_{t=1}=2,
+\]
+故所求的切线方程为 $y=2x$，即 $2x-y=0$。
+\end{bookexample}
+
+\begin{bookexample}[example-5-2]已知曲线 $(2-x^{n^2})y=1$ 在点 $(1,1)$ 处的切线与 $x$ 轴的交点为 $(x_n,0)$，$n=2,3,\ldots$，则 $\displaystyle\lim_{n\to\infty}(x_n)^{\frac{n^2}{2}}=\bookblank[5em]$。
+
+\bookrole{解}应填 $\dfrac1{\sqrt e}$。
+
+由题可得 $y=\dfrac1{2-x^{n^2}}$，$y'=\dfrac{n^2x^{n^2-1}}{(2-x^{n^2})^2}$，$y'(1)=n^2$，故在点 $(1,1)$ 处的切线方程为 $y-1=n^2(x-1)$，令 $y=0$，有 $x_n=1-\dfrac1{n^2}$，于是

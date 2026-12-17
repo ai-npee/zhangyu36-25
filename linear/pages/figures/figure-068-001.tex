@@ -1,0 +1,15 @@
+\LArow[3]{\textbf{证}\enspace\begin{tikzpicture}[baseline=(a.base),inner sep=0pt,outer sep=0pt]
+\node(a){$\LAm\LAE\LAO\LAO{\LAA\LAB}$};
+\node[anchor=base west] (b) at ([xshift=28bp]a.base east){$\to\LAm\LAE\LAO\LAA{\LAA\LAB}$};
+\node[anchor=base west] (c) at (b.base east){$\to\LAm\LAE{-\LAB}\LAA\LAO$};
+\node[anchor=base west] (d) at (c.base east){$\to\LAm{-\LAB}\LAE\LAO\LAA$};
+\node[anchor=base west] (e) at (d.base east){$\to\LAm\LAB\LAE\LAO\LAA$，};
+\LASolvFold{a}{8}{-8}{\raisebox{14bp}[13bp][0bp]{$\LAA$倍加至}}
+\draw[latip]([xshift=16bp]b.south west)to[bend right=26] node[lanote,below]{（$-\LAB$）倍加至}([xshift=-9bp]b.south east);
+\draw[LAcyan,line width=.32bp] ([xshift=-15bp]c.center) ellipse[x radius=6.2bp,y radius=17bp]
+ ([xshift=5bp]c.center) ellipse[x radius=7.3bp,y radius=17bp];
+\draw[LAcyan,line width=.33bp,{Straight Barb[length=3bp]}-{Straight Barb[length=3bp]}]
+ ([xshift=-15bp,yshift=17bp]c.center) to[bend left=20] ([xshift=5bp,yshift=17bp]c.center);
+\node[lanote](tip) at ([xshift=-2bp,yshift=13bp]d.north){$\times(-\LAE)$};
+\draw[latip](tip.south)--([xshift=-2bp,yshift=1bp]d.north);
+\end{tikzpicture}}

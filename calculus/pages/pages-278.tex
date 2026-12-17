@@ -1,0 +1,62 @@
+% Print 278 / source physical 295. Continuation of Example 11.20.
+\bookproseparagraph 由题可知，$-f'(x)$ 单调递减．又由 $I_1$ 的结论可知，$I_2<0$，故选(D)。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknumberedheadings}
+\setcounter{booknumberedheading}{2}
+\booknumberedheading{实现等式两边 $f(x)$ 的阶数升降。}
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-11-21]
+设 $f(x)=\displaystyle\lim_{t\to\infty}t^2\sin\frac xt\cdot\left[g\left(2x+\frac1t\right)-g(2x)\right]$，
+且 $g(x)$ 的一个原函数为 $\ln(x+1)$，求 $\displaystyle\int_0^1f(x)\,\mathrm dx$。
+\bookrole{解}由题设知，
+$f(x)=\displaystyle\lim_{t\to\infty}\frac{\sin\frac xt}{\frac xt}\cdot x\cdot
+ \frac{g\left(2x+\frac1t\right)-g(2x)}{\frac1t}$，由于
+\[
+ \lim_{t\to\infty}\frac{\sin\frac xt}{\frac xt}=1,\quad
+ \lim_{t\to\infty}\frac{g\left(2x+\frac1t\right)-g(2x)}{\frac1t}=g'(2x),
+\]
+故 $f(x)=xg'(2x)$，则
+\[
+\begin{aligned}
+ \int_0^1 f(x)\,\mathrm dx
+ &=\int_0^1 xg'(2x)\,\mathrm dx
+   \booklongequal{\text{令 }2x=t}\int_0^2\frac t2g'(t)\cdot\frac12\,\mathrm dt
+   =\frac14\int_0^2 x\,\mathrm d[g(x)]\\
+ &=\frac14\left[\left.xg(x)\right|_0^2-\int_0^2g(x)\,\mathrm dx\right]
+  =\left.\frac14\left[x\cdot\frac1{1+x}-\ln(x+1)\right]\right|_0^2\\
+ &=\frac14\left(\frac23-\ln3\right)=\frac16-\frac14\ln3.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{booknote}
+仔细观察解题过程便可发现，已知的是 $\displaystyle\int g(x)\,\mathrm dx$，而起点是 $g'(x)$，
+要用分部积分法，将 $g'(x)$ 变为 $g(x)$，再变为 $\displaystyle\int g(x)\,\mathrm dx$，这叫“降阶”。
+\end{booknote}
+
+\begin{bookexample}[example-11-22]
+已知 $f(\pi)=1$，且 $\displaystyle\int_0^\pi[f(x)+f''(x)]\sin x\,\mathrm dx=3$，求 $f(0)$。
+\bookrole{解}因
+\[
+ \int_0^\pi[f(x)+f''(x)]\sin x\,\mathrm dx
+  =\int_0^\pi f(x)\sin x\,\mathrm dx+\int_0^\pi f''(x)\sin x\,\mathrm dx,
+\]
+而
+\[
+\begin{aligned}
+ \int_0^\pi f''(x)\sin x\,\mathrm dx
+ &=\int_0^\pi\sin x\,\mathrm d[f'(x)]
+ =\left.f'(x)\sin x\right|_0^\pi-\int_0^\pi f'(x)\cos x\,\mathrm dx\\
+ &=0-\int_0^\pi\cos x\,\mathrm d[f(x)]
+  =-\left.f(x)\cos x\right|_0^\pi-\int_0^\pi f(x)\sin x\,\mathrm dx,
+\end{aligned}
+\]
+故
+\[
+ \int_0^\pi[f(x)+f''(x)]\sin x\,\mathrm dx
+ =-\left.f(x)\cos x\right|_0^\pi=f(\pi)+f(0)=3.
+\]
+% Example 11.22 finishes with one sentence on print 279.

@@ -1,0 +1,35 @@
+% pages-071. The first note still belongs to the example opened on 070.
+\begin{booknote}
+若$r(\LAA_{m\times n})=m$，$m<n$，则存在可逆矩阵$\LAma Q_{n\times n}$，使得$\LAA=[\LAE_m,\,\LAO]\LAma Q$．
+\end{booknote}
+\end{bookexample}
+\input{pages/figures/ranktail.tex}
+\Needspace{6\baselineskip}% keep the choice block with the answer
+\begin{bookexample}[ex_rank_leftinv]
+设$\LAA$为$m\times n$矩阵，则“存在$n\times m$矩阵$\LAB$，使得$\LAB\LAA=\LAE_n$”是“$r(\LAA)=n$”的\bookchoiceblank{}．
+\bookchoices[mode=two,label=paren]{充要条件}{充分非必要条件}{必要非充分条件}{既非充分也非必要条件}
+\begin{booksolution}
+应选（A）．
+
+若$\LAB\LAA=\LAE$，则$r(\LAA)\geqslant r(\LAB\LAA)=n$．又$r(\LAA)\leqslant n$，于是$r(\LAA)=n$．
+\LArow[11]{\hspace*{2em}若$r(\LAA)=n$，则$\LAA$列满秩，必存在可逆矩阵$\LARm_{m\times m}$，$\LAQm_{n\times n}$，使得$\LAA=\LARm^{-1}\LArankEcol n\LAQm^{-1}$．令$\LAB=\LAQm\LArankErow n\LARm$，}
+\LArow[11]{则$\LAB\LAA=\LAQm\LArankErow n\LARm\LARm^{-1}\LArankEcol n\LAQm^{-1}=\LAE_n$．故选（A）．}
+\end{booksolution}
+\begin{booknote}
+同理可证，$r(\LAA)=m\Leftrightarrow$存在矩阵$\LAB_{n\times m}$，使得$\LAA\LAB=\LAE_m$．
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[ex_rank_double]
+设$\LAA$，$\LAB$分别为$3\times2$和$2\times3$实矩阵，若$\LAA\LAB=\LAcol{8&0&-4\\[3bp]-\dfrac32&9&-6\\[3bp]-2&0&1}$，则$\LAB\LAA=$\bookblank[4em]．
+\begin{booksolution}
+应填$\LArankNine$．
+\LAfig{071-001}
+\LArow[3]{于是由\LAfutureEx{ex_rank_leftinv}{5}知，存在$\LAC_{2\times3}$，$\LAD_{3\times2}$，使得$\LAC\LAA=\LAE_2=\LAB\LAD$．又经计算$(\LAA\LAB)^2=9\LAA\LAB$，故}
+\LAeq[10]{(\LAB\LAA)=(\LAC\LAA)(\LAB\LAA)(\LAB\LAD)=\LAC(\LAA\LAB)^2\LAD=9\LAC(\LAA\LAB)\LAD=9(\LAC\LAA)(\LAB\LAD)=9\LAE_2=\LArankNine.}
+\end{booksolution}
+\begin{booknote}
+\setcounter{laSmall}{0}
+\LAparen{rank_double_direct}由$\LAA\LAB\LAA\LAB=9\LAA\LAB$，$\LAA$列满秩，有$\LAB\LAA\LAB=9\LAB$．又$\LAB$行满秩，故有$\LAB\LAA=9\LAE_2=\LArankNine$．
+\LArow[11]{\LAparen{rank_double_block}若按\LAfutureEx{ex_rank_leftinv}{5}可有$\LAA=\LAP\LArankEcol2$，$\LAB=\LArankErow2\LAQm$，则$\LAB\LAA=\LArankErow2\LAQm\LAP\LArankEcol2$．}
+\LArow[11]{又经计算$(\LAA\LAB)^2=9\LAA\LAB$，即\newline $\LAP\LArankEcol2\LArankErow2\LAQm\LAP\LArankEcol2\LArankErow2\LAQm=9\LAP\LArankEcol2\LArankErow2\LAQm$，也即$\LArankEcol2\LAB\LAA\LArankErow2=$}
+\LArow[11]{$9\LArankEcol2\LArankErow2$，于是$\LAm{\LAB\LAA}\LAO\LAO\LAO=\LAm{9\LAE_2}\LAO\LAO\LAO$，$\LAB\LAA=9\LAE_2=\LArankNine$．}

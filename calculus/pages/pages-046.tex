@@ -1,0 +1,75 @@
+% Source page: pages-046
+\bookneedspace{225mm}
+\begin{samepage}
+\bookpartheading[研究函数极限]{研究 $\displaystyle\lim_{x\to\bullet}f(x)$}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod[14mm]{三向解题法}
+
+% One registered tree; the 1.1 detail repeats without a duplicate destination.
+\bookmapdeclare{limit_root}{}{bookmaproot}{30mm}{研究 $\displaystyle\lim_{x\to\bullet}f(x)$}{盯住目标}{none}
+\bookmapdeclare{limit_type}{limit_root}{bookmapprimary}{32mm}{1. 判定类型，做好计算}{}{section}
+\bookmapdeclare{limit_continuity}{limit_root}{bookmapprimary}{32mm}{2. 判定连续与间断}{}{section}
+\bookmapdeclare{limit_micro}{limit_root}{bookmapprimary}{35mm}{3. \ChapterOneMicroTitle}{}{section}
+\bookmapbodyoverride{limit_type}{判定类型，做好计算}{}
+\bookmapbodyoverride{limit_continuity}{判定连续与间断}{}
+\bookmapbodyoverride{limit_micro}{\ChapterOneMicroTitle}{}
+
+
+\bookmapdeclare{limit_11}{limit_type}{bookmapleaf}{17mm}{1.1 未定式整体判定}{}{subsection}
+\bookmapdeclare{limit_12}{limit_type}{bookmapleaf}{17mm}{1.2 不仅要会做未定式整体判定，也要会做未定式局部判定}{}{subsection}
+\bookmapdeclare{limit_13}{limit_type}{bookmapleaf}{17mm}{1.3 常用的无穷小量阶的比较}{}{subsection}
+\bookmapdeclare{limit_14}{limit_type}{bookmapleaf}{17mm}{1.4 无穷小记号的运算}{}{subsection}
+\bookmapdeclare{limit_15}{limit_type}{bookmapleaf}{17mm}{1.5 常用的无穷大量阶的比较}{}{subsection}
+\bookmapdeclare{limit_16}{limit_type}{bookmapleaf}{17mm}{1.6 涉及 $\infty$ 的计算问题}{}{subsection}
+\bookmapbodyoverride{limit_11}{未定式整体判定}{}
+\bookmapbodyoverride{limit_12}{不仅要会做未定式整体判定，也要会做未定式局部判定}{}
+\bookmapbodyoverride{limit_13}{常用的无穷小量阶的比较}{}
+\bookmapbodyoverride{limit_14}{无穷小记号的运算}{}
+\bookmapbodyoverride{limit_15}{常用的无穷大量阶的比较}{}
+\bookmapbodyoverride{limit_16}{涉及 \texorpdfstring{$\infty$}{∞} 的计算问题}{}
+
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{176}
+  \node[guidehead,guidefilled,minimum width=42mm,minimum height=15mm] (goal) at (85,0)
+    {\BookResearchCounterpart{c01-study-limit}{\bookmapguidedtext{limit_root}}};
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,guidefilled,minimum width=50mm] (type) at (33,25)
+    {\bookmapguidedtext{limit_type}};
+  \node[guideprimary,guidefilled,minimum width=41mm] (cont) at (85,25)
+    {\bookmapguidedtext{limit_continuity}};
+  \node[guideprimary,guidefilled,text width=42mm,minimum height=16mm] (micro) at (132,25)
+    {\bookmapguidedtext{limit_micro}};
+  \draw[guideedge] (goal.south)--(85,20) (33,20)--(132,20);
+  \foreach \child in {type,cont,micro}
+    \draw[guideedge] (\child.north)--(\child.north |- 85,20);
+  \node[guideleaf,text width=25mm,minimum height=13mm] (leafone) at (20.5,53)
+    {\bookmapguidedtext{limit_11}};
+  \node[guideleaf,text width=52mm,minimum height=13mm] (leaftwo) at (36,69)
+    {\bookmapguidedtext{limit_12}};
+  \node[guideleaf,minimum width=51mm] (leafthree) at (64,53)
+    {\bookmapguidedtext{limit_13}};
+  \node[guideleaf,minimum width=39mm] (leaffour) at (92,74)
+    {\bookmapguidedtext{limit_14}};
+  \node[guideleaf,text width=36mm,minimum height=13mm] (leaffive) at (114,53)
+    {\bookmapguidedtext{limit_15}};
+  \node[guideleaf,text width=25mm,minimum height=13mm] (leafsix) at (140,74)
+    {\bookmapguidedtext{limit_16}};
+  \draw[guideedge] ([xshift=3mm]type.south)--(36,48) (16.5,48)--(140,48)
+    (16.5,48)--([xshift=-4mm]leafone.north);
+  \foreach \child in {leaftwo,leafthree,leaffour,leaffive,leafsix}
+    \draw[guideedge] (\child.north)--(\child.north |- 85,48);
+  \node[guideleaf,minimum width=38mm] (lessonhead) at (85,90)
+    {\bookmapguidedtext{limit_11}};
+  \begingroup\thinmuskip=2mu\medmuskip=2.5mu\thickmuskip=2.5mu\relax
+  \node[guidepanel,minimum height=24mm] (overall) at (85,103)
+    {\parbox{116mm}{\raggedright\ChapterOneLimitOverview}};
+  \node[guidepanel,densely dashed,minimum height=40mm,below=4mm of overall] (rule)
+    {\parbox{105mm}{\raggedright
+       \bookmapcircled{1}\ChapterOnePowerRule。\\[2.8mm]
+       \bookmapcircled{2}学会变形。如：$\displaystyle\ChapterOnePowerFirst$。\\[2.8mm]
+       再如：$\displaystyle\ChapterOnePowerNext$}};
+  \endgroup
+  \draw[guideedge] (lessonhead.south)--(overall.north) (overall.south)--(rule.north);
+\end{bookguidedmap}
+\end{booktext}
+\end{samepage}

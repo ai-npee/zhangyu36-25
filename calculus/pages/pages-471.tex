@@ -1,0 +1,37 @@
+% 原印471（供源物理488），泰勒章段与空间曲线切线原生矢图。
+\MultiPrepSection{taylor}{\MultiPrepTaylorTitle}
+设 $f(x,y)$ 二阶偏导数连续，记 $X_0(x_0,y_0)$，$\Delta X=(\Delta x,\Delta y)=(x-x_0,y-y_0)$，则 $f(x,y)$ 的二阶泰勒多项式为
+\[
+\MultiPrepRowTaylor+\frac1{2!}(\Delta x,\Delta y)\MultiPrepHessian\MultiPrepDeltaCol.
+\]
+
+\begin{bookexample}[example-17-9]
+二元函数 $f(x,y)=x^y$ 在点 $(\mathrm e,0)$ 处的二阶泰勒多项式为\bookblank[4.8em]。
+\bookrole{解}应填 $1+y+\dfrac12\left[\dfrac2{\mathrm e}(x-\mathrm e)y+y^2\right]$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题知 $f(\mathrm e,0)=1$，$f'_x(x,y)=yx^{y-1}$，$f'_x(\mathrm e,0)=0$，$f'_y(x,y)=x^y\ln x$，$f'_y(\mathrm e,0)=1$，
+\[
+\begin{aligned}
+ f''_{xx}(x,y)&=y(y-1)x^{y-2},& f''_{xx}(\mathrm e,0)&=0,\\
+ f''_{xy}(x,y)&=x^{y-1}+yx^{y-1}\ln x,& f''_{xy}(\mathrm e,0)&=\mathrm e^{-1},\\
+ f''_{yy}(x,y)&=x^y(\ln x)^2,& f''_{yy}(\mathrm e,0)&=1.
+\end{aligned}
+\]
+\bookproseparagraph 因此 $f(x,y)$ 在点 $(\mathrm e,0)$ 处展开的二阶泰勒多项式为
+\[
+\begin{aligned}
+ &f(\mathrm e,0)+(x-\mathrm e)f'_x(\mathrm e,0)+(y-0)f'_y(\mathrm e,0)\\
+ &\quad+\frac1{2!}\left[(x-\mathrm e)^2f''_{xx}(\mathrm e,0)+2(x-\mathrm e)(y-0)f''_{xy}(\mathrm e,0)+(y-0)^2f''_{yy}(\mathrm e,0)\right]\\
+ &=1+y+\frac12\left[\frac2{\mathrm e}(x-\mathrm e)y+y^2\right].
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\MultiPrepSection{curve}{\MultiPrepCurveTitle}
+\MultiPrepSubsection{curve-def}{定义}
+\MultiPrepToFigure{curve-tangent}{如图所示}，设 $L$ 是一条空间曲线，$M_0$ 是曲线 $L$ 上的一个定点，$M$ 是曲线 $L$ 上的一个动点，称
+$\displaystyle\lim_{M\to M_0}\dfrac{\overrightarrow{M_0M}}{\|\overrightarrow{M_0M}\|}=\MultiPrepV{\tau}$
+为曲线 $L$ 在点 $M_0$ 处的单位切向量。过点 $M_0$ 且与该点的切向量平行的直线称为曲线在 $M_0$ 处的切线，过点 $M_0$ 且与该点的切线垂直的平面称为曲线在 $M_0$ 处的法平面。
+\MultiPrepTangentDrawing
+

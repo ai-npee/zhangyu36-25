@@ -1,0 +1,778 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{qianghua36}[2026/12/10 Strengthened 36 lectures theme]
+\RequirePackage{zhangyu}
+\RequirePackage{fancyhdr}
+\RequirePackage{forest}
+\RequirePackage{pifont}
+% One typography palette for corresponding nodes in every map renderer.
+\newcommand{\BookMapRootFont}{\fontsize{13.8bp}{17bp}\selectfont\zhangyuSong}
+\newcommand{\BookMapTopicFont}{\fontsize{13bp}{16bp}\selectfont\zhangyuSong}
+\newcommand{\BookMapSubtopicFont}{\fontsize{11.5bp}{14.5bp}\selectfont\zhangyuSong}
+% Generic, content-first mind maps. Forest computes tree geometry; sources
+% provide semantic parent-child structure and optional cross-links only.
+\forestset{
+  bookmindmap/.style={
+    for tree={
+      grow=south,
+      parent anchor=south,
+      child anchor=north,
+      anchor=north,
+      edge={draw=bookmapborder,line width=.46bp},
+      edge path={\noexpand\path[\forestoption{edge}]
+        (!u.parent anchor) -- +(0,-4.6mm) -| (.child anchor)
+        \forestoption{edge label};},
+      l sep=10.5mm,
+      s sep=1.6mm,
+      align=center,
+      bookbluebox,
+      text=bookblack,
+      font=\BookMapTopicFont,
+    },
+    bookmaproot/.style={minimum height=19mm,font=\BookMapRootFont},
+    bookmapprimary/.style={minimum height=17mm,font=\BookMapTopicFont},
+    bookmapbranch/.style={minimum height=16mm},
+    bookmapleaf/.style={minimum height=14mm,font=\BookMapSubtopicFont},
+  },
+  bookmapspaced/.style={for tree={s sep=4.5mm,l sep=8mm}},
+  bookmapcompact/.style={
+    for tree={font=\BookMapTopicFont,s sep=1.3mm,l sep=6mm},
+    bookmaproot/.style={minimum height=17mm,font=\BookMapRootFont},
+    bookmapprimary/.style={minimum height=14mm,font=\BookMapTopicFont},
+    bookmapleaf/.style={minimum height=11mm,font=\BookMapSubtopicFont},
+  },
+  bookmapoffset/.style n args={2}{before computing xy={s+=#1,l+=#2}},
+  bookmapbranchlabel/.style n args={2}{
+    before drawing tree={tikz+={%
+      \node[anchor=north west,inner sep=1pt,text=bookblue,font=\small\zhangyuSong]
+        at (#1.south) {#2};}}
+  },
+  bookmaplink/.style n args={2}{
+    before drawing tree={tikz+={%
+      \pgfextractx{\bookmapxsource}{\pgfpointanchor{#1}{center}}%
+      \pgfextractx{\bookmapxtarget}{\pgfpointanchor{#2}{center}}%
+      \ifdim\bookmapxsource<\bookmapxtarget
+        \draw[bookblue,-{Latex},line width=.5pt] (#1.east) -- (#2.west);%
+      \else
+        \draw[bookblue,-{Latex},line width=.5pt] (#1.west) -- (#2.east);%
+      \fi}}
+  },
+  bookmapflowlink/.style n args={2}{
+    before drawing tree={tikz+={%
+      \pgfextractx{\bookmapxsource}{\pgfpointanchor{#1}{center}}%
+      \pgfextractx{\bookmapxtarget}{\pgfpointanchor{#2}{center}}%
+      \ifdim\bookmapxsource<\bookmapxtarget
+        \draw[bookblue,-{Latex[length=1.5mm]},line width=.5pt]
+          ([yshift=4mm]#1.east)--([yshift=4mm]#2.west);%
+      \else
+        \draw[bookblue,-{Latex[length=1.5mm]},line width=.5pt]
+          ([yshift=4mm]#1.west)--([yshift=4mm]#2.east);%
+      \fi}}
+  }
+}
+\newdimen\bookmapxsource
+\newdimen\bookmapxtarget
+\newsavebox{\qianghua@maptext}
+\newcommand{\bookmapnode}[3][30mm]{\qianghua@mapnode{#1}{#2}{#3}{0pt}}
+\newcommand{\qianghua@mapnode}[4]{%
+  \begingroup
+  \sbox{\qianghua@maptext}{%
+  \parbox[t]{#1}{\centering #2\par
+      \if\relax\detokenize{#3}\relax\else
+        \vspace{.35ex}{\color{bookblue}#3\par}%
+      \fi}}%
+  \dimen@=\dimexpr#4-4.2mm-\ht\qianghua@maptext\relax
+  \ifdim\dimen@<\dp\qianghua@maptext\dimen@=\dp\qianghua@maptext\fi
+  \raisebox{0pt}[\ht\qianghua@maptext][\dimen@]{\usebox{\qianghua@maptext}}%
+  \endgroup}
+\newcommand{\bookmindmapstart}{\par\addvspace{.4em}\noindent\hbox to \linewidth\bgroup\hss}
+\newcommand{\bookmindmapend}{\hss\egroup\par\addvspace{.4em}}
+\newsavebox{\bookmapbox}
+\newlength{\qianghua@maplimit}
+\newcommand{\bookmindmap}[2][]{%
+  \sbox{\bookmapbox}{\begin{forest}bookmindmap,#1 #2\end{forest}}%
+  \setlength{\qianghua@maplimit}{\linewidth}
+  \ifdim\linewidth=\textwidth\addtolength{\qianghua@maplimit}{10mm}\fi
+  \ifdim\wd\bookmapbox>\qianghua@maplimit
+    \PackageWarning{qianghua36}{Mind map exceeds the available width}%
+  \fi
+  \bookmindmapstart\usebox{\bookmapbox}\bookmindmapend}
+
+% Legacy first-lecture convenience command. New pages use keyed topics.
+\newcommand{\bookconceptmap}{%
+  \bookmindmap{%
+    [{\bookmapnode[42mm]{研究 $\lim f(x)$}{($O$，盯住目标)}},bookmaproot
+      [{\bookmapnode[38mm]{判定类型}{($O_1$，盯住目标)}},bookmapprimary]
+      [{\bookmapnode[38mm]{判定连续与间断}{($O_2$，盯住目标)}},bookmapprimary]
+      [{\bookmapnode[46mm]{研究函数微观性态}{($O_3$，盯住目标)}},bookmapprimary]
+    ]}}
+
+% Alternating branches share one horizontal spine; useful for wide overviews.
+% The optional root style can reflect the node's semantic level, independent
+% of whether this particular subtree happens to start a new picture.
+\NewDocumentCommand{\bookmapalternating}{O{root} m m m}{%
+  \begingroup
+  \let\bookmapheadfont\BookMapRootFont
+  \let\bookmapchildfont\BookMapTopicFont
+  \IfStrEq{#1}{topic}{\let\bookmapheadfont\BookMapTopicFont
+    \let\bookmapchildfont\BookMapSubtopicFont}{}%
+  \par\addvspace{.5em}\noindent\hbox to \linewidth{\hss%
+  \begin{tikzpicture}[
+    branch/.style={draw=bookmapborder,fill=white,rounded corners=1.5mm,
+      densely dashed,line width=.4pt,inner sep=1pt,align=flush center,
+      font=\bookmapchildfont}]
+    % Consecutive branches alternate vertically, so nodes on the same row
+    % can use more than one step without overlapping their neighbours.
+    \pgfmathsetlengthmacro{\bookmapstep}{(\linewidth-4mm)/(#3+.75)}
+    \pgfmathsetlengthmacro{\bookmapwidth}{1.75*\bookmapstep-2mm}
+    \node[bookbluebox,anchor=north,align=center,minimum height=9mm,
+      inner xsep=\dimexpr\bookblueboxinnerx+1mm\relax,inner ysep=\bookblueboxinnery,
+      font=\bookmapheadfont] (root) at (0,0) {#2};
+    \begin{scope}[shift={(root.south)}]
+    \draw[bookmapborder,line width=.45pt] (0,0)--(0,-3mm)
+      ({(1-(#3+1)/2)*\bookmapstep},-3mm)--({(#3-(#3+1)/2)*\bookmapstep},-3mm);
+    \foreach \bookindex/\bookcontent in {#4}{%
+      \ifodd\bookindex\def\bookmapy{-8mm}\else\def\bookmapy{-28mm}\fi
+      \node[branch,text width=\bookmapwidth,anchor=north] (branch\bookindex)
+        at ({(\bookindex-(#3+1)/2)*\bookmapstep},\bookmapy) {\bookcontent};
+      \draw[bookmapborder,line width=.45pt]
+        ({(\bookindex-(#3+1)/2)*\bookmapstep},-3mm)--(branch\bookindex.north);
+    }
+    \end{scope}
+  \end{tikzpicture}\hss}\par\addvspace{.5em}\endgroup}
+
+% A font glyph avoids nested TikZ pictures inside forest nodes.
+\newcommand{\bookmapcircled}[1]{%
+  \ifnum#1<11 \ding{\numexpr171+#1\relax}%
+  \else\textcircled{\scriptsize #1}\fi}
+
+% A continuation panel: title and descriptive child are joined by an edge.
+\newlength{\qianghua@detailtitlewidth}
+\newlength{\qianghua@detailbodywidth}
+\NewDocumentCommand{\bookmapdetail}{O{topic} m m}{%
+  % A detail panel is itself a forest/TikZ picture; keep case arrays native
+  % inside its nodes so nested pictures cannot swallow formula contents.
+  \begingroup\let\cases\BookCasesNative\let\endcases\BookEndCasesNative%
+  \let\bookmapdetailfont\BookMapTopicFont
+  \IfStrEq{#1}{root}{\let\bookmapdetailfont\BookMapRootFont}{}%
+  \IfStrEq{#1}{subtopic}{\let\bookmapdetailfont\BookMapSubtopicFont}{}%
+  \forestset{bookmapdetailheadline/.style={}}%
+  \IfStrEq{#1}{outline}{%
+    \let\bookmapdetailfont\BookMapSubtopicFont
+    \forestset{bookmapdetailheadline/.style={fill=white,draw=bookmapborder,
+      densely dashed,line width=.4pt}}}{}%
+  \setlength{\qianghua@detailbodywidth}{\dimexpr\linewidth-8mm\relax}%
+  \ifdim\linewidth=\textwidth
+    \setlength{\qianghua@detailbodywidth}{.90\linewidth}%
+  \fi
+  \settowidth{\qianghua@detailtitlewidth}{\bookmapdetailfont #2}%
+  \addtolength{\qianghua@detailtitlewidth}{2mm}%
+  \ifdim\qianghua@detailtitlewidth>\qianghua@detailbodywidth
+    \setlength{\qianghua@detailtitlewidth}{\qianghua@detailbodywidth}%
+  \fi
+  \bookmindmap[bookmapcompact,for tree={s sep=0mm,l sep=4mm}]{%
+    [{\bookmapnode[\qianghua@detailtitlewidth]{#2}{}},bookmapprimary,font=\bookmapdetailfont,minimum height=9mm,bookmapdetailheadline
+      [{\parbox{\qianghua@detailbodywidth}{\raggedright\fontsize{9.1bp}{13bp}\selectfont\zhangyuSong #3}},
+       bookmapleaf,fill=white,densely dashed,draw=bookmapborder]
+    ]}%
+  \endgroup}
+
+% Five equal branches in the alternating 3+2 arrangement used by overview maps.
+% Arguments are the heading followed by the five branch contents in reading order.
+\NewDocumentCommand{\bookmapfivealternating}{m m m m m m}{%
+  \begingroup\let\cases\BookCasesNative\let\endcases\BookEndCasesNative%
+  \par\addvspace{.6em}\noindent\hbox to \linewidth{\hss%
+  \begin{tikzpicture}[x=1mm,y=1mm,
+      bookfivebox/.style={draw=bookblue,fill=white,rounded corners=2mm,
+        densely dashed,line width=.4pt,inner sep=2pt,align=center,
+        text width=46mm,font=\fontsize{9bp}{11bp}\selectfont\zhangyuSong}]
+    \node[bookbluebox,anchor=north,align=center,text width=135mm,
+      font=\BookMapTopicFont] (head) at (0,0) {#1};
+    \node[bookfivebox,anchor=north] (a) at (-52,-17) {\mbox{#2}};
+    \node[bookfivebox,anchor=north] (c) at (0,-17) {\mbox{#4}};
+    \node[bookfivebox,anchor=north] (e) at (52,-17) {\mbox{#6}};
+    \node[bookfivebox,anchor=north] (b) at (-26,-51) {\mbox{#3}};
+    \node[bookfivebox,anchor=north] (d) at (26,-51) {\mbox{#5}};
+    \draw[bookblue,line width=.4pt] (head.south)--(0,-12) (-52,-12)--(52,-12)
+      (-52,-12)--(a.north) (0,-12)--(c.north) (52,-12)--(e.north)
+      (-26,-12)--(b.north) (26,-12)--(d.north);
+  \end{tikzpicture}\hss}\par\addvspace{.6em}\endgroup}
+
+% Shared semantic registry: one item definition feeds both map node and body
+% heading, so captions and O/P/D labels cannot silently drift apart.
+\ExplSyntaxOn
+\seq_new:N \g_bookmap_keys_seq
+\prop_new:N \g_bookmap_parent_prop
+\prop_new:N \g_bookmap_layout_prop
+\prop_new:N \g_bookmap_minheight_prop
+\prop_new:N \g_bookmap_live_prop
+\prop_new:N \g_bookmap_rendered_prop
+\prop_new:N \g_bookmap_headed_prop
+\seq_new:N \l_bookmap_ancestors_seq
+\bool_new:N \g_bookmap_restoring_bool
+\bool_gset_true:N \g_bookmap_restoring_bool
+\AddToHook{begindocument/end}{\bool_gset_false:N \g_bookmap_restoring_bool}
+\prop_new:N \g_bookmap_style_prop
+\prop_new:N \g_bookmap_width_prop
+\prop_new:N \g_bookmap_node_title_prop
+\prop_new:N \g_bookmap_node_tag_prop
+\prop_new:N \g_bookmap_body_title_prop
+\prop_new:N \g_bookmap_body_tag_prop
+\prop_new:N \g_bookmap_body_style_prop
+\tl_new:N \l_bookmap_tree_tl
+\tl_new:N \l_bookmap_parent_tl
+\tl_new:N \l_bookmap_style_tl
+\tl_new:N \l_bookmap_title_tl
+\tl_new:N \l_bookmap_tag_tl
+\msg_new:nnn { qianghua36 } { duplicate-key }
+  { Mind~map~key~'#1'~is~already~registered. }
+\msg_new:nnn { qianghua36 } { unknown-key }
+  { Mind~map~key~'#1'~has~not~been~registered. }
+\msg_new:nnn { qianghua36 } { invalid-body-style }
+  { Body~style~'#1'~must~be~section,~subsection,~section_below,~part,~or~none. }
+\msg_new:nnn { qianghua36 } { invalid-key }
+  { Map~key~'#1'~must~use~ASCII~letters,~digits,~or~underscores~(legacy~hyphens~also~accepted). }
+\msg_new:nnn { qianghua36 } { map-cycle }
+  { Mind~map~contains~a~parent~cycle~at~'#1'. }
+\msg_new:nnn { qianghua36 } { no-body }
+  { Node~'#1'~cannot~have~a~body~heading~with~style~none. }
+\msg_new:nnn { qianghua36 } { pending-map }
+  { No~topics~for~map~'#1'~yet.~Compile~again~after~the~body~is~processed. }
+\cs_new_protected:Npn \bookmap_store:nnnnnnn #1#2#3#4#5#6#7
+  {
+    \prop_if_in:NnF \g_bookmap_parent_prop {#1}
+      { \seq_gput_right:Nn \g_bookmap_keys_seq {#1} }
+    \prop_gput:Nnn \g_bookmap_parent_prop {#1} {#2}
+    \prop_gput:Nnn \g_bookmap_style_prop {#1} {#3}
+    \prop_gput:Nnn \g_bookmap_width_prop {#1} {#4}
+    \prop_gput:Nnn \g_bookmap_node_title_prop {#1} {#5}
+    \prop_gput:Nnn \g_bookmap_node_tag_prop {#1} {#6}
+    \prop_gput:Nnn \g_bookmap_body_title_prop {#1} {#5}
+    \prop_gput:Nnn \g_bookmap_body_tag_prop {#1} {#6}
+    \str_if_eq:nnTF {#7} {section-below}
+      {\prop_gput:Nnn \g_bookmap_body_style_prop {#1} {section_below}}
+      {\prop_gput:Nnn \g_bookmap_body_style_prop {#1} {#7}}
+  }
+\NewDocumentCommand{\bookmapdeclare}{m m m m m m m}
+  {
+    \regex_match:nnTF { \A [A-Za-z0-9_\-]+ \Z } {#1}
+      {
+        \prop_if_in:NnTF \g_bookmap_live_prop {#1}
+          { \msg_error:nnn { qianghua36 } { duplicate-key } {#1} }
+          {
+            \tl_if_blank:nF {#2}
+              { \prop_if_in:NnF \g_bookmap_parent_prop {#2}
+                { \msg_error:nnn { qianghua36 } { unknown-key } {#2} } }
+            \prop_gput:Nnn \g_bookmap_live_prop {#1} {1}
+            \bookmap_store:nnnnnnn {#1}{#2}{#3}{#4}{#5}{#6}{#7}
+          }
+      }
+      { \msg_error:nnn { qianghua36 } { invalid-key } {#1} }
+  }
+\NewDocumentCommand{\bookmaplayout}{m m}
+  { \prop_gput:Nnn \g_bookmap_layout_prop {#1} {#2} }
+\NewDocumentCommand{\bookmapminheight}{m m}
+  { \prop_gput:Nnn \g_bookmap_minheight_prop {#1} {#2} }
+% Aux records contain heading values only. Solution and body content stays in the TeX stream.
+\NewDocumentCommand{\bookmaprestoretopic}{m m m m m m m}
+  { \bool_if:NT \g_bookmap_restoring_bool
+      { \bookmap_store:nnnnnnn {#1}{#2}{#3}{#4}{#5}{#6}{#7} } }
+\NewDocumentCommand{\bookmaptopic}{o o m m m m m m m}
+  {
+    \bookmapdeclare {#3}{#4}{#5}{#6}{#7}{#8}{#9}
+    \if@filesw
+      \iow_now:Nx \@auxout
+        { \token_to_str:N \bookmaprestoretopic
+          \exp_not:n {{#3}{#4}{#5}{#6}{#7}{#8}{#9}} }
+    \fi
+    \IfValueT{#1}{\prop_gput:Nnn \g_bookmap_body_title_prop {#3} {#1}}
+    \IfValueT{#2}{\prop_gput:Nnn \g_bookmap_body_tag_prop {#3} {#2}}
+    \bookmapheading{#3}
+  }
+\NewDocumentCommand{\bookmapbodyoverride}{m m m}
+  {
+    \prop_if_in:NnTF \g_bookmap_parent_prop {#1}
+      {
+        \prop_gput:Nnn \g_bookmap_body_title_prop {#1} {#2}
+        \prop_gput:Nnn \g_bookmap_body_tag_prop {#1} {#3}
+      }
+      {\msg_error:nnn { qianghua36 } { unknown-key } {#1}}
+  }
+\tl_new:N \l_bookmap_layout_tl
+\cs_new_protected:Npn \bookmap_tree_append:n #1
+  {
+    \seq_if_in:NnTF \l_bookmap_ancestors_seq {#1}
+      { \msg_error:nnn { qianghua36 } { map-cycle } {#1} }
+      {
+        \seq_put_right:Nn \l_bookmap_ancestors_seq {#1}
+        \prop_get:NnN \g_bookmap_style_prop {#1} \l_bookmap_style_tl
+        \prop_get:NnNF \g_bookmap_layout_prop {#1} \l_bookmap_layout_tl
+          { \tl_clear:N \l_bookmap_layout_tl }
+        \tl_put_right:Nx \l_bookmap_tree_tl
+          { [ { \exp_not:N \bookmap_registered_node:nn {#1}
+                   { \prop_if_in:NnTF \g_bookmap_rendered_prop {#1} {0} {1} } },
+              \exp_not:V \l_bookmap_style_tl, name=bookmap-#1,
+              \exp_not:V \l_bookmap_layout_tl }
+        \prop_gput:Nnn \g_bookmap_rendered_prop {#1} {1}
+        \seq_map_inline:Nn \g_bookmap_keys_seq
+          {
+            \prop_get:NnN \g_bookmap_parent_prop {##1} \l_bookmap_parent_tl
+            \tl_if_eq:NnT \l_bookmap_parent_tl {#1}
+              { \bookmap_tree_append:n {##1} }
+          }
+        \tl_put_right:Nn \l_bookmap_tree_tl { ] }
+        \seq_pop_right:NN \l_bookmap_ancestors_seq \l_tmpa_tl
+      }
+  }
+\cs_new_protected:Npn \bookmap_node_contents:n #1
+  {
+    \prop_get:NnN \g_bookmap_node_tag_prop {#1} \l_bookmap_tag_tl
+    \exp_args:NnV \bookmap_node_tag:nn {#1} \l_bookmap_tag_tl
+  }
+\cs_new_protected:Npn \bookmap_node_tag:nn #1#2
+  {
+    \prop_get:NnNF \g_bookmap_minheight_prop {#1} \l_tmpa_tl
+      { \tl_set:Nn \l_tmpa_tl {0pt} }
+    \qianghua@mapnode{\prop_item:Nn \g_bookmap_width_prop {#1}}
+      {\prop_item:Nn \g_bookmap_node_title_prop {#1}}{#2}{\l_tmpa_tl}
+  }
+\cs_new_protected:Npn \bookmap_registered_node:nn #1#2
+  {
+    \str_if_eq:nnT {#2} {1} { \hypertarget{bookmap-node-#1}{}\label{bookmap_node_#1} }
+    \IfRefUndefinedExpandable{bookmap_body_#1}
+      { \bookmap_node_contents:n {#1} }
+      { \hyperlink{bookmap-target-#1}{\bookmap_node_contents:n {#1}} }
+  }
+% Print registered text without a second fixed-width box or a duplicate anchor.
+\NewDocumentCommand{\bookmapguidedtext}{m}
+  {
+    \prop_if_in:NnTF \g_bookmap_node_title_prop {#1}
+      {
+        \prop_if_in:NnF \g_bookmap_rendered_prop {#1}
+          {
+            \hypertarget{bookmap-node-#1}{}\label{bookmap_node_#1}
+            \prop_gput:Nnn \g_bookmap_rendered_prop {#1}{1}
+          }
+        \IfRefUndefinedExpandable{bookmap_body_#1}
+          {\prop_item:Nn \g_bookmap_node_title_prop {#1}}
+          {\hyperlink{bookmap-target-#1}{\prop_item:Nn \g_bookmap_node_title_prop {#1}}}
+      }
+      {\msg_error:nnn {qianghua36} {unknown-key} {#1}}
+  }
+\cs_new_protected:Npn \bookmap_render:nn #1#2 { \bookmindmap[#1]{#2} }
+\NewDocumentCommand{\bookmindmapauto}{O{} m}
+  {
+    \prop_if_in:NnTF \g_bookmap_parent_prop {#2}
+      {
+        \tl_clear:N \l_bookmap_tree_tl
+        \seq_clear:N \l_bookmap_ancestors_seq
+        \bool_set_false:N \l_tmpa_bool
+        \seq_map_inline:Nn \g_bookmap_keys_seq
+          {
+            \prop_get:NnN \g_bookmap_parent_prop {##1} \l_bookmap_parent_tl
+            \tl_if_eq:NnT \l_bookmap_parent_tl {#2} { \bool_set_true:N \l_tmpa_bool }
+          }
+        \bool_if:NF \l_tmpa_bool { \msg_warning:nnn { qianghua36 } { pending-map } {#2} }
+        \bookmap_tree_append:n {#2}
+        \exp_args:NnV \bookmap_render:nn {#1} \l_bookmap_tree_tl
+      }
+      {\msg_error:nnn { qianghua36 } { unknown-key } {#2}}
+  }
+\NewDocumentCommand{\bookmapcode}{m m m}{%
+  \ensuremath{\mathrm{#1}\if\relax\detokenize{#2}\relax\else\sb{#2}\fi}%
+  \if\relax\detokenize{#3}\relax\else(#3)\fi}
+\newcommand{\bookmapplus}{\allowbreak\ensuremath{+}}
+\newcommand{\bookmapannotation}[1]{（#1）}
+\newcommand{\bookheadingtag}[1]{{\color{bookblue}\zhangyuSong #1}}
+\newcommand{\booktagline}[1]{%
+  \par\noindent{\fontsize{15.5bp}{23bp}\selectfont\bookheadingtag{#1}\par}\nobreak\addvspace{.35em}}
+\cs_new_protected:Npn \bookmap_body_title:n #1
+  {
+    \prop_if_in:NnTF \g_bookmap_rendered_prop {#1}
+      {\hyperlink{bookmap-node-#1}{\tl_use:N \l_bookmap_title_tl}}
+      {\IfRefUndefinedExpandable{bookmap_node_#1}
+        {\tl_use:N \l_bookmap_title_tl}
+        {\hyperlink{bookmap-node-#1}{\tl_use:N \l_bookmap_title_tl}}}
+  }
+\cs_new_protected:Npn \bookmap_body_anchor:n #1
+  { \hypertarget{bookmap-target-#1}{}\label{bookmap_body_#1} }
+\cs_new_protected:Npn \bookmap_body_heading:Nnn #1#2#3
+  {
+    \prop_if_in:NnTF \g_bookmap_rendered_prop {#2}
+      { \bookmap_body_heading_at:Nnnn #1 {#2} {#3} {bookmap-node-#2} }
+      { \IfRefUndefinedExpandable{bookmap_node_#2}
+          { \bookmap_body_heading_at:Nnnn #1 {#2} {#3} {} }
+          { \bookmap_body_heading_at:Nnnn #1 {#2} {#3} {bookmap-node-#2} } }
+  }
+\cs_new_protected:Npn \bookmap_body_heading_at:Nnnn #1#2#3#4
+  { #1[\tl_use:N \l_bookmap_title_tl][#4][\bookmap_body_anchor:n {#2}]
+       {\tl_use:N \l_bookmap_title_tl}{#3} }
+\NewDocumentCommand{\bookmapheading}{m}
+  {
+    \prop_if_in:NnTF \g_bookmap_parent_prop {#1}
+      {
+        \prop_if_in:NnTF \g_bookmap_headed_prop {#1}
+          { \msg_error:nnn { qianghua36 } { duplicate-key } {#1} }
+          {
+            \prop_gput:Nnn \g_bookmap_headed_prop {#1} {1}
+            \prop_get:NnN \g_bookmap_body_style_prop {#1} \l_bookmap_style_tl
+            \prop_get:NnN \g_bookmap_body_title_prop {#1} \l_bookmap_title_tl
+            \prop_get:NnN \g_bookmap_body_tag_prop {#1} \l_bookmap_tag_tl
+            \str_case:VnF \l_bookmap_style_tl
+              {
+                {section}
+                  {\bookmap_body_heading:Nnn \BookMapSection {#1} {\tl_use:N \l_bookmap_tag_tl}}
+                {subsection}
+                  {\bookmap_body_heading:Nnn \BookMapSubsection {#1} {\tl_use:N \l_bookmap_tag_tl}}
+                {section_below}
+                  {\bookmap_body_heading:Nnn \BookMapSection {#1} {}
+                   \tl_if_blank:VF \l_bookmap_tag_tl {\booktagline{\tl_use:N \l_bookmap_tag_tl}}}
+                {none}{\msg_error:nnn { qianghua36 } { no-body } {#1}}
+                {part}
+                  {\bookpartheading{\bookmap_body_anchor:n {#1}\bookmap_body_title:n {#1}}}
+              }
+              {\msg_error:nnn { qianghua36 } { invalid-body-style } {\l_bookmap_style_tl}}
+          }
+      }
+      {\msg_error:nnn { qianghua36 } { unknown-key } {#1}}
+  }
+% Inline body heading for a registered topic when the source uses a
+% run-in label rather than a numbered section heading.
+\NewDocumentCommand{\bookmapinlineheading}{m m}
+  {
+    \prop_if_in:NnTF \g_bookmap_parent_prop {#1}
+      {
+        \prop_if_in:NnTF \g_bookmap_headed_prop {#1}
+          {\msg_error:nnn { qianghua36 } { duplicate-key } {#1}}
+          {
+            \prop_gput:Nnn \g_bookmap_headed_prop {#1} {1}
+            \bookmap_body_anchor:n {#1}
+            \IfRefUndefinedExpandable{bookmap_node_#1}
+              {#2}{\hyperlink{bookmap-node-#1}{#2}}
+          }
+      }
+      {\msg_error:nnn { qianghua36 } { unknown-key } {#1}}
+  }
+\ExplSyntaxOff
+% Numbered inline knowledge types, with the registered map link on the title.
+\newcommand{\booksmalltyperef}[1]{%
+  \hyperref[bookmap_body_#1]{（\ref*{bookmap_body_#1}）}}
+\newcounter{booksmalltype}
+\newcommand{\booksmalltypeheading}[2]{%
+  \refstepcounter{booksmalltype}%
+  \BookOutlineHeading{\numexpr3+\BookOutlinePartOffset\relax}{（\arabic{booksmalltype}）#2}%
+  \textbf{\bookmapinlineheading{#1}{（\arabic{booksmalltype}）#2}}}
+% Part-title numbering belongs to the project class; visual treatment lives here.
+% Independent source-matched ornaments; their facing is authored separately.
+\colorlet{qianghuaPartHeadingInk}{bookblue}
+\newlength{\bookpartornamentwidth}
+\newlength{\bookpartornamentheight}
+\newlength{\bookpartornamentgap}
+\newlength{\bookpartheadingfontsize}
+\newlength{\bookpartheadingbaselineskip}
+\setlength{\bookpartornamentwidth}{5.35mm}
+\setlength{\bookpartornamentheight}{9.75mm}
+\setlength{\bookpartornamentgap}{1.55mm}
+\setlength{\bookpartheadingfontsize}{17.5bp}
+\setlength{\bookpartheadingbaselineskip}{22bp}
+\newcommand{\BookSetPartOrnaments}[4]{%
+  \setlength{\bookpartornamentwidth}{#1}%
+  \setlength{\bookpartornamentheight}{#2}%
+  \setlength{\bookpartornamentgap}{#3}%
+  \setlength{\bookpartheadingfontsize}{#4}}
+\newcommand{\bookpartornamentleft}{%
+  \includegraphics[width=\bookpartornamentwidth,height=\bookpartornamentheight]
+    {\QianghuaAssetPath bookpart-ornament-left.pdf}}
+\newcommand{\bookpartornamentright}{%
+  \includegraphics[width=\bookpartornamentwidth,height=\bookpartornamentheight]
+    {\QianghuaAssetPath bookpart-ornament-right.pdf}}
+\newsavebox{\qianghua@parttext}
+\NewDocumentCommand{\bookpartheading}{o m}{%
+  \par\addvspace{.35em}\refstepcounter{bookpart}%\setcounter{section}{0}\setcounter{subsection}{0}%
+  \global\BookOutlinePartOffset=1
+  \IfNoValueTF{#1}{\BookOutlineHeading{1}{第\chinese{bookpart}部分 #2}}%
+    {\BookOutlineHeading{1}{第\chinese{bookpart}部分 #1}}%
+  \sbox{\qianghua@parttext}{%
+    \color{qianghuaPartHeadingInk}\BookSectionHeadingFont\fontsize{\bookpartheadingfontsize}{\bookpartheadingbaselineskip}\selectfont
+    第\chinese{bookpart}部分\quad #2}%
+  \begin{center}
+    \ifdim\wd\qianghua@parttext>\dimexpr\linewidth-17mm\relax
+      {\color{qianghuaPartHeadingInk}\BookSectionHeadingFont\fontsize{\bookpartheadingfontsize}{\bookpartheadingbaselineskip}\selectfont
+       第\chinese{bookpart}部分\quad #2\par}%
+    \else
+      \raisebox{-.29\height}{\bookpartornamentleft}\hspace{\bookpartornamentgap}%
+      \usebox{\qianghua@parttext}%
+      \hspace{\bookpartornamentgap}\raisebox{-.29\height}{\bookpartornamentright}%
+    \fi
+  \end{center}\nobreak\addvspace{.55em}}
+
+\IfFileExists{assets/chapter-cloud-left.pdf}
+  {\newcommand{\QianghuaAssetPath}{assets/}}
+  {\IfFileExists{latex/assets/chapter-cloud-left.pdf}
+    {\newcommand{\QianghuaAssetPath}{latex/assets/}}
+    {\IfFileExists{../assets/chapter-cloud-left.pdf}
+      {\newcommand{\QianghuaAssetPath}{../assets/}}
+      {\newcommand{\QianghuaAssetPath}{../latex/assets/}}}}
+% Running matter is positioned against the trim, independent of the body grid.
+\definecolor{qianghuaHeadRule}{HTML}{33A2CB}
+\definecolor{qianghuaHeadInk}{HTML}{33A2CB}
+\definecolor{qianghuaFolioInk}{HTML}{151515}
+\newfontfamily\qianghuaFolioFont{Arial}
+\setCJKfamilyfont{zhrunning}[Path=C:/Windows/Fonts/,AutoFakeBold=1.35]{STXINGKA.TTF}
+\NewMarkClass{textbook-lecture}
+\NewMarkClass{textbook-title}
+\newcommand{\qianghuaSetRunningTitle}[2]{%
+  \InsertMark{textbook-lecture}{#1}%
+  \InsertMark{textbook-title}{#2}}
+\newcommand{\qianghuaEvenTitle}{\@title}
+\newsavebox{\qianghua@headtext}
+\newsavebox{\qianghua@headnumber}
+\newlength{\qianghua@headwidth}
+\newcommand{\qianghua@headfont}{%
+  \qianghuaFolioFont\bfseries\fontsize{13.4bp}{15bp}\selectfont\CJKfamily{zhrunning}%
+  \xeCJKsetup{CJKecglue={}}}
+\newcommand{\qianghua@oddtitle}{%
+  \sbox{\qianghua@headnumber}{\LastMark{textbook-lecture}}%
+  \ifdim\wd\qianghua@headnumber>0pt\usebox{\qianghua@headnumber}\hspace{3.9mm}\fi
+  \LastMark{textbook-title}}
+% One Bézier mark, mirrored for odd pages. The rule starts at its straight tail.
+% The two detached dashes follow the far end of the extending rule.
+\newcommand{\qianghua@headshape}[1]{%
+  \path[fill=qianghuaHeadRule]
+    (2.65,0) -- (8.95,0)
+    .. controls (10.02,0) and (10.72,-.83) .. (10.72,-1.95)
+    .. controls (10.72,-3.04) and (9.99,-3.89) .. (8.91,-3.89)
+    -- (4.72,-3.89)
+    .. controls (3.98,-3.89) and (3.46,-4.40) .. (3.46,-5.10)
+    .. controls (3.46,-5.80) and (3.98,-6.27) .. (4.72,-6.27)
+    -- ([xshift=\dimexpr#1-1.45mm\relax]0,-6.27)
+    arc[start angle=90,end angle=-90,radius=.32mm]
+    -- (2.68,-6.91)
+    .. controls (1.14,-6.91) and (0,-5.78) .. (0,-4.36)
+    .. controls (0,-2.90) and (1.13,-1.94) .. (2.68,-1.94)
+    -- (7.31,-1.94)
+    .. controls (7.77,-1.94) and (8.07,-1.65) .. (8.07,-1.27)
+    .. controls (8.07,-.89) and (7.77,-.63) .. (7.31,-.63)
+    -- (2.65,-.63) arc[start angle=-90,end angle=-270,radius=.315mm] -- cycle;
+  \draw[qianghuaHeadRule,line width=.62mm,line cap=round] (.70,-.315) -- (1.93,-.315);
+  \draw[qianghuaHeadRule,line width=.58mm,line cap=round]
+    ([xshift=\dimexpr#1-6.15mm\relax]0,-5.57) -- ++(1.34,0)
+    ([xshift=\dimexpr#1-3.49mm\relax]0,-5.57) -- ++(3.20,0);}
+\newcommand{\qianghua@evenhead}{%
+  \sbox{\qianghua@headtext}{\color{qianghuaHeadInk}\qianghua@headfont\qianghuaEvenTitle}%
+  \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+    \begin{scope}[shift={([xshift=21.5mm,yshift=-13.25mm]current page.north west)}]
+      \qianghua@headshape{46.8mm}%
+      \node[anchor=base west,inner sep=0pt] at (12.65,-4.68)
+        {\resizebox{25.8mm}{\height}{\usebox{\qianghua@headtext}}};
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand{\qianghua@oddhead}{%
+  \sbox{\qianghua@headtext}{\color{qianghuaHeadInk}\qianghua@headfont\qianghua@oddtitle}%
+  \ifdim\wd\qianghua@headtext>0pt
+    % Keep the end dashes on the trim for the longest lecture titles.
+    \ifdim\wd\qianghua@headtext>139mm
+      \sbox{\qianghua@headtext}{\resizebox{139mm}{\height}{\usebox{\qianghua@headtext}}}%
+    \fi
+    \setlength{\qianghua@headwidth}{\dimexpr\wd\qianghua@headtext+20.1mm\relax}%
+    \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+      \begin{scope}[shift={([xshift=-21.05mm,yshift=-13.25mm]current page.north east)}]
+        \begin{scope}[xscale=-1]
+          \qianghua@headshape{\qianghua@headwidth}%
+        \end{scope}
+        \node[anchor=base east,inner sep=0pt] at (-12.05,-4.68)
+          {\usebox{\qianghua@headtext}};
+      \end{scope}
+    \end{tikzpicture}%
+  \fi}
+\newcommand{\qianghua@foliodigit}{\qianghuaFolioFont\fontsize{9.5bp}{11bp}\selectfont\thepage}
+\newcommand{\qianghua@folioimage}{\includegraphics[width=8.5mm,height=4.4mm]{\QianghuaAssetPath folio-cloud.pdf}}
+\newcommand{\qianghua@evenfoot}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,inner sep=0pt] at
+      ([xshift=21.8mm,yshift=14.05mm]current page.south west) {\qianghua@folioimage};
+    \node[anchor=base west,inner sep=0pt,text=qianghuaFolioInk] at
+      ([xshift=32.05mm,yshift=9.95mm]current page.south west) {\qianghua@foliodigit};
+  \end{tikzpicture}}
+\newcommand{\qianghua@oddfoot}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner sep=0pt] at
+      ([xshift=-21.5mm,yshift=14.05mm]current page.south east) {\reflectbox{\qianghua@folioimage}};
+    \node[anchor=base east,inner sep=0pt,text=qianghuaFolioInk] at
+      ([xshift=-31.75mm,yshift=9.95mm]current page.south east) {\qianghua@foliodigit};
+  \end{tikzpicture}}
+\fancypagestyle{textbook-opening}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[LE]{\qianghua@evenfoot}%
+  \fancyfoot[RO]{\qianghua@oddfoot}}
+\fancypagestyle{qianghua36-opening}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[LE]{\qianghua@evenfoot}%
+  \fancyfoot[RO]{\qianghua@oddfoot}}
+\fancypagestyle{qianghua36}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[LE]{\qianghua@evenhead}%
+  \fancyhead[RO]{\qianghua@oddhead}%
+  \fancyfoot[LE]{\qianghua@evenfoot}%
+  \fancyfoot[RO]{\qianghua@oddfoot}}
+\fancypagestyle{textbook}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[LE]{\qianghua@evenhead}%
+  \fancyhead[RO]{\qianghua@oddhead}%
+  \fancyfoot[LE]{\qianghua@evenfoot}%
+  \fancyfoot[RO]{\qianghua@oddfoot}}
+\pagestyle{qianghua36}
+% Compact print maps: all measurements are in mm, independent of the
+% legacy Forest palette. A source-page map stays one block in the text flow.
+\newlength{\BookOpeningNumberOffset}
+\newlength{\BookOpeningCloudOffset}
+\newlength{\BookOpeningExtraSpace}
+\newcommand{\BookSetupOpening}[3]{%
+  \setlength{\BookOpeningNumberOffset}{#1}%
+  \setlength{\BookOpeningCloudOffset}{#2}%
+  \setlength{\BookOpeningExtraSpace}{#3}}
+\BookSetupOpening{-18.5mm}{40.8mm}{7mm}
+\newcommand{\bookmapgoalprompt}[1]{%
+  \draw[guideink,line width=.56bp,-{Stealth[length=3.8mm,width=2.25mm]}]
+    ([xshift=-16.5mm,yshift=-1.45mm]#1.west) -- ([yshift=-1.45mm]#1.west)
+    node[guidehint,midway,above=1.05mm]{盯住目标};}
+\newcommand{\bookmapdetailprompt}[1]{%
+  \draw[guideink,line width=.56bp,-{Stealth[length=3.8mm,width=2.25mm]}]
+    ([xshift=16.5mm]#1.east) -- (#1.east)
+    node[guidehint,midway,above=1.05mm]{细节处理};}
+\NewDocumentEnvironment{bookguidedmap}{O{bookblue}m}{%
+  \colorlet{guideink}{#1}%
+  \par\addvspace{.5em}\noindent\hbox to \linewidth\bgroup\hss
+  \begin{tikzpicture}[x=1mm,y=-1mm,
+    guideedge/.style={draw=guideink,line width=.51bp},
+    guidefilled/.style={fill=bookmapfill!40!white},
+    guideleaf/.style={guidebox,fill=bookmapfill!31!white},
+    guidepanel/.style={guidebox,align=left,inner sep=2mm,
+      font=\zhangyuSong\fontsize{9.55bp}{15.5bp}\selectfont},
+    guidebox/.style={anchor=north,align=center,draw=bookmapborder,fill=white,
+      rounded corners=1.65mm,line width=.4bp,inner sep=1.05mm,
+      minimum height=8mm,font=\zhangyuSong\fontsize{10bp}{12.2bp}\selectfont},
+    guideprimary/.style={guidebox,text=guideink,draw=guideink,line width=.92bp,
+      font=\BookSectionHeadingFont\fontsize{12.25bp}{15.8bp}\selectfont,minimum height=10mm},
+    guidehead/.style={guideprimary,minimum height=12mm,
+      font=\BookSectionHeadingFont\fontsize{14.5bp}{17bp}\selectfont},
+    guidehint/.style={text=guideink,inner sep=0pt,
+      font=\zhangyuHand\fontsize{10bp}{11.5bp}\selectfont},
+    guidedetail/.style={guidebox,densely dashed,inner sep=1.2mm,
+      font=\zhangyuSong\fontsize{9.2bp}{12bp}\selectfont}]
+    % Continuous tapered shaft in the left gutter. Keep both ends wide
+    % enough to survive PDF downsampling; the lower end joins the open head.
+    \fill[guideink] (4.87,0)
+      .. controls (4.87,{#2*.15}) and (4.61,{#2*.32}) .. (4.62,{#2*.56})
+      .. controls (4.62,{#2*.77}) and (4.84,{#2*.92}) .. (4.86,{#2-.35})
+      -- (5.14,{#2-.35})
+      .. controls (5.16,{#2*.92}) and (5.38,{#2*.77}) .. (5.38,{#2*.56})
+      .. controls (5.39,{#2*.32}) and (5.13,{#2*.15}) .. (5.13,0) -- cycle;
+    \draw[guideink,line cap=round,line width=1.65bp] (3.65,{#2-3.1})
+      .. controls (4.45,{#2-2.35}) and (4.73,{#2-1.2}) .. (5,#2)
+      .. controls (5.3,{#2-1.3}) and (5.6,{#2-2.5}) .. (6.3,{#2-3.1});
+    \foreach \word [count=\index from 0] in {检,索,思,路}
+      \node[guidehint,font=\zhangyuHand\fontsize{13bp}{15bp}\selectfont]
+        at (1.4,{#2*(.29+.115*\index)}) {\word};
+}{\end{tikzpicture}\hss\egroup\par\addvspace{.5em}}
+
+% Reserve to the same absolute position if the class changes its text top.
+\newcommand{\qianghua@reserveTitleTo}[1]{%
+  \vspace*{\dimexpr#1-1in-\voffset-\topmargin-\headheight-\headsep\relax}}
+\newsavebox{\qianghua@chaptertitlebox}
+\newlength{\qianghua@chapterreserve}
+\newlength{\qianghua@chapterleft}
+\newlength{\qianghua@chapterwidth}
+\newcommand{\qianghua@chapterfont}{\fontsize{35bp}{46bp}\selectfont\zhangyuBrush}
+\newcommand{\qianghuaChapterTitle}[2]{%
+  \sbox{\qianghua@chaptertitlebox}{\qianghua@chapterfont #2}%
+  \setlength{\qianghua@chapterwidth}{\wd\qianghua@chaptertitlebox}%
+  \ifdim\qianghua@chapterwidth>155mm\setlength{\qianghua@chapterwidth}{155mm}\fi
+  \setlength{\qianghua@chapterleft}{\dimexpr103mm-.5\qianghua@chapterwidth\relax}%
+  \sbox{\qianghua@chaptertitlebox}{%
+    \parbox{\qianghua@chapterwidth}{\centering\qianghua@chapterfont #2\par}}%
+  \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+    \node[anchor=center,inner sep=0] at
+      ([xshift=\dimexpr\qianghua@chapterleft-2.3mm\relax,yshift=-48mm]current page.north west)
+      {\includegraphics[width=32.5mm,height=17.9mm]{\QianghuaAssetPath chapter-motif-left.pdf}};
+    \node[anchor=center,inner sep=0] at
+      ([xshift=\dimexpr\qianghua@chapterleft+\BookOpeningCloudOffset\relax,yshift=-36.4mm]current page.north west)
+      {\includegraphics[width=29.5mm,height=19.5mm]{\QianghuaAssetPath chapter-motif-right.pdf}};
+    \node[anchor=west,inner sep=0,text=bookblack,
+      font=\fontsize{37bp}{40bp}\selectfont\zhangyuBrush]
+      at ([xshift=\dimexpr\qianghua@chapterleft+\BookOpeningNumberOffset\relax,yshift=-32.5mm]current page.north west) {#1};
+    \node[anchor=north,inner sep=0,text=bookblack]
+      at ([xshift=103mm,yshift=-44mm]current page.north west) {\usebox{\qianghua@chaptertitlebox}};
+  \end{tikzpicture}%
+  \setlength{\qianghua@chapterreserve}{47mm}%
+  \addtolength{\qianghua@chapterreserve}{\ht\qianghua@chaptertitlebox}%
+  \addtolength{\qianghua@chapterreserve}{\dp\qianghua@chaptertitlebox}%
+  \ifdim\qianghua@chapterreserve<61mm\setlength{\qianghua@chapterreserve}{61mm}\fi
+  \qianghua@reserveTitleTo{\qianghua@chapterreserve+\BookOpeningExtraSpace}}
+\NewDocumentCommand{\qianghuaFrontTitle}{O{0mm}O{0mm}m}{%
+  \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+    \node[anchor=center,inner sep=0] at ([xshift=\dimexpr85mm+#2\relax,yshift=\dimexpr-39.5mm-#1\relax]current page.north west)
+      {\includegraphics[width=25.5mm]{\QianghuaAssetPath chapter-cloud-left.pdf}};
+    \node[anchor=center,inner sep=0] at ([xshift=\dimexpr122.5mm+#2\relax,yshift=\dimexpr-32.6mm-#1\relax]current page.north west)
+      {\includegraphics[width=28.4mm]{\QianghuaAssetPath chapter-cloud-right.pdf}};
+    \node[anchor=center,text=bookblack,font=\fontsize{36}{40}\selectfont\zhangyuBrush]
+      at ([xshift=\dimexpr99mm+#2\relax,yshift=\dimexpr-32mm-#1\relax]current page.north west) {#3};
+  \end{tikzpicture}\par\qianghua@reserveTitleTo{\dimexpr55mm+#1\relax}}
+% O research-object overview and return links.
+\ExplSyntaxOn
+\seq_new:N \l_bookresearch_code_seq
+\tl_new:N \l_bookresearch_root_tl
+\NewDocumentCommand{\BookResearchCode}{m}
+  {
+    \group_begin:
+    \seq_set_split:Nnn \l_bookresearch_code_seq {.} {#1}
+    \seq_pop_left:NN \l_bookresearch_code_seq \l_bookresearch_root_tl
+    \ensuremath{(\mathrm{\l_bookresearch_root_tl}
+      \seq_if_empty:NF \l_bookresearch_code_seq
+        {_{\seq_use:Nn \l_bookresearch_code_seq {,}}})}
+    \group_end:
+  }
+\ExplSyntaxOff
+\newcommand{\BookResearchBacklink}[2]{%
+  \hspace{.45em}\texorpdfstring{\hyperlink{researchobject_index_#1}%
+    {{\color{bookblue}\fontsize{8.4bp}{10bp}\selectfont\BookResearchCode{#2}}}}{}}
+\newcommand{\BookResearchIndexEntry}[4]{%
+  \par\addvspace{1.25mm}\noindent
+  \if\relax\detokenize{#4}\relax
+    \tcbox[bookbluebox,tcbox width=auto limited,width=.88\linewidth,
+      boxsep=0pt,left=2.2mm,right=2.2mm,top=1mm,bottom=1mm,on line]
+      {\hypertarget{researchobject_index_#3}{}%
+       \hyperlink{researchobject_body_#3}%
+         {{\color{bookblue}\zhangyuHei\bfseries\BookResearchCode{#1}\enspace #2}}}%
+  \else
+    \hspace*{7mm}%
+    \tcbox[bookbluebox,tcbox width=auto limited,width=.82\linewidth,
+      boxsep=0pt,left=2.2mm,right=2.2mm,top=1mm,bottom=1mm,on line]
+      {\hypertarget{researchobject_index_#3}{}%
+       \hyperlink{researchobject_body_#3}%
+         {{\color{bookblue}\zhangyuHei\bfseries\BookResearchCode{#1}\enspace #2}}}%
+  \fi\par}
+
+
+\newcommand{\bookmethod}[2][0mm]{%
+  \BookOutlineHeading{\numexpr1+\BookOutlinePartOffset\relax}{#2}%
+  \par\addvspace{#1}\noindent\makebox[\linewidth][c]{%
+  \fontsize{19bp}{23bp}\selectfont\color{bookblue}\zhangyuHei #2}%
+  \par\nobreak\vspace{4.5mm}}
+
+% Public component entry points used by the class.
+\renewcommand{\BookOpeningPageStyle}{textbook-opening}
+\renewcommand{\BookChapterNumberFont}{\qianghuaFolioFont\bfseries}
+\renewcommand{\BookSetRunningMarks}[2]{\qianghuaSetRunningTitle{#1}{#2}}
+\renewcommand{\BookChapterHeading}[2]{\qianghuaChapterTitle{#1}{#2}}
+\RenewDocumentCommand{\BookFrontHeading}{O{0mm}O{0mm}m}{\qianghuaFrontTitle[#1][#2]{#3}}
+\newcommand{\methodtitle}[2][0mm]{\bookmethod[#1]{#2}}
+\newcommand{\lecturepart}[1]{\bookpartheading{#1}}
+\endinput

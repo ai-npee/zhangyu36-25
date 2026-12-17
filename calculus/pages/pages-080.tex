@@ -1,0 +1,52 @@
+% Source page: pages-080
+\bookrole{证}$x_{n+1}=\sin x_n<x_n$，$x_n>0$，由单调有界准则，知
+$\displaystyle\lim_{n\to\infty}x_n\booklongequal[\text{记为}]{\text{存在}}a$，于是 $a=\sin a$，得 $a=0$。
+
+$y_{n+1}=y_n^2<y_n$，$0<y_n\leq\dfrac12<1$，由单调有界准则，知
+$\displaystyle\lim_{n\to\infty}y_n\booklongequal[\text{记为}]{\text{存在}}b$，于是 $b=b^2$，得 $b=0$（$b=1$ 舍去）。
+
+令 $z_n=\dfrac{y_n}{x_n}$，则
+\[
+\lim_{n\to\infty}\frac{z_{n+1}}{z_n}
+=\lim_{n\to\infty}\frac{y_{n+1}}{x_{n+1}}\cdot\frac{x_n}{y_n}
+=\lim_{n\to\infty}\frac{y_n}{\sin x_n}\cdot x_n
+=\lim_{n\to\infty}y_n=0,
+\]
+因此有 $\dfrac{z_{n+1}}{z_n}<\dfrac12$，即
+$0<z_{n+1}<\dfrac12z_n<\cdots<\dfrac1{2^n}z_1=\dfrac1{2^n}$，于是
+$\displaystyle\lim_{n\to\infty}z_n=0$，即 $y_n$ 是比 $x_n$ 高阶的无穷小量。
+\end{bookexample}
+
+\begin{bookexample}[example-2-21]设数列 $\{a_n\},\{b_n\}$ 满足
+\[
+a_0=\frac12,\quad a_{n+1}=a_n^2,\quad n=0,1,2,\ldots;
+\]
+\[
+b_n=\tan b_{n+1},\quad b_n\in\left(-\frac\pi4,0\right),\quad n=0,1,2,\ldots.
+\]
+计算 $\displaystyle\lim_{n\to\infty}\dfrac{a_n}{b_n}$。
+
+\bookrole{解}由题设知，$0<a_{n+1}=a_n^2=a_n\cdot a_n\leq\dfrac12a_n<1$，
+$-\dfrac\pi4<b_n=\tan b_{n+1}<b_{n+1}<0$。
+
+又由数列单调有界准则知 $\{a_n\},\{b_n\}$ 收敛，因此易知
+$\displaystyle\lim_{n\to\infty}a_n=\displaystyle\lim_{n\to\infty}b_n=0$。
+
+令 $c_n=\dfrac{a_n}{b_n}$，于是有
+$\left|\dfrac{c_{n+1}}{c_n}\right|
+=\left|\dfrac{a_{n+1}}{b_{n+1}}\cdot\dfrac{b_n}{a_n}\right|
+=|a_n|\left|\dfrac{b_n}{\arctan b_n}\right|$，故
+\[
+\lim_{n\to\infty}\left|\frac{c_{n+1}}{c_n}\right|
+=\lim_{n\to\infty}|a_n|\left|\frac{b_n}{\arctan b_n}\right|=0,
+\]
+即存在 $N>0$，使得当 $n>N$ 时，有 $\left|\dfrac{c_{n+1}}{c_n}\right|<\dfrac12$，于是
+\[
+0<|c_{n+1}|<\frac12|c_n|<\left(\frac12\right)^2|c_{n-1}|
+<\cdots<\left(\frac12\right)^{n-N}|c_{N+1}|,
+\]
+故 $\displaystyle\lim_{n\to\infty}|c_{n+1}|=0$，即 $\displaystyle\lim_{n\to\infty}\dfrac{a_n}{b_n}=0$。
+\end{bookexample}
+
+\begin{bookexample}[example-2-22]设 $x_1=a$，$y_1=b$，$b>a>0$。若
+$x_{n+1}=\dfrac{x_n+y_n}{2}$，$y_{n+1}=\dfrac{2x_ny_n}{x_n+y_n}$，证明 $\{x_n\},\{y_n\}$ 收敛于同一值。

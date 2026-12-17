@@ -1,0 +1,38 @@
+% 第7讲原文键、共享题目和导图；不定义字体或页面规格。
+\newcommand\LEtitle{特征值与特征向量}
+\newcommand\LEinktitle{\ifcsname BookInkTitleInSlot\endcsname
+  \BookInkTitleInSlot[84mm]{linear}{\value{booklecture}}{\LEtitletext}\else\LEtitletext\fi}
+\newcommand\LEtitletext{\shortstack[l]{\LAsize{21}{28}\LAheadingface 第7讲\\\LAsize{27}{34}\LAheadingface \LEtitle}}
+\newcommand\LEinkhead{\ifcsname BookInkSlot\endcsname
+  \BookInkSlot[44mm]{\BookInkForChapter{linear}{\value{booklecture}}-right}{\LEheadtext}\else\LEheadtext\fi}
+\newcommand\LEheadtext{\LAblue{\LAsize{11}{15}第7讲\quad\LEtitle}}
+\newcommand\LExi{\LAma\xi}
+\newcommand\LEx{\LAma x}
+\newcommand\LEz{\LAA^*}
+\newcommand\LEs{\sum_{i=1}^nA_{ii}}
+\newcommand\LEsd{\displaystyle\sum_{i=1}^nA_{ii}}
+\newcommand\LEv{\LAcol{1\\k_2\\\vdots\\k_n}}
+\newcommand\LEc{\LAcol{0\\0\\\vdots\\0}}
+\newcommand\LEa{\LAma B}
+\newcommand\LEb{\LAma C}
+\newcommand\LEp{\LAma P}
+\newcommand\LEl{\lambda\LAE-\LAA}
+\newcommand\LEi[1]{\lambda_{#1}\LAE-\LAA}
+\newcommand\LEmap[3]{\phantomsection\label{map_eigen_#1}\LAmark{2}{#2. #3}\bookcrossref{eigen_#1}{#2.\,#3}}
+\newcommand\LEmapterm[3]{\phantomsection\label{map_#1}\bookcrossref{#1}{\LAdigit{#2}}#3}
+\newcommand\LElink[2]{\phantomsection\label{map_#1}\bookcrossref{#1}{#2}}
+\newcommand\LEsection[2]{\par\addvspace{7bp}\noindent\hspace*{2em}\LAstep{laPart}{eigen_#1}\LAmark{1}{\thelaPart、#2}%
+ {\color{LAcyan}\bfseries\LAsize{14.2}{19.5}\bookcrossref{map_eigen_#1}{\thelaPart、#2}}\par\nobreak\smallskip}
+\newcommand\LEpoint[2]{\par\addvspace{5bp}\noindent\hspace*{2em}\LAstep{laTopic}{eigen_#1}%
+ \bookcrossref{map_eigen_#1}{\textbf{\arabic{laTopic}.}}\,#2\par}
+\newcommand\LErail[4]{\coordinate (le-route) at (0,#2);\draw[laedge](#1.south)--(#1.south|-le-route);\draw[laedge](#3,#2)--(#4,#2);}
+\newcommand\LEdrop[2]{\coordinate (le-drop) at (0,#2);\draw[laedge](#1.north)--(#1.north|-le-drop);}
+\newcommand\LEtag[2]{\LElink{#1}{#2}}
+\newcommand\LEeigtable{%
+ \setlength\arraycolsep{3.5bp}\renewcommand\arraystretch{1.28}%
+ \begin{tabular}{c|cccccccc}\hline
+ 矩阵&$\LAA$&$k\LAA$&$\LAA^k$&$f(\LAA)$&$\LAA^{-1}$&$\LEz$&
+ $\LEp^{-1}\LAA\LEp\overset{\text{记}}=\LEa$&$\LEp^{-1}f(\LAA)\LEp\overset{\text{记}}=f(\LEa)$\\\hline
+ 特征值&$\lambda$&$k\lambda$&$\lambda^k$&$f(\lambda)$&$\frac1\lambda$&$\frac{|\LAA|}{\lambda}$&$\lambda$&$f(\lambda)$\\\hline
+ 对应的特征向量&$\LExi$&$\LExi$&$\LExi$&$\LExi$&$\LExi$&$\LExi$&$\LEp^{-1}\LExi$&$\LEp^{-1}\LExi$\\\hline
+ \end{tabular}}

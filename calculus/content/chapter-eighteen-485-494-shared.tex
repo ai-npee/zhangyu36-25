@@ -1,0 +1,82 @@
+% Independent Chapter 18 supplement for printed 485--494.
+% The fixed axes, clipping-free projection and cardinal arcs come from the preceding local module.
+\TTripleDef{coneLeftLast}{%
+ \TTripleAxesZ{1.54}{1.84}{1.88}
+ \TTripleCurve{-90}{90}{{-.70+.70*cos(\targ)},{.70*sin(\targ)},0}
+ \TTripleCurve[t18back]{90}{270}{{-.70+.70*cos(\targ)},{.70*sin(\targ)},0}
+ \draw[t18line] (-.70,-.70,0)--(0,0,1.42)--(-.70,.70,0);
+ \draw[t18back] (-1.4,0,0)--(0,0,1.42);
+ \node[left] at (0,0,1.42) {$1$};}
+\TTripleDef{sphereSlopeLast}{%
+ \TTripleAxesFull{1.46}{1.87}{1.93}\TTripleEllipsoid{1.05}{1.05}{1.05}
+ \TTripleRingZ{.783}{.783}{.70}\TTripleRingZ{.909}{.909}{-.525}
+ \foreach \s in {-1,1}{
+   \TTripleCurve{-1.33}{1.43}{0,{\s*1.05*sqrt((4-\targ/1.05)/6)},\targ}}
+ \node[left] at (0,0,1.05) {$1$};\node[left] at (0,0,-1.05) {$-1$};}
+\TTripleDef{threeSurfacesLast}{%
+ \TTripleAxesZ{1.81}{1.93}{2.20}
+ \TTripleRingZTop{.89}{.89}{1.86}
+ \TTripleCurve{-1}{1}{0,{.89*\targ},{.77+1.09*\targ*\targ}}
+ \TTripleCurve[t18back]{-1}{1}{{.89*\targ},0,{.77+1.09*\targ*\targ}}
+ \draw[t18line] (.15,-.81,.21)--(1.08,-.81,1.41)--(1.08,.81,1.41)--(.15,.81,.21)--cycle;
+ \TTripleCurve{-90}{90}{{.58+.58*cos(\targ)},{.58*sin(\targ)},0}
+ \TTripleCurve[t18back]{90}{270}{{.58+.58*cos(\targ)},{.58*sin(\targ)},0}
+ \draw[t18line] (.58,-.58,0)--(.58,-.58,.77) (.58,.58,0)--(.58,.58,.77);}
+\TTripleDef{rotateYLast}{%
+ \TTripleAxesZ{1.42}{2.08}{1.89}
+ \TTripleXZRing{1.61}{.94}{1.05}
+ \TTripleCurve{-1}{1}{0,{.42+1.19*\targ*\targ},{1.05*\targ}}
+ \TTripleCurve[t18back]{-1}{1}{{.94*\targ},{.42+1.19*\targ*\targ},0}
+ \draw[t18back] (0,0,1.05)--(0,1.61,1.05) (.94,1.61,0)--(0,1.61,0);
+ \node[left] at (0,0,1.05) {$\sqrt2$};
+ \node[below] at (0,.42,0) {$1$};\node[below] at (0,1.61,0) {$3$};}
+\TTripleDef{rotateLineLast}{%
+ \TTripleAxesFull{1.52}{1.95}{2.12}
+ \TTripleRingZTop{1.06}{1.06}{1.36}
+ \TTripleRingZ{1.06}{1.06}{-1.36}
+ \TTripleCurve[t18back]{-180}{180}{{.63*cos(\targ)},{.63*sin(\targ)},0}
+ \foreach \s in {-1,1}{
+   \TTripleCurve{-1.36}{1.36}{0,{\s*sqrt(.40+.39*\targ*\targ)},\targ}}
+ \draw[t18line] (0,-1.06,-1.36)--(0,1.06,1.36);}
+\TTripleDef{rotateExpLast}{%
+ \TTripleAxesZ{1.71}{2.08}{1.97}
+ \TTripleRingZTop{1.18}{1.18}{1.46}\TTripleRingZ{.59}{.59}{.53}
+ \foreach \s in {-1,1}{
+   \TTripleCurve{1}{2}{0,{\s*.59*\targ},{.195*exp(\targ)}}}}
+
+% Native source cues: overlay only with space reserved vertically by the owning display.
+\newcommand{\TripleEighteenCue}[4]{%
+ \mathord{\mathpalette\TripleEighteenCueDispatch{{#1}{#2}{#3}{#4}}}}
+\newcommand{\TripleEighteenCueDispatch}[2]{\TripleEighteenCueDraw#2{#1}}
+\newsavebox{\TripleEighteenCueBox}
+\newlength{\TripleEighteenCueWidth}
+\newlength{\TripleEighteenCueHeight}
+\newcommand{\TripleEighteenCueDraw}[5]{%
+ \begingroup
+ \sbox{\TripleEighteenCueBox}{$#5#2$}%
+ \setlength{\TripleEighteenCueWidth}{\dimexpr\wd\TripleEighteenCueBox/2+.5pt\relax}%
+ \setlength{\TripleEighteenCueHeight}{\dimexpr(\ht\TripleEighteenCueBox+\dp\TripleEighteenCueBox)/2+.8pt\relax}%
+ \hbox{\usebox{\TripleEighteenCueBox}\smash{\rlap{%
+ \begin{tikzpicture}[overlay,baseline=0pt,t18cue/.style={draw=bookblue!76!cyan,line width=.43bp},
+   t18note/.style={text=bookblue!76!cyan,font=\zhangyuSong\fontsize{7.7bp}{9.5bp}\selectfont,
+   inner sep=.15pt,outer sep=0pt}]
+  \node[anchor=base east,inner sep=0pt,outer sep=0pt] (t) at (0,0) {\phantom{\usebox{\TripleEighteenCueBox}}};
+  \ifnum#1=1\relax
+   \draw[t18cue] (t.center) ellipse[x radius=\TripleEighteenCueWidth,y radius=\TripleEighteenCueHeight];
+   \node[t18note,anchor=west] (u) at ([xshift=9mm,yshift=4mm]t.north east) {#4};
+   \draw[t18cue,-{Stealth[length=1.25mm]}] (t.east) .. controls +(9:3mm) and +(179:4mm) .. (u.west);
+  \else
+   \ifnum#1=2\relax
+    \draw[t18cue] (t.center) ellipse[x radius=\TripleEighteenCueWidth,y radius=\TripleEighteenCueHeight];
+    \node[t18note,anchor=west] (u) at ([xshift=4mm,yshift=4.4mm]t.north east) {#4};
+    \draw[t18cue,-{Stealth[length=1.25mm]}] (t.north) .. controls +(33:8mm) and +(180:6mm) .. (u.west);
+   \else
+    \node[t18note,anchor=west] (u) at ([xshift=3mm,yshift=-4.9mm]t.south east) {#4};
+    \draw[t18cue,-{Stealth[length=1.25mm]}] (t.south) .. controls +(334:4mm) and +(185:4mm) .. (u.west);
+   \fi
+  \fi
+ \end{tikzpicture}}}}#3\endgroup}
+\newcommand{\TripleEighteenSync}[1]{\text{\hspace{1mm}\textcolor{bookblue!76!cyan}{\fontsize{7.5bp}{10bp}\selectfont
+  \ensuremath{\longleftarrow}\,\zhangyuSong #1}}}
+\newcommand{\TripleEighteenRiemannDomain}{D=\{(x,y)\mid1\leq x^2+y^2\leq4\}}
+\newcommand{\TripleEighteenChangeIntegrand}{\frac{\sin(z\sqrt{x^2+y^2})}{\sqrt{x^2+y^2}}}

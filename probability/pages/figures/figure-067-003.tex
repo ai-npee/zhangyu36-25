@@ -1,0 +1,17 @@
+% source-page: pages-067  Integration below the diagonal.
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=0mm]
+\begin{scope}[shift={(5,0)},x=13.6mm,y=13.6mm]
+ \fill[pblight!12] (0,0)--(1,1)--plot[domain=1:0,samples=41] (\x,{\x*\x})--cycle;
+ \draw[probink,dashed] (0,1)node[probtxt,left=.6mm]{$1$}--(1,1)--(1,0)node[probtxt,below=.6mm]{$1$}
+                       (0,.68)node[probtxt,left=.6mm]{$t$}--(.68,.68)--(.68,0)node[probtxt,below=.6mm]{$t$};
+ \draw[probarr] (-.12,0)--(1.35,0)node[probtxt,below=.6mm]{$x$};
+ \draw[probarr] (0,-.12)--(0,1.38)node[probtxt,left=.6mm]{$y$};
+ \node[probtxt,below left=.5mm]at(0,0){$O$};
+ \draw[probink] (0,0)--(1,1) plot[domain=0:1,samples=50] (\x,{\x*\x});
+ \draw[probarr] (.36,-.22)--(.36,.91);
+ \draw[probink](.68,.68)--(.68,.4624);
+ \draw[probarr] (-1.61,1.045)to[out=12,in=165](-.28,.95);
+ \draw[probink](.8,.8) to[out=115,in=195](.83,1.22)node[probtxt,right=.5mm]{$y=x$};
+ \draw[probink](.87,.757) to[out=-33,in=162](1.22,.49)node[probtxt,right=.45mm]{$y=x^2$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,63 @@
+% Printed 526 / physical 543. Same original Example 18.39.
+\begin{bookquestions}
+ \item 证明：对任何不包围 $O(0,0)$ 的光滑闭曲线 $L$，曲线积分
+       $\displaystyle\oint_L\dfrac{x\,\mathrm dy-y\,\mathrm dx}{f(x,y)}=0$；
+ \item 若 $f(x,y)=g(x)+h(y)$，且 $g'(1)\cdot h'(1)=\pi^2$，求 $m$ 的值。
+\end{bookquestions}
+\SurfaceSecondSide{%
+ \bookanswerstep{}\bookrole{证}设 $L$ 为任一不包围 $O(0,0)$ 的光滑闭曲线，在 $L$ 上任取两个不同的点
+ $A$、$B$，以 $A$、$B$ 为端点作曲线段
+ $\widehat{APB}$（\SurfaceSecondFigRef{loops}{如图}）。\par
+ 记 $C_1$ 为封闭曲线 $APBMA$，$C_2$ 为封闭曲线 $APBNA$。%
+}{loops}{\SurfaceSecondLoopFigure}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为 $C_1$ 和 $C_2$ 都包围着原点，所以
+\[
+ \oint_{C_1}\frac{x\,\mathrm dy-y\,\mathrm dx}{f(x,y)}=m,\quad
+ \oint_{C_2}\frac{x\,\mathrm dy-y\,\mathrm dx}{f(x,y)}=m.
+\]
+\bookproseparagraph 又因为 $L=C_1-C_2$，所以
+\[
+ \oint_L\frac{x\,\mathrm dy-y\,\mathrm dx}{f(x,y)}
+ =\oint_{C_1}\frac{x\,\mathrm dy-y\,\mathrm dx}{f(x,y)}
+  -\oint_{C_2}\frac{x\,\mathrm dy-y\,\mathrm dx}{f(x,y)}=m-m=0.
+\]
+\end{bookcjkbody}
+\bookanswerstep{}\bookrole{解}由(1)可知，曲线积分
+$\displaystyle\int_L\dfrac{x\,\mathrm dy-y\,\mathrm dx}{f(x,y)}$ 与路径无关，
+所以 $\dfrac{x\,\mathrm dy-y\,\mathrm dx}{f(x,y)}
+=\dfrac{x\,\mathrm dy-y\,\mathrm dx}{g(x)+h(y)}$ 是全微分式，因此
+\[
+ \frac{\partial}{\partial x}\left[\frac{x}{g(x)+h(y)}\right]
+ =\frac{\partial}{\partial y}\left[\frac{-y}{g(x)+h(y)}\right].
+\]
+因为
+\[
+\begin{aligned}
+ \frac{\partial}{\partial x}\left[\frac{x}{g(x)+h(y)}\right]
+ &=\frac{g(x)+h(y)-xg'(x)}{[g(x)+h(y)]^2},\\
+ \frac{\partial}{\partial y}\left[\frac{-y}{g(x)+h(y)}\right]
+ &=\frac{-g(x)-h(y)+yh'(y)}{[g(x)+h(y)]^2},
+\end{aligned}
+\]
+所以
+\[
+ 2[g(x)+h(y)]=xg'(x)+yh'(y),
+\]
+即
+\[
+ 2g(x)-xg'(x)=yh'(y)-2h(y).
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 解 $\begin{cases}2g(x)-xg'(x)=c,\\yh'(y)-2h(y)=c,\end{cases}$ 得
+$g(x)=ax^2+\dfrac c2$，$h(y)=by^2-\dfrac c2$，所以 $f(x,y)=ax^2+by^2$。
+\bookproseparagraph 且由于
+\[
+ g'(x)=2ax,\quad g'(1)=2a,\quad h'(y)=2by,\quad h'(1)=2b,\quad
+ g'(1)\cdot h'(1)=4ab=\pi^2,
+\]
+故 $ab=\dfrac{\pi^2}{4}>0$。
+\bookproseparagraph 考虑到 $\displaystyle\oint_C\dfrac{x\,\mathrm dy-y\,\mathrm dx}{ax^2+by^2}=m$，
+取 $C:ax^2+by^2=\pm1$，根据格林公式，得
+\end{bookcjkbody}
+% Only true Example 18.39 remains open into p527.

@@ -1,0 +1,24 @@
+% All map branches connect actual node borders.
+\setcounter{laMapMain}{0}
+\renewcommand\theHlaMapMain{\arabic{booklecture}.\arabic{laMapMain}}
+\renewcommand\theHlaMapSub{\theHlaMapMain.\arabic{laMapSub}}
+\newcommand\LQMMain[2]{\refstepcounter{laMapMain}\label{top_quad_#1}\bookcrossref{map_quad_#1}{\shortstack[l]{\thelaMapMain.\,#2}}}
+\newcommand\LQMHeading[3]{\phantomsection\label{map_quad_#1}\LAmark{2}{\getrefnumber{top_quad_#1}. #2}%
+ \ifcsname r@quad_#1\endcsname\hyperref[quad_#1]{\ref*{top_quad_#1}.\,#3}\else\bookcrossref{top_quad_#1}{\ref*{top_quad_#1}.\,#3}\fi}
+\newcommand\LQMSub[3]{\refstepcounter{laMapSub}\label{map_quad_#1}\LAmark{3}{\thelaMapSub\space #2}\bookcrossref{quad_#1}{\shortstack[l]{\thelaMapSub\,#3}}}
+\newcommand\LQMIndex[2]{\refstepcounter{laMapSub}\label{index_quad_#1}\bookcrossref{map_quad_#1}{\thelaMapSub\,#2}}
+\newcommand\LQMItem[2]{\LQMMathItem{#1}{#2}{#2}}
+\newcommand\LQMMathItem[3]{\phantomsection\label{map_quad_#1}\LAmark{3}{\getrefnumber{index_quad_#1} #2}%
+ \ifcsname r@quad_#1\endcsname\hyperref[quad_#1]{\ref*{index_quad_#1}\,#3}\else\bookcrossref{index_quad_#1}{\ref*{index_quad_#1}\,#3}\fi}
+\newcommand\LQMSym[2]{\phantomsection\label{map_quad_#1_#2}\bookcrossref{quad_#1_#2}{\LAdigit{#2}}}
+\newcommand\LQMRail[3]{\draw[laedge](#1.south)--(#1.south |- 0,#2);
+ \foreach \pin [count=\i,remember=\pin as \prev] in {#3}{
+  \draw[laedge](\pin.north)--(\pin.north|-0,#2);
+  \ifnum\i>1\relax\draw[laedge](\prev.north|-0,#2)--(\pin.north|-0,#2);\fi}}
+\newcommand\LQMTip[2]{\draw[LAcyan,line width=.76bp,-{Straight Barb[length=6bp,width=6bp]}]([xshift=#2mm]#1.east)--([xshift=1bp]#1.east)node[midway,above,lanote,yshift=1.4bp]{细节处理};}
+\newcommand\LQMGoal[1]{\draw[LAcyan,line width=.76bp,-{Straight Barb[length=6bp,width=6bp]}]([xshift=-14mm]#1.west)--([xshift=-1bp]#1.west)node[midway,above,lanote,yshift=1.4bp]{盯住目标};}
+
+\newcommand\LQMdetail[2]{\phantomsection\label{map_quad_#1}\bookcrossref{quad_#1}{#2}}
+\newcommand\LQMdown[2]{\draw[laedge](#1.south)--(#1.south|-#2.north);}
+\newcommand\LQMhalf[3]{\phantomsection\label{map_quad_forms_#1}\LAmark{4}{\getrefnumber{index_quad_forms}.#2 #3}\bookcrossref{quad_forms_#1}{\ref*{index_quad_forms}.#2\,#3}}
+\newcommand\LQMStackIndex[2]{\refstepcounter{laMapSub}\label{index_quad_#1}\bookcrossref{map_quad_#1}{\shortstack[l]{\thelaMapSub\,#2}}}

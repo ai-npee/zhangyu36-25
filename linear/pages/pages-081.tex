@@ -1,0 +1,31 @@
+\input{pages/figures/systembody.tex}
+\begin{booknote}
+若不能化成（或很难化成）阶梯形，只要所得矩阵对应的方程组与原方程组同解且易于求解，不化成阶梯形也罢．
+\end{booknote}
+\LStopic{square}{“方形”方程组}{“方形”（方程个数 $=$ 未知数个数）的方程组．}
+\begin{booktext}
+若方程组的系数矩阵中含参数$\lambda$，且系数行列式等于$f(\lambda)$，则
+\LSBmethod{square_inv}{非零行列式}$|\LAA|\ne0\Longleftrightarrow$方程组有唯一解$\Longleftrightarrow f(\lambda)\ne0$．此时可用克拉默法则求解．
+\LSBmethod{square_sing}{行列式零点}$|\LAA|=0\Longleftrightarrow f(\lambda)=0$．求出所有零点后，逐个代入方程组，再求解．
+\LSBmethod{square_variant}{含参向量的线性关系}注意这个知识点的变体形式：含参数的向量之间的线性关系．
+\end{booktext}
+\begin{bookexample}[ex_sys_rankone_shift]
+已知齐次线性方程组
+\LAeq[5]{\begin{cases}
+ (a_1+b)x_1+a_2x_2+a_3x_3+\cdots+a_nx_n=0,\\
+ a_1x_1+(a_2+b)x_2+a_3x_3+\cdots+a_nx_n=0,\\
+ a_1x_1+a_2x_2+(a_3+b)x_3+\cdots+a_nx_n=0,\\
+ \hfill\cdots\cdots\hfill\null\\
+ a_1x_1+a_2x_2+a_3x_3+\cdots+(a_n+b)x_n=0,
+\end{cases}}
+其中$\displaystyle\sum_{i=1}^n a_i\ne0$，讨论$a_1$，$a_2$，$\cdots$，$a_n$和$b$满足何种关系时，
+\begin{bookquestions}
+\item\label{ex_sys_rankone_zero} 方程组仅有零解；
+\item\label{ex_sys_rankone_nonzero} 方程组有非零解，并求此方程组的一个基础解系．
+\end{bookquestions}
+\begin{booksolution}
+当$b\ne0$时，方程组的系数行列式
+\LAfig{081-001}
+\LSBStep{ex_sys_rankone_zero}当$b\ne0$且$b+\displaystyle\sum_{i=1}^n a_i\ne0$时，$r(\LAA)=n$，方程组仅有零解．
+
+\LSBStep{ex_sys_rankone_nonzero}当$b=0$时，原方程组的同解方程组为$a_1x_1+a_2x_2+\cdots+a_nx_n=0$，由$\displaystyle\sum_{i=1}^n a_i\ne0$可知，

@@ -1,0 +1,46 @@
+% Chapter 10 body/guide contracts and genuine repeated formulas. Imported only by Lecture 10.
+\usetikzlibrary{arrows.meta,calc,patterns}
+\newcommand{\IntGeomAreasTitle}{计算公式}
+\newcommand{\IntGeomShapesTitle}{基本图形的相关几何量大观}
+\newcommand{\IntGeomTypesTitle}{各种函数表达形式的几何量计算}
+\newcommand{\IntGeomSection}[2]{%
+  \BookMapSection[#2][intgeom-map-#1][\booknavigationanchor{intgeom-body-#1}]{#2}{}}
+\newcommand{\IntGeomGraphLabel}[2]{\phantomsection\label{intgeom-fig-#1}\noindent\IntGeomFigureReturn{#1}{#2}}
+\newcommand{\IntGeomFigureReturn}[2]{\booknavigationlink{intgeom-figtext-#1}{#2}}
+\NewDocumentCommand{\IntGeomGraphMention}{s m m}{%
+  \IfBooleanT{#1}{\booknavigationanchor{intgeom-figtext-#2}}\hyperref[intgeom-fig-#2]{#3}}
+\newcommand{\IntGeomShapeTap}[3]{%
+  \booknavigationanchor{intgeom-map-shape-#1}\label{intgeom-label-map-shape-#1}%
+  \IfRefUndefinedExpandable{intgeom-label-shape-#1}{#2}{\booknavigationlink{intgeom-shape-#1}{#2}}%
+  \par\smallskip #3}
+\newcommand{\IntGeomAreaRect}{\int_a^b\lvert f_1(x)-f_2(x)\rvert\,\mathrm dx}
+\newcommand{\IntGeomAreaPolar}{\frac12\int_\alpha^\beta\lvert r_2^2(\theta)-r_1^2(\theta)\rvert\,\mathrm d\theta}
+\newcommand{\IntGeomAreaParam}{\int_\alpha^\beta y(t)\cdot x'(t)\,\mathrm dt}
+\newcommand{\IntGeomVolX}{\int_a^b\pi f^2(x)\,\mathrm dx}
+\newcommand{\IntGeomVolY}{2\pi\int_a^b x\lvert f(x)\rvert\,\mathrm dx}
+\newcommand{\IntGeomVolLine}{\frac{\pi}{(A^2+B^2)^{3/2}}
+   \int_a^b[Ax+Bf(x)+C]^2\lvert Af'(x)-B\rvert\,\mathrm dx}
+\newcommand{\IntGeomVolPolar}{\frac{2\pi}{3}\int_\alpha^\beta r^3(\theta)\sin\theta\,\mathrm d\theta}
+\newcommand{\IntGeomAvg}{\frac1{b-a}\int_a^b f(x)\,\mathrm dx}
+\newcommand{\IntGeomArcRect}{\int_a^b\sqrt{1+[y'(x)]^2}\,\mathrm dx}
+\newcommand{\IntGeomArcPolar}{\int_\alpha^\beta\sqrt{[r(\theta)]^2+[r'(\theta)]^2}\,\mathrm d\theta}
+\newcommand{\IntGeomArcParam}{\int_\alpha^\beta\sqrt{[x'(t)]^2+[y'(t)]^2}\,\mathrm dt}
+\newcommand{\IntGeomSurfaceRect}{2\pi\int_a^b\lvert y(x)\rvert\sqrt{1+[y'(x)]^2}\,\mathrm dx}
+\newcommand{\IntGeomSurfacePolar}{2\pi\int_\alpha^\beta
+  \lvert r(\theta)\sin\theta\rvert\sqrt{[r(\theta)]^2+[r'(\theta)]^2}\,\mathrm d\theta}
+\newcommand{\IntGeomSurfaceParam}{2\pi\int_\alpha^\beta
+  \lvert y(t)\rvert\sqrt{[x'(t)]^2+[y'(t)]^2}\,\mathrm dt}
+\newcommand{\IntGeomParamXY}{\begin{cases}x=x(t),\\y=y(t)\end{cases}}
+\newcommand{\IntGeomDetailPrompt}[1]{%
+  \draw[guideink,line width=.52bp,-{Stealth[length=1.75mm]}]
+   ([xshift=11.6mm]#1.east)--(#1.east)
+    node[guidehint,font=\zhangyuHand\fontsize{8.3bp}{10bp}\selectfont,midway,above=.65mm]{细节处理};}
+
+\newcommand{\IntGeomThirdTarget}[2]{%
+ \IfRefUndefinedExpandable{intgeom-label-expressions}{%
+  \IfRefUndefinedExpandable{intgeom-label-functionals}
+    {\booknavigationlink{#1}{#2}}
+    {\booknavigationlink{intgeom-body-functionals}{#2}}%
+ }{\booknavigationlink{intgeom-body-expressions}{#2}}}
+\newcommand{\IntGeomToThird}[1]{\IntGeomThirdTarget{intgeom-map-functionals}{#1}}
+\newcommand{\IntGeomFromThird}[1]{\IntGeomThirdTarget{intgeom-map-functionals-preview}{#1}}

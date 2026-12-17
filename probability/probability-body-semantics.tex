@@ -1,0 +1,157 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{probability-body-semantics.tex}[2026/12/16 Probability lecture semantic roles]
+\RequirePackage{graphicx,amsmath,tikz,tcolorbox,bookmark}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\definecolor{pbblue}{rgb}{0,.634,.90}
+\definecolor{pblight}{rgb}{.32,.79,.95}
+\providecommand\bookinput[1]{\input{#1}}
+\providecommand\ProbLink[2]{\ifcsname r@#1\endcsname\hyperref[#1]{#2}\else#2\fi}
+\newcommand\pbsize[2]{\linespread{1}\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand\pbprose{\pbsize{9.17}{16.8}\setlength{\parindent}{2em}\parskip=0pt
+  \thinmuskip=2mu\medmuskip=2mu plus 1mu minus 1mu\thickmuskip=3mu plus 1mu minus 2mu
+  \setlength\jot{.5bp}\lineskiplimit=2bp\lineskip=3.5bp\emergencystretch=1em\relax}
+\newcommand\pbheadright{probHeadA}
+\newcommand\pbfolio{\sffamily\pbsize{11}{11}\thepage}
+\newcommand\ps@pbbase{%
+  \def\@oddfoot{\hfill\pbfolio\hskip 10mm}%
+  \def\@evenfoot{\hskip 10mm\pbfolio\hfill}%
+  \def\@oddhead{\hfill\raisebox{0pt}[0pt][0pt]{\includegraphics{assets/\pbheadright.pdf}}\hskip 7mm}%
+  \def\@evenhead{\hskip 5mm\raisebox{0pt}[0pt][0pt]{\includegraphics{assets/probHeadL.pdf}}\hfill}}
+\newcommand\ps@pbopen{\ps@pbbase\let\@oddhead\@empty\let\@evenhead\@empty}
+\newif\ifpbfolioalign \pbfolioaligntrue
+\newcommand\ProbBodyStart{\clearpage\pagenumbering{arabic}\pagestyle{pbbase}\raggedbottom
+  \setlength\headsep{6.2mm}\setlength\footskip{7.8mm}\pbprose}
+\newcommand\pbturn{\par\ifpbfolioalign\newpage\fi}
+\newcommand\pbgap[1]{\par\vskip #1bp\relax}
+\newcommand\pbterm[1]{\textsf{\heiti #1}}
+\newcommand\pbeq[1]{\par\noindent\makebox[\linewidth][c]{$\displaystyle #1$}\par}
+\newcommand\pbmathname[1]{\mathrm{#1}}
+\newcommand\pbC{\pbmathname C}
+\newcommand\pbP{\pbmathname P}
+\newcommand\pbblank{\underline{\hspace{3.85em}}}
+\newcommand\pbE[1]{\ProbLink{#1}{例\,\ref*{#1}}}
+\newcommand\pbQ[1]{\ProbLink{#1}{（\ref*{#1}）}}
+\newcommand\pbR[1]{\ProbLink{#1}{\pbRing{\ref*{#1}}}}
+\newcommand\pbF[1]{\ProbLink{#1}{图（\ref*{#1}）}}
+\newcommand\pbRuleRef[3]{\ProbLink{#3}{\ref*{#1}、\ref*{#2}.\,\pbRing{\ref*{#3}}}}
+\newcounter{pblecture}
+\newcounter{pbsection}[pblecture]
+\newcounter{pbtopic}[pbsection]
+\newcounter{pbex}[pblecture]
+\newcounter{pbq}[pbex]
+\newcounter{pbpanel}[pbex]
+\newcounter{pbring}
+\newcounter{pbuid}
+\newcounter{pbalpha}
+\newcounter{pbmajor}
+\newcounter{pbminor}[pbmajor]
+\newcounter{pbmapring}
+\renewcommand\thepbsection{\chinese{pbsection}}
+\renewcommand\thepbex{\arabic{pblecture}.\arabic{pbex}}
+\renewcommand\thepbpanel{\alph{pbpanel}}
+\renewcommand\thepbalpha{\alph{pbalpha}}
+\def\theHpbsection{\arabic{pblecture}.\arabic{pbsection}}
+\def\theHpbtopic{\theHpbsection.\arabic{pbtopic}}
+\def\theHpbex{\arabic{pblecture}.\arabic{pbex}}
+\def\theHpbq{\theHpbex.\arabic{pbq}}
+\def\theHpbpanel{\theHpbex.\arabic{pbpanel}}
+\def\theHpbring{\arabic{pbuid}}
+\newcommand\pbmark[2]{\bookmark[level=#1,dest=\@currentHref]{#2}}
+\providecommand\ProbLectureEntry[2]{}
+\newcommand\pbLecture[2]{\thispagestyle{pbopen}\refstepcounter{pblecture}\label{#1}\ProbLectureEntry{#2}{#1}%
+  \pbmark{0}{第\arabic{pblecture}讲\space #2}}
+\newcommand\pbsec[2]{\par\refstepcounter{pbsection}\label{#1}\pbmark{1}{\thepbsection、#2}%
+  \noindent\hspace*{2em}{\color{pbblue}\pbsize{14}{19}\bfseries\thepbsection、#2}\par}
+\newcommand\pbtopic[2]{\par\refstepcounter{pbtopic}\label{#1}%
+  \pbmark{2}{\thepbtopic.\space #2}\noindent\hspace*{2em}{\pbsize{10.1}{16}\sffamily\thepbtopic.\,#2}\par}
+\newenvironment{probtext}{\par\ignorespaces}{\par}
+\newenvironment{probtable}{\par\noindent\ignorespaces}{\par}
+\newenvironment{probexplain}{\par\pbsize{7.65}{14.1}\parindent=2em\relax\ignorespaces}{\par}
+\newenvironment{probknowledge}{\par\setcounter{pbring}{0}\ignorespaces}{\par}
+\newcommand\pbRing[1]{\tikz[baseline=-.335em]{\node[draw=black,circle,inner sep=0pt,
+  line width=.32bp,minimum size=.92em,text=black,font=\fontsize{.84em}{1em}\selectfont]
+  {\sbox{0}{#1}\ifdim\wd0>.85em\scalebox{.82}[1]{#1}\else#1\fi};}}
+\newcommand\pbId[1]{\stepcounter{pbuid}\refstepcounter{pbring}\label{#1}\pbRing{\arabic{pbring}}}
+\newcommand\pbItem[1]{\par\indent\pbId{#1}\ignorespaces}
+\newcommand\pbQitem[1]{\refstepcounter{pbq}\label{#1}（\arabic{pbq}）\ignorespaces}
+\newcommand\pbQuestion[1]{\par\indent\pbQitem{#1}}
+\newcommand\pbAnswer[1]{\par\indent\pbQ{#1}\ignorespaces}
+\newcommand\pbPanel[1]{\refstepcounter{pbpanel}\label{#1}（\thepbpanel）}
+\newcommand\pbSup[1]{\textsuperscript{\pbR{#1}}}
+\newcommand\pbBadge{%
+ \begin{tikzpicture}[baseline=-.34em,x=1bp,y=1bp]
+  \fill[pbblue,rounded corners=3bp](1,-6.5) --(41,-6.5)--(45,0)--(41,6.5)--(1,6.5)--cycle;
+  \draw[white,line width=.3bp,rounded corners=2.7bp](1,-5.7)--(40.5,-5.7)--(44,0)--(40.5,5.7)--(1,5.7);
+  \filldraw[white,draw=pbblue,line width=.37bp](0,0) circle(7.2);
+  \fill[pbblue](-4,-.2)..controls(-5,1)and(-4,2)..(-2,2)..controls(-.2,5)and(2,3)..(2,1.6)
+     ..controls(6,1.2)and(6,-2)..(2,-2)..controls(0,-2)and(1,-4)..(4,-3.8)
+     ..controls(-1,-6)and(-2,-2)..(1,-1.4)..controls(3,.1)and(-2,-3)..cycle;
+  \node[white,inner sep=0pt,font=\bfseries\pbsize{8.9}{9.2}] at(24,0){例\,\thepbex};
+ \end{tikzpicture}\hspace{.6em}}
+\newenvironment{probexample}[1]{\par\refstepcounter{pbex}\label{#1}%
+  \ifnum\value{pbtopic}>0\pbmark{3}{例\thepbex}\else\pbmark{2}{例\thepbex}\fi
+  \indent\pbBadge\ignorespaces}{\par}
+\newcommand\pbtag[1]{{\color{pbblue}\heiti【\,#1\,】}}
+\newenvironment{probsolution}{\par\indent\pbtag{解}\ignorespaces}{\par}
+\newenvironment{probnote}{\par\begin{tcolorbox}[colback=white,colframe=pbblue,
+  boxrule=.64bp,arc=7bp,boxsep=0pt,left=7.5bp,right=7.5bp,top=6.9bp,bottom=6.9bp,
+  before skip=0pt,after skip=0pt,width=\linewidth,fontupper=\kaishu\pbsize{9.45}{15.8}]
+  \pbtag{注}\ignorespaces}{\end{tcolorbox}\par}
+\newcommand\pbPairs[3]{\begin{tabular}[t]{|@{}p{\dimexpr.5\linewidth-1.5\arrayrulewidth\relax}@{}|@{}p{\dimexpr.5\linewidth-1.5\arrayrulewidth\relax}@{}|}
+\hline\pbCell{#1}{#2}&\pbCell{#1}{#3}\\\hline}
+\newcommand\pbCell[2]{\centering\arraybackslash\rule[-.36\dimexpr#1bp\relax]{0pt}{#1bp}#2}
+\newcommand\pbRow[3]{\pbCell{#1}{#2}&\pbCell{#1}{#3}\\\hline}
+\newcommand\pbRule[1]{\par\noindent\hspace*{2em}\pbId{#1}\ignorespaces}
+\RequirePackage{array}
+
+% Mind map coordinates are anchored to measurements on the 192 dpi evidence.
+\newenvironment{probmap}[3]{\par\noindent\begin{tikzpicture}[x=.1316mm,y=-.1298mm,
+  pbwire/.style={draw=pblight,line width=.4bp,rounded corners=3bp,line join=round},
+  pbframe/.style={draw=pblight,fill=white,line width=.32bp,rounded corners=3bp},
+  pbsmall/.style={font=\pbsize{9.25}{16.9},align=center,inner sep=0pt},
+  pbcard/.style={anchor=north west,inner sep=0pt,align=left,font=\pbsize{8.95}{16.6}},
+  pbbig/.style={font=\pbsize{10.9}{13}\bfseries,text=pbblue,inner sep=0pt,align=center}]
+  \path[use as bounding box](#1,#2)rectangle ++(1123,#3);
+  \begin{scope}[overlay]
+}{\end{scope}\end{tikzpicture}\par}
+\newcommand\pbRail[3]{\draw[pbblue,line width=.73bp,-{Stealth[length=8bp,width=7bp]}](#1,#2)--(#1,#3);
+ \node[align=center,text=pbblue,font=\kaishu\pbsize{11}{35}]at({#1-35},{.5*(#2+#3)}){检\\索\\思\\路};}
+\newcommand\pbMenu[6]{\stepcounter{pbmajor}%
+ \node[pbbig,draw=pbblue,rounded corners=3bp,line width=.48bp,minimum width=#3*.1316mm,minimum height=10.8mm]
+ at(#1,#2){\ProbLink{#4}{\arabic{pbmajor}.\,#5}};#6}
+\newcommand\pbTip[3]{\draw[pbblue,line width=.5bp,-{Stealth[length=7bp,width=6bp]}](#1,#3)--(#2,#3)
+ node[midway,above=1.6bp,inner sep=0pt,text=pbblue,font=\kaishu\pbsize{8.9}{9}]{细节处理};}
+\newcommand\pbLeaf[6]{\stepcounter{pbminor}
+ \node[pbsmall,pbframe,densely dashed,minimum width=#3*.1316mm,minimum height=#4*.1316mm]at(#1,#2)
+ {\ProbLink{#5}{\shortstack[c]{\arabic{pbmajor}.\arabic{pbminor}\enspace #6}}};}
+\newcommand\pbMapHeader[6]{\stepcounter{pbminor}
+ \node[pbsmall,pbframe,minimum width=#3*.1316mm,minimum height=7.55mm]at(#1,#2)
+ {\phantomsection\label{#4}\ProbLink{#5}{\arabic{pbmajor}.\arabic{pbminor}\enspace #6}};
+ \setcounter{pbmapring}{0}}
+\newcommand\pbDot{\stepcounter{pbmapring}\raisebox{.27em}{\pbRing{\arabic{pbmapring}}}}
+\newcommand\pbLetter{\stepcounter{pbalpha}\thepbalpha.}
+\newcommand\pbRegion{\dfrac{A\text{ 的度量（长度、面积）}}{\Omega\text{ 的度量（长度、面积）}}}
+\newcommand\pbSide[2]{\par\noindent\makebox[0pt][l]{\raisebox{#1bp}[0pt][0pt]{%
+ \makebox[\linewidth][r]{\input{pages/figures/#2.tex}\unskip}}}\ignorespaces}
+
+\newenvironment{pbAligned}[1][c]{\def\arraystretch{.77}\lineskiplimit=0pt\lineskip=1bp\jot=.55bp\begin{aligned}[#1]}{\end{aligned}}
+
+% Temporary standalone compatibility for the next batch; the shared book class wins.
+\@ifundefined{probproof}{\newenvironment{probproof}{\par\indent\pbtag{证}\ignorespaces}{\par}}{}
+\newcounter{pboption}
+\newcommand\pbChoiceCell[2]{\stepcounter{pboption}\makebox[#1][l]{（\Alph{pboption}）#2}}
+\pgfkeys{/pbchoices/.is family,/pbchoices,mode/.store in=\pbChoiceMode,label/.store in=\pbChoiceLabel}
+\providecommand\bookchoices[5][]{%
+ \par\begingroup\setcounter{pboption}{0}\pgfkeys{/pbchoices,mode=vertical,label=cnparen,#1}%
+ \def\pbTwo{two}\def\pbFour{four}\def\pbVertical{vertical}\def\pbCn{cnparen}%
+ \ifx\pbChoiceLabel\pbCn\else\PackageError{probbody}{Use shared class for this choice label}{}\fi
+ \ifx\pbChoiceMode\pbTwo
+ \noindent\pbChoiceCell{.5\linewidth}{#2}\pbChoiceCell{.5\linewidth}{#3}\par
+ \noindent\pbChoiceCell{.5\linewidth}{#4}\pbChoiceCell{.5\linewidth}{#5}\par
+ \else\ifx\pbChoiceMode\pbFour
+ \noindent\pbChoiceCell{.25\linewidth}{#2}\pbChoiceCell{.25\linewidth}{#3}%
+ \pbChoiceCell{.25\linewidth}{#4}\pbChoiceCell{.25\linewidth}{#5}\par
+ \else\ifx\pbChoiceMode\pbVertical
+ \noindent\pbChoiceCell{\linewidth}{#2}\par\noindent\pbChoiceCell{\linewidth}{#3}\par
+ \noindent\pbChoiceCell{\linewidth}{#4}\par\noindent\pbChoiceCell{\linewidth}{#5}\par
+ \else\PackageError{probbody}{Use shared class for this choice mode}{}\fi\fi\fi\endgroup}

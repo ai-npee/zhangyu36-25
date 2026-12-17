@@ -1,0 +1,35 @@
+% 印157，物理173。原印末段明确为“马大哈距离”并指出实际名称。
+\Needspace{72mm}
+\LAmethod{quad_distance_2}{马大哈距离}
+\begin{booktext}
+仅有普通距离是不够的，如\bookcrossref{quad_fig_cartoon}{下图}．
+\end{booktext}
+\LAfig{157-001}
+\begin{booktext}
+考生应对上述现象有所认识，若给大鼻子爷爷，小哑巴猪，开不开心少年团的开心果与不开心分别渲染不同颜色，以表示他们性质上的不同．
+
+\medskip 现有数据点$A$，$B$，若设小哑巴猪的数据中心（样本中心点）为$O$，则$\LQTnorm{AO}>\LQTnorm{BO}$．但$A$点是属于小哑巴猪的，$B$点是属于不开心的．换句话说，若以普通距离来看，$B$近于小哑巴猪，$A$远于小哑巴猪，这是不合理的．如何解决这个不合理？
+
+\medskip 设$\LQTX=\LQTXc,\ \LQTu=\LAcol{u_1\\u_2},\ \LQTS=\LQTcov=\LQTV\LQL\LQTV\LAT$，命
+\LAeq[8]{\begin{aligned}
+dm&=\sqrt{\LQTdist\LAT\LQTS^{-1}\LQTdist}=\sqrt{\LQTdist\LAT\LQTV\LQL^{-1}\LQTV\LAT\LQTdist}\\[4bp]
+&=\sqrt{\LQTdist\LAT\LQTV\LQL^{-\frac12}\LQL^{-\frac12}\LQTV\LAT\LQTdist}\\[4bp]
+&=\sqrt{\left[\LQTma\right]\LAT\left[\LQTma\right]}\\[4bp]
+&=\LQTnorm{\LQTma}
+\end{aligned}}
+\LArow[6]{为$\LQTX$与$\LQTu$的马大哈距离．其中$\LQTV$为正交矩阵，使$\LQTV\LQTS\LQTV\LAT=\LQL$．}
+在线性代数中，我们已经熟知，$\LQTV$（或$\LQTV\LAT$）对数据位置进行旋转变换，$\LQL^{-\frac12}$对数据位置进行放缩变换．对比\begin{tikzpicture}[baseline=(eq.base),inner sep=0pt]
+\node(eq){$\displaystyle\left\{\begin{array}{@{}l@{}}d=\LQTnorm{\LQTX-\LQTu},\\[5bp]dm=\LQTnorm{\LQTma}.\end{array}\right.$};
+\foreach \xx/\tx/\txt in {31/38/放缩,45/66/旋转}{
+ \draw[laedge]([xshift=\xx bp]eq.south west)--++(8bp,0);
+ \node[lanote,anchor=north] (q\xx) at([xshift=\tx bp,yshift=-12bp]eq.south west){\txt};
+ \draw[latip]([xshift=\xx bp+2bp]eq.south west)to[bend right=11](q\xx.north);}
+\end{tikzpicture}
+\end{booktext}
+\LAfig{157-002}
+\begin{booktext}
+{\parshape=2 2em \dimexpr\linewidth-2em-31mm\relax 0pt \linewidth
+经计算即可得到$dm(BO)>dm(AO)$，如\bookcrossref{quad_fig_outlier}{图}$B$点为小哑巴猪的离群点，应归于不开心数据群．故马大哈距离能更准确反映某一数据点与已知中心位置的数据群是否同群．\par}
+
+《张宇线性代数9讲》至此搁笔，愿本书可以抛砖引玉，启发考生在未来开启更为广阔的新天地．最后说一句，上述“马大哈距离”是我起的名字，便于记忆而已，事实上，那是“马氏距离”．
+\end{booktext}

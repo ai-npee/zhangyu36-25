@@ -1,0 +1,42 @@
+% Original printed 454 / physical 471. Finishes example16.69 and closes the second part after16.70.
+所以
+\[
+ \sum_{n=0}^{\infty}\frac{(-1)^n(n^2-n+1)}{2^n}
+ =\frac4{27}+\frac23=\frac{22}{27}.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-16-70]
+求幂级数 $\sum_{n=0}^{\infty}\frac{4n^2+4n+3}{2n+1}x^{2n}$ 的收敛域及和函数。
+\bookrole{解}记 $u_n(x)=\frac{4n^2+4n+3}{2n+1}x^{2n}$，则
+\[
+ \lim_{n\to\infty}\left|\frac{u_{n+1}(x)}{u_n(x)}\right|=x^2,
+\]
+当 $x^2<1$，即 $|x|<1$ 时，原级数收敛；当 $x^2>1$，即 $|x|>1$ 时，原级数发散。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 所以幂级数 $\sum_{n=0}^{\infty}\frac{4n^2+4n+3}{2n+1}x^{2n}$ 的收敛半径 $R=1$
+（注意该幂级数是缺项幂级数）。
+
+\bookproseparagraph 又因为当 $x=\pm1$ 时，级数 $\sum_{n=0}^{\infty}\frac{4n^2+4n+3}{2n+1}$ 发散，
+所以幂级数 $\sum_{n=0}^{\infty}\frac{4n^2+4n+3}{2n+1}x^{2n}$ 的收敛域为 $(-1,1)$。
+
+\bookproseparagraph 记 $S(x)=\sum_{n=0}^{\infty}\frac{4n^2+4n+3}{2n+1}x^{2n}\quad(-1<x<1)$，则
+\[
+ S(x)=\sum_{n=0}^{\infty}(2n+1)x^{2n}+2\sum_{n=0}^{\infty}\frac1{2n+1}x^{2n}.
+\]
+由公式\eqref{series16_power_poly}和\eqref{series16_power_artanh}，得
+\[
+ \sum_{n=0}^{\infty}(2n+1)x^{2n}=\frac{1+x^2}{(1-x^2)^2}\quad(-1<x<1),
+\]
+\[
+ \sum_{n=0}^{\infty}\frac{x^{2n}}{2n+1}=\frac1{2x}\ln\frac{1+x}{1-x}\quad(0<|x|<1),
+\]
+且 $S(0)=3$，所以
+\[
+ S(x)=\begin{cases}
+ \frac{1+x^2}{(1-x^2)^2}+\frac1x\ln\frac{1+x}{1-x},&0<|x|<1,\\
+ 3,&x=0 .
+ \end{cases}
+\]
+\end{bookcjkbody}
+\end{bookexample}

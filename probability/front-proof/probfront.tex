@@ -1,0 +1,45 @@
+% Book-specific front placement only; shared qianghua-proof/zhangyu remains authoritative.
+\input{frontmatter/reconstructed-2025/frontmatter-components.tex}
+\input{frontmatter/reconstructed-2025/preface-components.tex}
+\usepackage{accsupp}
+\providecommand\ProbFrontDir{./}
+\newcommand{\PFIn}[1]{\input{\ProbFrontDir front/#1.tex}}
+\newcommand\PFSize[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand\PFHeavy{\BookSectionHeadingFont}
+\newcommand\PFHand{\zhangyuHand}
+\newcommand\PFBlue{\color{PFInk}}
+\newcommand\PFLink[2]{\bookcrossref{#1}{#2}}
+\makeatletter
+\newcommand\PFAnchor[2]{\phantomsection\label{#2}\bookmark[level=0,dest=\@currentHref]{#1}}
+\makeatother
+\definecolor{PFInk}{HTML}{00AFD8}
+\definecolor{PFCyan}{HTML}{00E7ED}
+\definecolor{ProbSilver}{HTML}{CCD4E3}
+\newdimen\ProbX
+\newdimen\ProbY
+\newenvironment{probfront}[4]{%
+ \clearpage\thispagestyle{empty}\PFAnchor{#1}{#2}%
+ \ProbX=\dimexpr\paperwidth/#3\relax \ProbY=\dimexpr\paperheight/#4\relax
+ \noindent\begin{tikzpicture}[remember picture,overlay]
+ \begin{scope}[shift={(current page.north west)},x=\ProbX,y=-\ProbY,every node/.style={inner sep=0pt,outer sep=0pt}]}%
+ {\end{scope}\end{tikzpicture}\par\clearpage}
+\newcommand{\ProbArt}[6]{%
+ \node[anchor=north west] at (#2,#3){%
+ \BeginAccSupp{method=pdfstringdef,unicode,ActualText={#6}}%
+ \rlap{\raisebox{.28\height}[0pt][0pt]{\tikz[baseline=0pt]\node[text opacity=0,inner sep=0pt,outer sep=0pt,font=\PFSize{5}{6}]{M};}}%
+ \includegraphics[width=\dimexpr\ProbX*#4\relax,height=\dimexpr\ProbY*#5\relax]{\ProbFrontDir front-assets/#1.pdf}%
+ \EndAccSupp{}};}
+\newcommand{\ProbSeries}[4]{%
+ \foreach \glyph [count=\n from 0] in {张,宇,考,研,数,学,系,列,丛,书,·,四}
+   \node[text=#4] at (#1,{#2+\n*#3}) {\zhangyuSong\PFSize{14.2}{15}\glyph};}
+\newcommand{\ProbEditor}[4]{%
+ \draw[#4,line width=.85bp] (#1,#2) circle[radius=6.2\ProbX];
+ \foreach \glyph/\i in {主/1.5,编/2.5,张/4.1,宇/5.1}
+  \node[text=#4] at (#1,{#2+\i*#3}) {\zhangyuSong\PFSize{15.2}{16}\glyph};}
+\newcommand{\PFField}[4]{\node[anchor=west] at (#1,#2) {\PFSize{#3}{#3}#4};}
+\newcommand{\PFCipRow}[3]{\PFField{180}{#1}{9.0}{\PFHeavy#2\ /\ \zhangyuSong#3}}
+\newcommand\PFNoQR{\relax}% no QR or promotional contact region is painted for this edition
+\newcommand\ProbFrontMatter{%
+ \clearpage\pagenumbering{Roman}\hypersetup{pageanchor=false}%
+ \PFIn{cover}\PFIn{title}\PFIn{copyright}\PFIn{letter}\PFIn{preface}\PFIn{toc}\PFIn{tasks}%
+ \clearpage\hypersetup{pageanchor=true}}

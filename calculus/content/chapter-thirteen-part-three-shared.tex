@@ -1,0 +1,39 @@
+% Chapter 13 Part III shared mathematics and semantic links, source p318–326.
+% One canonical detail map target per heading. The first-tier cards are previews.
+\newcommand{\MultiThirteenPartThreeMapKey}[1]{%
+ \booknavigationanchor{multi13-map-part-three-#1}\label{multi13-label-map-part-three-#1}}
+\newcommand{\MultiThirteenPartThreeBodyKey}[1]{%
+ \booknavigationanchor{multi13-body-part-three-#1}\label{multi13-label-part-three-#1}}
+\newcommand{\MultiThirteenPartThreeTap}[2]{%
+ \IfRefUndefinedExpandable{multi13-label-part-three-#1}{#2}{\booknavigationlink{multi13-body-part-three-#1}{#2}}}
+\newcommand{\MultiThirteenPartThreePreview}[2]{%
+ \IfRefUndefinedExpandable{multi13-label-map-part-three-#1}{#2}{\booknavigationlink{multi13-map-part-three-#1}{#2}}}
+\newcommand{\MultiThirteenPartThreeSection}[2]{%
+ \IfRefUndefinedExpandable{multi13-label-map-part-three-#1}
+ {\BookMapSection[#2][][\MultiThirteenPartThreeBodyKey{#1}]{#2}{}}
+ {\BookMapSection[#2][multi13-map-part-three-#1][\MultiThirteenPartThreeBodyKey{#1}]{#2}{}}}
+\newcommand{\MultiThirteenPartThreeSub}[2]{%
+ \MultiThirteenPartThreeBodyKey{#1}%
+ \MultiThirteenPartThreePreview{#1}{#2}}
+\newcommand{\MultiThirteenPartThreeSubsection}[2]{%
+ \IfRefUndefinedExpandable{multi13-label-map-part-three-#1}
+ {\BookMapSubsection[#2][][\MultiThirteenPartThreeBodyKey{#1}]{#2}{}}
+ {\BookMapSubsection[#2][multi13-map-part-three-#1][\MultiThirteenPartThreeBodyKey{#1}]{#2}{}}}
+\newcommand{\MultiThirteenChainSingle}{%
+ \frac{\mathrm dy}{\mathrm dx}=\frac{\mathrm d\{f[g(x)]\}}{\mathrm dx}
+ =\frac{\mathrm d\{f[g(x)]\}}{\mathrm d[g(x)]}\cdot\frac{\mathrm d[g(x)]}{\mathrm dx}}
+\newcommand{\MultiThirteenChainX}{%
+ \frac{\partial z}{\partial x}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial x}
+ +\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial x}}
+\newcommand{\MultiThirteenChainY}{%
+ \frac{\partial z}{\partial y}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial y}
+ +\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial y}}
+\newcommand{\MultiThirteenChainT}{%
+ \frac{\mathrm dz}{\mathrm dt}=\frac{\partial z}{\partial u}\cdot\frac{\mathrm du}{\mathrm dt}
+ +\frac{\partial z}{\partial v}\cdot\frac{\mathrm dv}{\mathrm dt}}
+\newcommand{\MultiThirteenImplicitOne}{%
+ \frac{\partial z}{\partial x}=-\frac{F'_x}{F'_z},\quad
+ \frac{\partial z}{\partial y}=-\frac{F'_y}{F'_z}}
+\newcommand{\MultiThirteenInvariant}{%
+ \mathrm dz=\frac{\partial z}{\partial u}\,\mathrm du+\frac{\partial z}{\partial v}\,\mathrm dv}
+\newcommand{\MultiThirteenDet}[4]{\begin{vmatrix}#1&#2\\[.3em]#3&#4\end{vmatrix}}

@@ -1,0 +1,21 @@
+% Shared printed TOC composition; only the source-verified lecture rows are local.
+\clearpage\thispagestyle{empty}%
+\pdfbookmark[0]{目录}{laVisibleToc}\phantomsection\label{la_front_toc}\label{toc}\label{latoc}%
+\BookFrontHeading[4mm][-5.5mm]{目\quad 录}%
+\par\vspace*{11mm}\begingroup
+\LAFSize{9.6}{12.0}\selectfont
+\providecommand\BookFrontPublishedContents[3]{#3}%
+\renewcommand\BookFrontPublishedContents[3]{\LAFLink{#1}{#3}}%
+\newcounter{LAFTocRow}
+\newcommand\LAFRow[3]{\stepcounter{LAFTocRow}\FMTOCRow{#1}{第\arabic{LAFTocRow}讲}{#2}{#3}}
+\LAFRow{la_det}{行列式}{1}
+\LAFRow{la_cofactor}{余子式和代数余子式的计算}{19}
+\LAFRow{la_matrix}{矩阵运算}{26}
+\LAFRow{la_rank}{矩阵的秩}{65}
+\LAFRow{la_sys}{线性方程组}{74}
+\LAFRow{la_vec}{向量组}{92}
+\LAFRow{la_eigen}{特征值与特征向量}{106}
+\LAFRow{la_similar}{相似理论}{118}
+\LAFRow{la_quad}{二次型}{135}
+\FMTOCRow{la_appendix}{附\quad 录}{}{158}
+\endgroup

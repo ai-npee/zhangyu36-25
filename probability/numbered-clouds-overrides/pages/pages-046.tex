@@ -1,0 +1,45 @@
+% source-page: pages-046; physical 62; folio visually checked.
+\pbturn
+\stepcounter{chapter}
+\renewcommand\BookOutlineExample{\pbmark{4}{例\space\thebookexample}}
+\pbLecture{problectureD}{多维随机变量及其分布}
+\renewcommand\pbheadright{probHeadD}
+\begin{probmap}{129}{152}{1620}
+\begin{scope}[x=.156mm,y=-.156mm]
+\node[anchor=north west,inner sep=0pt] (SeriesChapterBrush) at(188,132){\ProbLink{probtoc}{\includegraphics[width=115.1mm]{assets/probTitleD.pdf}}};
+\SeriesNumberedChapterCloudsBehind{probability}{\value{pblecture}}{SeriesChapterBrush}
+\node[text=pbblue,font=\sffamily\pbsize{15.2}{18}]at(585,435){\phantomsection\label{probmapD}\pbmark{1}{三向解题法}三\,向\,解\,题\,法};
+\pbRail{156}{540}{1470}
+\draw[pbwire](380,678)--(380,647)--(982,647)--(982,678)
+ (682,615)--(682,647) (682,647)--(682,678);
+\node[pbbig,draw=pbblue,rounded corners=3bp,line width=.85bp,minimum width=53.2mm,minimum height=10.75mm,font=\bfseries\pbsize{12.8}{15}]at(684,580)
+ {\phantomsection\label{probgoalD}\pbmark{2}{多维随机变量及其分布}\ProbLink{proboverviewF}{多维随机变量及其分布}};
+\setcounter{pbmajor}{0}
+\pbMenu{380}{711}{185}{pbDJudge}{判分布}{\pbObjectiveArrow{178}{302}{707}{proboverviewF}}
+\pbMenu{682}{711}{191}{pbDFind}{求分布}{\pbObjectiveArrow{478}{601}{711}{proboverviewG}}
+\pbMenu{982}{711}{174}{pbDUse}{用分布}{\pbObjectiveArrow{783}{907}{712}{proboverviewH}}
+\draw[pbwire](602,840)--(602,872) (295,909)--(295,872)--(981,872)--(981,909)
+ (531,872)--(531,909) (775,872)--(775,909);
+\setcounter{pbmajor}{0}
+\pbMenu{602}{806}{185}{pbDJudge}{判分布}{\pbTip{804}{681}{802}}
+\pbLeaf{295}{949}{276}{96}{map:pbDCdf}{$F(x,y)$是联合分\\[5bp]布函数的充要条件}
+\pbLeaf{531}{949}{250}{96}{map:pbDPmf}{$\{p_{ij}\}$是联合分\\[5bp]布律的充要条件}
+\pbLeaf{775}{949}{274}{96}{map:pbDPdf}{$f(x,y)$是联合概\\[5bp]率密度的充要条件}
+\pbLeaf{981}{931}{176}{53}{map:pbDInv}{反问题}
+\setcounter{pbminor}{0}
+\draw[pbwire](554,1130)--(554,1162) (263,1199)--(263,1162)--(748,1162)--(748,1199)
+ (431,1162)--(431,1199) (580,1162)--(580,1199) (942,1130)--(942,1163)
+ (263,1257)--(263,1286) (431,1257)--(431,1351) (580,1257)--(580,1286) (748,1257)--(748,1351);
+\pbCDHead{554}{1087}{235}{86}{pbDCdf}{$F(x,y)$是联合分\\[5bp]布函数的充要条件}
+\pbCDHead{942}{1087}{223}{86}{pbDPmf}{$\{p_{ij}\}$是联合分\\[5bp]布律的充要条件}
+\pbBLabel{263}{1228}{195}{72}{pbDMonotone}{单调性}
+\pbBLabel{431}{1228}{147}{72}{pbDRight}{右连续性}
+\pbBLabel{580}{1228}{148}{72}{pbDBounds}{有界性}
+\pbBLabel{748}{1228}{147}{72}{pbDNonneg}{非负性}
+\pbBCard{942}{1209}{269}{114}{\ProbLink{pbDPmf}{$\displaystyle p_{ij}\geqslant0$且$\displaystyle\pbCDSum=1$}}
+\pbBLabel{263}{1311}{195}{61}{pbDMonotone}{单调不减函数}
+\pbBLabel{580}{1311}{164}{61}{pbDBounds}{值域为$[0,1]$}
+\pbBCard{431}{1410}{415}{144}{\ProbLink{pbDRight}{$\displaystyle\pbCDLimitX$}\\[5bp]\ProbLink{pbDRight}{$\displaystyle\pbCDLimitY$}}
+\pbBCard{758}{1382}{348}{76}{\ProbLink{pbDNonneg}{$\pbCDRect\geqslant0$}}
+\end{scope}
+\end{probmap}

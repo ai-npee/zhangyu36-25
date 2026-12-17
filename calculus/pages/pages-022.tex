@@ -1,0 +1,44 @@
+% Source page: pages-022
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \textbf{下面两种函数，不易直接看出奇偶性，要注意。}
+\end{bookcjkbody}
+
+\begin{bookexample}\bookexamplelead{已知 $f(x)$ 是定义在 $(-\infty,+\infty)$ 上任意阶可导的奇函数，\allowbreak $g(x)=\ln\left[f(x)+\sqrt{1+f^2(x)}\right]$，\allowbreak 则 $g^{(10)}(0)=$\allowbreak\bookblank[3em]。}
+\bookrole{解}应填 0。
+\[
+\begin{aligned}
+g(-x)&=\ln\left[f(-x)+\sqrt{1+f^2(-x)}\right]\\
+&=\ln\left[-f(x)+\sqrt{1+f^2(x)}\right]
+=\ln\frac1{f(x)+\sqrt{1+f^2(x)}}\\
+&=-\ln\left[f(x)+\sqrt{1+f^2(x)}\right]=-g(x),
+\end{aligned}
+\]
+所以函数 $g(x)=\ln\left[f(x)+\sqrt{1+f^2(x)}\right]$ 为 $(-\infty,+\infty)$ 上的奇函数，因此 $g^{(10)}(x)$ 亦为奇函数，故 $g^{(10)}(0)=0$。
+\end{bookexample}
+
+\begin{bookexample}\bookexamplelead{已知 $f(x)$ 是 $(-\infty,+\infty)$ 上任意阶可导的奇函数，\allowbreak $g(x)=f\left(1-\dfrac2{1+a^{-x}}\right)$，\allowbreak 则 $g^{(6)}(0)=$\allowbreak\bookblank[3em]。}
+\bookrole{解}应填 0。
+\[
+\begin{aligned}
+g(-x)&=f\left(1-\frac2{1+a^x}\right)
+=f\left(1-\frac{2a^{-x}}{1+a^{-x}}\right)\\
+&=f\left(\frac{1-a^{-x}}{1+a^{-x}}\right)
+=-f\left(\frac{a^{-x}-1}{1+a^{-x}}\right)
+=-f\left(1-\frac2{1+a^{-x}}\right)=-g(x),
+\end{aligned}
+\]
+所以函数 $g(x)=f\left(1-\dfrac2{1+a^{-x}}\right)$ 为奇函数，因此 $g^{(6)}(x)$ 亦为奇函数，且显然在 $x=0$ 处有定义，故 $g^{(6)}(0)=0$。
+\end{bookexample}
+
+\bookmappedsubsection{body-property-2}{map-property-2}{单调性}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 用好 $f(x)$ 单调性定义的同号乘积表达式：设 $f(x)$ 在 $[a,b]$ 上单调递增，则对任意 $x_0\in[a,b]$，都有 $(x-x_0)[f(x)-f(x_0)]\ge0$。
+\end{bookcjkbody}
+
+\begin{bookexample}设 $f(x)$ 在 $[a,b]$ 上单调递增，证明 $\displaystyle\int_a^b xf(x)\,\mathrm dx\ge\dfrac{a+b}{2}\int_a^b f(x)\,\mathrm dx$。
+\bookrole{证}由题意，有 $\left(x-\dfrac{a+b}{2}\right)\left[f(x)-f\left(\dfrac{a+b}{2}\right)\right]\ge0$，故
+\[
+\int_a^b\left(x-\frac{a+b}{2}\right)\left[f(x)-f\left(\frac{a+b}{2}\right)\right]\,\mathrm dx\ge0,
+\]
+即 $\displaystyle\int_a^b\left(x-\dfrac{a+b}{2}\right)f(x)\,\mathrm dx\ge0$，于是有 $\displaystyle\int_a^b xf(x)\,\mathrm dx\ge\dfrac{a+b}{2}\int_a^b f(x)\,\mathrm dx$。
+\end{bookexample}

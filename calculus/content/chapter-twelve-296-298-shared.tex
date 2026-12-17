@@ -1,0 +1,12 @@
+% Chapter 12, p296–298 only. Shared formula editions and genuine map/body links.
+\newcommand{\IntApplyEconCost}{C(Q)=\int_0^Q C'(t)\,\mathrm dt+C_0}
+\newcommand{\IntApplyEconRevenue}{R(Q)=\int_0^Q R'(t)\,\mathrm dt}
+\newcommand{\IntApplyEconProfitA}{L(Q)=R(Q)-C(Q)}
+\newcommand{\IntApplyEconProfitB}{\int_0^Q\bigl[R'(t)-C'(t)\bigr]\,\mathrm dt-C_0}
+\newcommand{\IntApplyEconMap}[1]{\booknavigationanchor{intapply-econ-map-#1}\label{intapply-econ-label-map-#1}}
+\newcommand{\IntApplyEconTap}[2]{%
+ \IfRefUndefinedExpandable{intapply-econ-label-#1}{#2}{\booknavigationlink{intapply-econ-body-#1}{#2}}}
+\newcommand{\IntApplyEconHeading}[2]{%
+ \bookproseparagraph
+ \booknavigationanchor{intapply-econ-body-#1}\label{intapply-econ-label-#1}%
+ \textbf{\IfRefUndefinedExpandable{intapply-econ-label-map-#1}{#2}{\booknavigationlink{intapply-econ-map-#1}{#2}}}\par}

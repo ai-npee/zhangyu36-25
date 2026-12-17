@@ -1,0 +1,61 @@
+% 2025 source physical 303, printed 286. Continues only the blue booknote opened in p285.
+\[
+ \left|\int_0^1 f(x)\,\mathrm dx-\frac1n\sum_{k=1}^n f\!\left(\frac{k-1}{n}\right)\right|
+ \le \frac M{2n}.
+\]
+
+\bookprinciple{证} $\displaystyle\int_0^1 f(x)\,\mathrm dx
+=\sum_{k=1}^n\int_{(k-1)/n}^{k/n}f(x)\,\mathrm dx$，记
+$S_n=\dfrac1n\displaystyle\sum_{k=1}^n f\!\left(\dfrac{k-1}{n}\right)$。则
+\[
+\begin{aligned}
+ 0&\le \left|\int_0^1f(x)\,\mathrm dx-S_n\right|
+   =\left|\sum_{k=1}^n\int_{(k-1)/n}^{k/n} f(x)\,\mathrm dx
+       -\sum_{k=1}^n f\!\left(\frac{k-1}{n}\right)\cdot\frac1n\right|\\
+ &\le\sum_{k=1}^n\int_{(k-1)/n}^{k/n}
+      \left|f(x)-f\!\left(\frac{k-1}{n}\right)\right|\,\mathrm dx\\
+ &=\sum_{k=1}^n\int_{(k-1)/n}^{k/n}|f'(\xi_k)|\left(x-\frac{k-1}{n}\right)\mathrm dx
+     \quad\left(\xi_k\text{ 介于 }\frac{k-1}{n}\text{、}\frac{k}{n}\text{ 之间}\right)\\
+ &\le M\cdot\sum_{k=1}^n\int_{(k-1)/n}^{k/n}\left(x-\frac{k-1}{n}\right)\mathrm dx
+       \quad\text{（}M\text{ 为 }|f'(\xi_k)|\text{ 的最大值）}\\
+ &\booklongequal{\scriptstyle x-\frac{k-1}{n}=t}
+   M\cdot\sum_{k=1}^n
+   \bookprintedmathcue[direction=below,flow=none,mark=rectangle,mark-padding=.55pt,
+                        width=11mm,gap=.8mm,annotation-layout=reserve]
+      {\displaystyle\int_0^{1/n}t\,\mathrm dt}{$=\dfrac1{2n^2}$}
+   =M\cdot\frac1{2n^2}\cdot n=\frac{M}{2n}.
+\end{aligned}
+\]
+证毕。
+
+事实上，由于 $\displaystyle\lim_{n\to+\infty}M\cdot\frac1{2n}=0$，故
+$\displaystyle\lim_{n\to+\infty}S_n=\int_0^1f(x)\,\mathrm dx$，且指出了收敛速度。
+
+\IntEqPartReturn{riemann-taylor}{（3）用泰勒展开式法。}
+
+设 $f''(x)<0$，则
+\[
+ f(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(\xi)}2(x-x_0)^2
+    \le f(x_0)+f'(x_0)(x-x_0).
+\]
+两边积分，用积分保号性。
+
+此外，极限定义 $|f(x)-A|<\varepsilon$，常用不等式均可作为推理的重要帮手。
+
+这类数学题的演练，可以实质上达到微积分的核心思想，掌握微积分的核心方法。
+
+同样地，对于函数族 $f_n(x)$，亦可构造 $g_n(x)$，按同样的方法处理。
+\end{booknote}
+
+\begin{bookexample}[example-11-31]
+设 $f(x)$ 可积，且 $\displaystyle\lim_{x\to+\infty}f(x)=a$，证明
+$\displaystyle\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm dt=a$。
+
+\bookrole{证}欲证 $\displaystyle\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm dt=a$，
+且 $\displaystyle\lim_{x\to+\infty}\frac1x\int_0^x a\,\mathrm dt=a$，即证
+\[
+ \lim_{x\to+\infty}\left(\frac1x\int_0^x f(t)\,\mathrm dt
+                      -\frac1x\int_0^x a\,\mathrm dt\right)
+ =\lim_{x\to+\infty}\frac1x\int_0^x[f(t)-a]\,\mathrm dt=0.
+\]
+% p287 continues this same proof.

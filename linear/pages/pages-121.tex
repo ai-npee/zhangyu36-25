@@ -1,0 +1,39 @@
+% 原印121，物理137；承一、1的全闭页，开启例8.1。
+\input{pages/figures/similarbody.tex}
+\LAtopic{sim_sufficient}{充分条件}
+\LSBcue{$\LAA$ 实对称$\begin{cases}\lambda_1\ne\lambda_2\Rightarrow\LSimXi_1\perp\LSimXi_2,\\
+ \lambda_1=\lambda_2\Rightarrow\LSimXi_1,\LSimXi_2\text{线性无关}\end{cases}$\qquad
+ $\LAA$ 普通$\begin{cases}\lambda_1\ne\lambda_2\Rightarrow\LSimXi_1,\LSimXi_2\text{线性无关},\\
+ \lambda_1=\lambda_2\Rightarrow\LSimXi_1,\LSimXi_2\text{可能线性相关，也可能线性无关}\end{cases}$}
+\LSBcaption{sufficient_1}{实对称矩阵}$\LAA$ 是实对称矩阵 $\Rightarrow \LSimA$．
+\begin{booknote}
+若 $\LAA$ 是实对称矩阵，则 $\LAA$ 必有 $n$ 个线性无关的特征向量，故 $\LSimA$．
+\end{booknote}
+\LSBcaption{sufficient_2}{n个互异特征值}$\LAA$ 有 $n$ 个互异特征值 $\Rightarrow \LSimA$．
+\begin{booknote}
+由于不同特征值对应的特征向量线性无关，故当 $\LAA$ 有 $n$ 个互异特征值时，$\LAA$ 必有 $n$ 个线性无关的特征向量，故 $\LSimA$．
+\end{booknote}
+\LSBcaption{sufficient_3}{幂等于单位阵}$\LAA^k=\LAE$（$k$ 为正整数）$\Rightarrow \LSimA$．
+\LSBcaption{sufficient_4}{两互异根的矩阵方程}$\LAA^2-(k_1+k_2)\LAA+k_1k_2\LAE=\LAO$ 且 $k_1\ne k_2\Rightarrow \LSimA$．
+\LSBcaption{sufficient_5}{秩1且迹非零}$r(\LAA)=1$ 且 $\LSBdet(\LAA)\ne0\Rightarrow \LSimA$．
+\LAtopic{sim_necessary}{必要条件}
+\LArow[1]{\hspace*{2em}$\LSimA\Rightarrow r(\LAA)=$ 非零特征值的个数（重根按重数算）．}
+\LArow[0]{\hspace*{62bp}{\color{LAcyan}\LAsize{7.4}{11}$\longrightarrow r(\LAA)=r(\LSimP^{-1}\LAA\LSimP)=r(\LSimL)$}}
+\LAtopic{sim_negative}{否定条件}
+\LSBcaption{negative_1}{非零幂零矩阵}$\LAA\ne\LAO$，$\LAA^k=\LAO$（$k$ 为大于 $1$ 的整数）$\Rightarrow \LAA$ 不可相似对角化．
+\LSBcaption{negative_2}{同一特征值的非数量矩阵}$\LAA$ 的特征值全为 $k$，但 $\LAA\ne k\LAE\Rightarrow\LAA$ 不可相似对角化．
+\begin{bookexample}[ex_sim_1]
+设矩阵 $\LAA=\begin{bmatrix}2&1&0\\1&2&0\\1&a&b\end{bmatrix}$ 仅有两个不同的特征值．若 $\LAA$ 相似于对角矩阵，求 $a,b$ 的值，并求可逆矩阵 $\LSimP$，使得 $\LSimP^{-1}\LAA\LSimP$ 为对角矩阵．
+\begin{booksolution}
+因为
+\LAeq[2]{|\lambda\LAE-\LAA|=\begin{vmatrix}\lambda-2&-1&0\\-1&\lambda-2&0\\-1&-a&\lambda-b\end{vmatrix}
+=(\lambda-b)(\lambda-1)(\lambda-3),}
+所以 $\LAA$ 的特征值为 $\lambda_1=b,\lambda_2=1,\lambda_3=3$．
+
+因为矩阵 $\LAA$ 仅有两个不同的特征值，所以 $\lambda_1=\lambda_2$ 或 $\lambda_1=\lambda_3$．
+\LAcycle
+\par\indent\LAcircle{ex_sim_1_one}当 $\lambda_1=\lambda_2=1$ 时，有 $b=1$．因为 $\LAA$ 相似于对角矩阵，所以 $r(\LAE-\LAA)=1$，故 $a=1$．
+
+解方程组 $(\LAE-\LAA)\LSBX=\LAZ$，得 $\LAA$ 的对应于特征值 $1$ 的线性无关的特征向量 $\LSimXi_1=\LSBVi{-1}10$，$\LSimXi_2=\LSBVi001$．
+
+对于 $\lambda_3=3$，解方程组 $(3\LAE-\LAA)\LSBX=\LAZ$，得 $\LAA$ 的对应于特征值 $3$ 的特征向量 $\LSimXi_3=\LSBVi111$．

@@ -1,0 +1,46 @@
+% source-page: pages-057
+\pbturn
+\begin{bookexample}[probexDAF]
+\pbBDense
+设二维正态随机变量$(X,Y)$的概率密度为$f(x,y)$，已知条件概率密度$f_{X\mid Y}(x\mid y)=\displaystyle\pbDGXY$和$f_{Y\mid X}(y\mid x)=\displaystyle\pbDGYX$，则$f(x,y)=$\bookblank[4em]．
+\begin{bookanalysis}
+由于$f_{X\mid Y}(x\mid y)=\dfrac{f(x,y)}{f_Y(y)}$，$f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}$，则$\dfrac{f_{X\mid Y}(x\mid y)}{f_{Y\mid X}(y\mid x)}=\dfrac{f_X(x)}{f_Y(y)}$，从而将$x$，$y$的函数分离．再由$f(x,y)=f_{X\mid Y}(x\mid y)\cdot f_Y(y)$即可求得$f(x,y)$．
+\end{bookanalysis}
+\begin{booksolution}
+\pbBSolAnchor{probexDAF}应填$\displaystyle\pbDGJoint$．
+\pbgap{5}
+由于
+\pbgap{6}
+\pbeq{\frac{f_{X\mid Y}(x\mid y)}{f_{Y\mid X}(y\mid x)}=\frac{f_X(x)}{f_Y(y)}
+ =\mathrm e^{-\frac23\left[\left(x^2-xy+\frac{y^2}4\right)-\left(y^2-xy+\frac{x^2}4\right)\right]}
+ =\mathrm e^{-\frac{x^2-y^2}2}=\frac{\pbDGI x}{\pbDGI y}\ ,}
+\pbgap{6}
+\noindent 且二维正态分布的两个边缘分布都是正态分布的形式，故可令$f_X(x)=C\pbDGI x$，$f_Y(y)=C\pbDGI y$，其中$C$为常数．由$\displaystyle\pbDFullInt f_X(x)\mathrm dx=1$，$\displaystyle\pbDFullInt f_Y(y)\mathrm dy=1$，得$C=\dfrac1{\sqrt{2\pi}}$，即$f_X(x)=\dfrac1{\sqrt{2\pi}}\pbDGI x$，$f_Y(y)=\dfrac1{\sqrt{2\pi}}\pbDGI y$．故
+\pbgap{5}
+\pbeq{f(x,y)=f_{X\mid Y}(x\mid y)\cdot f_Y(y)=\pbDGXY\ \cdot\ \frac1{\sqrt{2\pi}}\pbDGI y=\pbDGJoint\ .}
+\end{booksolution}
+\end{bookexample}
+\pbBTopic{pbDIndependence}{判独立}
+\begin{booktext}
+\setcounter{pbDCondition}{0}
+\pbDCondition{pbDIndependentF}{分布函数}$X$与$Y$相互独立$\Leftrightarrow$对任意$x$，$y$，$F(x,y)=F_X(x)\cdot F_Y(y)$．
+\pbgap{3}
+$X,Y$不独立$\Leftrightarrow$存在$x_0,y_0$，使$A=\{X\leqslant x_0\}$与$B=\{Y\leqslant y_0\}$不独立，即$F(x_0,y_0)\ne F_X(x_0)\cdot F_Y(y_0)$．
+\pbgap{3}
+因此，证明不独立的常用方法：找$x_0,y_0$，使$0<P\{X\leqslant x_0\},P\{Y\leqslant y_0\}<1$，
+\pbgap{3}
+\pbeq{\{X\leqslant x_0\}\subset\{Y\leqslant y_0\}\ \text{或}\ \{Y\leqslant y_0\}\subset\{X\leqslant x_0\}\ \text{或}\ \{X\leqslant x_0,Y\leqslant y_0\}=\varnothing\ .}
+\pbgap{3}
+\pbDCondition{pbDIndependentP}{离散型随机变量}若$(X,Y)$为二维离散型随机变量，$X$与$Y$相互独立$\Leftrightarrow$对任意$i$，$j$，$p_{ij}=p_{i\cdot}p_{\cdot j}$．
+\pbDCondition{pbDIndependentRows}{每行元素对应成比例}由\pbQ{pbDIndependentP}知，$(X,Y)$的分布律为
+\pbgap{5}
+\noindent\makebox[\linewidth][c]{\input{pages/figures/figure-057-001.tex}}
+\pbgap{5}
+\noindent 其中$p_{ij}\ne0,i=1,2,j=1,2,3$，且满足$\begin{bmatrix}p_{1\cdot}\\p_{2\cdot}\end{bmatrix}
+ \begin{bmatrix}p_{\cdot1}&p_{\cdot2}&p_{\cdot3}\end{bmatrix}=\begin{bmatrix}p_{11}&p_{12}&p_{13}\\p_{21}&p_{22}&p_{23}\end{bmatrix}$，即
+\pbgap{5}
+\pbeq{\frac{p_{11}}{p_{21}}=\frac{p_{12}}{p_{22}}=\frac{p_{13}}{p_{23}}\ .}
+\pbgap{4}
+又以上过程可逆，故可有重要结论：当$p_{ij}\ne0$时，$X$，$Y$独立$\Leftrightarrow$联合分布律的每行元素对应成比例．故可由联合分布律的每行元素是否对应成比例来判断$X$，$Y$是否独立．
+\pbgap{4}
+\pbDCondition{pbDIndependentDensity}{连续型随机变量}若$(X,Y)$为二维连续型随机变量，$X$与$Y$相互独立$\Leftrightarrow$对任意$x$，$y$，$f(x,y)=f_X(x)f_Y(y)$．

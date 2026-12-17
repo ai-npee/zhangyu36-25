@@ -1,0 +1,33 @@
+% Chapter 13 dependency tree diagrams. Crossings here are distinct mathematical dependencies.
+\usetikzlibrary{calc,arrows.meta}
+\newcommand{\MultiPartialTree}[1]{%
+ \begin{tikzpicture}[baseline=-1.85pt,x=1mm,y=1mm,font=\scriptsize,inner sep=1pt]
+ \node (f) at (0,0) {$#1$};
+ \node (u) at (7,3) {$u$}; \node (v) at (7,-3) {$v$};
+ \node (x) at (15,3) {$x$}; \node (y) at (15,-3) {$y$};
+ \draw[line width=.33bp] (f.east)--(u.west) (f.east)--(v.west)
+   (u.east)--(x.west) (u.east)--(y.west) (v.east)--(x.west) (v.east)--(y.west);
+ \end{tikzpicture}}
+\newcommand{\MultiRadialTree}{%
+ \begin{tikzpicture}[baseline=-1.85pt,x=1mm,y=1mm,font=\scriptsize,inner sep=1pt]
+ \node (u) at (0,0) {$u$}; \node (t) at (7,0) {$t$};
+ \node (x) at (14,3) {$x$}; \node (y) at (14,-3) {$y$};
+ \draw[line width=.33bp] (u.east)--(t.west) (t.east)--(x.west) (t.east)--(y.west);
+ \end{tikzpicture}}
+\newcommand{\MultiPartialWorked}{%
+ \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=1pt,text=bookblue,font=\scriptsize},baseline=(f.base)]
+ \node (f) at (0,0) {$f$};
+ \node (u) at (12,5) {$u$}; \node (v) at (12,-5) {$v$};
+ \node (x) at (34,5) {$x$}; \node (y) at (34,-5) {$y$};
+ \node[above=1.5mm] at (u.north) {$u=x$};
+ \node[below=1.5mm] at (v.south) {$v=x-y$};
+ \draw[bookblue,line width=.53bp] (f.east)--(u.west) (f.east)--(v.west)
+   (u.east)--(x.west) (v.east)--(x.west) (v.east)--(y.west);
+ \end{tikzpicture}}
+\newcommand{\MultiDiffMapText}[2]{\booknavigationlink{multi13-body-part-four-#1}{#2}}
+\newcommand{\MultiDiffMapAnchor}[1]{\booknavigationanchor{multi13-map-part-four-#1}\label{multi13-label-map-part-four-#1}}
+\makeatletter
+\newcommand{\MultiDiffInline}[2]{%
+ \booknavigationanchor{multi13-body-part-four-#1}\label{multi13-label-part-four-#1}%
+ \@ifundefined{r@multi13-label-map-part-four-#1}{#2}{\booknavigationlink{multi13-map-part-four-#1}{#2}}}
+\makeatother

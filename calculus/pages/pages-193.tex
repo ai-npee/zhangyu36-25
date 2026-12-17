@@ -1,0 +1,54 @@
+% Source page: pages-193; scan physical page 210.
+\[
+\lim_{n\to\infty}\frac n{n+2}\cdot\sum_{i=1}^n\left(\frac in\right)^2\left(1-\frac in\right)\frac1n
+=1\cdot\int_0^1 x^2(1-x)\,\mathrm dx=\frac1{12},
+\]
+故由夹逼准则得，$\displaystyle\lim_{n\to\infty}\frac1{n^3}\sum_{i=1}^n i^2(n-i)\cdot\frac1{n+\varphi(x)}=\frac1{12}$，选(A)。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-8-3]
+$\displaystyle\lim_{n\to\infty}\left[\frac n{n^2+1}+\frac n{n^2+1+1}+\frac n{n^2+1+2^2}+\cdots+\frac n{n^2+1+(n-1)^2}\right]={}$\bookblank。
+\bookrole{解} 应填 $\dfrac\pi4$。
+\[
+\text{原式}=\lim_{n\to\infty}\sum_{i=0}^{n-1}\frac n{n^2+1+i^2}
+=\lim_{n\to\infty}\sum_{i=0}^{n-1}\frac1{1+\dfrac{i^2+1}{n^2}}\cdot\frac1n,
+\]
+因为 $\dfrac{i^2}{n^2}<\dfrac{i^2+1}{n^2}<\dfrac{(i+1)^2}{n^2}$，所以 $\dfrac1{1+\dfrac{(i+1)^2}{n^2}}<\dfrac1{1+\dfrac{i^2+1}{n^2}}<\dfrac1{1+\dfrac{i^2}{n^2}}$，从而
+\[
+\sum_{i=0}^{n-1}\frac1{1+\dfrac{(i+1)^2}{n^2}}\cdot\frac1n
+<\sum_{i=0}^{n-1}\frac1{1+\dfrac{i^2+1}{n^2}}\cdot\frac1n
+<\sum_{i=0}^{n-1}\frac1{1+\dfrac{i^2}{n^2}}\cdot\frac1n,
+\]
+其中
+\[
+\lim_{n\to\infty}\sum_{i=0}^{n-1}\frac1{1+\dfrac{(i+1)^2}{n^2}}\cdot\frac1n
+=\lim_{n\to\infty}\sum_{i=1}^n\frac1{1+\dfrac{i^2}{n^2}}\cdot\frac1n
+=\int_0^1\frac{\mathrm dx}{1+x^2}=\frac\pi4,
+\]
+\[
+\lim_{n\to\infty}\sum_{i=0}^{n-1}\frac1{1+\dfrac{i^2}{n^2}}\cdot\frac1n
+=\int_0^1\frac{\mathrm dx}{1+x^2}=\frac\pi4,
+\]
+故 $\displaystyle\lim_{n\to\infty}\sum_{i=0}^{n-1}\frac1{1+\dfrac{i^2+1}{n^2}}\cdot\frac1n=\frac\pi4$，即原式 $=\dfrac\pi4$。
+\end{bookexample}
+
+\begin{bookexample}[example-8-4]
+设 $a\in(0,1)$，则 $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\frac i{ni+a}\sin\frac in={}$\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$a-\cos a$}
+  {$a-\sin a$}
+  {$1-\cos 1$}
+  {$1-\sin 1$}
+\bookrole{解} 应选(C)。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $a>0$，于是 $\dfrac1{n+a}=\dfrac i{ni+ai}<\dfrac i{ni+a}<\dfrac i{ni}=\dfrac1n$，又
+\[
+\lim_{n\to\infty}\sum_{i=1}^n\frac1n\sin\frac in=\int_0^1\sin x\,\mathrm dx=1-\cos1,
+\]
+\[
+\lim_{n\to\infty}\sum_{i=1}^n\frac1{n+a}\sin\frac in
+=\lim_{n\to\infty}\frac n{n+a}\sum_{i=1}^n\frac1n\sin\frac in
+=\int_0^1\sin x\,\mathrm dx=1-\cos1,
+\]

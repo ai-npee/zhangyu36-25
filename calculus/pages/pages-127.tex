@@ -1,0 +1,46 @@
+% Source page: pages-127. Two-column printed retrieval chart.
+\begin{booktext}
+\begingroup
+\let\bookcircled\bookmapcircled
+\begin{bookguidedmap}[bookblue!80!blue]{179}
+  \node[guideleaf,text width=47mm] (product) at (41,0)
+    {\booknavigationanchor{mvt-map-product}\hyperref[mvt-body-product]{1.1 \SixProductTitle}};
+  \node[guideleaf,text width=47mm] (second) at (116,0)
+    {\booknavigationanchor{mvt-map-product-second}\hyperref[mvt-body-product-second]{1.2 \SixProductSecondTitle}};
+  \SixColumnPrompt{product}
+  \SixColumnPrompt{second}
+  \node[guideleaf,below=5mm of product] (productRule)
+    {$\displaystyle\SixProductRule$};
+  \node[guideleaf,below=5mm of second] (secondRule)
+    {$\displaystyle\SixProductSecondRule$};
+  \node[guidepanel,densely dashed,text width=68mm,below=5mm of productRule] (productExamples) {%
+    \begin{bookcircleditems}
+    \SixFirstProducts*
+    \SixLastProducts*
+    \end{bookcircleditems}
+    \textbf{【注】}\bookmapcircled{4} 本质上是一阶齐次线性微分方程的求解方法。};
+  \node[guidepanel,densely dashed,text width=58mm,below=5mm of secondRule] (secondExample) {%
+    $\displaystyle\left[f(x)\cdot e^x\right]''=e^x[f''(x)+2f'(x)+f(x)]$};
+  \node[guideleaf,text width=32mm,below=7mm of secondExample] (quotient)
+    {\booknavigationanchor{mvt-map-quotient}\hyperref[mvt-body-quotient]{1.3 \SixQuotientTitle}};
+  \SixColumnPrompt{quotient}
+  \node[guideleaf,below=5mm of quotient] (quotientRule)
+    {$\displaystyle\SixQuotientRule$};
+  \node[guidepanel,densely dashed,text width=61mm,below=5mm of quotientRule] (quotientExamples) {%
+    \begin{bookcircleditems}
+    \item $\displaystyle\left[\frac{f(x)}x\right]'=\frac{f'(x)x-f(x)}{x^2}$。\\
+    见到 $f'(x)x-f(x)$，$x\ne0$，令 $\displaystyle F(x)=\frac{f(x)}x$。
+    \item $\displaystyle\left[\frac{f'(x)}{f(x)}\right]'=\frac{f''(x)f(x)-[f'(x)]^2}{f^2(x)}$。\\
+    见到 $f''(x)f(x)-[f'(x)]^2$，$f(x)\ne0$，令 $\displaystyle F(x)=\frac{f'(x)}{f(x)}$。
+    \item $\displaystyle[\ln f(x)]'=\frac{f'(x)}{f(x)}$，故\\
+    $\displaystyle\begin{aligned}\relax[\ln f(x)]''&=\left[\frac{f'(x)}{f(x)}\right]'\\
+    &=\frac{f''(x)f(x)-[f'(x)]^2}{f^2(x)}.\end{aligned}$\\
+    见到 $f''(x)f(x)-[f'(x)]^2$，$f(x)\ne0$，亦可考虑令 $F(x)=\ln f(x)$。
+    \end{bookcircleditems}};
+  \draw[guideedge] (product.south)--(productRule.north)
+    (productRule.south)--(productExamples.north)
+    (second.south)--(secondRule.north) (secondRule.south)--(secondExample.north)
+    (quotient.south)--(quotientRule.north) (quotientRule.south)--(quotientExamples.north);
+\end{bookguidedmap}
+\endgroup
+\end{booktext}

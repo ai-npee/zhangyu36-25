@@ -1,0 +1,48 @@
+% Source page: pages-012
+\begin{bookexample}设 $f\left(x+\dfrac1x\right)=\dfrac{x+x^3}{1+x^4}$，则当 $x\ge2$ 时，$f(x)=\bookblank[4em]$。
+\bookrole{解}应填 $\dfrac{x}{x^2-2}$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $f\left(x+\frac1x\right)=\frac{x+x^3}{1+x^4}
+=\frac{x+\frac1x}{x^2+\frac1{x^2}}
+=\frac{x+\frac1x}{\left(x+\frac1x\right)^2-2}$，
+因此当 $x\ge2$ 时，$f(x)=\dfrac{x}{x^2-2}$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-1-21]求区间 $(0,+\infty)$ 上的正值可导函数 $f(x)$，使其满足对任给的 $x>0$ 都有 $f'\left(\dfrac1x\right)=\dfrac{x}{f(x)}$，且 $f(1)=2$。
+\bookrole{解}令 $t=\dfrac1x$，$t>0$，则 $f\left(\dfrac1t\right)f'(t)=\dfrac1t$，并令 $g(x)=f(x)f\left(\dfrac1x\right)$，$x\in(0,+\infty)$，则
+\[
+g'(x)=f'(x)f\left(\frac1x\right)+f(x)f'\left(\frac1x\right)\left(-\frac1{x^2}\right)
+=\frac1x-\frac1x=0,
+\]
+故 $g(x)$ 为常数，令其为 $C$，则
+$C=g(x)=f(x)f\left(\frac1x\right)
+=f(x)\left[\frac1x\cdot\frac1{f'(x)}\right]$，
+于是
+\[
+\frac{f'(x)}{f(x)}=\frac1{Cx}.
+\]
+对上式两边积分，有
+\[
+\ln f(x)=\frac1C\ln x+\ln C_1,\qquad C_1>0,
+\]
+于是对 $x>0$，有 $f(x)=C_1x^{\frac1C}$，由 $f(1)=2$，知 $C_1=2$，又 $f'(1)=\dfrac1{f(1)}=\dfrac12$，知 $\left.\dfrac2C\cdot x^{\frac1C-1}\right|_{x=1}=\dfrac12$，因此 $C=4$，故
+\[
+f(x)=2x^{\frac14},\quad x>0.
+\]
+\end{bookexample}
+
+\begin{booknote}
+一些常见函数往往用微分方程形式给出，如：
+
+\bookcircled{1} $y=x(\sin x+C)$ 可由微分方程 $xy'=y+x^2\cos x$（$x>0$）获得。
+
+\bookprinciple{解}由 $xy'=y+x^2\cos x$ 整理得，$y'-\dfrac1x y=x\cos x$，利用一阶线性微分方程通解公式，得
+\[
+y=e^{\int\frac1x\,\mathrm dx}\left(\int x\cos x\cdot e^{-\int\frac1x\,\mathrm dx}\,\mathrm dx+C\right)=x(\sin x+C).
+\]
+
+\bookcircled{2} $y=\dfrac{\ln x+C}{x}$ 可由微分方程 $(xy-1)\,\mathrm dx+x^2\,\mathrm dy=0$（$x>0$）获得。
+
+\bookprinciple{解}由 $(xy-1)\,\mathrm dx+x^2\,\mathrm dy=0$ 整理得 $y'+\dfrac1x y=\dfrac1{x^2}$，利用一阶线性微分方程通解公式，得

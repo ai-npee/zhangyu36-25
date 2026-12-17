@@ -1,0 +1,40 @@
+% 印151，物理167。紧接上一页的第③条证明，不重置圈号。
+\input{pages/figures/quadtail.tex}
+\Needspace{131mm}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_results_4} 若$\LAA$正定且是正交矩阵，则$\LAA=\LAE$．}
+\begin{booknote}
+\textbf{证}\quad 由$\LAA$正定，知$\LAA$的特征值均为正实数．又$\LAA$是正交矩阵，所以$\LAA$的实特征值只可能为$\pm1$，故$\LAA$的特征值全为$1$．又因为$\LAA$为实对称矩阵，故存在正交矩阵$\LSimP$，使得$\LSimP\LAT\LAA\LSimP=\LAE$，于是有
+\LAeq[2]{\LAA=\LSimP\LAE\LSimP\LAT=\LAE.}
+\end{booknote}
+\begin{bookexample}[ex_quad_11]
+若$\LAA$是$n$阶正定矩阵，$\LAB$是$n$阶反对称矩阵，证明$(\LAA+\LAB)\,\LQx=\LAZ$仅有零解．
+\begin{bookproof}
+若$(\LAA+\LAB)\,\LQx=\LAZ$有非零解$\LQxi$，则$\LQxi\LAT\,(\LAA+\LAB)\,\LQxi=0$，$\LQxi\ne\LAZ$，又由于$\LAB=-\LAB\LAT$，则$\LQx\LAT\LAB\LQx=-\LQx\LAT\LAB\LAT\LQx=-(\LQx\LAT\LAB\LAT\LQx)\LAT=-(\LQx\LAT\LAB\LQx)$，即$\LQx\LAT\LAB\LQx=0$．
+\LArow[1]{\hspace*{2em}又\hfill$0=\LQxi\LAT\,(\LAA+\LAB)\,\LQxi=\LQxi\LAT\LAA\LQxi+\LQxi\LAT\LAB\LQxi=\LQxi\LAT\LAA\LQxi>0,$\hfill\null}
+\LArow[1]{矛盾，故仅有零解．}
+\end{bookproof}
+\begin{booknote}
+若方程仅有零解，则$|\LAA+\LAB|\ne0$．
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[ex_quad_12]
+设二次型
+\LAeq[5]{f=a\LQTsum x_i^2+b\LQTsum x_ix_{n-i+1},}
+\LArow[4]{其中$a$，$b$为实数，$n$为偶数，若$f$正定，则\bookchoiceblank．}
+\bookchoices[mode=four,label=paren]{$a>b$}{$|a|>b$}{$a>|b|$}{$a\ge|b|$}
+\begin{booksolution}
+应选（C）．
+
+当$n=2k\,(k=1,\,2,\,\cdots)$时，二次型矩阵为
+\LAeq[5]{\LAA=\begin{bmatrix}\LQTcross a b\end{bmatrix},}
+\LArow[7]{\makebox[\linewidth][c]{\begin{tikzpicture}[baseline=(det.base),inner sep=0pt]
+\node(det){$\displaystyle|\lambda\LAE-\LAA|=\begin{vmatrix}\LQTcross{\lambda-a}{-b}\end{vmatrix}$};
+\node[anchor=base west](rhs)at(det.base east){$ {}=(\lambda-a+b)^k\,(\lambda-a-b)^k,$};
+\node[lanote,anchor=south west,overlay](c)at([xshift=11mm,yshift=7mm]rhs.base west){见\bookcrossref{la_det}{第1讲}的“\bookcrossref{topx}{（三）1.（2）}”};
+\draw[latip,overlay]([xshift=-1bp]c.west)to[bend right=14]([xshift=4bp]rhs.north west);
+\end{tikzpicture}}}
+\LArow[6]{即$\LAA$的特征值为$a+b$（$k$重），$a-b$（$k$重），故当$a+b>0$，$a-b>0$时，即$a>|b|$时，$\LAA$正定，也即$\LQfun$正定．}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_quad_13]
+设实对称矩阵$\LAA_{n\times n}$正定，证明：对于任给的$n$维列向量$\LAal$，$\LAbe$，均有

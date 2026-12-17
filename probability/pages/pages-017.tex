@@ -1,0 +1,47 @@
+% source-page: pages-017
+\pbturn
+\begin{probnote}
+\pbterm{证}\quad 由$A$与$B$相互有利，有$P(AB)>P(A)P(B)$，于是
+\pbeq{P(AB)-P(A)P(AB)>P(A)P(B)-P(A)P(AB),}
+\pbgap{6}
+\noindent 即$\dfrac{P(AB)}{P(A)}>\dfrac{P(B)-P(AB)}{1-P(A)}=\dfrac{P(B\bar A)}{P(\bar A)}$，也即$P(B\mid A)>P(B\mid\bar A)$．\par
+\noindent 以上过程可逆，证毕．
+\end{probnote}
+\pbgap{12}
+\pbRule{pbCertain}若$P(A)=0$或$P(A)=1$，则$A$与任意事件$B$相互独立．\pbIndepCue
+\pbgap{10}
+\begin{probnote}
+\pbterm{证}\quad 若$P(A)=0$，由“\pbRuleRef{pbFormulas}{pbMonotone}{pbSandwich}”，有$P(AB)\leqslant P(A)$，故$0\leqslant P(AB)\leqslant P(A)=0$，则$P(AB)=0$，于是$P(A)P(B)=P(AB)$；\par
+\noindent 若$P(A)=1$，则$P(\bar A)=1-P(A)=0$，又由“\pbRuleRef{pbFormulas}{pbMonotone}{pbSandwich}”，有$0\leqslant P(B\bar A)\leqslant P(\bar A)=0$，知$P(B\bar A)=0$，又$P(B\bar A)=P(B)-P(AB)$，故$P(B)=P(AB)$，即$P(A)P(B)=P(AB)$．
+\end{probnote}
+\pbgap{8}
+\pbRule{pbUnlikely}若$0<P(A)<1$，$0<P(B)<1$，且$A$与$B$互斥或存在包含关系，则$A$与$B$一定不独立．
+\pbgap{8}
+\begin{probnote}
+\pbterm{证}\quad 若$AB=\varnothing$，则$P(AB)=0\ne P(A)P(B)$，故$A$，$B$不独立．\par
+\noindent 若$A\subseteq B$，则$AB=A$，从而$P(AB)=P(A)\ne P(A)P(B)$，故$A$，$B$不独立．
+\end{probnote}
+\end{probknowledge}
+\pbgap{12}
+\begin{probexample}{probexAAS}
+设$A$，$B$为随机事件，$0<P(A)<1$，$0<P(B)<1$．若$P(A\mid B)>P(A\mid\bar B)$，证明$P(B\mid A)>P(B\mid\bar A)$．
+\pbgap{6}
+\begin{probproof}
+由$P(A\mid B)>P(A\mid\bar B)$，有
+\pbgap{5}
+\pbeq{\frac{P(AB)}{P(B)}>\frac{P(A)-P(AB)}{1-P(B)},}
+\noindent 即
+\pbeq{P(AB)-P(B)P(AB)>P(A)P(B)-P(B)P(AB),}
+\noindent 也即
+\pbeq{P(AB)>P(A)P(B)\ .}
+两边同时减去$P(A)P(AB)$，有
+\pbgap{3}
+\pbeq{P(AB)-P(A)P(AB)>P(A)P(B)-P(A)P(AB),}
+\pbSo{于是}{P(AB)[1-P(A)]>P(A)[P(B)-P(AB)],}
+\pbSo{即}{P(AB)P(\bar A)>P(A)P(B\bar A),}
+\pbgap{6}
+\pbSo{故}{\frac{P(AB)}{P(A)}>\frac{P(B\bar A)}{P(\bar A)},}
+\pbgap{6}
+\pbSo{即}{P(B\mid A)>P(B\mid\bar A)\ .}
+证毕．
+\end{probproof}

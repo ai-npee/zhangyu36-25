@@ -1,0 +1,31 @@
+% Lecture 6: mathematical identities used in both the map and the exposition.
+% Chapter/section/example/solution roles, wire geometry and heading anchors remain shared.
+\newcommand\pbFMint{\int_{-\infty}^{+\infty}}
+\newcommand\pbFMpair{\pbFMint\!\pbFMint}
+\newcommand\pbFMmin{Y=\min\{X_1,X_2,\cdots,X_n\}}
+\newcommand\pbFMmax{Z=\max\{X_1,X_2,\cdots,X_n\}}
+\newcommand\pbFMfy{f_Y(y)=n[1-F(y)]^{n-1}f(y)}
+\newcommand\pbFMfz{f_Z(z)=n[F(z)]^{n-1}f(z)}
+\newcommand\pbFMmx{\max\{X,Y\}}
+\newcommand\pbFMmn{\min\{X,Y\}}
+\newcommand\pbFMcov{\pbBCov(X,Y)}
+\newcommand\pbFMrho{\rho_{XY}}
+\newcommand\pbFMdef{E[(X-EX)^2]}
+\newcommand\pbFMcovsum{2\sum_{1\leqslant i<j\leqslant n}\pbBCov(X_i,X_j)}
+\newcommand\pbFMVs{DX_1+DX_2+\cdots+DX_n}
+\newcommand\pbFMcond{\overset{\text{独立}}{=\!=}}
+\newcommand\pbFMvar{\displaystyle D\left(\sum_{i=1}^n a_iX_i\right)=\sum_{i=1}^n a_i^2 DX_i+2\sum_{1\leqslant i<j\leqslant n}a_ia_j\pbBCov(X_i,X_j)}
+\newcommand\pbFMpos{DX\geqslant0\ ,\quad E(X^2)=DX+(EX)^2\geqslant(EX)^2}
+\newcommand\pbFMconst{DX=0\Leftrightarrow X\text{ 几乎处处为某个常数 }a\ ,\ \text{即 }P\{X=a\}=1}
+\newcommand\pbFMplus{D(X\pm Y)=DX+DY\pm2\pbFMcov}
+\newcommand\pbFMprod{DXDY+DX(EY)^2+DY(EX)^2\geqslant DXDY}
+\newcommand\pbFMabs[1]{\pbBSystem{EU=aEX+bEY+c,\\DU=a^2DX+b^2DY(X,Y\text{相互独立}),\\D(|U|)=E(U^2)-[E(|U|)]^2\\\qquad\quad=DU+(EU)^2-[E(|U|)]^2#1}}
+\newcommand\pbFMdot[1]{\ProbLink{#1}{\pbDot}}
+\newcommand\pbFMhdr[3]{\pbCDHead{#1}{#2}{#3}{60}}
+\newcommand\pbFMex[2]{\ProbLink{#1}{例\,#2}}
+\newcommand\pbFat[1]{\left.#1\right|_{x=\frac78}}
+\newcommand\pbFMeanlin{\displaystyle E\left(\sum_{i=1}^n a_iX_i\right)=\pbFOpenCue\sum_{i=1}^n a_iEX_i}
+\newcommand\pbFOpenCue{\hbox{\begin{tikzpicture}[overlay,x=1bp,y=1bp]
+ \draw[pbblue,line width=.43bp,-{Stealth[length=3.4bp]}](0,8)..controls(1,19)and(9,24)..(21,24);
+ \node[right,inner sep=1.3bp]at(22,24){\bookblueannotation[size=8.4bp,color=pbblue]{无条件打开}};
+\end{tikzpicture}}}

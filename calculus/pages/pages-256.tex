@@ -1,0 +1,63 @@
+% 2025 scan physical p273, printed p256. Completes example 10.33.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph （3）由题可得，$y'=-\tan x$，则弧长
+\[
+\begin{aligned}
+s&=\int_0^{\frac\pi6}\sqrt{1+y'^2}\,\mathrm dx
+=\int_0^{\frac\pi6}\sqrt{1+\tan^2x}\,\mathrm dx
+=\int_0^{\frac\pi6}\sec x\,\mathrm dx\\
+&=\left.\ln|\sec x+\tan x|\right|_0^{\frac\pi6}
+=\ln\left(\frac2{\sqrt3}+\frac1{\sqrt3}\right)=\frac12\ln3.
+\end{aligned}
+\]
+\bookproseparagraph （4）由题可得，$x=\dfrac14y^2-\dfrac12\ln y$。视 $y$ 为参数，则弧长为
+\[
+s=\int_1^{\mathrm e}\sqrt{1+x_y'^2}\,\mathrm dy
+=\int_1^{\mathrm e}\sqrt{1+\left(\frac y2-\frac1{2y}\right)^2}\,\mathrm dy
+=\int_1^{\mathrm e}\frac12\left(y+\frac1y\right)\,\mathrm dy
+=\frac14(\mathrm e^2+1).
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-34]
+求曲线 $(y+1)^2=(2-x)\ln x$ 在区间 $[1,2]$ 上所围成的平面图形绕直线 $y=-1$ 旋转一周所生成的旋转体的体积。
+\bookrole{解}\textbf{法一}\quad
+令 $f(x,y)=(y+1)^2+(x-2)\ln x$，则 $f(x,y)=0$ 所围图形绕直线 $y=-1$ 旋转所成的旋转体的体积 $V$ 与
+$y^2=-(x-2)\ln x$ 所围图形绕直线 $y=0$ 旋转所得的旋转体的体积 $V_1$ 相等，故
+\[
+V=V_1=\pi\int_1^2y^2\,\mathrm dx
+=\pi\int_1^2(2-x)\ln x\,\mathrm dx
+=\left(2\ln2-\frac54\right)\pi.
+\]
+\par\noindent\hspace*{\BookRoleIndent}\textbf{法二}\quad
+所围图形绕直线 $y=-1$ 旋转所得旋转体的体积为
+\[
+V=\pi\int_1^2(y+1)^2\,\mathrm dx
+=\pi\int_1^2(2-x)\ln x\,\mathrm dx
+=\left(2\ln2-\frac54\right)\pi.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-10-35]
+求曲线 $y=\dfrac{x}{\mathrm e}$，$y=\ln x$ 与 $x$ 轴围成图形绕直线 $x=\mathrm e$ 旋转一周所生成的旋转体的体积。
+\bookrole{解}所围图形\booknavigationlink{sem-c10-ex35-own-figure}{如图所示}，故旋转体的体积为
+\begin{center}\IntGeomNavFigure{sem-c10-ex35-own-figure}{\IntGeomTenLogTangent}\end{center}
+\[
+V=\frac13\cdot\pi\mathrm e^2\cdot1-\pi\int_0^1(\mathrm e-\mathrm e^y)^2\,\mathrm dy
+=\frac\pi6(5\mathrm e^2-12\mathrm e+3).
+\]
+\end{bookexample}
+
+\booksubsection{求指数函数表达式的几何量}{}
+\begin{bookexample}[example-10-36]
+设函数 $y=f(x)$ 满足微分方程 $y'+y=\dfrac{\mathrm e^{-x}\cos x}{2\sqrt{\sin x}}$，且 $f(\pi)=0$，
+则曲线 $y=f(x)$（$x\geq0$）绕 $x$ 轴旋转一周所生成旋转体的体积是\bookchoiceblank。
+\bookchoices[mode=two,label=paren,content=math]
+{\dfrac{\pi}{5(1+\mathrm e^{-2\pi})}}
+{\dfrac{\pi}{5(1-\mathrm e^{-2\pi})}}
+{\dfrac{\pi}{5(1+\mathrm e^{-\pi})}}
+{\dfrac{\pi}{5(1-\mathrm e^{-\pi})}}
+\bookrole{解}应选（B）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 解一阶线性微分方程，有

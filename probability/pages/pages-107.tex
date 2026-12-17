@@ -1,0 +1,54 @@
+% source-page: pages-107
+\pbturn
+\pbsec{pbIPoint}{求点估计、作评价（仅数学一）\texorpdfstring{\\[3bp]\hspace*{3.34em}}{；}求点估计、求数字特征（仅数学三）}
+\pbgap{4}
+\begin{booktext}
+\pbECompact
+设总体$X$的分布函数为$F(x;\theta)$（可以是多维的），其中$\theta$是一个未知参数，$X_1$，$X_2$，$\cdots$，$X_n$是取自总体$X$的一个样本．由样本构造一个适当的统计量$\pbITheta(X_1,X_2,\cdots,X_n)$作为参数$\theta$的估计，则称统计量$\pbITheta(X_1,X_2,\cdots,X_n)$为$\theta$的\pbterm{估计量}．
+
+如果$x_1,x_2,\cdots,x_n$是样本的一个观察值，将其代入估计量$\pbITheta$中得值$\pbITheta(x_1,x_2,\cdots,x_n)$，统计学中称这个值为未知参数$\theta$的\pbterm{估计值}．
+
+建立一个适当的统计量作为未知参数$\theta$的估计量，并以相应的观察值作为未知参数估计值的问题，称为参数$\theta$的\pbterm{点估计问题}．
+\end{booktext}
+\pbgap{8}
+\pbBTopic{pbIMoment}{矩估计}
+\begin{booktext}
+\pbECompact
+\pbgap{4}
+\setcounter{pbring}{0}
+\pbIInline{pbIOne}{对于一个参数}对于一个参数$\pbBSystem{\mbox{\pbId{pbIMomentA}用一阶矩建立方程：令$\pbHX=EX$；}\\[6bp]\mbox{\pbId{pbIMomentB}若“\pbR{pbIMomentA}”不能用，用二阶矩建立方程：令$\displaystyle\pbGavgSq=E(X^2)$．}}$
+
+一个方程解出一个参数即可作为矩估计．
+\pbgap{4}
+\pbIInline{pbITwo}{对于两个参数}对于两个参数，用一阶矩与二阶矩建立两个方程，即$\pbHX=EX$与$\displaystyle\pbGavgSq=E(X^2)$，两个方程解出两个参数即可作为矩估计．
+\end{booktext}
+\pbgap{5}
+\pbEThin
+\begin{bookexample}[probexIAA]
+\pbECompact
+设总体$X$的概率密度为$f(x)=\displaystyle\pbIAbsX$，$-\infty<x<+\infty$，$\theta>0$．$X_1,X_2,\cdots,X_n$是取自总体$X$的样本，则未知参数$\theta$的矩估计量为\bookblank[4em]．
+\begin{booksolution}
+\pbECompact
+\pbESol{probexIAA}应填$\displaystyle\sqrt{\frac1{2n}\pbGsum X_i^2}$．
+\pbgap{3}
+总体只含有一个参数$\theta$，但由于一阶矩建立的方程
+\pbgap{4}
+\pbeq{EX=\int_{-\infty}^{+\infty}x\cdot\pbIAbsX\mathrm dx=0}
+\pbgap{4}
+\noindent 无法解出$\theta$，因此采用总体二阶矩建立方程：
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+ E(X^2)&=\int_{-\infty}^{+\infty}x^2\cdot\pbIAbsX\mathrm dx=2\cdot\frac1{2\theta}\pbIFrom0 x^2\cdot\mathrm e^{-\frac x\theta}\mathrm dx\\[6bp]
+ &=\theta^2\pbIFrom0\frac{x^2}{\theta^2}\mathrm e^{-\frac x\theta}\mathrm d\left(\frac x\theta\right)\overset{t=\frac x\theta}{\pbIEqMark{1.77em}}\theta^2\pbIFrom0 t^2\mathrm e^{-t}\mathrm dt=\theta^2\Gamma(3)=2\theta^2\ ,
+\end{pbAligned}}
+\pbgap{5}
+\pbEDeriv\noindent 其中$\displaystyle\Gamma(n+1)=\pbIFrom0 x^n\mathrm e^{-x}\mathrm dx=n!$．用样本二阶原点矩$\displaystyle A_2=\pbGavgSq$代替总体二阶原点矩$E(X^2)$得到$\theta$的矩估计量为
+\pbgap{3}
+\pbeq{\pbITheta=\sqrt{\frac12 A_2}=\sqrt{\frac1{2n}\pbGsum X_i^2}\ .}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexIAB]
+\pbECompact
+设总体$X$服从含有两个参数的指数分布，其概率密度为
+\pbgap{4}
+\pbeq{f(x;\theta,\lambda)=\pbBCase{\dfrac1\lambda\pbIShift,&x\geqslant\theta,\\[4bp]0,&\text{其他}}(\lambda>0)\ ,}

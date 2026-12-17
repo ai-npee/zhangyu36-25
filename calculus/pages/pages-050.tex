@@ -1,0 +1,40 @@
+% Source page: pages-050. Both original infinity titles remain clickable.
+\begin{bookguidedmap}[bookblue!80!blue]{190}
+  \node[guidebox] (infinity) at (82,0) {\hyperref[bookmap_body_limit_16]{1.6 涉及 $\infty$ 的计算问题}};
+  \node[guidebox] (cases) at (82,14) {\hyperref[bookmap_body_limit_16]{关于 $\infty-\infty$}};
+  \node[guidedetail,text width=27mm,align=left] (direct) at (34,31)
+    {$\displaystyle\lim_{x\to\infty}f(x)=a$\\[.3em]
+    $\displaystyle\Leftrightarrow\lim_{x\to+\infty}f(x)$\\[.3em]
+    $\displaystyle=\lim_{x\to-\infty}f(x)=a$。};
+  \node[guidedetail,text width=43mm,align=left] (diff) at (73,37)
+    {在 $\lim$ 局部中，见到 $f-f$ 函数，如三角函数、反三角函数、对数函数之差，考虑用拉格朗日中值定理处理后再计算。};
+  \node[guidedetail,text width=42mm,align=left] (combine) at (125,31)
+    {见到计算 $\lim_{x\to\infty}[f(x)-ax]$，多是将 $f(x)$ 与 $ax$ 通过恒等变形“合在一起”，成为乘除的形式。};
+  \node[guidedetail,text width=108mm,align=left,inner sep=1.9mm] (power) at (98,71)
+    {在 $\lim$ 局部中，见到幂指函数的差 $[f_1(x)]^{g(x)}-[f_2(x)]^{g(x)}$ 或指数函数的差\\
+    $a^{f_1(x)}-a^{f_2(x)}$，考虑如下解法：\\[.4em]
+    a. $\displaystyle\ChapterOnePowerDifferenceA*$。\\[.4em]
+    b. $\displaystyle\ChapterOnePowerDifferenceB$。};
+  \draw[guideedge] (infinity.south)--(cases.north) (cases.south)--(82,27)
+    (34,27)--(125,27) (direct.north)--(34,27) (diff.north)--(73,27)
+    (combine.north)--(125,27) (97,27)--(97,71);
+
+  \node[guideprimary,guidefilled,minimum height=10mm] (continuity) at (83,117)
+    {\hyperref[bookmap_body_limit_continuity]{2. 判定连续与间断}};
+  \node[guidepanel,text width=138mm,align=left,inner sep=2mm] (examples) at (83,131)
+    {判定无定义点或分段函数分段点。\\[.25em]
+    \begin{minipage}[t]{.48\linewidth}\vspace{0pt}\raggedright
+      \bookmapcircled{1}\ChapterOneDiscontinuity[\ensuremath{\Rightarrow}]{1}。\\[.18em]
+      \bookmapcircled{2}\ChapterOneDiscontinuity[\ensuremath{\Rightarrow}]{2}。\\[.18em]
+      \bookmapcircled{3}\ChapterOneDiscontinuity[\ensuremath{\Rightarrow}]{3}。\\[.18em]
+      \bookmapcircled{4}\ChapterOneDiscontinuity[\ensuremath{\Rightarrow}]{4}。
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.50\linewidth}\vspace{0pt}\raggedright
+      \bookmapcircled{5}\ChapterOneDiscontinuity[\ensuremath{\Rightarrow}]{5}。\\[.18em]
+      \bookmapcircled{6}\ChapterOneDiscontinuity[\ensuremath{\Rightarrow}]{6}。\\[.18em]
+      \bookmapcircled{7}\ChapterOneDiscontinuity[\ensuremath{\Rightarrow}]{7}。\\[.18em]
+      \bookmapcircled{8}\ChapterOneDiscontinuity[\ensuremath{\Rightarrow}]{8}。\\[.18em]
+      \bookmapcircled{9}\ChapterOneDiscontinuity[\ensuremath{\Rightarrow}]{9}。
+    \end{minipage}};
+  \draw[guideedge] (continuity.south)--(examples.north);
+\end{bookguidedmap}

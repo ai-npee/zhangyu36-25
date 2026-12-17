@@ -1,0 +1,50 @@
+% Source page: pages-076; handwritten annotations and scan overlays excluded.
+% Continuation of the booknote opened at the foot of printed p075.
+\bookprinciple{证}\(\displaystyle
+\begin{aligned}[t]
+a_n&=\sum_{k=1}^{n}f(k)
+-\SeqPrintedSumCue{\displaystyle\sum_{k=1}^{n-1}\int_k^{k+1}f(x)\,\mathrm dx}{%
+$\displaystyle\sum_{k=1}^{n-1}f(k+1)\leq\sum_{k=1}^{n-1}\int_k^{k+1}f(x)\,\mathrm dx\leq\sum_{k=1}^{n-1}f(k)$}
+\rule{0pt}{15.5mm}\\
+&\geq\sum_{k=1}^{n}f(k)-\sum_{k=1}^{n-1}f(k)(k+1-k)=f(n)>0.
+\end{aligned}
+\)\par\smallskip
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又 $a_{n+1}-a_n=f(n+1)-\displaystyle\int_n^{n+1}f(x)\,\mathrm dx
+\leq f(n+1)-\displaystyle\int_n^{n+1}f(n+1)\,\mathrm dx=0$。由单调有界准则知数列 $\{a_n\}$ 收敛，证毕。
+
+\bookproseparagraph 由此可知 $a_n=\dfrac1{2\ln 2}+\dfrac1{3\ln 3}+\cdots+\dfrac1{n\ln n}-\ln(\ln n)$ 和
+$a_n=1+\dfrac1{\sqrt2}+\dfrac1{\sqrt3}+\cdots+\dfrac1{\sqrt n}-2\sqrt n$ 都是收敛的数列。
+\end{bookcjkbody}
+\end{booknote}
+
+\begin{bookcircleditems}[resume=seqMonotone]
+\item \textbf{建立递推关系后再判敛散性。}
+\end{bookcircleditems}
+
+\begin{bookexample}[example-2-15]设 $f_0(x)$ 是 $[0,+\infty)$ 上连续的严格单调增加函数，函数
+$f_1(x)=\dfrac{\int_0^x f_0(t)\,\mathrm dt}{x}$。
+\begin{bookquestions}
+\item 补充定义 $f_1(x)$ 在 $x=0$ 处的值，使得补充定义后的函数（仍记为 $f_1(x)$）在 $[0,+\infty)$ 上连续；
+\item 在（1）的条件下，证明：$f_1(x)<f_0(x)\ (x>0)$，且 $f_1(x)$ 也是 $[0,+\infty)$ 上连续的严格单调增加函数；
+\item 令 $f_n(x)=\dfrac{\int_0^x f_{n-1}(t)\,\mathrm dt}{x}$，$n=1,2,3,\ldots$，证明：对任意的 $x>0$，$\displaystyle\lim_{n\to\infty}f_n(x)$ 极限存在。
+\end{bookquestions}
+\begin{bookquestions}
+\item \bookrolelabel{解}\quad 因为 $\displaystyle\lim_{x\to0^+}f_1(x)=\lim_{x\to0^+}\dfrac{\int_0^xf_0(t)\,\mathrm dt}{x}
+\booklongequal{\text{洛必达法则}}\lim_{x\to0^+}f_0(x)=f_0(0)$，故补充定义 $f_1(0)=f_0(0)$，使得 $f_1(x)$ 在 $[0,+\infty)$ 上连续。
+\item \bookrolelabel{证}\quad 当 $x>0$ 时，由推广的积分中值定理，得
+$f_1(x)=\dfrac{\int_0^x f_0(t)\,\mathrm dt}{x}=f_0(\xi)$，$0<\xi<x$。
+
+因为 $f_0(x)$ 严格单调增加，故 $f_0(\xi)<f_0(x)$，即 $f_1(x)<f_0(x)\ (x>0)$。
+
+由（1）知，$f_1(x)$ 在 $[0,+\infty)$ 上连续，又当 $x>0$ 时，
+\[
+f'_1(x)=\frac{xf_0(x)-\int_0^x f_0(t)\,\mathrm dt}{x^2}
+=\frac{f_0(x)-f_0(\xi)}{x}>0,
+\]
+\par\booklistcontinuation 故 $f_1(x)$ 是 $[0,+\infty)$ 上连续的严格单调增加函数。
+\item \bookrolelabel{证}\quad 当 $x>0$ 时，对于 $f_2(x)=\dfrac{\int_0^x f_1(t)\,\mathrm dt}{x}$，仿（2）的处理方法，由推广的积分中值定理，有
+\[
+f_2(x)=\frac{\int_0^x f_1(t)\,\mathrm dt}{x}
+=\frac{f_1(\eta)\cdot x}{x}=f_1(\eta),\quad 0<\eta<x.
+\]

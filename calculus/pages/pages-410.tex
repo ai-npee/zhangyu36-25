@@ -1,0 +1,49 @@
+% Original printed 410: guide details for f(n), f(n) with f'(n), and successive differences.
+\begin{bookguidedmap}[bookblue!72!cyan]{226}
+ \tikzset{sroot/.style={guidedetail,text=black,minimum height=8.3mm,font=\zhangyuSong\fontsize{10bp}{13.5bp}\selectfont},
+ stitle/.style={anchor=north,text=black,font=\zhangyuSong\fontsize{9.7bp}{12bp}\selectfont,inner sep=1.2mm},
+ stext/.style={anchor=north,align=left,text width=#1,inner sep=.8mm,font=\zhangyuSong\fontsize{9bp}{13.1bp}\selectfont}}
+ \node[sroot] (a) at (92,3) {\SeriesSixteenMark{f-n}\SeriesSixteenGoBody{f-n}{1. 见到 $f(n)$}};
+ \node[stitle] (a1) at (50,25) {\SeriesSixteenGoBody{identity}{1.1 恒等变形与不等放缩}};
+ \node[stitle] (a2) at (95,25) {\SeriesSixteenGoBody{taylor}{1.2 泰勒展开}};
+ \node[stitle] (a3) at (138,25) {\SeriesSixteenGoBody{alternating-sign}{1.3 处理 $(-1)^n$}};
+ \SeriesSixteenFork{a}{a1}{a3}
+ \draw[guideedge] (a2.north |- s16fork)--(a2.north);
+
+ \node[stitle] (b) at (89,39) {\SeriesSixteenMark{identity}\SeriesSixteenGoBody{identity}{1.1 恒等变形与不等放缩}};
+ \node[stext=42mm] (b1) at (34,61) {$a^n-b^n=a^n\left[1-\left(\frac ba\right)^n\right]$，\\[.8em]
+   $a^n-1^n=a^n\left[1-\left(\frac1a\right)^n\right]$};
+ \node[stext=36mm] (b2) at (74,61) {$\ln b-\ln a=\ln\frac ba$，\\
+   $\ln b+\ln a=\ln ba$，\\
+   $\ln b^a=a\ln b$，\\
+   $\ln n<n$，\\
+   $\ln(1+n)<n$};
+ \node[stext=68mm] (b3) at (131,61) {见到“$f(n)$”或“$f(n)\pm g(n)$”，且 $f(n),g(n)$ 为基本展开型函数
+   （注意 $\mathrm e^{f(n)}$），作泰勒展开，与 $\frac1{n^p}$ 比阶。若更综合些，在题设引导下，
+   推导出 $f(n)$ 与 $\frac1{n^p}$ 的关系，亦可作判定};
+ \SeriesSixteenFork{b}{b1}{b3}
+ \draw[guideedge] (b2.north |- s16fork)--(b2.north);
+
+ \node[stitle] (c) at (89,99) {\SeriesSixteenMark{taylor}\SeriesSixteenGoBody{taylor}{1.2 泰勒展开}};
+ \node[stitle] (c1) at (89,112) {$f(x)=f(0)+f'(0)x+\cdots\Rightarrow
+ f\left(\frac1n\right)=f(0)+f'(0)\frac1n+\cdots$};
+ \draw[guideedge] (c.south)--(c1.north);
+
+ \node[stitle] (d) at (89,129) {\SeriesSixteenMark{alternating-sign}\SeriesSixteenGoBody{alternating-sign}{1.3 处理 $(-1)^n$}};
+ \node[stext=51mm] (d1) at (42,148) {不等放缩，如 $(-1)^n\le1$，\\
+  $\cos n\pi=(-1)^n\le1$};
+ \node[stext=89mm] (d2) at (124,148) {恒等变形，如\\
+  $\frac{(-1)^n}{\sqrt n+(-1)^n}
+   =\frac{(-1)^n[\sqrt n-(-1)^n]}{n-1}
+   =\frac{(-1)^n\sqrt n}{n-1}-\frac1{n-1}$};
+ \SeriesSixteenFork{d}{d1}{d2}
+
+ \node[sroot] (e) at (92,173) {\SeriesSixteenMark{f-derivative}\SeriesSixteenGoBody{f-derivative}{2. 见到 $f(n)$ 与 $f'(n)$}};
+ \node[stitle] (e1) at (50,190) {\shortstack{拉格朗日中值定理\\[2pt]$f(n)-f(n-1)=f'(\xi)$}};
+ \node[stitle] (e2) at (126,190) {\shortstack{前 $n$ 项和\\[2pt]$\displaystyle\sum_{k=1}^{n}[f(k+1)-f(k)]=f(n+1)-f(1)$}};
+ \SeriesSixteenFork{e}{e1}{e2}
+ \node[sroot] (f) at (92,207) {\SeriesSixteenMark{difference}\SeriesSixteenGoBody{difference}{3. 见到 $f(n)-f(n-1)$}};
+ \node[stitle] (f1) at (54,222) {有理化（重点在分子）};
+ \node[stitle] (f2) at (128,222) {通分（重点在分母）};
+ \SeriesSixteenFork{f}{f1}{f2}
+\end{bookguidedmap}

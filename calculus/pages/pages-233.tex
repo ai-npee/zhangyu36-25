@@ -1,0 +1,56 @@
+% 2025 source physical 250, printed 233.
+\begin{bookguidedmap}[bookblue!80!blue]{104}
+  \node[guideprimary,minimum width=91mm] (forms) at (89,0)
+    {\booknavigationanchor{intgeom-map-functionals}\label{intgeom-label-map-functionals}\booknavigationanchor{intgeom-map-expressions}\label{intgeom-label-map-expressions}\IntGeomFromThird{3. \IntGeomTypesTitle}};
+  \IntGeomDetailPrompt{forms}
+  \node[guidepanel,text width=31mm,align=center] (power) at (28,23) {求幂函数表达\\式的几何量};
+  \node[guidepanel,text width=31mm,align=center] (trig) at (68,23) {求三角函数表达\\式的几何量};
+  \node[guidepanel,text width=30mm,align=center] (log) at (108,23) {求对数函数表达\\式的几何量};
+  \node[guidepanel,text width=31mm,align=center] (exp) at (148,23) {求指数函数表达\\式的几何量};
+  \coordinate (upper) at ($(forms.south)!.5!(forms.south |- power.north)$);
+  \draw[guideedge] (forms.south)--(upper) (power.north |- upper)--(exp.north |- upper);
+  \foreach\n in {power,trig,log,exp}{\draw[guideedge] (\n.north |- upper)--(\n.north);}
+  \node[guidepanel,text width=114mm,font=\zhangyuSong\fontsize{9.35bp}{14.5bp}\selectfont] (examples) at (88,51)
+    {特别注意，各种形式函数在积分过程中的特点。\\[.45em]
+    如 $\displaystyle\int_0^1x(1-x)^9\,\mathrm dx
+       \booklongequal{\scriptstyle 1-x=t}\int_0^1(1-t)t^9\,\mathrm dt=\frac1{110}$；\\[.42em]
+    $\displaystyle\int_0^1(1-x^2)^{3/2}\,\mathrm dx
+       \booklongequal{\scriptstyle x=\sin t}\int_0^{\pi/2}\cos^4t\,\mathrm dt
+       =\frac34\cdot\frac12\cdot\frac\pi2=\frac3{16}\pi$；\\[.42em]
+    $\displaystyle\int_1^e\sqrt{1+\frac14\left(x-\frac1x\right)^2}\,\mathrm dx
+       =\int_1^e\sqrt{\frac14\left(x+\frac1x\right)^2}\,\mathrm dx
+       =\frac{e^2+1}{4}$ 等。};
+  \IntGeomDetailPrompt{examples}
+  \coordinate (mid) at ($(power.south)!.5!(power.south |- examples.north)$);
+  \draw[guideedge] (examples.north)--(examples.north |- mid) (power.south |- mid)--(exp.south |- mid);
+  \foreach\n in {power,trig,log,exp}{\draw[guideedge] (\n.south)--(\n.south |- mid);}
+\end{bookguidedmap}
+
+\IntGeomSection{formulas}{\IntGeomAreasTitle}
+\subsection{面积}
+\begin{bookquestions}
+\item 直角坐标系下的面积公式［\IntGeomGraphMention*{area-rect}{见图（a）}］：
+ $\displaystyle S=\IntGeomAreaRect$。
+\item 极坐标系下的面积公式［\IntGeomGraphMention*{area-polar}{见图（b）}］：
+ $\displaystyle S=\IntGeomAreaPolar$。
+
+\noindent\begin{minipage}[t]{.44\linewidth}
+\centering
+\phantomsection\label{intgeom-fig-area-rect}\IntGeomAreaRectFigure\par
+\IntGeomFigureReturn{area-rect}{(a)}
+\end{minipage}\hfill
+\begin{minipage}[t]{.44\linewidth}
+\centering
+\phantomsection\label{intgeom-fig-area-polar}\IntGeomAreaPolarFigure\par
+\IntGeomFigureReturn{area-polar}{(b)}
+\end{minipage}\par
+
+\item 曲边由参数方程 $\IntGeomParamXY$ 给出的曲边梯形的面积为
+ $\displaystyle S=\int_a^b y\,\mathrm dx\booklongequal{\scriptstyle x=x(t)}\IntGeomAreaParam$。
+\end{bookquestions}
+
+\subsection{旋转体体积}
+\begin{bookquestions}
+\item 设平面曲边梯形 $D=\{(x,y)\mid 0\le y\le f(x),\,0\le a\le x\le b\}$，且 $f(x)$ 连续，
+ \IntGeomGraphMention*{vol-x}{如图（a）所}\allowbreak\IntGeomGraphMention{vol-x}{示}，则 $D$ 绕 $x$ 轴旋转一周所得旋转体体积为
+% The volume formula continues as the same item at the head of printed p234.

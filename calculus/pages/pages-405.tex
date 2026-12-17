@@ -1,0 +1,54 @@
+% Physical 422 / print 405. Price and wastewater examples. 15.26 remains open.
+\begin{bookexample}[example-15-25]
+{\zhangyuHei（仅数学三）}设某种商品价格主要由供求关系来决定，已知供给量 $S$ 与需求量 $D$ 关于价格 $P$ 的函数表达式分别为
+\[
+ S=12.8P^2-128,\quad D=-4.4P^2+130.
+\]
+\begin{booktext}
+随着时间的变化，供求关系会发生改变，因而引起价格波动，所以价格 $P$ 可看成时间 $t$ 的函数 $P(t)$，
+设 $P(t)$ 随时间的变化率与过剩需求量 $D-S$ 成正比，与 $P$ 成反比，比例系数为 $\dfrac14$。
+且商品的初始价格为 $5$ 元。
+\end{booktext}
+\begin{bookquestions}
+ \item 建立 $P(t)$ 满足的微分方程；
+ \item 通过变量代换 $y=P^2$，求解此方程。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep{}由题意知
+$\dfrac{\mathrm dP}{\mathrm dt}=\dfrac14\cdot\dfrac{D-S}{P}
+ =\dfrac14\cdot\dfrac{-17.2P^2+258}{P}$，即
+\[
+ \frac{\mathrm dP}{\mathrm dt}+4.3P-\frac{64.5}{P}=0.
+\]
+\bookanswerstep{}由 $y=P^2$，则 $\dfrac{\mathrm dy}{\mathrm dt}=2P\dfrac{\mathrm dP}{\mathrm dt}$，代入方程，得
+\[
+ \frac{\mathrm dy}{\mathrm dt}+8.6y=129,
+\]
+解得
+\[
+ y=\mathrm e^{-\int8.6\,\mathrm dt}\left(\int129\mathrm e^{\int8.6\,\mathrm dt}\,\mathrm dt+C\right)
+  =C\mathrm e^{-8.6t}+15,
+\]
+所以 $P=\sqrt{C\mathrm e^{-8.6t}+15}$，由 $P(0)=5$ 得 $C=10$，故
+\[
+ P=\sqrt{15+10\mathrm e^{-8.6t}}.
+\]
+\end{bookexample}
+\bookneedspace{27mm}
+\begin{bookexample}[example-15-26]
+{\zhangyuHei（仅数学一、数学二）}现有容量为 $10\,000\,\mathrm m^3$ 的污水处理池，开始时池中全部是清水，
+现有含污染物的质量浓度为 $\dfrac13\,\mathrm{kg}/\mathrm m^3$ 的污水流经该处理池，
+流速为 $50\,\mathrm m^3/\mathrm{min}$，已知该处理池每分钟处理 $2\%$ 的污染物，求：
+\begin{bookquestions}
+ \item 任意时刻 $t$，池中污染物总质量 $y(t)$ 的表达式；
+ \item 经过多长时间，从池中流出的污染物的质量浓度为 $\dfrac1{30}\,\mathrm{kg}/\mathrm m^3$。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep{}设任意时刻 $t$，池中污染物的总质量为 $y(t)$，
+在 $[t,t+\mathrm dt]$ 内，池中污染物的微元
+\[
+ \begin{aligned}
+ \mathrm dy&=\text{进入的污染物}-\text{流出的污染物}-\text{处理的污染物}\\
+ &=\frac13\cdot50\,\mathrm dt-\frac{y(t)}{10\,000}\cdot50\,\mathrm dt
+    -0.02\cdot y(t)\,\mathrm dt,
+ \end{aligned}
+\]
+% p406 begins the equation y' + y/40 = 50/3; only true Example 15.26 is still open.

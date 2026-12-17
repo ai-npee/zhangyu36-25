@@ -1,0 +1,55 @@
+% source-page: pages-025
+\pbturn
+\pbBHeading{pbBDensity}{判概率密度}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbBDensityTest}充要条件．\par
+$f(x)$是概率密度$\Leftrightarrow f(x)\geqslant0$，且$\displaystyle\int_{-\infty}^{+\infty}f(x)\,\mathrm dx=1$．
+\pbRule{pbBDensityForms}概率密度形式大观．
+\setcounter{pbalpha}{0}
+\pbgap{4}
+\pbBDetail{pbBDensityMixture}\ 设$f$为概率密度，$\lambda_i>0$，$\displaystyle\sum_{i=1}^n\lambda_i=1$，则$\displaystyle\sum_{i=1}^n\lambda_i f_i(x)$是概率密度．特别地，$\dfrac12[f_1(x)+f_2(x)]$是概率密度．\par
+\pbgap{5}
+\pbBDetail{pbBDensityAverage}\ 设$f$为概率密度，则$f(x)$在$[x,x+T]$（$T>0$）上的均值$\displaystyle\pbBMean f$是概率密度．
+\end{booktext}
+\begin{booknote}[before skip=7bp,after skip=7bp,top=4bp,bottom=4bp]
+\makebox[0pt][l]{\raisebox{-72bp}[0pt][0pt]{\makebox[\dimexpr\linewidth-4.8em][r]{\input{pages/figures/figure-025-001.tex}}}}%
+\pbterm{证}\quad 非负性显然，下证归一性．
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+ \int_{-\infty}^{+\infty}\left[\pbBMean f\right]\mathrm dx
+ &=\frac1T\int_{-\infty}^{+\infty}\mathrm dt\int_{t-T}^t f(t)\mathrm dx\\[4bp]
+ &=\int_{-\infty}^{+\infty} f(t)\mathrm dt=1.
+\end{pbAligned}}
+\pbgap{4}
+\noindent 可见，线性组合$\displaystyle\sum_{i=1}^n\lambda_i f_i(x)$及其连续形式仍是概率密度．
+\end{booknote}
+\begin{booktext}
+\pbBDetail{pbBDensityPaired}\ 设$X_i$的分布函数为$F_i(x)$，概率密度为$f_i(x)$，则$\displaystyle\frac2n\sum_{i=1}^n F_i(x)f_i(x)$是概率密度．
+\end{booktext}
+\begin{booknote}[before skip=7bp,after skip=7bp,top=4bp,bottom=4bp]
+\pbterm{证}\quad 非负性显然，下证归一性．
+\pbgap{5}
+\pbeq{\int_{-\infty}^{+\infty}\left[\frac2n\sum_{i=1}^n F_i(x)f_i(x)\right]\mathrm dx
+ =\frac2n\sum_{i=1}^n\int_{-\infty}^{+\infty} F_i(x)\mathrm d[F_i(x)]
+ =\frac2n\sum_{i=1}^n\left.\frac12 F_i^2(x)\right|_{-\infty}^{+\infty}
+ =\frac2n\cdot\frac12\cdot n=1\ .}
+\end{booknote}
+\begin{booktext}
+\pbBDetail{pbBDensityProduct}\ 设$X_i$的分布函数为$F_i(x)$，概率密度为$f_i(x)$，则$f_1(x)F_2(x)\cdots F_n(x)+F_1(x)f_2(x)\cdots F_n(x)+\cdots+F_1(x)F_2(x)\cdots f_n(x)$是概率密度．
+\end{booktext}
+\begin{booknote}[before skip=6bp,after skip=7bp,top=4bp,bottom=4bp]
+\pbterm{证}\quad 非负性显然，下证归一性．
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+&\phantom{=}\int_{-\infty}^{+\infty}[f_1(x)F_2(x)\cdots F_n(x)+F_1(x)f_2(x)\cdots F_n(x)+\cdots+F_1(x)F_2(x)\cdots f_n(x)]\mathrm dx\\[3bp]
+&=\int_{-\infty}^{+\infty}[F_1'(x)F_2(x)\cdots F_n(x)+F_1(x)F_2'(x)\cdots F_n(x)+\cdots+F_1(x)F_2(x)\cdots F_n'(x)]\mathrm dx\\[3bp]
+&=\left.F_1(x)F_2(x)\cdots F_n(x)\right|_{-\infty}^{+\infty}=1.
+\end{pbAligned}}
+\end{booknote}
+\begin{booktext}
+\pbBDetail{pbBDensityPower}\ 设$F(x)$是分布函数，$f(x)$是对应概率密度，则$n[F(x)]^{n-1}f(x)$，$n[1-F(x)]^{n-1}f(x)$是概率密度．
+\end{booktext}
+\begin{bookexample}[probexBAA]
+设连续型随机变量$X_1$，$X_2$的概率密度分别为$f_1(x)$，$f_2(x)$，其分布函数分别为$F_1(x)$，$F_2(x)$，记$g_1(x)=f_1(x)F_2(x)+f_2(x)F_1(x)$，$g_2(x)=f_1(x)F_1(x)+f_2(x)F_2(x)$，$g_3(x)=\dfrac12[f_1(x)+f_2(x)]$，$g_4(x)=\sqrt{f_1(x)f_2(x)}$，则$g_1(x)$，$g_2(x)$，$g_3(x)$，$g_4(x)$这$4$个函数中一定能作为概率密度的共有（\quad\quad）．
+\bookchoices[mode=four,label=cnparen]{$1$个}{$2$个}{$3$个}{$4$个}

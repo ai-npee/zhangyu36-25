@@ -1,0 +1,66 @@
+% Source page: pages-010
+\bookrole{解}应选（A）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 应用分部积分法，
+\[
+\begin{aligned}
+f(a)&=\int_0^{2\pi}\ln(2+\cos x)\,\mathrm d(\sin x)\\
+&=\left.\sin x\ln(2+\cos x)\right|_0^{2\pi}
++\int_0^{2\pi}\frac{\sin^2x}{2+\cos x}\,\mathrm dx
+=\int_0^{2\pi}\frac{\sin^2x}{2+\cos x}\,\mathrm dx>0,
+\end{aligned}
+\]
+故选（A）。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}证明：当 $x\ge0$ 时，$f(x)=\displaystyle\int_0^x(t-t^2)\sin^{2n}t\,\mathrm dt<\frac1{4n^2}$（$n$ 为正整数）。
+\bookrole{证}由于 $\sin^{2n}t\ge0$，又当 $t>1$ 时，$t-t^2<0$，因此当 $x=1$ 时，$f(1)$ 为 $f(x)$ 的最大值，即
+\[
+f(1)=\int_0^1(t-t^2)\sin^{2n}t\,\mathrm dt
+\le\int_0^1(t-t^2)t^{2n}\,\mathrm dt
+=\frac{1}{(2n+2)(2n+3)}<\frac1{4n^2}.
+\]
+\end{bookexample}
+
+\begin{bookexample}已知 $F(x)=\displaystyle\int_0^{\frac\pi2}|\sin x-\sin t|\,\mathrm dt\ (x\ge0)$ 在 $x\to0^+$ 处的二次泰勒多项式为 $a+bx+cx^2$，则 $abc=\bookblank[4em]$。
+\bookrole{解}应填 $-\dfrac\pi2$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\to0^+$ 时，
+\[
+\begin{aligned}
+F(x)&=\int_0^x(\sin x-\sin t)\,\mathrm dt
++\int_x^{\frac\pi2}(\sin t-\sin x)\,\mathrm dt\\
+&=x\sin x+(\cos x-1)+\cos x-\sin x\cdot\left(\frac\pi2-x\right)\\
+&=\left(2x-\frac\pi2\right)\sin x+2\cos x-1.
+\end{aligned}
+\]
+
+\end{bookcjkbody}
+\bookprinciple{法一}直接展开。
+\[
+\begin{aligned}
+\sin x&=x+o(x^2),\\
+\cos x&=1-\frac12x^2+o(x^2),
+\end{aligned}
+\]
+\[
+\begin{aligned}
+F(x)&=\left(2x-\frac\pi2\right)[x+o(x^2)]
++2\left[1-\frac12x^2+o(x^2)\right]-1\\
+&=1-\frac\pi2x+x^2+o(x^2),
+\end{aligned}
+\]
+因此 $a=1$，$b=-\dfrac\pi2$，$c=1$，故 $abc=-\dfrac\pi2$。
+
+\bookprinciple{法二}由
+\[
+F'(x)=2\sin x+\left(2x-\frac\pi2\right)\cos x-2\sin x
+=\left(2x-\frac\pi2\right)\cos x,
+\]
+\[
+F''(x)=2\cos x-\left(2x-\frac\pi2\right)\sin x,
+\]
+故 $F(0)=1$，$F'_+(0)=-\dfrac\pi2$，$F''_+(0)=2$，当 $x\to0^+$ 时，

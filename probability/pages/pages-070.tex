@@ -1,0 +1,38 @@
+% source-page: pages-070
+\pbturn
+\pbprose
+\pbeq{\begin{pbAligned}
+ F_{U,V}(u,v)&=P\{U\leqslant u,V\leqslant v\}\\[3bp]
+ &=P(AB)=P(A)-P(A)+P(AB)=P(A)-P(A\overline B)\\[3bp]
+ &=P\{U\leqslant u\}-P\{U\leqslant u,V>v\}\\[3bp]
+ &=P\{\max\{X_1,X_2\}\leqslant u\}-P\{\max\{X_1,X_2\}\leqslant u,\min\{X_1,X_2\}>v\}\\[3bp]
+ &=P\{X_1\leqslant u,X_2\leqslant u\}-P\{v<X_1\leqslant u,v<X_2\leqslant u\}\\[3bp]
+ &=(P\{X_1\leqslant u\})^2-(P\{v<X_1\leqslant u\})^2\\[3bp]
+ &=\pbBCase{\Phi^2(u)-[\Phi(u)-\Phi(v)]^2,&u>v,\\[2bp]\Phi^2(u),&u\leqslant v.}
+\end{pbAligned}}
+\pbgap{8}
+\pbELead{\hspace*{2em}于是}{\frac{\partial F_{U,V}(u,v)}{\partial u}
+ =\pbBCase{2\Phi(u)\cdot\varphi(u)-2[\Phi(u)-\Phi(v)]\cdot\varphi(u),&u>v,\\[2bp]2\Phi(u)\cdot\varphi(u),&u\leqslant v.}}
+\pbgap{7}
+\pbeq{\begin{pbAligned}
+ f_{U,V}(u,v)=\frac{\partial^2 F_{U,V}(u,v)}{\partial u\partial v}
+ &=\pbBCase{2\varphi(v)\varphi(u),&u>v,\\[2bp]0,&u\leqslant v}
+ =\pbBCase{2\cdot\dfrac1{\sqrt{2\pi}}\mathrm e^{-\frac{u^2}2}\cdot\dfrac1{\sqrt{2\pi}}\mathrm e^{-\frac{v^2}2},&u>v,\\[4bp]0,&u\leqslant v}\\[8bp]
+ &=\pbBCase{\dfrac1\pi\mathrm e^{-\frac{u^2+v^2}2},&u>v,\\[4bp]0,&u\leqslant v.}
+\end{pbAligned}}
+\end{booksolution}
+\begin{booknote}[top=12bp,bottom=12bp]
+\pbBDense
+本题可以一般化，即设$X_1,X_2\overset{iid}{\sim}F(\mu,\sigma^2)$，记$U=\max\{X_1,X_2\}$，$V=\min\{X_1,X_2\}$，则
+\pbgap{6}
+\pbeq{F(u,v)=\pbBCase{F^2(u)-[F(u)-F(v)]^2,&u>v,\\[2bp]F^2(u),&u\leqslant v,}}
+\pbgap{5}
+\pbeq{f(u,v)=\pbBCase{2f(u)f(v),&u>v,\\[2bp]0,&u\leqslant v.}}
+\pbgap{6}
+\noindent\phantomsection\label{pbEOrder}亦可对顺序统计量给出如下公式，设$X_i\overset{iid}{\sim} F(\mu,\sigma^2)$，记$X_{(1)}=\min\{X_1,\cdots,X_n\}$，$X_{(n)}=\max\{X_1,\cdots,X_n\}$，则
+\pbgap{6}
+\pbeq{F_{X_{(n)},X_{(1)}}(u,v)=\pbBCase{F^n(u)-[F(u)-F(v)]^n,&u>v,\\[2bp]F^n(u),&u\leqslant v,}}
+\pbgap{5}
+\pbeq{f_{X_{(n)},X_{(1)}}(u,v)=\pbBCase{n(n-1)[F(u)-F(v)]^{n-2}f(u)f(v),&u>v,\\[2bp]0,&u\leqslant v.}}
+\end{booknote}
+\end{bookexample}

@@ -1,0 +1,42 @@
+\begin{lamap}{190}{1855}{643}
+\node  (SeriesChapterBrush) at(644,334){\bookcrossref{toc}{\LAink{vectitle}{41.8mm}}};
+\SeriesNumberedChapterCloudsBehind{linear}{\value{booklecture}}{SeriesChapterBrush}
+\node[font=\bfseries\LAsize{15.8}{18},text=LAcyan]at(685,555){\phantomsection\label{vec_map}\LAmark{1}{三向解题法}三向解题法};
+\node[laroot,minimum height=7.2mm](title)at(734,689){\bookcrossref{overview}{向量组}};
+\begin{scope}[every node/.append style={font=\bfseries\LAsize{10.3}{13.8}}]
+\node[laroot,anchor=north](def)at(257,765){\LVmain{theory}{定义\\与定理}};
+\node[laroot,anchor=north](num)at(490,765){\LVmain{concrete}{研究具\\体型向量\\关系}};
+\node[laroot,anchor=north](alg)at(744,765){\LVmain{abstract}{研究抽\\象型向量\\关系}};
+\node[laroot,anchor=north](eq)at(984,765){\LVmain{equiv}{研究\\向量组\\等价}};
+\node[laroot,anchor=north](sp)at(1200,765){\LVmain{space}{向\\量空\\间（仅\\数学\\一）}};
+\end{scope}
+\LVfan{title}{746}{def,num,alg,eq,sp}
+\LVgoal{num}\LVgoal{alg}\LVgoal{eq}\LVgoal{sp}
+\setcounter{laMapMain}{1}
+\node[laroot](head)at(703,1003){\LVhead{theory}{定义与定理}};
+\node[laleaf](define)at(530,1101){\LVidx{definition}{定义}};
+\node[laleaf](thms)at(888,1101){\LVidx{theorems}{判别线性相关性的八大定理}};
+\LVfan{head}{1054}{define,thms}
+\setcounter{laMapSub}{1}
+\node[laleaf](detail)at(742,1215){\LVdesc{definition}{定义}{定义}};
+\LVdetail{detail}
+\node[laleaf](x)at(320,1313){\LVpoint{column}{n 维向量}{$n$维向量}};
+\node[laleaf](c)at(534,1313){\LVpoint{combination}{线性组合}{线性组合}};
+\node[laleaf](r)at(739,1313){\LVpoint{representation}{线性表示}{线性表示}};
+\node[laleaf](d)at(941,1313){\LVpoint{dependent}{线性相关}{线性相关}};
+\node[laleaf](i)at(1143,1313){\LVpoint{independent}{线性无关}{线性无关}};
+\LVfan{detail}{1268}{x,c,r,d,i}
+\begin{scope}[font=\LAsize{7.45}{12.5}]
+\node[laleaf,anchor=north](xb)at(311,1368){$\LAal=[\,\LVlist a n\,]\LAT$};
+\node[laleaf,anchor=north](cb)at(531,1368){\resizebox{201\LAunit}{!}{$\LVck$}};
+\node[laleaf,anchor=north](rb)at(733,1368){$\LAbe=k_1\LAal_1+k_2\LAal_2+$\\$\cdots+k_m\LAal_m$};
+\node[laleaf,anchor=north](db)at(935,1368){存在一组不全为\\零的数$k_1$，$k_2$，$\cdots$，\\$k_m$，使得$k_1\LAal_1+$\\$k_2\LAal_2+\cdots+k_m\LAal_m=\LAZ$};
+\node[laleaf,anchor=north](ib)at(1149,1368){仅当$k_1=k_2=\cdots=$\\$k_m=0$时，才有\\$k_1\LAal_1+k_2\LAal_2+\cdots+$\\$k_m\LAal_m=\LAZ$成立};
+\foreach \p in {x,c,r,d,i}{\draw[laedge](\p.south)--(\p.south |- \p b.north);}
+\end{scope}
+\setcounter{laMapSub}{2}
+\node[laleaf](theorems)at(753,1634){\LVdesc{theorems}{判别线性相关性的八大定理}{判别线性相关性的八大定理}};
+\LVdetail{theorems}
+\foreach \t [count=\i] in {1,2,3,4,5,6,7,8}{\node[laleaf](th\t)at({320+124*(\i-1)},1730){\LVthmkey{\t}};}
+\LVfan{theorems}{1685}{th1,th2,th3,th4,th5,th6,th7,th8}
+\end{lamap}

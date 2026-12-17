@@ -1,0 +1,35 @@
+% Physical PDF p009; prefatory folio 3. Continue rules from physical p008.
+的意思是，它一定是经典的形式！比如，它成为一个经典公式、经典定理、经典结论的一部分甚至全部。
+\item 有一种细节，是复杂的，很难看懂的。这时候，试着取一个简单的例子，比如取个常数，或者把高阶数降为 2 阶、3 阶，使其不那么复杂，又或者试着引入新元，换掉旧元，使其变得更简洁。
+\item 有一种细节，是分析性的。即使它具有简洁美，依然让人感到抽象。这时候，试着画一画图，引入一个符号。注意，图形、符号是另一种数学信息的表达，它们不是几何题的专属，对任何一开始似乎跟几何没什么关系的题目中，图形、符号都可能是重要的帮手。
+\item 有一种细节，是对称性的。发现它，用上它，对称的问题尽量用对称的手段去处理，如果是隐含对称性的，那么，还原对称性。
+\end{bookquestions}
+当然，这里可能还有（7）、（8）……期待学习者在研究过程中，写出自己的细节处理。
+
+在一个题目解答完毕后，可以再问自己一个问题：\FMBlue{在这个解题过程中，到底是什么阻碍了我，又是什么最后帮到了我？}并把它们记录下来。
+
+\FMPrefSubsection{三向解题法示例}
+一道优秀的数学试题，一定承载着明确的数学任务或目标、清晰的解题思路与经典的细节处理手段。
+
+\begin{FMPrefExample}
+当 $x\to0$ 时，$x\sin(\sin x)-\sin^2x$ 与 $x^k$ 为同阶无穷小量，则 $k={}$\bookchoiceblank。
+\bookchoices[mode=two,label=paren]{3}{4}{5}{6}
+\bookrole{解} 应选(D)。
+
+用三向解题法。首先，盯住目标，这是《张宇高等数学18讲》中第1讲 \FMPrefGoal{\BookFrontTargetLink{research-c01-study-limit}{$\text{研究}\displaystyle\lim_{x\to\bullet}f(x)$}}，接下来检索思路。
+\begin{bookguidedmap}[FMdeep]{83}
+  \node[guidehead,minimum width=43mm] (fst) at (65,0)
+    {\BookFrontTargetLink{research-c01-study-limit}{研究 $\displaystyle\lim_{x\to\bullet}f(x)$}};
+  \bookmapgoalprompt{fst}
+  \node[guideprimary,minimum width=47mm] (seq) at (40,25)
+    {\BookFrontTargetLink{pref-limit-type}{判定类型，做好计算}};
+  \node[guideleaf,minimum width=53mm] (order) at (83,45)
+    {\BookFrontTargetLink{pref-limit-order}{常用的无穷小量阶的比较}};
+  \node[guidedetail,minimum width=40mm,minimum height=16mm] (diff) at (49,65)
+    {\BookFrontTargetLink{pref-limit-difference}{\shortstack{类型不同的差函数型\\[1.2mm] $f(x)-g(x)$}}};
+  \draw[guideedge] (fst.south)|-(65,20)-|(seq.north);
+  \draw[guideedge] (seq.south)|-(40,40)-|(order.north);
+  \draw[guideedge] (order.south)|-(83,60)-|(diff.north);
+  \bookmapdetailprompt{diff}
+\end{bookguidedmap}
+至此，进入细节处理，考虑对 $\sin(\sin x)$、$\sin x$ 分别进行泰勒展开，找到《张宇高等数学18讲》中第6讲第一部分\BookFrontTargetLink{pref-six-taylor-common}{“四、1. 常用泰勒展开式大观”}，寻至\BookFrontTargetLink{pref-taylor-third}{第三组}。

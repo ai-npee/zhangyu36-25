@@ -1,0 +1,15 @@
+% Formula table in editable nodes; original highlight addresses the whole f(A) column.
+\par\noindent\begin{tikzpicture}[x=\LAunit,y=-\LAunit,inner sep=0pt]
+\path[use as bounding box](115,0) rectangle(1255,215);
+\node[overlay,anchor=base west] at (117,4){\phantomsection\label{linear_eigen_function_table}};
+\draw[line width=.62bp](117,4)--(1253,4) (117,210)--(1253,210);
+\draw[line width=.33bp](117,76)--(1253,76) (117,164)--(1253,164) (309,4)--(309,210);
+\node at(213,40){矩阵};\node at(213,120){特征值};\node at(213,187){对应的特征向量};
+\foreach \x/\a/\b/\c in {351/\LAA/\lambda/\LExi,434/{k\LAA}/{k\lambda}/\LExi,519/{\LAA^k}/{\lambda^k}/\LExi,605/{f(\LAA)}/{f(\lambda)}/\LExi,700/{\LAA^{-1}}/{\dfrac1\lambda}/\LExi,782/{\LAA^*}/{\dfrac{|\LAA|}{\lambda}}/\LExi,916/{\LEp^{-1}\LAA\LEp\overset{\text{记}}=\LAB}/\lambda/{\LEp^{-1}\LExi},1124/{\LEp^{-1}f(\LAA)\LEp\overset{\text{记}}=f(\LAB)}/{f(\lambda)}/{\LEp^{-1}\LExi}}{
+\node at(\x,40){$\a$};\node at(\x,120){$\b$};\node at(\x,187){$\c$};}
+\begin{scope}[overlay]
+\draw[LAcyan,densely dashed,line width=.34bp](605,98) ellipse[x radius=46\LAunit,y radius=107\LAunit];
+\node[lanote,anchor=south west](n)at(729,-9){如$f(\LAA)=\LAA^3+2\LAA^2-\LAA+5\LAE$，\\则$f(\lambda)=\lambda^3+2\lambda^2-\lambda+5$};
+\draw[latip](605,-12) to[bend left=16]([xshift=-3bp]n.west);
+\end{scope}
+\end{tikzpicture}\par

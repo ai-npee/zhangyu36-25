@@ -1,0 +1,52 @@
+% Original printed 411: guide details for a_n and pairs of terms, including the exact comparison branches.
+\begin{bookguidedmap}[bookblue!72!cyan]{205}
+ \tikzset{sroot/.style={guidedetail,text=black,minimum height=8.3mm,font=\zhangyuSong\fontsize{10bp}{13pt}\selectfont},
+ stitle/.style={anchor=north,text=black,font=\zhangyuSong\fontsize{9.5bp}{12bp}\selectfont,inner sep=1mm},
+ stext/.style={anchor=north,align=left,text width=#1,inner sep=.8mm,font=\zhangyuSong\fontsize{8.8bp}{12.8bp}\selectfont}}
+ \node[sroot] (a) at (90,3) {\SeriesSixteenMark{a-n}\SeriesSixteenGoBody{a-n}{4. 见到 $f(a_n)$}};
+ \node[stext=38mm] (a1) at (31,30) {若 $\{a_n\}$ 收敛于 $a(a>0)$，\\
+   则当 $n\to\infty$ 时，$\left\{\begin{smallmatrix}|a_n|\le M,\\a_n>\frac a2>0.\end{smallmatrix}\right.$};
+ \node[stext=29mm] (a2) at (59,56) {若 $\{a_n\}$ 单调递减，\\
+   $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛，则 $\lim\limits_{n\to\infty}na_n=0$};
+ \node[stext=29mm] (a3) at (75,30) {若 $\lim\limits_{n\to\infty}n^2a_n=a>0$，\\
+   则 $\left\{\begin{smallmatrix}|na_n|\le M,\\ |a_n|\le\frac M{n^2}.\end{smallmatrix}\right.$};
+ \node[stext=28mm] (a4) at (91,57) {若 $\lim\limits_{n\to\infty} n^2(a_n-b_n)=1$，\\
+   则 $\displaystyle\sum(a_n-b_n)$ 收敛};
+ \node[stitle] (a5) at (118,30) {对于“$\frac{x}{1\pm x}$”};
+ \node[stext=42mm] (a6) at (151,30) {设 $\lim\limits_{n\to\infty}a_n=p$，则\\
+   $\displaystyle\sum_{n=1}^{\infty}\frac1{n^{a_n}}
+    \left\{\begin{smallmatrix}\text{发散，当 }p<1\text{ 时},\\
+     \text{收敛，当 }p>1\text{ 时},\\\text{不定，当 }p=1\text{ 时}.\end{smallmatrix}\right.$};
+ \coordinate (bus) at ($(a.south)!.43!(a.south |- a1.north)$);
+ \draw[guideedge] (a.south)--(bus) (a1.north |- bus)--(a6.north |- bus);
+ \foreach \b in {a1,a2,a3,a4,a5,a6}{\draw[guideedge] (\b.north |- bus)--(\b.north);}
+ \node[stitle] (a51) at (112,73) {$\frac{x}{1+x}$ 型放缩};
+ \node[stitle] (a52) at (151,73) {$\frac{x}{1-x}$ 型放缩};
+ \SeriesSixteenFork{a5}{a51}{a52}
+ \node[stext=18mm] (a511) at (99,93) {$x>1\Rightarrow$\\$\frac{x}{1+x}>\frac12$};
+ \node[stext=23mm] (a512) at (121,93) {$0<x<1\Rightarrow$\\$\frac x2<\frac{x}{1+x}<x$};
+ \node[stext=22mm] (a521) at (143,93) {$0<x<\frac12\Rightarrow$\\$\textstyle x<\frac{x}{1-x}<2x$};
+ \node[stext=21mm] (a522) at (166,93) {$0<x<1\Rightarrow$\\$\textstyle\frac{x}{1-x}>x$};
+ \SeriesSixteenFork{a51}{a511}{a512}
+ \SeriesSixteenFork{a52}{a521}{a522}
+
+ \node[sroot] (b) at (90,111) {\SeriesSixteenMark{successive}\SeriesSixteenGoBody{successive}{5. 见到 $f(a_n,a_{n+1})$}};
+ \node[stext=59mm] (b1) at (50,130) {对于所给条件为等式或不等式关系，恒等变形以捋清关系，
+ 尤以找到 $f(a_n)$ 与 $f(a_{n+1})$ 的递推等式或不等式为方向};
+ \node[stext=59mm] (b2) at (132,130) {对于所给通项较复杂的情形，考虑写 $S_n$ 或放缩成 $f(a_{n+1})-f(a_n)$，再写 $S_n$。};
+ \SeriesSixteenFork{b}{b1}{b2}
+
+ \node[sroot] (c) at (52,154) {\SeriesSixteenMark{two-sequences}\SeriesSixteenGoBody{two-sequences}{6. 见到 $f(a_n,b_n)$}};
+ \node[sroot] (d) at (130,154) {\SeriesSixteenMark{a-npower}\SeriesSixteenGoBody{a-npower}{7. 见到 $f(a_n,n^r)$}};
+ \node[stext=47mm] (c1) at (33,172) {将题设通项与欲判通项结合起来找关系：\\
+  \bookcircled{1} $a_nb_n=na_n\cdot\frac{b_n}{n}$；\\
+  \bookcircled{2} $a_n=a_n-b_n+b_n$；\\
+  \bookcircled{3} 若 $0<a_n<\frac12$，则\\
+  $a_nb_n<\frac12b_n$；\\
+  \bookcircled{4} 若 $0<a_n<\frac12,\,0<b_n<1$，则
+  $a_n^2b_n^2<\frac14b_n^2<\frac14b_n$，等等};
+ \node[stext=31mm] (c2) at (76,172) {令 $\frac{b_n}{a_n}=c_n$，转化\\成 $f(c_n)$ 处理};
+ \node[stitle] (d1) at (130,172) {考虑 $|ab|\le\frac{a^2+b^2}{2}$};
+ \SeriesSixteenFork{c}{c1}{c2}
+ \draw[guideedge] (d.south)--(d1.north);
+\end{bookguidedmap}

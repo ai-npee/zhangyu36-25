@@ -1,0 +1,57 @@
+% Source physical 337 / printed 320. Sections 2–4; exact differentials list continues.
+\MultiThirteenPartThreeSection{implicit}{隐函数求导法}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设以下所给函数的偏导数均连续。
+\end{bookcjkbody}
+\bookneedspace{15mm}
+\bookprinciple{\MultiThirteenPartThreeSub{implicit-one}{（1）一个方程的情形。}}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $F(x,y,z)=0$，$P_0(x_0,y_0,z_0)$，若满足
+\bookcircled{1}$F(P_0)=0$；\bookcircled{2}$F'_z(P_0)\ne0$，
+则在点 $P_0$ 的某邻域内可确定 $z=z(x,y)$，且有
+\[
+ \MultiThirteenImplicitOne.
+\]
+\end{bookcjkbody}
+
+\bookprinciple{\MultiThirteenPartThreeSub{implicit-system}{（2）方程组的情形。}}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设
+$\begin{cases} F(x,y,z)=0,\\G(x,y,z)=0,\end{cases}$
+当满足
+$\dfrac{\partial(F,G)}{\partial(y,z)}
+ =\MultiThirteenDet{\frac{\partial F}{\partial y}}{\frac{\partial F}{\partial z}}%
+ {\frac{\partial G}{\partial y}}{\frac{\partial G}{\partial z}}\ne0$ 时，
+可确定 $\begin{cases} y=y(x),\\z=z(x),\end{cases}$ 其复合结构图如图所示。
+\[
+ \MultiThirteenImplicitStructure
+\]
+\bookproseparagraph 且有
+\[
+\frac{\mathrm dy}{\mathrm dx}
+ = -\frac{\dfrac{\partial(F,G)}{\partial(x,z)}}{\dfrac{\partial(F,G)}{\partial(y,z)}}
+ = -\frac{\MultiThirteenDet{\frac{\partial F}{\partial x}}{\frac{\partial F}{\partial z}}
+ {\frac{\partial G}{\partial x}}{\frac{\partial G}{\partial z}}}
+ {\MultiThirteenDet{\frac{\partial F}{\partial y}}{\frac{\partial F}{\partial z}}
+ {\frac{\partial G}{\partial y}}{\frac{\partial G}{\partial z}}},\qquad
+ \frac{\mathrm dz}{\mathrm dx}
+ = -\frac{\dfrac{\partial(F,G)}{\partial(y,x)}}{\dfrac{\partial(F,G)}{\partial(y,z)}}
+ = -\frac{\MultiThirteenDet{\frac{\partial F}{\partial y}}{\frac{\partial F}{\partial x}}
+ {\frac{\partial G}{\partial y}}{\frac{\partial G}{\partial x}}}
+ {\MultiThirteenDet{\frac{\partial F}{\partial y}}{\frac{\partial F}{\partial z}}
+ {\frac{\partial G}{\partial y}}{\frac{\partial G}{\partial z}}}.
+\]
+\end{bookcjkbody}
+
+\MultiThirteenPartThreeSection{invariance}{全微分形式不变性}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $z=f(u,v)$，$u=u(x,y)$，$v=v(x,y)$，如果 $f(u,v)$，$u(x,y)$，$v(x,y)$ 分别有连续偏导数，则复合函数 $z=f(u,v)$ 在 $(x,y)$ 处的全微分仍可表示为
+\[
+ \MultiThirteenInvariant,
+\]
+即无论 $u$、$v$ 是自变量还是中间变量，上式总成立。
+\end{bookcjkbody}
+
+\MultiThirteenPartThreeSection{differential-list}{全微分公式大观}
+\begin{bookquestions}[label=（\arabic*）,topsep=.42em,itemsep=.42em]
+\item $\displaystyle x\,\mathrm dx+y\,\mathrm dy=\mathrm d\left(\frac{x^2+y^2}{2}\right)$；

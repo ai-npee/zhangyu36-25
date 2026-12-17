@@ -1,0 +1,43 @@
+% Source page: pages-096 (2025 edition)
+\bookproseparagraph 总之，形如 $f(x)=\begin{cases}\sin\dfrac1x,&x\ne0,\\0,&x=0\end{cases}$ 这样的振荡间断点，没有实际上的“断开”，它们是点点相依相偎的。只是它有一个独特的地方，即无限次振荡，故只能称间断，曰：（无限次）振荡使得极限不存在而不得不称为间断的点。
+
+\bookproseparagraph 还记得“连续函数”必有原函数吗？原函数当然是可导函数。也就是说，一个“点点相依相偎”（连续）的函数，一定有（是）一个“点点相依相偎更近”（可导）的函数求导而得到的。反过来说，一个“点点相依相偎更近”（可导）的函数，求导后，会得到一个“点点相依相偎”（可以理解为靠近程度降低）的函数，于是，不只是连续函数“点点相依相偎”，我们研究得如此细致的“振荡间断点”也可以“点点相依相偎”啊！故导函数求导后，可能得到连续函数，也可能得到含振荡间断点的函数。只要这些函数“点点相依相偎”足够近。
+
+\bookproseparagraph 于是，若 $f(x)$ 可导，则 $f'(x)$ 可能连续，也可能含有振荡间断点。
+
+\bookproseparagraph 现在可以准确回答这个问题了——振荡间断点是什么样子？它是真的断了吗？
+
+\bookproseparagraph 设 $f(x)=\begin{cases}x^2\cos\dfrac1x,&x\ne0,\\0,&x=0,\end{cases}$ 其在 $(-\infty,+\infty)$ 上处处可导，且其导函数为
+\[
+f'(x)=\begin{cases}
+2x\cos\dfrac1x+\sin\dfrac1x,&x\ne0,\\
+0,&x=0.
+\end{cases}
+\]
+
+\bookproseparagraph 显然，$\displaystyle\lim_{x\to0}f'(x)\overset{(*)}{=}\lim_{x\to0}2x\cos\dfrac1x+\lim_{x\to0}\sin\dfrac1x=\lim_{x\to0}\sin\dfrac1x$ 振荡不存在，请原谅我在 $(*)$ 处鲁莽地拆开了，那只是为了让各位更清楚看到 $\displaystyle\lim_{x\to0}\sin\dfrac1x$。是的，对于 $\begin{cases}\sin\dfrac1x,&x\ne0,\\0,&x=0,\end{cases}$ 它是（放大无穷倍）如图所示的样子。
+\begin{center}
+  \begin{tikzpicture}[x=3.05mm,y=4.2mm,>=Stealth]
+    \draw[->,black,line width=.52pt] (-6.5,0)--(7.45,0);
+    \draw[->,black,line width=.52pt] (0,-2.35)--(0,2.55);
+    % Analytic sine-wave schematic, not the literal graph of sin(1/x).
+    \draw[black,densely dotted,line width=.72pt,samples=121,domain=-6.283185:6.283185]
+      plot (\x,{sin(deg(\x))});
+  \end{tikzpicture}
+\end{center}
+
+\bookproseparagraph 导函数值不会突变，我们可以放心了。
+
+\bookproseparagraph 以上，我们讨论了函数真实存在的样子，微积分事实上就是在研究函数微观上的样子，当你懂得了这些，就会逐渐发现它们的威力，并拥有了揭示真实的力量。
+\end{bookcjkbody}
+\end{booktext}
+
+\DiffMajorHeading{5}{函数在一点求导的问题}{函数在一点求导的问题}
+\DiffSubheading{5-relation}{\DiffRelationTitle}
+\begin{booktext}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 在一个具体函数 $f(x)$ 求导时。
+\end{bookcjkbody}
+\end{booktext}
+\begin{booknumberedheadings}
+\booknumberedheading{$f'(x_0)$ 是指 $x_0$ 点处的导数。}

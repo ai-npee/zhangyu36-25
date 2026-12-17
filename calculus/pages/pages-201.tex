@@ -1,0 +1,59 @@
+% Source page: pages-201
+当 $t\to0^+$ 时，$\ln(1-t)\sim-t$，抹去无关因式，
+$\displaystyle\int_0^{\frac12}\frac{\ln(1-t)}{t^q}\,\mathrm dt$ 与
+$\displaystyle-\int_0^{\frac12}\frac{\mathrm dt}{t^{q-1}}$ 的敛散性相同，由基本结论\booknavigationlink{sem-c08-basic-one-a}{“一、\bookcircled{1}a.”}知，当 $0<q-1<1$，即 $1<q<2$ 时，反常积分
+$\displaystyle\int_{\frac12}^1\frac{\ln x}{(1-x)^q}\,\mathrm dx$ 收敛。
+
+\bookproseparagraph 综上，$0<p<1$，$1<q<2$。选（A）。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-8-10]
+设 $p$ 为常数，若 $\displaystyle\int_0^1x^p(1-x)^{p-1}\ln x\,\mathrm dx$ 收敛，则\bookchoiceblank。
+\bookchoices[mode=two,content=math,label=cnparen]
+ {p<-1}{-1<p<0}{0<p<1}{p>1}
+
+\bookrole{解}应选（B）。
+\[
+\int_0^1x^p(1-x)^{p-1}\ln x\,\mathrm dx
+=\int_0^{\frac12}x^p(1-x)^{p-1}\ln x\,\mathrm dx
++\int_{\frac12}^1x^p(1-x)^{p-1}\ln x\,\mathrm dx.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于 $\displaystyle\int_0^{\frac12}x^p(1-x)^{p-1}\ln x\,\mathrm dx$，盯着 $x\to0^+$ 看，则
+$\displaystyle\int_0^{\frac12}x^p(1-x)^{p-1}\ln x\,\mathrm dx$
+与 $\displaystyle\int_0^{\frac12}x^p\ln x\,\mathrm dx$ 的敛散性相同，若
+$\displaystyle\int_0^{\frac12}x^p\ln x\,\mathrm dx$ 收敛，则 $0<-p<1$。
+
+\bookproseparagraph 对于 $\displaystyle\int_{\frac12}^1x^p(1-x)^{p-1}\ln x\,\mathrm dx$，盯着 $x\to1^-$ 看，则
+$\displaystyle\int_{\frac12}^1x^p(1-x)^{p-1}\ln x\,\mathrm dx$ 与
+$\displaystyle\int_{\frac12}^1(1-x)^{p-1}\ln x\,\mathrm dx$ 的敛散性相同，由
+\[
+\int_{\frac12}^1(1-x)^{p-1}\ln x\,\mathrm dx
+\booklongequal{1-x=t}
+\int_0^{\frac12}\frac{\ln(1-t)}{t^{1-p}}\,\mathrm dt,
+\]
+又因为 $\displaystyle\lim_{t\to0^+}\frac{\dfrac{\ln(1-t)}{t^{1-p}}}{t^p}=-1$，所以当 $0<-p<1$ 时，反常积分收敛。
+
+\bookproseparagraph 综上，$-1<p<0$。选（B）。
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookneedspace{75mm}
+\begin{bookexample}[example-8-11]
+判断下列反常积分的敛散性。
+\begin{bookquestions}
+\item $\displaystyle\int_0^{+\infty}\frac{\ln(1+x)}{x^p}\,\mathrm dx$（$p>0$）；
+\item $\displaystyle\int_1^{+\infty}\left|\ln\frac{x-1}{1+x}\right|^p\,\mathrm dx$（$p>0$）；
+\item $\displaystyle\int_0^{+\infty}\frac{x^p\arctan x}{2+x^q}\,\mathrm dx$；
+\item $\displaystyle\int_0^{\frac\pi2}\left(\ln\sin x+\frac1{\ln\sin x}\right)\,\mathrm dx$；
+\item $\displaystyle\int_0^{+\infty}\frac1{\sqrt[3]{x(x-2)^2(x-4)}}\,\mathrm dx$。
+\end{bookquestions}
+
+\bookrole{解}
+\begin{bookquestions}
+\item
+\[
+\int_0^{+\infty}\frac{\ln(1+x)}{x^p}\,\mathrm dx
+=\int_0^1\frac{\ln(1+x)}{x^p}\,\mathrm dx+\int_1^{+\infty}\frac{\ln(1+x)}{x^p}\,\mathrm dx.
+\]

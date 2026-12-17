@@ -1,0 +1,57 @@
+% Source physical 339 / printed 322. Starts in the continuing original note.
+\par\noindent\hspace*{\BookRoleIndent}（2）数学一考生注意，$(P,Q)=\left(\dfrac{\partial u}{\partial x},\dfrac{\partial u}{\partial y}\right)=\operatorname{\mathbf{grad}}u$ 是 $u$ 的梯度。
+
+\par\noindent\hspace*{\BookRoleIndent}如设
+$\mathrm du=\dfrac{axy^2}{(x^2+y^2)^2}\,\mathrm dx-\dfrac{4x^by}{(x^2+y^2)^2}\,\mathrm dy$，则
+$\operatorname{\mathbf{grad}}u=\left(\dfrac{4xy^2}{(x^2+y^2)^2},-\dfrac{4x^2y}{(x^2+y^2)^2}\right)$。
+\end{booknote}
+
+\begin{bookexample}[example-13-34]
+设 $f(x)=\displaystyle\int_{\cos x}^{\sin x}\mathrm e^{t^2+xt}\,\mathrm dt$，求 $f'(0)$。
+\bookrole{解}令 $F(u,v,x)=\displaystyle\int_v^u\mathrm e^{t^2+xt}\,\mathrm dt$，
+则 $f(x)=F(\sin x,\cos x,x)$，从而可得
+\[
+ f'(x)=\frac{\partial F}{\partial u}\frac{\partial u}{\partial x}
+ +\frac{\partial F}{\partial v}\frac{\partial v}{\partial x}
+ +\frac{\partial F}{\partial x}
+ =\mathrm e^{u^2+xu}\cos x-\mathrm e^{v^2+xv}(-\sin x)+\int_v^u t\mathrm e^{t^2+xt}\,\mathrm dt.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 故 $f'(0)=1+\displaystyle\int_1^0t\mathrm e^{t^2}\,\mathrm dt=\dfrac12(3-\mathrm e)$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-35]
+设 $z=z(x,y)$ 是由方程 $\dfrac{x}{z}=\ln\dfrac{z}{y}$ 确定的二元隐函数，求全微分 $\mathrm dz$。
+\bookrole{解}在方程 $\dfrac{x}{z}=\ln\dfrac{z}{y}$ 两端求全微分，利用一阶全微分形式不变性，得
+\[
+ \frac1z\,\mathrm dx-\frac{x}{z^2}\,\mathrm dz=\frac1z\,\mathrm dz-\frac1y\,\mathrm dy,
+\]
+所以
+\[
+ \mathrm dz=\frac{z}{y(x+z)}(y\,\mathrm dx+z\,\mathrm dy).
+\]
+\begin{booknote}
+本题亦可用下面的方法求解。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $F(x,y,z)=\dfrac{x}{z}-\ln\dfrac{z}{y}=\dfrac{x}{z}-\ln z+\ln y$，则
+\[
+ F'_x=\frac1z,\quad F'_y=\frac1y,\quad F'_z=-\frac{x}{z^2}-\frac1z=-\frac{x+z}{z^2},
+\]
+所以
+\[
+\begin{gathered}
+ \frac{\partial z}{\partial x}=-\frac{F'_x}{F'_z}
+ =-\frac{\frac1z}{-\frac{x+z}{z^2}}=\frac{z}{x+z},\\[.4em]
+ \frac{\partial z}{\partial y}=-\frac{F'_y}{F'_z}
+ =-\frac{\frac1y}{-\frac{x+z}{z^2}}=\frac{z^2}{y(x+z)}.
+\end{gathered}
+\]
+\bookproseparagraph 故
+\[
+ \mathrm dz=\frac{\partial z}{\partial x}\,\mathrm dx+\frac{\partial z}{\partial y}\,\mathrm dy
+ =\frac{z}{y(x+z)}(y\,\mathrm dx+z\,\mathrm dy).
+\]
+\end{bookcjkbody}
+\end{booknote}
+\end{bookexample}

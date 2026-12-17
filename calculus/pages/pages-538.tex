@@ -1,0 +1,67 @@
+% Original printed p538. Example 18.53 continues in pages-539.
+\begin{booknote}[before upper={}]
+\SecondSurfaceTailSide{.805}{\noindent\hspace*{\BookNoteIndent}\bookrolelabel{注}\nobreak\hspace{.15em}为什么可以换个面积分？$\mathrm{div}\,\symbfit F=0$ 是指所给场无源，
+于是通过任何封闭曲面（且无奇点在其内部）的通量为 $0$。
+\booknavigationlink{sem-c18-gauss-same-edge}{如图所示}，由于
+$\displaystyle\oiint_{\Sigma_1+\Sigma_2}=0$，于是
+\[
+ \iint_{\Sigma_1}=-\iint_{\Sigma_2}=\iint_{\Sigma_2^-}
+ \quad\text{（$\Sigma_1$ 与 $\Sigma_2^-$ 同向）}\text{。}
+\]
+}{\SecondSurfaceTailSameEdge}
+\end{booknote}
+
+\begin{bookexample}[example-18-52]
+设 $\Sigma$ 为锥面 $z=\sqrt{x^2+y^2}\ (0\le z\le H)$ 的下侧，则
+$\displaystyle\iint_\Sigma\mathrm dy\,\mathrm dz+2\,\mathrm dz\,\mathrm dx+3\,\mathrm dx\,\mathrm dy=$
+\underline{\hspace{15mm}}。
+\bookrole{解}应填 $-3\pi H^2$。
+
+\SecondSurfaceTailSide{.77}{%
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $\SecondSurfaceTailDivergence=0$，故所给场为无源场，换面为
+$\Sigma_1:z=H\ (x^2+y^2\le H^2)$ 的下侧（\booknavigationlink{sem-c18-ex52-cone}{见图}）。
+\end{bookcjkbody}
+\[
+ \text{原式}=\iint_{\Sigma_1}3\,\mathrm dx\,\mathrm dy
+ =-3\iint_{x^2+y^2\le H^2}\mathrm dx\,\mathrm dy=-3\pi H^2.
+\]
+}{\SecondSurfaceTailCone}
+\end{bookexample}
+
+\SecondSurfaceTailGaussCase{open-add-cap}
+ {非封闭曲面，且 div F 不为零，补面使其封闭（加面减面）。}
+ {非封闭曲面，且 $\mathrm{div}\,\symbfit F\ne0$，补面使其封闭（加面减面）。}
+\begin{booktext}
+若 $\Sigma$ 不是封闭曲面，但是如果补上一张曲面 $\Sigma_1$ 并配以相应的方向，
+使得 $\Sigma\cup\Sigma_1$ 成为封闭曲面，其法向量指向外侧，
+并且 $P$，$Q$，$R$ 在 $\Sigma\cup\Sigma_1$ 所包围的有界闭区域 $\Omega$ 上连续且有连续的一阶偏导数，则
+\[
+\begin{aligned}
+ \iint_\Sigma P\,\mathrm dy\,\mathrm dz+Q\,\mathrm dz\,\mathrm dx+R\,\mathrm dx\,\mathrm dy
+ &=\iint_\Sigma+\iint_{\Sigma_1}-\iint_{\Sigma_1}\\
+ &=\iiint_\Omega\left(\SecondSurfaceTailDivergence\right)\,\mathrm dv
+   -\iint_{\Sigma_1}P\,\mathrm dy\,\mathrm dz+Q\,\mathrm dz\,\mathrm dx+R\,\mathrm dx\,\mathrm dy.
+\end{aligned}
+\]
+如果 $\displaystyle\iint_{\Sigma_1}$ 容易计算的话，就达到化难为易的目的了。
+\end{booktext}
+
+\begin{bookexample}[example-18-53]
+设 $\Sigma$ 为曲面 $z=x^2+y^2\ (z\le1)$ 的上侧，计算曲面积分
+\[
+ I=\iint_\Sigma(x-1)^3\,\mathrm dy\,\mathrm dz
+ +(y-1)^3\,\mathrm dz\,\mathrm dx+(z-1)\,\mathrm dx\,\mathrm dy.
+\]
+\bookrole{解}设 $\Sigma_1$ 为 $\displaystyle\begin{cases}x^2+y^2\le1,\\z=1\end{cases}$ 的下侧，
+$\Sigma_1$ 与 $\Sigma$ 所围成的空间区域记为 $\Omega$。根据\booknavigationlink{sem-c18-gauss-formula}{高斯公式}，得
+\[
+\begin{aligned}
+ &\oiint_{\Sigma+\Sigma_1}(x-1)^3\,\mathrm dy\,\mathrm dz
+  +(y-1)^3\,\mathrm dz\,\mathrm dx+(z-1)\,\mathrm dx\,\mathrm dy\\
+ &=-\iiint_\Omega[3(x-1)^2+3(y-1)^2+1]\,\mathrm dx\,\mathrm dy\,\mathrm dz.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于
+\end{bookcjkbody}

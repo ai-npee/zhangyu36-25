@@ -1,0 +1,8 @@
+\LArow[5]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node(a){$\LAcol{1&2&-2\\0&-3&3\\0&0&0}$};
+\node[anchor=base west](b) at ([xshift=42bp]a.base east){$\to\LAcol{1&2&-2\\0&1&-1\\0&0&0}$};
+\node[anchor=base west](c) at ([xshift=33bp]b.base east){$\to\LAcol{1&0&0\\0&1&-1\\0&0&0}$，};
+\node[lanote,anchor=west](d) at ([xshift=3bp,yshift=-17bp]a.east){$\times\left(-\dfrac13\right)$};
+\draw[latip] ([xshift=31bp]a.east)--([xshift=1bp]a.east);
+\LASolvFold{b}{0}{11}{\shortstack[l]{（$-2$）倍\\加至}}
+\end{tikzpicture}}}

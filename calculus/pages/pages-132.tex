@@ -1,0 +1,50 @@
+% Source page: pages-132. Two independent Taylor trees and first formula card.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{217}
+  \node[guideprimary,minimum width=32mm] (goal) at (91,0)
+    {\booknavigationanchor{mvt-map-taylor}\hyperlink{mvt-body-taylor}{4. 用泰勒公式}};
+  \node[guideleaf,text width=43mm] (common) at (29,20)
+    {\booknavigationanchor{mvt-map-taylor-common}\hyperlink{mvt-body-taylor-common}{4.1 常用泰勒展开式大观}};
+  \node[guideleaf,minimum width=21mm] (nature) at (71,20)
+    {\hyperlink{mvt-body-taylor-nature}{4.2 本质}};
+  \node[guideleaf,minimum width=31mm] (uses) at (104,20)
+    {\hyperlink{mvt-body-taylor-uses}{4.3 使用场合}};
+  \node[guideleaf,text width=42mm] (points) at (147,20)
+    {\hyperlink{mvt-body-taylor-points}{4.4 公式中 $x,x_0$ 的选取}};
+  \coordinate (upperbus) at ($(goal.south)!.5!(goal.south |- common.north)$);
+  \draw[guideedge] (goal.south)--(upperbus) (common.north |- upperbus)--(points.north |- upperbus);
+  \foreach\n in {common,nature,uses,points}{\draw[guideedge] (\n.north |- upperbus)--(\n.north);}
+  \node[guideleaf,text width=47mm] (forms) at (91,38)
+    {\hyperlink{mvt-body-taylor-common}{4.1 常用泰勒展开式大观}};
+  \node[guideleaf,text width=26mm] (formone) at (32,57)
+    {\booknavigationanchor{mvt-taylor-group1-map}\booknavigationlink{mvt-taylor-group1-body}{4.1.1 第一组}};
+  \node[guideleaf,text width=26mm] (formtwo) at (70,57)
+    {\booknavigationanchor{mvt-taylor-group2-map}\booknavigationlink{mvt-taylor-group2-body}{4.1.2 第二组}};
+  \node[guideleaf,text width=26mm] (formthree) at (109,57)
+    {\booknavigationanchor{mvt-taylor-group3-map}\booknavigationlink{mvt-taylor-group3-body}{4.1.3 第三组}};
+  \node[guideleaf,text width=26mm] (formfour) at (148,57)
+    {\booknavigationanchor{mvt-taylor-group4-map}\booknavigationlink{mvt-taylor-group4-body}{4.1.4 第四组}};
+  \coordinate (lowerbus) at ($(forms.south)!.5!(forms.south |- formone.north)$);
+  \draw[guideedge] (forms.south)--(lowerbus) (formone.north |- lowerbus)--(formfour.north |- lowerbus);
+  \foreach\n in {formone,formtwo,formthree,formfour}{\draw[guideedge] (\n.north |- lowerbus)--(\n.north);}
+  \node[guideleaf,text width=28mm] (firsttitle) at (91,75) {\booknavigationlink{mvt-taylor-group1-body}{4.1.1 第一组}};
+  \node[guidepanel,densely dashed,text width=113mm,font=\zhangyuSong\fontsize{9.15bp}{13.7bp}\selectfont] (firstbody) at (91,88){%
+    \let\bookcircled\bookmapcircled
+\begin{bookcircleditems}
+\item $\sqrt{1\pm x}=1\pm\dfrac12x-\dfrac18x^2+\cdots$，$|x|<1$；
+\item $\dfrac1{\sqrt{1\pm x}}=1\mp\dfrac12x+\dfrac38x^2+\cdots$，$|x|<1$；
+\item $(1\pm x)^{\frac13}=1\pm\dfrac13x-\dfrac19x^2+\cdots$，$|x|<1$；
+\item $(1\pm x)^{-\frac13}=1\mp\dfrac13x+\dfrac29x^2+\cdots$，$|x|<1$；
+\item $(1\pm x)^{\frac32}=1\pm\dfrac32x+\dfrac38x^2+\cdots$，$|x|<1$；
+\item $(1\pm x)^{-\frac32}=1\mp\dfrac32x+\dfrac{15}8x^2+\cdots$，$|x|<1$；
+\item $\dfrac1{1+x}=1-x+x^2+\cdots=\displaystyle\sum_{n=0}^{\infty}(-1)^nx^n$，$|x|<1$；
+\item $\dfrac1{1-x}=1+x+x^2+\cdots=\displaystyle\sum_{n=0}^{\infty}x^n$，$|x|<1$；
+\item $\dfrac1{(1-x)^2}=1+2x+3x^2+\cdots=\displaystyle\sum_{n=0}^{\infty}(n+1)x^n$，$|x|<1$；
+\item $\dfrac1{(1+x)^2}=1-2x+3x^2+\cdots=\displaystyle\sum_{n=0}^{\infty}(-1)^n(n+1)x^n$，$|x|<1$；
+\item $\dfrac1{(1-x)^3}=\displaystyle\sum_{n=0}^{\infty}\dfrac{(n+2)(n+1)}2x^n$，$|x|<1$；
+\item $\dfrac1{(1+x)^3}=\displaystyle\sum_{n=0}^{\infty}(-1)^n\dfrac{(n+2)(n+1)}2x^n$，$|x|<1$。
+\end{bookcircleditems}
+  };
+  \draw[guideedge] (firsttitle.south)--(firstbody.north);
+\end{bookguidedmap}
+\end{booktext}

@@ -1,0 +1,34 @@
+% pages-053
+\LArow[0]{于是$\LAfiftyCol\LAA\LAB\LAfiftyArrow{列}\LAfiftyCol\LAE{\LAB\LAA^{-1}}$．在求解$\LAP^{-1}\LAA\LAP=\LAB$中的$\LAA$时，可写成$\LAA\LAP=\LAP\LAB$，于是$\LAfiftyCol\LAP{\LAP\LAB}\LAfiftyArrow{列}\LAfiftyCol\LAE{\LAP\LAB\LAP^{-1}}=\LAfiftyCol\LAE\LAA$．}
+\LAfiftyCircle{matrix_elementary_overview_indep}{用于求极大线性无关组．}
+\begin{booktext}根据初等行变换不改变列向量组的相关性，\end{booktext}
+\LAalphaStart
+\LAfiftyAlpha{matrix_elementary_inspect_echelon}{作初等行变换，化$\LAA$为行阶梯形．}
+\LAeq[6]{\LAA\to\LAfiftyStair.}
+\LAfiftyAlpha{matrix_elementary_pick_col}{若台阶数为$r$，按列找出$r$个线性无关的列向量，即为极大线性无关组．}
+\LAfiftyCircle{matrix_elementary_overview_std}{用于求矩阵$\LAA$的等价标准形及分解方法．}
+\begin{booktext}
+设$\LAA_{m\times n}$且$r\,(\LAA)=r$，则存在$\LAP_{m\times n}$可逆，$\LAfiftyQ_{m\times n}$可逆，使得
+\LAeq[3]{\LAA=\LAP^{-1}\LAfiftyStd\LAfiftyQ^{-1},}
+称$\LAfiftyStd$为$\LAA$的\textbf{等价标准形}．
+
+其中求$\LAP,\LAfiftyQ$的方法为：对$\LAm\LAA{\LAE_m}{\LAE_n}\LAO$的前$m$行，前$n$列分别作初等行变换、初等列变换化为$\LAm{\LAma S}\LAP\LAfiftyQ\LAO$，其中$\LAma S=\LAfiftyStd$，则$\LAP,\LAfiftyQ$可逆且$\LAP\LAA\LAfiftyQ=\LAma S$．
+\end{booktext}
+\begin{booknote}
+初等变换可行、列混用的场合．
+\setcounter{laSmall}{0}
+\LArow[0]{\LAparen{matrix_mix_joke}不考虑对错，想撕卷子的时候．}
+\LArow[0]{\LAparen{matrix_mix_det}计算行列式．}
+\LArow[0]{\LAparen{matrix_mix_rank}求矩阵的秩．}
+\LArow[0]{\LAparen{matrix_mix_vector}求向量组的秩．}
+\LArow[0]{\LAparen{matrix_mix_standard}求矩阵的等价标准形．}
+\LArow[0]{\LAparen{matrix_mix_pair}成对初等变换（必须行、列混用）．}
+\LArow[4]{除此之外，一般是“列拼”行变换（如$\LAfiftyAug\LAA\LAE\LAfiftyArrow{行}\LAfiftyAug\LAE{\LAA^{-1}}$）；“行拼”列变换（如$\LAfiftyCol\LAA\LAE\LAfiftyArrow{列}\LAfiftyCol\LAE{\LAA^{-1}}$）．}
+\end{booknote}
+\LAfiftyCircle{matrix_elementary_overview_factor}{用于矩阵的满秩分解．}
+\begin{booktext}
+若$\LAP\LAA\LAfiftyQ=\LAfiftyStd$，则$\LAA=\LAP^{-1}\LAfiftyStd\LAfiftyQ^{-1}$．进一步，$\LAA=\LAP^{-1}\LAfiftyCol{\LAE_r}\LAO[\LAE_r\quad\LAO]\LAfiftyQ^{-1}\xlongequal{\text{记}}\LAP_1\LAfiftyQ_1$，$\LAP_1$列满秩，$\LAfiftyQ_1$行满秩．
+\end{booktext}
+\setcounter{laSmall}{0}
+\begin{booknote}
+\LAparen{matrix_full_col_fact}事实上，$\LAA$列满秩$\Leftrightarrow$存在可逆矩阵$\LAP$，使得$\LAA=\LAP\LAfiftyCol{\LAE_r}\LAO$．

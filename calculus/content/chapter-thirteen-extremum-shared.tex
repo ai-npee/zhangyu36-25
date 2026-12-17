@@ -1,0 +1,64 @@
+% Part five: true source map, heading, list inline, and reusable mathematics.
+\makeatletter
+\newcommand{\MultiExtMapAnchor}[1]{\booknavigationanchor{multi13-map-part-five-#1}\label{multi13-label-map-part-five-#1}}
+\newcommand{\MultiExtToMap}[2]{\@ifundefined{r@multi13-label-map-part-five-#1}{#2}{\booknavigationlink{multi13-map-part-five-#1}{#2}}}
+\newcommand{\MultiExtToBody}[2]{\@ifundefined{r@multi13-label-part-five-#1}{#2}{\booknavigationlink{multi13-body-part-five-#1}{#2}}}
+\newcommand{\MultiExtSection}[2]{%
+  \@ifundefined{r@multi13-label-map-part-five-#1}%
+    {\BookMapSection[#2][][\booknavigationanchor{multi13-body-part-five-#1}\label{multi13-label-part-five-#1}]{#2}{}}%
+    {\BookMapSection[#2][multi13-map-part-five-#1][\booknavigationanchor{multi13-body-part-five-#1}\label{multi13-label-part-five-#1}]{#2}{}}}
+\newcommand{\MultiExtInline}[2]{%
+  \booknavigationanchor{multi13-body-part-five-free-#1}\label{multi13-label-part-five-free-#1}%
+  \MultiExtToMap{free-#1}{#2}}
+\makeatother
+\newcommand{\MultiExtNecessary}{f'_x(x_0,y_0)=0,\ f'_y(x_0,y_0)=0}
+\newcommand{\MultiExtHessian}{\begin{cases} f''_{xx}(x_0,y_0)=A,\\f''_{xy}(x_0,y_0)=B,\\f''_{yy}(x_0,y_0)=C,\end{cases}}
+\newcommand{\MultiExtTests}{\begin{cases}
+ >0\Rightarrow\text{极值}\,\begin{cases}A<0\Rightarrow\text{极大值},\\A>0\Rightarrow\text{极小值},\end{cases}\\
+ <0\Rightarrow\text{非极值},\\
+ =0\Rightarrow\text{方法失效，另谋他法}.
+ \end{cases}}
+\newcommand{\MultiExtStationary}{\begin{cases}f'_x=0,\\f'_y=0\end{cases}\Rightarrow P_i}
+\newcommand{\MultiExtCaution}{勿忘偏导不存在的点}
+\newcommand{\MultiExtContinuous}{均在函数连续的条件下讨论}
+\newcommand{\MultiExtMiniFigures}{%
+ \begin{tikzpicture}[x=1mm,y=1mm,bookblue!88!cyan,line width=.52bp,line cap=round,line join=round,
+  every node/.style={inner sep=0pt,text=bookblue!88!cyan,font=\zhangyuHand\fontsize{7bp}{8bp}\selectfont}]
+ \foreach \x in {0,10}{
+  \draw (\x,4) ellipse (3.2 and 3.95);
+  \draw (\x,0) ellipse (1.1 and 1.6);
+  \draw ([xshift=-.5mm]\x,0) -- ++(-.75,-2.65) ([xshift=.5mm]\x,0) -- ++(.75,-2.65);
+  \draw (\x-2.3,6.9)--++(-1.1,2) (\x-.8,7.8)--++(-.7,2) (\x+.8,7.8)--++(.5,2);
+  \draw (\x-1.85,5)--++(.95,.15) (\x+.9,5.15)--++(.95,-.15);
+  \draw (\x-.1,5.25)--(\x-1,3.35)--(\x+1,3.35)--cycle;
+ }
+ \draw (-1.35,2.5) .. controls (-.3,1.55) and (.65,1.55) .. (1.5,2.5);
+ \draw (8.65,2.05) .. controls (9.45,2.85) and (10.5,2.85) .. (11.55,2.05);
+ \draw (1,1) .. controls (4,-.4) and (6,-.4) .. (9,1);
+ \node at (5,-5) {开不开心少年团};
+ \draw (24,3.4) ellipse (3.1 and 3.75);
+ \draw (21.6,6.1)--++(-.9,1.6) (23.3,7)--++(-.3,1.7) (25,6.85)--++(.5,1.7);
+ \draw (22.4,4.25)--++(.8,.15) (24.8,4.4)--++(.8,-.15);
+ \draw (24,4.3)--(22.9,2.4)--(25.1,2.4)--cycle;
+ \draw (21.3,1.6)--(22.5,1.95)--(23.35,1.2)--(24.1,1.85)--(24.85,1.2)--(26.5,1.8);
+ \draw (24,-1) ellipse (1.1 and 1.55);
+ \draw (23.5,-2)--++(-.85,-2.1) (24.5,-2)--++(.85,-2.1);
+ \node at (24,10.7) {大鼻子爷爷};
+ \draw (25,.0) .. controls (29,-4.2) and (33,-3.9) .. (36,-.9);
+ \draw (37,1.1) ellipse (3.5 and 2.1); \draw (42.2,.95) ellipse (2.55 and 1.45);
+ \draw (37.85,.75) ellipse (1.65 and .7) (37.35,.75)--++(0,.27) (38.36,.75)--++(0,.27);
+ \draw (34.3,1.8) .. controls (32.6,3.6) and (35.4,3.5) .. (36,2.8)
+       (37.7,2.95) .. controls (39.6,3.5) and (40.4,2.35) .. (39.9,1.9);
+ \draw (40.8,-.2)--++(0,-1.15) (43.4,-.1)--++(0,-1.15) (44.8,.9) .. controls (46.2,.0) and (46.2,2.2) .. (45.45,1.5);
+ \node at (41.5,5.25) {小哑巴猪};
+ \end{tikzpicture}}
+
+\makeatletter
+\newcommand{\MultiExtSub}[2]{%
+  \@ifundefined{r@multi13-label-map-part-five-#1}%
+    {\BookMapSubsection[#2][][\booknavigationanchor{multi13-body-part-five-#1}\label{multi13-label-part-five-#1}]{#2}{}}%
+    {\BookMapSubsection[#2][multi13-map-part-five-#1][\booknavigationanchor{multi13-body-part-five-#1}\label{multi13-label-part-five-#1}]{#2}{}}}
+\newcommand{\MultiExtNamedInline}[2]{%
+  \booknavigationanchor{multi13-body-part-five-#1}\label{multi13-label-part-five-#1}\MultiExtToMap{#1}{#2}}
+\newcommand{\MultiPriorExample}[2]{\@ifundefined{r@#1}{#2}{\hyperref[#1]{#2}}}
+\makeatother

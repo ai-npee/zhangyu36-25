@@ -1,0 +1,50 @@
+% Original printed 426 / physical 443. Chapter sixteen, section two, topic five continues.
+\begin{bookexample}[example-16-33]
+设正项数列 $\{a_n\}$ 满足 $a_{n+1}=\dfrac12\left(a_n+\dfrac1{a_n}\right)$，又 $a_1=2$，判别级数
+$\displaystyle\sum_{n=1}^{\infty}\left(\dfrac{a_n}{a_{n+1}}-1\right)$ 的敛散性。
+\bookrole{解}由 $a_{n+1}=\dfrac12\left(a_n+\dfrac1{a_n}\right)\ge1$，
+$a_{n+1}-a_n=\dfrac12\left(\dfrac1{a_n}-a_n\right)<0$，知 $\{a_n\}$ 单调递减且有下界1，故 $\{a_n\}$ 收敛。
+记 $\displaystyle\lim_{n\to\infty}a_n=a\ge1$，则
+\[
+ \frac{a_n}{a_{n+1}}-1=\frac1{a_{n+1}}(a_n-a_{n+1})
+ \le\frac1a(a_n-a_{n+1}),
+\]
+其中 $a_n\ge a\ge1$。设 $\displaystyle\sum_{n=1}^{\infty}\left(\dfrac{a_n}{a_{n+1}}-1\right)$ 的前 $n$ 项和为 $S_n$，则
+\[
+\begin{aligned}
+ S_n&=\sum_{k=1}^{n}\left(\frac{a_k}{a_{k+1}}-1\right)
+      \le\sum_{k=1}^{n}\frac1a(a_k-a_{k+1})\\
+    &=\frac1a(a_1-a_2+a_2-a_3+\cdots+a_n-a_{n+1})
+     =\frac1a(a_1-a_{n+1}).
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为 $\{a_n\}$ 单调递减且有下界，故 $\displaystyle\lim_{n\to\infty}S_n$ 存在，
+所以 $\displaystyle\sum_{n=1}^{\infty}\left(\dfrac{a_n}{a_{n+1}}-1\right)$ 收敛。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-34]
+已知正项数列 $\{a_n\}$ 满足 $\displaystyle\lim_{n\to\infty}\dfrac{\ln(1+\mathrm e^n)}{a_n}=1$。
+\begin{bookquestions}
+ \item 计算 $\displaystyle\lim_{n\to\infty}\frac{\dfrac1{a_n}+\dfrac1{a_{n+1}}}{\dfrac1n}$；
+ \item 判别级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}
+       \left(\dfrac1{a_n}+\dfrac1{a_{n+1}}\right)$ 的敛散性。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep{}由于 $\displaystyle\lim_{n\to\infty}\dfrac{\ln(1+\mathrm e^n)}n
+=\lim_{n\to\infty}\dfrac{\ln(1+\mathrm e^n)}{\ln \mathrm e^n}=1$，故 $\displaystyle\lim_{n\to\infty}\dfrac{n}{a_n}=1$，所以
+\[
+ \lim_{n\to\infty}\frac{\dfrac1{a_n}+\dfrac1{a_{n+1}}}{\dfrac1n}
+   =\lim_{n\to\infty}\left(\frac n{a_n}+\frac n{a_{n+1}}\right)=2.
+\]
+\bookanswerstep{}设 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}
+\left(\dfrac1{a_n}+\dfrac1{a_{n+1}}\right)$ 的前 $n$ 项和为 $S_n$，则
+\[
+\begin{aligned}
+ S_n&=\sum_{k=1}^n(-1)^{k-1}\left(\frac1{a_k}+\frac1{a_{k+1}}\right)\\
+ &=\frac1{a_1}+\frac1{a_2}-\frac1{a_2}-\frac1{a_3}+\frac1{a_3}+\frac1{a_4}
+   +\cdots+(-1)^{n-1}\frac1{a_n}+(-1)^{n-1}\frac1{a_{n+1}}\\
+ &=\frac1{a_1}+(-1)^{n-1}\frac1{a_{n+1}}.
+\end{aligned}
+\]
+% Only Example 16.34 is open; next printed page continues its second answer.

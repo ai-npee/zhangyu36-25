@@ -1,0 +1,45 @@
+% Original printed 245 (scan 262). Example 10.9 and a live 10.10 question seam.
+\begin{bookexample}[example-10-9]
+求星形线 $x^{\frac23}+y^{\frac23}=a^{\frac23}$（$a>0$）（参数方程
+$\begin{cases}x=a\cos^3t,\\y=a\sin^3t\end{cases}$（$a>0$））（内摆线的一种）的弧长
+（\textbf{仅数学一、数学二}）、所围图形的面积及绕 $x$ 轴旋转所得旋转体的体积。
+\begin{center}
+ \IntGeomAstroid[15mm]{1}
+\end{center}
+\bookrole{解}\bookcircled{1}星形线的弧长为
+\[
+\begin{aligned}
+ s&=4a\int_0^{\frac\pi2}\sqrt{9\cos^4t\sin^2t+9\sin^4t\cos^2t}\,\mathrm dt
+   =12a\int_0^{\frac\pi2}\sin t\cos t\,\mathrm dt\\
+  &=\left.6a\sin^2t\right|_0^{\frac\pi2}=6a.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph\bookcircled{2}所围图形的面积为 $S=4\displaystyle\int_0^a y(x)\,\mathrm dx$，
+其中 $x=a\cos^3t,\ y=a\sin^3t$，即
+\[
+\begin{aligned}
+ S&=4a^2\int_{\frac\pi2}^0\sin^3t\,\mathrm d(\cos^3t)
+  =4a^2\int_0^{\frac\pi2}\sin^4t\cdot 3\cos^2t\,\mathrm dt\\
+  &=12a^2\int_0^{\frac\pi2}\sin^4t(1-\sin^2t)\,\mathrm dt
+   =12a^2\left(\int_0^{\frac\pi2}\sin^4t\,\mathrm dt-\int_0^{\frac\pi2}\sin^6t\,\mathrm dt\right)\\
+  &=12a^2\left(\frac34\times\frac12\times\frac\pi2
+         -\frac56\times\frac34\times\frac12\times\frac\pi2\right)=\frac38\pi a^2.
+\end{aligned}
+\]
+\bookproseparagraph\bookcircled{3}曲线绕 $x$ 轴旋转得到的旋转体体积为
+\[
+\begin{aligned}
+ V_x&=2\int_0^a\pi y^2\,\mathrm dx
+     =6a^3\int_0^{\frac\pi2}\pi\sin^6t\cdot\cos^2t\cdot\sin t\,\mathrm dt\\
+    &=6\pi a^3\int_0^{\frac\pi2}\sin^7t(1-\sin^2t)\,\mathrm dt\\
+    &=6\pi a^3\left(\frac67\times\frac45\times\frac23-\frac89\times\frac67\times\frac45\times\frac23\right)\\
+    &=\frac{32\pi}{105}a^3.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-10]
+求笛卡儿叶形线 $x^3+y^3-3axy=0$（$a>0$）（参数方程为
+$\begin{cases}x=\dfrac{3at}{1+t^3},\\[.45em]y=\dfrac{3at^2}{1+t^3}\end{cases}$（$a>0$））所围图形的%

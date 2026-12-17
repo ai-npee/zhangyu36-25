@@ -1,0 +1,41 @@
+% 2025 source physical 309, printed 292.
+\IntApplySection{hydro}{\IntApplyHydroTitle}
+\begin{booktext}
+垂直浸没在水中的平板 $ABCD$（\IntApplyRef{hydroplate}{见图}）的一侧受到的水压力为
+\[
+ P=\IntApplyHydroFormula ,
+\]
+其中 $\rho$ 为水的密度，$g$ 为重力加速度。
+
+压力元素
+\[
+ \mathrm dP=\rho gx[f(x)-h(x)]\,\mathrm dx,
+\]
+即图中矩形条所受到的压力。$x$ 表示水深，$f(x)-h(x)$ 是矩形条的宽度，
+$\mathrm dx$ 是矩形条的高度。
+
+{\centering\IntApplyFigureMark{hydroplate}\IntApplyPlateDiagram\par}
+\end{booktext}
+
+\begin{booknote}
+水压力问题的特点：压强随水的深度的改变而改变，求解这类问题的关键是确定水深 $x$ 处的平板的宽度 $f(x)-h(x)$。
+\end{booknote}
+
+\begin{bookexample}[example-12-3]
+\IntApplyRef{gate}{如图所示}，一闸门的上部是一个宽为 $2$ 米、高为 $H$ 米的矩形，
+下部由 $y=x^2$ 与 $y=1$ 围成。当闸门上边缘与水面在一个平面时，其上部所受水压力与下部所受水压力之比为 $\dfrac54$，求上部的高度 $H$。
+
+{\centering\IntApplyFigureMark{gate}\IntApplyGateDiagram\par}
+
+\bookrole{解}闸门上部所受水压力为
+\[
+ P_1=\int_1^{H+1}\rho g(H+1-y)\cdot2\,\mathrm dy=\rho gH^2,
+\]
+其中 $\rho$ 为水的密度，$g$ 为重力加速度。
+
+闸门下部所受水压力为
+\[
+ P_2=\int_0^1\rho g(H+1-y)\cdot2\sqrt y\,\mathrm dy
+   =\frac43\rho g\left(H+\frac25\right).
+\]
+% p293 concludes this same example from P1/P2=5/4.

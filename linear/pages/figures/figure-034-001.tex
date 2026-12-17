@@ -1,0 +1,33 @@
+% Block powers and inverses. Circled 1–4 were typeset on 033.
+\begin{lamap}{188}{1847}{195}
+\node[lacard](u) at (724,224){\LAMdetailNext{block_two}{运算}};\LAmatHint{u}
+\draw[laedge](u.south)--(724,283);
+\LAbox{295}{283}{1157}{1193}{}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{12.3}}]
+\newcommand\Minvb{\LAB^{-1}}
+\newcommand\Minvc{\LAC^{-1}}
+\newcommand\Minvlo{-\Minvc\LAD\Minvb}
+\newcommand\Minvhi{-\Minvb\LAD\Minvc}
+\LAMtext{319}{340}{\LAMitem{block_pow}{若$\LAA$，$\LAB$分别为$m$，$n$阶方阵，则分块对角矩阵的幂为$\LAm\LAA\LAO\LAO\LAB^k=\LAm{\LAA^k}\LAO\LAO{\LAB^k}$．}}
+\LAMtext{319}{395}{\LAMitem{block_inverse}{设$\LAB$是$r$阶可逆矩阵，$\LAC$是$s$阶可逆矩阵，则以下矩阵可逆，且}}
+\LAMtext{413}{453}{$\LAm\LAB\LAO\LAD\LAC^{-1}=\LAm\Minvb\LAO\Minvlo\Minvc$，$\LAm\LAB\LAD\LAO\LAC^{-1}=\LAm\Minvb\Minvhi\LAO\Minvc$，}
+\LAMtext{417}{549}{$\LAm\LAO\LAB\LAC\LAD^{-1}=\LAm\Minvlo\Minvc\Minvb\LAO$，$\LAm\LAD\LAB\LAC\LAO^{-1}=\LAm\LAO\Minvc\Minvb\Minvhi$．}
+\LAmatform{318}{664}{797}{\LAMitem{block_diags}{主对角线分块矩阵$\LAA=\LAcol{\LAA_1&&&\\&\LAA_2&&\\&&\ddots&\\&&&\LAA_s}$，若$\LAA_i$（$i=1,2,\cdots,s$）均可逆，则}}
+\LAMtext{318}{813}{$\LAA$可逆，且$\LAA^{-1}=\LAcol{\LAA_1^{-1}&&&\\&\LAA_2^{-1}&&\\&&\ddots&\\&&&\LAA_s^{-1}}$；}
+\LAmatform{318}{959}{813}{副对角线分块矩阵$\LAA=\LAcol{&&&\LAA_1\\&&\LAA_2&\\&\LArise&&\\\LAA_s&&&}$，若$\LAA_i$（$i=1,2,\cdots,s$）均可逆，则$\LAA$可逆，}
+\LAMtext{318}{1105}{且$\LAA^{-1}=\LAcol{&&&\LAA_s^{-1}\\&&\LArise&\\&\LAA_2^{-1}&&\\\LAA_1^{-1}&&&}$}
+\end{scope}
+\node[lacard](p) at (683,1283){\LAmatDesc{block_three}{$\LAA\LAB=\LAC$}};\LAmatHint{p}
+\draw[laedge](p.south)--(683,1349);
+\LAbox{215}{1349}{1245}{1766}{}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{12.5}}]
+\LAcycle
+\LAMtext{229}{1384}{\LAMitem{prod_zero}{若$\LAA_{m\times n}\LAB_{n\times s}=\LAO$，将$\LAB$，$\LAO$按列分块，有}}
+\LAMtext{411}{1421}{$\LAA\LAB=\LAA\,[\LAbe_1,\;\LAbe_2,\;\cdots,\;\LAbe_s]=[\LAA\LAbe_1,\;\LAA\LAbe_2,\;\cdots,\;\LAA\LAbe_s]=[\LAZ,\;\LAZ,\;\cdots,\;\LAZ]$，}
+\LAMtext{229}{1463}{则$\LAA\LAbe_i=\LAZ$（$i=1,2,\cdots,s$），故$\LAbe_i$（$i=1,2,\cdots,s$）是$\LAA\LAxm=\LAZ$的解．}
+\LAMtext{229}{1503}{\LAMitem{prod_span}{设矩阵$\LAA_{m\times n}$，$\LAB_{n\times s}$，若$\LAA\LAB=\LAC$，则$\LAC$是$m\times s$矩阵．将$\LAB$，$\LAC$按行分块，有}}
+\node at (728,1595){$\LAMgen a m n\LAcol{\LAbe_1\\\LAbe_2\\\vdots\\\LAbe_n}=\LAcol{\LAgm_1\\\LAgm_2\\\vdots\\\LAgm_m}$，};
+\LAMtext{229}{1694}{则$\LAgm_i=a_{i1}\LAbe_1+a_{i2}\LAbe_2+\cdots+a_{in}\LAbe_n$（$i=1,2,\cdots,m$），故$\LAC$的行向量是$\LAB$的行向量组的线性组合．}
+\LAMtext{229}{1736}{类似地，若$\LAA$，$\LAC$按列分块，则有}
+\end{scope}
+\end{lamap}

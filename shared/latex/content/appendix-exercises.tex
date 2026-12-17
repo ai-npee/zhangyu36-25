@@ -1,0 +1,90 @@
+% Scoped editable appendix conventions; no class/style/global counter override.
+% Permit the verified real book loader or an isolated driver to own the title.
+\newcounter{appendixexercise}
+\newcounter{appendixinlineitem}
+\newcommand{\AppendixExerciseNumber}{\arabic{appendixexercise}}
+\providecommand{\AppendixExercisePrintedNumber}{\AppendixExerciseNumber.}
+\NewDocumentEnvironment{appendixexercise}{}
+ {%
+  \par\addvspace{.64em}\bookneedspace{1.7\baselineskip}%
+  \noindent\hspace*{\BookParagraphIndent}%
+  \refstepcounter{appendixexercise}%
+  \label{appendix_exercise_\AppendixExerciseNumber}%
+  \typeout{APPENDIX-EXERCISE:\AppendixExerciseNumber}%
+  \AppendixExercisePrintedNumber\nobreak\hspace{.15em}\ignorespaces
+ }
+ {\par\addvspace{.16em}}
+% Driver-only environment for a later standalone segment which already has
+% the open source exercise. Seed counter BEFORE the begin; no printed opener.
+\NewDocumentEnvironment{appendixexercisecontinuation}{}{\par\ignorespaces}{\par\addvspace{.16em}}
+\NewDocumentEnvironment{appendixinlines}{O{block}}
+ {\raggedright\setcounter{appendixinlineitem}{0}%
+  \IfStrEq{#1}{runin}{}{\par\noindent\hspace*{\BookParagraphIndent}}\ignorespaces}
+ {\par}
+\NewDocumentCommand{\AppendixInlineNewRow}{}
+ {\par\noindent\hspace*{\BookParagraphIndent}\ignorespaces}
+\NewDocumentCommand{\AppendixInline}{}
+ {\unskip\allowbreak\hskip .34em plus .08em\relax
+  \stepcounter{appendixinlineitem}\typeout{APPENDIX-INLINE:\AppendixExerciseNumber.\arabic{appendixinlineitem}}%
+  （\arabic{appendixinlineitem}）\nobreak\ignorespaces}
+\NewDocumentCommand{\AppendixChoiceBlank}{}
+ {\mbox{(\hspace{2.15em})}}
+\NewDocumentCommand{\AppendixMathOneTwo}{}
+ {{\zhangyuHei（仅数学一、数学二）}\ignorespaces}
+\NewDocumentCommand{\AppendixMathThree}{}
+ {{\zhangyuHei（仅数学三）}\ignorespaces}
+\NewDocumentCommand{\AppendixExercisesHeading}{}
+ {%
+  \par\vspace{23mm}\pdfbookmark[1]{习题}{appendix-exercises-outline}%
+  \noindent\makebox[\linewidth][c]{%
+   \begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+    \colorlet{appendixbadgeink}{cyan!77!blue}
+    \path[draw=appendixbadgeink,line width=.55bp,fill=appendixbadgeink!92]
+      (-6.5,-3)--(-8.2,3.5) to[out=22,in=158] (8.2,3.5)--(6.5,-3)
+      to[out=158,in=22](-6.5,-3)--cycle;
+    \draw[appendixbadgeink!65!white,line width=.38bp]
+      (-6.05,-2.45)--(-7.44,3.22) to[out=20,in=160] (7.44,3.22)--(6.05,-2.45);
+    \path[draw=appendixbadgeink,line width=.33bp,fill=appendixbadgeink!86]
+      (-8.7,3.66) to[out=140,in=115](-9.87,2.85)--(-7.8,-3.34)
+      to[out=-60,in=-35](-6.94,-3.18)--cycle;
+    \path[draw=appendixbadgeink,line width=.33bp,fill=appendixbadgeink!86]
+      (8.7,3.66) to[out=40,in=65](9.87,2.85)--(7.8,-3.34)
+      to[out=-120,in=-145](6.94,-3.18)--cycle;
+    \node[text=white,font=\zhangyuSong\fontsize{13bp}{15bp}\selectfont]
+      at (0,.52) {习题};
+   \end{tikzpicture}}\par\nobreak\vspace{5.7mm}%
+ }
+% A real vertically reserved note block: never widens an inline formula
+% nor pushes body text sideways. Optional width is local to the note row.
+\NewDocumentCommand{\AppendixPrintedCue}{O{.56\linewidth} +m}
+ {%
+  \par\addvspace{.3em}\noindent\hfill
+  \begin{minipage}{#1}\raggedright\color{bookblue}\zhangyuHand
+     \fontsize{9bp}{12.2bp}\selectfont #2\par
+  \end{minipage}\par\addvspace{.23em}%
+ }
+
+% Zero-width true endpoint marks; paint only when both appear on this page.
+\usetikzlibrary{tikzmark}
+\NewDocumentCommand{\AppendixCuePoint}{m}{\tikzmark{appendix_cue_#1}}
+\makeatletter
+\newcommand{\AppendixIfCueOnPage}[1]{%
+ \iftikzmarkoncurrentpage{appendix_cue_#1}%
+   \expandafter\@firstoftwo
+ \else
+   \expandafter\@secondoftwo
+ \fi
+}
+\makeatother
+\NewDocumentCommand{\AppendixCueArrow}{O{0mm,0mm} m m m m}
+ {%
+  \leavevmode
+  \AppendixIfCueOnPage{#2}{%
+   \AppendixIfCueOnPage{#3}{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \draw[-{Stealth[length=1.35mm,width=1mm]},bookblue,line width=.5bp,shorten <=.3mm,shorten >=.3mm]
+        ([shift={(#4)}]pic cs:appendix_cue_#2) to[#5] ([shift={(#1)}]pic cs:appendix_cue_#3);
+    \end{tikzpicture}%
+   }{}%
+  }{}%
+ }

@@ -1,0 +1,70 @@
+% Printed 435 / physical 452. Example 16.52 continued from the preceding original page.
+\[
+\begin{aligned}
+ \sin(\pi\sqrt{n^2+1})
+ &=\sin\big[(\pi\sqrt{n^2+1}-n\pi)+n\pi\big]\\
+ &=(-1)^n\sin(\pi\sqrt{n^2+1}-n\pi)
+ =(-1)^n\sin\frac{\pi}{\sqrt{n^2+1}+n},
+\end{aligned}
+\]
+根据莱布尼茨判别法可知级数收敛。
+
+\bookanswerstep{}由于 $\left\{\dfrac{(-1)^n}{\sqrt{n+(-1)^n}}\right\}$ 没有单调性，
+故不能直接应用莱布尼茨判别法。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 考虑
+\[
+ S_{2n}=\frac1{\sqrt3}-\frac1{\sqrt2}+\frac1{\sqrt5}-\frac1{\sqrt4}
+ +\cdots+\frac1{\sqrt{2n+1}}-\frac1{\sqrt{2n}},
+\]
+则 $\{S_{2n}\}$ 单调递减，且
+\[
+\begin{aligned}
+ S_{2n}&=\frac1{\sqrt3}-\frac1{\sqrt2}+\frac1{\sqrt5}-\frac1{\sqrt4}
+  +\cdots+\frac1{\sqrt{2n+1}}-\frac1{\sqrt{2n}}\\
+ &=-\frac1{\sqrt2}+\left(\frac1{\sqrt3}-\frac1{\sqrt4}\right)
+   +\left(\frac1{\sqrt5}-\frac1{\sqrt6}\right)
+   +\cdots+\left(\frac1{\sqrt{2n-1}}-\frac1{\sqrt{2n}}\right)
+   +\frac1{\sqrt{2n+1}}>-\frac1{\sqrt2}.
+\end{aligned}
+\]
+所以 $\displaystyle\lim_{n\to\infty}S_{2n}$ 存在。易知
+$\displaystyle\lim_{n\to\infty}S_{2n+1}=\lim_{n\to\infty}S_{2n}$，故
+$\displaystyle\lim_{n\to\infty}S_n$ 存在，所以级数
+$\displaystyle\sum_{n=2}^{\infty}\dfrac{(-1)^n}{\sqrt{n+(-1)^n}}$ 收敛。
+\end{bookcjkbody}
+\end{bookexample}
+
+\SeriesSliceRule{见到 $\displaystyle\sum\dfrac{f(n)\pm g(n)}{h(n)}$，
+考虑拆项为 $\displaystyle\sum\dfrac{f(n)}{h(n)}\pm\sum\dfrac{g(n)}{h(n)}$，瓦解敌人，各个击破。}
+\begin{bookexample}[example-16-53]
+判断级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-2)^{1-n}\cdot n+2^n}{n\cdot 2^n}$ 的敛散性。
+\bookrole{解}由于
+\[
+ \sum_{n=1}^{\infty}\frac{(-2)^{1-n}\cdot n+2^n}{n\cdot2^n}
+ =\sum_{n=1}^{\infty}\frac{(-1)^{n-1}2^{1-n}\cdot n}{n\cdot 2^n}
+  +\sum_{n=1}^{\infty}\frac{2^n}{n\cdot2^n}
+ =\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2^{2n-1}}
+  +\sum_{n=1}^{\infty}\frac1n,
+\]
+又因为 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{2^{2n-1}}$ 收敛，
+$\displaystyle\sum_{n=1}^{\infty}\dfrac1n$ 发散，所以
+$\displaystyle\sum_{n=1}^{\infty}\dfrac{(-2)^{1-n}\cdot n+2^n}{n\cdot2^n}$ 发散。
+\end{bookexample}
+
+\SeriesSliceRule{见到 $\displaystyle\sum\dfrac{h(n)}{f(n)\cdot g(n)}$，
+考虑拆项为 $\displaystyle\sum f_1(n)\pm\sum f_2(n)$，瓦解敌人，各个击破。}
+\begin{bookexample}[example-16-54]
+判断级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\cdot\dfrac{n-1}{n+1}\cdot\dfrac1{\sqrt[10]{n}}$ 的敛散性。
+\bookrole{解}由于 $\dfrac{n-1}{n+1}\cdot\dfrac1{\sqrt[10]{n}}
+=\dfrac1{\sqrt[10]{n}}-\dfrac2{(n+1)\sqrt[10]{n}}$，因此
+\[
+ \sum_{n=1}^{\infty}(-1)^{n-1}\cdot\frac{n-1}{n+1}\cdot\frac1{\sqrt[10]{n}}
+ =\sum_{n=1}^{\infty}(-1)^{n-1}\frac1{\sqrt[10]{n}}
+  -\sum_{n=1}^{\infty}(-1)^{n-1}\frac2{(n+1)\sqrt[10]{n}}.
+\]
+又 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\dfrac1{\sqrt[10]{n}}$ 显然条件收敛，
+$\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\dfrac2{(n+1)\sqrt[10]{n}}$ 绝对收敛，
+所以 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\cdot\dfrac{n-1}{n+1}\cdot\dfrac1{\sqrt[10]{n}}$ 条件收敛。
+\end{bookexample}
+% p436 continues ordinary case numbering at (4); all environments are closed.

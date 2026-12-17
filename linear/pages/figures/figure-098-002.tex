@@ -1,0 +1,12 @@
+\begin{LVrows}{57}
+\LVmatrix{a}{155}{32}{\LVfourcol{1&-1&2&-4\\0&2&2&8\\0&0&0&0}}
+\LVmatrix{b}{259}{32}{\LVfourcol{1&-1&2&-4\\0&1&1&4\\0&0&0&0}}
+\LVmatrix{c}{347}{32}{\LVfourcol{1&0&3&0\\0&1&1&4\\0&0&0&0}}
+\node[anchor=east]at([xshift=-1bp]a.west){$\LVaug\to$};
+\node[lvcue,anchor=west](t)at([xshift=8bp]a.east){$\times\dfrac12$};
+\draw[latip](t.west)--([xshift=-2bp]a.east);
+\draw[latip]([xshift=-1bp]b.west)to[bend left=42]([xshift=-1bp,yshift=14bp]b.west);
+\node[lvcue]at([xshift=-4bp,yshift=5bp]b.north west){1倍加至};
+\node[anchor=east]at([xshift=-2bp]b.west){$\to$};\LVnext{b}{c}
+\node[anchor=west]at(c.east){，};
+\end{LVrows}

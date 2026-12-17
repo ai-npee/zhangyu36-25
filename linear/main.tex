@@ -1,0 +1,46 @@
+% Assembly driver only: common higher-math class, no borrowed title, pages or data.
+\documentclass{qianghua-proof}
+\input{series-numbered-chapter-clouds.tex}
+\input{series-profile.tex}
+\SeriesSetCoreRoles
+\BookSetupOpening{-18.5mm}{40.8mm}{7mm}
+\BookSetPartOrnaments{5.5mm}{10mm}{1.55mm}{20.5bp}
+\BookSetupPage{width=180mm,height=260mm,inner=15mm,outer=15mm,top=25mm,bottom=15mm}
+\hypersetup{hidelinks,linktoc=all,pdftitle={张宇线性代数9讲}}
+\title{线性代数9讲}
+\usepackage{needspace}
+\usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing,positioning,matrix,shapes.geometric,patterns}
+\usepackage{book-map-cases}
+\definecolor{LAcyan}{HTML}{009ED8}
+\newcounter{booklecture}
+\newcommand\LinearCurrentChapterKey{la_det}
+\newcommand\booklecturetitle[1]{第\arabic{booklecture}讲\space #1}
+\newcommand\booklecture[2]{%
+  \clearpage\stepcounter{chapter}\stepcounter{booklecture}%
+  \gdef\LinearCurrentChapterKey{#2}\phantomsection\label{#2}%
+  \ifnum\value{booklecture}=3\relax\label{la_mat}\fi
+  \ifnum\value{booklecture}=8\relax\label{la_sim}\fi
+  \addcontentsline{toc}{chapter}{\booklecturetitle{#1}}%
+}
+\input{linear-map-semantics.tex}
+\usepackage{bookink}
+\input{assembly-config.tex}
+\input{bookink-adapters.tex}
+\input{linear-shared-adapter.tex}
+\input{linear-running-style-refined.tex}
+\input{linear-task-links.tex}
+\ifLinearWithFront\input{linear-front-shared-surface.tex}\fi
+\ifLinearWithSeriesCover\input{\SeriesCoverDirectory/series-cover-core.tex}\fi
+\ifLinearWithAppendix
+ \input{content/appendix-exercises.tex}
+ \input{content/appendix-answers.tex}
+ \AppendixEnableVerifiedPairs
+ \input{laAppendixTail.tex}
+\fi
+\begin{document}
+\ifLinearWithFront\LinearFrontMatter\clearpage\fi
+\pagenumbering{arabic}
+\input{pages/figures/matrixfollow.tex}
+\input{pages/figures/matrixblock-follow.tex}
+\input{assembly-order.tex}
+\end{document}

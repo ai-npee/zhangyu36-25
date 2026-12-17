@@ -1,0 +1,10 @@
+% source-page: pages-121, 24. Joint and marginal distribution.
+\begin{tikzpicture}[x={.009976\linewidth},y=-1mm,line width=.43bp,
+ every node/.style={font=\pbsize{8.87}{10},inner sep=0pt}]
+\draw(0,0)rectangle(100,32.3);\draw(0,11.2)--(100,11.2) (0,23.8)--(100,23.8) (16.1,0)--(16.1,32.3) (79,0)--(79,32.3);
+\pbAppTri{16.1}{11.2}{X}{Y}
+\node at(8.05,14.6){$-1$};\node at(8.05,20.7){$1$};
+\node at(8.05,28){$P\{Y=y_j\}$};
+\foreach \x/\a/\b/\c/\d in {26.6/-1/a/0.1/0.2,47.6/0/b/c/{b+c},68.5/1/0.2/d/{0.2+d},89.5/{P\{X=x_i\}}/{a+b+0.2}/{c+d+0.1}/1}{
+  \node at(\x,5.6){$\a$};\node at(\x,14.6){$\b$};\node at(\x,20.7){$\c$};\node at(\x,28){$\d$};}
+\end{tikzpicture}

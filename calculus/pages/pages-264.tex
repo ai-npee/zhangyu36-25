@@ -1,0 +1,48 @@
+% 2025 scan physical p281, printed p264.
+\IntEqBodySection{04}{可加（可拆）性}{可加（可拆）性}
+\[
+\IntEqAdditive.
+\]
+
+\IntEqBodySection{05}{“祖孙三代”的奇偶性}{“祖孙三代”（$\IntEqWholeGeneration$）的奇偶性}
+\begin{bookcircleditems}
+ \item \IntEqParityOne
+ \item \IntEqParityTwo
+ \item \IntEqParityThree
+ \item\label{sem-c11-part1-five-parity-four} \IntEqParityFour
+\end{bookcircleditems}
+
+\begin{bookexample}[example-11-1]
+已知函数 $f(x)=\mathrm e^{\sin x}+\mathrm e^{-\sin x}$，则 $f'''(2\pi)=\bookblank[4em]$。
+\bookrole{解}应填 $0$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为 $f(x)$ 为偶函数，所以 $f'''(0)=0$，又因为 $f(x)$ 以 $2\pi$ 为周期，所以
+\[
+f'''(2\pi)=f'''(0)=0.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-11-2]
+已知函数 $f(x)=\displaystyle\int_0^x\mathrm e^{\cos t}\,\mathrm dt$，
+$g(x)=\displaystyle\int_0^{\sin x}\mathrm e^{t^2}\,\mathrm dt$，则
+\bookchoices[mode=vertical,label=paren]
+{$f(x)$ 是奇函数，$g(x)$ 是偶函数}
+{$f(x)$ 是偶函数，$g(x)$ 是奇函数}
+{$f(x)$，$g(x)$ 均是奇函数}
+{$f(x)$，$g(x)$ 均是周期函数}
+\bookrole{解}应选（C）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $\mathrm e^{\cos t}$ 关于 $t$ 是偶函数，则 $\displaystyle\int_0^x\mathrm e^{\cos t}\,\mathrm dt$ 是奇函数。由于
+$g(x)=\displaystyle\int_0^{\sin x}\mathrm e^{t^2}\,\mathrm dt$，则
+$g(-x)=\displaystyle\int_0^{\sin(-x)}\mathrm e^{t^2}\,\mathrm dt
+=\displaystyle\int_0^{-\sin x}\mathrm e^{t^2}\,\mathrm dt$，
+令 $t=-u$，则 $g(-x)=-\displaystyle\int_0^{\sin x}\mathrm e^{u^2}\,\mathrm du$，
+于是 $g(-x)=-g(x)$，故 $g(x)$ 是奇函数。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+$g(x)=\displaystyle\int_0^{\sin x}\mathrm e^{t^2}\,\mathrm dt$ 可以看作是由
+$y(u)=\displaystyle\int_0^u\mathrm e^{t^2}\,\mathrm dt$ 和 $u(x)=\sin x$ 复合而成的，显然 $u(x)=\sin x$ 是奇函数，于是 $g(x)$ 的奇偶性与 $y(u)$ 一致，是奇函数。
+另外，若 $u(x)$ 是偶函数，则 $g(x)$ 直接就是偶函数（此时与 $y(u)$ 的奇偶性无关），考生可记口诀：内偶则偶，内奇同外。
+\end{booknote}

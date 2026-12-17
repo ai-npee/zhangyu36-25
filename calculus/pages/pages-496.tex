@@ -1,0 +1,71 @@
+% Printed 496 / physical 513. Coordinate substitution continuation.
+\[
+ \begin{aligned}
+ &\qquad=\iiint_{\Omega_{r\theta z}}f(r\cos\theta,r\sin\theta,z)
+ \left|\begin{vmatrix}
+  \dfrac{\partial x}{\partial r}&\dfrac{\partial x}{\partial\theta}&\dfrac{\partial x}{\partial z}\\[.4em]
+  \dfrac{\partial y}{\partial r}&\dfrac{\partial y}{\partial\theta}&\dfrac{\partial y}{\partial z}\\[.4em]
+  \dfrac{\partial z}{\partial r}&\dfrac{\partial z}{\partial\theta}&\dfrac{\partial z}{\partial z}
+ \end{vmatrix}\right|\,\mathrm dr\,\mathrm d\theta\,\mathrm dz\\
+ &\qquad=\iiint_{\Omega_{r\theta z}}f(r\cos\theta,r\sin\theta,z)
+ \left|\begin{vmatrix}
+  \cos\theta&-r\sin\theta&0\\
+  \sin\theta&r\cos\theta&0\\
+  0&0&1
+ \end{vmatrix}\right|\,\mathrm dr\,\mathrm d\theta\,\mathrm dz\\
+ &\qquad=\iiint_{\Omega_{r\theta z}}f(r\cos\theta,r\sin\theta,z)\,r\,\mathrm dr\,\mathrm d\theta\,\mathrm dz.
+ \end{aligned}
+\]
+
+这就是直角坐标系到柱面坐标系的换元过程。
+
+令 $\begin{cases}
+ x=r\sin\varphi\cos\theta,\\
+ y=r\sin\varphi\sin\theta,\\
+ z=r\cos\varphi,
+\end{cases}$ 则
+\[
+\begin{aligned}
+ \iiint_{\Omega_{xyz}}f(x,y,z)\,\mathrm dx\,\mathrm dy\,\mathrm dz
+ &=\iiint_{\Omega_{r\theta\varphi}}\TripleSphericalBody
+   \left|\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}\right|\,\mathrm dr\,\mathrm d\theta\,\mathrm d\varphi
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ &=\iiint_{\Omega_{r\theta\varphi}}\TripleSphericalBody
+  \left|\begin{vmatrix}
+   \dfrac{\partial x}{\partial r}&\dfrac{\partial x}{\partial\theta}&\dfrac{\partial x}{\partial\varphi}\\[.4em]
+   \dfrac{\partial y}{\partial r}&\dfrac{\partial y}{\partial\theta}&\dfrac{\partial y}{\partial\varphi}\\[.4em]
+   \dfrac{\partial z}{\partial r}&\dfrac{\partial z}{\partial\theta}&\dfrac{\partial z}{\partial\varphi}
+  \end{vmatrix}\right|\,\mathrm dr\,\mathrm d\theta\,\mathrm d\varphi\\
+ &=\iiint_{\Omega_{r\theta\varphi}}\TripleSphericalBody
+  \left|\begin{vmatrix}
+   \sin\varphi\cos\theta&-r\sin\varphi\sin\theta&r\cos\varphi\cos\theta\\
+   \sin\varphi\sin\theta&r\sin\varphi\cos\theta&r\cos\varphi\sin\theta\\
+   \cos\varphi&0&-r\sin\varphi
+  \end{vmatrix}\right|\,\mathrm dr\,\mathrm d\theta\,\mathrm d\varphi\\
+ &=\iiint_{\Omega_{r\theta\varphi}}\TripleSphericalBody r^2\sin\varphi\,\mathrm dr\,\mathrm d\theta\,\mathrm d\varphi.
+\end{aligned}
+\]
+这就是直角坐标系到球面坐标系的换元过程。
+\end{booktext}
+
+\begin{bookexample}[example-18-10]
+求由曲面 $\left(x^2+\dfrac{y^2}{2}+\dfrac{z^2}{3}\right)^2=x^2+\dfrac{y^2}{2}$ 围成的有界闭区域 $\Omega$ 的体积。
+\bookrole{解}区域 $\Omega$ 关于坐标原点对称，令
+$\begin{cases}
+ x=r\sin\varphi\cos\theta,\\
+ y=\sqrt2 r\sin\varphi\sin\theta,\\
+ z=\sqrt3 r\cos\varphi,
+\end{cases}$ 则 $\Omega$ 可以表示为
+$\begin{cases}
+ 0\le\varphi\le\pi,\\
+ 0\le\theta\le 2\pi,\\
+ 0\le r\le\sin\varphi,
+\end{cases}$ 所以
+\[
+ V=\int_0^\pi\mathrm d\varphi\int_0^{2\pi}\mathrm d\theta
+       \int_0^{\sin\varphi}\sqrt6\,r^2\sin\varphi\,\mathrm dr
+\]
+% Only example-18-10 remains open. p497 completes the integral.

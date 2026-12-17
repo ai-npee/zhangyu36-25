@@ -1,0 +1,14 @@
+\LArow[9]{\makebox[\linewidth][c]{%
+\begin{tikzpicture}[baseline=(m.base),inner sep=0pt,outer sep=0pt]
+\node(m){$\begin{vmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&&\\
+\vdots&&\ddots&\\ a_{n1}&&&a_{nn}
+\end{vmatrix}$};
+\coordinate (s) at ($(m.north west)!.238!(m.north east)$);
+\coordinate (r) at ($(m.north west)!.25!(m.south west)$);
+\draw[laedge,rounded corners=2.5bp] ([xshift=2bp]m.north west) rectangle ([xshift=-1bp,yshift=1bp]s|-r)
+ ([xshift=3bp]s) rectangle ([xshift=-2bp,yshift=1bp]m.east|-r)
+ ([xshift=2bp,yshift=-1bp]r) rectangle ([xshift=-1bp]s|-m.south);
+\end{tikzpicture}%
+$\displaystyle=\left(a_{11}-\sum_{i=2}^n\dfrac{a_{i1}a_{1i}}{a_{ii}}\right)
+\prod_{i=2}^na_{ii}$，$a_{ii}\ne0\ (i=2,\cdots,n)$．}}

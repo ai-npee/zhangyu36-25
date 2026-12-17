@@ -1,0 +1,45 @@
+% source-page: pages-092
+\pbturn
+\stepcounter{chapter}
+\pbLecture{problectureG}{大数定律与中心极限定理}
+\renewcommand\pbheadright{probHeadG}
+\begin{probmap}{96}{105}{1665}
+\node[anchor=north west,inner sep=0pt] (SeriesChapterBrush) at(103,105){\ProbLink{probtoc}{\includegraphics[width=131.3mm]{assets/probTitleG.pdf}}};
+\SeriesNumberedChapterCloudsBehind{probability}{\value{pblecture}}{SeriesChapterBrush}
+\pbGtop{655}{463}{probmapG}
+\pbRail{138}{615}{1732}
+\draw[pbwire](722,704)--(722,742) (411,777)--(411,742)--(1069,742)--(1069,779) (757,742)--(757,778)
+ (299,1071)--(299,1135) (805,1071)--(805,1111) (536,1137)--(536,1111)--(1078,1111)--(1078,1138)
+ (714,1111)--(714,1137) (892,1111)--(892,1138)
+ (537,1226)--(537,1283) (715,1226)--(715,1452) (334,1533)--(334,1452)--(810,1452)--(810,1533)
+ (892,1228)--(892,1285) (1061,1229)--(1061,1414);
+\pbGGoal{720}{664}{444}{probgoalG}{大数定律与中心极限定理}
+\setcounter{pbmajor}{0}
+\pbObjectiveArrow{149}{283}{832}{proboverviewM}
+\pbObjectiveArrow{527}{639}{833}{proboverviewN}
+\pbObjectiveArrow{872}{992}{834}{proboverviewO}
+\pbCMenu{399}{839}{230}{pbGconv}{判别或证明}{依概率收敛}
+\pbCMenu{750}{841}{222}{pbGllnSec}{用大数定律}{计算收敛值}
+\pbCMenu{1104}{841}{222}{pbGclt}{用中心极限}{定理求概率}
+\setcounter{pbmajor}{0}
+\pbCMenu{294}{1009}{231}{pbGconv}{判别或证明}{依概率收敛}
+\pbTip{543}{409}{1005}
+\pbCMenu{804}{1009}{222}{pbGllnSec}{用大数定律}{计算收敛值}
+\pbTip{1051}{915}{1006}
+\node[pbsmall,pbframe,densely dashed,minimum width=35.8mm,minimum height=17.3mm]at(301,1201){\ProbLink{pbGconv}{$\displaystyle\pbGconvA$}\\[6bp]\ProbLink{pbGconv}{$\displaystyle\pbGconvB$}};
+\setcounter{pbminor}{0}
+\pbLeaf{540}{1182}{173}{92}{pbGChebLaw}{切比雪\\[3bp]夫大数定律}
+\pbLeaf{722}{1182}{161}{92}{pbGBernoulli}{伯努利\\[3bp]大数定律}
+\pbLeaf{893}{1183}{139}{92}{pbGKhintchine}{辛钦\\[3bp]大数定律}
+\pbLeaf{1061}{1183}{149}{92}{pbGllnResult}{考结论}
+\pbGbranch{537}{1338}{260}{112}{pbGChebLaw}{$\displaystyle \pbGcheb$}
+\pbGbranch{892}{1339}{306}{112}{pbGKhintchine}{$\displaystyle \pbGkh$}
+\pbGbranch{1057}{1467}{305}{112}{pbGllnResult}{$\displaystyle \pbGlln$}
+\pbGbranch{326}{1596}{283}{130}{pbGBernoulli}{$\displaystyle \pbGbern$}
+\node[pbframe,minimum width=65.3mm,minimum height=34mm,font=\pbsize{8.3}{12},align=left,inner sep=2bp]at(775,1663)
+ {\ProbLink{pbGEmpirical}{经验分布函数\pbterm{（仅数学三）}}\\[5bp]
+  \ProbLink{pbGEmpirical}{$\begin{pbAligned}
+    F_n(x)&=\frac{x_1,x_2,\cdots,x_n\text{小于等于}x\text{样本值的个数}}n\\[5bp]
+    &=\pbBCase{0,&x<x_{(1)}\\[3bp]\dfrac kn,&x_{(k)}\leqslant x<x_{(k+1)}(k=1,2,\cdots,n-1)\\[3bp]1,&x\geqslant x(n)}
+  \end{pbAligned}$}};
+\end{probmap}

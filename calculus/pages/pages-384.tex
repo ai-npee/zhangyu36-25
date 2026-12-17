@@ -1,0 +1,40 @@
+% Original physical 401 / printed 384. Last overview card and first actual section.
+\ODEFifteenSubstitutionGuide
+
+\ODEFifteenSection{first-order}{一阶微分方程的求解}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 若是“$y'$”或“$\mathrm dy=\cdots\,\mathrm dx$”，则
+\end{bookcjkbody}
+
+\ODEFifteenFirstType{separable}{可分离变量型（或可换元化为它）。}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \bookcircled{1}能写成 $y'=f(x)\cdot g(y)$。
+
+\bookproseparagraph 分离变量写成 $\dfrac{\mathrm dy}{g(y)}=f(x)\,\mathrm dx$，两边同时积分
+$\displaystyle\int\frac{\mathrm dy}{g(y)}=\int f(x)\,\mathrm dx$。
+
+\bookproseparagraph \bookcircled{2}能写成 $y'=f(ax+by+c)$。
+
+\bookproseparagraph 令 $u=ax+by+c$，则 $u'=a+bf(u)$，分离变量写成
+$\dfrac{\mathrm du}{a+bf(u)}=\mathrm dx$，两边同时积分
+$\displaystyle\int\frac{\mathrm du}{a+bf(u)}=\int\mathrm dx$。
+\end{bookcjkbody}
+
+\ODEFifteenFirstType{homogeneous}{齐次型（或可换元化为它）。}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \bookcircled{1}能写成 $y'=f\left(\dfrac yx\right)$。
+
+\bookproseparagraph 令 $\dfrac yx=u$，换元后分离变量，即 $y=ux$，
+$\dfrac{\mathrm dy}{\mathrm dx}=u+x\dfrac{\mathrm du}{\mathrm dx}$，原方程化为
+$x\dfrac{\mathrm du}{\mathrm dx}+u=f(u)$，
+$\dfrac{\mathrm du}{f(u)-u}=\dfrac{\mathrm dx}{x}$，两边同时积分
+$\displaystyle\int\frac{\mathrm du}{f(u)-u}=\int\frac{\mathrm dx}{x}$。
+
+\bookproseparagraph \bookcircled{2}能写成 $\dfrac1{y'}=f\left(\dfrac xy\right)$。
+
+\bookproseparagraph 令 $\dfrac xy=u$，换元后分离变量，即 $x=uy$，
+$\dfrac{\mathrm dx}{\mathrm dy}=u+y\dfrac{\mathrm du}{\mathrm dy}$，原方程化为
+$y\dfrac{\mathrm du}{\mathrm dy}+u=f(u)$，
+$\dfrac{\mathrm du}{f(u)-u}=\dfrac{\mathrm dy}{y}$，两边同时积分
+$\displaystyle\int\frac{\mathrm du}{f(u)-u}=\int\frac{\mathrm dy}{y}$。
+\end{bookcjkbody}

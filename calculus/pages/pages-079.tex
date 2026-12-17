@@ -1,0 +1,53 @@
+% Source page: pages-079
+\begin{center}
+\begin{tikzpicture}[x=6mm,y=5.8mm,>=Stealth,line width=.45bp]
+\draw[->] (-2.45,0)--(2.65,0) node[right] {$x$};
+\draw[->] (0,-2.25)--(0,2.65) node[above right] {$f(x)$};
+\draw[dashed] (-2.5,2)--(2.65,2) (-2.5,-2)--(2.65,-2);
+\draw[dashed] (-2,-2)--(2,2);
+\draw[domain=-2.55:2.55,samples=77] plot (\x,{-4*rad(atan(\x))/pi});
+\node[below right] at (0,0) {$O$};
+\node[below left] at (-1,0) {$-1$};
+\node[below right] at (1,0) {$1$};
+\node[above right] at (0,1) {$1$};
+\node[below right] at (0,-1) {$-1$};
+\draw[->] (-1,-1)--(-1,.55);
+\draw (-1,.55)--(-1,1);
+\draw[->] (-1,1)--(.47,1);
+\draw (.47,1)--(1,1);
+\draw[->] (1,1)--(1,-.55);
+\draw (1,-.55)--(1,-1);
+\draw[->] (1,-1)--(-.48,-1);
+\draw (-.48,-1)--(-1,-1);
+\node[overlay,inner sep=0pt] at (current bounding box.north) {\booknavigationanchor{sem-c02-div-example-b}};
+\end{tikzpicture}\par
+（b）
+\end{center}
+\item 对于 $a_{n+1}=f(a_n)$，初值 $a_1$ 会影响在此对应法则下的敛散性，故初值的选取有重要意义。
+\end{bookquestions}
+\end{booknote}
+
+\SeqMappedSection{5}{双通项问题}{双通项 $a_n,b_n$ 问题}
+求 $\displaystyle\lim_{n\to\infty}\dfrac{a_n}{b_n}$ 或转化为求 $\displaystyle\lim_{n\to\infty}\dfrac{a_n}{b_n}$ 的问题。
+
+\begin{booknumberedheadings}
+\booknumberedheading{令 $c_n=\dfrac{a_n}{b_n}$，转求 $\displaystyle\lim_{n\to\infty}c_n$，且常用\bookcircled{1}单调有界准则；\bookcircled{2}夹逼准则；\bookcircled{3}极限保号性，来作细节处理。}
+
+\begin{bookexample}[example-2-19]已知 $(2+\sqrt2)^n=a_n+\sqrt2b_n$，$a_n,b_n$ 为整数，$n=1,2,\ldots$，求 $\displaystyle\lim_{n\to\infty}\dfrac{a_n}{b_n}$。
+
+\bookrole{解}先建立 $a_{n+1},b_{n+1}$ 与 $a_n,b_n$ 之间的关系式。
+\[
+\begin{aligned}
+a_{n+1}+\sqrt2b_{n+1}&=(2+\sqrt2)^{n+1}=(a_n+\sqrt2b_n)(2+\sqrt2)\\
+&=(2a_n+2b_n)+\sqrt2(a_n+2b_n),
+\end{aligned}
+\]
+于是 $a_{n+1}=2a_n+2b_n$，$b_{n+1}=a_n+2b_n$，故
+$\dfrac{a_{n+1}}{b_{n+1}}=\dfrac{2\cdot\dfrac{a_n}{b_n}+2}{\dfrac{a_n}{b_n}+2}$。令 $x_n=\dfrac{a_n}{b_n}$，则
+\[
+x_{n+1}=\frac{2x_n+2}{x_n+2}=2-\frac2{x_n+2},
+\]
+易知 $x_n>0$，故 $x_n<2$，又 $x_{n+1}-x_n=\dfrac{2(x_n-x_{n-1})}{(x_{n-1}+2)(x_n+2)}$，知 $x_{n+1}-x_n$ 与 $x_n-x_{n-1}$ 同号，$\{x_n\}$ 单调。故数列 $\{x_n\}$ 的极限存在，设 $\displaystyle\lim_{n\to\infty}x_n=a$，于是 $a=2-\dfrac2{a+2}$，解得 $a=\sqrt2$（由极限的保号性，舍去负值），故 $\displaystyle\lim_{n\to\infty}\dfrac{a_n}{b_n}=\sqrt2$。
+\end{bookexample}
+
+\begin{bookexample}[example-2-20]设数列 $\{x_n\},\{y_n\}$ 满足 $x_{n+1}=\sin x_n$，$y_{n+1}=y_n^2$，$n=1,2,\ldots$，$x_1=y_1=\dfrac12$，当 $n\to\infty$ 时，证明 $y_n$ 是比 $x_n$ 高阶的无穷小量。

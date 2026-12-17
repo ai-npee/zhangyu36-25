@@ -1,0 +1,69 @@
+% Source page: pages-034
+\booklistcontinuation 由\hyperref[eq:offset-cancel-sum]{\bookcircled{1}}—\hyperref[eq:offset-cancel-scaled-sum]{\bookcircled{2}}，得 $(1-q)S_n=a-aq^n$，于是 $S_n=\dfrac{a(1-q^n)}{1-q}$，$q\ne1$。
+\end{bookcircleditems}
+
+\booknumberedheading[map-eq-315][body-eq-315][\BookDetailBookmark{c01-eq-method-5}{（5）同除法或解方程法}]{同除法或解方程法。}
+
+\begin{bookcircleditems}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\item {\zhangyuHei 形如} $a_{n+1}=ka_n+f(n)\ (k\ne0,1)$，则
+$\frac{a_{n+1}}{k^{n+1}}=\frac{a_n}{k^n}+\frac{f(n)}{k^{n+1}}$，
+得 $\left\{\dfrac{a_n}{k^n}\right\}$。
+
+\begin{bookexample}[example-1-40]设数列 $\{a_n\}$ 满足 $a_{n+1}=2a_n+2^{n+2}$，$a_1=2$，求 $a_n$ 的表达式。
+\bookrole{解}由题设可知，
+\[
+\frac{a_{n+1}}{2^{n+1}}=\frac{a_n}{2^n}+2
+\quad\Longrightarrow\quad
+\frac{a_{n+1}}{2^{n+1}}-\frac{a_n}{2^n}=2,
+\]
+\booklistcontinuation 因此 $\left\{\dfrac{a_n}{2^n}\right\}$ 是以 1 为首项，2 为公差的等差数列，则
+\[
+\frac{a_n}{2^n}=1+2(n-1)=2n-1.
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}故 $a_n=2^n(2n-1)$。
+\end{bookexample}
+
+\item 当 $a_{n+1}+Aa_n=B^n\cdot P_m(n)$ 时，有
+\[
+a_n=\bookpiecewise{
+C(-A)^n+B^nQ_m(n), & B\ne-A,\\
+C(-A)^n+nB^nQ_m(n), & B=-A,}
+\]
+其中 $P_m(n)$ 为 $n$ 的 $m$ 次多项式，$Q_m(n)$ 为 $n$ 的 $m$ 次多项式。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如\bookexampleref{example-1-40}中，$a_{n+1}-2a_n=4\cdot2^n$，则 $a_n=C\cdot2^n+n\cdot2^n\cdot D$。又 $a_1=2$，有 $a_2=2\cdot a_1+2^3=12$，因此有
+\[
+\begin{cases}
+2=a_1=C\cdot2+2\cdot D,\\
+12=a_2=C\cdot2^2+2\cdot2^2\cdot D,
+\end{cases}
+\quad\Longrightarrow\quad
+\begin{cases}C+D=1,\\C+2D=3,\end{cases}
+\quad\Longrightarrow\quad
+\begin{cases}C=-1,\\D=2.
+\end{cases}
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}故 $a_n=(-1)\cdot2^n+2n\cdot2^n=2^n(2n-1)$。
+
+\item {\zhangyuHei 形如} $a_na_{n+1}=pa_n+qa_{n+1}$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}{\zhangyuHei 当 $pq\ne0$ 时，}$\frac{p}{a_{n+1}}+\frac{q}{a_n}=1$；
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}{\zhangyuHei 当 $p+q\ne0$ 时，}$p\left(\frac1{a_{n+1}}-a\right)
++q\left(\frac1{a_n}-a\right)=0$，$a=\frac1{p+q}$。
+
+\begin{bookexample}[example-1-41]已知 $S_n$ 为数列 $\{a_n\}$ 的前 $n$ 项和，且满足 $a_{n+1}=S_nS_{n+1}$，$a_1=-1$，求 $S_n$ 的表达式。
+\bookrole{解}由题设可知，$a_{n+1}=S_{n+1}-S_n=S_nS_{n+1}$，即有
+$\frac1{S_{n+1}}-\frac1{S_n}=-1$，且 $\frac1{S_1}=\frac1{a_1}=-1$。
+故 $\left\{\dfrac1{S_n}\right\}$ 是以 $-1$ 为首项，$-1$ 为公差的等差数列，则
+$\frac1{S_n}=-1-(n-1)=-n$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}故
+\[
+S_n=-\frac1n.
+\]
+\end{bookexample}
+\end{bookcjkbody}

@@ -1,0 +1,13 @@
+% source-page: pages-103. Both blue t tails in example 8.3.
+\begin{tikzpicture}[x=1mm,y=1mm,draw=pbblue,line width=.32bp,every node/.style={text=pbblue,inner sep=0pt,font=\pbsize{6.9}{7.5}}]
+ \draw[-{Stealth[length=3.25bp]}](-15.2,0)--(17.2,0)node[below=1mm]{$x$};
+ \draw[-{Stealth[length=3.25bp]}](0,-5.1)--(0,12.5)node[right=4.3mm,yshift=-1.6mm]{$f(x)$};
+ \node[below right=.5mm]at(0,0){$O$};
+ \foreach \s in {-1,1}{
+  \begin{scope}[xscale=\s]
+   \fill[pbblue!45](6.5,0)--(6.5,2.4)..controls(8.5,1.46)and(10.3,.65)..(12.9,.15)--(12.9,0)--cycle;
+   \draw(0,9.4)..controls(3.6,9.4)and(3.3,3.74)..(6.5,2.4)..controls(8.5,1.46)and(10.3,.65)..(12.9,.15);
+   \draw(10,3.8)node[above=.4mm]{$\alpha$}--(8.4,1.1);
+  \end{scope}}
+ \node[below=.55mm]at(-6.5,0){$-c$};\node[below=.55mm]at(6.5,0){$c$};
+\end{tikzpicture}

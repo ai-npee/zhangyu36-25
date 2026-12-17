@@ -1,0 +1,56 @@
+% Source physical 334 / printed 317. Continues 13.31, then 13.32.
+\bookproseparagraph \bookcrossref{multi13-example-31-second}{\bookcircled{2}式}中令 $y=1$，由 $f(1)=1$ 得 $xf'(x)=1$，则在 $[1,+\infty)$ 内有 $f'(x)=\dfrac1x$，从而 $f(x)=\ln x+C$，由 $f(1)=1$，得 $C=1$。因此，
+\[
+ f(x)=\ln x+1\quad (x\in[1,+\infty)).
+\]
+
+\bookproseparagraph （2）由（1）知所给方程可化为
+\[
+ F[x\mathrm e^{x+y},\ln(xy)+1]=x^2+y^2.
+\]
+\bookproseparagraph 等式两边对 $x$ 求导，得
+\[
+ F'_1\cdot\mathrm e^{x+y}\left[1+x\left(1+\frac{\mathrm dy}{\mathrm dx}\right)\right]
+ +F'_2\left(\frac1x+\frac1y\frac{\mathrm dy}{\mathrm dx}\right)
+ =2\left(x+y\frac{\mathrm dy}{\mathrm dx}\right),
+\]
+即
+\[
+ \left(F'_1\cdot x\mathrm e^{x+y}+F'_2\cdot\frac1y-2y\right)\frac{\mathrm dy}{\mathrm dx}
+ =2x-F'_1\mathrm e^{x+y}(1+x)-F'_2\cdot\frac1x,
+\]
+则
+\[
+ \frac{\mathrm dy}{\mathrm dx}
+ =\frac{2x-F'_1\mathrm e^{x+y}(1+x)-F'_2\cdot\frac1x}
+ {F'_1\cdot x\mathrm e^{x+y}+F'_2\cdot\frac1y-2y}.
+\]
+\end{bookcjkbody}
+\begin{booknote}
+由于所给等式
+\[
+ \int_1^{xy}f(t)\,\mathrm dt=x\int_1^y f(t)\,\mathrm dt+y\int_1^x f(t)\,\mathrm dt
+\]
+中出现 $x$ 和 $y$ 两个自变量，因此为了求解 $f(x)$，需对上式求关于 $x$ 的偏导数后再求关于 $y$ 的偏导数，才能消去积分进行后续计算。
+\end{booknote}
+\end{bookexample}
+
+\begin{bookexample}[example-13-32]
+设函数 $F(a,b)=\displaystyle\int_{ab^{-1}}^{ab}(a-bx)f(x)\,\mathrm dx$，$f(x)$ 可导，记
+$I_1=F''_{ab}(1,1)$，$I_2=F''_{ba}(1,-1)$，则\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{$I_1>I_2$}{$I_1<I_2$}{$I_1=I_2$}{$I_1I_2>0$}
+\bookrole{解}应选（C）。
+\[
+ F(a,b)=a\int_{ab^{-1}}^{ab} f(x)\,\mathrm dx-b\int_{ab^{-1}}^{ab} xf(x)\,\mathrm dx,
+\]
+\[
+\begin{aligned}
+ F'_a&=\int_{ab^{-1}}^{ab}f(x)\,\mathrm dx+a[bf(ab)-b^{-1}f(ab^{-1})]-b[ab^2f(ab)-ab^{-2}f(ab^{-1})]\\
+ &=\int_{ab^{-1}}^{ab}f(x)\,\mathrm dx+abf(ab)-ab^3f(ab),
+\end{aligned}
+\]
+\[
+ F''_{ab}=\left[af(ab)+\frac{a}{b^2}f(ab^{-1})\right]+af(ab)+a^2bf'(ab)-3ab^2f(ab)-a^2b^3f'(ab).
+\]
+于是 $F''_{ab}(1,1)=0$，$F''_{ba}(1,-1)=F''_{ab}(1,-1)=0$，于是 $I_1=I_2$。故选（C）。
+\end{bookexample}

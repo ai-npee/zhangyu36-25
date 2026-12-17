@@ -1,0 +1,90 @@
+% Source page: pages-051
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{116}
+  \tikzset{
+    branch/.style={guideleaf,minimum height=13.6mm,anchor=center},
+    microleaf/.style={guidebox,densely dashed,anchor=center},
+    microtext/.style={guidepanel,densely dashed,inner xsep=1.25mm,
+      font=\zhangyuSong\fontsize{9.3bp}{15bp}\selectfont}}
+  \node[guideprimary,guidefilled,minimum height=11mm] (rt) at (92,0)
+    {\hyperlink{bookmap-target-limit_micro}{3. \ChapterOneMicroTitle}};
+  \node[branch,minimum width=20mm] (dp) at (42.5,29) {用定义与\\性质};
+  \node[branch,text width=3.15em] (sq) at (104.5,29)
+    {\hypertarget{micro-map-squeeze}{}\hyperlink{micro-body-squeeze}{用\ChapterOneMicroSqueezeTitle}};
+  \node[branch,text width=4.15em] (mo) at (138.5,29)
+    {\hypertarget{micro-map-mono}{}\hyperlink{micro-body-mono}{用\ChapterOneMicroMonoTitle}};
+  \draw[guideedge] (rt.south)--(92,16.7) (dp.north)--(42.5,16.7)--(138.5,16.7)--(mo.north)
+    (104.5,16.7)--(sq.north);
+  \foreach \branchname in {dp,sq,mo}
+    \draw[guideink,{Stealth[length=2.5mm]}-] (\branchname.east)--++(10.5,0)
+      node[midway,above=.45mm,guidehint,align=center]{细节\\处理};
+  \node[microleaf,minimum width=16mm] (df) at (24.4,50)
+    {\hypertarget{micro-map-def}{}\hyperlink{micro-body-def}{\ChapterOneMicroDefTitle}};
+  \node[microleaf,minimum width=23mm] (sg) at (62.3,50)
+    {\hypertarget{micro-map-sign}{}\hyperlink{micro-body-sign}{\ChapterOneMicroSignTitle}};
+  \draw[guideedge] (dp.south)--(42.5,41) (df.north)--(24.4,41)--(62.3,41)--(sg.north);
+  \begingroup\thinmuskip=1.5mu\medmuskip=2mu\thickmuskip=2mu\relax
+  \node[microtext] (dft) at (24.4,59.7) {\parbox{29mm}{\raggedright\ChapterOneMicroDefCore}};
+  \node[microtext] (sgt) at (62.3,59.7) {\parbox{38.6mm}{\raggedright\ChapterOneMicroSignCore}};
+  \node[microtext] (sqt) at (104.5,43) {\parbox{36.4mm}{\raggedright
+    \ChapterOneMicroSqueezeCore[nosep,labelindent=0pt,labelsep=.1em,labelwidth=2em,leftmargin=2.1em]}};
+  \node[microtext] (mot) at (141.5,43) {\parbox{29.7mm}{\raggedright\ChapterOneMicroMonoCore}};
+  \endgroup
+  \draw[guideedge] (df.south)--(dft.north) (sg.south)--(sgt.north)
+    (sq.south)--(sqt.north) (mo.south)--(mo.south |- mot.north);
+\end{bookguidedmap}
+
+\bookmapheading{limit_type}
+\bookmapheading{limit_11}
+
+\ChapterOneLimitOverview{}。
+\begingroup
+\providecommand{\ChOnePrintedBlueReviewOn}{1}
+% These are natural-width black ranges. The cyan rectangles are independent
+% lines, not boxes that set their width, and the final range may wrap.
+\newcommand{\ChOnePowerSourceSpan}[2]{%
+  \tikz[remember picture,baseline=(#1.base)]{%
+    \node[inner sep=0pt,outer sep=0pt] (#1) {#2};%
+    \ifnum\ChOnePrintedBlueReviewOn=1\relax
+      \draw[overlay,bookblue,line width=.47bp]
+        ([xshift=-1bp,yshift=-1bp]#1.south west)
+        rectangle ([xshift=1bp,yshift=1bp]#1.north east);
+    \fi
+  }%
+}
+不必再去判断“?”是什么。究其原因，主要是计算题的未定式就这7种。若题设不是此7种，那自然就不是求未定式计算了。%
+\linebreak[0]\ChOnePowerSourceSpan{printed-power-first}{只不过关于 $u^v$ 的未定式整体判定，有以}%
+\allowbreak\ChOnePowerSourceSpan{printed-power-last}{下两点需注意：}%
+\ifnum\ChOnePrintedBlueReviewOn=1\relax
+  \begin{tikzpicture}[remember picture,overlay,baseline=0pt]%
+    \coordinate (noteside) at ([xshift=36bp]printed-power-first.south west);
+    \coordinate (noteheight) at ([yshift=-7bp]printed-power-last.south);
+    \node[anchor=north west,align=left,inner sep=0pt,
+      font=\color{bookblue}\zhangyuHand\fontsize{8.5bp}{11.0bp}\selectfont]
+      (note) at (noteside |- noteheight)%
+        {$u\to1$，且有 $u^v$ 型，必然提示凑成 $1^\infty$，\\
+         凑出 $v$，且 $v\to\infty$。};
+    \draw[bookblue,line width=.5bp,-{Stealth[length=1.2mm,width=1.10mm]}]
+      ([xshift=8bp,yshift=-1.8bp]printed-power-first.south west)
+      to[out=-83,in=177] ([xshift=-2bp,yshift=1.0bp]note.west);%
+  \end{tikzpicture}%
+\fi
+% Only vertical room is reserved for blue ink. Annotation on/off leaves the
+% black ranges, page anchors, and neighbor baselines invariant.
+\par\nopagebreak[4]\addvspace{29bp}
+\endgroup
+
+\begin{bookcircleditems}
+\item \ChapterOnePowerRule{}。
+\item 学会变形。如：
+\[
+\ChapterOnePowerFirst{}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\booklistcontinuation\hspace*{\BookCJKProseIndent}再如
+\[
+\ChapterOnePowerNext{},
+\]
+\end{bookcjkbody}
+其中 $\lim_{n\to\infty}\left[\ln\left(e+\frac1n\right)\right]^n
+=e^{\lim\limits_{n\to\infty}n\left[\ln\left(e+\frac1n\right)-\ln e\right]}$%

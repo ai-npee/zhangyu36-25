@@ -1,0 +1,45 @@
+% pages-078. Body and map use the same math macros and separate destinations.
+\LSsection{theory}{线性方程组理论}
+\LAtopic[齐次线性方程组 Ax = 0]{sys_hom}{齐次线性方程组$\LSzero$}
+\LAmethod{sys_hom_prop}{解的性质}
+\begin{booktext}
+对于齐次线性方程组
+\LAeq[0]{\LSsm,}
+\LArow[0]{若$\LSxi_1$，$\LSxi_2$是方程组$\LSzero$的解，则$\LSx=k_1\LSxi_1+k_2\LSxi_2$也是它的解（$k_1,\,k_2\in\symbf R$）．}
+\end{booktext}
+\LAmethod{sys_hom_basis}{基础解系}
+\begin{booktext}
+设$\LSra<n$，$\LSxiList{s}$是方程组$\LSzero$的一组解向量，如果
+\LSitem{sys_hom_lin}{$\LSxiList{s}$线性无关；}
+\LSitem{sys_hom_span}{方程组$\LSzero$的任一解向量均可由$\LSxiList{s}$线性表示，即$s=n-\LSra$，则称$\LSxiList{s}$是方程组$\LSzero$的一个基础解系．}
+\end{booktext}
+\begin{booknote}
+\LAcycle
+基础解系应满足3个条件：\LAcircle{sys_basis_sol}是解；\LAcircle{sys_basis_ind}线性无关；\LAcircle{sys_basis_dim}$s=n-\LSra$．
+\end{booknote}
+\LAmethod{sys_hom_row}{解与系数的关系}
+\begin{booktext}
+若齐次线性方程组
+\LAeq[5]{{\renewcommand\arraystretch{.91}\LSzs}}
+\LArow[5]{有解$\LSbeta$，即}
+\LAeq[0]{\LSdot.}
+\LArow[0]{记系数矩阵$\LAA$的行向量为$\LSalpha$ $\LSim$，则上式即为}
+\LAeq[0]{\LAal_i\LAbe=0\ \LSim,}
+\LArow[0]{故系数矩阵$\LAA$的行向量与$\LSzero$的解向量正交．}
+\end{booktext}
+\LAmethod{sys_hom_gen}{齐次线性方程组有非零解的充要条件及其通解}
+\begin{booktext}
+齐次线性方程组$\LSzero$有非零解的充要条件是$\LSra<n$，此时它的通解为
+\LAeq[0]{\LSx=\LSspan{n-r},}
+\LArow[0]{其中$r=\LSra$，$\LSkg$为任意常数，$\LSxiAll$为方程组$\LSzero$的一个基础解系．}
+\end{booktext}
+\LAtopic[非齐次线性方程组 Ax = b]{sys_inhom}{非齐次线性方程组$\LSfull$}
+\LAmethod{sys_inhom_prop}{解的性质}
+\begin{booktext}
+对于非齐次线性方程组
+\LAeq[0]{\LAA_{m\times n}\LSx=\LSb,}
+\LArow[0]{若$\LSeta_1$，$\LSeta_2$都是方程组$\LSfull$的解，则$\LSeta_1-\LSeta_2$是相应的齐次线性方程组$\LSzero$的解．}
+\end{booktext}
+\LAmethod{sys_inhom_cases}{非齐次线性方程组解的情形}
+\begin{booktext}
+\LSitem{sys_unique}{当$\LSra=\LSrs=n$时，方程组有唯一解；}

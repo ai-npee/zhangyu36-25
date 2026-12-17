@@ -1,0 +1,19 @@
+% Pencil-sized, vector row-operation marks; no image overlays.
+\newenvironment{LVrows}[1]{\par\addvspace{4bp}\noindent\begingroup
+\renewcommand\arraystretch{.79}\LAsize{9.5}{17.5}\setlength{\arraycolsep}{3.25bp}
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,outer sep=0pt,
+ every node/.style={inner sep=0pt,outer sep=0pt},
+ lvwave/.style={draw=LAcyan,line width=.35bp,decorate,decoration={snake,segment length=3.4bp,amplitude=.46bp}},
+ lvcurve/.style={draw=LAcyan,line width=.37bp,line cap=round},lvcue/.style={lanote,font=\LAnoteface\LAsize{7.35}{10}}]
+\path[use as bounding box](0,0)rectangle(423,-#1);
+}{\end{tikzpicture}\endgroup\par}
+\newcommand\LVmatrix[4]{\node(#1)at(#2,-#3){$\displaystyle #4$};}
+\newcommand\LVfourcol[1]{\left[\begin{array}{@{}ccc@{\hskip3.3bp\smash{\hbox{\tikz[baseline=4.25bp]\draw[densely dotted,line width=.4bp] (0,0)--(0,13.7bp);}}\hskip3.3bp}c@{}}#1\end{array}\right]}
+\newcommand\LVnext[2]{\draw[->,>=Stealth,line width=.45bp] ([xshift=1bp]#1.east)--([xshift=-1bp]#2.west);}
+\newcommand\LVunder[2]{\draw[lvwave]([xshift=5bp,yshift=#2bp]#1.west)--([xshift=-5bp,yshift=#2bp]#1.east);}
+\newcommand\LVswap[3]{\draw[lvcurve,{Straight Barb[length=3bp,width=4bp]}-{Straight Barb[length=3bp,width=4bp]}]#1 to[bend #2=34] #3;}
+\newcommand\LVsubeq[2]{\tikz[baseline=(f.base),inner sep=0pt,outer sep=0pt]{%
+ \node (f) {$#1$};
+ \draw[LAcyan,line width=.32bp,decorate,decoration={snake,segment length=3bp,amplitude=.4bp}] ([yshift=-.65bp]f.south west)--([yshift=-.65bp]f.south east);
+ \node[lanote,anchor=north]at([yshift=-2.2bp]f.south){$=#2$};}}
+

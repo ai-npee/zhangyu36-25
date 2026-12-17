@@ -1,0 +1,47 @@
+% Source page: pages-187; scan physical page 204.
+\begin{bookexample}[example-7-8]
+一商家销售某种商品的价格满足关系 $p=7-0.2x$（万元/吨），$x$ 为销售量（单位：吨），商品的成本函数是 $C=3x+1$（万元）。
+\begin{bookquestions}
+\item 若每销售一吨商品，政府要征税 $t$（万元），求该商家获最大利润时的销售量；
+\item $t$ 为何值时，政府税收总额最大。
+\end{bookquestions}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\renewcommand{\theHbookanswerstep}{\theHbookexample.\arabic{bookanswerstep}}
+\bookrole{解}
+\bookanswerstep 设 $T$ 为总税额，则 $T=tx$，商品销售总收入为 $R=px=(7-0.2x)x=7x-0.2x^2$。
+
+\bookproseparagraph 利润函数为 $L=R-C-T=7x-0.2x^2-3x-1-tx=-0.2x^2+(4-t)x-1$。令 $\dfrac{\mathrm dL}{\mathrm dx}=0$，即
+\[
+-0.4x+4-t=0,\qquad\text{得 }x=\frac{4-t}{0.4}=\frac52(4-t).
+\]
+\noindent 又由于 $\dfrac{\mathrm d^2L}{\mathrm dx^2}=-0.4<0$，因此 $x=\dfrac52(4-t)$ 即为利润最大时的销售量。
+\bookproseparagraph \bookanswerstep 将 $x=\dfrac52(4-t)$ 代入 $T=tx$，得 $T=t\cdot\dfrac{5(4-t)}2=10t-\dfrac52t^2$。由 $\dfrac{\mathrm dT}{\mathrm dt}=10-5t=0$，得唯一驻点 $t=2$。由于 $\dfrac{\mathrm d^2T}{\mathrm dt^2}=-5<0$。可知当 $t=2$ 时 $T$ 有极大值，这时也为最大值，此时政府税收总额最大。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-7-9]
+设某产品的需求函数为 $Q=Q(p)$，其对价格 $p$ 的弹性 $\varepsilon_p=0.2$，则当需求量为 $10\,000$ 件时，价格增加 1 元会使产品收益增加\bookblank 元。
+\bookrole{解} 应填 $8\,000$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题意知需求弹性为 $-\dfrac pQ\dfrac{\mathrm dQ}{\mathrm dp}=\varepsilon_p=0.2$，收益函数为 $R=pQ(p)$，收益微分为
+\[
+\mathrm dR=p\,\mathrm dQ+Q\,\mathrm dp
+=Q\left(1+\frac pQ\frac{\mathrm dQ}{\mathrm dp}\right)\mathrm dp
+=Q(1-\varepsilon_p)\,\mathrm dp,
+\]
+由微分的经济学意义知，当 $Q=10\,000$，$\mathrm dp=1$ 时，产品的收益会增加，此时，
+\[
+\mathrm dR=10\,000\times0.8\times1=8\,000\text{（元）}.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-7-10]
+设某商品的收益函数为 $R(p)$，收益弹性为 $1+p^3$，其中 $p$ 为价格，且 $R(1)=1$，则 $R(p)={}$\bookblank。
+\bookrole{解} 应填 $p\mathrm e^{\frac13(p^3-1)}$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由弹性公式知 $\dfrac pR\dfrac{\mathrm dR}{\mathrm dp}=1+p^3$，整理得 $\dfrac1R\mathrm dR=\left(\dfrac1p+p^2\right)\mathrm dp$，两边积分得 $\ln R=\ln p+\dfrac{p^3}3+\ln C$，从而有 $R=Cp\mathrm e^{\frac{p^3}3}$，将 $R(1)=1$ 代入，得 $C=\mathrm e^{-\frac13}$，故 $R(p)=p\mathrm e^{\frac13(p^3-1)}$。
+\end{bookcjkbody}
+\end{bookexample}

@@ -1,0 +1,60 @@
+\begin{lamap}{180}{1850}{195}
+\setcounter{laMapSub}{2}\setcounter{sysPoint}{0}
+\node[laleaf](inh)at(769,214){\LSdesc{inhom}{非齐次线性方程组 Ax = b}{非齐次线性方程组$\LSfull$}};
+\node[laleaf](prop)at(309,350){\LSpoint{inhom_prop}{解的性质}{解的性质}};
+\node[laleaf](cases)at(531,463){\LSpoint{inhom_cases}{非齐次线性方程组解的情形}{非齐次线性\\方程组解的情形}};
+\node[laleaf](gen)at(762,361){\LSpoint{inhom_gen}{非齐次线性方程组的通解}{非齐次线性\\方程组的通解}};
+\node[laleaf](sign)at(991,478){\LSpoint{inhom_sign}{Ax = b 涵义大观}{$\LSfull$\\涵义大观}};
+\node[laleaf](concl)at(1082,362){\LSpoint{inhom_imp}{重要结论}{重\\要结论}};
+\LSfan{inh}{269}{prop,cases,gen,sign,concl}
+\LSdetail{prop}\LSdetail{cases}\LSdetail{gen}\LSdetail{sign}\LSdetail{concl}
+\begin{scope}[font=\LAsize{8.1}{12}]
+\node[laleaf](sp)at(309,462){$\LSeta_1$，$\LSeta_2$是$\LSfull$\\的解，则$\LSeta_1-\LSeta_2$\\是$\LSzero$的解};
+\draw[laedge](prop.south)--(sp.north);
+\node[laleaf](gs)at(762,560){$\LSx=\LSeta^*+\LSspan{n-r}$};
+\draw[laedge](gen.south)--(gs.north);
+\LAcycle
+\node[laleaf,anchor=north](ca)at(312,644){\LSpairmark{unique}{当$\LSra=$}\\$\LSrs=$\\$n$时，方程组有\\唯一解};
+\node[laleaf,anchor=north](cb)at(487,644){\LSpairmark{infinite}{当$\LSra=$}\\$\LSrs<$\\$n$时，方程组有\\无穷多解};
+\node[laleaf,anchor=north](cc)at(656,644){\LSpairmark{none}{当$\LSra\ne$}\\$\LSrs$\\时，方程组无\\解};
+\LSfan{cases}{621}{ca,cb,cc}
+\LAcycle
+\node[laleaf,anchor=north](sa)at(843,644){\LSpairmark{column}{$\LAA=[\LSa_1,\,\LSa_2,\,\cdots,$}\\$\LSa_s]\Rightarrow x_1\LSa_1+x_2\LSa_2+$\\$\cdots+x_s\LSa_s=\LSb$};
+\node[laleaf,anchor=north](sb)at(1012,644){\LSpairmark{mapping}{$\LSfull$，}\\其中$\LAA$是\\线性映射};
+\node[laleaf,anchor=north](sc)at(1164,644){\LSpairmark{normal}{$\LSfull\Rightarrow$}\\$\LAA\LAT\LAA\LSx=\LAA\LAT\LSb$\\必有解};
+\LSfan{sign}{620}{sa,sb,sc}
+\draw[laedge](concl.south)--(concl.south |- 0,419)--(1240,419)--(1240,811);
+\LAbox{608}{811}{1247}{1157}{}
+\LAcycle
+\LSrow{621}{833}{\LSpairmark{affine}{设$\LScg$是非齐次线性方程组$\LSfull(\LSb\ne\LAZ)$的解，则}}
+\LAalphaStart
+\LSrow{621}{890}{\bookcrossref{sys_affine_zero}{\LAalpha 当$\LSaa=\LAZ$时，$\displaystyle\LSas=0$；}}
+\LSrow{621}{970}{\bookcrossref{sys_affine_one}{\LAalpha 若$\LSaa$是$\LSfull$的解，则$\displaystyle\LSas=1$．}}
+\LSfit{621}{1029}{612}{\LSpairmark{translate}{设$\LSeta^*$是非齐次线性方程组$\LSlift$的一个解，$\LSxi_1$，$\cdots$，$\LSxi_{n-r}$}}
+\LSrow{621}{1064}{是其导出组$\LSzero$的一个基础解系，且$\LSra=r$，则}
+\LAalphaStart
+\LSrow{621}{1099}{\bookcrossref{sys_translate_ind}{\LAalpha $\LSaff$线性无关；}}
+\LSfit{621}{1135}{606}{\bookcrossref{sys_translate_span}{\LAalpha 方程组$\LSfull$的任一解都可由$\LSaff$线性表示}}
+\end{scope}
+\setcounter{laMapMain}{2}\setcounter{laMapSub}{0}
+\node[laroot](solve)at(682,1236){\LShead{solve}{解线性方程组}};
+\node[laleaf,anchor=north](red)at(424,1304){\LSdirect{reduce}{初等行变换判别、求解}{先用初等行变换将齐次方程\\组的系数矩阵或非齐次方程组的\\增广矩阵化为行阶梯形矩阵，再\\用方程组理论判别、求解}};
+\node[laleaf,anchor=north](sq)at(915,1304){\LSdirect{square}{“方形”方程组}{“方形”（方程个数=\\未知数个数）的方程组}};
+\LSfan{solve}{1281}{red,sq}\LSdetail{sq}
+\LAcycle
+\begin{scope}[font=\LAsize{8.1}{11.4}]
+\node[laleaf,anchor=north](a)at(518,1492){\LSpairmark{square_inv}{$|\LAA|\ne0\Leftrightarrow$方程组有唯一解}\\\hspace*{3em}$\Leftrightarrow f(\lambda)\ne0$};
+\node[laleaf,anchor=north](b)at(834,1492){\LSpairmark{square_sing}{$|\LAA|=0\Leftrightarrow f(\lambda)=0$}};
+\node[laleaf,anchor=north](c)at(1110,1492){\LSpairmark{square_variant}{变体形式：含参数的}\\向量之间的线性关系};
+\LSfan{sq}{1471}{a,b,c}
+\end{scope}
+\setcounter{laMapMain}{3}\setcounter{laMapSub}{0}
+\node[laroot](common)at(826,1610){\LShead{common}{公共解与同解问题}};
+\node[laleaf](l)at(502,1703){\LSdirect{shared}{公共解}{公共解}};
+\node[laleaf](a)at(391,1803){\LSbrief{shared_hom}{齐次方程组非\\零公共解}};
+\node[laleaf](b)at(674,1803){\LSbrief{shared_inhom}{非齐次方程\\组公共解}};
+\node[laleaf](r)at(1023,1703){\LSdirect{equiv}{同解方程组大观}{同解方程组大观}};
+\node[laleaf](c)at(910,1803){\LSbrief{equiv_hom}{齐次线\\性方程组}};
+\node[laleaf](e)at(1151,1803){\LSbrief{equiv_inhom}{非齐次\\线性方程组}};
+\LSfan{common}{1660}{l,r}\LSfan{l}{1750}{a,b}\LSfan{r}{1750}{c,e}
+\end{lamap}

@@ -1,0 +1,58 @@
+% Chapter F: notation shared by statements and their proofs, never an alternate class.
+\newcommand\pbFExy{E(X\mid Y=y)}
+\newcommand\pbFExY{E(X\mid Y)}
+\newcommand\pbFAd{EX=E[\pbFExY]}
+\newcommand\pbFEv{DX=E[D(X\mid Y)]+D[\pbFExY]}
+\newcommand\pbFLet{\mathrel{\overset{\text{令}}{\pbFLongEqual}}}
+\newcommand\pbFAlready[1]{\mathrel{\overset{\text{\pbR{#1}}}{\pbFLongEqual}}}
+\newcommand\pbFNoteDense{\pbsize{8.75}{15.45}\lineskiplimit=.85bp\lineskip=2bp\relax}
+\newcommand\pbFNoteTight{\pbsize{8.72}{14.95}\lineskiplimit=.85bp\lineskip=1.55bp\relax}
+\newcommand\pbFHint[1]{\nobreak\hspace*{1em}\tikz[baseline=-.35ex]{%
+ \draw[pbblue,line width=.45bp,-{Stealth[length=3.6bp,width=3.3bp]}](0,0)--(21bp,0);}
+ \bookblueannotation[size=8.2bp,color=pbblue]{#1}}
+\newcommand\pbFXLoss{E[X-\pbFExY]^2}
+\newcommand\pbFXG{E[X-g(Y)]^2}
+\newcommand\pbFGGap{E[\pbFExY-g(Y)]^2}
+\newcommand\pbFFxy{f_{X\mid Y}(x\mid y)}
+\newcommand\pbFProof{\pbterm{证}\quad}
+
+\newcommand\pbFEyx{E(Y\mid X=x)}
+\newcommand\pbFEyX{E(Y\mid X)}
+\newcommand\pbFFyx{f_{Y\mid X}(y\mid x)}
+\newcommand\pbFAbs{E(|X-Y|)}
+\newcommand\pbFUnitD{\pbBCase{\dfrac1{1-x},&0<x<y<1,\\[3bp]0,&\text{其他}.}}
+\newcommand\pbFGauss{\mathrm e^{-\frac{x^2}2}}
+\newcommand\pbFGaussY{\mathrm e^{-\frac{(y-x)^2}2}}
+\newcommand\pbFGcoef{\frac1{\sqrt{2\pi}}}
+\newcommand\pbFGsplit{\pbFGauss\cdot\pbFGaussY}
+\newcommand\pbFNormalPair{\frac1{2\pi}\pbFMpair}
+\newcommand\pbFJointCov{E[(X-EX)(Y-EY)]}
+\newcommand\pbFRhoFrac{\frac{\pbFMcov}{\sqrt{DX}\sqrt{DY}}}
+\newcommand\pbFProofRing[3]{\makebox[#1][l]{$\displaystyle #2$}\hfill\pbId{#3}}
+\newcounter{pbFnoteid}
+\newcommand\pbFLocalRing[1]{\par\noindent\refstepcounter{pbFnoteid}\label{#1}\pbRing{\arabic{pbFnoteid}}}
+
+\newcommand\pbFOrderCue{\pbFHint{\ProbLink{pbEOrder}{见第\,5\,讲例\,5.10\,后的注}}}
+\newcommand\pbFOneZero{$0$\textemdash$1$}
+\newcommand\pbFZeroOne{\pbFMrho=0\Leftrightarrow\pbFMcov=0\Leftrightarrow E(XY)=EXEY}
+\newcommand\pbFMaxZ{\max\{Z_1,Z_2\}}
+\newcommand\pbFMinZ{\min\{Z_1,Z_2\}}
+\newcommand\pbFOrdX{0\leqslant x\leqslant y\leqslant1}
+\newcommand\pbFProdI[2]{P\{X=#1,Y=#2\}=P\{X=#1\}\cdot P\{Y=#2\}}
+\newcommand\pbFBern[1]{\begin{pmatrix}0&1\\1-#1&#1\end{pmatrix}}
+\newcommand\pbFTwo[1]{\begin{pmatrix}a&b\\#1&1-#1\end{pmatrix}}
+\newcommand\pbFXi{\frac{X-a}{b-a}}
+\newcommand\pbFEta{\frac{Y-a}{b-a}}
+\newcommand\pbFStdQ{\mathrm e^{-\frac{z^2}{4(1-\rho)}}}
+\newcommand\pbFStdC{\frac1{\sqrt{2\pi}\sqrt{2(1-\rho)}}}
+\newcommand\pbFDiffCov{\pbBCov(X-Y,XY)}
+\newcommand\pbFXYSame{X\text{与}Y\text{独立}\Leftrightarrow X\text{与}Y\text{不相关}}
+\newcommand\pbFStepKey[1]{\let\pbFNativeStep\bookanswerstep
+ \renewcommand\bookanswerstep{\ifnum\value{bookanswerstep}=0\relax
+ \ProbLink{#1A}{\pbFNativeStep}\else\ProbLink{#1B}{\pbFNativeStep}\fi}}
+\newcommand\pbFLongEqual{\vcenter{\offinterlineskip\hbox{\rule{1.3em}{.34bp}}\kern1.75bp\hbox{\rule{1.3em}{.34bp}}}}
+\newcommand\pbFCompact{%
+ \ifpbfolioalign
+ \pbsize{8.47}{13.7}\lineskiplimit=.65bp\lineskip=1.4bp
+ \renewcommand\pbBCase[1]{\BookMapDrawCases{.88}{@{}l@{\enspace}l@{}}{##1}}%
+ \fi}

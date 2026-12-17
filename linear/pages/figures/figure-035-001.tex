@@ -1,0 +1,51 @@
+% 4.3 continued. The nicknames and arrows below are printed blue cues.
+\begin{lamap}{186}{1840}{191}
+\node[lacard](u) at (687,217){\LAMdetailNext{block_three}{$\LAA\LAB=\LAC$}};\LAmatHint{u}
+\draw[laedge](u.south)--(687,283);
+\LAbox{216}{283}{1254}{1475}{}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{12.5}}]
+\node at (728,373){$[\LAal_1,\;\LAal_2,\;\cdots,\;\LAal_n]\LAMgen b n s=[\LAxim_1,\;\LAxim_2,\;\cdots,\;\LAxim_s]$，};
+\LAMtext{232}{463}{则$\LAxim_i=b_{1i}\LAal_1+b_{2i}\LAal_2+\cdots+b_{ni}\LAal_n$（$i=1,2,\cdots,s$），故$\LAC$的列向量是$\LAA$的列向量组的线性组合．}
+\LAMtext{232}{505}{于是，将$\LAA\LAB$看作整体，令$\LAA\LAB=\LAC$．}
+\LAalphaStart
+\LAMtext{232}{547}{\phantomsection\label{mat_AB_col}\LAmark{4}{a. 列向量的表示}\LAalpha $\LAC$的列向量可由$\LAA$的列向量组表示．}
+\node[lanote](ac) at (269,582){$(\LAA\LAB)$};
+\draw[latip](266,557)--(ac.north);
+\node[lanote,anchor=west] at (232,620){推广：（狗猫）的列可由狗的列表示$\Rightarrow$横拼左同多化零．};
+\node at (736,655){$\begin{bmatrix}\LAA\LAB&\LAA\end{bmatrix}\to\begin{bmatrix}\LAO&\LAA\end{bmatrix}$，$\begin{bmatrix}\LAA&\LAA\LAB\end{bmatrix}\to\begin{bmatrix}\LAA&\LAO\end{bmatrix}$，};
+\node(ta) at (478,700){$\LAA\LAB\LAT$};
+\node[anchor=east] at (ta.west){$\Bigl[$};
+\node(tb) at (517,700){$\LAA$};
+\node(tc) at (564,700){$\LAA\LAB\LAT$};
+\node at (609,700){$\Bigr]\to\Bigl[$};
+\node(td) at (643,700){$\LAO$};
+\node(te) at (694,700){$\LAA\LAB\LAT$};
+\node[anchor=west] at (te.east){$\Bigr]$，$\begin{bmatrix}\LAA\LAB\LAT&\LAA\LAB\LAT\LAB\end{bmatrix}\to\begin{bmatrix}\LAA\LAB\LAT&\LAO\end{bmatrix}$．};
+\foreach \place/\tag in {ta/狗,tb/猫,tc/狗,td/$\LAO$,te/狗}{
+ \node[lanote](cue) at (\place.south |- 0,758){\tag};
+ \draw[latip](cue.north)--([yshift=-1bp]\place.south);}
+\foreach \place in {ta,te}{\draw[LAcyan,line width=.33bp](\place.south west)--(\place.south east);}
+\LAMtext{232}{810}{\phantomsection\label{mat_AB_row}\LAmark{4}{b. 行向量的表示}\LAalpha $\LAC$的行向量可由$\LAB$的行向量组表示．}
+\node[lanote](ar) at (269,844){$(\LAA\LAB)$};
+\draw[latip](266,819)--(ar.north);
+\node[lanote,anchor=west] at (232,884){推广：（狗猫）的行可由猫的行表示$\Rightarrow$竖拼右同多化零．};
+\node(tag) at (737,1001){$\LAMxy{\LAB\LAA}{\LAB\LAT\LAB\LAA}\to\LAMxy{\LAB\LAA}{\LAO}$，};
+\foreach \x in {691,780}{\node[lanote](cue) at (\x,922){猫};\draw[latip](cue.south)--(\x,960);}
+\foreach \x/\tag in {664/狗,697/猫}{\node[lanote](cue) at (\x,1078){\tag};\draw[latip](cue.north)--(\x,1038);}
+\draw[LAcyan,line width=.33bp](680,1031)--(711,1031);
+\node at (735,1140){$\LAMxy{\LAA\LAB\LAC}{\LAB\LAC}\to\LAMxy\LAO{\LAB\LAC}$，};
+\node at (737,1241){$\LAMxy{\LAA\LAT\LAA}{\LAB\LAT\LAA}\to\LAMxy\LAA{\LAB\LAT\LAA}\to\LAMxy\LAA\LAO$．};
+\node[lanote,anchor=west](note) at (865,1181){$\LAA\LAT\LAA$的行向量组与$\LAA$的行向量组等价};
+\draw[latip](699,1234).. controls (687,1194) and (788,1181)..(note.west);
+\LAMtext{232}{1322}{如}
+\node at (732,1322){$\LAMxy{\LAA\LAB}\LAB\to\LAMxy\LAO\LAB$，};
+\LAmatform{232}{1391}{1007}{故$r\left(\LAMxy{\LAA\LAB}\LAB\right)=r(\LAB)$．若$r(\LAA\LAB)=r(\LAB)$，则有$r(\LAA\LAB)=r(\LAB)=r\left(\LAMxy{\LAA\LAB}\LAB\right)$，故$r(\LAA\LAB)=r(\LAB)$为$\LAA\LAB\LAxm=\LAZ$与$\LAB\LAxm=\LAZ$同}
+\LAMtext{232}{1447}{解的充分必要条件}
+\end{scope}
+\setcounter{laMapMain}{5}\setcounter{laMapSub}{0}
+\node[laroot](head) at (721,1576){\LAmatHead{solve}{求解矩阵方程}{求解矩阵方程}{}};
+\node[lacard](one) at (500,1667){\LAmatIntro{solve_one}{定义}};
+\node[lacard](two) at (721,1667){\LAmatIntro{solve_two}{化简}};
+\node[lacard](three) at (929,1667){\LAmatIntro{solve_three}{求解}};
+\LAMatFan{head}{1622}{one,two,three}
+\end{lamap}

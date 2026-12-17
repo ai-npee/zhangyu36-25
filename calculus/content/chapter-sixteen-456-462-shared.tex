@@ -1,0 +1,124 @@
+% Editable original Fourier diagrams and shared chapter-local analytical formulae.
+\RequirePackage{book-map-cases}
+\newcommand{\SeriesFourierAFull}{a_n=\frac1l\int_{-l}^l f(x)\cos\frac{n\pi x}{l}\,\mathrm dx\ (n=0,1,2,\cdots)}
+\newcommand{\SeriesFourierBFull}{b_n=\frac1l\int_{-l}^l f(x)\sin\frac{n\pi x}{l}\,\mathrm dx\ (n=1,2,\cdots)}
+\newcommand{\SeriesFourierSumFull}{\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi x}{l}+b_n\sin\frac{n\pi x}{l}\right)}
+\newcommand{\SeriesFourierSine}{\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{l}}
+\newcommand{\SeriesFourierCosine}{\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos\frac{n\pi x}{l}}
+\newcommand{\SeriesFourierAZero}{a_0=\frac2l\int_0^l f(x)\,\mathrm dx}
+\newcommand{\SeriesFourierAHalf}{a_n=\frac2l\int_0^l f(x)\cos\frac{n\pi x}{l}\,\mathrm dx\ (n=1,2,\cdots)}
+\newcommand{\SeriesFourierBHalf}{b_n=\frac2l\int_0^l f(x)\sin\frac{n\pi x}{l}\,\mathrm dx\ (n=1,2,\cdots)}
+% Original print p459/p461 uses -f(x) here; preserve and flag in original-source errata.
+\newcommand{\SeriesFourierPrintedOddNegative}{-f(x)}
+\newcommand{\SeriesFourierSection}[2]{\SeriesSixteenSection{fourier-#1}{#2}{#2}}
+\newcommand{\SeriesFourierMap}[1]{\SeriesSixteenMark{fourier-#1}}
+\newcommand{\SeriesFourierTap}[2]{\SeriesSixteenGoBody{fourier-#1}{#2}}
+\newcommand{\SeriesFourierNumbered}[2]{%
+ \IfRefUndefinedExpandable{series16-label-map-fourier-#1}
+  {\booknumberedheading[][series16-body-fourier-#1][\label{series16-label-fourier-#1}]{#2}}
+  {\booknumberedheading[series16-map-fourier-#1][series16-body-fourier-#1][\label{series16-label-fourier-#1}]{#2}}%
+}
+\tikzset{
+  s16 fourier head/.style={guidehead,minimum height=10.5mm,inner sep=1.6mm,
+       font=\BookSectionHeadingFont\fontsize{12.55bp}{15.4bp}\selectfont},
+  s16 fourier topic/.style={guideprimary,inner sep=1.45mm,
+       font=\BookSectionHeadingFont\fontsize{10.8bp}{13.5bp}\selectfont},
+  s16 fourier section/.style={guidebox,draw=bookmapborder!80!cyan,fill=bookmapfill!24!white,
+       font=\zhangyuSong\fontsize{9.5bp}{12bp}\selectfont,minimum height=7.5mm},
+  s16 fourier panel/.style={guidepanel,align=left,fill=bookmapfill!23!white,
+       inner sep=1.2mm,minimum height=11mm,font=\zhangyuSong\fontsize{8.8bp}{14.4bp}\selectfont},
+}
+\newcommand{\SeriesFourierFork}[3]{%
+ \coordinate (s16flevel) at ($(#1.south)!.51!(#1.south |- #2.north)$);
+ \draw[guideedge] (#1.south)--(s16flevel)
+  (#2.north |- s16flevel)--(#3.north |- s16flevel)
+  (#2.north |- s16flevel)--(#2.north)
+  (#3.north |- s16flevel)--(#3.north);
+}
+\newcommand{\SeriesFourierFirstMap}{%
+\begin{bookguidedmap}[bookblue!82!cyan]{178}
+ \node[s16 fourier head,minimum width=65mm] (main) at (90,1) {傅里叶级数（仅数学一）};
+ \bookmapgoalprompt{main}
+ \node[s16 fourier topic,minimum width=32mm] (a) at (26,23)
+  {\SeriesFourierTap{period}{1. 周期为 $2l$ 的}\\\SeriesFourierTap{period}{傅里叶级数}};
+ \node[s16 fourier topic,minimum width=29mm] (b) at (62,23)
+  {\SeriesFourierTap{dirichlet}{2. 狄利克雷}\\\SeriesFourierTap{dirichlet}{收敛定理}};
+ \node[s16 fourier topic,minimum width=34mm] (c) at (98,23)
+  {\SeriesFourierTap{parity}{3. 正弦级数和}\\\SeriesFourierTap{parity}{余弦级数}};
+ \node[s16 fourier topic,minimum width=46mm] (e) at (142,23)
+  {\SeriesFourierMap{half}\SeriesFourierTap{half}{4. 只在 $[0,l]$ 上有定义}\\
+   \SeriesFourierTap{half}{的函数的正弦级数}\\\SeriesFourierTap{half}{和余弦级数展开}};
+ \SeriesFourierFork{main}{a}{e}
+ \draw[guideedge] (b.north |- s16flevel)--(b.north) (c.north |- s16flevel)--(c.north);
+
+ \node[s16 fourier topic,minimum width=33mm] (pa) at (44,51)
+  {\SeriesFourierMap{period}\SeriesFourierTap{period}{1. 周期为 $2l$ 的}\\\SeriesFourierTap{period}{傅里叶级数}};
+ \node[s16 fourier topic,minimum width=30mm] (pd) at (120,51)
+  {\SeriesFourierMap{dirichlet}\SeriesFourierTap{dirichlet}{2. 狄利克雷}\\\SeriesFourierTap{dirichlet}{收敛定理}};
+ \bookmapdetailprompt{pa}
+ \bookmapdetailprompt{pd}
+ \node[s16 fourier panel,minimum width=66mm] (da) at (45,73)
+  {$\displaystyle\SeriesFourierAFull,$\\[.65em]
+   $\displaystyle\SeriesFourierBFull.$\\[.65em]
+   $\displaystyle f(x)\sim\SeriesFourierSumFull$};
+ \node[s16 fourier panel,minimum width=73mm] (dd) at (126,73)
+  {$\displaystyle S(x)=
+   \begin{bookmapcases}[.55em][1.38]
+    f(x), & x\text{ 为连续点},\\[.30em]
+    \dfrac{f(x-0)+f(x+0)}2, & x\text{ 为间断点},\\[.30em]
+    \dfrac{f(-l+0)+f(l-0)}2, & x=\pm l.
+   \end{bookmapcases}$};
+ \draw[guideedge] (pa.south)--(pa.south |- da.north) (pd.south)--(pd.south |- dd.north);
+ \node[s16 fourier topic,minimum width=35mm] (pt) at (87,119)
+  {\SeriesFourierMap{parity}\SeriesFourierTap{parity}{3. 正弦级数和}\\\SeriesFourierTap{parity}{余弦级数}};
+ \bookmapdetailprompt{pt}
+ \node[s16 fourier panel,minimum width=69mm] (ps) at (46,143)
+  {当 $f(x)$ 为奇函数时，其展开式是正弦级数\\[.38em]
+   \hfil$\displaystyle f(x)\sim\SeriesFourierSine,$\hfil\\[.55em]
+   \hfil$\displaystyle\SeriesFourierBHalf$\hfil};
+ \node[s16 fourier panel,minimum width=70mm] (pc) at (125,143)
+  {当 $f(x)$ 为偶函数时，其展开式是余弦级数\\[.38em]
+   \hfil$\displaystyle f(x)\sim\SeriesFourierCosine,$\hfil\\[.39em]
+   \hfil$\displaystyle\SeriesFourierAZero,$\hfil\\[.39em]
+   \hfil$\displaystyle\SeriesFourierAHalf$\hfil};
+ \SeriesFourierFork{pt}{ps}{pc}
+\end{bookguidedmap}%
+}
+\newcommand{\SeriesFourierSecondMap}{%
+\begin{bookguidedmap}[bookblue!82!cyan]{151}
+ \node[s16 fourier topic,minimum width=73mm,minimum height=15mm] (s) at (91,1)
+  {\SeriesFourierMap{half-sine}\SeriesFourierTap{half-sine}{4.1 只在 $[0,l]$ 上有定义的函数的}\\
+   \SeriesFourierTap{half-sine}{正弦级数展开}};
+ \bookmapdetailprompt{s}
+ \node[s16 fourier section] (s1) at (50,27) {周期奇延拓};
+ \node[s16 fourier section] (s2) at (127,27) {正弦级数展开};
+ \SeriesFourierFork{s}{s1}{s2}
+ \node[s16 fourier panel,minimum width=54mm] (s3) at (50,40)
+  {$\displaystyle F(x)=\begin{bookmapcases}[.58em][1.25]
+     f(x),&0<x\le l,\\
+     \SeriesFourierPrintedOddNegative,&-l\le x<0,\\
+     0,&x=0
+    \end{bookmapcases}$};
+ \node[s16 fourier panel,minimum width=62mm] (s4) at (127,40)
+  {$\displaystyle f(x)\sim\SeriesFourierSine,\ x\in[0,l],$\\[.55em]
+   $\displaystyle\SeriesFourierBHalf$};
+ \draw[guideedge] (s1.south)--(s3.north) (s2.south)--(s4.north);
+
+ \node[s16 fourier topic,minimum width=73mm,minimum height=15mm] (c) at (91,78)
+  {\SeriesFourierMap{half-cosine}\SeriesFourierTap{half-cosine}{4.2 只在 $[0,l]$ 上有定义的函数的}\\
+   \SeriesFourierTap{half-cosine}{余弦级数展开}};
+ \bookmapdetailprompt{c}
+ \node[s16 fourier section] (c1) at (50,105) {周期偶延拓};
+ \node[s16 fourier section] (c2) at (127,105) {余弦级数展开};
+ \SeriesFourierFork{c}{c1}{c2}
+ \node[s16 fourier panel,minimum width=54mm] (c3) at (50,118)
+  {$\displaystyle F(x)=\begin{bookmapcases}[.58em][1.28]
+     f(x),&0\le x\le l,\\
+     f(-x),&-l\le x<0
+    \end{bookmapcases}$};
+ \node[s16 fourier panel,minimum width=62mm] (c4) at (127,118)
+  {$\displaystyle f(x)\sim\SeriesFourierCosine,\ x\in[0,l],$\\[.55em]
+   $\displaystyle\SeriesFourierAHalf$};
+ \draw[guideedge] (c1.south)--(c3.north) (c2.south)--(c4.north);
+\end{bookguidedmap}%
+}

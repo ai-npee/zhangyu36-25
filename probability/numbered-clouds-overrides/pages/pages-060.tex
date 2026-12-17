@@ -1,0 +1,32 @@
+% source-page: pages-060
+\pbturn
+\stepcounter{chapter}
+\renewcommand\BookOutlineExample{\pbmark{3}{例\space\thebookexample}}
+\pbLecture{problectureE}{多维随机变量函数的分布}
+\begin{probmap}{135}{159}{1620}
+\node[anchor=north west,inner sep=0pt] (SeriesChapterBrush) at(208,163){\ProbLink{probtoc}{\includegraphics[width=122.4mm]{assets/probTitleE.pdf}}};
+\SeriesNumberedChapterCloudsBehind{probability}{\value{pblecture}}{SeriesChapterBrush}
+\node[text=pbblue,font=\sffamily\pbsize{15.2}{18}]at(697,522){\phantomsection\label{probmapE}\pbmark{1}{三向解题法}三\,向\,解\,题\,法};
+\pbRail{182}{654}{1633}
+\draw[pbwire](768,737)--(768,775) (379,811)--(379,775)--(1115,775)--(1115,812)
+ (738,775)--(738,811);
+\node[pbbig,draw=pbblue,rounded corners=3bp,line width=.85bp,minimum width=61.9mm,minimum height=10.75mm,font=\bfseries\pbsize{12.8}{15}]at(772,696)
+ {\phantomsection\label{probgoalE}\pbmark{2}{求多维随机变量函数的分布}\ProbLink{proboverviewI}{求多维随机变量函数的分布}};
+\pbObjectiveArrow{396}{530}{709}{proboverviewI}
+\setcounter{pbmajor}{0}
+\pbMenu{368}{850}{229}{pbEManyOne}{多维$\to$一维}{}
+\pbMenu{730}{851}{255}{pbEOneMany}{一维$\to$多维}{}
+\pbMenu{1112}{852}{267}{pbEManyMany}{多维$\to$多维}{}
+\draw[pbwire](717,1030)--(717,1107) (370,1107)--(370,1064)--(1094,1064)--(1094,1109);
+\setcounter{pbmajor}{0}
+\pbMenu{717}{989}{227}{pbEManyOne}{多维$\to$一维}{\pbTip{976}{835}{989}}
+\pbLeaf{371}{1155}{314}{97}{pbMapEDD}{（离散型，离散型）\\[5bp]$\to$离散型}
+\pbLeaf{738}{1156}{310}{97}{pbMapECC}{（连续型，连续型）\\[5bp]$\to$连续型}
+\pbLeaf{1096}{1157}{318}{97}{pbMapEDC}{（离散型，连续型）\\[5bp]$\to$连续型}
+\setcounter{pbminor}{0}
+\pbMapHeader{721}{1300}{470}{pbMapEDD}{pbEDD}{（离散型，离散型）$\to$离散型}
+\draw[pbwire](723,1329)--(723,1364) (432,1402)--(432,1364)--(992,1364)--(992,1403);
+\pbBLabel{433}{1441}{430}{82}{pbEDDjoint}{$(X,Y)\sim p_{ij},Z=g(X,Y)\Rightarrow Z$ 的分布律}
+\pbBLabel{1001}{1496}{500}{187}{pbEDDindependent}{$X\sim p_k,Y\sim q_k,
+ \left\{\begin{array}{@{}l@{}}Z=X+Y\\ Z=XY\\ Z=\max\{X,Y\}\\ Z=\min\{X,Y\}\end{array}\right\}Z$ 的分布律}
+\end{probmap}

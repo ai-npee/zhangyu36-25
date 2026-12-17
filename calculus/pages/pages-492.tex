@@ -1,0 +1,64 @@
+% Original printed 492 / physical 509. Closes Example 18.7, then the source note.
+直线段 $\overline{AM_1}$，记其上任一点 $M(x,y,z)$，由于
+$\overline{AM}\mathbin{//}\overline{AM_1}$，则
+\booknavigationanchor{triple18-example-18-7-ray}%
+\begin{equation}\tag*{\bookcircled{1}}
+ \frac{x-0}{x_1-0}=\frac{y-1}{y_1-1}=\frac{z-1}{-1},
+\end{equation}
+此即为 $L$ 的方程，又由于 $M_1$ 在准线上，有
+\booknavigationanchor{triple18-example-18-7-directrix}%
+\begin{equation}\tag*{\bookcircled{2}}
+ x_1^2+y_1^2=1.
+\end{equation}
+由\booknavigationlink{triple18-example-18-7-ray}{\bookcircled{1}}式得
+$x_1=\frac{x}{1-z},\ y_1=\frac{y-z}{1-z}$，
+代入\booknavigationlink{triple18-example-18-7-directrix}{\bookcircled{2}}式，有
+\[
+ \frac{x^2}{(1-z)^2}+\frac{(y-z)^2}{(1-z)^2}=1,
+\]
+即锥面 $\Sigma$ 的方程为 $x^2+(y-z)^2=(1-z)^2$。
+
+\noindent\begin{minipage}[c]{.70\linewidth}
+\bookanswerstep 如图\booknavigationlink{triple18-example-18-7-fig-b}{(b)}所示，
+设 $\Omega$ 的形心坐标为 $(\overline x,\overline y,\overline z)$，
+因为 $\Omega$ 关于 $yOz$ 平面对称，所以 $\overline x=0$。
+
+对于 $0\le z\le1$，记
+$D_z=\{(x,y)\mid x^2+(y-z)^2\le(1-z)^2\}$，因为
+\end{minipage}\hfill
+\begin{minipage}[c]{.27\linewidth}\centering\TripleEighteenConeB\par
+\booknavigationanchor{triple18-example-18-7-fig-b}(b)
+\end{minipage}\par
+\[
+ V=\iiint_\Omega\mathrm dx\mathrm dy\mathrm dz
+  =\int_0^1\mathrm dz\iint_{D_z}\mathrm dx\mathrm dy
+  =\int_0^1\pi(1-z)^2\,\mathrm dz=\frac\pi3,
+\]
+\[
+ \iiint_\Omega y\,\mathrm dx\mathrm dy\mathrm dz
+ =\int_0^1\mathrm dz\,\TripleEighteenCue{3}{\iint_{D_z}y\,\mathrm dx\mathrm dy}{}
+   {$\iint_{D_z}y\,\mathrm d\sigma=\overline y\cdot S_{D_z}$}
+ =\int_0^1\TripleEighteenCue{2}{\overline y}{}{$\overline y=z$}S_{D_z}\,\mathrm dz
+ =\int_0^1 z\pi(1-z)^2\,\mathrm dz=\frac\pi{12},
+\]
+\vspace{3.2mm}
+\[
+ \iiint_\Omega z\,\mathrm dx\mathrm dy\mathrm dz
+ =\int_0^1 z\,\mathrm dz\iint_{D_z}\mathrm dx\mathrm dy
+ =\int_0^1 z\pi(1-z)^2\,\mathrm dz=\frac\pi{12},
+\]
+所以
+\[
+ \overline y=\frac{\iiint_\Omega y\,\mathrm dx\mathrm dy\mathrm dz}{V}=\frac14,
+ \quad\overline z=\frac{\iiint_\Omega z\,\mathrm dx\mathrm dy\mathrm dz}{V}=\frac14.
+\]
+故 $\Omega$ 的形心坐标为 $\left(0,\frac14,\frac14\right)$。
+\end{bookexample}
+
+\begin{booknote}
+（1）考生可从第一问中学到求锥面方程的一般方法，在考研题中，命题人给出方程
+$x^2+(y-z)^2=(1-z)^2$ 时，很多考生不知所云，这里的第一问回答了此问题。
+
+（2）若不画图，把 $(x,y,z)$ 与 $(-x,y,z)$ 代入表达式，表达式不变，
+也可知锥面关于 $yOz$ 平面对称，于是 $\overline x=0$。
+\end{booknote}

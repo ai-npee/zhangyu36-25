@@ -1,0 +1,19 @@
+% pages-020
+\LApart{cof_det_body}{\texorpdfstring{\bookcrossref{detail_cof_det}{用行列式}}{用行列式}}{}
+\begin{booktext}
+\LAcycle
+\LAfig{020-001}
+\noindent 其中$*$处表示元素不变．\LAcircref{cof_expand_a}，\LAcircref{cof_expand_k}的区别仅在于第$i$行的元素$a_{i1}$，$a_{i2}$，$\cdots$，$a_{in}$换成了$k_1$，$k_2$，$\cdots$，$k_n$，这样，给出不同的系数$k_1$，$k_2$，$\cdots$，$k_n$，就得到不同的行列式．
+\end{booktext}
+\begin{booknote}
+若要求$k_1M_{i1}+k_2M_{i2}+\cdots+k_nM_{in}$，只需用$M_{ij}=(-1)^{i+j}A_{ij}$化为关于$A_{ij}$的线性组合即可．
+\end{booknote}
+\begin{bookexample}[ex_cof_choose]
+设$\begin{vmatrix}2&1&0&-1\\-1&2&-5&3\\3&0&a&b\\1&-3&5&0\end{vmatrix}=A_{41}-A_{42}+A_{43}+10$，其中$A_{ij}$为元素$a_{ij}$的代数余子式，则$a$，$b$的值为\bookchoiceblank{}．
+\begingroup\thickmuskip=1mu
+\bookchoices[mode=four,label=paren,label-gap=.16em]{$a=4$，$b=1$}{$a=1$，$b=4$}{$a=4$，$b$为任意常数}{$a=1$，$b$为任意常数}
+\endgroup
+\begin{booksolution}
+应选（C）．
+\LAfig{020-002}
+% The sentence closing this solution belongs to pages-021.

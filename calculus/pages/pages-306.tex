@@ -1,0 +1,57 @@
+% 2025 scan physical p323, printed p306. p305 note is fully closed.
+\providecommand{\MultiThirteenSub}[2]{\BookMapSubsection[#2][][\booknavigationanchor{multi13-body-#1}\label{multi13-label-#1}]{#2}{}}
+\MultiThirteenSub{lagrange-note}{注意事项}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $f(x,y)$ 定义在区域 $D$ 上，且 $\dfrac{\partial f(x,y)}{\partial x}=0$ 时，无法得到 $f(x,y)$ 只是 $y$ 的函数，即不能得到 $f(x,y)=g(y)$。
+\end{bookcjkbody}
+\par\noindent
+\begin{minipage}[t]{.650\linewidth}\vspace{0pt}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 反例：设
+$f(x,y)=\bookpiecewise{y^2,&x>0,\ y\geq0,\\0,&\text{其他},}$，
+$\overline D=\{(x,y)\mid x=0,\ y\geq0\}$。
+
+\bookproseparagraph 显然 $f(x,y)$ 在 $D$ 上有连续偏导数，$\dfrac{\partial f(x,y)}{\partial x}=0$，但
+$f(1,1)=1$，$f(-1,1)=0$，$f(x,y)$ 与 $x$ 有关，不能写 $f(x,y)=g(y)$。
+事实上，需增加“对 $D$ 内任意两点 $(x_1,y),(x_2,y)$，$x_1<x_2$，有
+$\{(x,y)\mid x_1<x<x_2\}\subset D$”，
+\end{bookcjkbody}
+\end{minipage}\hfill
+\begin{minipage}[t]{.315\linewidth}\vspace{0pt}
+\MultiThirteenSliceCounterexample
+\end{minipage}\par
+\noindent 则 $f(x,y)=g(y)$ 就成立了。因
+$f(x_2,y)-f(x_1,y)=f'_x[x_1+\theta(x_2-x_1),y]\cdot(x_2-x_1)=0$，即 $f(x,y)$ 与 $x$ 无关。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 所以，设 $f(x,y)$ 有二阶连续偏导数且 $\dfrac{\partial f}{\partial y}\equiv0
+\not\Rightarrow f(x,y)=g(x)$。
+
+\bookproseparagraph 或设 $u(r,\theta)$ 有二阶连续偏导数且
+$\dfrac{\partial u}{\partial\theta}\equiv0\not\Rightarrow u(r,\theta)=g(r)$。
+
+\bookproseparagraph 初学者往往将一元拉格朗日定理中“$f'(x)=0\Rightarrow f(x)=C$”的结论简单推广至二元函数，从而出现错误。
+\end{bookcjkbody}
+
+\begin{bookexample}[example-13-10]
+设 $f(x,y)$ 在区域 $D$ 上二阶偏导数连续，则下列命题：
+\begin{bookcircleditems}
+\item \booknavigationanchor{sem_c13_example_13_10_claim_1} 若 $\dfrac{\partial f(x,y)}{\partial y}\equiv0$，$(x,y)\in D$，则 $f(x,y)=\varphi(x)$；
+\item \booknavigationanchor{sem_c13_example_13_10_claim_2} 若 $\dfrac{\partial f(x,y)}{\partial x}=\dfrac{\partial f(x,y)}{\partial y}\equiv0$，$(x,y)\in D$，则 $f(x,y)$ 为常数；
+\item \booknavigationanchor{sem_c13_example_13_10_claim_3} 若 $\dfrac{\partial f(x,y)}{\partial x}\equiv0$，$(x,y)\in D$，则对任意 $p_0(x_0,y_0)\in D$，
+存在 $\delta>0$，使得在 $U(p_0,\delta)$ 内有 $f(x,y)=\varphi(y)$。
+\end{bookcircleditems}
+所有真命题的序号为\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{\bookcircled{1}\bookcircled{2}}{\bookcircled{3}}{\bookcircled{2}\bookcircled{3}}{\bookcircled{1}\bookcircled{2}\bookcircled{3}}
+\bookrole{解}应选（C）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由前面可知，命题\booknavigationlink{sem_c13_example_13_10_claim_1}{\bookcircled{1}}不正确，\booknavigationlink{sem_c13_example_13_10_claim_2}{\bookcircled{2}}和\booknavigationlink{sem_c13_example_13_10_claim_3}{\bookcircled{3}}都正确。
+命题\booknavigationlink{sem_c13_example_13_10_claim_3}{\bookcircled{3}}是局部性质，不能推广至全局。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-11]
+函数 $f(x,y)=\bookpiecewise{1,&xy=0,\\0,&\text{其他}}$ 在点 $(0,0)$ 处\bookchoiceblank。
+\begin{bookquestions}[label=(\Alph*)]
+\item 关于两个变量都连续，其在原点连续
+\item 关于两个变量都连续，其在原点不连续
+\item 关于两个变量都不连续，其在原点连续

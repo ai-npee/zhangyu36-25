@@ -1,0 +1,32 @@
+% Printed 500 / physical 517. End of first part, then authentic second part and overview.
+\begin{booktext}
+类似地，当空间物体 $\Omega$ 的体密度为 $\rho(x,y,z)$ 时，其关于 $x$ 轴、$y$ 轴、$z$ 轴和原点 $O$ 的转动惯量分别为
+\[
+\begin{aligned}
+ I_x&=\iiint_\Omega\rho(x,y,z)(y^2+z^2)\,\mathrm dx\,\mathrm dy\,\mathrm dz,
+ &I_y&=\iiint_\Omega\rho(x,y,z)(x^2+z^2)\,\mathrm dx\,\mathrm dy\,\mathrm dz,\\
+ I_z&=\iiint_\Omega\rho(x,y,z)(x^2+y^2)\,\mathrm dx\,\mathrm dy\,\mathrm dz,
+ &I_O&=\iiint_\Omega\rho(x,y,z)(x^2+y^2+z^2)\,\mathrm dx\,\mathrm dy\,\mathrm dz.
+\end{aligned}
+\]
+\end{booktext}
+\begin{bookexample}[example-18-15]
+设一均匀物体（密度 $\rho$ 为常量）$\Omega$ 由锥面 $y^2=x^2+z^2$ 与平面 $y=1$ 围成，
+求 $\Omega$ 关于 $z$ 轴的转动惯量。
+\bookrole{解}关于 $z$ 轴的转动惯量为
+\[
+\begin{aligned}
+ I_z&=\iiint_\Omega(x^2+y^2)\rho\,\mathrm dv\\
+ &=\rho\left[\int_0^{2\pi}\mathrm d\theta\int_0^1r\,\mathrm dr\int_r^1r^2\cos^2\theta\,\mathrm dy
+   +\int_0^1\mathrm dy\iint_{D_y}y^2\,\mathrm dx\,\mathrm dz\right]\\
+ &=\rho\left[\pi\int_0^1r^3(1-r)\,\mathrm dr+\int_0^1y^2\cdot\pi y^2\,\mathrm dy\right]\\
+ &=\rho\left(\frac1{20}\pi+\frac15\pi\right)=\frac14\pi\rho.
+\end{aligned}
+\]
+\end{bookexample}
+\bookneedspace{91mm}
+\bookpartheading{计算第一型曲线积分}
+\setcounter{section}{0}
+\setcounter{subsection}{0}
+\bookmethod{三向解题法}
+\CurveFirstOverview

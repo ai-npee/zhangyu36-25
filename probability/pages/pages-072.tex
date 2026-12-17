@@ -1,0 +1,73 @@
+% source-page: pages-072; physical 88; folio visually checked.
+\pbturn
+\begin{probmap}{125}{155}{1685}
+\begin{scope}[x=.156mm,y=-.156mm]
+\pbRail{153}{135}{1520}
+\pbCDHead{579}{158}{143}{50}{pbFMeanPair}{$g(X,Y)$}
+\draw[pbwire](579,183)--(579,199);
+\pbBCard{579}{260}{745}{148}{$\displaystyle (X,Y)\sim p_{ij},Z=g(X,Y)\Rightarrow EZ=\sum_i\sum_jg(x_i,y_j)p_{ij}$\\[4bp]
+ $\displaystyle (X,Y)\sim f(x,y),Z=g(X,Y)\Rightarrow EZ=\pbFMpair g(x,y)f(x,y)\mathrm dx\mathrm dy$}
+\pbCDHead{622}{358}{118}{50}{pbFMeanExtreme}{最值}
+\draw[pbwire](622,383)--(622,399) (302,425)--(302,399)--(1000,399)--(1000,425)
+ (616,399)--(616,425) (839,399)--(839,425) (920,399)--(920,577);
+\path[pbframe](168,425)rectangle(440,705) (454,425)rectangle(764,701)
+ (782,425)rectangle(896,559) (942,425)rectangle(1056,551) (780,577)rectangle(1061,643);
+\node[pbcard,font=\pbsize{8.45}{15.6}]at(180,441){
+ \pbFMdot{pbFExtFirst}$\,\pbFMmin,$\\[3bp]
+ $\displaystyle EY=\pbFMint y f_Y(y)\mathrm dy$ ，其中\\[3bp]
+ $\pbFMfy$\\
+ $Z=\max\{X_1,X_2,\cdots,X_n\}\quad,$\\[3bp]
+ $\displaystyle EZ=\pbFMint z f_Z(z)\mathrm dz$ ，其中\\[3bp]
+ $\pbFMfz$};
+\node[pbcard,font=\pbsize{8.45}{14.3}]at(467,437){
+ \pbFMdot{pbFExtSecond}用好\\[6bp]
+ $\displaystyle\pbFMmx=\frac{X+Y+|X-Y|}{2}$\\[4bp]
+ $\displaystyle\pbFMmn=\frac{X+Y-|X-Y|}{2}$\\[4bp]
+ $\pbFMmx+\pbFMmn=X+Y$\\
+ $\pbFMmx-\pbFMmn=|X-Y|$\\
+ $\pbFMmx\cdot\pbFMmn=XY$};
+\node[pbcard,font=\pbsize{8.55}{16}]at(792,444){\pbFMdot{pbFExtThird}用好降\\维法，令\\$Z=X-Y$};
+\setcounter{pbmapring}{4}
+\node[pbcard,font=\pbsize{8.55}{16}]at(952,441){\pbFMdot{pbFExtFifth}用好贝\\塔分布的\\数字特征};
+\setcounter{pbmapring}{3}
+\node[pbsmall,font=\pbsize{8.55}{12}]at(920,610){\pbFMdot{pbFExtFourth}用好标准化，令$U=\dfrac{X-\mu}{\sigma}$};
+\draw[pbwire](327,770)--(327,792) (607,770)--(607,792) (915,770)--(915,793);
+\pbCDHead{327}{745}{242}{50}{pbFMeanAbs}{绝对值函数$|X-Y|$}
+\pbCDHead{607}{745}{118}{50}{pbFMeanSplit}{分解}
+\pbCDHead{915}{745}{120}{50}{pbFMeanProp}{性质}
+\path[pbframe](186,792)rectangle(467,992) (765,793)rectangle(1056,1038);
+\node[pbcard,font=\pbsize{8.9}{16.6}]at(204,812){
+ 从数字$0,1,\cdots,n$中任取两个\\不同的数字，则这两个数字\\之差的绝对值的数学期望\\[7bp]
+ $\displaystyle E(|X-Y|)=\frac{n+2}3$};
+\pbBCard{607}{845}{282}{127}{$E(X_1+X_2+\cdots+X_n)$\\$=EX_1+EX_2+\cdots+EX_n$}
+\node[pbcard,font=\pbsize{8.6}{15.6}]at(776,815){
+ \pbFMdot{pbFMeanConst}$\,Ea=a\ ,\quad E(EX)=EX$\\
+ \pbFMdot{pbFMeanLinear}$\,E(aX+bY)=aEX+bEY$，\\[4bp]
+ $\displaystyle E\left(\sum_{i=1}^n a_iX_i\right)=\sum_{i=1}^n a_iEX_i$\\[4bp]
+ \pbFMdot{pbFMeanInd}若$X$，$Y$相互独立，则\\
+ $E(XY)=EXEY$};
+\pbMenu{587}{1034}{136}{pbFVar}{方差}{\pbTip{755}{645}{1034}}
+\draw[pbwire](587,1068)--(587,1087) (239,1114)--(239,1087)--(970,1087)--(970,1114)
+ (369,1087)--(369,1114) (594,1087)--(594,1114) (823,1087)--(823,1114);
+\pbLeaf{239}{1139}{104}{60}{map:pbFVarX}{$X$}
+\pbLeaf{369}{1139}{140}{60}{map:pbFVarExtreme}{最值}
+\pbLeaf{594}{1139}{331}{60}{map:pbFVarAbs}{绝对值函数$|aX+bY+c|$}
+\pbLeaf{823}{1139}{140}{60}{map:pbFVarSplit}{分解}
+\pbLeaf{970}{1139}{144}{60}{map:pbFVarProp}{性质}
+\setcounter{pbminor}{0}
+\pbCDHead{617}{1210}{87}{50}{pbFVarX}{$X$}
+\draw[pbwire](617,1235)--(617,1277) (275,1277)--(275,1251)--(947,1251)--(947,1277)
+ (275,1323)--(275,1346) (617,1323)--(617,1346) (947,1323)--(947,1346);
+\pbBLabel{275}{1300}{119}{55}{pbFVarDef}{定义}
+\pbBLabel{617}{1300}{119}{55}{pbFVarMethod}{定义法}
+\pbBLabel{947}{1300}{120}{55}{pbFVarFormula}{公式法}
+\pbBCard{275}{1373}{251}{67}{$DX=\pbFMdef$}
+\pbBCard{947}{1373}{245}{67}{$DX=E(X^2)-(EX)^2$}
+\path[pbframe](422,1342)rectangle(817,1543);
+\node[pbcard,font=\pbsize{8.6}{14.6}]at(439,1356){
+ $X\sim p_i\Rightarrow DX=\pbFMdef$\\[2bp]
+ $\displaystyle\qquad\qquad\qquad =\sum_i(x_i-EX)^2p_i$\\[4bp]
+ $X\sim f(x)\Rightarrow DX=\pbFMdef$\\[2bp]
+ $\displaystyle\qquad\qquad\qquad\quad =\pbFMint(x-EX)^2f(x)\mathrm dx$};
+\end{scope}
+\end{probmap}

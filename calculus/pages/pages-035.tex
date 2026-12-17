@@ -1,0 +1,71 @@
+% Source page: pages-035
+\begin{bookexample}[example-1-42]已知数列 $\{a_n\}$ 满足
+$\sqrt{a_na_{n-2}}=\sqrt{a_{n-1}a_{n-2}}+2a_{n-1}\ (n\ge2)$，
+且 $a_0=a_1=1$，求 $a_n\ (n\ge2)$ 的表达式。
+\bookrole{解}由题设可知，
+$\sqrt{\frac{a_n}{a_{n-1}}}-2\sqrt{\frac{a_{n-1}}{a_{n-2}}}=1$，
+因此有 $\sqrt{\frac{a_n}{a_{n-1}}}+1=2\left(\sqrt{\frac{a_{n-1}}{a_{n-2}}}+1\right)$，
+故 $\left\{\sqrt{\dfrac{a_n}{a_{n-1}}}+1\right\}$ 是以 $\sqrt{\dfrac{a_1}{a_0}}+1=2$ 为首项、以 2 为公比的等比数列，所以
+$\sqrt{\frac{a_n}{a_{n-1}}}+1=2^n$，
+故 $\dfrac{a_n}{a_{n-1}}=(2^n-1)^2$，所以
+\[
+a_n=\frac{a_n}{a_{n-1}}\cdot\frac{a_{n-1}}{a_{n-2}}\cdots\cdot1
+=\prod_{k=2}^{n}(2^k-1)^2\quad(n\ge2).
+\]
+\end{bookexample}
+
+\item {\zhangyuHei 若有 $f(a_{n+1},a_n,a_{n-1})=0$，可创造 $a_{n+1}-a_n$，$a_n-a_{n-1}$，命其分别为 $b_{n+1}$，$b_n$，再创造如\bookcircled{1}、\bookcircled{3}的情形。}
+
+\begin{bookexample}[example-1-43]已知数列 $\{a_n\}$ 满足
+$a_{n+1}=\frac1{n+1}(na_n+a_{n-1})\ (n\ge1)$，$a_0=1$，$a_1=0$，
+求 $a_n-a_{n-1}\ (n\ge1)$。
+\bookrole{解}由题设可知，
+$(n+1)a_{n+1}-(n+1)a_n=-(a_n-a_{n-1})$，
+故 $a_{n+1}-a_n=-\dfrac1{n+1}(a_n-a_{n-1})$，所以
+\[
+a_n-a_{n-1}
+=\left(-\frac1n\right)\cdot\left(-\frac1{n-1}\right)\cdots\left(-\frac12\right)\cdot(a_1-a_0)
+=\frac{(-1)^n}{n!}\quad(n\ge1).
+\]
+\end{bookexample}
+
+\item 当 $f(a_{n+1},a_n,a_{n-1})=0$ 为线性方程，即
+\[
+a_{n+1}+Aa_n+Ba_{n-1}=0
+\]
+时，因 $a_n=\lambda^n$ 是其解的形式，故
+\[
+\lambda^{n+1}+A\lambda^n+B\lambda^{n-1}=0,
+\]
+有 $\lambda^{n-1}(\lambda^2+A\lambda+B)=0$。
+
+若 $\Delta=A^2-4B>0$，解此方程有两个互异的实根 $\lambda_1$，$\lambda_2$，则根据线性方程的解的结构有 $a_n=C_1\lambda_1^n+C_2\lambda_2^n$。若 $\Delta=A^2-4B=0$，有
+\[
+a_n=(C_1+C_2n)\left(-\frac A2\right)^n,
+\]
+并由初始条件来定 $C_1$，$C_2$ 即可。
+
+\end{bookcircleditems}
+
+\booknumberedheading[map-eq-316][body-eq-316][\BookDetailBookmark{c01-eq-method-6}{（6）倒置法}]{倒置法。}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \ChapterOneInversionCore。
+\end{bookcjkbody}
+
+\begin{bookexample}[example-1-44]已知数列 $\{a_n\}$ 满足
+$a_{n+1}=\frac{a_n}{a_n+2}$，
+且 $a_1=1$，求 $a_n$ 的表达式。
+\bookrole{解}由题设可知，$\dfrac1{a_{n+1}}=1+\dfrac2{a_n}$，因此有
+\[
+\frac1{a_{n+1}}+1=2\left(\frac1{a_n}+1\right).
+\]
+\noindent 又 $a_1=1$，则 $\dfrac1{a_1}+1=2$，故 $\dfrac1{a_n}+1=2^n$，所以
+$a_n=\frac1{2^n-1}$。
+\end{bookexample}
+
+\booknumberedheading[map-eq-317][body-eq-317][\BookDetailBookmark{c01-eq-method-7}{（7）平方开方法}]{平方开方法。}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 将题给表达式配成 $a^2$ 或 $a^2+b^2$ 的形式，其表达式一般有如下特征。
+\end{bookcjkbody}

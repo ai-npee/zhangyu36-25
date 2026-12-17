@@ -1,0 +1,53 @@
+% 030-001. Twenty-eight equivalences; all tie to one common premise.
+\begin{lamap}{190}{1859}{194}
+\node[laleaf,minimum height=6.5mm] (iff) at (753,221) {\LAmatDesc{inviff}{$\LAA_{n\times n}$可逆的充要条件大观}};
+\LAmatHint{iff}\draw[laedge](iff.south)--(753,268);
+\LAbox{345}{268}{1161}{1489}{}
+\begin{scope}[font=\LAsize{8.15}{12.15}]
+\node[anchor=west] at (385,289){$\LAA_{n\times n}$可逆};
+\LAcycle
+\newcommand\MAiff[2]{%
+ \relax%
+ \pgfmathsetmacro\my{325+42*\value{laCircle}}%
+ \node at (364,\my){$\Leftrightarrow$};
+ \node at (389,\my){\LAstep{laCircle}{mat_iff_#1}\bookcrossref{mat_body_iff_#1}{\LAdigit{\value{laCircle}}}};
+ \node[anchor=west] at (406,\my){#2};}
+\newcommand\MAbrace[4]{%
+ \draw[decorate,decoration={brace,amplitude=2.2bp},line width=.34bp] (#1,#2)--(#1,#3);
+ \node[anchor=west] at (#1+11,{(#2+#3)/2}){#4};}
+\MAiff{definition}{存在方阵$\LAB$，使$\LAA\LAB=\LAB\LAA=\LAE$}
+\MAiff{left}{存在$\LAB$，使$\LAB\LAA=\LAE$}
+\MAiff{right}{存在$\LAB$，使$\LAA\LAB=\LAE$}
+\MAbrace{701}{320}{414}{与定义联系}
+\MAiff{determinant}{$|\LAA|\ne0$——与行列式联系}
+\MAiff{canonical}{$\LAA$的等价标准形为$\LAE$}
+\MAiff{row}{$\LAA$可经初等行变换化为$\LAE$（即$\LAP_s\cdots\LAP_1\LAA=\LAE$）}
+\MAiff{col}{$\LAA$可经初等列变换化为$\LAE$（即$\LAA\LAP_1\cdots\LAP_s=\LAE$）}
+\MAiff{factor}{$\LAA$可分解为若干个初等矩阵乘积}
+\MAbrace{858}{484}{634}{与初等变换、初等矩阵联系}
+\MAiff{rank}{$r(\LAA)=n$}
+\MAiff{leftfull}{$\forall\LAC_{n\times s},\quad r\;(\LAA\LAC)\;=r\;(\LAC)$}
+\MAiff{leftsq}{$\forall\LAC_{n\times n},\quad r\;(\LAA\LAC)\;=r\;(\LAC)$}
+\MAiff{rightsq}{$\forall\LAC_{n\times n},\quad r\;(\LAC\LAA)\;=r\;(\LAC)$}
+\MAiff{rightfull}{$\forall\LAC_{s\times n},\quad r\;(\LAC\LAA)\;=r\;(\LAC)$}
+\MAbrace{677}{653}{845}{与秩联系}
+\MAiff{homogeneous}{$\LAA\LAma x=\LAZ$只有零解}
+\MAiff{unique}{$\forall\LAbe_{n\times1},\quad\LAA\LAma x=\LAbe$有唯一解}
+\MAiff{solvable}{$\forall\LAbe_{n\times1},\quad\LAA\LAma x=\LAbe$有解}
+\MAiff{matrixzero}{$\LAA\LAX=\LAO_{n\times s}$（$\forall s\in\symbf{Z}^{+}$）只有零解}
+\MAiff{matrixunique}{$\forall\LAC_{n\times s},\quad\LAA\LAX=\LAC$有唯一解}
+\MAiff{matrixsolution}{$\forall\LAC_{n\times s},\quad\LAA\LAX=\LAC$有解}
+\MAbrace{750}{863}{1095}{与方程组的解联系}
+\MAiff{colbasis}{$\LAA$的列向量组线性无关$\Leftrightarrow\LAA$的列向量组是$\symbf R^n$的一个基}
+\MAiff{rowbasis}{$\LAA$的行向量组线性无关$\Leftrightarrow\LAA$的行向量组是$\symbf R^n$的一个基}
+\MAbrace{969}{1116}{1175}{与基联系}
+\MAiff{eigenvalue}{$0$不是$\LAA$的特征值——与特征值联系}
+\MAiff{gram}{$\LAA\LAT\LAA$正定}
+\MAiff{gramtrans}{$\LAA\LAA\LAT$正定}
+\MAiff{positive}{$\LAA\LAT\LAA$的特征值全为正}
+\MAiff{congruent}{$\LAA\LAT\LAA$与$\LAE$合同}
+\MAiff{inertia}{$\LAA\LAT\LAA$的正惯性指数为$n$}
+\MAiff{minors}{$\LAA\LAT\LAA$的顺序主子式全为正}
+\MAbrace{682}{1240}{1470}{与正定性联系}
+\end{scope}
+\end{lamap}

@@ -1,0 +1,51 @@
+% source-page: pages-029
+\pbturn
+\pbBDense
+\pbBRoman{pbBThreeVariance}$EU_i=p_1$，$E(U_i^2)=p_1$，故$DU_i=E(U_i^2)-(EU_i)^2=p_1-p_1^2=p_1(1-p_1).$
+\pbgap{3.8}
+同理，$DV_j=p_2(1-p_2)$，$\pbBSystem{DX_1=nDU_i=np_1(1-p_1),\\DX_2=nDV_j=np_2(1-p_2).}$
+\pbgap{3.8}
+\pbBRoman{pbBThreeCovariance}$i=j$时，$\pbBCov(U_i,V_j)=E(U_iV_j)-EU_iEV_j=0-p_1p_2$；
+
+$i\ne j$时，$U_i$与$V_j$独立．
+
+$\pbBCov(U_i,V_j)=0$，故
+\pbeq{\begin{pbAligned}
+ \pbBCov(X_1,X_2)&=\pbBCov(U_1+U_2+\cdots+U_n,V_1+V_2+\cdots+V_n)\\[4bp]
+ &=\sum_{i=1}^n\pbBCov(U_i,V_i)=n\pbBCov(U_i,V_i)=-np_1p_2.
+\end{pbAligned}}
+\pbgap{3.8}
+\pbBRoman{pbBThreeCorrelation}$\displaystyle \rho_{X_1,X_2}=\frac{-np_1p_2}{\sqrt{np_1(1-p_1)}\sqrt{np_2(1-p_2)}}=-\sqrt{\frac{p_1p_2}{(1-p_1)(1-p_2)}}\ .$
+\pbgap{11}
+更一般地，对于$(X_1,X_2,\cdots,X_m)$服从$m$次多项式分布，有
+\setcounter{pbring}{0}
+\pbRule{pbBMultiMean}$\,EX_i=np_i,$
+\pbRule{pbBMultiVariance}$\,DX_i=np_i(1-p_i),$
+\pbRule{pbBMultiCovariance}$\,\pbBCov(X_i,X_j)=-np_ip_j,$
+\pbgap{3.8}
+\pbRule{pbBMultiCorrelation}$\displaystyle\,\rho_{X_i,X_j}=-\sqrt{\frac{p_ip_j}{(1-p_i)(1-p_j)}}\ ,\quad i=1,2,\cdots,m;\ j=1,2,\cdots,m,\ i\ne j,$
+\pbgap{3.8}
+故\bookcrossref{pbBLead}{引例}答案为$\displaystyle-\sqrt{\frac{\dfrac12\times\dfrac13}{\dfrac12\times\dfrac23}}=-\frac{\sqrt2}2$．选（B）．
+\end{booktext}
+\begin{bookexample}[probexBAC]
+随机试验$E$有四种两两不相容的结果$A_1$，$A_2$，$A_3$，$A_4$，且四种结果发生具有等可能性，将试验$E$独立重复做$3$次，$X$表示$3$次试验中结果$A_2$发生的次数，$Y$表示$3$次试验中结果$A_3$发生的次数，$Z$表示$3$次试验中结果$A_4$发生的次数，则$X+Y$与$Z$的协方差为\bookblank[4em]．
+\begin{booksolution}
+应填$-\dfrac38$．
+\pbgap{3.8}
+由\pbBRef{pbFindDistribution}{pbDiscrete}{pbBMultinomial}知，$X+Y\sim B\left(3,\dfrac12\right)$，$Z\sim B\left(3,\dfrac14\right)$，且$\pbBCov(X+Y,Z)=-3\times\dfrac12\times\dfrac14=-\dfrac38$．
+\end{booksolution}
+\end{bookexample}
+\pbgap{3.8}
+\pbBHeading{pbBGeometric}{离散型首次冲击分布（几何分布）}
+\begin{booktext}
+在伯努利试验序列中$P(A)=p$，$P(\bar A)=1-p$，首次出现$A$即停止（即首次冲击即失效）．令$X$为试验次数，则
+\pbgap{3.8}
+\pbeq{P\{X=k\}=p(1-p)^{k-1},k=1,2,\cdots.\,\text{且}\ P\{X=1\}\text{ 最大．}}
+几何分布的数字特征：
+\pbgap{3.8}
+\pbeq{EX=\frac1p,\quad DX=\frac{1-p}{p^2}.}
+\end{booktext}
+\pbgap{3.8}
+\pbBHeading{pbBPascal}{离散型第\texorpdfstring{$r$}{r}次冲击分布（帕斯卡分布）}
+\begin{booktext}
+在伯努利试验序列中，$P(A)=p$，$P(\bar A)=1-p$，第$r$次出现$A$即停止（即第$r$次冲击便失效）．令$X$%

@@ -1,0 +1,62 @@
+% Source page: pages-005 -- inequality-transformation overview.
+\begin{booktext}
+\begin{bookguidedmap}{111}
+  \node[guidebox,minimum width=32mm] (head) at (79,0)
+    {\hypertarget{map-ineq-root}{}3.2 不等式变形};
+  \draw[guideedge] (head.south)--(79,13) (27,13)--(139,13);
+  % Keep the four page ranges attached to their own branches.
+  \foreach \key/\cx/\cy/\labeltext/\lastnum/\range in {
+    basic/27/18/{抽象型基本不等关系}/18/{P40—P41},
+    condition/41/45/{抽象型条件不等关系}/22/{P42—P43},
+    elementary/69/18/{初等函数不等关系}/12/{P43—P44},
+    property/107/18/{\shortstack{函数性态中的不\\等关系}}/5/{P44—P45}}{
+    \node[guidebox] (headitem) at (\cx,\cy)
+      {\hypertarget{map-ineq-\key}{}\hyperlink{body-ineq-\key}{\labeltext}};
+    \ifnum\cy=45\relax
+      \draw[guideedge] (48,13)--(48,\cy);
+    \else
+      \draw[guideedge] (\cx,13)--(headitem.north);
+    \fi
+    \node[guidedetail,below=4mm of headitem] (rangeitem)
+      {\hyperlink{body-ineq-\key}{\bookmapcircled{1}—\bookmapcircled{\lastnum}，见 \range}};
+    \draw[guideedge] (headitem.south)--(rangeitem.north);
+  }
+  \node[guidebox,minimum width=26mm,minimum height=12mm] (elim) at (139,31)
+    {\hypertarget{map-ineq-elimination}{}\hyperlink{body-ineq-elimination}{\shortstack{消去法中的\\不等关系}}};
+  \draw[guideedge] (139,13)--(elim.north);
+  \begingroup\thinmuskip=1.5mu\medmuskip=1.7mu\thickmuskip=2mu\relax
+  \node[guidedetail,align=left,text width=94mm,inner sep=1.6mm] (examples) at (110,49) {%
+    \bookmapcircled{1}$\displaystyle\frac1{(2n-1)^2}>\frac1{(2n-1)(2n+1)}=\frac12\left(\frac1{2n-1}-\frac1{2n+1}\right)$。\\[2.4mm]
+    \bookmapcircled{2}$0<a<b$，$\displaystyle\sqrt b-\frac a{\sqrt b}=\frac{b-a}{\sqrt b}=\frac{(\sqrt b+\sqrt a)(\sqrt b-\sqrt a)}{\sqrt b}$\\[.5mm]
+    $\displaystyle=\left(1+\sqrt{\frac ab}\right)\cdot(\sqrt b-\sqrt a)<2(\sqrt b-\sqrt a)$。\\[2.4mm]
+    \bookmapcircled{3}$\displaystyle S_n=\sum_{k=1}^n a_k$，$a_n>0\Rightarrow
+        \frac{a_n}{S_n^2}=\frac{S_n-S_{n-1}}{S_n^2}<\frac{S_n-S_{n-1}}{S_nS_{n-1}}=\frac1{S_{n-1}}-\frac1{S_n}$，\\[2.4mm]
+    故 $\displaystyle\sum_{k=2}^n\frac{a_k}{S_k^2}<\frac1{S_1}-\frac1{S_2}+\frac1{S_2}-\frac1{S_3}+\cdots+\frac1{S_{n-1}}-\frac1{S_n}=\frac1{a_1}-\frac1{S_n}$。};
+  \endgroup
+  \draw[guideedge] (elim.south)--(elim.south |- examples.north);
+\end{bookguidedmap}
+\end{booktext}
+\BookMapSection[研究对象大观][map-overview-objects][\raisebox{20bp}[0pt][0pt]{\booknavigationanchor{body-research-objects}}]{研究对象大观}{}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 高等数学（微积分）的研究对象形式多样，变化多端，考生应全面掌握各种表达方式，识别表面形式，化得对应法则。
+
+\end{bookcjkbody}
+\bookmappedsubsection{body-o-11}{map-o-11}{函数和差型}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因 $f(x)\pm g(x)$ 不易使用等价无穷小替换，故函数和差型常出现，此时多考虑对 $f(x),g(x)$ 用泰勒展开。
+
+\end{bookcjkbody}
+\begin{bookexample}
+\begingroup\thinmuskip=2mu\medmuskip=2mu\thickmuskip=3mu
+当 $x\to0$ 时，$f(x)=\dfrac12\ln\dfrac{1+x}{1-x}-\arctan x$ 与 $g(x)=ax^b$ 是等价无穷小，则 \mbox{$ab=\bookblank[3em]$}。\par\endgroup
+\bookrole{解}应填 $2$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题意，$\lim_{x\to0}\dfrac{f(x)}{g(x)}=\lim_{x\to0}\dfrac{\dfrac12\ln\dfrac{1+x}{1-x}-\arctan x}{ax^b}=1$。因为当 $x\to0$ 时，
+\[
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3),\qquad
+\ln(1-x)=-x-\frac{x^2}{2}-\frac{x^3}{3}+o(x^3),\qquad
+\arctan x=x-\frac{x^3}{3}+o(x^3),
+\]
+\end{bookcjkbody}
+\noindent 所以

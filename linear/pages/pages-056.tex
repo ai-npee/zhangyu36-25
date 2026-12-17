@@ -1,0 +1,19 @@
+% pages-056; shares the example number opened on 055.
+\setcounter{laSmall}{0}
+\LAfiftyIndented{\LAparen{matrix_factor_power_c}求矩阵$\LAma C$；}
+\LAfiftyIndented{\LAparen{matrix_factor_power_ten}计算$\LAA^{10}$．}
+\begin{booksolution}
+\LAparenref{matrix_factor_power_c}$\LAA=\LAfiftyFactorA\xlongequal{\text{记}}\LAfiftyFactorCols$，对$\LAfiftyFactorCols$进行初等行变换，即
+\LAeq[6]{\LAfiftyFactorCols\to\LAcol{1&0&-1&-2\\0&1&2&3\\0&0&0&0\\0&0&0&0}.}
+\LAfiftyIndented{因为$\LAB=[\LAal_3,\LAal_2]$，所以取$\LAal_2,\LAal_3$作为$\LAal_1,\LAal_2,\LAal_3,\LAal_4$的一个极大线性无关组，且$\LAal_1=-\LAal_3+2\LAal_2$，$\LAal_4=2\LAal_3-\LAal_2$，故}
+\LAeq[6]{\LAA=\LAfiftyFactorCols=[\LAal_3,\LAal_2]\LAfiftyFactorC=\LAB\LAma C.}
+\LAfiftyIndented{于是$\LAma C=\LAfiftyFactorC$．}
+\LAfiftyIndented{\LAparenref{matrix_factor_power_ten}由于$\LAma C\LAB=\LAfiftyFactorC\LAfiftyFactorB=\LAm1023$，则}
+\LAeq[6]{|\lambda\LAE-\LAma C\LAB|=\begin{vmatrix}\lambda-1&0\\-2&\lambda-3\end{vmatrix}=(\lambda-1)(\lambda-3)=0,}
+\LAfiftyIndented{解得$\lambda_1=1,\lambda_2=3$．}
+\LAfiftyIndented{当$\lambda_1=1$时，由$(\LAE-\LAma C\LAB)\LAfiftyXvec=0$，解得$\LAfiftyXi_1=\LAfiftyCol1{-1}$；}
+\LAfiftyIndented{当$\lambda_2=3$时，由$(3\LAE-\LAma C\LAB)\LAfiftyXvec=0$，解得$\LAfiftyXi_2=\LAfiftyCol01$．}
+\LAfiftyIndented{令$\LAP=\LAm10{-1}1$，使得$\LAP^{-1}\LAma C\LAB\LAP=\LAm1003$，即$\LAma C\LAB=\LAP\LAm1003\LAP^{-1}$．}
+\LAeq[5]{(\LAma C\LAB)^9=\LAP\LAm1003^9\LAP^{-1}=\LAm10{-1}1\LAm100{3^9}\LAm1011
+=\LAm10{3^9-1}{3^9},}
+\LAfiftyIndented{故}

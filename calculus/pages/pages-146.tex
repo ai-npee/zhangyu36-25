@@ -1,0 +1,42 @@
+% Source page: pages-146
+\BookMapSubsection[用拉格朗日中值定理][mvt-map-lagrange][\hypertarget{mvt-body-lagrange}{}\label{mvt-body-lagrange}\label{mvt-label-lagrange}]{用拉格朗日中值定理}{}
+\begin{booknumberedheadings}
+\booknumberedheading{定理。}
+设函数 $f(x)$ 满足：\bookcircled{1} 在区间 $[a,b]$ 上连续；\bookcircled{2} 在区间 $(a,b)$ 内可导。则存在 $\xi\in(a,b)$，使得 $f'(\xi)=\frac{f(b)-f(a)}{b-a}$。
+
+\booknumberedheading{设 $f(x)$ 可导，则 $f(x)=C$，$x\in(a,b)\Leftrightarrow f'(x)=0$，$x\in(a,b)$。}
+\begin{bookexample}[example-6-15]
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上连续，且 $f(x)=\int_0^x f(t)\,\mathrm dt$。证明：$f(x)=0$。
+\bookrole{证}因为 $f(x)$ 在 $(-\infty,+\infty)$ 上连续，且 $f(x)=\int_0^x f(t)\,\mathrm dt$，所以 $f(x)$ 可导，且
+\[
+f'(x)=f(x).
+\]
+由 $f'(x)-f(x)=0$，得 $\left[f(x)e^{-x}\right]'=0$，故 $f(x)=Ce^x$。
+
+又因为 $f(0)=\int_0^0 f(t)\,\mathrm dt=0$，所以 $C=0$，因此 $f(x)=0$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-16]
+设函数 $f(x)$ 在区间 $[a,b]$ 上满足：对任意 $x,y\in[a,b]$，有
+\[
+|f(x)-f(y)|\le M|x-y|^\alpha,
+\]
+其中 $M>0$，$\alpha>1$ 是常数。证明：$f(x)$ 在 $[a,b]$ 上恒为常数。
+\bookrole{证}对任意 $x_0\in[a,b]$，由于
+\[
+\left|\frac{f(x)-f(x_0)}{x-x_0}\right|\le M|x-x_0|^{\alpha-1},
+\]
+且 $\lim_{x\to x_0}|x-x_0|^{\alpha-1}=0$，所以
+\[
+\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=0
+\]
+（如果 $x_0$ 在区间端点，那么认为极限是单侧极限），即 $f'(x_0)=0$。所以 $f'(x)\equiv0$，得到 $f(x)$ 在 $[a,b]$ 上恒为常数。
+\end{bookexample}
+
+\begin{bookexample}[example-6-17]
+设函数 $f(x)$ 在 $[0,+\infty)$ 上连续。对任意的 $a>0$，求证：
+\begin{bookquestions}
+ \item $\int_0^a\left[\int_0^x f(t)\,\mathrm dt\right]\mathrm dx=\int_0^a f(x)(a-x)\,\mathrm dx$；
+ \item $\int_0^a\left[\int_0^x f(x)f(y)\,\mathrm dy\right]\mathrm dx=\frac12\left[\int_0^a f(x)\,\mathrm dx\right]^2$。
+\end{bookquestions}
+\bookrole{证}\bookanswerstep\label{ex617-first}令 $F(a)=\int_0^a\left[\int_0^x f(t)\,\mathrm dt\right]\mathrm dx-\int_0^a f(x)(a-x)\,\mathrm dx$，则

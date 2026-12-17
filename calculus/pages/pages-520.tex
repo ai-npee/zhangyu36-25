@@ -1,0 +1,53 @@
+% Original printed 520 / physical 537. Example 18.34 and proof-note opening.
+故 $a=2$。
+\end{bookexample}
+
+\begin{bookexample}[example-18-34]
+设有向曲线 $L$ 与曲线 $xy=1\ (x>0,y>0)$ 的交点为 $A(4,\frac14)$ 和 $B(1,1)$，
+两曲线所围闭区域的面积为常数 $S$，计算曲线积分
+\[
+ I=\int_{(4,1/4)}^{(1,1)}
+    \mathrm e^{xy}y^2\,\mathrm dx+[\mathrm e^{xy}(1+xy)+x]\,\mathrm dy .
+\]
+\bookrole{解} 设 $L_1\colon xy=1$，起点为 $B(1,1)$，终点为 $A(4,\frac14)$，
+$D$ 为 $L$ 与 $L_1$ 围成的有界闭区域。
+
+当 $L+L_1$ 是 $D$ 的正向边界线时，
+\[
+ I=\oint_{L+L_1}\mathrm e^{xy}y^2\,\mathrm dx+[\mathrm e^{xy}(1+xy)+x]\,\mathrm dy
+   -\int_{L_1}\mathrm e^{xy}y^2\,\mathrm dx+[\mathrm e^{xy}(1+xy)+x]\,\mathrm dy,
+\]
+其中
+\[
+ \begin{aligned}
+ \oint_{L+L_1}\!\mathrm e^{xy}y^2\,\mathrm dx+[\mathrm e^{xy}(1+xy)+x]\,\mathrm dy
+ &=\iint_D[y\mathrm e^{xy}(xy+2)+1-y(xy+2)\mathrm e^{xy}]\,\mathrm dx\mathrm dy\\
+ &=\iint_D\mathrm dx\mathrm dy=S,\\
+ \int_{L_1}\!\mathrm e^{xy}y^2\,\mathrm dx+[\mathrm e^{xy}(1+xy)+x]\,\mathrm dy
+ &=\int_1^4\frac{\mathrm e}{x^2}\,\mathrm dx+\int_1^{1/4}
+      \left(2\mathrm e+\frac1y\right)\mathrm dy=-\frac{3\mathrm e}4-2\ln2.
+ \end{aligned}
+\]
+所以 $I=S+\frac{3\mathrm e}4+2\ln2$。
+
+当 $L+L_1$ 是 $D$ 的负向边界线时，同理可以求得 $I=-S+\frac{3\mathrm e}4+2\ln2$。
+\end{bookexample}
+
+\bookcircled{2}{\zhangyuHei 曲线封闭但有奇点在其内部，且除奇点外
+$\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$，则换路径。}
+（一般令分母等于常数作为路径，路径的起点和终点无须与原路径重合。）
+
+若给的是封闭曲线的曲线积分 \(\displaystyle\oint_L\TripleLinePD\)，满足条件：
+在 $D$ 内除了奇点外，$P$ 和 $Q$ 具有一阶连续偏导数，并且除奇点外，均有
+$\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$，
+则可以换一条封闭曲线 $L_1$ 代替 $L$，它全在 $D$ 内，并能将奇点包含在 $L_1$ 的内部。
+则有公式
+\booknavigationanchor{triple18-green-closed-star}%
+\[
+ \oint_L\TripleLinePD\overset{(*)}{=}\oint_{L_1}\TripleLinePD.
+\]
+这里要求 $L_1$ 与 $L$ 的方向相同。如果后者容易计算，就可达到目的。
+
+\begin{booknote}
+\booknavigationlink{triple18-green-closed-star}{（*）}处是这样的：如图所示，若 $L$ 所围区域 $D$ 内有奇点 $q$，
+则用 $L_1$ “挖去”它，并记挖去奇点后的阴影区域为 $D'$，于是

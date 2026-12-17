@@ -1,0 +1,16 @@
+\input{volume-common.tex}
+\input{series-profile.tex}
+\input{series-numbered-chapter-clouds.tex}
+\input{volume-ink.tex}
+\input{volume-navigation.tex}
+\newcommand\ProbFrontDir{front-proof/}
+\input{\ProbFrontDir probfront.tex}
+\newcommand\SeriesCoverDirectory{../shared/cover}
+\newcommand\SeriesCoverVolumeDir{assets-original/series-cover}
+\newcommand\SeriesCoverArtworkDir{assets-original/series-cover/assets}
+\input{\SeriesCoverDirectory/series-cover-core.tex}
+\input{probability-narrow-running-adapter.tex}
+\begin{document}
+\ProbFrontMatter
+\input{body-all.tex}
+\end{document}

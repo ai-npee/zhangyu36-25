@@ -1,0 +1,57 @@
+% Original printed 330. Continue the second treatment, and leave 13.45 open.
+写结构图 \MultiPartialTree{z}，依次计算 $\frac{\partial z}{\partial x}$、$\frac{\partial z}{\partial y}$、
+$\frac{\partial^2 z}{\partial x^2}$、$\frac{\partial^2 z}{\partial x\partial y}$、$\frac{\partial^2 z}{\partial y^2}$，均用
+$z$ 对 $u,v$ 的各阶偏导数表示，代入题设等式 $A$ 化简为等式 $B$，反求参数。
+
+\begin{bookexample}[example-13-45]
+设 $z=z(x,y)$ 有二阶连续偏导数，用变换 $u=x-2y,\ v=x+ay$ 可把方程
+$6\frac{\partial^2 z}{\partial x^2}+\frac{\partial^2z}{\partial x\partial y}-\frac{\partial^2z}{\partial y^2}=0$
+简化为 $\frac{\partial^2z}{\partial u\partial v}=0$，求常数 $a$。
+\bookrole{分析}$z$ 作为 $x,y$ 的函数满足微分方程
+\begin{equation}
+ 6\frac{\partial^2z}{\partial x^2}+\frac{\partial^2z}{\partial x\partial y}
+      -\frac{\partial^2z}{\partial y^2}=0. \tag{$*$}\label{multi13_pde_transform}
+\end{equation}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 在变换 $u=x-2y,\ v=x+ay$ 下，$z$ 变为 $u,v$ 的函数，利用复合函数求导法，
+分别将 $z$ 对 $x,y$ 的一、二阶偏导数用 $z$ 对 $u,v$ 的一、二阶偏导数来表示，
+代入\eqref{multi13_pde_transform}式导出 $z$ 关于 $u,v$ 的微分方程，确定 $a$ 的值使之化为
+$\frac{\partial^2z}{\partial u\partial v}=0$。
+\end{bookcjkbody}
+
+\bookrole{解}由复合函数求导法得
+\begin{gather*}
+ \frac{\partial z}{\partial x}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial x}
+   +\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial x}
+   =\frac{\partial z}{\partial u}+\frac{\partial z}{\partial v},\\
+ \frac{\partial z}{\partial y}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial y}
+   +\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial y}
+   =-2\frac{\partial z}{\partial u}+a\frac{\partial z}{\partial v}.
+\end{gather*}
+\begin{align*}
+ \frac{\partial^2 z}{\partial x^2}
+ &=\frac{\partial^2 z}{\partial u^2}\cdot\frac{\partial u}{\partial x}
+   +\frac{\partial^2 z}{\partial u\partial v}\cdot\frac{\partial v}{\partial x}
+   +\frac{\partial^2 z}{\partial v\partial u}\cdot\frac{\partial u}{\partial x}
+   +\frac{\partial^2 z}{\partial v^2}\cdot\frac{\partial v}{\partial x}\\
+ &=\frac{\partial^2 z}{\partial u^2}+2\frac{\partial^2 z}{\partial u\partial v}
+   +\frac{\partial^2 z}{\partial v^2},\\[.15em]
+ \frac{\partial^2 z}{\partial x\partial y}
+ &=\frac{\partial^2 z}{\partial u^2}\cdot\frac{\partial u}{\partial y}
+   +\frac{\partial^2 z}{\partial u\partial v}\cdot\frac{\partial v}{\partial y}
+   +\frac{\partial^2 z}{\partial v\partial u}\cdot\frac{\partial u}{\partial y}
+   +\frac{\partial^2 z}{\partial v^2}\cdot\frac{\partial v}{\partial y}\\
+ &=-2\frac{\partial^2 z}{\partial u^2}+a\frac{\partial^2 z}{\partial u\partial v}
+   -2\frac{\partial^2 z}{\partial v\partial u}+a\frac{\partial^2 z}{\partial v^2}\\
+ &=-2\frac{\partial^2 z}{\partial u^2}+(a-2)\frac{\partial^2 z}{\partial u\partial v}
+   +a\frac{\partial^2 z}{\partial v^2},\\[.15em]
+ \frac{\partial^2 z}{\partial y^2}
+ &=-2\left(\frac{\partial^2 z}{\partial u^2}\cdot\frac{\partial u}{\partial y}
+       +\frac{\partial^2 z}{\partial u\partial v}\cdot\frac{\partial v}{\partial y}\right)
+   +a\left(\frac{\partial^2 z}{\partial v\partial u}\cdot\frac{\partial u}{\partial y}
+       +\frac{\partial^2 z}{\partial v^2}\cdot\frac{\partial v}{\partial y}\right)\\
+ &=-2\left(-2\frac{\partial^2 z}{\partial u^2}+a\frac{\partial^2 z}{\partial u\partial v}\right)
+   +a\left(-2\frac{\partial^2 z}{\partial v\partial u}+a\frac{\partial^2 z}{\partial v^2}\right)\\
+ &=4\frac{\partial^2 z}{\partial u^2}-2a\frac{\partial^2 z}{\partial u\partial v}
+   -2a\frac{\partial^2 z}{\partial v\partial u}+a^2\frac{\partial^2 z}{\partial v^2}
+\end{align*}

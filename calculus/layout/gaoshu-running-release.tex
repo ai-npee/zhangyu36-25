@@ -1,0 +1,45 @@
+% Running heads only. Keep cover, front matter, folio and all chapter openers.
+\usepackage{bookink}
+\renewcommand\BookInkDirectory{../ink/}
+\input{bookink-adapters.tex}
+\usepackage{series-running-heads}
+\makeatletter
+\newif\ifSeriesCalcBody
+\newif\ifSeriesCalcAppendix
+\NewCommandCopy\SeriesCalcNativeEven\qianghua@evenhead
+\NewCommandCopy\SeriesCalcNativeOddTitle\qianghua@oddtitle
+\newsavebox\SeriesCalcStandaloneNav
+% A raw, bounded XeTeX link annotation isolates margin chrome from the
+% in-flow link state when an asynchronous page break occurs inside a link.
+% Both dimensions and destination come from the actual native anchor/ink.
+\newcommand\SeriesCalcHref[2]{%
+  \sbox{\SeriesCalcStandaloneNav}{#2}%
+  \special{pdf:ann width \the\wd\SeriesCalcStandaloneNav\space
+    height \the\ht\SeriesCalcStandaloneNav\space
+    depth \the\dp\SeriesCalcStandaloneNav\space
+    << /Type /Annot /Subtype /Link /Border [0 0 0]
+       /A << /S /GoTo /D (#1) >> >>}%
+  \usebox{\SeriesCalcStandaloneNav}}
+\newcommand\SeriesCalcRegisterChapter[2]{%
+  % Chapter/source labels use three-digit padding, not the two-digit ink IDs.
+  \expandafter\xdef\csname SeriesCalcDest@#1\endcsname{book2025-%
+     \ifnum#1<100 0\fi\ifnum#1<10 0\fi#1-source-%
+     \ifnum#2<100 0\fi\ifnum#2<10 0\fi#2}}
+\SeriesRunningSetEvenHead{}{%
+  \SeriesCalcHref{book2025-toc}{\BookInkSlot{calc-left}{\qianghuaEvenTitle}}}
+\renewcommand\qianghua@evenhead{%
+  \ifSeriesCalcBody\SeriesRunningRenderEvenHead\else\SeriesCalcNativeEven\fi}
+\renewcommand\qianghua@oddtitle{%
+  \ifSeriesCalcBody
+    \ifSeriesCalcAppendix
+      \SeriesCalcHref{book2025-appendix-source-541}{\BookInkSlot{calc-app-right}{附录}}%
+    \else
+      \ifcsname SeriesCalcDest@\arabic{chapter}\endcsname
+        \edef\SeriesCalcAnchor{\csname SeriesCalcDest@\arabic{chapter}\endcsname}%
+        \expandafter\SeriesCalcHref\expandafter{\SeriesCalcAnchor}{%
+          \BookInkSlot{\BookInkForChapter{calc}{\value{chapter}}-right}{\SeriesCalcNativeOddTitle}}%
+      \else\SeriesCalcNativeOddTitle\fi
+    \fi
+  \else\SeriesCalcNativeOddTitle\fi}
+\AddToHook{cmd/BookAppendixHeading/before}{\global\SeriesCalcAppendixtrue}
+\makeatother

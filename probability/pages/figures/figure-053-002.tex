@@ -1,0 +1,9 @@
+% source-page: pages-053. The arrow addresses only zero correlation.
+\begin{tikzpicture}[baseline=(a.base),inner sep=0pt,outer sep=0pt,x=1bp,y=1bp]
+\node(a){$0$};
+\begin{scope}[overlay]
+ \draw[probink]([yshift=-.7bp]a.south west)--([yshift=-.7bp]a.south east);
+ \draw[probarr](0,6)..controls(-10,13)and(-64,11)..(-109,8);
+ \node[probtxt,anchor=east]at(-112,8){独立 $\Rightarrow$ 不相关，故 $\rho=0$};
+\end{scope}
+\end{tikzpicture}

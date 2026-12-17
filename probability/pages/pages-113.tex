@@ -1,0 +1,41 @@
+% source-page: pages-113
+\pbturn
+\pbBTopic{pbIMoments}{估计量的数字特征（仅数学三）}
+\begin{booktext}
+\pbEDeriv
+\setcounter{pbring}{0}
+\pbRule{pbIEstMean}求$E\pbLateIth$．
+\pbRule{pbIEstVar}求$D\pbLateIth$．
+\pbRule{pbIEstConverges}验证$\pbLateIth$是否\pbLateIRef{pbGconv}{依概率收敛}于$\theta$，即是否有$\pbLateIth\pbGp\theta$，即对任意$\varepsilon>0$，有
+\pbeq{\pbLateICons{\geqslant}=0\ \text{或}\ \pbLateICons{<}=1\ .}
+\end{booktext}
+\pbEThin
+\begin{bookexample}[probexIAH]
+\pbEDeriv
+设$X_1,\cdots,X_n$独立同分布，$X_1$可取且只可取$4$个不同数值且相应的取值，其概率分别为
+\pbeq{p_1=1-\theta,p_2=\theta-\theta^2,p_3=\theta^2-\theta^3,p_4=\theta^3,}
+\noindent 记$N_i(i=1,2,3,4)$为从总体抽取的$n$个样本中出现$4$个不同数值的个数．
+\setcounter{pbq}{0}
+\pbgap{5}
+\pbQuestion{pbIHqA}\pbterm{（仅数学一）}确定$a_1,a_2,a_3,a_4$，使$T=\pbLateIsum$为$\theta$的\pbLateIRef{pbIUnbiased}{无偏估计}；
+\pbgap{1.5}
+\pbterm{（仅数学三）}确定$a_1,a_2,a_3,a_4$，使$E\left(\pbLateIsum\right)=\theta$；
+\pbgap{1.5}
+\pbQuestion{pbIHqB}若$N_i=n_i$，$i=1,2,3,4$．求$\theta$的最大似然估计值；
+\pbQuestion{pbIHqC}若$n=5$，求$P\{N_1=1,N_2=1,N_3=1\}$的最大似然估计值．
+\begin{booksolution}
+\pbESol{probexIAH}\pbQ{pbIHqA}\pbterm{（仅数学一）}由于$N_i\sim B(n,p_i),i=1,2,3,4$，因此$EN_i=np_i$，从而有
+\pbgap{1.5}
+\pbLateIENT
+\noindent 若使$T$为$\theta$的无偏估计，即要求
+\pbgap{1.5}
+\pbLateISolve
+\noindent 即$T=\dfrac{N_2+N_3+N_4}n$是$\theta$的无偏估计．
+\pbgap{3}
+\pbterm{（仅数学三）}由于$N_i\sim B(n,p_i)$，$i=1,2,3,4$，因此$EN_i=np_i$，从而有
+\pbgap{1.5}
+\pbLateIENT
+若使$E\left(\pbLateIsum\right)=\theta$，即要求
+\pbgap{1.5}
+\pbLateISolve
+\pbAnswer{pbIHqB}由题意，有$N_1+N_2+N_3+N_4=n$，且似然函数为

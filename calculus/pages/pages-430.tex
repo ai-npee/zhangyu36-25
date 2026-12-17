@@ -1,0 +1,57 @@
+% Printed 430 / physical 447. Closes Example 16.39.
+于是由 $\displaystyle\sum_{n=1}^{\infty}\dfrac12a_n$ 收敛可知，
+$\displaystyle\sum_{n=1}^{\infty}\dfrac{b_n}{a_n}$ 收敛。
+\end{bookexample}
+
+\bookneedspace{37mm}
+\begin{booknote}
+设 $a_n$、$b_n$、$c_n>0$。
+
+若 $\displaystyle\lim_{n\to\infty}\dfrac{a_n}{\dfrac{b_n}{c_n}}=\rho\ne0$，
+当 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛时，
+$\displaystyle\sum_{n=1}^{\infty}\dfrac{b_n}{c_n}$ 收敛；
+若 $\displaystyle\lim_{n\to\infty}\dfrac{a_nb_n}{c_n}=\rho\ne0$，
+当 $\displaystyle\sum_{n=1}^{\infty}c_n$ 收敛时，$\displaystyle\sum_{n=1}^{\infty}a_nb_n$ 收敛。
+\end{booknote}
+
+\begin{bookexample}[example-16-40]
+设数列 $\{a_n\}$、$\{b_n\}$，当 $a_n>0$、$b_n>0$ 且
+$\dfrac{a_{n+1}}{a_n}\le\dfrac{b_{n+1}}{b_n}$ 时，
+$\displaystyle\sum_{n=1}^{\infty}b_n$ 收敛，证明 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛。
+\bookrole{证}由题设可知，
+\[
+ \frac{a_{n+1}}{b_{n+1}}\le\frac{a_n}{b_n}\le\cdots\le\frac{a_1}{b_1}
+ \ \Longrightarrow\ 0<a_n\le\frac{a_1}{b_1}b_n,
+\]
+又 $\displaystyle\sum_{n=1}^{\infty}\dfrac{a_1}{b_1}b_n$ 收敛，
+所以 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛。
+\end{bookexample}
+
+\SeriesSixteenTopic{a-npower}{f(aₙ,nᵖ)}{$f(a_n,n^p)$}
+\begin{booktext}
+见到 $f(a_n,n^p)$，考虑 $|ab|\le\dfrac{a^2+b^2}{2}$。
+\end{booktext}
+
+\begin{bookexample}[example-16-41]
+设 $\displaystyle\sum_{n=1}^{\infty}a_n$ 为收敛的正项级数，常数 $p>\dfrac12$，判断级数
+$\displaystyle\sum_{n=1}^{\infty}\dfrac{\sqrt{a_n}}{n^p}$ 的敛散性。
+\bookrole{解}当 $n\to\infty$ 时，
+\[
+ \frac{\sqrt{a_n}}{n^p}\le\frac12\left(a_n+\frac1{n^{2p}}\right),
+\]
+由于 $p>\dfrac12$ 且 $\displaystyle\sum_{n=1}^{\infty}a_n$ 为收敛的正项级数，
+由正项级数的比较判别法知，级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{\sqrt{a_n}}{n^p}$ 收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-16-42]
+设 $\displaystyle\sum_{n=1}^{\infty}a_n^2$ 收敛，判断级数
+$\displaystyle\sum_{n=1}^{\infty}(-1)^n\dfrac{a_n}{n}$ 的敛散性。
+\bookrole{解}当 $n\to\infty$ 时，
+\[
+ \left|(-1)^n\frac{a_n}{n}\right|
+ =\left|\frac{a_n}{n}\right|\le\frac12\left(\frac1{n^2}+a_n^2\right).
+\]
+由于 $\displaystyle\sum_{n=1}^{\infty}\dfrac1{n^2}$、
+$\displaystyle\sum_{n=1}^{\infty}a_n^2$ 均收敛，及正项级数的比较判别法知，
+级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^n\dfrac{a_n}{n}$ 绝对收敛。
+\end{bookexample}

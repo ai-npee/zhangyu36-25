@@ -1,0 +1,54 @@
+% source-page: pages-110
+\pbturn
+\begin{bookexample}[probexIAD]
+\pbBDense
+\pbterm{（仅数学三）}设总体$X$的概率分布为
+\pbgap{4}
+\begingroup
+\tabcolsep=0pt\arrayrulewidth=.44bp\renewcommand\arraystretch{1.12}%
+\noindent\begin{tabular}{|*{5}{>{\centering\arraybackslash}m{.1986\linewidth}|}}
+\hline
+$X$&$0$&$1$&$2$&$3$\\\hline
+$P$&$\theta^2$&$2\theta(1-\theta)$&$\theta^2$&$1-2\theta$\\\hline
+\end{tabular}\par\endgroup
+\pbgap{5}
+\noindent 其中$\theta\left(0<\theta<\dfrac12\right)$是未知参数，从总体$X$中抽取容量为$8$的一组样本，其经验分布函数
+\pbgap{4}
+\pbeq{F_8(x)=\pbBCase{0,&x<0,\\[4bp]\dfrac18,&0\leqslant x<1,\\[4bp]\dfrac38,&1\leqslant x<2,\\[4bp]\dfrac12,&2\leqslant x<3,\\[4bp]1,&x\geqslant3.}}
+\pbgap{4}
+求$\theta$的矩估计值和最大似然估计值．
+\begin{booksolution}
+\pbBDense
+\pbESol{probexIAD}由经验分布函数知，样本值为$1$个$0$，$2$个$1$，$1$个$2$，$4$个$3$．由于总体分布仅含一个未知参数，因此矩法方程为$EX=\pbHX$，其中
+\pbeq{\pbHX=\frac18\sum_{i=1}^8 X_i,}
+\pbgap{4}
+\pbeq{EX=0\times\theta^2+1\times2\theta(1-\theta)+2\theta^2+3(1-2\theta)=3-4\theta,}
+\pbgap{5}
+\noindent 令$3-4\theta=\pbHX$，解得$\theta$的矩估计量为$\pbITheta=\dfrac{3-\pbHX}4$，由样本值算得
+\pbgap{6}
+\pbeq{\pbIBarX=\frac18\times(1\times0+2\times1+1\times2+4\times3)=2,}
+\pbgap{6}
+\noindent 所以$\theta$的矩估计值为$\pbITheta=\dfrac{3-2}4=\dfrac14$．
+\pbgap{5}
+已知总体$X$的概率分布为$p_i=P\{X=x_i\}=p(x_i;\theta)$，故样本值$x_i(1\leqslant i\leqslant8)$的似然函数为
+\pbgap{5}
+\pbeq{\begin{pbAligned}
+ L(\theta)&=L(x_1,\cdots,x_8;\theta)=\prod_{i=1}^8p(x_i;\theta)=\theta^2[2\theta(1-\theta)]^2\theta^2(1-2\theta)^4\\[5bp]
+ &=4\theta^6(1-\theta)^2(1-2\theta)^4.
+\end{pbAligned}}
+\pbSo{\hspace*{2em}取对数，}{\ln L(\theta)=\ln4+6\ln\theta+2\ln(1-\theta)+4\ln(1-2\theta),}
+\pbgap{5}
+\pbSo{令}{\frac{\mathrm d[\ln L(\theta)]}{\mathrm d\theta}=\frac6\theta-\frac2{1-\theta}-\frac8{1-2\theta}=\frac{24\theta^2-28\theta+6}{\theta(1-\theta)(1-2\theta)}=0,}
+\pbgap{5}
+\noindent 即$12\theta^2-14\theta+3=0$，解得$\theta=\dfrac{7\pm\sqrt{13}}{12}$，因为$\dfrac{7+\sqrt{13}}{12}>\dfrac12$不合题意，故$\theta$的最大似然估计值为$\displaystyle\pbITheta=\pbIChoose$．
+\end{booksolution}
+\pbgap{5}
+\begin{booknote}[top=6bp,bottom=6bp]
+\pbFNoteTight
+似然方程满足条件的解$\pbITheta$一般就认为是最大似然估计而不加以验证，原则上是需要证明的，然而有些问题证明是不容易的，甚至是不可能的．如果能断言$L(\theta)$有最大值点，而且似然方程只有唯一解$\pbITheta$，则$\pbITheta$为最大似然估计，此外有些问题可用微积分方法来验证，如本例．事实上，由于
+\pbgap{4}
+\pbeq{\frac{\mathrm d^2[\ln L(\theta)]}{\mathrm d\theta^2}=\frac{-6}{\theta^2}-\frac2{(1-\theta)^2}-\frac{16}{(1-2\theta)^2}<0,}
+\pbgap{4}
+\noindent 因此$\displaystyle\pbITheta=\pbIChoose$使$L(\pbITheta)$达到最大，因而满足条件的解为$\displaystyle\pbITheta=\pbIChoose$．
+\end{booknote}
+\end{bookexample}

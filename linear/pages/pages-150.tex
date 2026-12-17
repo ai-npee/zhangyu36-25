@@ -1,0 +1,40 @@
+% 原印150，物理166。收同例9.10注，五、4. 第③项含证明闭，151接④。
+\begin{booknote}
+事实上，这是对 $\LAA$ 的一种乘积分解．
+\end{booknote}
+\end{bookexample}
+\LQPart{positive}{判别正定二次型}
+$n$ 元二次型 $f(x_1,x_2,\ldots,x_n)=\LQx\LAT\LAA\LQx$．若对任意的 $\LQx=[x_1,\,x_2,\,\ldots,\,x_n]\LAT\ne\LAZ$，均有 $\LQx\LAT\LAA\LQx>0$，则称 $f$ 为\textbf{正定二次型}，称二次型的对应矩阵 $\LAA$ 为\textbf{正定矩阵}．
+\LAtopic{quad_preface}{前提}
+$\LAA=\LAA\LAT$（$\LAA$ 是实对称矩阵）．
+\LAtopic[正定二次型的充要条件]{quad_iff}{二次型 $f=\LQx\LAT\LAA\LQx$ 正定的充要条件}
+\LArow[1]{\hspace*{3em}$n$ 元二次型 $f=\LQx\LAT\LAA\LQx$ 正定}
+\LArow[1]{\hspace*{2em}\phantomsection\label{quad_iff_1}$\Leftrightarrow$ 对任意的 $\LQx\ne\LAZ$，有 $\LQx\LAT\LAA\LQx>0$（定义）}
+\LArow[1]{\hspace*{2em}\phantomsection\label{quad_iff_2}$\Leftrightarrow$ $\LAA$ 的特征值 $\lambda_i>0$（$i=1,2,\ldots,n$）}
+\LArow[1]{\hspace*{2em}\phantomsection\label{quad_iff_3}$\Leftrightarrow$ $f$ 的正惯性指数 $p=n$}
+\LArow[1]{\hspace*{2em}\phantomsection\label{quad_iff_4}$\Leftrightarrow$ 存在可逆矩阵 $\LAma D$，使得 $\LAA=\LAma D\LAT\LAma D$}
+\LArow[1]{\hspace*{2em}\phantomsection\label{quad_iff_5}$\Leftrightarrow$ $\LAA$ 与 $\LAE$ 合同}
+\LArow[1]{\hspace*{2em}\phantomsection\label{quad_iff_6}$\Leftrightarrow$ $\LAA$ 的各阶顺序主子式均大于 $0$．}
+\LAtopic[正定二次型的必要条件]{quad_necessary}{二次型 $f=\LQx\LAT\LAA\LQx$ 正定的必要条件}
+\LAcycle
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_necessary_1} $a_{ii}>0$（$i=1,2,\ldots,n$）．}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_necessary_2} $|\LAA|>0$．}
+\LAtopic{quad_results}{重要结论}
+\LAcycle
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_results_1} 若 $\LAA$ 正定，则 $\LAA^{-1}$、$\LAA^*$、$\LAA^m$（$m$ 为正整数）、$k\LAA$（$k>0$）、$\LSBC\LAT\LAA\LSBC$（$\LSBC$ 可逆）均正定．}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_results_2} 若 $\LAA$、$\LAB$ 正定，则 $\LAA+\LAB$ 正定，$\begin{bmatrix}\LAA&\LAO\\\LAO&\LAB\end{bmatrix}$ 正定．}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_results_3} 若 $\LAA$、$\LAB$ 正定，则 $\LAA\LAB$ 正定的充要条件是 $\LAA\LAB=\LAB\LAA$．}
+\begin{booknote}
+\textbf{证}\quad 必要性．由 $\LAA$、$\LAB$、$\LAA\LAB$ 都正定，知 $\LAA\LAT=\LAA$、$\LAB\LAT=\LAB$、$(\LAA\LAB)\LAT=\LAA\LAB$，又由 $(\LAA\LAB)\LAT=\LAB\LAT\LAA\LAT=\LAB\LAA$，故 $\LAA\LAB=\LAB\LAA$．
+
+充分性．因 $\LAA$、$\LAB$ 都正定，且 $\LAA\LAB=\LAB\LAA$，则 $(\LAA\LAB)\LAT=\LAB\LAT\LAA\LAT=\LAB\LAA=\LAA\LAB$，得 $\LAA\LAB$ 为实对称矩阵．
+
+又由 $\LAA$、$\LAB$ 正定，知存在可逆矩阵 $\LSimP_1,\LSimP_2$ 使得 $\LAA=\LSimP_1\LAT\LSimP_1$、$\LAB=\LSimP_2\LAT\LSimP_2$，于是
+\LAeq[2]{\begin{aligned}
+ \LAA\LAB&=(\LSimP_1\LAT\LSimP_1)(\LSimP_2\LAT\LSimP_2)
+ =\LSimP_2^{-1}(\LSimP_2\LSimP_1\LAT)(\LSimP_1\LSimP_2\LAT)\LSimP_2\\
+ &=\LSimP_2^{-1}(\LSimP_1\LSimP_2\LAT)\LAT(\LSimP_1\LSimP_2\LAT)\LSimP_2
+ =\LSimP_2^{-1}\LSBC\LSimP_2,
+\end{aligned}}
+记 $\LSBC=(\LSimP_1\LSimP_2\LAT)\LAT(\LSimP_1\LSimP_2\LAT)$，$\LSimP_1\LSimP_2\LAT$ 可逆，故 $\LSBC$ 为正定矩阵，其特征值全大于 $0$．$\LAA\LAB$ 与 $\LSBC$ 相似，故 $\LAA\LAB$ 的特征值也全大于 $0$，所以 $\LAA\LAB$ 正定．
+\end{booknote}

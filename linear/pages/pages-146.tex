@@ -1,0 +1,43 @@
+% 原印146，物理162。几何注例为本页原生矢量；例9.8题干承147。
+\LAeq[2]{|\lambda\LAE-\LAA|=
+ \begin{vmatrix}\lambda&0&-1\\0&\lambda-1&0\\-1&0&\lambda\end{vmatrix}
+ =(\lambda-1)^2(\lambda+1)=0,}
+得 $\LAA$ 的特征值为 $\lambda_1=\lambda_2=1,\lambda_3=-1$．
+
+在正交变换下 $f$ 的标准形为 $y_1^2+y_2^2-y_3^2$，则 $f(x_1,x_2,x_3)=-1$ 写成 $-y_1^2-y_2^2+y_3^2=1$，表示\bookcrossref{quad_geometry_two}{双叶双曲面}，故选（B）．
+\end{booksolution}
+\begin{booknote}
+这类题还可用给出图形的命题形式出现，如下面注例．
+
+\noindent\begin{minipage}[c]{.59\linewidth}
+\phantomsection\label{quad_geometry_note_example}\textbf{注例}\quad 设 $\LAA$ 为 $3$ 阶实对称矩阵，如果二次曲面方程
+\LAeq[1]{[x,\,y,\,z]\,\LAA\LAcol{x\\y\\z}=1}
+\end{minipage}\hfill
+\begin{minipage}[c]{.36\linewidth}
+\LAfig{146-001}
+\end{minipage}\par
+在正交变换下的标准方程的图形\bookcrossref{quad_geometry_figure}{如图}所示，则 $\LAA$ 的正特征值的个数为\bookchoiceblank[3em]．
+\bookchoices[mode=four,label=paren]{$0$}{$1$}{$2$}{$3$}
+
+\textbf{解}\quad 应选（B）．
+
+所给图形是\bookcrossref{quad_geometry_two}{双叶双曲面}，其标准方程是
+\LAeq[2]{\frac{(x')^2}{a^2}-\frac{(y')^2}{b^2}-\frac{(z')^2}{c^2}=1.}
+而矩阵 $\LAA$ 的正特征值的个数就是标准方程中正项的个数，即选项（B）是正确的．
+\end{booknote}
+\end{bookexample}
+\LQPart{congruence}{实对称矩阵的合同}
+\LAtopic[同阶实对称矩阵合同的判定]{quad_congruence_1}{同阶实对称矩阵 $\LAA$、$\LAB$ 合同的判定}
+\LAcycle
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_congruence_1_definition}用定义法：$\LAA$、$\LAB$ 合同 $\Leftrightarrow$ 存在可逆矩阵 $\LSBC$，使得 $\LSBC\LAT\LAA\LSBC=\LAB$．}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_congruence_1_signs}用正、负惯性指数：$\LAA$、$\LAB$ 合同 $\Leftrightarrow p_{\LAA}=p_{\LAB},\ q_{\LAA}=q_{\LAB}$（相同的正、负惯性指数）．}
+\begin{booknote}
+事实上，$\LAA$ 与 $\LAB$ 的正、负特征值的个数分别对应相同．
+\end{booknote}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_congruence_1_transitive}用传递性：$\LAA$ 合同于 $\LSBC$，$\LSBC$ 合同于 $\LAB$，则 $\LAA$ 合同于 $\LAB$．}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_congruence_1_similar}用相似：同阶实对称矩阵 $\LAA$、$\LAB$ 相似必合同．}
+\LAtopic[求合同到对角矩阵的可逆矩阵]{quad_congruence_2}{已知 $\LAA$、$\LQL$（$\LQL$ 是对角矩阵），求可逆矩阵 $\LSBC$，使得 $\LSBC\LAT\LAA\LSBC=\LQL$}
+\LAtopic[求合同到非对角矩阵的可逆矩阵]{quad_congruence_3}{已知 $\LAA$、$\LAB$（$\LAB$ 不是对角矩阵），求可逆矩阵 $\LSBC$，使得 $\LSBC\LAT\LAA\LSBC=\LAB$}
+\begin{bookexample}[ex_quad_8]
+设 $\LAA$ 为 $3$ 阶实对称矩阵，互换 $\LAA$ 的 $1,2$ 行得到矩阵 $\LAB$，再互换 $\LAB$ 的 $1,2$ 列得到矩阵 $\LSBC$，则矩阵 $\LAA$ 与矩阵 $\LSBC$\bookchoiceblank[3em]．
+\bookchoices[mode=two,label=paren]{合同但不相似}{相似但不合同}{合同且相似}{不合同也不相似}

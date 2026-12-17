@@ -1,0 +1,24 @@
+% Editable original triangle, folio 548, exercise 75. No new caption number.
+\NewDocumentCommand{\AppendixTriangleCentroid}{}
+ {%
+  \par\smallskip\noindent\makebox[\linewidth][c]{%
+    \makebox[0pt][l]{\raisebox{74bp}[0pt][0pt]{\phantomsection\label{appendix_fig_centroid_triangle}}}%
+    \begin{tikzpicture}[x=13mm,y=13mm,>=Stealth,line cap=round,line join=round]
+      \fill[orange!13] (-1,.63)--(1,.63)--(0,0)--cycle;
+      \begin{scope}
+        \clip (-1,.63)--(1,.63)--(0,0)--cycle;
+        \foreach \xx in {-10,-9,...,10}
+          \foreach \yy in {1,...,7}
+            \fill[orange!55!black,opacity=.36]
+              ({\xx/10+mod(\yy+\xx+20,3)*.008},{.075*\yy+mod(\xx+20,3)*.012}) circle[radius=.12pt];
+      \end{scope}
+      \draw[bookblack,line width=.62bp] (-1,.63)--(1,.63)--(0,0)--cycle;
+      \draw[bookblack,dash pattern=on 3bp off 2.8bp,line width=.58bp]
+        (-.6552,.4128)--(.6552,.4128) (-.52,.3276)--(.52,.3276);
+      \draw[->,bookblack,line width=.62bp] (-1.32,0)--(1.3,0) node[right,inner sep=1.2bp] {$x$};
+      \draw[->,bookblack,line width=.62bp] (0,-.56)--(0,1.21) node[right,inner sep=1.2bp] {$y$};
+      \node[anchor=north east,inner sep=1.6bp] at (0,0) {$O$};
+      \node[anchor=south west,inner sep=1.45bp] at (0,.63) {$k$};
+    \end{tikzpicture}%
+  }\par\smallskip
+ }

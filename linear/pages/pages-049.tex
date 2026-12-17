@@ -1,0 +1,21 @@
+% pages-049. Native long division; the zero remainder constraint gives the inverse.
+\LAfig{049-001}
+\LAproselead[18]{即}{(\LAA-\LAE)\,(\LApolyInv)-2\LAE=\LAO,}
+\LArow[9]{所以$(\LAA-\LAE)\left[\dfrac12\,(\LApolyInv)\right]=\LAE$，故}
+\LAeq[11]{(\LAA-\LAE)^{-1}=\frac12\,(\LApolyInv)\,.}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_mat_rank_inv]
+设$\LAA=\LAhollowmat$，求$\LAA^{-1}$．
+\begin{booksolution}
+\hspace*{7.5em}$\LAA=\LAcol{1\\\vdots\\1}[1,\,\cdots,\,1]-\LAE=\LAalprod-\LAE$，
+\LAeq[10]{\begin{aligned}
+&\ \big(\LAalprod-\LAE\big)\big(k\LAalprod-\LAE\big)\\[7bp]
+&=k\LAalprod\LAalprod-\big(1+k\big)\LAalprod+\LAE\\[7bp]
+&=\big[k\,(n-1)-1\big]\LAalprod+\LAE\,.
+\end{aligned}}
+\LArow[10]{\hspace*{2em}当$k=\dfrac1{n-1}$时，$\displaystyle\LAA\left(\LAalinv\right)=\LAE$，故$\displaystyle\LAA^{-1}=\LAalinv$．}
+\end{booksolution}
+\begin{booknote}
+\setcounter{laSmall}{0}
+\phantomsection\label{mat_invtwo}\bookcrossref{map_mat_invtwo}{\LAparen{mat_invtwo_one}}$\LAA^{-1}=\LAupshift1$与$\LAA=\LAtriangularones$互为逆矩阵．

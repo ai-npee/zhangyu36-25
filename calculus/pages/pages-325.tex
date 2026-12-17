@@ -1,0 +1,58 @@
+% Source physical 342 / printed 325. Completes 13.39; Section 5 continues without an open environment.
+由此得
+\[
+\begin{gathered}
+ \left.\frac{\partial z}{\partial x}\right|_{(0,0)}=f'_2(\mathrm e^0,0+0)=f'_2(1,0)=-2,\\[.5em]
+ \left.\frac{\partial z}{\partial y}\right|_{(0,0)}=f'_1(1,0)+f'_2(1,0)=-1-2=-3.
+\end{gathered}
+\]
+\bookproseparagraph 故
+\[
+ \left.\mathrm d[z(x,y)]\right|_{(0,0)}
+ =\left.\frac{\partial z}{\partial x}\right|_{(0,0)}\mathrm dx
+ +\left.\frac{\partial z}{\partial y}\right|_{(0,0)}\mathrm dy=-2\,\mathrm dx-3\,\mathrm dy.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-40]
+设 $z(x,y)=\sqrt{\dfrac{x^2+y^2}{xy}}$，$xy>0$，则
+$x\dfrac{\partial z}{\partial x}+y\dfrac{\partial z}{\partial y}=$\bookblank[4em]。
+\bookrole{解}应填 $0$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $z(x,y)=\sqrt{\dfrac xy+\dfrac yx}$，从而
+$\dfrac{\partial z}{\partial x}=\dfrac1{2z}\cdot\left(\dfrac1y-\dfrac{y}{x^2}\right)$，
+$\dfrac{\partial z}{\partial y}=\dfrac1{2z}\cdot\left(-\dfrac{x}{y^2}+\dfrac1x\right)$，所以
+\[
+ x\frac{\partial z}{\partial x}+y\frac{\partial z}{\partial y}
+ =\frac1{2z}\cdot\left(\frac xy-\frac yx-\frac xy+\frac yx\right)=0.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\MultiThirteenPartThreeSection{homogeneous}{\texorpdfstring{$k$}{k}次齐次函数与欧拉碎碎念}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于齐次多项式，我们都很熟悉——次数相同的各项所组成的多项式称为齐次多项式。比如
+$2x^2-3xy+6y^2$，就是一个 $2$ 次齐次多项式。但是，齐次多项式仅仅是一种特殊的函数形式，对于一般的函数呢？比如
+\[
+ x\cdot\frac{\sqrt{x^4+y^4}}{x-y}\cdot\ln\frac xy,
+\]
+它还有类似“齐次”的概念么？
+
+\bookproseparagraph 回答这个问题前，请大家跟着我做两件事情。
+
+\bookproseparagraph 第一件：对于 $2x^2-3xy+6y^2$，我们给 $x$ 和 $y$ 各乘以一因子 $t$，得到了
+\[
+ 2t^2x^2-3t^2xy+6t^2y^2=t^2(2x^2-3xy+6y^2),
+\]
+即多项式得到了一个公因子 $t^2$。
+
+\bookproseparagraph 第二件：对于 $x\cdot\dfrac{\sqrt{x^4+y^4}}{x-y}\cdot\ln\dfrac xy$ 呢？
+我们用同样的方法，给 $x$ 和 $y$ 各乘以一因子 $t$，得到了
+\[
+ \frac{tx\cdot\sqrt{t^4x^4+t^4y^4}}{tx-ty}\cdot\ln\frac{tx}{ty}
+ =t^2\left(x\cdot\frac{\sqrt{x^4+y^4}}{x-y}\cdot\ln\frac xy\right).
+\]
+\bookproseparagraph 多么奇妙，函数也得到了一个公因子 $t^2$。它与 $2$ 次齐次多项式有多么惊人的相似形式！
+这种函数就称为 $2$ 次齐次函数。于是，下面我们就可以很顺畅地给出一般化的齐次函数的概念。
+\end{bookcjkbody}

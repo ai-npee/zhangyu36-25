@@ -1,0 +1,56 @@
+% Source page: pages-103 (2025 edition)
+\BookMapSection[泰勒展开法]{\hypertarget{calc-body-1}{}\label{calc-label-1}\hyperlink{calc-map-1}{泰勒展开法}}{}
+\begin{booktext}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 若是 $\mathrm e^x$，$\ln(1+x)$，$\sin x$，$\cos x$，$\dfrac1{1+x}$ 的亲戚，则通过简单的恒等变形，变形到已知的展开式，即可进行泰勒展开，用展开式的唯一性，求得 $f^{(n)}(x_0)$。
+
+\bookproseparagraph 尤其注意：
+\end{bookcjkbody}
+\end{booktext}
+\begin{booknumberedheadings}
+\booknumberedheading[][][\BookDetailBookmark{c04-taylor-transformation-1}{（1）通分的逆运算}]{通分的逆运算（瓦解敌人，各个击破）。}
+\[
+\dfrac1{x(x+1)}=\dfrac1x-\dfrac1{x+1}.
+\]
+\booknumberedheading[][][\BookDetailBookmark{c04-taylor-transformation-2}{（2）对数运算性质}]{对数运算性质。}
+\[
+\ln(2+x)=\ln\left[2\left(1+\dfrac x2\right)\right]=\ln2+\ln\left(1+\dfrac x2\right).
+\]
+\booknumberedheading[][][\BookDetailBookmark{c04-taylor-transformation-3}{（3）三角公式}]{三角公式。}
+\[
+\sin^2x=\dfrac{1-\cos2x}2.
+\]
+\booknumberedheading[][][\BookDetailBookmark{c04-taylor-transformation-4}{（4）广义化：x→狗}]{广义化，$x\to$狗。}
+
+\begin{booknote}
+具体公式见第 6 讲第一部分的“四、1. \bookcrossref{mvt-label-taylor-common}{常用泰勒展开式大观}”。
+\end{booknote}
+
+\booknumberedheading[][][\BookDetailBookmark{c04-taylor-transformation-5}{（5）“偏导数化”}]{“偏导数化”。}
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-4-1]
+设函数 $f(x)$ 可导且满足 $x^2f'(x)=f^2(x)$，$f(1)=\dfrac13$，则 $f^{(n)}(0)=$\bookchoiceblank。
+\bookchoices[mode=two,label=paren]{$(-1)^n n!$}{$(-1)^{n-1}n!$}{$(-2)^n n!$}{$(-2)^{n-1}n!$}
+\bookrole{解}应选（D）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $x^2f'(x)=f^2(x)$ 是一个变量可分离型方程，分离变量得
+\[
+\dfrac{\mathrm d[f(x)]}{f^2(x)}=\dfrac{\mathrm dx}{x^2},
+\]
+两边积分，得
+\[
+-\dfrac1{f(x)}=-\dfrac1x-C,
+\]
+故方程通解为
+\[
+f(x)=\dfrac{x}{Cx+1}.
+\]
+
+\bookproseparagraph 由 $f(1)=\dfrac13$，得 $C=2$，故
+\[
+f(x)=\dfrac{x}{2x+1}
+=\dfrac12-\dfrac12\cdot\dfrac1{2x+1}
+=\dfrac12-\dfrac12\sum_{n=0}^{\infty}(-1)^n2^nx^n.
+\]

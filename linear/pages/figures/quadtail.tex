@@ -1,0 +1,36 @@
+% 例9.12 反对角、例9.13–9.14点积以及投影公式。
+\newcommand\LQTcross[2]{#1&&&&&#2\\&\ddots&&&\LArise&\\&&#1&#2&&\\&&#2&#1&&\\&\LArise&&&\ddots&\\#2&&&&&#1}
+\newcommand\LQTax{\LAal\LAT\LAA\LAal}
+\newcommand\LQTbx{\LAbe\LAT\LAA\LAbe}
+\newcommand\LQTab{\LAal\LAT\LAA\LAbe}
+\newcommand\LQTsum{\sum_{i=1}^n}
+\newcommand\LQTcl[1]{\LAcol{#1_1\\\vdots\\#1_n}}
+\newcommand\LQTpair{\left(\LQTsum\lambda_i a_i b_i\right)^2}
+\newcommand\LQTxy{\LQf+\LQy\LAT\LAA^{-1}\LQy\ge2\LQx\LAT\LQy}
+\newcommand\LQTval[1]{\left(\sqrt{\lambda_i}\,#1_i\right)^2}
+\newcommand\LQTdual{\left(\frac1{\sqrt{\lambda_i}}\,y_i\right)^2}
+\newcommand\LQTD[1]{\begin{bmatrix}#1_1&&\\&\ddots&\\&&#1_n\end{bmatrix}}
+\newcommand\LQTmin{x_1^2+(x_2-x_1)^2+(x_3-x_2)^2+\cdots+(a-x_{n-1})^2}
+\newcommand\LQTEll{\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}}
+\newcommand\LQTHyp{2\rho\dfrac{xy}{ab}}
+\newcommand\LQTX{\LAma X}
+\newcommand\LQTY{\LAma Y}
+\newcommand\LQTZ{\LAma Z}
+\newcommand\LQTV{\LAma V}
+\newcommand\LQTu{\LAma u}
+\newcommand\LQTS{\LAma\Sigma}
+\newcommand\LQTR{\LAm R00R}
+\newcommand\LQTRR{\LAm{R_1}00{R_2}}
+\newcommand\LQTrr[2]{\begin{bmatrix}\dfrac1{#1^2}&0\\[4bp]0&\dfrac1{#2^2}\end{bmatrix}}
+\newcommand\LQTcirc{\LQTX\LAT\LQTX}
+\newcommand\LQTXc{\LAcol{x\\y}}
+\newcommand\LQTYc{\LAcol{y_1\\y_2}}
+\newcommand\LQTZc{\LAcol{Z_1\\Z_2}}
+\newcommand\LQTz{(\LQTZ-\LQTX_0)}
+\newcommand\LQTc{(\LQTX-\LQTX_0)}
+\newcommand\LQTcov{\LAm{\sigma_1^2}{\rho\sigma_1\sigma_2}{\rho\sigma_1\sigma_2}{\sigma_2^2}}
+\newcommand\LQTwhite{\LQL_1^{-\frac12}\LSimP\LAT\LQTc}
+\newcommand\LQTdist{(\LQTX-\LQTu)}
+\newcommand\LQTma{\LQL^{-\frac12}\LQTV\LAT\LQTdist}
+\newcommand\LQTnorm[1]{\left\lVert #1\right\rVert}
+\newcommand\LQTarrow[1]{\xrightarrow{\text{#1}}}

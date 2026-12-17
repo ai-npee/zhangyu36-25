@@ -1,0 +1,12 @@
+% Specific objects from lecture 3. Shared by printed 038–041, not global styling.
+\newcommand\LAPowRank{\LAcol{2&6&-4\\-1&-3&2\\3&9&-6}}
+\newcommand\LAPowRow{[1,3,-2]}
+\newcommand\LAPowCol{\LAcol{2\\-1\\3}}
+\newcommand\LAPowCase[3]{\par\addvspace{7bp}\noindent\hspace*{2em}\LAstep{laMethod}{mat_pow_#1}\LAmark{3}{（\thelaMethod）#2}\bookcrossref{mat_trial_#3}{\textbf{（\thelaMethod）}}\ignorespaces}
+\newcommand\LAPowTri[2]{\LAcol{1&#1&#2\\0&1&#1\\0&0&1}}
+\newcommand\LAPowShift[1]{\LAm\LAO{\LAE_{n-#1}}{\LAE_{#1}}\LAO}
+\newcommand\LAPowPerm{\LAm{\LAZ}{\LAE_{n-1}}{1}{\LAZ}}
+\newcommand\LAPowJ[1]{\LAcol{#1&1&&\\&#1&\ddots&\\&&\ddots&1\\&&&#1}}
+\newcommand\LAPowN{\LAma N}
+\newcommand\LAPowJzero{\LAma J_0}
+\newcommand\LAprojThird{\LAcol{\dfrac23&-\dfrac13&-\dfrac13\\[8bp]-\dfrac13&\dfrac23&-\dfrac13\\[8bp]-\dfrac13&-\dfrac13&\dfrac23}}

@@ -1,0 +1,48 @@
+% Source page: pages-210 (printed); Lecture 9 mind map, methods 6–8.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{213}
+  \tikzset{intpanel/.style={guidepanel,font=\zhangyuSong\fontsize{9.15bp}{13.2bp}\selectfont,inner sep=1.35mm}}
+  \node[guideprimary,text width=54mm] (h6) at (109,0) {\IntCalcToBody{6}{6.三角有理式的积分法}};
+  \bookmapdetailprompt{h6}
+  \node[guideleaf,text width=24mm] (full) at (69,19) {全角换元法};
+  \node[guideleaf,text width=45mm] (half) at (145,19) {半角万能换元（万能公式）};
+  \draw[guideedge] (h6.south)--(109,15) (69,15)--(145,15) (full.north)--(69,15) (half.north)--(145,15);
+  \node[intpanel,text width=30mm] (s6) at (25,35) {当 $R(-\sin x,\cos x)=$\\$-R(\sin x,\cos x)$ 时，\\令 $t=\cos x$};
+  \node[intpanel,text width=32mm] (c6) at (62,35) {当 $R(\sin x,-\cos x)=$\\$-R(\sin x,\cos x)$ 时，\\令 $t=\sin x$};
+  \node[intpanel,text width=36mm] (t6) at (101,35) {当 $R(-\sin x,-\cos x)=$\\$R(\sin x,\cos x)$，即\\$R(\sin x,\cos x)=R(\tan x)$ 时，令 $t=\tan x$};
+  \node[intpanel,text width=35mm] (u6) at (145,34) {若不符合全角换元的情形，令 $\tan\dfrac x2=t$};
+  \draw[guideedge] (full.south)--(69,31) (25,31)--(101,31)
+    (s6.north)--(25,31) (c6.north)--(62,31) (t6.north)--(101,31) (half.south)--(u6.north);
+
+  \node[guideprimary,text width=70mm] (h7) at (86,73) {\IntCalcToBody{7}{7.隐函数 $F(x,y)=0$ 的积分}};
+  \bookmapdetailprompt{h7}
+  \node[intpanel,text width=42mm] (a7) at (31,94) {令 $y=tx$，代入 $F(x,y)=0$，用参数 $t$ 表达 $x$ 和 $y$，再作积分};
+  \node[intpanel,text width=36mm] (b7) at (77,94) {若 $F(x,y)$ 中含有 $x\pm y$，$\dfrac yx$，$x^2\pm y^2$，$xy$，亦可尝试令其为 $t$};
+  \node[intpanel,text width=56mm] (c7) at (131,94) {若 $F(x,y)=0$ 比较复杂，可考虑用公式法 $\dfrac{\mathrm dy}{\mathrm dx}=-\dfrac{F'_x}{F'_y}$，并变形出欲求积分};
+  \draw[guideedge] (h7.south)--(86,89) (31,89)--(131,89)
+    (a7.north)--(31,89) (b7.north)--(77,89) (c7.north)--(131,89);
+
+  \node[guideprimary,text width=64mm] (h8) at (68,130) {\IntCalcToBody{8}{8.求出原函数并计算积分值}};
+  \bookmapdetailprompt{h8}
+  \node[guideleaf,text width=34mm] (newton) at (25,151) {定积分的牛顿—莱布尼茨公式};
+  \node[guideleaf,text width=71mm] (improper) at (111,151) {反常积分收敛时的牛顿—莱布尼茨公式};
+  \draw[guideedge] (h8.south)--(68,146) (25,146)--(111,146)
+    (newton.north)--(25,146) (improper.north)--(111,146);
+  \node[intpanel,text width=34mm] (n8) at (25,170) {%
+    $\displaystyle\int_a^b f(x)\,\mathrm dx=\left.F(x)\right|_a^b$\\[1mm]
+    $\displaystyle=F(b)-F(a)$};
+  \node[intpanel,text width=56mm] (i8) at (74,169) {%
+    {\centering 无穷区间\par}\vspace{.7mm}\noindent
+    $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx=\lim_{x\to+\infty} F(x)-F(a),$\\[1mm]
+    $\displaystyle\int_{-\infty}^b f(x)\,\mathrm dx=F(b)-\lim_{x\to-\infty} F(x),$\\[1mm]
+    $\displaystyle\int_{-\infty}^{+\infty}f(x)\,\mathrm dx=\int_{-\infty}^{x_0} f(x)\,\mathrm dx+\int_{x_0}^{+\infty} f(x)\,\mathrm dx$};
+  \node[intpanel,text width=53mm] (u8) at (132,169) {%
+    {\centering 无界函数\par}\vspace{.7mm}\noindent
+    $\displaystyle\int_a^b f(x)\,\mathrm dx=F(b)-\lim_{x\to a^+}F(x),$\\[1mm]
+    $\displaystyle\int_a^b f(x)\,\mathrm dx=\lim_{x\to b^-}F(x)-F(a),$\\[1mm]
+    $\displaystyle\int_a^b f(x)\,\mathrm dx=\int_a^c f(x)\,\mathrm dx+\int_c^b f(x)\,\mathrm dx$};
+  \draw[guideedge] (newton.south)--(n8.north)
+    (improper.south)--(111,165) (74,165)--(132,165)
+    (i8.north)--(74,165) (u8.north)--(132,165);
+\end{bookguidedmap}
+\end{booktext}

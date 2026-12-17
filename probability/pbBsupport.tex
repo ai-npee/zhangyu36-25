@@ -1,0 +1,36 @@
+% Shared high-math class owns note, example, answer, choice, heading, blank and reference roles.
+% Thin chapter-B adapters only.  Requires probbody.sty and the shared classes.
+\RequirePackage{book-map-cases}
+\makeatletter
+% Continue to use the publisher-class's example hook, below chapter-B's numbered heading.
+\newcommand\pbBOutline{\let\pbBPreOutline\BookOutlineExample
+  \renewcommand\BookOutlineExample{\ifnum\value{pblecture}=2\relax
+    \pbmark{4}{例\space\thebookexample}\else\pbBPreOutline\fi}}
+\newcommand\pbBDense{\ifpbfolioalign\pbsize{8.87}{15.55}\lineskiplimit=.85bp\lineskip=2bp\relax\fi}
+\@ifundefined{c@pbbranch}{\newcounter{pbbranch}[pbminor]}{}
+\newcounter{pbBtype}
+\newcounter{pbBroman}
+\newcounter{pbBplot}
+\renewcommand\thepbBplot{\alph{pbBplot}}
+\newcommand\pbBType{\par\stepcounter{pbBtype}\noindent（\arabic{pbBtype}）}
+\newcommand\pbBLetter[2]{\par\stepcounter{pbalpha}\setcounter{pbBroman}{0}\indent
+ \phantomsection\label{#1}\pbmark{4}{\thepbalpha. #2}\thepbalpha.\,}
+\newcommand\pbBRoman[1]{\par\stepcounter{pbBroman}\indent\phantomsection\label{#1}%
+ \pbmark{5}{（\roman{pbBroman}）}（\roman{pbBroman}）}
+\newcommand\pbBHeading[2]{\booknumberedheading[][][\label{#1}\pbmark{3}{（\arabic{booknumberedheading}）\texorpdfstring{#2}{#2}}]{#2}}
+\newcommand\pbBTopic[2]{\pbtopic{#1}{#2}\setcounter{booknumberedheading}{0}}
+\renewcommand\theHbooknumberedheading{pbB.\arabic{pbsection}.\arabic{pbtopic}.\arabic{booknumberedheading}}
+\newcommand\pbBRef[3]{\bookcrossref{#3}{\ref*{#1}、\ref*{#2}.（\ref*{#3}）}}
+\newcommand\pbBDetail[1]{\phantomsection\label{#1}\pbLetter\pbmark{4}{\thepbalpha.}}
+\newcommand\pbBPlot[1]{\refstepcounter{pbBplot}\label{#1}(\thepbBplot)}
+\newcommand\pbBCard[5]{\node[pbsmall,pbframe,minimum width=#3*.1316mm,minimum height=#4*.1298mm,
+ font=\pbsize{8.8}{15.5},inner xsep=2.55bp,inner ysep=2.7bp]at(#1,#2){#5};}
+\newcommand\pbBBranch[6]{\stepcounter{pbbranch}%
+ \pbBCard{#1}{#2}{#3}{62}{\phantomsection\label{#4}%
+ \bookcrossref{#5}{\arabic{pbmajor}.\arabic{pbminor}.\arabic{pbbranch}\enspace #6}}}
+\newcommand\pbBLabel[6]{\pbBCard{#1}{#2}{#3}{#4}{\bookcrossref{#5}{\shortstack[c]{#6}}}}
+\newcommand\pbBCase[1]{\BookMapDrawCases{.95}{@{}l@{\enspace}l@{}}{#1}}
+\newcommand\pbBSystem[1]{\BookMapDrawCases{.93}{@{}l@{}}{#1}}
+\newcommand\pbBMean[1]{\frac1T\int_x^{x+T}#1(t)\,\mathrm dt}
+\newcommand\pbBCov{\operatorname{Cov}}
+\makeatother

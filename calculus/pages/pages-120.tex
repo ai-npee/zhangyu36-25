@@ -1,0 +1,52 @@
+% Source page: pages-120 (printed); example 5.8 continues from 119.
+\begin{gather*}
+3x^2+3y^2y'-3+3y'=0,\tag*{\booknavigationanchor{sem-c05-p120-formula-one}\bookcircled{1}}\\
+6x+6y(y')^2+3y^2y''+3y''=0.\tag*{\booknavigationanchor{sem-c05-p120-formula-two}\bookcircled{2}}
+\end{gather*}
+\par 在\booknavigationlink{sem-c05-p120-formula-one}{\bookcircled{1}}式中，令 $y'=0$，得 $x=-1$ 或 $x=1$。
+
+当 $x$ 分别取 $-1$ 和 $1$ 时，由
+\[
+x^3+y^3-3x+3y-2=0
+\]
+得
+\[
+y(-1)=0,\ y(1)=1.
+\]
+\par 将 $x=-1$，$y(-1)=0$ 及 $y'(-1)=0$ 代入\booknavigationlink{sem-c05-p120-formula-two}{\bookcircled{2}}式得
+\[
+y''(-1)=2.
+\]
+\par 因为
+\[
+y'(-1)=0,\ y''(-1)>0,
+\]
+所以 $y(-1)=0$ 是 $y(x)$ 的极小值。
+
+将 $x=1$，$y(1)=1$ 及 $y'(1)=0$ 代入\booknavigationlink{sem-c05-p120-formula-two}{\bookcircled{2}}式得
+\[
+y''(1)=-1.
+\]
+\par 因为
+\[
+y'(1)=0,\ y''(1)<0,
+\]
+所以 $y(1)=1$ 是 $y(x)$ 的极大值。
+\end{bookexample}
+
+\begin{bookexample}[example-5-9]
+设函数 $f(x)$ 在 $x=x_0$ 处有二阶导数，则\bookchoiceblank。
+\bookchoices[mode=vertical,label=paren]
+{当 $f(x)$ 在 $x_0$ 的某邻域内单调增加时，$f'(x_0)>0$}
+{当 $f'(x_0)>0$ 时，$f(x)$ 在 $x_0$ 的某邻域内单调增加}
+{当曲线 $f(x)$ 在 $x_0$ 的某邻域内是凹的时，$f''(x_0)>0$}
+{当 $f''(x_0)>0$ 时，曲线 $f(x)$ 在 $x_0$ 的某邻域内是凹的}
+
+\bookrole{解}应选（B）。
+
+对于选项（A），若曲线上的点相依相偎充分近，变化率用 $f'(x)$ 可能测不到，即可能 $f'(x_0)=0$。如 $f(x)=x^3$，$x_0=0$，则 $f(x)$ 在 $x=0$ 的某邻域内单调增加，但 $f'(0)=0$，排除（A）；
+
+对于选项（B），由于 $f(x)$ 在 $x=x_0$ 处有二阶导数，故 $f(x)$ 在 $x=x_0$ 处一阶导数连续，即 $\displaystyle\lim_{x\to x_0} f'(x)=f'(x_0)>0$。由局部保号性，存在 $\delta>0$，当 $x\in U(x_0,\delta)$ 时，有 $f'(x)>0$，于是，$f(x)$ 在 $x_0$ 的某邻域内单调增加，选择（B）；
+
+对于选项（C），道理同（A），点相依相偎充分近，凹凸性用 $f''(x)$ 可能测不到。如 $f(x)=x^4$，$x_0=0$，则曲%
+% Same sentence continues on printed page 121.

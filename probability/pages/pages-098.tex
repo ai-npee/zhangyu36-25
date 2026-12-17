@@ -1,0 +1,42 @@
+% source-page: pages-098
+\pbturn
+\begin{probmap}{95}{114}{1225}
+\pbRail{147}{114}{1351}
+\draw[pbwire](685,195)--(685,230) (357,269)--(357,230)--(1002,230)--(1002,272) (533,230)--(533,269)
+ (763,230)--(763,270) (355,326)--(355,365) (531,326)--(531,544) (763,326)--(763,365) (1001,327)--(1001,545)
+ (675,888)--(675,923);
+\pbMenu{679}{154}{349}{pbHSampling}{判别统计量的分布}{\pbTip{989}{853}{153}}
+\setcounter{pbminor}{0}
+\pbLeaf{341}{297}{177}{58}{pbHNormal}{正态分布}
+\pbLeaf{531}{297}{176}{58}{pbHChi}{$\chi^2$分布}
+\pbLeaf{763}{298}{175}{58}{pbHtDist}{$t$分布}
+\pbLeaf{1001}{300}{158}{58}{pbHFDist}{$F$分布}
+\pbGbranch{353}{420}{306}{112}{pbHNormalAlpha}{\shortstack[c]{$X\sim N(0,1)$，\\[6bp]$\pbHalpha$}}
+\pbGbranch{764}{443}{430}{156}{pbHtDist}{\shortstack[l]{$X\sim N(0,1)$，$Y\sim\chi^2(n)$，$X$，$Y$独立，\\[5bp]则$t=\dfrac X{\sqrt{Y/n}}\sim t(n)$，$t_{1-\alpha}(n)=-t_\alpha(n)$}}
+\pbGbranch{440}{614}{469}{144}{pbHChi}{\shortstack[l]{$X_1,X_2,\cdots,X_n$独立同分布于$N(0,1)$，则\\[4bp]$\displaystyle X=\pbGsum X_i^2\sim\chi^2(n)$，$EX=n,DX=2n$}}
+\pbGbranch{977}{661}{494}{235}{pbHFDist}{\shortstack[l]{$X\sim\chi^2(n_1)$，$Y\sim\chi^2(n_2)$，$X$，$Y$独立，则\\[5bp]
+ $F=\dfrac{X/n_1}{Y/n_2}\sim F(n_1,n_2)$，\quad $\dfrac1F\sim F(n_2,n_1)$，\\[6bp]
+ $F_{1-\alpha}(n_1,n_2)=\dfrac1{F_\alpha(n_2,n_1)}$}}
+\pbMenu{683}{849}{685}{pbHUse}{用正态总体下的常用结论判别分布、计算概率}{\pbTip{1160}{1026}{837}}
+\setcounter{pbmapring}{0}
+\node[pbsmall,pbframe,densely dashed,align=left,minimum width=82mm,minimum height=53.8mm,font=\pbsize{8.95}{13}]at(672,1129)
+ {\pbHUVo{pbHUseA}{\pbHX\sim N\left(\mu,\frac{\sigma^2}n\right)\ ,\ \text{即}\ \frac{\pbHX-\mu}{\dfrac{\sigma}{\sqrt n}}=\frac{\sqrt n(\pbHX-\mu)}\sigma\sim N(0,1)}\\[7bp]
+ \pbHUVo{pbHUseB}{\frac1{\sigma^2}\pbGsum(X_i-\mu)^2\sim\chi^2(n)}\\[7bp]
+ \pbHUVo{pbHUseC}{\frac{(n-1)S^2}{\sigma^2}=\pbGsum\left(\frac{X_i-\pbHX}{\sigma}\right)^2\sim\chi^2(n-1)}\\[7bp]
+ \pbHUVo{pbHUseD}{\frac{n(\pbHX-\mu)^2}{S^2}\sim F(1,n-1)}};
+\setcounter{pbDCue}{0}
+\node[inner sep=0pt,anchor=west,probtxt]at(522,1410){\pbDCue 总结为：\quad$X_i\overset{iid}{\sim}X\sim F(x)$};
+\draw[probink](788,1410)--(800,1373)node[right=.5mm,probtxt]{$p_i$}
+ (788,1410)--(800,1440)node[right=.5mm,probtxt]{$f(x)$};
+\node[inner sep=0pt,anchor=west,probtxt]at(522,1470){\pbDCue 总结为：统计量是随机变量的函数（不含未知参数）};
+\end{probmap}
+\pbgap{44}
+\pbsec{pbHStats}{统计量}
+\pbgap{9}
+\begin{booktext}
+\pbBDense
+\setcounter{pbDCue}{0}
+\pbHBrace{研究对象的某数量指标的全体称为总体$X$，$n$个相互独立且与总体$X$具有相同概率分布的随机变量$X_1,X_2,\cdots,X_n$所组成的整体$(X_1,X_2,\cdots,X_n)$称为来自总体$X$的容量为$n$的一个\pbterm{简单随机样本}，简称\pbterm{样本}．一次抽样结果的$n$个具体数值$(x_1,x_2,\cdots,x_n)$称为样本$X_1,X_2,\cdots,X_n$的一个\pbterm{观测值}（或\pbterm{样本值}）．}
+\pbgap{6}
+\pbHBrace{当$X_1,X_2,\cdots,X_n$为来自总体$X$的一个样本时，$g(x_1,x_2,\cdots,x_n)$为$n$元函数，如果$g$中不含任何未知参数，则称$g(X_1,X_2,\cdots,X_n)$为样本$X_1,X_2,\cdots,X_n$的一个\pbterm{统计量}．统计量就是由统计数据计算得来的量．}
+\end{booktext}

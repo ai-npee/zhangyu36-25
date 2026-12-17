@@ -1,0 +1,53 @@
+% Source page: pages-157. Examples 6.31–6.33.
+由于
+\[
+\begin{aligned}
+f'(0)&=f'(a)+f''(\xi)(0-a)=-af''(\xi), &&\xi\in(0,a),\\
+f'(1)&=f'(a)+f''(\eta)(1-a)=(1-a)f''(\eta),&&\eta\in(a,1),
+\end{aligned}
+\]
+且 $|f''(x)|\le1$，因此
+\[
+|f'(0)|+|f'(1)|=a|f''(\xi)|+(1-a)|f''(\eta)|\le1.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-6-32]
+设函数 $f(x)$ 在 $[0,+\infty)$ 内具有三阶导数。若 $\displaystyle\lim_{x\to+\infty}f(x)$ 存在，$\displaystyle\lim_{x\to+\infty}f'''(x)=0$，证明：
+\[
+\lim_{x\to+\infty}f'(x)=0,\qquad \lim_{x\to+\infty}f''(x)=0.
+\]
+\bookrole{证}当 $x>1$ 时，将 \SixSymmetricArgumentCue 都在 $x$ 处展开，得
+\[
+\begin{aligned}
+f(x+1)&=f(x)+f'(x)+\frac12 f''(x)+\frac16 f'''(\xi), &&\xi\in(x,x+1),\\
+f(x-1)&=f(x)-f'(x)+\frac12 f''(x)-\frac16 f'''(\eta), &&\eta\in(x-1,x),
+\end{aligned}
+\]
+因为 $\displaystyle\lim_{x\to+\infty}f(x)$ 存在，$\displaystyle\lim_{x\to+\infty}f'''(x)=0$，所以：
+\[
+\begin{aligned}
+&\text{两式相减，并令 } x\to+\infty \text{ 得} &&\lim_{x\to+\infty} f'(x)=0;\\
+&\text{两式相加，并令 } x\to+\infty \text{ 得} &&\lim_{x\to+\infty} f''(x)=0.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-6-33]
+设函数 $f(x)$ 具有二阶连续导数，$f(\xi)=0$，$f'(\xi)\ne0$。若 \SixWavePrinted[$\displaystyle\lim_{n\to\infty}x_n=\xi$]{$\{x_n\}$ 以 $\xi$ 为极限}，以 $x_0$ 为首项且满足
+\[
+\SixRecurrenceCue
+\]
+证明：$\displaystyle\left\{\frac{x_n-x_{n-1}}{(x_{n-1}-x_{n-2})^2}\right\}$ 收敛于 $-\dfrac{f''(\xi)}{2f'(\xi)}$。
+
+\bookrole{证}由泰勒公式，
+\[
+\begin{aligned}
+x_n-x_{n-1}&=-\frac{f(x_{n-1})}{f'(x_{n-1})}\\
+&\SixNewtonExpansionCue
+\end{aligned}
+\]
+且由 $x_{n-1}=x_{n-2}-\dfrac{f(x_{n-2})}{f'(x_{n-2})}$ 可知 $f(x_{n-2})+f'(x_{n-2})(x_{n-1}-x_{n-2})=0$，所以
+\[
+x_n-x_{n-1}=-\frac{f''(\xi_{n-2})(x_{n-1}-x_{n-2})^2}{2f'(x_{n-1})},
+\]

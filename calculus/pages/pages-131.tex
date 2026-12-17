@@ -1,0 +1,40 @@
+% Source page: pages-131. Cauchy guide: original single solid card plus rail.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{163}
+  \node[guideleaf,minimum width=42mm] (cauchy) at (94,0)
+    {\booknavigationanchor{mvt-map-cauchy}\hyperref[mvt-body-cauchy]{3.3 用柯西中值定理}};
+  \node[guidepanel,text width=145mm,font=\zhangyuSong\fontsize{9.4bp}{13.6bp}\selectfont] (detail) at (94,15){%
+欲证等式可变形为 $\displaystyle\frac{f(b)-f(a)}{g(b)-g(a)}$ 或 $\displaystyle\frac{f'(\xi)}{g'(\xi)}$，考虑柯西中值定理。
+\begin{bookquestions}
+\item 在 $f$ 或 $g$ 中，有一个函数常为具体函数，故要用好
+\[
+f(\xi)=\left.\left[\int_a^x f(t)\,\mathrm dt\right]'\right|_{x=\xi},
+\]
+写出 $\displaystyle\int_a^x f(t)\,\mathrm dt$。
+\item 在 $f$ 或 $g$ 中，有一个函数值常为 $0$ 或 $1$，故要用好
+\[
+f(a)=0,\qquad \int_a^a f(x)\,\mathrm dx=0,\qquad e^0=1,
+\]
+凑成
+\[
+f(b)=f(b)-f(a),\qquad
+\int_a^b f(x)\,\mathrm dx=\int_a^b f(x)\,\mathrm dx-\int_a^a f(x)\,\mathrm dx,\qquad e-1=e^1-e^0.
+\]
+\item 若再增加难度，令 $f(a)=0$（或通过 $\displaystyle\lim_{x\to a}\frac{f(x)}{x-a}=1$ 及 $f(x)$ 在 $x=a$ 处连续得到 $f(a)=0$）。
+\[
+f(\xi)=f(\xi)-f(a)\booklongequal{\text{拉格朗日中值定理}}f'(\eta)(\xi-a),
+\]
+其中 $\eta\in(a,\xi)$，代入
+\[
+\frac{b^2-a^2}{\int_a^b f(x)\,\mathrm dx}=\frac{2\xi}{f(\xi)},
+\]
+则
+\[
+f'(\eta)(b^2-a^2)=\frac{2\xi}{\xi-a}\int_a^b f(x)\,\mathrm dx.
+\]
+这种考题曾在考研中出现过，不过稍有些过于“堆积”知识，反而失了精彩，不如点到为止。
+\end{bookquestions}
+  };
+  \draw[guideedge] (cauchy.south)--(detail.north);
+\end{bookguidedmap}
+\end{booktext}

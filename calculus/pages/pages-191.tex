@@ -1,0 +1,81 @@
+% Source page: pages-191; scan physical page 208.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{59}
+  \node[guideleaf,minimum width=30mm] (other-detail) at (82,4) {4. \EightPartitionName};
+  \node[guidedetail,guidefilled,inner xsep=.68mm,text width=16mm,anchor=north west] (polar) at (6.95,23)
+    {\EightMapLink{polar}{极坐标系\\分割型}};
+  \node[guidedetail,guidefilled,inner xsep=.68mm,text width=17.2mm,anchor=north west] (midpoint) at ([xshift=4bp]polar.north east)
+    {\EightMapLink{midpoint}{取中点：\\[1mm]$\displaystyle\EightMidpoint$}};
+  \node[guidedetail,guidefilled,inner xsep=.68mm,text width=24.1mm,anchor=north west] (convex) at ([xshift=4bp]midpoint.north east)
+    {\EightMapLink{convex}{取凸组合：\\[1mm]$\displaystyle\EightConvex$，\\[1.5mm]$\lambda_1+\lambda_2=1$，\\[1mm]$\lambda_1,\lambda_2\ge0$}};
+  \node[guidedetail,guidefilled,inner xsep=.68mm,text width=21mm,anchor=north west] (geometric) at ([xshift=4bp]convex.north east)
+    {\EightMapLink{geometric}{取几何均值：\\[1mm]$\displaystyle\EightGeometric$}};
+  \node[guidedetail,guidefilled,inner xsep=.68mm,text width=29.7mm,anchor=north west] (quadratic) at ([xshift=4bp]geometric.north east)
+    {\EightMapLink{quadratic}{取均方根：\\[1mm]$\displaystyle\EightQuadratic$}};
+  \node[guidedetail,guidefilled,inner xsep=.68mm,text width=22mm,anchor=north west] (harmonic) at ([xshift=4bp]quadratic.north east)
+    {\EightMapLink{harmonic}{取调和均值：\\[1mm]$\displaystyle\EightHarmonic$}};
+  % Print shows six separate sibling cards. Anchor the shared line to the
+  % actual outer ports, not the old fixed centers of unequal-width nodes.
+  \coordinate (partitionbus) at ($(other-detail.south)!.445!(polar.north)$);
+  \draw[guideedge] (other-detail.south)--(other-detail.south |- partitionbus)
+    (polar.north |- partitionbus)--(harmonic.north |- partitionbus);
+  \foreach \concept in {polar,midpoint,convex,geometric,quadratic,harmonic}
+    \draw[guideedge] (\concept.north)--(\concept.north |- partitionbus);
+\end{bookguidedmap}
+\end{booktext}
+
+\BookMapSection[基本型（能凑成 i/n）][riemann-map-basic][\hypertarget{riemann-body-basic}{}]{\EightNameBasic}{}
+若数列通项中出现 $\dfrac{i}{n}$ 或下面三种形式：
+
+% The two blue examples are printed callouts, not reader additions.
+\par\noindent
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\small]
+  \node[anchor=north west,inner sep=0] (caseone) at (6,0) {\bookcircled{1}$n+i(an+bi,\ ab\ne0)$；};
+  \node[anchor=north west,inner sep=0] (casetwo) at (6,8) {\bookcircled{2}$n^2+i^2$；};
+  \node[anchor=north west,inner sep=0] at (6,16) {\bookcircled{3}$n^2+ni$。};
+  \node[anchor=north west,inner sep=0,text=bookblue,font=\zhangyuHand\fontsize{9bp}{12bp}\selectfont] (annotone) at (68,-7) {%
+    \(\begin{aligned}
+       &\text{如 }\lim_{n\to\infty}\left(\frac1{2n+3}+\frac1{2n+6}+\cdots+\frac1{2n+3n}\right)\\
+       &=\lim_{n\to\infty}\sum_{i=1}^n\frac1{2n+3i}
+         =\lim_{n\to\infty}\sum_{i=1}^n\frac1{2+3\frac in}\cdot\frac1n\\
+       &=\int_0^1\frac1{2+3x}\,\mathrm dx=\frac13(\ln5-\ln2).
+    \end{aligned}\)};
+  \node[anchor=north west,inner sep=0,text=bookblue,font=\zhangyuHand\fontsize{9bp}{12bp}\selectfont] (annottwo) at (55,28) {%
+    \(\begin{aligned}
+       &\text{如 }\lim_{n\to\infty}\sum_{i=1}^n\frac n{n^2+i^2}
+         =\lim_{n\to\infty}\sum_{i=1}^n\frac1{1+\left(\frac in\right)^2}\cdot\frac1n\\
+       &=\int_0^1\frac1{1+x^2}\,\mathrm dx
+         =\left.\arctan x\right|_0^1=\frac\pi4.
+    \end{aligned}\)};
+  \draw[bookblue,line width=.37bp,-{Stealth[length=1.9mm]}]
+    (caseone.east) to[out=0,in=210] ([yshift=5mm]annotone.south west);
+  \draw[bookblue,line width=.37bp,-{Stealth[length=1.9mm]}]
+    (casetwo.east) to[out=-20,in=178] ([yshift=-4mm]annottwo.north west);
+\end{tikzpicture}\par
+
+则能凑成 $\dfrac{i}{n}$，比如
+\begin{bookcircleditems}
+\item $n+i=n\left(1+\dfrac in\right)$；
+\item $n^2+i^2=n^2\left[1+\left(\dfrac in\right)^2\right]$；
+\item $n^2+ni=n^2\left(1+\dfrac in\right)$。
+\end{bookcircleditems}
+于是可直接用定积定义
+\[
+\lim_{n\to\infty}\sum_{i=1}^n f\left(0+\frac{1-0}{n}i\right)\frac{1-0}{n}
+=\int_0^1f(x)\,\mathrm dx
+\]
+或
+\[
+\lim_{n\to\infty}\sum_{i=0}^{n-1}f\left(0+\frac{1-0}{n}i\right)\frac{1-0}{n}
+=\int_0^1f(x)\,\mathrm dx.
+\]
+\bookneedspace{20mm}
+\begin{bookexample}[example-8-1]
+求极限 $\displaystyle\lim_{n\to\infty}\frac1n\sqrt[n]{n(n+1)(n+2)\cdots[n+(n-1)]}$。
+\bookrole{解}
+\[
+\begin{aligned}
+\lim_{n\to\infty}\frac1n\sqrt[n]{n(n+1)(n+2)\cdots[n+(n-1)]}
+ &=\lim_{n\to\infty}\sqrt[n]{\left(1+\frac1n\right)\left(1+\frac2n\right)\cdots\left(1+\frac{n-1}{n}\right)}
+\end{aligned}
+\]

@@ -1,0 +1,25 @@
+% 印132，物理148；例8.11的(2)续，例8.12证明接下页。
+\Needspace{51mm}
+令$\left\{\begin{aligned}x_1+x_2&=y_1,\\x_2&=y_2,\end{aligned}\right.$则有$\left\{\begin{aligned}x_1&=y_1-y_2,\\x_2&=y_2,\end{aligned}\right.$即$\LAcol{x_1\\x_2}=\LAm1{-1}01\LAcol{y_1\\y_2}\booklongequal{\text{记为}}\LSimQ\LAcol{y_1\\y_2}$，故有
+\LAeq[7]{\LSimQ\LAT\LAA\LSimQ=\LAm10{-1}1\LAm1112\LAm1{-1}01=\LAm1001.}
+\par\addvspace{6bp}又$(\LSimQ\LAT\LAB\LSimQ)\LAT=\LSimQ\LAT\LAB\LAT\LSimQ=\LSimQ\LAT\LAB\LSimQ$，故$\LSimQ\LAT\LAB\LSimQ\booklongequal{\text{记为}}\LAma T$为对称矩阵，且
+\LAeq[7]{\LAma T=\LSimQ\LAT\LAB\LSimQ=\LAm10{-1}1\LAm1{-1}{-1}1\LAm1{-1}01=\LAm1{-2}{-2}4,}
+\LArow[7]{由$|\lambda\LAE-\LAma T|=\LAd{\lambda-1}22{\lambda-4}=\lambda^2-5\lambda=0$可得，矩阵$\LAma T$的特征值为$\lambda_1=0$，$\lambda_2=5$．}
+\newcommand\LSF[1]{\dfrac{#1}{\sqrt5}}
+\newcommand\LSFR{\begin{bmatrix}\LSF2&\LSF1\\[5bp]\LSF1&-\LSF2\end{bmatrix}}
+\par\addvspace{8bp}矩阵$\LAma T$的属于特征值$\lambda_1=0$的单位特征向量为$\LAcol{\LSF2\\[5bp]\LSF1}$；
+
+\medskip 矩阵$\LAma T$的属于特征值$\lambda_2=5$的单位特征向量为$\LAcol{\LSF1\\[5bp]-\LSF2}$．
+
+\medskip 令$\LAma R=\LSFR$，则$\LAma R$为正交矩阵，且$\LAma R\LAT\LAma T\LAma R=\LAm0005$．
+
+\medskip 又$\LAma R\LAT\LSimQ\LAT\LAA\LSimQ\LAma R=\LAm1001$，故令$\LSimP=\LSimQ\LAma R$，使得$\LSimP\LAT\LAA\LSimP$与$\LSimP\LAT\LAB\LSimP$均为对角矩阵，即
+\LAeq[7]{\LSimP=\LAm1{-1}01\LSFR=\begin{bmatrix}\LSF1&\LSF3\\[5bp]\LSF1&-\LSF2\end{bmatrix}.}
+\end{booktext}
+\end{bookexample}
+\begin{bookexample}[ex_sim_12]
+设$\LAA$正定，$\LAB\LAT=\LAB$，证明：存在可逆矩阵$\LSimP$，使得$\LSimP\LAT\LAA\LSimP=\LAE$，$\LSimP\LAT\LAB\LSimP=\LSimD$，其中$\lambda_i$为$\LAA^{-1}\LAB$的特征值．
+\begin{bookproof}
+由$\LAA$正定，故存在可逆矩阵$\LSimQ$，使$\LSimQ\LAT\LAA\LSimQ=\LAE$．
+
+又$(\LSimQ\LAT\LAB\LSimQ)\LAT=\LSimQ\LAT\LAB\LSimQ$，即$\LSimQ\LAT\LAB\LSimQ$为对称矩阵，则存在正交矩阵$\LAma R$，使

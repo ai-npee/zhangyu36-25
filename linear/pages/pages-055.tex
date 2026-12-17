@@ -1,0 +1,33 @@
+% pages-055; solution to the actual question begun on 054.
+\begin{booksolution}
+\LAparenref{matrix_find_adjoint_calc}由$\LAA^*$定义知，$A_{11}=1$，$A_{ij}$（$i,j\ne1$）均为0，故$\LAfiftyAdjA^*=\LAfiftyAdjB$．
+\LAfiftyIndented{\LAparenref{matrix_find_adjoint_unknown}$\LAm\LAA{\LAE_3}{\LAE_3}\LAO=
+\LAfiftySplit{3}{3}{1&1&1&1&0&0\\1&1&1&0&1&0\\1&1&1&0&0&1\\1&0&0&0&0&0\\0&1&0&0&0&0\\0&0&1&0&0&0}
+\to\LAfiftySplit{3}{3}{1&0&0&1&0&0\\0&0&0&-1&1&0\\0&0&0&-1&0&1\\1&-1&-1&0&0&0\\0&1&0&0&0&0\\0&0&1&0&0&0}$，}
+\LArow[4]{故令$\LAP=\LAfiftyAdjP$，则$\LAP\LAA\LAP\LAT=\LAfiftyAdjB$，有$\LAA=\LAP^{-1}\LAfiftyAdjB(\LAP\LAT)^{-1}$．}
+\LAfiftyIndented{又$r(\LAB)=2$，则存在可逆矩阵$\LAfiftyQ,\LAma R$，有}
+\LAeq[4]{\LAB=\LAfiftyQ\LAfiftyAdjA\LAma R,}
+\LArow[3]{故$\LAB^*=(\LAma R)^*\LAfiftyAdjA^*(\LAfiftyQ)^*=|\LAma R|\LAma R^{-1}\LAfiftyAdjB|\LAfiftyQ|\LAfiftyQ^{-1}$．}
+\LAfiftyIndented{取$\LAma R=\LAP$，$\LAfiftyQ=\LAP\LAT$，则$|\LAma R|\LAma R^{-1}=|\LAP|\LAP^{-1}=\LAP^{-1}$，$|\LAfiftyQ|\LAfiftyQ^{-1}=|\LAP\LAT|(\LAP\LAT)^{-1}=(\LAP\LAT)^{-1}$，即$\LAB^*=\LAA$．}
+\LAfiftyIndented{于是$\LAB=\LAfiftyQ\LAfiftyAdjA\LAma R=\LAP\LAT\LAfiftyAdjA\LAP=\LAcol{2+a&-1&-(1+a)\\-(1+a)&1&a\\-1&0&1}$．}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_mat_swap_adjoint]
+设$\LAA$是3阶可逆矩阵，交换$\LAA$的第1列和第2列得到$\LAB$，$\LAA^*,\LAB^*$分别是$\LAA,\LAB$的伴随矩阵，则$\LAB^*$可由（\hspace{2em}）．
+\bookchoices[mode=two,label=cnparen]
+{$\LAA^*$的第1列与第2列互换得到}
+{$\LAA^*$的第1行与第2行互换得到}
+{$-\LAA^*$的第1列与第2列互换得到}
+{$-\LAA^*$的第1行与第2行互换得到}
+\begin{booksolution}
+应选（D）．
+\LAfiftyIndented{交换$\LAA$的第1列和第2列得到$\LAB$，即}
+\LAeq[4]{\LAB=\LAA\LAE_{12},}
+\LArow[3]{则\hfill$\LAB^*=(\LAA\LAE_{12})^*=\LAE_{12}^*\LAA^*=
+ \bookprintedmathcue[annotation-layout=overlay,direction=above-right,mark=none,gap=2mm]{-\LAE_{12}\LAA^*}{由第3讲的“\bookcrossref{mat_elementary_two}{三、3.（2）}”可知．}
+ =\LAE_{12}(-\LAA^*),$\hfill\null}
+\LArow[4]{故$\LAB^*$可由$-\LAA^*$的第1行与第2行互换得到，应选（D）．}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_mat_factor_power]
+已知矩阵$\LAA=\LAfiftyFactorA$，$\LAB=\LAfiftyFactorB$，$\LAA=\LAB\LAma C$．

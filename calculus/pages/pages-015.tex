@@ -1,0 +1,61 @@
+% Source page: pages-015
+\[
+\begin{aligned}
+f(x)&=a^{n+1}f(a^{n+1}x)+a^n(a^nx)^2+a^{n-1}(a^{n-1}x)^2+\cdots+a(ax)^2+x^2\\
+&=a^{n+1}f(a^{n+1}x)+\sum_{i=0}^{n}a^{3i}x^2.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $n\to\infty$ 时，有 $f(x)=0\cdot f(0)+\frac1{1-a^3}\cdot x^2=\frac{x^2}{1-a^3}$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+一些常见函数往往用函数方程形式给出，如：
+
+\bookcircled{1} $f(x)=ax$ 满足 $f(x+y)=f(x)+f(y)$，$f(1)=a$。
+
+\bookcircled{2} $f(x)=x^a$ 满足 $f(xy)=f(x)f(y)$，$f'(1)=a$。
+
+\bookcircled{3} $f(x)=a^x$ 满足 $f(x+y)=f(x)f(y)$，$f(1)=a>0$，且不为 1。
+
+\bookcircled{4} $f(x)=\ln x$ 满足 $f(xy)=f(x)+f(y)$，$f(e)=1$。
+
+\bookcircled{5} $f(x)=\cos x$ 满足 $f(x-y)=f(x)f(y)+g(x)g(y)$，$f(0)=1$，$\displaystyle\lim_{x\to0}\frac{g(x)}x=1$。
+\end{booknote}
+
+\begin{bookexample}[example-1-25]设可导函数 $f(x)$ 满足
+\[
+f(a)=f(b)+f'\left(\frac{a+b}{2}\right)(a-b),\qquad a\ne b,\tag{*}\label{eq_midpoint_given}
+\]
+且 $f(0)=1$，$f(x)$ 在 $x=1$ 处取得极值 0，求 $f(x)$ 的表达式。
+\bookrole{解}\eqref{eq_midpoint_given}式两边对 $a$ 求导，
+\[
+f'(a)=f''\left(\frac{a+b}{2}\right)\cdot\frac12(a-b)+f'\left(\frac{a+b}{2}\right)\cdot1.\tag{**}\label{eq_midpoint_derivative}
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \eqref{eq_midpoint_derivative}式两边对 $b$ 求导，
+\[
+0=f'''\left(\frac{a+b}{2}\right)\cdot\frac14(a-b)
+-f''\left(\frac{a+b}{2}\right)\cdot\frac12
++f''\left(\frac{a+b}{2}\right)\cdot\frac12
+=f'''\left(\frac{a+b}{2}\right)\cdot\frac14(a-b).
+\]
+
+\bookproseparagraph 由于 $a\ne b$，故 $f'''\left(\dfrac{a+b}{2}\right)=0$。又因该等式对任意不等的 $a,b$ 均成立，故有 $f'''(x)=0$，即 $f(x)=Ax^2+Bx+C$。
+
+\bookproseparagraph 由于 $f(0)=1$，$f(1)=0$，因此有 $C=1$，$A+B+1=0$。
+
+\bookproseparagraph 又 $f'(1)=0$，且 $f'(x)=2Ax+B$，因此有 $2A+B=0$。
+
+\bookproseparagraph 所以 $A=1$，$B=-2$，$C=1$，故 $f(x)=x^2-2x+1$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+用微分学工具（求导）来判断函数类型，是解题思路的关键，考研尚未考过，务必重视。
+\end{booknote}
+
+\bookmappedsubsection{body-o-15}{map-o-15}{综合运算型}
+在函数表达式中，综合使用“绝对值”“取整”“开根号”“取倒数”“作复合”“联立”等手段，使表%

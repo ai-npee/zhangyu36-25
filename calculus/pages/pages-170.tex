@@ -1,0 +1,55 @@
+% Source page: pages-170
+\bookrole{证}设 $f(x)=x-\ln^2x+2k\ln x-1$（$x>0$），则
+\[
+f'(x)=1-\frac{2\ln x}{x}+\frac{2k}{x}=\frac1x(x-2\ln x+2k).
+\]
+设 $g(x)=x-2\ln x+2k$，则 $g'(x)=1-\dfrac2x$。令 $g'(x)=0$，得 $g(x)$ 的唯一驻点 $x=2$。
+
+又 $g''(x)=\dfrac2{x^2}>0$，故 $x=2$ 为 $g(x)$ 的唯一极小值点，于是 $g(2)$ 为 $g(x)$ 的最小值。
+
+因为已知 $k\ge\ln2-1$，所以 $g(2)=2-2\ln2+2k\ge0$，从而 $g(x)\ge0$。
+
+综上可知 $f'(x)\ge0$，所以 $f(x)$ 单调增加。
+
+又 $f(1)=0$，故当 $0<x<1$ 时，$f(x)<f(1)=0$；当 $x>1$ 时，$f(x)>f(1)=0$，所以
+\[
+(x-1)(x-\ln^2x+2k\ln x-1)\ge0.
+\]
+\end{bookexample}
+
+\ChapterSixParameterType[chsix_type_parametric_body][chsix_type_parametric_map]{$\begin{cases}x=x(t,k),\\y=y(t,k).\end{cases}$}
+\bookneedspace{43mm}
+\begin{bookexample}[example-6-45]
+设函数 $y=y(x)$ 由参数方程
+$\begin{cases}
+x=\dfrac13 t^3+t+\dfrac13,\\[.3em]
+y=\dfrac13 t^3-t+\dfrac13
+\end{cases}$ 确定。
+\begin{bookquestions}
+\item 求 $y(x)$ 的极值；
+\item 若 $\begin{cases}u=x,\\v=y+k,\end{cases}$ 且 $v=v(u)$ 恰有一个零点，求常数 $k$ 的取值范围。
+\end{bookquestions}
+
+\bookrole{解}\bookanswerstep 由 $\displaystyle
+\frac{\mathrm dy}{\mathrm dx}
+=\frac{\dfrac{\mathrm dy}{\mathrm dt}}{\dfrac{\mathrm dx}{\mathrm dt}}
+=\frac{t^2-1}{t^2+1}\booklongequal{\text{令}}0$，得 $t=\pm1$。
+
+当 $t=1$ 时，$\begin{cases}x=\dfrac53,\\y=-\dfrac13,\end{cases}$
+当 $t=-1$ 时，$\begin{cases}x=-1,\\y=1.\end{cases}$
+由
+\[
+\frac{\mathrm d^2y}{\mathrm dx^2}
+=\frac{\dfrac{\mathrm d}{\mathrm dt}\left(\dfrac{\mathrm dy}{\mathrm dx}\right)}
+ {\dfrac{\mathrm dx}{\mathrm dt}}
+=\frac{4t}{(t^2+1)^3},
+\]
+知当 $t=1$ 时，$\dfrac{\mathrm d^2y}{\mathrm dx^2}>0$；当 $t=-1$ 时，$\dfrac{\mathrm d^2y}{\mathrm dx^2}<0$。故 $y(x)$ 的极大值为 $1$，极小值为 $-\dfrac13$。
+
+\noindent\begin{minipage}[c]{.59\linewidth}
+\hspace*{\BookParagraphIndent}\bookanswerstep $y=y(x)$ 的图形如\booknavigationanchor{chsix_shift_return_a}\hyperref[chsix_shift_a]{图（a）}所示，由 $\begin{cases}u=x,\\v=y+k,\end{cases}$ 即
+$v=v(u)$ 是 $y=y(x)$ 在铅直方向平移 $k$ 个单位，故图中 $A$ 点坐标变为 $A'(-1,1+k)$，$B$ 点坐标变为 $B'\left(\dfrac53,-\dfrac13+k\right)$。
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\centering
+\ChapterSixShiftPlot{0}{a}
+\end{minipage}\par

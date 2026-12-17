@@ -1,0 +1,26 @@
+% Intrinsic block matrices and local arrow diagrams for 4.5--4.8.
+\providecommand\LAQm{\LAma Q}
+\providecommand\LAP{\LAma P}
+\providecommand\LARm{\LAma R}
+\newcommand\LArankErow[1]{[\LAE_{#1},\,\LAO]}
+\newcommand\LArankEcol[1]{\LAcol{\LAE_{#1}\\\LAO}}
+\newcommand\LArankNine{\LAm9009}
+\newcommand\LArankB{\LAcol{1&3&a\\-1&-2&1\\2&6&-1}}
+\newcommand\LArankFst{\LAm{\LAO}{\LAA}{\LAB\LAC}{\LAE}}
+\newcommand\LArankSnd{\LAm{\LAA\LAB}{\LAC}{\LAO}{\LAE}}
+\newcommand\LArankTrd{\LAm{\LAE}{\LAA\LAB}{\LAA\LAB}{\LAO}}
+\newcommand\LArankMed{\LAm{\LAE}{\LAA\LAB}{\LAO}{-\LAA\LAB\LAA\LAB}}
+\newcommand\LArankUpper[1]{\LAm{\LAE}{-#1}{\LAO}{\LAE}}
+\newcommand\LArankCue[5]{%
+  \LArow[10]{\hspace*{2em}\begin{tikzpicture}[baseline=(words.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+  \node[anchor=west] (words) at (0,0) {对于$#1$，#2将分块矩阵的第#3行的（$-#4$）倍加至第#5行，即};
+  \node[lanote,anchor=south west] (op) at ([xshift=158bp,yshift=2bp]words.north west) {（$-#4$）倍加至};
+  \node[lanote,anchor=west] (mat) at ([xshift=13bp]op.east) {$#1$};
+  \draw[latip] ([xshift=125bp,yshift=6bp]words.west) to[bend left=13] ([xshift=-2bp]op.west);
+  \def\LArankDir{#3}\def\LArankDown{一}\ifx\LArankDir\LArankDown
+   \draw[latip] ([xshift=-1bp,yshift=5bp]mat.west) to[bend right=60] ([xshift=-1bp,yshift=-5bp]mat.west);
+  \else
+   \draw[latip] ([xshift=-1bp,yshift=-5bp]mat.west) to[bend left=60] ([xshift=-1bp,yshift=5bp]mat.west);
+  \fi
+  \end{tikzpicture}}}
+

@@ -1,0 +1,50 @@
+% Source page: pages-173
+\[
+F(0)=f(0)-0=0,\quad F(1)=f(1)-0=0,\quad F(x_0)=f(x_0)-(-1)=0.
+\]
+根据罗尔定理，存在 $\xi_1\in(0,x_0)$，$\xi_2\in(x_0,1)$，使得 $F'(\xi_1)=F'(\xi_2)=0$，故存在 $\xi\in(\xi_1,\xi_2)\subset(0,1)$，使得 $F''(\xi)=0$，即 $f''(\xi)-\dfrac2{x_0(1-x_0)}=0$，则
+\[
+f''(\xi)=\frac2{x_0(1-x_0)}
+\ge\frac2{\left[\dfrac{x_0+(1-x_0)}2\right]^2}=8.
+\]
+\end{bookexample}
+
+\subsection{第二种情形：给出两个点和第三点的导数值 \texorpdfstring{$f'(x_3)=y_3$}{f'(x3)=y3}}\label{sem-c06-newton-derivative}
+步骤：
+\begin{booknumberedheadings}
+\booknumberedheading{用两点法写直线方程。}
+\noindent\begin{minipage}[c]{.70\linewidth}
+\hspace*{\BookParagraphIndent}设两点 $(x_1,y_1)$，$(x_2,y_2)$，$x_1\ne x_2$，则过此两点的直线方程为
+$y_{(1)}=y_1+\dfrac{y_2-y_1}{x_2-x_1}(x-x_1)$，即用 $y$ 关于 $x$ 的一次多项式近似函数 $f(x)$，是最粗糙的近似，\booknavigationanchor{chsix_interpolation_return_slope}\hyperref[chsix_interpolation_slope]{如图所示}。
+\end{minipage}\hfill
+\begin{minipage}[c]{.29\linewidth}\centering\ChapterSixInterpDiagram{slope}\end{minipage}\par
+
+\booknumberedheading{增加 $x$ 的二次项。}\label{chsix_interpolation_quadratic_step}
+令
+\[
+y_{(2)}=y_1+\frac{y_2-y_1}{x_2-x_1}(x-x_1)+b(x-x_1)(x-x_2),
+\]
+若满足 $f'(x_3)=y_3$，则求出 $b$，即用 $y_{(2)}$ 近似 $f(x)$。
+
+\booknumberedheading{增加 $x$ 的三次项。}
+若（\ref{chsix_interpolation_quadratic_step}）中的函数 $y_{(2)}$ 不满足 $f'(x_3)=y_3$，则令
+\[
+y_{(3)}=y_1+\frac{y_2-y_1}{x_2-x_1}(x-x_1)
++b(x-x_1)(x-x_2)+c(x-x_1)(x-x_2)(x-d),
+\]
+根据 $f'(x_3)=y_3$，将 $y_{(3)}$ 中的待定参数化至最简即可。
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-6-47]
+设函数 $f(x)$ 在区间 $[-1,1]$ 上具有三阶连续导数，且 $f(-1)=0$，$f(1)=1$，$f'(0)=0$。证明：在区间 $(-1,1)$ 内至少存在一点 $\xi$，使 $f'''(\xi)=3$。
+
+\bookrole{证}根据题意，设 $g(-1)=0$，$g(1)=1$，$g'(0)=0$。
+
+由牛顿插值辅助法，令
+\[
+\begin{aligned}
+g(x)&=0+\frac{1-0}{1-(-1)}[x-(-1)]+b[x-(-1)](x-1)+c[x-(-1)](x-1)(x-d)\\
+&=\frac12(x+1)+b(x^2-1)+c(x^3-dx^2-x+d),
+\end{aligned}
+\]
+则 $\displaystyle g'(x)=\frac12+2bx+3cx^2-2cdx-c$。

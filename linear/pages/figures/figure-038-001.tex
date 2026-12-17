@@ -1,0 +1,12 @@
+% Original first-column note and the nine scalar products.
+\LArow[4]{\hspace*{2em}\begin{tikzpicture}[baseline=(F.base),inner sep=0pt,outer sep=0pt]
+\node(F){由题可得$\LAA=\LAPowCol\LAPowRow$，故};
+\node[lanote,anchor=west](N) at ([xshift=3bp,yshift=29bp]F.east){注意这种写法，第一\\列元素是原矩阵各行\\的比例，且使得其为\\恒等变形};
+\draw[latip]([xshift=-49bp,yshift=6bp]F.east)--([xshift=-3bp,yshift=-6bp]N.west);
+\end{tikzpicture}}
+\LArow[5]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node(left){$\LAA^{10}=\LAPowCol\underbrace{\LAPowRow\LAPowCol\LAPowRow\cdots\LAPowCol}_{\text{9个}\,(-7)\,\text{相乘}}\LAPowRow={}$};
+\node[anchor=base west](rhs) at (left.base east){$(-7)^9\LAA=-7^9\LAPowRank$．};
+\node[lanote,anchor=east](tip) at ([xshift=-17bp,yshift=7bp]left.north east){\bookcrossref{mat_rankone}{$\LAA^n=[\operatorname{tr}(\LAA)]^{n-1}\LAA$}};
+\draw[latip]([xshift=13bp,yshift=8bp]rhs.base west) to[bend right=26] (tip.east);
+\end{tikzpicture}}}

@@ -1,0 +1,38 @@
+% Source page: pages-197
+\begin{bookguidedmap}{132}
+\node[guidepanel] (criteria) at (88,3) {\parbox{148mm}{\raggedright
+ 用 $\displaystyle\int\frac1{x^p}\,\mathrm dx,\ \int\frac{\ln x}{x^p}\,\mathrm dx$ 的
+ \booknavigationanchor{improper8_basic_map}\booknavigationlink{improper8_basic_body}{基本结论}：\\[.3em]
+ $\displaystyle\ImproperEightBase{1}$，\quad $\displaystyle\ImproperEightBase{2}$；\\[.35em]
+ $\displaystyle\ImproperEightBase{3}$，\quad $\displaystyle\ImproperEightBase{4}$ 作判定}};
+\node[guidebox] (overview) at (88,48)
+ {\booknavigationanchor{improper8_range_map}\booknavigationlink{improper8_range_body}{\ImproperEightRangeTitle}};
+\draw[guideedge] (88,0)--(criteria.north) (criteria.south)--(overview.north) (overview.south)--(88,63);
+\draw[guideedge] (31,63)--(141,63) (31,63)--(31,66) (88,63)--(88,68) (141,63)--(141,66);
+\node[guidepanel,draw=none,font=\fontsize{8.3bp}{11.3bp}\selectfont] at (32,66) {\parbox{48mm}{\raggedright
+ \ImproperEightMapEntry{1}\\[.52em]\ImproperEightMapEntry{2}\\[.52em]\ImproperEightMapEntry{3}}};
+\node[guidepanel,draw=none,font=\fontsize{8.1bp}{11.3bp}\selectfont] at (87.5,66) {\parbox{55mm}{\raggedright
+ \ImproperEightMapEntry{5}\\[.52em]\ImproperEightMapEntry{6}}};
+\node[guidepanel,draw=none,font=\fontsize{8.3bp}{11.3bp}\selectfont] at (142,66) {\parbox{49mm}{\raggedright
+ \ImproperEightMapEntry{9}\\[.52em]\ImproperEightMapEntry{10}}};
+\draw[guideedge] (58,63)--(58,108) (116.5,63)--(116.5,108);
+\node[guidepanel,draw=none,font=\fontsize{8.4bp}{11.3bp}\selectfont] at (53,109)
+ {\parbox{60mm}{\raggedright\ImproperEightMapEntry{4}}};
+\node[guidepanel,draw=none,font=\fontsize{8.4bp}{11.3bp}\selectfont] at (111,108)
+ {\parbox{48mm}{\raggedright\ImproperEightMapEntry{7}\\[.52em]\ImproperEightMapEntry{8}}};
+\end{bookguidedmap}
+
+\bookneedspace{48mm}
+\BookMapSection[\ImproperEightBasicTitle][improper8_basic_map][\booknavigationanchor{improper8_basic_body}]{\ImproperEightBasicTitle}{}
+\begin{booktext}
+\begin{bookcircleditems}
+\item\label{improper8_basic_small}\setcounter{bookinlinealpha}{0}\booknavigationanchor{sem-c08-basic-one-a}\bookinlinealphaitem
+ $\displaystyle\ImproperEightBase{1}$；\quad
+ \booknavigationanchor{sem-c08-basic-one-b}\bookinlinealphaitem $\displaystyle\ImproperEightBase{2}$。
+\item\label{improper8_basic_large}\setcounter{bookinlinealpha}{0}\booknavigationanchor{sem-c08-basic-two-a}\bookinlinealphaitem
+ $\displaystyle\ImproperEightBase{3}$；\quad
+ \bookinlinealphaitem $\displaystyle\ImproperEightBase{4}$。
+\end{bookcircleditems}
+\begin{booknote}
+对于\booknavigationlink{sem-c08-basic-one-a}{\bookcircled{1}a.}，盯着 $x\to0^+$ 看，对于 $x^p$ 的次数 $p$：当 $p\ge1$ 时，$x^p$ 趋于 $0$ 的“速度”够快，其倒数 $\dfrac1{x^p}$ 趋于 $+\infty$ 的“速度”亦够快，积分发散；当 $0<p<1$ 时，$x^p$ 趋于 $0$ 的“速度”不够快，其倒数 $\dfrac1{x^p}$ 趋于 $+\infty$ 的“速度”亦不够快，积分收敛。
+% This same printed blue note continues on p198.

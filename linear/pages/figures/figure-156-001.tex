@@ -1,0 +1,12 @@
+% 真实序列：斜椭圆先平移至原点，再旋转至轴向，最后放缩。
+\par\addvspace{5bp}\noindent\makebox[\linewidth][c]{\phantomsection\label{quad_fig_whiten}%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\LAsize{8.45}{10.8},inner sep=.5bp,outer sep=0pt,line width=.4bp,>={Stealth[length=3.4bp,width=3.1bp]}]
+ \foreach \cx/\cy/\ang/\rx/\ry/\sx/\sy in {0/0/45/8.9/4/8.6/7.9,33/0/45/8.9/4/0/0,66/0/0/8.9/4/0/0,99/0/0/5.1/5.1/0/0}{
+   \begin{scope}[shift={(\cx,\cy)}]
+    \draw[->](-10.6,0)--(12,0)node[below right]{$x$};
+    \draw[->](0,-10.5)--(0,12.7)node[left]{$y$};
+    \ifnum\cx=0 \node[below left]at(0,0){$O$};\else\node[above right]at(0,0){$O$};\fi
+    \draw[shift={(\sx,\sy)},rotate=\ang](0,0)ellipse[x radius=\rx mm,y radius=\ry mm];
+   \end{scope}}
+ \foreach \cx/\labeltext in {15/平移,48/旋转,81/放缩}{\draw[->](\cx,0)--++(5.6,0)node[midway,below=1.7mm]{\labeltext};}
+\end{tikzpicture}}\par

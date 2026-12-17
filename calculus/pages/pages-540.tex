@@ -1,0 +1,57 @@
+% Original printed p540, last page of lecture 18; the appendix is separate.
+\SecondSurfaceMethod{relations}{两类曲面积分的关系。}
+\begin{booktext}
+\[
+ \iint_\Sigma P\,\mathrm dy\,\mathrm dz+Q\,\mathrm dz\,\mathrm dx+R\,\mathrm dx\,\mathrm dy
+ =\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,\mathrm dS,
+ \booknavigationanchor{sem-c18-surface-relations-formula}
+\]
+其中 $(\cos\alpha,\cos\beta,\cos\gamma)$ 为 $\Sigma$ 在点 $(x,y,z)$ 处与 $\Sigma$ 同侧的单位法向量。
+\end{booktext}
+
+\begin{bookexample}[example-18-55]
+设 $\Sigma$ 为曲面 $x^2+y^2+z^2=a^2\ (x\ge0,y\ge0,z\ge0,a>0)$，计算曲面积分
+\[
+ I=\iint_\Sigma xyz(y^2z^2+z^2x^2+x^2y^2)\,\mathrm dS.
+\]
+\bookrole{解}记
+\[
+\begin{aligned}
+ D_1&=\{(x,y)\mid x^2+y^2\le a^2,\ x\ge0,\ y\ge0\},\\
+ D_2&=\{(x,z)\mid x^2+z^2\le a^2,\ x\ge0,\ z\ge0\},\\
+ D_3&=\{(y,z)\mid y^2+z^2\le a^2,\ y\ge0,\ z\ge0\}.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 取 $\Sigma_1:z=0$，$(x,y)\in D_1$，下侧为正；
+$\Sigma_2:y=0$，$(x,z)\in D_2$，左侧为正；
+$\Sigma_3:x=0$，$(y,z)\in D_3$，后侧为正。
+
+\bookproseparagraph 取 $\Sigma$ 上侧为正，则
+\[
+ I=a\iint_\Sigma y^3z^3\,\mathrm dy\,\mathrm dz+z^3x^3\,\mathrm dz\,\mathrm dx+x^3y^3\,\mathrm dx\,\mathrm dy.
+\]
+\bookproseparagraph 根据\booknavigationlink{sem-c18-gauss-formula}{高斯公式}，得
+\[
+ \oiint_{\Sigma+\Sigma_1+\Sigma_2+\Sigma_3}
+ y^3z^3\,\mathrm dy\,\mathrm dz+z^3x^3\,\mathrm dz\,\mathrm dx+x^3y^3\,\mathrm dx\,\mathrm dy
+ =\iiint_\Omega(0+0+0)\,\mathrm dx\,\mathrm dy\,\mathrm dz=0.
+\]
+\bookproseparagraph 又因为
+\[
+\begin{aligned}
+ \iint_{\Sigma_1}y^3z^3\,\mathrm dy\,\mathrm dz+z^3x^3\,\mathrm dz\,\mathrm dx+x^3y^3\,\mathrm dx\,\mathrm dy
+  &=-\iint_{D_1}x^3y^3\,\mathrm dx\,\mathrm dy=-\frac{a^8}{96},\\
+ \iint_{\Sigma_2}y^3z^3\,\mathrm dy\,\mathrm dz+z^3x^3\,\mathrm dz\,\mathrm dx+x^3y^3\,\mathrm dx\,\mathrm dy
+  &=-\iint_{D_2}z^3x^3\,\mathrm dz\,\mathrm dx=-\frac{a^8}{96},\\
+ \iint_{\Sigma_3}y^3z^3\,\mathrm dy\,\mathrm dz+z^3x^3\,\mathrm dz\,\mathrm dx+x^3y^3\,\mathrm dx\,\mathrm dy
+  &=-\iint_{D_3}y^3z^3\,\mathrm dy\,\mathrm dz=-\frac{a^8}{96},
+\end{aligned}
+\]
+\end{bookcjkbody}
+所以 $I=0-a\left(-\dfrac{a^8}{96}-\dfrac{a^8}{96}-\dfrac{a^8}{96}\right)=\dfrac{a^9}{32}$。
+\end{bookexample}
+\begin{booknote}
+$\Omega$ 是球体 $x^2+y^2+z^2\le a^2$ 在第一卦限中的部分；
+本题解法利用了\booknavigationlink{sem-c18-surface-relations-formula}{两类曲面积分之间的关系}。
+\end{booknote}

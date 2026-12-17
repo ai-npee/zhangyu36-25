@@ -1,0 +1,45 @@
+% source-page: pages-038
+\pbturn
+\begin{booksolution}
+\pbBSolAnchor{probexBAH}应选（A）．
+\pbeq{p_1=\Phi(2)-\Phi(-2)=\int_{-2}^2\varphi(x)\mathrm dx,}
+\pbeq{p_2=\Phi\left(\frac22\right)-\Phi\left(\frac{-2}2\right)=\int_{-1}^1\varphi(x)\mathrm dx,}
+\pbeq{p_3=\Phi\left(\frac{2-5}3\right)-\Phi\left(\frac{-2-5}3\right)=\int_{-\frac73}^{-1}\varphi(x)\mathrm dx,}
+\noindent 由\pbF{pbBHA}与\pbF{pbBHB}比较，知$p_1>p_2$，由\pbF{pbBHB}与\pbF{pbBHC}比较，知$p_2>p_3$．故$p_1>p_2>p_3$，选（A）．
+\input{pages/figures/figure-038-001}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexBAI]
+\pbBDense
+已知$X$的概率密度为$f(x)=\dfrac1{2\sqrt\pi}\mathrm e^{-\left(\frac{x+1}2\right)^2}$，且$aX+b\sim N(0,1)(a>0)$，则$(a,b)={}$\bookchoiceblank[2em]．
+\par\pbprose
+\bookchoices[mode=four,label=cnparen]{$\left(\dfrac{\sqrt2}2,\dfrac{\sqrt2}2\right)$}{$\left(\dfrac{\sqrt2}2,-\dfrac{\sqrt2}2\right)$}{$\left(\dfrac{\sqrt3}2,-\dfrac{\sqrt3}2\right)$}{$\left(\dfrac{\sqrt3}2,\dfrac{\sqrt3}2\right)$}
+\begin{booksolution}
+\pbBSolAnchor{probexBAI}应选（A）．\par
+根据\bookcrossref{pbBNormal}{正态分布的概率密度}知$X\sim N(-1,2)$，故$\dfrac{X+1}{\sqrt2}\sim N(0,1)$，所以$a=\dfrac{\sqrt2}2$，$b=\dfrac{\sqrt2}2$．
+\end{booksolution}
+\end{bookexample}
+\pbgap{16}
+\pbsec{pbUseDistribution}{用分布}
+\begin{booktext}
+利用分布求概率及反问题．
+\end{booktext}
+\pbgap{6}
+\pbBTopic{pbBUseF}{\texorpdfstring{$X\sim F(x)$}{X ∼ F(x)}，则}
+\begin{booktext}
+\setcounter{pbBtype}{0}
+\par\indent\pbBInline $P\{X\leqslant a\}=F(a)$；
+\par\indent\pbBInline $P\{X<a\}=F(a-0)$；
+\par\noindent\makebox[0pt][l]{\makebox[\linewidth][r]{\raisebox{-26mm}[0pt][0pt]{\input{pages/figures/figure-038-002}\unskip}\hspace{3mm}}}%
+\hspace*{2em}\pbBInline $P\{X=a\}=P\{X\leqslant a\}-P\{X<a\}=F(a)-F(a-0)$；
+\par\indent\pbBInline $P\{a<X<b\}=P\{X<b\}-P\{X\leqslant a\}=F(b-0)-F(a)$；
+\par\indent\pbBInline $P\{a\leqslant X\leqslant b\}=P\{X\leqslant b\}-P\{X<a\}=F(b)-F(a-0)$．
+\end{booktext}
+\pbgap{5}
+\pbBTopic{pbBUseP}{\texorpdfstring{$X\sim p_i$}{X ∼ pᵢ}，则\texorpdfstring{\hspace{29mm}\normalfont$P\{X\in I\}=\sum_{x_i\in I}P\{X=x_i\}$}{}}
+\pbgap{6}
+\pbBTopic{pbBUseD}{\texorpdfstring{$X\sim f(x)$}{X ∼ f(x)}，则\texorpdfstring{\hspace{26mm}\normalfont$P\{X\in I\}=\int_I f(x)\mathrm dx$}{}}
+\pbgap{4}
+\pbBTopic{pbBUseInv}{反问题：已知概率反求参数}
+\begin{bookexample}[probexBAJ]
+设随机变量$X$的分布函数

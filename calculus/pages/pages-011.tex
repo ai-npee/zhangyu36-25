@@ -1,0 +1,52 @@
+% Source page: pages-011
+\[
+\begin{aligned}
+F(x)&=F(0)+F'_+(0)x+\frac{F''_+(0)}{2!}x^2+\cdots\\
+&=1-\frac\pi2x+x^2+\cdots,
+\end{aligned}
+\]
+即 $a=1$，$b=-\dfrac\pi2$，$c=1$，故 $abc=-\dfrac\pi2$。
+\end{bookexample}
+
+\begin{bookexample}已知 $f(x)=\displaystyle\int_0^{\frac\pi2}|x-t|\sin t\,\mathrm dt$，求 $f(x)$ 的一般表达式。
+\bookrole{解}当 $x\le0$ 时，
+\[
+\begin{aligned}
+f(x)&=\int_0^{\frac\pi2}(t-x)\sin t\,\mathrm dt
+=\int_0^{\frac\pi2}t\sin t\,\mathrm dt-x\int_0^{\frac\pi2}\sin t\,\mathrm dt\\
+&=-t\cos t\Big|_0^{\frac\pi2}+\int_0^{\frac\pi2}\cos t\,\mathrm dt
++x\cos t\Big|_0^{\frac\pi2}
+=\sin t\Big|_0^{\frac\pi2}-x=1-x\text{；}
+\end{aligned}
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $0<x<\dfrac\pi2$ 时，
+\[
+\begin{aligned}
+f(x)&=\int_0^x(x-t)\sin t\,\mathrm dt
++\int_x^{\frac\pi2}(t-x)\sin t\,\mathrm dt\\
+&=\int_0^x x\sin t\,\mathrm dt-\int_0^x t\sin t\,\mathrm dt
++\int_x^{\frac\pi2}t\sin t\,\mathrm dt-\int_x^{\frac\pi2}x\sin t\,\mathrm dt\\
+&=-x\cos t\Big|_0^x-(-t\cos t+\sin t)\Big|_0^x
++(-t\cos t+\sin t)\Big|_x^{\frac\pi2}
++x\cos t\Big|_x^{\frac\pi2}\\
+&=-x\cos x+x-(-x\cos x+\sin x)
++(1+x\cos x-\sin x)-x\cos x\\
+&=x-2\sin x+1\text{；}
+\end{aligned}
+\]
+
+\bookproseparagraph 当 $x\ge\dfrac\pi2$ 时，
+\[
+f(x)=\int_0^{\frac\pi2}(x-t)\sin t\,\mathrm dt=x-1.
+\]
+
+\bookproseparagraph 综上，$f(x)=\bookpiecewise{1-x, & x\le0,\\ x-2\sin x+1, & 0<x<\dfrac\pi2,\\ x-1, & x\ge\dfrac\pi2.}$
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookmappedsubsection{body-o-14}{map-o-14}{方程定义型}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 用各类方程定义函数十分常见，一般可通过换元消元、递推消元、建微分方程并求解等方法解决，这一节中，要注意\bookexampleref{example-1-25}，这是给出微分等式，反求函数表达式的问题。
+\end{bookcjkbody}

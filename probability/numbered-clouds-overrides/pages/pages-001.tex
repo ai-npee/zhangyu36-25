@@ -1,0 +1,49 @@
+% source-page: pages-001
+\pbLecture{problectureA}{随机事件和概率}
+\begin{probmap}{111}{160}{1675}
+\node[anchor=north west,inner sep=0pt] (SeriesChapterBrush) at(305,159){\ProbLink{probtoc}{\includegraphics[width=85.94mm]{assets/probTitleA.pdf}}};
+\SeriesNumberedChapterCloudsBehind{probability}{\value{pblecture}}{SeriesChapterBrush}
+\node[text=pbblue,font=\sffamily\bfseries\pbsize{15.2}{18}]at(668,517){\phantomsection\label{probmapA}\pbmark{1}{三向解题法}三\,向\,解\,题\,法};
+\pbRail{150}{644}{1835}
+\draw[pbwire](315,789)--(315,752)--(1082,752)--(1082,794);
+\draw[pbwire](692,789)--(692,752) (716,752)--(716,714);
+\draw[pbblue,line width=.56bp,-{Stealth[length=7bp,width=6bp]}](402,677)--(539,677)
+ node[midway,above=1.6bp,inner sep=0pt,text=pbblue,font=\kaishu\pbsize{8.9}{9}]{盯住目标};
+\node[pbbig,draw=pbblue,rounded corners=3bp,line width=.85bp,minimum width=48.4mm,
+ minimum height=11.1mm,font=\bfseries\pbsize{12.8}{15}]at(726,672)
+ {\phantomsection\label{probgoalA}\pbmark{2}{计算随机事件的概率}\ProbLink{proboverviewA}{计算随机事件的概率}};
+\setcounter{pbmajor}{0}
+\pbMenu{315}{829}{270}{pbClassical}{古典概型求概率}{}
+\pbMenu{693}{830}{295}{pbGeometric}{几何概型求概率}{}
+\pbMenu{1082}{836}{298}{pbFormulas}{重要公式求概率}{}
+\draw[pbwire](278,1101)--(278,1064)--(777,1064)--(777,1101);
+\draw[pbwire](483,1029)--(483,1064) (494,1064)--(494,1101) (639,1064)--(639,1101)
+ (278,1163)--(278,1199) (494,1208)--(494,1244)
+ (1012,1032)--(1012,1101) (1012,1252)--(1012,1290);
+\setcounter{pbmajor}{0}
+\pbMenu{483}{989}{270}{pbClassical}{古典概型求概率}{\pbTip{774}{626}{996}}
+\pbLeaf{280}{1132}{194}{62}{pbOccupancy}{随机占位}
+\pbLeaf{494}{1155}{142}{107}{pbSample}{简单\\[4bp]随机抽样}
+\pbLeaf{639}{1155}{118}{107}{pbDivide}{均等\\[4bp]划分}
+\pbLeaf{777}{1155}{134}{107}{pbCycle}{字母的\\[4bp]轮换对称性}
+\node[pbsmall,pbframe,align=left,minimum width=27.5mm,minimum height=26.8mm]at(277,1301)
+ {\setcounter{pbmapring}{0}\pbDot 每盒容纳任\\\hspace{1em}意多个质点\\\pbDot 每盒容纳至\\\hspace{1em}多一个质点};
+\node[pbsmall,pbframe,align=left,minimum width=24.8mm,minimum height=17.6mm,font=\pbsize{9}{12.1}]at(486,1311)
+ {\setcounter{pbmapring}{0}\pbDot 先后有放回\\\pbDot 先后无放回\\\pbDot 任取};
+\pbMenu{986}{990}{266}{pbGeometric}{几何概型求概率}{\pbTip{1229}{1120}{996}}
+\node[pbsmall,pbframe,densely dashed,minimum width=42.5mm,minimum height=20mm,font=\pbsize{8.6}{14.2}]at(1012,1177)
+ {$P(A)=$\\[4bp]$\pbRegion$};
+\node[pbsmall,pbframe,align=left,minimum width=28.6mm,minimum height=13.4mm,font=\pbsize{8.8}{12.1}]at(1012,1340)
+ {\ProbLink{pbGeoNote}{\shortstack[l]{区分几何概型与\\[2bp]条件几何概型}}};
+\draw[pbwire](282,1593)--(282,1541)--(1120,1541)--(1120,1593);
+\draw[pbwire](671,1499)--(671,1541) (412,1541)--(412,1726) (545,1541)--(545,1593)
+ (683,1541)--(683,1726) (839,1541)--(839,1593) (971,1541)--(971,1726);
+\pbMenu{678}{1458}{298}{pbFormulas}{重要公式求概率}{\pbTip{976}{829}{1459}}
+\pbLeaf{277}{1640}{166}{94}{pbMapComplement}{用对立\\[4bp]处理}
+\pbLeaf{412}{1773}{165}{94}{pbMapDisjoint}{用互斥\\[4bp]处理}
+\pbLeaf{545}{1640}{166}{94}{pbMapCondition}{用条件\\[4bp]处理}
+\pbLeaf{683}{1773}{174}{94}{pbMapMonotone}{用单调性\\[4bp]处理}
+\pbLeaf{839}{1640}{180}{94}{pbMapBonferroni}{用邦费罗\\[4bp]尼不等式处理}
+\pbLeaf{971}{1773}{195}{94}{pbMapExtreme}{用最值关\\[4bp]系式处理}
+\pbLeaf{1120}{1640}{219}{94}{pbMapIndependent}{用独立、有\\[4bp]利或抑止处理}
+\end{probmap}

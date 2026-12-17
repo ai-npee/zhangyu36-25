@@ -1,0 +1,29 @@
+% source-page: pages-032
+\pbturn
+\par 当$1\leqslant y<2$时，$F_Y(y)=\dfrac12+\dfrac y4$；\par
+当$y\geqslant2$时，$F_Y(y)=1$．
+\pbBLead{所以$Y$的分布函数为}{F_Y(y)=\pbBCase{0,&y<0,\\[2bp]\dfrac{3y}4,&0\leqslant y<1,\\[3bp]\dfrac12+\dfrac y4,&1\leqslant y<2,\\[3bp]1,&y\geqslant2.}}
+\pbgap{6}
+\pbBLead{随机变量$Y$的概率密度为}{f_Y(y)=\pbBCase{\dfrac34,&0<y<1,\\[3bp]\dfrac14,&1<y<2,\\[3bp]0,&\text{其他}.}}
+\end{booksolution}
+\begin{booknote}
+计算$F(x)=P\{X\leqslant x\}$时，若$\{X\leqslant x\}$是复杂事件，应先将事件$\{X\leqslant x\}$按题设分解为完备事件组的并，然后用\bookcrossref{pbTotal}{全概率公式}计算$P\{X\leqslant x\}$．
+\end{booknote}
+\end{bookexample}
+\pbgap{10}
+\pbBHeading{pbBExponential}{连续型首次冲击分布（指数分布）}
+\begin{booktext}
+设随机质点流的计数过程为$\{N_t,t\geqslant0\}$，$N_t$服从参数为$\lambda t$的\bookcrossref{pbBPoisson}{泊松分布}．令$T_1$表示第$1$个质点到来的时刻，则$t>0$时，令$A=\{T_1>t\}$表示第$1$个质点在时刻$t$之后到来，$B=\{N_t=0\}$表示在$[0,t]$时间上，有$0$个质点到来，即$A$与$B$是相等事件，故$P(A)=P(B)$，即
+\pbgap{6}
+\pbeq{P\{T_1>t\}=P\{N_t=0\}=\frac{(\lambda t)^0}{0!}\mathrm e^{-\lambda t}=\mathrm e^{-\lambda t},}
+\pbBLead{于是}{F_{T_1}(t)=P\{T_1\leqslant t\}=1-\mathrm e^{-\lambda t},t>0,}
+\noindent 即$T_1$服从参数为$\lambda$的指数分布．\par
+\noindent 如果$X$的概率密度和分布函数分别为
+\pbeq{f(x)=\pbBCase{\lambda\mathrm e^{-\lambda x},&x\geqslant0,\\0,&\text{其他}}(\lambda>0),\quad
+ F(x)=\pbBCase{1-\mathrm e^{-\lambda x},&x\geqslant0,\\0,&x<0}(\lambda>0),}
+\noindent 则称$X$服从参数为$\lambda$的\pbterm{指数分布}，记为$X\sim E(\lambda)$（见\pbF{pbBExpoD}，\pbF{pbBExpoF}）．
+\input{pages/figures/figure-032-001}
+\end{booktext}
+\begin{booknote}
+\setcounter{pbBtype}{0}\pbBInline\phantomsection\label{pbBMemory}当$t,s>0$时，$P\{X\geqslant t+s\mid X\geqslant t\}=P\{X\geqslant s\}$称为指数分布的无记忆性（Memoryless Property）．
+\pbBType $EX=\dfrac1\lambda$称为平均寿命，也称为平均等待时间，$\lambda$称为失效频率，它是一个常数，失效频率%

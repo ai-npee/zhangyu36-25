@@ -1,0 +1,42 @@
+% source-page: pages-052
+\pbturn
+\noindent\pbterm{二维正态分布}，记为\pbDRhoCue ．
+\end{booktext}
+\setcounter{pbDNotePart}{0}\setcounter{pbDPanel}{0}\setcounter{pbDCue}{0}
+\begin{booknote}[before skip=13bp,after skip=5bp,top=6bp,bottom=6bp,fontupper=\pbDShort,bottomsep at break=11bp]
+\pbDNotePart{pbDAnalysis}{对（*）式的分析}对\bookcrossref{pbDNormalStar}{\pbDEqStar}式的分析．这里的分析可结合《张宇线性代数\,9\,讲》第\,9\,讲“六、1. 变换与分解”．\par
+\noindent 若写成矩阵形式，则
+\pbgap{8}
+\noindent$\displaystyle f(x,y)=\frac{\pbDQ}{2\pi\left|\pbDS\right|^{\frac12}}$，其中$\pbDX=\pbDFrameX$，二元中心点为$\pbDM=\pbDFrameM$，$\pbDS=\begin{bmatrix}\sigma_1^2&\rho\sigma_1\sigma_2\\\rho\sigma_1\sigma_2&\sigma_2^2\end{bmatrix}$．
+\pbgap{8}
+\noindent\pbDMargin{-7}{figure-052-001}$|\pbDS|=(\sigma_1\sigma_2)^2-\rho^2(\sigma_1\sigma_2)^2=(1-\rho^2)\sigma_1^2\sigma_2^2$．
+\pbgap{11}
+\noindent 当$|\rho|<1$时，$\begin{pbAligned}[t]
+ \pbDS^{-1}&=\frac1{|\pbDS|}\pbDS^*=\frac1{(\sigma_1\sigma_2)^2(1-\rho^2)}\begin{bmatrix}\sigma_2^2&-\rho\sigma_1\sigma_2\\-\rho\sigma_1\sigma_2&\sigma_1^2\end{bmatrix}\\[4bp]
+ &=\frac1{1-\rho^2}\pbDInvMatrix,
+\end{pbAligned}$
+\pbgap{11}
+\noindent 于是$\displaystyle\pbDQuad=[x-\mu_1,y-\mu_2]\cdot\frac1{1-\rho^2}\pbDInvMatrix\pbDPoint$，
+\pbgap{11}
+\noindent 故$\displaystyle f(x,y)=\frac1{\pbDBase}\mathrm e^{-\frac12\cdot\frac1{1-\rho^2}\left[\pbCDx^2+\pbCDy^2-2\rho\frac{(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}\right]}$．
+\pbgap{8}
+\noindent 事实上，对于$n$元正态分布，其概率密度为
+\pbgap{11}
+\pbDHalfEq{f(x_1,x_2,\cdots,x_n)=\frac{\pbDQ}{(2\pi)^{\frac n2}|\pbDS|^{\frac12}}\ .}
+\pbgap{8}
+\noindent\pbDNotePart{pbDParametric}{含参概率密度的结构}含参概率密度的结构：设函数\par
+\noindent$f(x,y)=k_0\mathrm e^{\{-(ax^2+by^2+cxy+dx+ey+f)\}}$，则
+\pbgap{29}
+\pbeq{\begin{pbAligned}&\phantom{=}ax^2+by^2+cxy+dx+ey+f\\
+ &=a(x+m)^2+b(y+n)^2+c(x+m)(y+n),\end{pbAligned}}
+\pbgap{8}
+\noindent\makebox[0pt][l]{故}\makebox[\linewidth][c]{$\pbBSystem{2am+cn=d,\\2bn+cm=e,\\\pbDZero{\begin{tikzpicture}[baseline=0bp,overlay,x=1bp,y=1bp]
+ \draw[probarr](31,7)to[bend right=6](-30,6);
+ \node[probtxt,anchor=east]at(-35,6){此式不独立};
+ \end{tikzpicture}}am^2+bn^2+cmn=f.}$}
+\pbgap{11}
+\noindent\pbDMargin{60}{figure-052-002}且$\pbDCases{a=\dfrac1{2(1-\rho^2)\sigma_1^2},\\[4bp]
+ b=\dfrac1{2(1-\rho^2)\sigma_2^2},\\[4bp]
+ c=\dfrac{-\rho}{(1-\rho^2)\sigma_1\sigma_2},\\[4bp]
+ k_0=\dfrac1{\pbDBase},}$
+\quad 于是有$\rho=-\dfrac{c}{2\sqrt{ab}}$．

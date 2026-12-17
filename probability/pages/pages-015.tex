@@ -1,0 +1,49 @@
+% source-page: pages-015
+\pbturn
+\pbtopic{pbIndependent}{用独立、有利或抑止处理}
+\pbPart{pbIndepDef}{定义}
+\begin{probknowledge}
+设$A$，$B$为两个事件，
+\pbRule{pbIndependentDef}若$P(AB)=P(A)P(B)$，则称事件$A$与$B$\pbterm{相互独立}．
+\pbRule{pbFavorableDef}若$P(AB)>P(A)P(B)$，则称事件$A$与$B$\pbterm{相互有利}．
+\pbRule{pbInhibitDef}若$P(AB)<P(A)P(B)$，则称事件$A$与$B$\pbterm{相互抑止}．
+\pbgap{10}
+\begin{probnote}
+设$A_1,A_2,\cdots,A_n$为$n(n\geqslant2)$个事件，如果对其中任意有限个事件$A_{i_1},A_{i_2},\cdots,A_{i_k}(2\leqslant k\leqslant n)$，有
+\pbeq{P(A_{i_1}A_{i_2}\cdots A_{i_k})=P(A_{i_1})P(A_{i_2})\cdots P(A_{i_k}),}
+\noindent 则称$n$个事件$A_1,A_2,\cdots,A_n$相互独立．\par
+\noindent 常考$n=3$时的情形．设$A_1,A_2,A_3$为三个事件，若同时满足
+\setcounter{pbeqnordinal}{0}
+\pbRightId{pbIndepAB}{P(A_1A_2)=P(A_1)P(A_2),}
+\pbRightId{pbIndepAC}{P(A_1A_3)=P(A_1)P(A_3),}
+\pbRightId{pbIndepBC}{P(A_2A_3)=P(A_2)P(A_3),}
+\pbRightId{pbIndepABC}{P(A_1A_2A_3)=P(A_1)P(A_2)P(A_3),}
+\noindent 则称事件$A_1,A_2,A_3$\pbterm{相互独立}．当去掉上述\pbR{pbIndepABC}式后，称只满足\pbR{pbIndepAB}，\pbR{pbIndepAC}，\pbR{pbIndepBC}式的事件$A_1,A_2,A_3$\pbterm{两两独立}．
+\end{probnote}
+\end{probknowledge}
+\pbgap{11}
+\pbPart{pbIndepResults}{重要结论}
+\begin{probknowledge}
+\pbRule{pbIndepProducts}若$A_1,A_2,\cdots,A_n$相互独立，则
+\pbeq{P(A_1A_2\cdots A_n)=P(A_1)P(A_2)\cdots P(A_n).}
+\pbRule{pbIndepUnions}若$A_1,A_2,\cdots,A_n(n>3)$相互独立，则
+\pbgap{6}
+\pbeq{\begin{pbAligned}
+ P\left(\bigcup_{i=1}^n A_i\right)&=1-P\left(\overline{\bigcup_{i=1}^n A_i}\right)\\[2bp]
+ &=1-P\left(\bigcap_{i=1}^n\overline{A_i}\right)\\[2bp]
+ &=1-\prod_{i=1}^nP(\overline{A_i})\\[2bp]
+ &=1-\prod_{i=1}^n[1-P(A_i)]\ .
+\end{pbAligned}}
+\pbgap{6}
+\pbRule{pbIndepComplements}$\,A$与$B$相互独立$\pbArrowStar{pbComplOne}{pbComplProof}{*}\ A$与$\bar B$相互独立$\Leftrightarrow\bar A$与$B$相互独立$\Leftrightarrow\bar A$与$\bar B$相互独立．
+\pbgap{8}
+\begin{probnote}
+\setcounter{pbnoteordinal}{0}
+\pbNoteNo{pbOneComplement}仅证\pbClaimStar{pbComplProof}{pbComplOne}{*}，由$A$，$B$独立，有$P(AB)=P(A)P(B)$，于是
+\pbeq{\begin{pbAligned}
+ P(A\bar B)&=P(A)-P(AB)=P(A)-P(A)P(B)\\
+ &=P(A)[1-P(B)]=P(A)P(\bar B),
+\end{pbAligned}}
+\noindent 故$A$，$\bar B$独立，其余证明同理．\par
+\noindent\pbNoteNo{pbManyComplements}将相互独立的事件组中的任何几个事件换成各自的对立事件，所得的新事件组仍相互独立．
+\end{probnote}

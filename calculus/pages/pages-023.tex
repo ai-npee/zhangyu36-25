@@ -1,0 +1,64 @@
+% Source page: pages-023
+\begin{booknote}
+当然，对于具体的函数，比如 $\cos x$，显然它在 $\left(0,\dfrac\pi2\right)$ 上是单调减少的，于是如果有该区间上的 $\cos x_n<\cos y_n$，则有 $x_n>y_n$，这种简单的放缩，往往起到四两拨千斤的作用，可见\bookcrossref{example-2-26}{例 2.26}。
+\end{booknote}
+
+\bookmappedsubsection{body-property-3}{map-property-3}{凹凸性}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 见到 $f''(x)>0$，一般考虑 4 条：$\displaystyle\begin{cases}
+\text{\bookcircled{1}}\ f'(x)>0,\quad f'(x)\text{非常数};\\
+\text{\bookcircled{2}}\ f(x)\text{单调递增},\quad f(x)\text{非常数};\\
+\text{\bookcircled{3}}\ \text{余项放缩};\\
+\text{\bookcircled{4}}\ \text{凹凸性不等式}.
+\end{cases}$
+\end{bookcjkbody}
+
+\begin{booknote}
+\bookrolelabel[plain]{注例}\nobreak\quad 证明当 $f''(x)>0$ 时，有 $\displaystyle\int_a^b f(x)\,\mathrm dx<\dfrac{f(a)+f(b)}2(b-a)$。
+
+\bookprinciple{证}由 $f''(x)>0$，考虑\bookcircled{4}凹凸性不等式，有 $f(x)\le f(a)+\dfrac{f(b)-f(a)}{b-a}(x-a)$，且不恒等，则
+\[
+\begin{aligned}
+\int_a^b f(x)\,\mathrm dx
+&<\int_a^b\left[f(a)+\frac{f(b)-f(a)}{b-a}(x-a)\right]\,\mathrm dx\\
+&=\frac{f(a)+f(b)}2(b-a),
+\end{aligned}
+\]
+一步就证出来了，这是对函数性质深刻掌握的体现。
+\end{booknote}
+
+\bookmappedsubsection{body-property-4}{map-property-4}{对称性}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 无论是函数表达式，还是函数的定义区域表达式，若其表达式具有对称性，则常可利用这个性质化简题目的计算，达到事半功倍的效果。
+\end{bookcjkbody}
+
+\begin{booknumberedheadings}
+% This CJK prose scope ends at the already-open list boundary on p024.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\hypertarget{body-symmetry-1}{}\hyperlink{map-symmetry-1}{\booknumberedheading[][][\BookDetailBookmark{c01-symmetry-1}{（1）关于点的中心对称性}]{关于点的中心对称性。}}
+
+\noindent\begin{minipage}[c]{.71\linewidth}
+\bookproseparagraph 设函数 $f(x)\ (x\in\mathbb R)$，$f(x+a)$ 为奇函数，则 $f(x)$ 关于点 $(a,0)$ 中心对称（\booknavigationlink{sem-c01-symmetry-point-figure}{见图}）。
+\end{minipage}\hfill
+\begin{minipage}[c]{.27\linewidth}\centering\BookRelationPlot{11}\makebox[0pt][r]{\raisebox{58bp}[0pt][0pt]{\booknavigationanchor{sem-c01-symmetry-point-figure}}\kern103bp}\end{minipage}
+
+\bookproseparagraph 具体例子可见\bookcrossref{example-11-13}{例 11.13}。
+
+\hypertarget{body-symmetry-2}{}\hyperlink{map-symmetry-2}{\booknumberedheading[][][\BookDetailBookmark{c01-symmetry-2}{（2）关于直线的对称性}]{关于直线的对称性。}}
+
+\noindent\begin{minipage}[c]{.71\linewidth}
+\bookproseparagraph 设 $f(x)\ (x\in\mathbb R)$，$f(x+a)$ 为偶函数，则 $f(x)$ 关于直线 $x=a$ 对称（\booknavigationlink{sem-c01-symmetry-line-figure}{见图}）。
+\end{minipage}\hfill
+\begin{minipage}[c]{.27\linewidth}\centering\BookRelationPlot{12}\makebox[0pt][r]{\raisebox{55bp}[0pt][0pt]{\booknavigationanchor{sem-c01-symmetry-line-figure}}\kern105bp}\end{minipage}
+
+\hypertarget{body-symmetry-3}{}\hyperlink{map-symmetry-3}{\booknumberedheading[][][\BookDetailBookmark{c01-symmetry-3}{（3）完全对称性}]{完全对称性。}}
+
+\bookproseparagraph 设 $f(x,y,z)$，将 $x,y,z$ 中任意两个字母交换位置后，仍得到与原式 $f$ 恒等的式子，则称 $f(x,y,z)$ 关于 $x,y,z$ 有完全对称性。
+
+\bookproseparagraph 如 $xy+yz+xz$，$\dfrac{x}{y+z}+\dfrac{y}{z+x}+\dfrac{z}{x+y}$，$x^2+y^2+z^2$ 等。
+
+\hypertarget{body-symmetry-4}{}\hyperlink{map-symmetry-4}{\booknumberedheading[][][\BookDetailBookmark{c01-symmetry-4}{（4）轮换对称性}]{轮换对称性。}}
+
+\bookproseparagraph 设 $f(x,y,z)$，将 $x,y,z$ 按如下规则变换：
+\raisebox{-.4\height}{\scalebox{.65}{\BookRelationPlot{13}}}，
+仍得到与原式 $f$ 恒等的式子，则称 $f(x,y,z)$

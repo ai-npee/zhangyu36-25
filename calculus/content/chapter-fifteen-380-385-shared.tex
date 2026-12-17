@@ -1,0 +1,26 @@
+% Shared interfaces local to Chapter 15, actual navigation anchors only.
+\newcommand{\ODEFifteenBodyAnchor}[1]{%
+ \booknavigationanchor{ode15-body-#1}\label{ode15-label-#1}}
+\newcommand{\ODEFifteenMapAnchor}[1]{%
+ \booknavigationanchor{ode15-map-#1}\label{ode15-label-map-#1}}
+\newcommand{\ODEFifteenGuidePreview}[2]{%
+ \IfRefUndefinedExpandable{ode15-label-map-#1}{#2}{\booknavigationlink{ode15-map-#1}{#2}}}
+\newcommand{\ODEFifteenGuideBody}[2]{%
+ \IfRefUndefinedExpandable{ode15-label-#1}{#2}{\booknavigationlink{ode15-body-#1}{#2}}}
+\newcommand{\ODEFifteenSection}[2]{%
+ \IfRefUndefinedExpandable{ode15-label-map-#1}
+ {\BookMapSection[#2][][\ODEFifteenBodyAnchor{#1}]{#2}{}}%
+ {\BookMapSection[#2][ode15-map-#1][\ODEFifteenBodyAnchor{#1}]{#2}{}}}
+\newcommand{\ODEFifteenSubsection}[2]{%
+ \IfRefUndefinedExpandable{ode15-label-map-#1}
+ {\BookMapSubsection[#2][][\ODEFifteenBodyAnchor{#1}]{#2}{}}%
+ {\BookMapSubsection[#2][ode15-map-#1][\ODEFifteenBodyAnchor{#1}]{#2}{}}}
+% The first-order printed taxonomy uses (1),(2), not the default 1.,2. 
+% It shares the natural subsection counter with the actual later p386/p389 types.
+\newcommand{\ODEFifteenFirstType}[2]{%
+ \par\addvspace{.65em}\refstepcounter{subsection}%
+ \BookOutlineHeading{\numexpr2+\BookOutlinePartOffset\relax}{\arabic{subsection}. #2}%
+ {\noindent\hspace*{\BookHeadingIndent}\zhangyuHei\fontsize{11.2bp}{17bp}\selectfont
+  \ODEFifteenBodyAnchor{#1}%
+  \ODEFifteenGuidePreview{#1}{（\arabic{subsection}）#2}\par}%
+ \nobreak\smallskip}

@@ -1,0 +1,111 @@
+% Physical 319 / print 302. Source Ex.13.9 then part 2 and its actual map.
+\begin{bookexample}[example-13-9]
+设 $f(x,y)=\dfrac{x^2-y^2}{x^2+y^2}$，
+$I_1=\displaystyle\lim_{x\to0}\left[\lim_{y\to0}f(x,y)\right]$，
+$I_2=\displaystyle\lim_{y\to0}\left[\lim_{x\to0}f(x,y)\right]$，
+$I_3=\displaystyle\MultiThirteenDLim00 f(x,y)$，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+ {$I_1$，$I_2$存在，$I_3$不存在}
+ {$I_1$，$I_2$，$I_3$均不存在}
+ {$I_1$，$I_2$，$I_3$均存在}
+ {$I_1$，$I_2$不存在，$I_3$存在}
+\bookrole{解} 应选(A)。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\ne0$ 时，$\displaystyle\lim_{y\to0}\frac{x^2-y^2}{x^2+y^2}=1$，$I_1=1$；
+
+\bookproseparagraph 当 $y\ne0$ 时，$\displaystyle\lim_{x\to0}\frac{x^2-y^2}{x^2+y^2}=-1$，$I_2=-1$。
+
+\bookproseparagraph 由二重极限与累次极限的关系知，$I_3$ 不存在。故选(A)。
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookpartheading{研究二元函数的性质}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod{三向解题法}
+\begin{bookguidedmap}[bookblue!80!blue]{132}
+ \node[guidehead,minimum width=64mm] (prop-goal) at (85,0) {研究二元函数的性质};
+ \bookmapgoalprompt{prop-goal}
+ \node[guideprimary,text width=14mm] (prop-cont) at (33,20)
+   {\MultiThirteenMap{continuous}\MultiThirteenTap{continuous}{连续}};
+ \node[guideprimary,text width=20mm] (prop-total) at (88,20)
+   {\MultiThirteenMap{totaldiff}\MultiThirteenTap{totaldiff}{全微分}};
+ \node[guideprimary,text width=36mm,font=\BookSectionHeadingFont\fontsize{11bp}{14bp}\selectfont]
+  (prop-lagr) at (138,42)
+   {\MultiThirteenMap{lagrange}\MultiThirteenTap{lagrange}{二元函数的拉格}\\
+    \MultiThirteenTap{lagrange}{朗日定理}};
+ \node[guideprimary,text width=17mm] (prop-part) at (62,81)
+   {\MultiThirteenMap{partial}\MultiThirteenTap{partial}{偏导数}};
+ \coordinate (prop-bus) at (85,16);
+ \draw[guideedge] (prop-goal.south)--(prop-bus)
+   (prop-cont.north |- prop-bus)--(prop-lagr.north |- prop-bus)
+   (prop-cont.north |- prop-bus)--(prop-cont.north)
+   (prop-total.north |- prop-bus)--(prop-total.north)
+   (prop-lagr.north |- prop-bus)--(prop-lagr.north)
+   (62,16)--(prop-part.north);
+ \bookmapdetailprompt{prop-cont}
+ \bookmapdetailprompt{prop-total}
+ \bookmapdetailprompt{prop-lagr}
+ \MultiThirteenCardNote{prop-part}
+ \node[guidepanel,guidefilled,text width=20mm,inner sep=1.1mm,font=\zhangyuSong\fontsize{8.8bp}{12bp}\selectfont]
+  (prop-joint) at (18,39) {\MultiThirteenMap{continuous-point}\MultiThirteenTap{continuous-point}{连续}\\
+    $\displaystyle\MultiThirteenDLim{x_0}{y_0}f(x,y)$\\
+    $=f(x_0,y_0)$};
+ \node[guidepanel,guidefilled,text width=23.5mm,inner sep=1.1mm,font=\zhangyuSong\fontsize{8.8bp}{12bp}\selectfont]
+  (prop-separate) at (49,39) {\MultiThirteenMap{continuous-separate}\MultiThirteenTap{continuous-separate}{单变量连续}\\
+    $\displaystyle\MultiThirteenLimX f(x,y_0)$\\
+    $=f(x_0,y_0)$；\\
+    $\displaystyle\MultiThirteenLimY f(x_0,y)$\\
+    $=f(x_0,y_0)$};
+ \node[inner sep=0pt,font=\fontsize{8.8bp}{10bp}\selectfont] at (32.8,52)
+   {$\substack{\Rightarrow\\[-.35em]\nLeftarrow}$};
+ \coordinate (prop-cont-bus) at (33,34);
+ \draw[guideedge] (prop-cont.south)--(prop-cont-bus)
+   (prop-joint.north |- prop-cont-bus)--(prop-separate.north |- prop-cont-bus)
+   (prop-joint.north |- prop-cont-bus)--(prop-joint.north)
+   (prop-separate.north |- prop-cont-bus)--(prop-separate.north);
+ \node[guidepanel,guidefilled,text width=36mm,inner sep=1.3mm,font=\zhangyuSong\fontsize{8.8bp}{12.8bp}\selectfont]
+  (prop-total-note) at (88,37)
+   {可微判定：\\\bookmapcircled{1}写 $\Delta z$；\\\bookmapcircled{2}写 $\mathrm dz$；\\
+    \bookmapcircled{3}计算 $\displaystyle\lim_{\rho\to0}\frac{\Delta z-\mathrm dz}{\rho}\overset{?}{=}0$，\\
+    为 $0$，即可微。否则，即不可微};
+ \draw[guideedge] (prop-total.south)--(prop-total-note.north);
+ \node[guideleaf,text width=12mm,font=\zhangyuSong\fontsize{8.8bp}{11.2bp}\selectfont]
+  (prop-concept) at (47,100)
+   {\MultiThirteenMap{partial-concept}\MultiThirteenTap{partial-concept}{概念}};
+ \node[guideleaf,text width=24mm,font=\zhangyuSong\fontsize{8.8bp}{11.2bp}\selectfont]
+  (prop-econ) at (73,100)
+   {\MultiThirteenMap{partial-econ}\MultiThirteenTap{partial-econ}{偏导数经济应}\\
+    \MultiThirteenTap{partial-econ}{用（仅数学三）}};
+ \coordinate (prop-part-bus) at (62,96);
+ \draw[guideedge] (prop-part.south)--(prop-part-bus)
+   (prop-concept.north |- prop-part-bus)--(prop-econ.north |- prop-part-bus)
+   (prop-concept.north |- prop-part-bus)--(prop-concept.north)
+   (prop-econ.north |- prop-part-bus)--(prop-econ.north);
+ \node[guidepanel,guidefilled,text width=42mm,inner sep=1.2mm,font=\zhangyuSong\fontsize{8.7bp}{11.3bp}\selectfont]
+  (prop-econ-card) at (68,117)
+   {\MultiThirteenMap{partial-cost}\MultiThirteenTap{partial-cost}{\bookmapcircled{1}联合成本函数；}\\
+    \MultiThirteenMap{partial-demand}\MultiThirteenTap{partial-demand}{\bookmapcircled{2}需求函数的边际分析}};
+ \draw[guideedge] (prop-econ.south)--(prop-econ.south |- prop-econ-card.north);
+ \node[guideleaf,text width=12mm,font=\zhangyuSong\fontsize{8.8bp}{11.2bp}\selectfont]
+  (prop-theorem) at (117,66)
+   {\MultiThirteenMap{lagrange-theorem}\MultiThirteenTap{lagrange-theorem}{定理}};
+ \node[guideleaf,text width=23mm,font=\zhangyuSong\fontsize{8.8bp}{11.2bp}\selectfont]
+  (prop-warning) at (156,66)
+   {\MultiThirteenMap{lagrange-note}\MultiThirteenTap{lagrange-note}{注意事项}};
+ \coordinate (prop-last-bus) at (138,62);
+ \draw[guideedge] (prop-lagr.south)--(prop-last-bus)
+   (prop-theorem.north |- prop-last-bus)--(prop-warning.north |- prop-last-bus)
+   (prop-theorem.north |- prop-last-bus)--(prop-theorem.north)
+   (prop-warning.north |- prop-last-bus)--(prop-warning.north);
+ \node[guidepanel,guidefilled,text width=34mm,inner sep=1.2mm,font=\zhangyuSong\fontsize{8.6bp}{12bp}\selectfont]
+  (prop-theorem-card) at (117,80)
+   {设 $f(x,y)$ 定义在区域 $D$ 上，且 $\displaystyle\MultiThirteenPart{f(x,y)}x=0$，\\
+    $\displaystyle\MultiThirteenPart{f(x,y)}y=0$，$(x,y)\in D$，\\
+    则 $f(x,y)=C$（常数），\\ $(x,y)\in D$};
+ \node[guidepanel,guidefilled,text width=32mm,inner sep=1.2mm,font=\zhangyuSong\fontsize{8.6bp}{12bp}\selectfont]
+  (prop-warning-card) at (156,80)
+   {设 $f(x,y)$ 定义在区域 $D$ 上，当 $\displaystyle\MultiThirteenPart{f(x,y)}x=0$ 时，
+    无法得到 $f(x,y)$ 只是 $y$ 的函数，即不能得到 $f(x,y)=g(y)$};
+ \draw[guideedge] (prop-theorem.south)--(prop-theorem-card.north)
+  (prop-warning.south)--(prop-warning-card.north);
+\end{bookguidedmap}

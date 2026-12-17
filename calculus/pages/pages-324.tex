@@ -1,0 +1,60 @@
+% Source physical 341 / printed 324. Answers 13.38, starts 13.39.
+\bookrole{解}令 $G(x,y,z)=xf(x+y)-z$，由公式法，知
+\[
+\begin{aligned}
+ \frac{\mathrm dz}{\mathrm dx}
+ &=-\frac{\dfrac{\partial(F,G)}{\partial(y,x)}}{\dfrac{\partial(F,G)}{\partial(y,z)}}
+ =-\frac{\MultiThirteenDet{\frac{\partial F}{\partial y}}{\frac{\partial F}{\partial x}}
+ {\frac{\partial G}{\partial y}}{\frac{\partial G}{\partial x}}}
+ {\MultiThirteenDet{\frac{\partial F}{\partial y}}{\frac{\partial F}{\partial z}}
+ {\frac{\partial G}{\partial y}}{\frac{\partial G}{\partial z}}}
+ =-\frac{\begin{vmatrix} F'_y&F'_x\\xf'&f+xf'\end{vmatrix}}
+ {\begin{vmatrix} F'_y&F'_z\\xf'&-1\end{vmatrix}}\\[.6em]
+ &=\frac{(f+xf')F'_y-xf'F'_x}{F'_y+xf'F'_z}.
+\end{aligned}
+\]
+\begin{booknote}
+本题亦可用下面的方法求解。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 分别在 $z=xf(x+y)$ 和 $F(x,y,z)=0$ 的两端对 $x$ 求导，得
+\[
+ \begin{cases}
+ \dfrac{\mathrm dz}{\mathrm dx}=f+x\left(1+\dfrac{\mathrm dy}{\mathrm dx}\right)f',\\[.6em]
+ F'_x+F'_y\dfrac{\mathrm dy}{\mathrm dx}+F'_z\dfrac{\mathrm dz}{\mathrm dx}=0,
+ \end{cases}
+\]
+整理后得
+\[
+ \begin{cases}
+ -xf'\dfrac{\mathrm dy}{\mathrm dx}+\dfrac{\mathrm dz}{\mathrm dx}=f+xf',\\[.6em]
+ F'_y\dfrac{\mathrm dy}{\mathrm dx}+F'_z\dfrac{\mathrm dz}{\mathrm dx}=-F'_x,
+ \end{cases}
+\]
+由此解得
+\[
+ \frac{\mathrm dz}{\mathrm dx}=\frac{(f+xf')F'_y-xf'F'_x}{F'_y+xf'F'_z}.
+\]
+\end{bookcjkbody}
+\end{booknote}
+\end{bookexample}
+
+\begin{bookexample}[example-13-39]
+设函数 $f(x,y)$ 的一阶偏导数连续，在点 $(1,0)$ 的某邻域内有
+$f(x,y)=1-x-2y+o\bigl(\sqrt{(x-1)^2+y^2}\bigr)$ 成立。
+记 $z(x,y)=f(\mathrm e^y,x+y)$，则 $\left.\mathrm d[z(x,y)]\right|_{(0,0)}=$\bookblank[4em]。
+\bookrole{解}应填 $-2\,\mathrm dx-3\,\mathrm dy$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 将 $f(x,y)$ 写成 $-(x-1)-2(y-0)+o\bigl(\sqrt{(x-1)^2+(y-0)^2}\bigr)$
+便可知，$f(1,0)=0$，$f'_1(1,0)=-1$，$f'_2(1,0)=-2$。
+
+\bookproseparagraph 再写出如下的复合结构图：
+\[
+ \MultiThirteenExpSumStructure
+\]
+\bookproseparagraph 于是有
+\[
+\begin{gathered}
+ \frac{\partial z}{\partial x}=f'_2(\mathrm e^y,x+y)\cdot 1,\\[.35em]
+ \frac{\partial z}{\partial y}=f'_1(\mathrm e^y,x+y)\cdot \mathrm e^y+f'_2(\mathrm e^y,x+y)\cdot1,
+\end{gathered}
+\]

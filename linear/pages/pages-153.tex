@@ -1,0 +1,30 @@
+% 印153，物理169；原书例9.13长注跨页，续解答例9.15。
+\par\medskip 但绝大部分考生可能并不知道柯西－布涅科夫斯基不等式，故命题组在命制此题时，是用了高层次的知识来考查考生的基本计算能力，当然也可使对代数学有深厚功底的考生获益．
+\end{booknote}
+\end{bookexample}
+\Needspace{80mm}
+\begin{bookexample}[ex_quad_14]
+设$\LAA$为正定矩阵，证明：$\LQTxy$．
+\begin{bookproof}
+$\LAA=\LSimP\LAT\LQL\LSimP$，$\LSimP\LAT=\LSimP^{-1}\Rightarrow\LQx\LAT\LSimP\LAT\LQL\LSimP\LQx+\LQy\LAT\LSimP\LAT\LQL^{-1}\LSimP\LQy=(\LSimP\LQx)\LAT\LQL(\LSimP\LQx)+(\LSimP\LQy)\LAT\LQL^{-1}(\LSimP\LQy)$
+\LArow[6]{\hspace*{5.7em}$\displaystyle=\LQTsum\LQTval x+\LQTsum\LQTdual,$}
+\LArow[8]{其中$\LSimP\LQx=\LQTcl x,\ \LSimP\LQy=\LQTcl y$，即$\LQx=\LSimP\LAT\LQTcl x,\ \LQy=\LSimP\LAT\LQTcl y$，故}
+\LAeq[6]{\LQx\LAT\LQy=[\,x_1,\,\cdots,\,x_n\,]\LSimP\LSimP\LAT\LQTcl y=\LQTsum x_i y_i.}
+\par\addvspace{6bp}由于$\displaystyle\LQTval x+\LQTdual\ge2\sqrt{\lambda_i}\cdot\frac{1}{\sqrt{\lambda_i}}x_i y_i=2x_i y_i$，于是$\LQTxy$．
+\end{bookproof}
+\end{bookexample}
+\begin{bookexample}[ex_quad_15]
+设$n$元实二次型$\LQfun$的二次型矩阵为
+\LAeq[6]{\LAA=\begin{bmatrix}1&-\dfrac12&&&\\[4bp]
+-\dfrac12&1&\ddots&&\\&\ddots&\ddots&\ddots&\\
+&&\ddots&1&-\dfrac12\\[4bp]&&&-\dfrac12&1\end{bmatrix}.}
+\begin{bookquestions}
+\item\label{quad15_pos} 证明：$\LQfun$正定；
+\item\label{quad15_min} 若$\LQfun$在条件$x_n=a>0$下的最小值为$\dfrac{n+1}n$，求$a$的值及$n=3$时的最小值点．
+\end{bookquestions}
+\begin{booktext}
+\LSBanswer{quad15_pos}{证}$\begin{aligned}[t]
+2\LQfun&=2x_1^2+2x_2^2+\cdots+2x_{n-1}^2+2x_n^2-2x_1x_2-2x_2x_3-\cdots-2x_{n-1}x_n\\
+&=x_1^2+(x_2-x_1)^2+(x_3-x_2)^2+\cdots+(x_n-x_{n-1})^2+x_n^2\ge0,\end{aligned}$
+\LArow[3]{故}
+\LAeq[0]{2\LQfun=0\iff\left\{\begin{array}{@{}l@{}}x_1=0,\\x_2-x_1=0,\\x_3-x_2=0,\\\cdots\cdots\\x_n-x_{n-1}=0,\end{array}\right.}

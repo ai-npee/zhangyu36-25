@@ -1,0 +1,42 @@
+% 2025 source physical 197, printed 180. Chapter 7 opens.
+\providecommand{\BookResearchMapCard}[2]{}
+\providecommand{\BookResearchCounterpart}[2]{#2}
+\chapter{一元函数微分学的应用（三）——物理应用与经济应用}
+\bookpartheading[求解物理应用题（仅数学一、数学二）]{%
+  \parbox[t]{55mm}{\raggedright 求解物理应用题\\\makebox[55mm][l]{\hspace*{-4mm}（仅数学一、数学二）}}}
+\bookmethod[6mm]{三向解题法}
+
+\begin{bookguidedmap}[bookblue!80!blue]{89}
+  \node[guidehead,text width=94mm,minimum height=10mm] (goal) at (83,0)
+    {求解物理应用题（仅数学一、数学二）};
+  \BookResearchMapCard{c07-physical}{goal}
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,text width=38mm] (rate) at (42,19)
+    {\hypertarget{app7-map-phys-rate}{}\hyperlink{app7-body-phys-rate}{寻找并建立相关变化率等式并求解}};
+  \node[guideprimary,text width=45mm] (micro) at (105,19)
+    {\hypertarget{app7-map-phys-micro}{}\hyperlink{app7-body-phys-micro}{根据题设写出物理量微元（微段常量化），建立等式并求解}};
+  \draw[guideedge] (goal.south)--(83,14) (42,14)--(105,14)
+    (42,14)--(rate.north) (105,14)--(micro.north);
+  \bookmapdetailprompt{rate}
+  \bookmapdetailprompt{micro}
+  \node[guidepanel,text width=45.6mm,font=\zhangyuSong\fontsize{9.2bp}{13.5bp}\selectfont]
+    (rates) at (42,40) {%
+    \raggedright\lineskip=3bp\relax
+    \noindent\makebox[0pt][l]{\bookcircled{1}}%
+    \makebox[\linewidth][c]{$\displaystyle v=\frac{\mathrm dx}{\mathrm dt}$，}\par
+    \vskip.18em
+    \centerline{$\displaystyle a=\frac{\mathrm dv}{\mathrm dt}
+      =\frac{\mathrm dv}{\mathrm dx}\cdot\frac{\mathrm dx}{\mathrm dt}
+      =v\cdot\frac{\mathrm dv}{\mathrm dx}$。}
+    \vskip.50em
+    \noindent\bookcircled{2}\nobreak\hspace{.29em}%
+    $\begin{bookmapgroup}y=y(t),\\x=x(t),\end{bookmapgroup}$%
+    \nobreak\hspace{.40em}{\xeCJKsetup{CJKecglue={\hskip.08em}}%
+      \mbox{且$y$对$t$的变化率}\\
+      与$ax$对$t$的变化率成正比，则}\par
+    \vskip.24em
+    \centerline{$\displaystyle\frac{\mathrm dy}{\mathrm dt}=ka\frac{\mathrm dx}{\mathrm dt}$} };
+  \node[guidepanel,text width=37mm,font=\zhangyuSong\fontsize{9.2bp}{13.5bp}\selectfont]
+    (ode) at (105,45) {$A$ 对 $t$ 的变化率与 $B$ 成正比，即 $\dfrac{\mathrm dA}{\mathrm dt}=kB$，建立微分方程并求解};
+  \draw[guideedge] (rate.south)--(rates.north) (micro.south)--(ode.north);
+\end{bookguidedmap}

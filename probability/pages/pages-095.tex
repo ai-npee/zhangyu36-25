@@ -1,0 +1,42 @@
+% source-page: pages-095
+\pbturn
+\pbeq{\pbGlln\ .}
+\end{booktext}
+\pbEThin
+\begin{bookexample}[probexGAB]
+\pbBDense
+设总体$X$服从参数为$2$的\bookcrossref{pbBExponential}{指数分布}，$X_1$，$X_2$，$\cdots$，$X_n$为来自总体$X$的简单随机样本，则当$n\to\infty$时，$Y_n=\pbGavgSq$依概率收敛于\bookblank[4em]．
+\begin{booksolution}
+\pbESol{probexGAB}应填$\dfrac12$．\par
+本题主要考查\bookcrossref{pbGKhintchine}{辛钦大数定律}．由题设，$X_i(i=1,2,\cdots,n)$均服从参数为$2$的\bookcrossref{pbBExponential}{指数分布}，因此，
+\pbeq{E(X_i^2)=DX_i+(EX_i)^2=\frac2{\lambda^2}=\frac12\ .}
+根据\bookcrossref{pbGKhintchine}{辛钦大数定律}，若$X_1$，$X_2$，$\cdots$，$X_n$独立同分布且具有相同的数学期望，即$EX_i=\mu$，则对任意的正数$\varepsilon$，有
+\pbgap{4}
+\pbeq{\pbGkh\ ,}
+\noindent 从而，本题有
+\pbeq{\pbGnlim P\left\{\left|\pbGavgSq-\frac12\right|<\varepsilon\right\}=1\ ,}
+\pbgap{5}
+\noindent 即当$n\to\infty$时，$Y_n=\pbGavgSq$依概率收敛于$\dfrac12$．
+\end{booksolution}
+\end{bookexample}
+\pbgap{7}
+\pbsec{pbGclt}{用中心极限定理求概率}
+\pbgap{8}
+\pbBTopic{pbGLevy}{列维 - 林德伯格定理}
+\begin{booktext}
+\pbBDense
+假设$\{X_n\}$是独立同分布的随机变量序列，如果$EX_i=\mu$，$DX_i=\sigma^2>0(i=1,2,\cdots)$存在，则$\{X_n\}$服从中心极限定理，即对任意的实数$x$，有
+\pbeq{\pbGlev=\pbGnorm{-\frac12 t^2}\ .}
+\end{booktext}
+\begin{booknote}[top=5bp,bottom=5bp]
+\pbFNoteTight
+\setcounter{pbBtype}{0}\pbBInline 满足定理的三个条件“独立、同分布、期望与方差存在”，缺一不可．
+\pbBType 只要$X_n$满足定理条件，那么当$n$很大时，独立同分布随机变量的和$\pbGsum X_i$近似服从正态分布$N(n\mu,n\sigma^2)$，由此可知，当$n$很大时，有
+\pbeq{P\left\{a<\pbGsum X_i<b\right\}\approx\Phi\left(\frac{b-n\mu}{\sqrt n\sigma}\right)-\Phi\left(\frac{a-n\mu}{\sqrt n\sigma}\right)\ ,}
+\noindent 这常常是解题的依据．只要题目涉及独立同分布随机变量的和$\pbGsum X_i$，我们就要考虑独立同分布的中心极限定理．
+\end{booknote}
+\pbgap{5}
+\pbBTopic{pbGMoivre}{棣莫弗 - 拉普拉斯定理}
+\begin{booktext}
+\pbBDense
+假设随机变量$Y_n\sim B(n,p)(0<p<1,n\geqslant 1)$，则对任意实数$x$，有

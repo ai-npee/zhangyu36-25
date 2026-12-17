@@ -1,0 +1,51 @@
+% Source page: pages-004 -- continued equality-transformation branches.
+% Printed continuation rail; content is pre-boxed so anchors are emitted once.
+\begingroup
+\newsavebox{\ChapterOneAuditRailFour}
+\begin{lrbox}{\ChapterOneAuditRailFour}
+\begin{minipage}[t]{.94\linewidth}
+\noindent\begin{minipage}[t]{.31\linewidth}\vspace{0pt}
+\bookmapdetail[outline]{\hyperlink{body-eq-316}{3.1.6 倒置法}}{将题给表达式取倒数，改变表达式结构，常用于分母复杂、分子单一的情形，即将“$\triangle$”$\to$“$\triangledown$”。}
+\end{minipage}\hfill
+\begin{minipage}[t]{.35\linewidth}\vspace{0pt}
+\bookmapdetail[outline]{\hyperlink{body-eq-317}{3.1.7 平方开方法}}{\bookmapcircled{1}倒数之和。\\\bookmapcircled{2}线性组合。\\\bookmapcircled{3}$a^2+b^2+c^2$，$a+b+c$，$ab+bc+ac$，$(a+b)^2+(b+c)^2+(c+a)^2$ 的关系。\\\bookmapcircled{4}三角函数的倍角公式。\\\bookmapcircled{5}平方后可简化。}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}\vspace{0pt}
+\bookmapdetail[outline]{\hyperlink{body-eq-318}{3.1.8 特殊值法}}{令 $x=x_0$，使欲求表达式与条件表达式产生联系。}
+\end{minipage}
+
+\par\addvspace{7mm}
+\noindent\begin{minipage}[t]{.61\linewidth}\vspace{0pt}
+\bookmapdetail[outline]{\hyperlink{body-eq-319}{3.1.9 因式分解法}}{
+$\displaystyle a^2+ab+b^2=\frac{a^3-b^3}{a-b}$，\\
+$\displaystyle a^2-ab+b^2=\frac{a^3+b^3}{a+b}$。\\
+当 $n$ 为正整数时，\\
+$\displaystyle a^{n-1}+a^{n-2}b+\cdots+ab^{n-2}+b^{n-1}=\frac{a^n-b^n}{a-b}$。\\
+当 $n$ 为正奇数时，\\
+$\displaystyle a^{n-1}-a^{n-2}b+\cdots-ab^{n-2}+b^{n-1}=\frac{a^n+b^n}{a+b}$。}
+\end{minipage}\hfill
+\begin{minipage}[t]{.35\linewidth}\vspace{0pt}
+\bookmapdetail[outline]{\hyperlink{body-eq-3110}{3.1.10 整数幂和法}}{$1^k+2^k+\cdots+n^k={}$\\[.35em]$\displaystyle\frac1{k+1}n^{k+1}+R_k$}
+\end{minipage}
+
+\par\addvspace{7mm}
+\noindent\begin{minipage}[t]{.49\linewidth}\vspace{0pt}
+\bookmapdetail[outline]{\hyperlink{body-eq-3111}{3.1.11 三角公式法}}{\bookmapcircled{1}$a\sin x+b\cos x=\sqrt{a^2+b^2}\sin(x+\varphi)$，其中 $\varphi$ 为向量 $(a,b)$ 的方向角。\\
+\bookmapcircled{2}$a\sin^2x+b\sin x\cos x+c\cos^2x={}$\\[.35em]
+$\displaystyle\sqrt{\left(\frac b2\right)^2+\left(\frac{c-a}2\right)^2}\cdot\sin(2x+\varphi)+\frac{a+c}2$，\\[.35em]
+其中 $\varphi$ 为向量 $\displaystyle\left(\frac b2,\frac{c-a}2\right)$ 的方向角。\\
+\bookmapcircled{3}$\displaystyle\tan\left(\frac\pi4-\alpha\right)=\frac{1-\tan\alpha}{1+\tan\alpha}$。}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}
+\bookmapdetail[outline]{\hyperlink{body-eq-3112}{3.1.12 共轭法}}{\bookmapcircled{1}见到 $\sqrt a-\sqrt b$，可考虑其共轭式 $\sqrt a+\sqrt b$。\\
+\bookmapcircled{2}$\sin x$ 与 $\cos x$ 互为共轭式。\\
+\bookmapcircled{3}见到 $a\sin x+b\cos x$，可考虑其共轭式 $b\sin x-a\cos x$。\\
+\bookmapcircled{4}见到 $\cos ax\cos bx$，可考虑其共轭式 $\sin ax\sin bx$。}
+\end{minipage}
+\end{minipage}
+\end{lrbox}
+\pgfmathsetmacro{\ChapterOneAuditRailLength}{(\ht\ChapterOneAuditRailFour+\dp\ChapterOneAuditRailFour)/1mm}
+\begin{bookguidedmap}[bookblue!80!blue]{\ChapterOneAuditRailLength}
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (9,0) {\usebox{\ChapterOneAuditRailFour}};
+\end{bookguidedmap}
+\endgroup

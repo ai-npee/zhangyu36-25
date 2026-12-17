@@ -1,0 +1,52 @@
+% Source page: pages-019
+\[
+f'(\cos x)=\bookpiecewise{1, & x\in\left(0,\dfrac\pi2\right),\\ -1, & x\in\left(\dfrac\pi2,\pi\right),}
+\]
+故 $f'(\cos x)$ 在 $(0,\pi)$ 上不连续，有一个跳跃间断点。
+\end{bookexample}
+
+\begin{bookexample}设 $f(x)=e^{-\frac x2}\sqrt{\sin x}$，求曲线 $y=f(x)$ 在 $[0,+\infty)$ 上绕 $x$ 轴旋转一周所得旋转体的体积。
+\bookrole{解}所求旋转体体积为
+\[
+\begin{aligned}
+V&=\pi\int_0^{+\infty}f^2(x)\,\mathrm dx
+=\sum_{n=0}^{\infty}\pi\int_{2n\pi}^{(2n+1)\pi}e^{-x}\sin x\,\mathrm dx\\
+&=\sum_{n=0}^{\infty}\pi\left.\frac{\begin{vmatrix}(e^{-x})'&(\sin x)'\\e^{-x}&\sin x\end{vmatrix}}{(-1)^2+1^2}\right|_{2n\pi}^{(2n+1)\pi}
+=\frac\pi2\sum_{n=0}^{\infty}\left.(-\sin x-\cos x)e^{-x}\right|_{2n\pi}^{(2n+1)\pi}\\
+&=\frac\pi2\sum_{n=0}^{\infty}\left(e^{-2n\pi}e^{-\pi}+e^{-2n\pi}\right)
+=\frac{\pi(1+e^{-\pi})}{2}\sum_{n=0}^{\infty}e^{-2n\pi}\\
+&=\frac{\pi(1+e^{-\pi})}{2}\cdot\frac1{1-e^{-2\pi}}
+=\frac{\pi}{2(1-e^{-\pi})}.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}设函数 $y=y(x)$ 由
+$\begin{cases}
+x=2t+|t|,\\
+y=|t|\sin t
+\end{cases}$
+确定，则 $\left.\dfrac{\mathrm dy}{\mathrm dx}\right|_{t=0}=\bookblank[3em]$。
+\bookrole{解}应填 0。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $t=0$ 时，$\begin{cases}x=0,\\y=0.\end{cases}$ 当 $t>0$ 时，有 $\begin{cases}x=3t,\\y=t\sin t,\end{cases}$ 所以
+\[
+y'_+(0)=\lim_{t\to0^+}\frac{y(t)-y(0)}{x(t)-x(0)}
+=\lim_{t\to0^+}\frac{t\sin t}{3t}=0\text{；}
+\]
+
+\bookproseparagraph 当 $t<0$ 时，有 $\begin{cases}x=t,\\y=-t\sin t,\end{cases}$ 所以
+\[
+y'_-(0)=\lim_{t\to0^-}\frac{y(t)-y(0)}{x(t)-x(0)}
+=\lim_{t\to0^-}\frac{-t\sin t}{t}=0.
+\]
+
+\bookproseparagraph 综上，$\left.\dfrac{\mathrm dy}{\mathrm dx}\right|_{t=0}=0$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookmappedsubsection{body-o-16}{map-o-16}{函数族 \texorpdfstring{$f_n(x)$}{fₙ(x)} 型}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 也可称整标函数型，意为表达式与 $n$ 有关，一般记为 $f_n(x)$ 或 $a_n(x)$。
+\end{bookcjkbody}

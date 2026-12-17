@@ -1,0 +1,48 @@
+% source-page: pages-078; physical 94; folio visually checked.
+\pbturn
+\pbeq{\begin{pbAligned}
+ &\mathrel{\overset{\text{令 }X-Y=Z}{\underset{Z\sim N(0,2)}{=\!=}}}\frac12 E(|Z|)=\frac12\cdot\frac1{\sqrt{2\pi}\cdot\sqrt2}\pbFMint |z|\mathrm e^{-z^2/4}\mathrm dz\\[6bp]
+ &=\frac1{\sqrt{2\pi}\cdot\sqrt2}\int_0^{+\infty}z\mathrm e^{-z^2/4}\mathrm dz\\[5bp]
+ &=\frac1{\sqrt{2\pi}\cdot\sqrt2}\left.\bigl(-2\mathrm e^{-\frac{z^2}4}\bigr)\right|_0^{+\infty}=\frac1{\sqrt\pi}.
+\end{pbAligned}}
+\pbgap{2}
+同理，$\displaystyle E(\pbFMmn)=\frac{EX+EY-E(|X-Y|)}2=-\frac{E(|X-Y|)}2=-\frac1{\sqrt\pi}$．
+\end{booksolution}
+\begin{booknote}[before skip=7bp,after skip=5bp,top=5bp,bottom=5bp]
+因$\pbFMmx+\pbFMmn=X+Y$，故
+\pbeq{E(\pbFMmn)=EX+EY-E(\pbFMmx)=0+0-\frac1{\sqrt\pi}=-\frac1{\sqrt\pi}\ .}
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[probexFAD]
+设$X$与$Y$独立同分布于$N(\mu,\sigma^2)$，求$E(\pbFMmx)$，$E(\pbFMmn)$．
+\begin{booksolution}
+\pbBSolAnchor{probexFAD}令$U=\dfrac{X-\mu}{\sigma}$，$V=\dfrac{Y-\mu}{\sigma}$，则$U$和$V$独立同分布于$N(0,1)$．又
+\pbeq{X=\sigma U+\mu,\quad Y=\sigma V+\mu,}
+\noindent 且
+\pbeq{\begin{pbAligned}
+ \pbFMmx&=\sigma(\max\{U,V\})+\mu,\\
+ \pbFMmn&=\sigma(\min\{U,V\})+\mu,
+\end{pbAligned}}
+\noindent 由\ProbLink{probexFAC}{上题}，可得
+\pbeq{\begin{pbAligned}
+ E(\pbFMmx)&=\mu+\sigma E(\max\{U,V\})=\mu+\frac{\sigma}{\sqrt{\pi}}\ ,\\[1bp]
+ E(\pbFMmn)&=\mu+\sigma E(\min\{U,V\})=\mu-\frac{\sigma}{\sqrt{\pi}}\ .
+\end{pbAligned}}
+\end{booksolution}
+\end{bookexample}
+\pbBTopic{pbFMeanAbs}{绝对值函数\texorpdfstring{$|X-Y|$}{|X-Y|}}
+\begin{booktext}
+从数字$0,1,\cdots,n$中任取两个不同的数字，则这两个数字之差的绝对值的数学期望$\displaystyle E(|X-Y|)=\frac{n+2}3$．
+\end{booktext}
+\begin{booknote}[before skip=3bp,after skip=0bp,top=4bp,bottom=4bp]
+\pbterm{证}\quad 记$X$与$Y$为任取的两个不同数字，则
+\pbeq{P\{X=i,Y=j\}=\frac1{(n+1)n},i,j=0,1,\cdots,n;i\ne j\ ,}
+\pbSo{于是}{\begin{pbAligned}[t]
+ E(|X-Y|)&=\frac1{(n+1)n}\sum_{i=0}^n\left[\textstyle\sum_{j=0}^i(i-j)+\textstyle\sum_{j=i+1}^n(j-i)\right]\\[1bp]
+ &=\frac1{(n+1)n}\sum_{i=0}^n\left\{\frac{i(i+1)}2+\frac{(n-i)[(n-i)+1]}2\right\}\\[1bp]
+ &=\frac1{(n+1)n}\sum_{i=0}^n\left[i^2+\frac{n(n+1)}2-in\right]\\[1bp]
+ &=\frac1{(n+1)n}\left[\frac{n(n+1)(2n+1)}6+\frac{n(n+1)^2}2-n\cdot\frac{n(n+1)}2\right]\\[1bp]
+ &=\frac{2n+1}{6}+\frac{n+1}2-\frac n2\\[3bp]
+ &=\frac{n+2}3.
+\end{pbAligned}}
+\end{booknote}

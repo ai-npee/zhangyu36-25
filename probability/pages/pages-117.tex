@@ -1,0 +1,49 @@
+% source-page: pages-117
+\pbturn
+\pbLateIPlot{117-001}
+\pbLateIReject{pbIRejF}{方差未知，左侧检验}{未知}\pbLateILeft{\pbLateIOT}
+\pbLateIPlot{117-002}
+\end{booktext}
+\begin{booknote}[top=5bp,bottom=5bp]
+\pbFNoteTight \pbLateIRef{pbIReject}{拒绝域}的“形式”与\pbLateIRef{pbIHypPair}{备择假设}$H_1$的“形式”一致，便于记忆．
+\end{booknote}
+\pbEThick
+\begin{bookexample}[probexIAL]
+\pbBDense
+设$X_1,X_2,\cdots,X_{16}$是来自正态总体$N(\mu,2^2)$的样本，样本均值为$\pbHX$，则在显著性水平$\alpha=0.05$下检验假设$H_0\colon\mu=5$，$H_1\colon\mu\ne5$的拒绝域为\bookblank[4em]．$(\Phi(1.96)=0.975,\Phi(1.65)=0.95)$
+\begin{booksolution}
+\pbESol{probexIAL}应填$(-\infty,4.02]\cup[5.98,+\infty)$．
+
+由“\bookcrossref{pbIRejA}{\ref*{pbITest}、\ref*{pbIHypothesis}.（\ref*{pbIReject}）\pbRing{\ref*{pbIRejA}}}”可知，本题假设检验的拒绝域为
+\pbeq{\pbLateIR{\pbLateIZ}\ ,}
+\noindent 其中$\mu_0=5$，$\sigma=2$，$n=16$，$z_{\pbLateIA}=z_{0.025}=1.96$，则拒绝域为
+\pbeq{(-\infty,4.02]\cup[5.98,+\infty)\ .}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexIAM]
+\pbBDense
+对正态总体的数学期望$\mu$进行假设检验，如果在显著性水平$\alpha=0.05$下接受$H_0\colon\mu=\mu_0$，$H_1\colon\mu>\mu_0$，那么在显著性水平$\alpha=0.01$下\bookchoiceblank[2em]．
+\bookchoices[mode=two,label=cnparen]{必接受$H_0$}{必拒绝$H_0$，接受$H_1$}{可能接受也可能拒绝$H_0$}{拒绝$H_0$，可能接受也可能拒绝$H_1$}
+\begin{booksolution}
+\pbESol{probexIAM}应选（A）．
+\pbgap{4}
+\pbSide{-3}{figure-117-003}
+\hspace*{2em}\hangindent=-44mm\hangafter=0 如\bookcrossref{pbIMfig}{图}所示，拒绝域为$[\mu_0+\Delta,+\infty)$，无论$\Delta=\pbLateIOZ$，还是$\Delta=\pbLateIOT$，当$\alpha$变小时，总有$z_\alpha$变大，$t_\alpha(n-1)$变大，$\mu_0+\Delta$变大，拒绝域变小，所以在$\alpha=0.05$下接受$H_0$，那么在$\alpha=0.01$下必接受$H_0$，选择（A）．\par
+\end{booksolution}
+\end{bookexample}
+\pbgap{34}
+\pbBTopic{pbIErrors}{两类错误}
+\begin{booktext}
+\pbBDense
+\indent\phantomsection\label{pbIFirstError}\pbmark{3}{第一类错误（弃真）}%
+\pbGnote{42}{10.5}{\pbGCue{0,3.5}{$\alpha$：保护$H_0$}\pbGCue{0,-1.9}{$H_0$是在长期实践中的真理，一般不推翻．}}%
+第一类错误（“弃真”）：若$H_0$为真，按检验法则，否定了$H_0$，此时犯了“弃真”的错误，这种错误称为第一类错误，犯第一类错误的概率为$\alpha=P\{\text{拒绝}\,H_0\mid H_0\,\text{为真}\}$．
+
+\indent\phantomsection\label{pbISecondError}\pbmark{3}{第二类错误（取伪）}%
+第二类错误（“取伪”）：若$H_0$不真，按检验法则，接受$H_0$，此时犯了“取伪”的错误，这种错误称为第二类错误，犯第二类错误的概率为$\beta=P\{\text{接受}\,H_0\mid H_0\,\text{为假}\}$．
+\end{booktext}
+\pbEThin
+\begin{bookexample}[probexIAN]
+\pbBDense
+设$X_1,X_2,\cdots,X_{16}$是来自总体$N(\mu,4)$的简单随机样本，考虑假设检验问题：$H_0\colon\mu\leqslant10$，$H_1\colon\mu>10$．$\Phi(x)$表示标准正态分布函数．若该检验问题的拒绝域为$W=\{\pbHX>11\}$，其中$\pbHX=\dfrac1{16}\sum_{i=1}^{16}X_i$，则$\mu=11.5$时，该检验犯\pbLateIRef{pbISecondError}{第二类错误}的概率为\bookchoiceblank[2em]．
+\bookchoices[mode=four,label=cnparen]{$1-\Phi(1)$}{$1-\Phi(0.5)$}{$1-\Phi(1.5)$}{$1-\Phi(2)$}

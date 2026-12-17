@@ -1,0 +1,87 @@
+% Original p368–375 diagrams. Every curve is editable in TikZ.
+\usetikzlibrary{patterns}
+\newcommand{\DoubleMiniAxes}[4]{%
+ \draw[->] (#1,0)--(#2,0) node[below,inner sep=1pt] {$x$};
+ \draw[->] (0,#3)--(0,#4) node[right,inner sep=1pt] {$y$};
+ \node[below left,inner sep=1pt] at (0,0) {$O$};}
+\newcommand{\DoubleMiniPoint}[3]{%
+ \draw (#1,#2) ++(-.045,-.045) rectangle ++(.09,.09);
+ \node[inner sep=1pt] at #3 {};}
+\newcommand{\DoubleMiniMark}[4]{%
+ \draw (#1,#2) ++(-.045,-.045) rectangle ++(.09,.09);
+ \draw (#1,#2)--#3 node[anchor=#4,inner sep=.45pt] {\DoubleMiniLabel};}
+\newcommand{\DoubleSymmetryMini}[1]{%
+ \begin{tikzpicture}[every node/.style={font=\fontsize{7.5bp}{9.5bp}\selectfont},
+   x=8.6mm,y=8.6mm,double14 diagram,draw=bookblue,text=bookblue,remember picture]
+ \def\yy{y}\def\xx{x}\def\xs{x-shift}\def\ys{y-shift}\def\ori{origin}\def\whichmini{#1}%
+ \ifx\whichmini\yy
+  \DoubleMiniAxes{-1.10}{1.17}{-.46}{1.43}
+  \DoubleHeartStroke
+  \def\DoubleMiniLabel{$(-x,y)$}\DoubleMiniMark{-.40}{.93}{(-.80,1.30)}{east}
+  \def\DoubleMiniLabel{$(x,y)$}\DoubleMiniMark{.40}{.93}{(.83,1.30)}{west}
+ \else\ifx\whichmini\xx
+  \DoubleMiniAxes{-.55}{1.70}{-1.04}{1.05}
+  \begin{scope}[rotate=-90]\DoubleHeartStroke\end{scope}
+  \def\DoubleMiniLabel{$(x,y)$}\DoubleMiniMark{.88}{.40}{(1.23,.73)}{west}
+  \def\DoubleMiniLabel{$(x,-y)$}\DoubleMiniMark{.88}{-.40}{(1.23,-.77)}{west}
+ \else\ifx\whichmini\xs
+  \DoubleMiniAxes{-.40}{1.68}{-.48}{1.43}
+  \begin{scope}[xshift=8.6mm,x=.75cm,y=.78cm]\DoubleHeartStroke\end{scope}
+  \draw (1,-.42)--(1,1.33);
+  \node[below,inner sep=0pt] at (1,-.42) {$x=a$};
+  \def\DoubleMiniLabel{$(2a-x,y)$}\DoubleMiniMark{.67}{.79}{(.44,1.23)}{south}
+  \def\DoubleMiniLabel{$(x,y)$}\DoubleMiniMark{1.33}{.79}{(1.68,1.27)}{west}
+  \coordinate (double14-shift-figure-tail) at (1.65,1.75);
+  \begin{scope}[overlay]
+   \draw[double14 fine arrow] (double14-shift-figure-tail) to[out=114,in=-19]
+      ([xshift=-5mm,yshift=-.4mm]double14-shift-note-head);
+  \end{scope}
+ \else\ifx\whichmini\ys
+  \DoubleMiniAxes{-.38}{1.73}{-.31}{2.15}
+  \draw (-.35,1.00)--(1.68,1.00) node[right,inner sep=0pt] {$y=a$};
+  \begin{scope}[yshift=8.6mm,rotate=-90,scale=.83]\DoubleHeartStroke\end{scope}
+  \def\DoubleMiniLabel{$(x,y)$}\DoubleMiniMark{.77}{1.38}{(1.14,1.67)}{west}
+  \def\DoubleMiniLabel{$(x,2a-y)$}\DoubleMiniMark{.77}{.62}{(1.18,.40)}{west}
+ \else\ifx\whichmini\ori
+  \DoubleMiniAxes{-1.39}{1.50}{-1.10}{1.26}
+  \draw (0,0)..controls(.33,.00) and(1.08,.45)..(.99,.91)
+    ..controls(.87,1.48) and(.22,.77)..(0,0)
+    ..controls(-.33,.00) and(-1.08,-.45)..(-.99,-.91)
+    ..controls(-.87,-1.48) and(-.22,-.77)..(0,0);
+  \def\DoubleMiniLabel{$(x,y)$}\DoubleMiniMark{.47}{.61}{(1.02,1.02)}{south}
+  \def\DoubleMiniLabel{$(-x,-y)$}\DoubleMiniMark{-.47}{-.61}{(-.97,-.99)}{north}
+ \else
+  \DoubleMiniAxes{-.68}{1.52}{-.76}{1.62}
+  \draw (-.64,-.64)--(1.43,1.43) node[right,inner sep=.5pt] {$y=x$};
+  \draw (0,0)..controls(.04,.48) and(.52,1.32)..(1,1)
+             ..controls(1.32,.52) and(.48,.04)..(0,0);
+  \def\DoubleMiniLabel{$(x,y)$}\DoubleMiniMark{.48}{.73}{(.67,1.32)}{south}
+  \def\DoubleMiniLabel{$(y,x)$}\DoubleMiniMark{.73}{.48}{(1.26,.48)}{west}
+ \fi\fi\fi\fi\fi
+ \end{tikzpicture}}
+\newcommand{\DoubleSymmetrySide}[2]{%
+ \par\noindent
+ \begin{minipage}[c]{.764\linewidth}\centering
+   $\displaystyle\DoubleSymmetryCases{#1}$
+ \end{minipage}\hfill
+ \begin{minipage}[c]{.224\linewidth}\centering #2\end{minipage}\par}
+\newcommand{\DoubleSymmetryShiftExample}{%
+ \par\noindent\hfill
+ \begin{tikzpicture}[remember picture,baseline=(target.base)]
+   \node[double14 fine note,anchor=base west] (target)
+    {如 $\displaystyle\iint_D(x-a)\,\mathrm d\sigma=0$，因 $f(x,y)=x-a$，而 $f(2a-x,y)=a-x$。};
+   \coordinate (double14-shift-note-head) at (target.south east);
+ \end{tikzpicture}\par}
+\newcommand{\DoubleSymmetryDiagonalCase}{%
+ \par\noindent
+ \begin{minipage}[c]{.764\linewidth}\centering
+ \begin{tikzpicture}[x=1mm,y=-1mm]
+  \node[inner sep=0pt,anchor=base west] (base) at (0,0)
+    {$\displaystyle\DoubleSymmetryCases{y,x}$};
+  \node[double14 fine note,anchor=base west] (aside) at (54,-17)
+    {$x,y$ 对调，$f(x,y)=f(y,x)$};
+  \draw[double14 fine arrow] (69,-7.5) to[out=75,in=-63] ([xshift=14mm]aside.south west);
+  \draw[bookblue,line width=.35bp] (60,-3.5)--(96,-3.5);
+ \end{tikzpicture}
+ \end{minipage}\hfill
+ \begin{minipage}[c]{.224\linewidth}\centering\DoubleSymmetryMini{diagonal}\end{minipage}\par}

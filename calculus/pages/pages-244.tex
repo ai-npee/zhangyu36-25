@@ -1,0 +1,56 @@
+% Original printed 244 (scan 261). Completes Example 10.7; Example 10.8 self-contained.
+\bookrole{解}所围图形的面积为
+\[
+\begin{aligned}
+ S&=4\int_0^{\frac\pi2}\frac12r^2(\theta)\,\mathrm d\theta
+  =2a^2\int_0^{\frac\pi2}\sin^22\theta\,\mathrm d\theta\\
+  &\booklongequal{t=2\theta}a^2\int_0^\pi\sin^2t\,\mathrm dt
+  =a^2\times2\times\frac12\times\frac\pi2=\frac\pi2a^2.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{booknote}
+\booknavigationlink{sem-c10-ex-10-7-panel-b}{图(b)}\CJKecglue{}四叶玫瑰线所围图形的面积为 $\dfrac\pi2a^2$。
+\begin{center}
+ \booknavigationanchor{sem-c10-ex-10-7-panel-b}\IntGeomRose{cos(2*\t)}{3}\par
+ $r=a\cos2\theta$（$a>0$）\par (b)
+\end{center}
+\end{booknote}
+
+\begin{bookexample}[example-10-8]
+求摆线 $\begin{cases}x=a(t-\sin t),\\y=a(1-\cos t)\end{cases}$（$a>0$）（平摆线）一拱的弧长
+（\textbf{仅数学一、数学二}）、与 $x$ 轴所围图形的面积及绕 $x$ 轴旋转得到的旋转体的体积。
+\begin{center}
+ \IntGeomCycloidMechanism
+\end{center}
+\bookrole{解}\bookcircled{1}摆线一拱的弧长为
+\[
+\begin{aligned}
+ s&=\int_0^{2\pi}\sqrt{[x'(t)]^2+[y'(t)]^2}\,\mathrm dt\\
+  &=a\int_0^{2\pi}\sqrt{(1-\cos t)^2+\sin^2t}\,\mathrm dt\\
+  &=2a\int_0^{2\pi}\sin\frac t2\,\mathrm dt
+   =\left.-4a\cos\frac t2\right|_0^{2\pi}=8a.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph\bookcircled{2}摆线一拱与 $x$ 轴所围图形的面积为
+\[
+\begin{aligned}
+ S&=\int_0^{2\pi}y(x)\,\mathrm dx
+  =a^2\int_0^{2\pi}(1-\cos t)^2\,\mathrm dt\\
+  &=a^2\int_0^{2\pi}(1+\cos^2t-2\cos t)\,\mathrm dt
+  =\left(2\pi+4\cdot\frac12\cdot\frac\pi2-0\right)a^2=3\pi a^2.
+\end{aligned}
+\]
+\bookproseparagraph\bookcircled{3}曲线绕 $x$ 轴旋转得到的旋转体体积为
+\[
+\begin{aligned}
+ V_x&=\int_0^{2\pi}\pi y^2(x)\,\mathrm dx
+ =\pi a^3\int_0^{2\pi}(1-\cos t)^3\,\mathrm dt\\
+ &=\pi a^3\int_0^{2\pi}(1-3\cos t+3\cos^2t-\cos^3t)\,\mathrm dt\\
+ &=\pi a^3\left(2\pi+3\cdot4\cdot\frac12\cdot\frac\pi2\right)=5\pi^2 a^3.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}

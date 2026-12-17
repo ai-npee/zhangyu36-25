@@ -1,0 +1,53 @@
+% Exact original Chapter 18 task roots: scan 492, 517, 522, 528.
+% Keep all prior coordinates except four isolated earlier viewport problems.
+\BookFrontRegisterTarget{research-c18-triple-integral}{book2025-body-research-c18-triple-integral}
+\BookFrontRegisterTarget{research-c18-curve-first}{book2025-body-research-c18-curve-first}
+\BookFrontRegisterTarget{research-c18-surface-first}{book2025-body-research-c18-surface-first}
+\BookFrontRegisterTarget{research-c18-curve-surface-second}{book2025-body-research-c18-curve-surface-second}
+\ExplSyntaxOn
+\cs_new_eq:NN \gaoshu_exact_anchor_before_full_revision:nn \BookFrontExactNavigationAnchor
+\cs_new_protected:Npn \gaoshu_raise_old_research_named_target:nnn #1#2#3
+  {
+    \raisebox{#1bp}[0pt][0pt]
+      {\gaoshu_exact_anchor_before_full_revision:nn{#2}{#3}}
+  }
+\cs_set_protected:Npn \BookFrontExactNavigationAnchor #1#2
+  {
+    \str_case:nnF {#1}
+      {
+        {book2025-overview-research-c08-sum-product}
+          {\gaoshu_raise_old_research_named_target:nnn{17}{#1}{#2}}
+        {book2025-body-research-c08-sum-product}
+          {\gaoshu_raise_old_research_named_target:nnn{21}{#1}{#2}}
+        {book2025-overview-research-c16-series-convergence}
+          {\gaoshu_raise_old_research_named_target:nnn{17}{#1}{#2}}
+        {book2025-body-research-c16-series-convergence}
+          {\gaoshu_raise_old_research_named_target:nnn{15}{#1}{#2}}
+      } {\gaoshu_exact_anchor_before_full_revision:nn{#1}{#2}}
+  }
+
+\prop_new:N \g_gaoshu_full_research_drawn_prop
+\cs_new_protected:Npn \gaoshu_mark_complete_research_map:nn #1 #2
+  {
+    \prop_if_in:NnTF \g_gaoshu_full_research_drawn_prop {#1}
+      { \PackageError{bookfront}{Duplicate~audited~chapter~18~root~'#1'}{Inspect~the~source~map~boundary.} }
+      {
+        \prop_gput:Nnn \g_gaoshu_full_research_drawn_prop {#1}{#2}
+        \BookEarlierResearchMapCard{#1}{#2}
+      }
+  }
+\AddToHook{env/bookguidedmap/end}[bookfront-18-native-roots]
+  {
+    \int_case:nn {\g_gaoshu_research_true_source_int}
+      {
+        {475}{\gaoshu_mark_complete_research_map:nn {c18-triple-integral}{calc}}
+        {500}{\gaoshu_mark_complete_research_map:nn {c18-curve-first}{cmain}}
+        {505}{\gaoshu_mark_complete_research_map:nn {c18-surface-first}{sgoal}}
+        {511}{\gaoshu_mark_complete_research_map:nn {c18-curve-surface-second}{ob}}
+      }
+  }
+\AtEndDocument{
+  \int_compare:nNnF {\prop_count:N \g_gaoshu_full_research_drawn_prop} = {4}
+    { \PackageError{bookfront}{Audited~chapter~18~map~root~not~emitted}{Check~source~page~registration.} }
+}
+\ExplSyntaxOff

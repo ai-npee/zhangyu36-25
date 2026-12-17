@@ -1,0 +1,33 @@
+% Chapter 18 local machinery for printed 525--534; never a shared style replacement.
+\newcounter{SecondSurfaceMethodNo}[subsection]
+\newcommand{\SecondSurfaceMethod}[2]{%
+ \par\addvspace{.6em}\noindent\hspace*{\BookHeadingIndent}%
+ \refstepcounter{SecondSurfaceMethodNo}%
+ \BookDetailBookmark{c18-second-surface-#1}{#2}%
+ {\zhangyuHei\TripleLineInline{second-surface-#1}{（\arabic{SecondSurfaceMethodNo}）#2}}\par\nobreak\smallskip}
+\newcommand{\SurfaceSecondFigAnchor}[1]{\booknavigationanchor{second18-fig-#1}\label{second18-label-fig-#1}}
+\newcommand{\SurfaceSecondFigRef}[2]{%
+ \IfRefUndefinedExpandable{second18-label-fig-#1}{#2}{\booknavigationlink{second18-fig-#1}{#2}}}
+\newcommand{\SurfaceSecondSide}[3]{%
+ \par\noindent
+ \begin{minipage}[c]{.75\linewidth}#1\end{minipage}\hfill
+ \begin{minipage}[c]{.22\linewidth}\centering\SurfaceSecondFigAnchor{#2}\resizebox{.96\linewidth}{!}{#3}\end{minipage}\par}
+\newcommand{\SurfaceSecondLoopFrameA}[1]{%
+ \tikz[remember picture,baseline=(greenloopA.base)]
+  \node[draw=bookblue!76!cyan,inner xsep=.7pt,inner ysep=.9pt,line width=.39bp,outer sep=0,
+        font=\zhangyuSong\fontsize{9.75bp}{12bp}\selectfont](greenloopA){#1};}
+\newcommand{\SurfaceSecondLoopFrameB}[1]{%
+ \tikz[remember picture,baseline=(greenloopB.base)]
+  \node[draw=bookblue!76!cyan,inner xsep=.7pt,inner ysep=.9pt,line width=.39bp,outer sep=0](greenloopB){#1};}
+\newcommand{\SurfaceSecondLoopCue}{%
+ \tikz[remember picture,overlay,bookblue!76!cyan,>=Latex]{%
+   \node[anchor=west,inner sep=.2mm,align=left,font=\zhangyuSong\fontsize{7.45bp}{9.85bp}\selectfont,
+       text=bookblue!78!cyan] (greenloophint) at ([xshift=70mm,yshift=-.2mm]greenloopB.east)
+       {$\displaystyle\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x},\
+          \oint_C P\,\mathrm dx+Q\,\mathrm dy=0,$\\[-.15em]
+        {\zhangyuHand $C$ 为不含原点的封闭曲线}};
+   \draw[line width=.41bp,-{Latex[length=1.55mm,width=1.03mm]}]
+     ([xshift=9mm,yshift=-1.1mm]greenloopA.south west)
+     to[out=-56,in=180] ([xshift=-.8mm]greenloophint.west);
+ }%
+}

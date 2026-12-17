@@ -1,0 +1,45 @@
+% Source page: pages-165. Examples 6.39–6.41.
+上利用拉格朗日中值定理，得
+\[
+\frac{f(x)-f(1)}{x-1}=f'(\xi)=\frac1\xi-\frac4{(\xi+1)^2}=\frac{(\xi-1)^2}{\xi(\xi+1)^2},
+\]
+其中 $1<\xi<x$。由于 $(\xi-1)^2<(x-1)^2$，$\dfrac1{\xi(\xi+1)^2}<\dfrac14$，故 $\dfrac{f(x)-f(1)}{x-1}<\dfrac14(x-1)^2$，即
+\[
+\ln x-\frac{2(x-1)}{x+1}<\frac{(x-1)^3}{4}.
+\]
+综上，当 $x\ge1$ 时，$\displaystyle\ln x-\frac{2(x-1)}{x+1}\le\frac{(x-1)^3}{4}$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-40]
+已知函数 $f(x)$ 在区间 $[a,+\infty)$ 上具有二阶导数，$f(a)=0$，$f'(x)>0$，$f''(x)>0$。设 $b>a$，曲线 $y=f(x)$ 在点 $(b,f(b))$ 处的切线与 $x$ 轴的交点是 $(x_0,0)$。证明：$a<x_0<b$。
+
+\bookrole{证}曲线 $y=f(x)$ 在点 $(b,f(b))$ 处的切线方程是 $y-f(b)=f'(b)(x-b)$，解得切线与 $x$ 轴交点的横坐标 $\displaystyle x_0=b-\frac{f(b)}{f'(b)}$。
+
+由于 $f'(x)>0$，故 $f(x)$ 单调增加。由 $b>a$ 可知，$f(b)>f(a)=0$。又 $f'(b)>0$，故 $\dfrac{f(b)}{f'(b)}>0$，即有 $x_0<b$。
+\[
+x_0-a=b-\frac{f(b)}{f'(b)}-a=\frac{(b-a)f'(b)-f(b)}{f'(b)},
+\]
+由拉格朗日中值定理得 $f(b)=f(b)-f(a)=f'(\xi)(b-a)$，$a<\xi<b$。
+
+因为 $f''(x)>0$，所以 $f'(x)$ 单调增加，从而 $f'(\xi)<f'(b)$，故 $f(b)<(b-a)f'(b)$。由此可知 $x_0-a>0$，即 $x_0>a$。
+
+综上，$a<x_0<b$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-41]
+设 $x\in(0,1)$，证明下面不等式：
+\begin{bookquestions}
+\item\label{chsix_ex41_q1} $(1+x)\ln^2(1+x)<x^2$；
+\item $\dfrac1{\ln2}-1<\dfrac1{\ln(1+x)}-\dfrac1x<\dfrac12$。
+\end{bookquestions}
+
+\bookrole{证}
+\begin{bookquestions}
+\item 令 $\varphi(x)=x^2-(1+x)\ln^2(1+x)$，有 $\varphi(0)=0$，且
+\[
+\varphi'(x)=2x-\ln^2(1+x)-2\ln(1+x),\qquad \varphi'(0)=0.
+\]
+又 $\varphi''(x)=\dfrac2{1+x}[x-\ln(1+x)]>0$，$x\in(0,1)$，知 $\varphi'(x)$ 单调增加，从而 $\varphi'(x)>\varphi'(0)=0$（$x\in(0,1)$），则 $\varphi(x)$ 单调增加，则 $\varphi(x)>\varphi(0)=0$（$x\in(0,1)$），即 $(1+x)\ln^2(1+x)<x^2$（$x\in(0,1)$）。
+
+\item 令 $\displaystyle f(x)=\frac1{\ln(1+x)}-\frac1x$，$x\in(0,1]$，则有
+% Print p166 supplies the derivative. Keep list and example open in full book.

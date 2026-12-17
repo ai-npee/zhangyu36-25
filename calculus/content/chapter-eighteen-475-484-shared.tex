@@ -1,0 +1,39 @@
+% Chapter 18: source-supported map/body links and triple-integral card primitives.
+\makeatletter
+\newcommand{\TripleEighteenMapMark}[1]{\booknavigationanchor{triple18-map-#1}\label{triple18-label-map-#1}}
+\newcommand{\TripleEighteenBodyMark}[1]{\booknavigationanchor{triple18-body-#1}\label{triple18-label-#1}}
+\newcommand{\TripleEighteenGoBody}[2]{%
+  \@ifundefined{r@triple18-label-#1}{#2}{\booknavigationlink{triple18-body-#1}{#2}}}
+\newcommand{\TripleEighteenSection}[2]{%
+  \@ifundefined{r@triple18-label-map-#1}
+    {\BookMapSection[#2][][\TripleEighteenBodyMark{#1}]{#2}{}}
+    {\BookMapSection[#2][triple18-map-#1][\TripleEighteenBodyMark{#1}]{#2}{}}}
+\newcommand{\TripleEighteenSubsection}[2]{%
+  \@ifundefined{r@triple18-label-map-#1}
+    {\BookMapSubsection[#2][][\TripleEighteenBodyMark{#1}]{#2}{}}
+    {\BookMapSubsection[#2][triple18-map-#1][\TripleEighteenBodyMark{#1}]{#2}{}}}
+\makeatother
+\newcommand{\TripleEighteenDetail}[4]{%
+ \node[t18head] (#1) at #2 {\TripleEighteenMapMark{#3}\TripleEighteenGoBody{#3}{#4}};%
+ \bookmapdetailprompt{#1}}
+\newcommand{\TripleEighteenSplit}[3]{%
+ \coordinate (#1t18bus) at ($(#1.south)!.48!(#1.south |- #2.north)$);
+ \draw[guideedge] (#1.south)--(#1t18bus) (#2.north |- #1t18bus)--(#3.north |- #1t18bus);
+ \draw[guideedge] (#2.north |- #1t18bus)--(#2.north) (#3.north |- #1t18bus)--(#3.north);}
+\newcommand{\TripleEighteenMapStyles}{\tikzset{
+  t18head/.style={guideprimary,inner xsep=1.4mm,inner ysep=1mm,
+      font=\BookSectionHeadingFont\fontsize{10.45bp}{13.5bp}\selectfont},
+  t18leaf/.style={guidebox,inner xsep=1.1mm,inner ysep=.9mm,
+      font=\zhangyuSong\fontsize{9.25bp}{12.2bp}\selectfont},
+  t18text/.style={guidebox,text width=##1,inner xsep=1.2mm,inner ysep=.9mm,
+      font=\zhangyuSong\fontsize{9.3bp}{13bp}\selectfont,align=left}}}
+\newcommand{\TripleEighteenF}{\iiint_{\Omega}f(x,y,z)\,\mathrm dv}
+\newcommand{\TripleEighteenRiemann}{%
+ \iiint_{\Omega}g(x,y,z)\,\mathrm dv
+ =\lim_{n\to\infty}\sum_{i=1}^{n}\sum_{j=1}^{n}\sum_{k=1}^{n}
+ g\!\left(a+\frac{b-a}{n}i,c+\frac{d-c}{n}j,e+\frac{f-e}{n}k\right)
+ \frac{b-a}{n}\cdot\frac{d-c}{n}\cdot\frac{f-e}{n}}
+\newcommand{\TripleEighteenBounds}{\Omega=\{(x,y,z)\mid a\le x\le b,\ c\le y\le d,\ e\le z\le f\}}
+\newcommand{\TripleEighteenRiemannQuestion}{%
+ \lim_{n\to\infty}\frac{\pi}{2n^5}\sum_{i=1}^{n}\sum_{j=1}^{n}\sum_{k=1}^{n}
+ i^2\sin\frac{\pi j}{2n}\cos\frac{k}{n}}

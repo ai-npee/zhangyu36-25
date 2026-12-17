@@ -1,0 +1,27 @@
+% Scope-local visual grammar for the four real map sheets.
+\setcounter{laMapMain}{0}
+\renewcommand\theHlaMapMain{\arabic{booklecture}.\arabic{laMapMain}}
+\renewcommand\theHlaMapSub{\theHlaMapMain.\arabic{laMapSub}}
+\newcounter{sysPoint}[laMapSub]
+\renewcommand\thesysPoint{\thelaMapSub.\arabic{sysPoint}}
+\renewcommand\theHsysPoint{\theHlaMapSub.\arabic{sysPoint}}
+\newcommand\LSmain[2]{\refstepcounter{laMapMain}\label{sys_#1_map}\bookcrossref{detail_sys_#1}{\shortstack[l]{\thelaMapMain.\,#2}}}
+\newcommand\LShead[2]{\phantomsection\label{detail_sys_#1}\LAmark{2}{\getrefnumber{sys_#1_map}. #2}\ifcsname r@la_sys_#1\endcsname\hyperref[la_sys_#1]{\ref*{sys_#1_map}.\,#2}\else\bookcrossref{sys_#1_map}{\ref*{sys_#1_map}.\,#2}\fi}
+\newcommand\LSidx[2]{\refstepcounter{laMapSub}\label{toc_sys_#1}\bookcrossref{map_sys_#1}{\thelaMapSub\,#2}}
+\newcommand\LSdesc[3]{\phantomsection\label{map_sys_#1}\LAmark{3}{\getrefnumber{toc_sys_#1}\space #2}\ifcsname r@sys_#1\endcsname\hyperref[sys_#1]{\ref*{toc_sys_#1}\,#3}\else\bookcrossref{toc_sys_#1}{\ref*{toc_sys_#1}\,#3}\fi}
+\newcommand\LSpoint[3]{\refstepcounter{sysPoint}\label{map_sys_#1}\LAmark{4}{\thesysPoint\space #2}\bookcrossref{sys_#1}{\shortstack[l]{\thesysPoint\,#3}}}
+\newcommand\LSdirect[3]{\refstepcounter{laMapSub}\label{map_sys_#1}\LAmark{3}{\thelaMapSub\space #2}\bookcrossref{sys_#1}{\shortstack[l]{\thelaMapSub\,#3}}}
+\newcommand\LSbrief[2]{\refstepcounter{sysPoint}\label{toc_sys_#1}\bookcrossref{map_sys_#1}{\shortstack[l]{\thesysPoint\,#2}}}
+\newcommand\LSback[2]{\phantomsection\label{map_sys_#1}\LAmark{4}{\getrefnumber{toc_sys_#1}\space #2}\ifcsname r@sys_#1\endcsname\hyperref[sys_#1]{\ref*{toc_sys_#1}\,#2}\else\bookcrossref{toc_sys_#1}{\ref*{toc_sys_#1}\,#2}\fi}
+\newcommand\LSfan[3]{\draw[laedge](#1.south)--(#1.south |- 0,#2);
+  \foreach \pin [count=\i,remember=\pin as \prev] in {#3}{
+    \draw[laedge](\pin.north)--(\pin.north |- 0,#2);
+    \ifnum\i>1\relax\draw[laedge](\prev.north |- 0,#2)--(\pin.north |- 0,#2);\fi}}
+\newcommand\LSdetail[1]{\draw[LAcyan,line width=.77bp,-{Straight Barb[length=7bp,width=6bp]}]([xshift=39bp]#1.east)--([xshift=.6bp]#1.east);\node[lanote] at ([xshift=21bp,yshift=7bp]#1.east){细节处理};}
+\newcommand\LSgoal[1]{\draw[LAcyan,line width=.77bp,-{Straight Barb[length=7bp,width=6bp]}]([xshift=-39bp]#1.west)--([xshift=-.6bp]#1.west);\node[lanote] at ([xshift=-21bp,yshift=7bp]#1.west){盯住目标};}
+\newcommand\LSrow[3]{\node[anchor=west]at(#1,#2){#3};}
+\newcommand\LSfit[4]{\LSrow{#1}{#2}{\resizebox{#3\LAunit}{!}{#4}}}
+\newcommand\LSbox[5]{\LAbox{#2}{#3}{#4}{#5}{}\draw[laedge](#1.south)--(#1.south |- 0,#3);}
+\newcommand\LSmark[2]{\LAcircle{map_sys_#1}\bookcrossref{sys_#1}{#2}}
+\newcommand\LSpairmark[2]{\LAstep{laCircle}{map_sys_#1}\bookcrossref{sys_#1}{\LAdigit{\value{laCircle}}#2}}
+

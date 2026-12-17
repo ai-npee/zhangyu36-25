@@ -1,0 +1,66 @@
+% Each geometrical case is a distinct editable vector glyph, common to the table and example.
+\newcommand\LSplane[1]{\csname LSplane@#1\endcsname}
+\newcommand\LSBplanedef[2]{\expandafter\def\csname LSplane@#1\endcsname{%
+ \begin{tikzpicture}[x=.24mm,y=.24mm,baseline=(current bounding box.center),
+ line width=.41bp,line join=round,line cap=round]#2\end{tikzpicture}}}
+\LSBplanedef{three-point}{
+\draw (2,24)--(50,47)--(105,34)--(56,1)--cycle;
+\draw (37,36)--(37,66)--(85,50)--(85,21) (37,66)--(61,57);
+\draw (36,10)--(36,41)--(88,70)--(88,39);
+\draw (36,10)--(66,28)--(85,21) (66,28)--(66,59);
+}
+\LSBplanedef{three-line}{
+\draw (44,12)--(73,3)--(73,52)--(24,64)--(24,51);
+\draw (44,12)--(44,58) (44,58)--(76,72)--(76,56);
+\draw (44,12)--(16,2)--(16,47)--(44,58)--(55,79)--(55,59);
+\draw (44,58)--(36,45)--(36,0)--(44,12);
+}
+\LSBplanedef{coincide-cut}{
+\draw (3,47)--(22,73)--(96,25)--(77,1)--cycle;
+\draw (2,43)--(76,-2)--(95,22);
+\draw (14,0)--(18,18)--(30,28) (43,24)--(57,52)--(87,76)--(84,53)--cycle;
+\draw (14,0)--(39,20);
+}
+\LSBplanedef{coincide-three}{
+\draw[line width=.52bp] (12,51)--(85,72)--(88,24)--(15,3)--cycle;
+\draw (15,1)--(89,22) (15,-1)--(90,20);
+}
+\LSBplanedef{prism}{
+\draw (13,74)--(43,47)--(67,74) (13,74)--(13,58)--(74,7)--(93,0);
+\draw (67,74)--(67,59)--(14,1)--(14,13);
+\draw (43,47)--(43,29) (43,29)--(93,6)--(93,0) (43,47)--(73,18)--(73,9);
+\draw (8,11)--(8,26)--(20,28)--(93,34)--(93,20)--cycle;
+}
+\LSBplanedef{parallel-cut}{
+\draw (9,58)--(39,69) (68,62)--(92,56)--(65,44)--(9,58);
+\draw (4,29)--(36,40) (68,32)--(92,27)--(64,15)--(4,29);
+\draw (36,1)--(36,73)--(66,84)--(66,62);
+\draw (36,1)--(66,13)--(66,15);
+\draw (66,44)--(66,32);
+\draw[dash pattern=on 2.1bp off 1.7bp] (39,69)--(68,62) (36,40)--(68,32) (66,62)--(66,44) (66,32)--(66,15);
+}
+\LSBplanedef{parallel-three}{
+\foreach \x/\y in {0/0,6/25,12/50}{
+ \draw (\x,\y)--++(57,0)--++(20,27)--++(-57,0)--cycle;}
+}
+\LSBplanedef{parallel-coincide}{
+\draw (2,1)--(61,1)--(85,34)--(26,34)--cycle;
+\draw (3,-1)--(62,-1)--(86,33);
+\draw (9,47)--(69,47)--(93,80)--(33,80)--cycle;
+}
+\newcommand\LSBGeocaption[3]{\par\addvspace{7bp}\noindent\hfill
+  \phantomsection\label{sys_geo_table_#2}\label{sys_geo_#1}\LAmark{2}{表（#2） #3}%
+ \bookcrossref{map_sys_geo_#1}{\textbf{表（#2）\quad #3}}\hfill\null\par\nobreak}
+\newenvironment{LSgeomtable}{\par\noindent\begingroup\LAsize{8.4}{12.4}\setlength{\tabcolsep}{4bp}\renewcommand\arraystretch{1.2}%
+ \begin{tabular}{@{}>{\centering\arraybackslash}m{32.5mm}|>{\centering\arraybackslash}m{36mm}|>{\centering\arraybackslash}m{68.3mm}@{}}
+ \hline\strut 图形 & \strut 几何意义 & \strut 代数表达\\\hline
+}{\end{tabular}\par\endgroup}
+\newcommand\LSBgeomstrut{\rule[-10.2mm]{0pt}{20.4mm}}
+\newcommand\LSBgeomcell[1]{\raisebox{\dimexpr-.5\height+.5\depth\relax}{\shortstack{#1}}}
+\newcommand\LSgeomrow[3]{\LSBgeomstrut\LSplane{#1}&\LSBgeomstrut\LSBgeomcell{#2}&\LSBgeomstrut\LSBgeomcell{#3}\\\hline}
+\newcommand\LSBgCue[2]{\begin{tikzpicture}[baseline=(x.base),inner sep=0pt,outer sep=0pt]
+ \node[font=\LAsize{7.5}{10}](x){#1};
+ \draw[LAcyan,decorate,decoration={snake,segment length=2.6bp,amplitude=.33bp}] ([yshift=-1bp]x.south west)--([yshift=-1bp]x.south east);
+ \node[lanote,anchor=west,overlay,font=\LAnoteface\LAsize{6.45}{8}](n) at ([xshift=4bp,yshift=-6bp]x.south east){#2};
+ \draw[latip,overlay] ([xshift=20bp,yshift=-2bp]x.south) to[bend right=19] (n.south west);
+ \end{tikzpicture}}

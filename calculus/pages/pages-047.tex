@@ -1,0 +1,43 @@
+% Source page: pages-047. The same seven keys still own their body/back
+% anchors; the first block and the detail titles are their printed counterparts.
+\bookmapdeclare{limit_small_root}{}{bookmaproot}{62mm}{\hyperref[bookmap_body_limit_13]{1.3 常用的无穷小量阶的比较}}{}{none}
+\bookmapdeclare{limit_small_1}{limit_small_root}{bookmapleaf}{16mm}{1.3.1 普通函数型 $f(x)$}{}{none}
+\bookmapdeclare{limit_small_2}{limit_small_root}{bookmapleaf}{16mm}{1.3.2 类型不同的差函数型 $f(x)-g(x)$}{}{none}
+\bookmapdeclare{limit_small_3}{limit_small_root}{bookmapleaf}{16mm}{1.3.3 复合函数型 $f[g(x)]$}{}{none}
+\bookmapdeclare{limit_small_4}{limit_small_root}{bookmapleaf}{19mm}{1.3.4 变上限积分型 $\int_0^x f(t)\,\mathrm dt$}{}{none}
+\bookmapdeclare{limit_small_5}{limit_small_root}{bookmapleaf}{25mm}{1.3.5 复合函数与变上限积分型 $\int_0^{g(x)}f(t)\,\mathrm dt$}{}{none}
+\bookmapdeclare{limit_small_6}{limit_small_root}{bookmapleaf}{16mm}{1.3.6 带头大哥型}{}{none}
+\begin{bookguidedmap}[bookblue!80!blue]{216}
+  \node[guideleaf,text width=108mm] (local) at (83,0)
+    {\hyperref[bookmap_body_limit_12]{1.2 不仅要会做未定式整体判定，也要会做未定式局部判定}};
+  \foreach \x/\y/\n in {28/18/1,53/48/2,82/18/3,109/48/4,135/18/5}
+    \node[guidepanel,font=\zhangyuSong\fontsize{8.85bp}{12bp}\selectfont,
+      inner xsep=1.35mm,inner ysep=1.5mm] (loc\n) at (\x,\y)
+      {$\bookcircled{\n}\displaystyle\ChapterOneLocalLimit{\n}$};
+  \draw[guideedge] (local.south)--(83,13) (28,13)--(135,13);
+  \foreach \n in {1,2,3,4,5}
+    \draw[guideedge] (loc\n.north)--(loc\n.north |- 83,13);
+
+  \node[guideleaf,text width=58mm] (type) at (83,78) {\bookmapguidedtext{limit_small_root}};
+  \node[guidebox,text width=20mm] (s1) at (29,98) {\bookmapguidedtext{limit_small_1}};
+  \node[guidebox,text width=25mm] (s2) at (47,126) {\bookmapguidedtext{limit_small_2}};
+  \node[guidebox,text width=24mm] (s3) at (65,98) {\bookmapguidedtext{limit_small_3}};
+  \node[guidebox,text width=24mm] (s4) at (84,130) {\bookmapguidedtext{limit_small_4}};
+  \node[guidebox,text width=32mm] (s5) at (106,98) {\bookmapguidedtext{limit_small_5}};
+  \node[guidebox,text width=19mm] (s6) at (138,98) {\bookmapguidedtext{limit_small_6}};
+  \draw[guideedge] (type.south)--(83,93) (29,93)--(138,93);
+  \foreach \n in {1,2,3,4,5,6}
+    \draw[guideedge] (s\n.north)--(s\n.north |- 83,93);
+
+  \node[guidebox] (detail1) at (48,156)
+    {\hyperref[bookmap_body_limit_small_1]{1.3.1 普通函数型 $f(x)$}};
+  \node[guidebox,text width=39mm] (detail2) at (124,156)
+    {\hyperref[bookmap_body_limit_small_2]{1.3.2 类型不同的差函数型 $f(x)-g(x)$}};
+  \node[guidedetail,align=left,inner sep=1.3mm,font=\zhangyuSong\fontsize{8.4bp}{11.7bp}\selectfont]
+    (text1) at (48,171)
+    {当 $x\to0$ 时，\\[.24em]$\displaystyle\ChapterOneStandardEquivalents*$};
+  \node[guidedetail,align=left,inner sep=1.3mm,font=\zhangyuSong\fontsize{8.6bp}{12bp}\selectfont]
+    (text2) at (124,177)
+    {当 $x\to0$ 时，\\[.24em]$\displaystyle\ChapterOneDifferenceEquivalents$};
+  \draw[guideedge] (detail1.south)--(text1.north) (detail2.south)--(text2.north);
+\end{bookguidedmap}

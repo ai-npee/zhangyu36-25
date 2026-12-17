@@ -1,0 +1,62 @@
+% 2025 scan physical p324, printed p307. Continues the fourth option of 13.11.
+\item 关于两个变量都不连续，其在原点不连续
+\end{bookquestions}
+\bookrole{解}应选（B）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $\displaystyle\lim_{x\to0}f(x,0)=1=f(0,0)$，
+$\displaystyle\lim_{y\to0}f(0,y)=1=f(0,0)$，故 $f(x,y)$ 在点 $(0,0)$ 处关于两个变量都连续，
+但 $\displaystyle\lim_{\substack{x\to0\\y\to0}}f(x,y)$ 不存在，故 $f(x,y)$ 在原点不连续，故选（B）。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-12]
+已知函数 $f(x,y)=\bookpiecewise{\dfrac{xy}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),}$，
+则 $f(x,y)$ 在点 $(0,0)$ 处\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{连续，偏导数存在}{连续，偏导数不存在}
+{不连续，偏导数存在}{不连续，偏导数不存在}
+\bookrole{解}应选（C）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $\displaystyle\lim_{\substack{x\to0\\y\to0}}\frac{xy}{x^2+y^2}
+=\lim_{\substack{x\to0\\y=kx}}\frac{kx^2}{x^2(1+k^2)}=\frac{k}{1+k^2}$，
+故在点 $(0,0)$ 处极限不存在，所以不连续。
+\[
+f'_x(0,0)=\lim_{\Delta x\to0}\frac{f(0+\Delta x,0)-f(0,0)}{\Delta x}
+=\lim_{\Delta x\to0}\frac{0-0}{\Delta x}=0,
+\]
+\[
+f'_y(0,0)=\lim_{\Delta y\to0}\frac{f(0,0+\Delta y)-f(0,0)}{\Delta y}
+=\lim_{\Delta y\to0}\frac{0-0}{\Delta y}=0.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+因为函数 $f(x,y)$ 在点 $(0,0)$ 处不连续，进一步，知 $f(x,y)$ 在点 $(0,0)$ 处不可微。
+\end{booknote}
+
+\begin{bookexample}[example-13-13]
+函数 $g(x,y)=\sqrt{x^2+y^2}$ 在点 $(0,0)$ 处\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{连续，偏导数存在}{连续，偏导数不存在}
+{不连续，偏导数存在}{不连续，偏导数不存在}
+\bookrole{解}应选（B）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 显然，函数 $g(x,y)$ 在点 $(0,0)$ 连续。
+又 $\displaystyle\lim_{\Delta x\to0}\frac{g(0+\Delta x,0)-g(0,0)}{\Delta x}
+=\lim_{\Delta x\to0}\frac{\sqrt{(\Delta x)^2}-0}{\Delta x}
+=\lim_{\Delta x\to0}\frac{|\Delta x|}{\Delta x}$ 不存在，
+故 $g'_x(0,0)$ 不存在，同理 $g'_y(0,0)$ 不存在。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-14]
+函数 $f(x,y)=\bookpiecewise{\dfrac{x^2y}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),}$，
+在点 $(0,0)$ 处\bookchoiceblank。
+\bookchoices[mode=four,label=paren]
+{连续，可微}{连续，不可微}{不连续，可微}{不连续，不可微}
+\bookrole{解}应选（B）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $(x,y)\ne(0,0)$ 时，
+$|f(x,y)|=\left|\dfrac{x^2y}{x^2+y^2}\right|\leq |y|$，
+$\displaystyle\lim_{\substack{x\to0\\y\to0}}f(x,y)=0=f(0,0)$，
+故 $f(x,y)$ 在点 $(0,0)$ 连续。

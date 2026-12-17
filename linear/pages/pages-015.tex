@@ -1,0 +1,45 @@
+% pages-015
+\par\needspace{95bp}\LAtopic[|A|=|BC|型行列式]{topprod}{$|\LAA|=|\LAB\LAC|$型行列式}
+\begin{booktext}
+\LArow[10]{\hspace*{2em}\LAstep{laMethod}{prod_sum}\bookcrossref{map_prod_sum}{（\arabic{laMethod}）}\hfill
+$\begin{array}{c@{\;}c@{\;}c@{\;}c}
+\begin{bmatrix}
+a_1+b_1&a_1+b_2&\cdots&a_1+b_n\\a_2+b_1&a_2+b_2&\cdots&a_2+b_n\\\vdots&\vdots&&\vdots\\a_n+b_1&a_n+b_2&\cdots&a_n+b_n
+\end{bmatrix}&=&\LAprodLeft&\begin{bmatrix}1&1&\cdots&1\\b_1&b_2&\cdots&b_n\end{bmatrix},\\[9bp]
+\LAA&=&\LAB&\LAC.
+\end{array}$\hfill\null}
+\LArow[11]{\hspace*{2em}\LAstep{laMethod}{prod_affine}\bookcrossref{map_prod_affine}{（\arabic{laMethod}）}\hfill
+$\begin{array}{c@{\;}c@{\;}c@{\;}c}
+\begin{bmatrix}
+a_1b_1+1&a_1b_2+2&\cdots&a_1b_n+n\\a_2b_1+1&a_2b_2+2&\cdots&a_2b_n+n\\\vdots&\vdots&&\vdots\\a_nb_1+1&a_nb_2+2&\cdots&a_nb_n+n
+\end{bmatrix}&=&\LAprodLeft&\begin{bmatrix}b_1&b_2&\cdots&b_n\\1&2&\cdots&n\end{bmatrix},\\[9bp]
+\LAA&=&\LAB&\LAC.
+\end{array}$\hfill\null}
+\LArow[11]{\hspace*{2em}\LAstep{laMethod}{prod_trace}（\arabic{laMethod}）设\hfill
+$\displaystyle\sum_{i=1}^na_i=0$，$\LAA=\begin{bmatrix}
+a_1^2+1&a_1a_2+1&\cdots&a_1a_n+1\\a_2a_1+1&a_2^2+1&\cdots&a_2a_n+1\\\vdots&\vdots&&\vdots\\a_na_1+1&a_na_2+1&\cdots&a_n^2+1
+\end{bmatrix}$\hfill\null}
+\LArow[11]{\hspace*{17em}$=\LAprodLeft\begin{bmatrix}a_1&a_2&\cdots&a_n\\1&1&\cdots&1\end{bmatrix}=\LAB\LAC$．}
+\LArow[10]{\hspace*{2em}由此$r(\LAA)=r(\LAB\LAC)\le2$．又$\LAA\LAT=\LAA$，$|\lambda\LAE_n-\LAA|=|\lambda\LAE_n-\LAA\LAT|$，\newline
+\begin{tikzpicture}[baseline=(t.base),inner sep=0pt,outer sep=0pt]
+\node(t){$|\lambda\LAE_n-\LAA|=|\lambda\LAE_n-\LAB\LAC|=\lambda^{n-2}|\lambda\LAE_2-\LAC\LAB|$};
+\node[lanote,anchor=east] (c) at ([yshift=12bp]t.north east) {见“\hyperref[toplambda]{\thelaPart、\ref*{toplambda}.}”};
+\draw[latip] ([xshift=13bp]t.north) to[bend left=23] (c.west);
+\end{tikzpicture}．而}
+\LAeq[10]{|\lambda\LAE_2-\LAC\LAB|=
+\begin{vmatrix}
+\lambda-\displaystyle\sum_{i=1}^na_i^2&-\displaystyle\sum_{i=1}^na_i\\[4bp]
+-\displaystyle\sum_{i=1}^na_i&\lambda-n
+\end{vmatrix}
+\overset{\sum\limits_{i=1}^na_i=0}{=\!=\!=}
+\begin{vmatrix}\lambda-\displaystyle\sum_{i=1}^na_i^2&0\\0&\lambda-n\end{vmatrix},}
+\LArow[11]{故矩阵$\LAA$的特征值为$\displaystyle\underbrace{0,\,\cdots,\,0}_{n-2\text{重}},\ \sum_{i=1}^n a_i^2,\ n$．}
+\end{booktext}
+\LAtopic{topblock}{分块型行列式}
+\begin{booktext}
+\LAstep{laMethod}{block_invertible}（\arabic{laMethod}）设$\LAA_{n\times n}$可逆，则$\LAd\LAA\LAB\LAC\LAD=|\LAA|\left|\LASchur\right|$．
+\end{booktext}
+\begin{booknote}
+{\bfseries 证}\hfill$\LAm\LAE\LAO{-\LAC\LAA^{-1}}\LAE\LAblock=\LAm\LAA\LAB\LAO{\LASchur}$，\hfill\null
+\LArow[10]{两边取行列式，得\hfill$\LAd\LAA\LAB\LAC\LAD=|\LAA|\left|\LASchur\right|$．\hfill\null}
+\end{booknote}

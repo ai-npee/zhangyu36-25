@@ -1,0 +1,51 @@
+% Physical 415 / print 398. Starts the actual second part and first two map levels.
+\bookneedspace{168mm}
+\bookpartheading{建立微分方程并求解}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod[16mm]{三向解题法}
+\begin{bookguidedmap}[bookblue!80!blue]{139}
+ \node[guidehead,minimum width=60mm] (mod-goal) at (83,0) {建立微分方程并求解};
+ \bookmapgoalprompt{mod-goal}
+ \node[guideprimary,text width=57mm] (mod-find) at (83,17)
+   {寻找信息点 $A$ 与信息点 $B$，\\根据题设关系，建立方程};
+ \bookmapdetailprompt{mod-find}
+ \draw[guideedge] (mod-goal.south)--(mod-find.north);
+ \node[ode15 local group,text width=42mm] (mod-first) at (30,45)
+   {\OdeModelTap{analysis}{1.用极限、导数、积分}\\
+    \OdeModelTap{analysis}{表达式建方程}};
+ \node[ode15 local group,text width=34mm] (mod-second) at (84,45)
+   {\OdeModelTap{geometry}{2.用几何量表达式}\\
+    \OdeModelTap{geometry}{建方程}};
+ \node[ode15 local group,text width=24mm] (mod-third) at (137,45)
+   {\OdeModelTap{rate}{3.用变化率}\\
+    \OdeModelTap{rate}{建方程}};
+ \coordinate (mod-bus) at (83,40);
+ \draw[guideedge] (mod-find.south)--(mod-bus)
+      (mod-first.north |- mod-bus)--(mod-third.north |- mod-bus);
+ \foreach \mn in {mod-first,mod-second,mod-third}
+  {\draw[guideedge] (\mn.north |- mod-bus)--(\mn.north);}
+ \node[ode15 local group,text width=72mm] (mod-analysis) at (83,73)
+   {\OdeModelMapAnchor{analysis}\OdeModelTap{analysis}{1.用极限、导数、积分表达式建方程}};
+ \bookmapdetailprompt{mod-analysis}
+ \node[ode15 local card,text width=32mm] (mod-ana-eq) at (25,92)
+   {\OdeModelMapAnchor{analysis-equality}%
+    \OdeModelTap{analysis-equality}{信息点 $A,B$ 为极限、导数、积分表达式且为等量关系时，令 $A=B$，建立方程}};
+ \node[ode15 local card,text width=51mm] (mod-ana-sys) at (82,92)
+   {\OdeModelMapAnchor{analysis-system}%
+    \OdeModelTap{analysis-system}{信息点为 $f(x),g(x)$ 及}\\
+    \OdeModelTap{analysis-system}{$f'(x),g'(x)$ 的等量关系组，}\\
+    \OdeModelTap{analysis-system}{用求导、消元建方程。如：}\\[.75mm]
+    $\OdeModelAnalysisSystem\Rightarrow$\\[.8mm]
+    $\displaystyle\OdeModelAnalysisDerivative\Rightarrow$\\[.8mm]
+    $\OdeModelAnalysisIntegral$};
+ \node[ode15 local card,text width=46mm] (mod-ana-id) at (140,92)
+   {\OdeModelMapAnchor{analysis-identity}%
+    \OdeModelTap{analysis-identity}{信息点为关于 $x,y$ 的恒等式，如}\\[.8mm]
+    $f(xy)=yf(x)+xf(y)$，\\[.8mm]
+    代入特殊点，并写 $f'(x)$ 定义};
+ \coordinate (mod-abus) at (83,87);
+ \draw[guideedge] (mod-analysis.south)--(mod-abus)
+      (mod-ana-eq.north |- mod-abus)--(mod-ana-id.north |- mod-abus);
+ \foreach \mn in {mod-ana-eq,mod-ana-sys,mod-ana-id}
+  {\draw[guideedge] (\mn.north |- mod-abus)--(\mn.north);}
+\end{bookguidedmap}

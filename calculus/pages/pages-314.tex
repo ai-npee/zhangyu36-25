@@ -1,0 +1,60 @@
+% 2025 scan physical p331, printed p314. Continues 13.27; last option of 13.29 on next page.
+\bookrole{解}应选（B）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \textbf{法一}\quad 直接法。
+因为函数 $f(x,y)$ 在点 $(0,0)$ 处连续，若极限
+$\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)}{x^2+y^2}$ 存在，则
+$f(0,0)=\displaystyle\lim_{\substack{x\to0\\y\to0}}f(x,y)=0$，极限
+$\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)}{x^2+y^2}
+=\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}\cdot\dfrac1{\sqrt{x^2+y^2}}$ 存在，
+又由于 $\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac1{\sqrt{x^2+y^2}}=\infty$，
+故必有 $\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}=0$，
+所以 $f(x,y)$ 在点 $(0,0)$ 处可微，且 $f'_x(0,0)=f'_y(0,0)=0$。
+
+\bookproseparagraph \textbf{法二}\quad 排除法。对于（A），取函数 $f(x,y)=|x|+|y|$，满足题设条件，
+但 $f(x,y)=|x|+|y|$ 在点 $(0,0)$ 处不可微（点 $(0,0)$ 处的偏导数不存在）。
+
+\bookproseparagraph 对于（C），（D），取函数 $f(x,y)=1$，满足题设条件，但
+$\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac1{|x|+|y|}$ 和
+$\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac1{x^2+y^2}$ 都不存在。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-28]
+设 $F(x,y)$ 在点 $(x_0,y_0)$ 的某邻域内有二阶连续偏导数，且
+$F(x_0,y_0)=0$，$F'_x(x_0,y_0)=0$，$F'_y(x_0,y_0)>0$，$F''_{xx}(x_0,y_0)<0$，
+则由方程 $F(x,y)=0$ 确定的隐函数 $y=y(x)$ 在点 $x=x_0$ 处\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{取得极小值}{取得极大值}{不取得极值}{不能确定是否取得极值}
+\bookrole{解}应选（A）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $F(x,y)=0$ 两边对 $x$ 求导，有
+\begin{equation}
+F'_x(x,y)+F'_y(x,y)\cdot\frac{\mathrm dy}{\mathrm dx}=0,
+\tag*{\bookcircled{1}}\label{multi13-example-28-first-derivative}
+\end{equation}
+则 $\dfrac{\mathrm dy}{\mathrm dx}=-\dfrac{F'_x(x,y)}{F'_y(x,y)}$，于是
+$\left.\dfrac{\mathrm dy}{\mathrm dx}\right|_{(x_0,y_0)}
+=-\dfrac{F'_x(x_0,y_0)}{F'_y(x_0,y_0)}=0$，故 $x=x_0$ 是 $y=y(x)$ 的驻点。
+
+\bookproseparagraph \bookcrossref{multi13-example-28-first-derivative}{\bookcircled{1}式}两边再对 $x$ 求导，
+\begin{equation}
+F''_{xx}(x,y)+F''_{xy}(x,y)\cdot\frac{\mathrm dy}{\mathrm dx}
++\left[F''_{yx}(x,y)+F''_{yy}(x,y)\cdot\frac{\mathrm dy}{\mathrm dx}\right]\frac{\mathrm dy}{\mathrm dx}
++F'_y(x,y)\cdot\frac{\mathrm d^2y}{\mathrm dx^2}=0.
+\tag*{\bookcircled{2}}\label{multi13-example-28-second-derivative}
+\end{equation}
+\bookproseparagraph 将 $(x_0,y_0)$ 代入\bookcrossref{multi13-example-28-second-derivative}{\bookcircled{2}式}，
+有 $\left.\dfrac{\mathrm d^2y}{\mathrm dx^2}\right|_{(x_0,y_0)}
+=-\dfrac{F''_{xx}(x_0,y_0)}{F'_y(x_0,y_0)}>0$，
+故 $y=y(x)$ 在 $x=x_0$ 处取得极小值，（A）正确。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-29]
+二元函数 $f(x,y)$ 在点 $(0,0)$ 处可微的一个充分条件是\bookchoiceblank。
+\begin{bookquestions}[label=(\Alph*)]
+\item $\displaystyle\lim_{(x,y)\to(0,0)}[f(x,y)-f(0,0)]=0$
+\item $\displaystyle\lim_{x\to0}\frac{f(x,0)-f(0,0)}{x}=0$，且
+$\displaystyle\lim_{y\to0}\frac{f(0,y)-f(0,0)}y=0$
+\item $\displaystyle\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}=0$

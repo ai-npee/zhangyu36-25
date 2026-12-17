@@ -1,0 +1,17 @@
+# 张宇 2025 三册 LaTeX 源码（原版式）
+
+直接用 [高数 584 页](dist/高等数学18讲.pdf)、[线代 177 页](dist/线性代数9讲.pdf)、[概率 142 页](dist/概率论与数理统计9讲.pdf)。高数、线代、概率的入口分别是 calculus/main.tex、linear/main.tex、probability/main.tex。各册按原印页拆分 pages/；前页、图和卷内样式随各册，公共类与字库在 shared/。附录与正文连续排版，不拷贝原扫描或历史工程。
+
+## 编译
+
+本包可移动，不依赖旧 E 盘项目或 general-book。保留原印版所需的本机系统字体（Windows 的华文行楷等）及 XeLaTeX。PowerShell 从本目录执行：
+
+    .\build.ps1 -Book calculus
+    .\build.ps1 -Book linear
+    .\build.ps1 -Book all
+
+-Book 接受 calculus、linear、probability 或 all。启动器仅设置相对 TEXINPUTS，并直接运行 XeLaTeX 三遍；可照启动器给出的各册工作目录直接执行本机 XeLaTeX，或让 latexmk 调用 XeLaTeX，不需要 Python。输出到新建的 编译输出，不覆盖 dist；高数的编译结果名为 高等数学18讲.pdf。
+
+## 核验
+
+三册都从本包单独编译三遍。903 页的画面（108 dpi）、文字、纸幅、书签和命名目的地与迁移前冻结版无差，线代和概率成品字节保持原签。高数在印 233 页源将真实图引分为两个可点片段，修掉它跨页时串到页码和页眉的链接；纯 XeLaTeX 即生效，不需 PDF 后处理。第 243 物理页不再有跳错的页码按钮，两个真图引和目录回链都保留。整套没有引向外部文件的 PDF 链接。完整编译历史和签名旧本保留在原项目。

@@ -1,0 +1,56 @@
+% 原印467（供源物理484）：原来的两处蓝框，例17.4对例17.2的真引用。
+\begin{booknote}
+$\MultiPrepV l$ 是单位向量。
+\end{booknote}
+\bookneedspace{55mm}
+\begin{bookexample}[example-17-4]
+设函数 $f(x,y)=\begin{cases}1,& y=x^3,\ x\ne0,\\0,&\text{其他}\end{cases}$
+在点 $(0,0)$ 沿任何方向的方向导数为 $\dfrac{\partial f(0,0)}{\partial l}$，则\bookchoiceblank。
+\MultiPrepChoices
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 存在，$f(x,y)$ 在 $(0,0)$ 处可微}
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 存在，$f(x,y)$ 在 $(0,0)$ 处不可微}
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 不存在，$f(x,y)$ 在 $(0,0)$ 处可微}
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 不存在，$f(x,y)$ 在 $(0,0)$ 处不可微}
+\bookrole{解}应选（B）。
+
+同\bookcrossref{example-17-2}{例17.2}，可得 $\dfrac{\partial f(0,0)}{\partial l}=0$，且 $f(x,y)$ 在 $(0,0)$ 处不连续，亦不可微，故选（B）。
+\end{bookexample}
+
+\begin{booknote}
+此例说明的一种情形是不可微，但方向导数存在，且其值仍与表达式
+$\dfrac{\partial f}{\partial x}\cos\alpha+\dfrac{\partial f}{\partial y}\cos\beta$ 的值相等。
+\end{booknote}
+
+\begin{bookexample}[example-17-5]
+设函数 $f(x,y)$ 在点 $M(x_0,y_0)$ 处可微，$\MultiPrepV u=\left(-\dfrac1{\sqrt5},\dfrac2{\sqrt5}\right)$，$\MultiPrepV v=\left(\dfrac1{\sqrt2},-\dfrac1{\sqrt2}\right)$。
+如果 $\dfrac{\partial f(x_0,y_0)}{\partial u}=1$，$\dfrac{\partial f(x_0,y_0)}{\partial v}=-2$，求 $f(x,y)$ 在点 $M$ 处的全微分。
+
+\bookrole{解}因为函数 $f(x,y)$ 在点 $M(x_0,y_0)$ 处可微，所以
+\[
+\begin{aligned}
+\MultiPrepPD{f(x_0,y_0)}u
+ &= -\frac1{\sqrt5}\MultiPrepPD{f(x_0,y_0)}x
+  +\frac2{\sqrt5}\MultiPrepPD{f(x_0,y_0)}y,\\
+\MultiPrepPD{f(x_0,y_0)}v
+ &= \frac1{\sqrt2}\MultiPrepPD{f(x_0,y_0)}x
+  -\frac1{\sqrt2}\MultiPrepPD{f(x_0,y_0)}y.
+\end{aligned}
+\]
+依题意，
+\[
+\begin{cases}
+-\dfrac1{\sqrt5}\dfrac{\partial f(x_0,y_0)}{\partial x}
++\dfrac2{\sqrt5}\dfrac{\partial f(x_0,y_0)}{\partial y}=1,\\[.55em]
+ \dfrac1{\sqrt2}\dfrac{\partial f(x_0,y_0)}{\partial x}
+-\dfrac1{\sqrt2}\dfrac{\partial f(x_0,y_0)}{\partial y}=-2,
+\end{cases}
+\]
+解得
+\[
+\MultiPrepPD{f(x_0,y_0)}x=\sqrt5-4\sqrt2,\quad
+\MultiPrepPD{f(x_0,y_0)}y=\sqrt5-2\sqrt2.
+\]
+所以 $\mathrm d[f(x_0,y_0)]=\dfrac{\partial f(x_0,y_0)}{\partial x}\,\mathrm dx
++\dfrac{\partial f(x_0,y_0)}{\partial y}\,\mathrm dy=(\sqrt5-4\sqrt2)\,\mathrm dx+(\sqrt5-2\sqrt2)\,\mathrm dy$。
+\end{bookexample}
+

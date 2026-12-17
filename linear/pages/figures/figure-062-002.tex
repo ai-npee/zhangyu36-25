@@ -1,0 +1,20 @@
+% Column division and reduction are live typesetting; cues target the affected rows.
+\LArow[8]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt,x=1bp,y=1bp]
+\node (g) at (89,0){$\LASolvAug{1&2&2}{1&2&2\\1&3&0&0&1&1\\2&7&-2&-1&1&1}$};
+\node[anchor=east] at ([xshift=-14bp]g.west){$\LAMaug\LAA\LAB={}$};
+\node at (146,0){$\to$};
+\node (h) at (209,0){$\LASolvAug{1&2&2}{1&2&2\\0&1&-2&-1&-1&-1\\0&3&-6&-3&-3&-3}$};
+\node at (274,0){$\to$};
+\node (i) at (338,0){$\LASolvAug{1&0&6}{3&4&4\\0&1&-2&-1&-1&-1\\0&0&0&0&0&0}$，};
+\LASolvFoldL{g}{12}{0}{}
+\LASolvFoldL{g}{12}{-12}{}
+\node[lanote,anchor=east] at ([xshift=-9bp,yshift=13bp]g.west){（$-1$）倍加至};
+\node[lanote,anchor=east] at ([xshift=-9bp,yshift=-13bp]g.west){（$-2$）倍加至};
+\LASolvFold{h}{0}{12}{}
+\LASolvFold{h}{0}{-12}{}
+\node[lanote,anchor=west] at ([xshift=5bp,yshift=24bp]h.east){（$-2$）倍加至};
+\node[lanote,anchor=west] at ([xshift=5bp,yshift=-22bp]h.east){（$-3$）倍加至};
+\node[lanote,anchor=east](n) at ([xshift=6bp,yshift=33bp]i.east){故$r(\LAA)=r(\LAMaug\LAA\LAB)$，\\于是$\LAA\LAX=\LAB$有解};
+\draw[latip] ([xshift=2bp]i.east) to[bend right=20] (n.south east);
+\draw[LAcyan,line width=.34bp] ([xshift=12bp,yshift=-.7bp]i.south west)--([xshift=-4bp,yshift=-.4bp]i.south east);
+\end{tikzpicture}}}

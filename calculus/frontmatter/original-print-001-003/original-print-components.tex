@@ -1,0 +1,80 @@
+% Isolated optional original print leaves, physical p001–003 of the 2025 source.
+% The public working proof is not modified. Units are the actual proof stock at 1%.
+\definecolor{161A33}{HTML}{161A33}
+\definecolor{252D5C}{HTML}{252D5C}
+\definecolor{385081}{HTML}{385081}
+\definecolor{4565A0}{HTML}{4565A0}
+\definecolor{223154}{HTML}{223154}
+\definecolor{1C2344}{HTML}{1C2344}
+\definecolor{242B53}{HTML}{242B53}
+\definecolor{405A92}{HTML}{405A92}
+\definecolor{101725}{HTML}{101725}
+\definecolor{8AA2C4}{HTML}{8AA2C4}
+\definecolor{181A17}{HTML}{181A17}
+\definecolor{162239}{HTML}{162239}
+\definecolor{E2BE23}{HTML}{E2BE23}
+\definecolor{655B26}{HTML}{655B26}
+\definecolor{686E5B}{HTML}{686E5B}
+\definecolor{794C48}{HTML}{794C48}
+\definecolor{5D4A55}{HTML}{5D4A55}
+\definecolor{71865D}{HTML}{71865D}
+\definecolor{695153}{HTML}{695153}
+\definecolor{6FDA18}{HTML}{6FDA18}
+\definecolor{1B48BC}{HTML}{1B48BC}
+\definecolor{FFE9A5}{HTML}{FFE9A5}
+\definecolor{FPPdeep}{HTML}{101832}
+\definecolor{FPPink}{HTML}{202337}
+\definecolor{FPPember}{HTML}{E7400B}
+\definecolor{FPPgold}{HTML}{B88852}
+\definecolor{FPPseal}{HTML}{794245}
+\definecolor{FPPsheet}{HTML}{FFFEFA}
+\newlength\FPPxunit \newlength\FPPyunit
+\newenvironment{FPPleaf}{%
+  \clearpage\thispagestyle{empty}\null
+  \setlength\FPPxunit{.01\paperwidth}\setlength\FPPyunit{.01\paperheight}%
+  \begin{tikzpicture}[remember picture,overlay,x=\FPPxunit,y=-\FPPyunit]
+  \begin{scope}[shift={(current page.north west)}]
+}{\end{scope}\end{tikzpicture}\par\clearpage}
+\newcommand\FPPtitleFont{\BookSectionHeadingFont\fontsize{24bp}{30bp}\selectfont}
+\newcommand\FPPbodyFont{\zhangyuHei\fontsize{10bp}{13.4bp}\selectfont}
+\newcommand\FPPsubFont{\zhangyuHei\fontsize{10.7bp}{14bp}\selectfont}
+\newcommand\FPPsmallFont{\zhangyuHei\fontsize{9bp}{12bp}\selectfont}
+\newcommand\FPPredFont{\zhangyuHei\fontsize{11.8bp}{14.8bp}\selectfont}
+% Source shows a dark plaque with a narrow white inset line and clipped end caps.
+\newcommand\FPPbadge[3]{%
+ \begin{scope}[shift={#1}]
+ \path[fill=FPPdeep,draw=FPPdeep,line width=.38bp,line join=round]
+  (.75,0)--({#2-.75},0)--({#2-.3},.35)--(#2,1.25)--(#2,2.08)
+  --({#2-.3},2.98)--({#2-.75},3.34)--(.75,3.34)--(.3,2.98)
+  --(0,2.08)--(0,1.25)--(.3,.35)--cycle;
+ \draw[white,line width=.49bp,rounded corners=1.45bp]
+  (.97,.25)--({#2-.97},.25)--({#2-.53},.54)--({#2-.3},1.32)
+  --({#2-.3},2)--({#2-.53},2.8)--({#2-.97},3.08)--(.97,3.08)
+  --(.53,2.8)--(.3,2)--(.3,1.32)--(.53,.54)--cycle;
+ \node[text=white,font=\BookSectionHeadingFont\fontsize{15.9bp}{20bp}\selectfont,
+   inner sep=0pt] at ({#2*.5},1.65) {#3};
+ \end{scope}}
+\newcommand\FPPtag{\raisebox{5.60bp}[0pt][0pt]{\tikz[baseline=-.5ex]{\node[fill=FPPember,text=white,rounded corners=.75bp,
+  inner xsep=2.35bp,inner ysep=.62bp,font=\zhangyuHei\fontsize{7.6bp}{8.3bp}\selectfont] {书课包};}}}
+% The thumbnails are editable silhouette illustrations, not invented book covers.
+% Microtype, corporate insignia and machine-readable marks are deliberately not imitated.
+\newcommand\FPPbook[5][FPPgold]{%
+ \begin{scope}[shift={(#2,#3)},xscale=#4,yscale=#5]
+ \path[fill=black!80!FPPdeep] (0,.07)--(.055,0)--(.995,.045)--(.995,.95)--(.07,1)--(0,.97)--cycle;
+ \path[fill=FPPdeep] (.068,.033)--(.975,.068)--(.975,.938)--(.068,.98)--cycle;
+ \path[fill=blue!15!FPPdeep] (.072,.12) .. controls (.23,.14) and (.29,.1) .. (.45,.18)
+  .. controls (.62,.255) and (.63,.275) .. (.79,.23) --(.96,.15) --(.96,.59)
+  .. controls (.79,.69) and (.69,.47) .. (.47,.54)
+  .. controls (.35,.58) and (.25,.63) .. (.072,.57)--cycle;
+ \path[fill=black!41!FPPdeep] (.063,.71) .. controls (.23,.64) and (.4,.82) .. (.57,.76)
+  .. controls (.72,.72) and (.83,.64) .. (.972,.75) --(.972,.938)--(.067,.98)--cycle;
+ \path[fill=white,draw=#1,line width=.3bp] (.617,.128)--(.813,.147)--(.813,.714)--(.617,.718)--cycle;
+ \path[fill=#1!72!white] (.642,.164)--(.65,.163)--(.65,.684)--(.642,.685)--cycle;
+ \path[fill=#1!72!white] (.784,.174)--(.791,.173)--(.791,.688)--(.784,.689)--cycle;
+ \draw[black!40!FPPdeep,line width=.2bp] (.05,.07)--(.05,.96);
+ \end{scope}}
+\newcommand\FPPcourseLine[2]{%
+ \node[anchor=north west,inner sep=0pt,align=left,font=\FPPsmallFont,text=FPPink]
+ at #1 {\FPPtag\hspace{3.2bp}#2};}
+\newcommand\FPPlabel[2]{%
+ \node[anchor=north west,inner sep=0pt,align=left,font=\FPPsmallFont,text=FPPink] at #1 {#2};}

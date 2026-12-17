@@ -1,0 +1,34 @@
+% 印114，物理130。三、2.(7)–(9)；例7.4解续印115。
+\Needspace{37mm}% keep both blue cues beside rank argument
+\LETvpoint{8}{只有一个线性无关的特征向量}若$\LAA$只有$1$个线性无关的特征向量，即$\displaystyle\sum_{i=1}^m[n-r(\LEi i)]=1$，$\lambda_i\,(i=1,\,2,\,\cdots,\,m)$是$\LAA$的$m$个不同特征值，则只能有一个$\lambda_k\,(1\leqslant k\leqslant m)$，使$r(\LEi k)=n-1$，而其余$\underbrace{r(\LEi i)=n}_{\color{LAcyan}\text{其余}\lambda_i\text{均不是}\LAA\text{的特征值}}$，这与$r(\LEi i)<n$矛盾．故$\LAA$只能有一个$\lambda_k$，且此$\lambda_k$为$n$重根．
+\LArow[0]{\hfill\LETsmall{$\nwarrow$ 若$\lambda_i$是$\LAA$的特征值，则$\lambda_i$至少有$1$个线性无关的特征向量}}
+\LETvpoint{9}{可交换矩阵与单根}设$n$阶矩阵$\LAA$，$\LAB$满足$\LAA\LAB=\LAB\LAA$，且$\LAA$有$n$个互不相同的特征值，则$\LAA$的特征向量都是$\LAB$的特征向量．
+\begin{booknote}
+\textbf{证}\quad 设$\LAal\,(\ne\LAZ)$是$\LAA$的对应特征值$\lambda$的特征向量，则有$\LAA\LAal=\lambda\LAal$．由于$\LAA\LAB=\LAB\LAA$，则
+\LAeq[1]{\LAA\LAB\LAal=\LAB\LAA\LAal=\lambda\LAB\LAal,}
+\noindent 则$\LAA\,(\LAB\LAal)=\lambda\,(\LAB\LAal)$．
+
+若$\LAB\LAal\ne\LAZ$，则$\LAB\LAal$也是$\LAA$的特征向量，由于$\LAA$的特征值全是单重的，故$\lambda$所对应的特征向量均线性相关，所以$\LAB\LAal$与$\LAal$线性相关，即存在数$\mu\ne0$，使得$\LAB\LAal=\mu\LAal$．这说明$\LAal$也是$\LAB$的特征向量．
+
+若$\LAB\LAal=\LAZ$，则有$\LAB\LAal=0\LAal$，$\LAal$也是$\LAB$的特征向量．
+\end{booknote}
+\LETvpoint{10}{非零公共解}若$r(\LAA)+r(\LAB)<n$，则$\LAA\LEx=\LAZ$，$\LAB\LEx=\LAZ$至少有一个非零公共解$\LExi$．
+\begin{booknote}
+\textbf{证}\quad $r\left(\LAcol{\LAA\\\LAB}\right)\leqslant r\left(\LAm\LAA\LAO\LAO\LAB\right)=r(\LAA)+r(\LAB)<n$，故$\begin{cases}\LAA\LEx=\LAZ,\\\LAB\LEx=\LAZ\end{cases}$有非零解$\LExi$，即$\LAA\LExi=\LAZ$，$\LAB\LExi=\LAZ$，证毕．
+\end{booknote}
+\begin{bookexample}[ex_eigen_4]
+已知$\LEp^{-1}\LAA\LEp=\LETth{1&0&0}{0&3&0}{0&0&3}$，$\LAal_1$是矩阵$\LAA$属于特征值$\lambda=1$的特征向量，$\LAal_2$，$\LAal_3$是矩阵$\LAA$属于特征值$\lambda=3$的线性无关的特征向量，则矩阵$\LEp$不可以是\bookchoiceblank{}．
+\bookchoices[mode=two,label=cnparen]
+ {$[\,\LAal_1,\,-2\LAal_2,\,\LAal_3\,]$}
+ {$[\,\LAal_1,\,\LAal_2+\LAal_3,\,\LAal_2-2\LAal_3\,]$}
+ {$[\,\LAal_1,\,\LAal_3,\,\LAal_2\,]$}
+ {$[\,\LAal_1+\LAal_2,\,\LAal_1-\LAal_2,\,\LAal_3\,]$}
+\begin{booksolution}
+应选（D）．
+
+若$\LEp^{-1}\LAA\LEp=\LAma\Lambda=\LETdiag$，$\LEp=\LETG$，则有$\LAA\LEp=\LEp\LAma\Lambda$，即
+\LAeq[4]{\LAA\LETG=\LETG\LETdiag,}
+\LETline{即}{[\,\LAA\LETga_1,\,\LAA\LETga_2,\,\LAA\LETga_3\,]=[\,a_1\LETga_1,\,a_2\LETga_2,\,a_3\LETga_3\,].}{}
+由此，$\LETga_i$是矩阵$\LAA$属于特征值$a_i$（$i=1,\,2,\,3$）的特征向量，又因矩阵$\LEp$可逆，因此，$\LETg$线性无关．
+
+\medskip 若$\LAal$是属于特征值$\lambda$的特征向量，则$-2\LAal$仍是属于特征值$\lambda$的特征向量，故（A）正确．\par

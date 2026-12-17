@@ -1,0 +1,22 @@
+% source-page: pages-083. Printed mnemonic; true destinations are the two formula headings.
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,font=\pbsize{8.95}{10.4},
+ rib/.style={line width=.56bp,-{Stealth[length=5bp,width=4bp]}}]
+ \node(ad)at(119,75){$\pbFAd$};
+ \node at(5,39){$DX$};\node at(19,39){$=$};
+ \node(a)at(31,39){$E$};\node at(38,39){$[$};
+ \node(b)at(45,39){$D$};\node at(63,39){$(X\mid Y)]$};
+ \node at(91,39){$+$};
+ \node(c)at(107,39){$D$};\node at(114,39){$[$};
+ \node(d)at(121,39){$E$};\node at(139,39){$(X\mid Y)]$};
+ \draw[rib](83,71)--(42,49);\draw[rib](121,68)--(121,49);
+ \node at(77,15){$D=\mathrm{Var}$};\node at(78,26){$D=\mathrm{Var}$};
+ \draw(27,33)--(35,33)(117,33)--(125,33);
+ \foreach \t/\x/\l in {a/38/e,b/62/v,c/92/v,d/118/e}{
+   \node(v\t)at(\x,-1){\l};\draw[rib](\t.south) -- ([yshift=4bp]v\t.north);}
+ \node[anchor=west]at(223,72){\ProbLink{pbFAdam}{称“亚当公式”}};
+ \node[anchor=west]at(185,-1){\ProbLink{pbFEve}{称“夏娃公式”}};
+ \node[align=center]at(201,47){肋\\骨};\node[align=center]at(218,47){形\\成};
+ \draw[rib,dashed](158,72)--(219,72);
+ \draw[rib](158,76)--(209,76)--(209,7);
+ \draw[rib](126,-1)--(173,-1);
+\end{tikzpicture}

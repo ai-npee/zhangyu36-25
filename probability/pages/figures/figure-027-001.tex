@@ -1,0 +1,19 @@
+% Measured stem heights: this is the printed schematic, not a new probability data table.
+\begin{tikzpicture}[x=4.25mm,y=.1316mm,line width=.43bp,>=Stealth,font=\pbsize{8.15}{9},every node/.style={inner sep=1bp}]
+\draw[->](0,0)node[below left]{$O$}--(10.2,0) node[below]{$k$};
+\draw[->](0,0)--(0,190)node[right]{$P\{X{=}k\}$};
+\foreach \h [count=\k] in {17,41,82,118,118,82,41,17,5}
+ {\draw(\k,0)node[below]{$\k$}--(\k,\h);}
+\foreach \k in {4,5}\fill(\k,118)circle[radius=1bp];
+\node at(2.8,144){$(n,p){=}(9,0.5)$};
+\node at(4.7,-51){\pbBPlot{pbBBinomialA}};
+\begin{scope}[xshift=48.3mm]
+\draw[->](0,0)node[below left]{$O$}--(8.8,0)node[below]{$k$};
+\draw[->](0,0)--(0,190)node[above right]{$P\{X{=}k\}$};
+\foreach \h [count=\k] in {77,142,165,136,77,39,12,9}
+ {\draw(\k,0)node[below]{$\k$}--(\k,\h);}
+\fill(3,165)circle[radius=1bp];
+\node[right]at(3.15,168){$(n,p){=}(16,0.2)$};
+\node at(4.3,-51){\pbBPlot{pbBBinomialB}};
+\end{scope}
+\end{tikzpicture}

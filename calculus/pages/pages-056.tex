@@ -1,0 +1,87 @@
+% Source page: pages-056
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又由\booksmalltyperef{limit_small_3}知当 $x\to0$ 时，$
+\int_0^{g(x)}f(t)\,\mathrm dt=F[g(x)]
+\sim\frac{a}{m+1}(bx^n)^{m+1}
+=\frac{ab^{m+1}}{m+1}x^{(m+1)n}
+=\int_0^{bx^n}at^m\,\mathrm dt$。证毕。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如：当 $x\to0$ 时，
+\[
+\begin{aligned}
+\int_0^{2-2\cos x}(e^{t^2}-1)\,\mathrm dt
+&\sim\int_0^{x^2}t^2\,\mathrm dt
+=\left.\frac13t^3\right|_0^{x^2}=\frac13x^6,\\
+\int_0^{x^2}(e^{t^3}-1)\,\mathrm dt
+&\sim\int_0^{x^2}t^3\,\mathrm dt
+=\left.\frac14t^4\right|_0^{x^2}=\frac14x^8.
+\end{aligned}
+\]
+（此例中 $g(x)=x^2$，属于\booksmalltyperef{limit_small_5}的特殊情形）。
+\item 对于命题\booksmalltyperef{limit_small_5}，若 $m,n$ 为正实数，则要求 $x\to0^+$，此时，该命题亦成立。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如：当 $x\to0^+$ 时，$
+\int_0^{1-\cos x}\sqrt{\sin t^3}\,\mathrm dt
+\sim\int_0^{\frac12x^2}t^{\frac32}\,\mathrm dt
+=\left.\frac25t^{\frac52}\right|_0^{\frac12x^2}
+=\frac25\left(\frac12\right)^{\frac52}x^5=\frac{\sqrt2}{20}x^5$。
+\end{bookcjkbody}
+\end{bookcircleditems}
+\end{booknote}
+\end{booktext}
+\begin{booktext}
+\booksmalltypeheading{limit_small_6}{带头大哥型。}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 若 $\alpha,\beta$ 都是同一自变量变化过程 $x\to\bullet$ 下的无穷小量，且 $\alpha=o(\beta)$（$x\to\bullet$），则\bookcircled{1} $\alpha+\beta\sim\beta$（$x\to\bullet$）；\bookcircled{2} $\alpha+\beta$ 与 $\beta$ 在 $x\to\bullet$ 时同号。
+
+\end{bookcjkbody}
+\begin{bookexample}[example-1-50]
+讨论当 $x\to+\infty$ 时，$\sqrt{x+1}+\sqrt{x-1}-2\sqrt{x}$ 关于 $\dfrac1x$ 的阶数。
+
+\bookrole{解} 因为
+\[
+\begin{aligned}
+\sqrt{x+1}&=\sqrt{x}\cdot\sqrt{1+\frac1x}=\sqrt{x}\left[1+\frac12\cdot\frac1x-\frac18\cdot\frac1{x^2}+o\left(\frac1{x^2}\right)\right]\\
+&=\sqrt{x}+\frac1{2\sqrt{x}}-\frac1{8x\sqrt{x}}+o\left(\frac1{x\sqrt{x}}\right),\\
+\sqrt{x-1}&=\sqrt{x}\cdot\sqrt{1-\frac1x}=\sqrt{x}\left[1-\frac12\cdot\frac1x-\frac18\cdot\frac1{x^2}+o\left(\frac1{x^2}\right)\right]\\
+&=\sqrt{x}-\frac1{2\sqrt{x}}-\frac1{8x\sqrt{x}}+o\left(\frac1{x\sqrt{x}}\right),
+\end{aligned}
+\]
+\noindent 所以
+\[
+\begin{aligned}
+&\sqrt{x+1}+\sqrt{x-1}-2\sqrt{x}\\
+&=\left[\sqrt{x}+\frac1{2\sqrt{x}}-\frac1{8x\sqrt{x}}+o\left(\frac1{x\sqrt{x}}\right)\right]\\
+&\quad+\left[\sqrt{x}-\frac1{2\sqrt{x}}-\frac1{8x\sqrt{x}}+o\left(\frac1{x\sqrt{x}}\right)\right]-2\sqrt{x}\\
+&=-\frac14\cdot\frac1{x^{\frac32}}+o\left(\frac1{x^{\frac32}}\right),
+\end{aligned}
+\]
+\noindent 即当 $x\to+\infty$ 时，$\sqrt{x+1}+\sqrt{x-1}-2\sqrt{x}$ 是 $\frac1x$ 的 $\frac32$ 阶的无穷小量。
+\end{bookexample}
+
+% The handwritten annotation is printed beside this heading, not part of its PDF link.
+\providecommand{\ChOnePrintedBlueReviewOn}{1}
+\bookmapbodyoverride{limit_14}{无穷小记号的运算}{%
+  \ifnum\ChOnePrintedBlueReviewOn=1\relax
+  \tikz[overlay,baseline=0pt]{%
+    \node[anchor=base west,align=left,inner sep=0pt,
+      font=\color{bookblue}\zhangyuHand\fontsize{8.7bp}{11.4bp}\selectfont]
+      (smallo-note) at (22mm,0)
+      {这一小节讲一下无穷小记号\\运算中要注意的事项};
+    \draw[bookblue,line width=.5pt,-{Stealth[length=1.4mm]}]
+      (0,1.4mm)--([xshift=-1.4mm]smallo-note.west);
+  }%
+  \fi
+}
+\bookmapheading{limit_14}
+\par\nopagebreak[4]\addvspace{6.5bp}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\begin{bookcircleditems}
+\item \textbf{若 $\lim_{x\to x_0}f(x)=0$，则称 $f(x)$ 是 $x\to x_0$ 时的无穷小量，记为 $o(1)$，即 $f(x)=o(1)$，$x\to x_0$。}
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如 $\lim_{n\to\infty}\frac{o\left(\frac1n\right)}{\frac1n}=0$，故 $\frac{o\left(\frac1n\right)}{\frac1n}=o(1)$，$n\to\infty$，即 $n o\left(\frac1n\right)=o(1)$，$n\to\infty$。
+\item \textbf{当 $x\to x_0$ 时，$\alpha(x)\sim\beta(x)$ 的充要条件是
+$\alpha(x)-\beta(x)=o(\beta(x))$。}
+\end{bookcircleditems}
+\end{bookcjkbody}
+\end{booktext}

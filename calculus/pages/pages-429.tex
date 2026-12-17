@@ -1,0 +1,62 @@
+% Printed 429 / physical 446. Closes 16.37 and leaves 16.39 open.
+由于 $\displaystyle\sum_{n=1}^{\infty}na_n$ 绝对收敛，所以 $\displaystyle\sum_{n=1}^{\infty}a_nb_n$ 绝对收敛。
+\end{bookexample}
+
+\bookneedspace{32mm}
+\begin{bookexample}[example-16-38]
+若 $a_n<b_n$，且 $\displaystyle\sum_{n=1}^{\infty}a_n$、
+$\displaystyle\sum_{n=1}^{\infty}b_n$ 均收敛，则 $\displaystyle\sum_{n=1}^{\infty}a_n$ 绝对收敛是
+$\displaystyle\sum_{n=1}^{\infty}b_n$ 绝对收敛的（\qquad）。
+\bookchoices[mode=two,label=paren]
+ {充分必要条件}{充分非必要条件}{必要非充分条件}{既不充分也不必要条件}
+\bookrole{解}应选(A)。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 必要性：$a_n=a_n-b_n+b_n$，从而有
+\[
+ |a_n|\le |a_n-b_n|+|b_n|=(b_n-a_n)+|b_n|,
+\]
+又 $a_n<b_n$，$\displaystyle\sum_{n=1}^{\infty}b_n$ 绝对收敛，
+$\displaystyle\sum_{n=1}^{\infty}(b_n-a_n)$ 收敛，所以 $\displaystyle\sum_{n=1}^{\infty}a_n$ 绝对收敛。
+
+\bookproseparagraph 充分性：$b_n=b_n-a_n+a_n$，从而有
+\[
+ |b_n|\le |b_n-a_n|+|a_n|=(b_n-a_n)+|a_n|,
+\]
+又 $a_n<b_n$，$\displaystyle\sum_{n=1}^{\infty}a_n$ 绝对收敛，
+$\displaystyle\sum_{n=1}^{\infty}(b_n-a_n)$ 收敛，所以 $\displaystyle\sum_{n=1}^{\infty}b_n$ 绝对收敛。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-39]
+设数列 $\{a_n\}$、$\{b_n\}$ 满足 $\mathrm e^{b_n}=\mathrm e^{a_n}-a_n$（$n=1,2,3,\cdots$），证明：
+\begin{bookquestions}
+ \item 若 $a_n>0$，则 $b_n>0$；
+ \item 若 $a_n>0$，$\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛，则
+       $\displaystyle\sum_{n=1}^{\infty}\dfrac{b_n}{a_n}$ 收敛。
+\end{bookquestions}
+\bookrole{证}\bookanswerstep{}由 $a_n>0$ 证 $b_n>0\iff\mathrm e^{b_n}>1\iff\mathrm e^{a_n}>1+a_n$。
+证明该数列不等式转化为证明函数不等式 $\mathrm e^x>1+x$（$x>0$）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $f(x)=\mathrm e^x-(1+x)$，则 $f'(x)=\mathrm e^x-1>0$（$x>0$）。
+又由 $f(x)$ 在 $[0,+\infty)$ 上连续，从而有 $f(x)$ 在 $[0,+\infty)$ 上单调增加，
+所以 $f(x)>f(0)=0$（$x>0$），即 $\mathrm e^x>1+x$（$x>0$），因此有 $\mathrm e^{a_n}-a_n>1$，即 $b_n>0$。
+\end{bookcjkbody}
+
+\bookanswerstep{}由 $a_n>0$，$\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛，
+则 $\displaystyle\lim_{n\to\infty}a_n=0$，$\displaystyle\lim_{n\to\infty}b_n
+=\lim_{n\to\infty}\ln(\mathrm e^{a_n}-a_n)=0$，其中 $\displaystyle\lim_{n\to\infty}(\mathrm e^{a_n}-a_n)=1$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 为证 $\displaystyle\sum_{n=1}^{\infty}\dfrac{b_n}{a_n}$ 收敛，考查 $\dfrac{b_n}{a_n}$ 与 $a_n$ 的关系。
+\end{bookcjkbody}
+\[
+\begin{aligned}
+ \frac{b_n}{a_n}&=\frac{\ln(\mathrm e^{a_n}-a_n)}{a_n}
+ =\frac{\ln(\mathrm e^{a_n}-a_n-1+1)}{a_n}
+ \sim\frac{\mathrm e^{a_n}-a_n-1}{a_n}\\
+ &=\frac{\mathrm e^{a_n}-a_n-1}{a_n^2}\,a_n
+ \sim\frac12a_n\quad(a_n\to0^+,\ n\to\infty),
+\end{aligned}
+\]
+% Example 16.39 only remains open into printed 430.

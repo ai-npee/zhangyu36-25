@@ -1,0 +1,41 @@
+% 印113，物理129；接续上页“对应于”。
+应于特征值$\lambda_1=-1$与$\lambda_2=6$的线性无关的特征向量分别为$\LETv{-1}1$与$\LETv25$．
+
+\Needspace{41mm}
+由于$\LEp^{-1}=\LAm1{-1}01$，故
+\LAeq[7]{\LEp^{-1}\LETv{-1}1=\LAm1{-1}01\LETv{-1}1=\LETv{-2}1,\quad
+\LEp^{-1}\LETv25=\LAm1{-1}01\LETv25=\LETv{-3}5.}
+
+于是，$\LAB+\LAE$的线性无关的特征向量可以为$\LETv{-2}1$，$\LETv{-3}5$．
+\end{booksolution}
+\end{bookexample}
+\LEsection{vectors}{利用特征向量命题}
+\LEpoint{v_1}{$\LExi\,(\ne\LAZ)$是$\LAA$的属于$\lambda_0$的特征向量$\iff\LExi$是$(\LEi0)\LEx=\LAZ$的非零解．}
+\LEpoint{v_results}{重要结论．}
+\LETvpoint{2}{单根}单根恰有$1$个线性无关的特征向量．
+\par\addvspace{7bp}\noindent\begin{minipage}[c]{.614\linewidth}\raggedright
+\LETvpoint{3}{重根}$k$重特征值$\lambda$至多只有$k$个线性无关的特征向量（$k\ge2$）．
+\LETvpoint{4}{不同特征值的特征向量}若$\LETvpair$是$\LAA$的属于不同特征值$\LETlpair$的特征向量，则$\LETvpair$线性无关．
+\end{minipage}\hfill\begin{tikzpicture}[baseline=(n.center)]
+\node[lanote,draw=LAcyan,line width=.33bp,rounded corners=12bp,inner sep=4bp](n){矩阵$\LAA\left\{\begin{aligned}
+&\lambda_1\ne\lambda_2\Rightarrow\LETvpair\text{线性无关，}\\[4bp]
+&\lambda_1=\lambda_2\Rightarrow\LETvpair\text{可能}\left\{\begin{smallmatrix}\text{线性相关，}\\\text{线性无关}\end{smallmatrix}\right.
+\end{aligned}\right.$};
+\draw[latip,overlay]([xshift=-9mm,yshift=4mm]n.south west) to[bend right=12] ([yshift=1mm]n.south west);
+\end{tikzpicture}\par\addvspace{7bp}
+\LETvpoint{5}{同一特征值的非零线性组合}若$\LETvpair$是$\LAA$的属于同一特征值$\lambda$的特征向量，则当$k_1k_2\ne0$时，非零向量$\LETjoin$仍是$\LAA$的属于特征值$\lambda$的特征向量．（常考其中一个系数（如$k_2$）等于$0$的情形）
+\par\addvspace{4bp}\LETvpoint{6}{不同特征值的线性组合}若$\LETvpair$是$\LAA$的属于不同特征值$\LETlpair$的特征向量，则当$k_1\ne0$，$k_2\ne0$时，$\LETjoin$不是$\LAA$的任何特征值的特征向量．（常考$k_1=k_2=1$的情形）
+\begin{booknote}
+\textbf{证}\quad 反证法．假设$\LETjoin$是$\LAA$的特征向量，则存在数$\lambda$，有
+\LAeq[0]{\LAA(\LETjoin)=\lambda\,(\LETjoin),}
+\LETline{即}{k_1\LAA\LExi_1+k_2\LAA\LExi_2=k_1\lambda\LExi_1+k_2\lambda\LExi_2,}{}
+\LETline{也即}{k_1\lambda_1\LExi_1+k_2\lambda_2\LExi_2=k_1\lambda\LExi_1+k_2\lambda\LExi_2,}{}
+\LETline{移项，得}{k_1(\lambda_1-\lambda)\LExi_1+k_2(\lambda_2-\lambda)\LExi_2=\LAZ.}{}
+\noindent 由于$\LETvpair$线性无关，则
+\LAeq[1]{\begin{cases}k_1(\lambda_1-\lambda)=0,\\ k_2(\lambda_2-\lambda)=0.\end{cases}}
+\noindent 又$k_1\ne0$，$k_2\ne0$，则$\lambda_1=\lambda_2=\lambda$，与$\lambda_1\ne\lambda_2$矛盾，故$\LETjoin$不是$\LAA$的任何特征值的特征向量．
+\end{booknote}
+\LETvpoint{7}{特征值的唯一性}若$\LExi$是$\LAA$的属于特征值$\lambda_1$的特征向量，$\lambda_1\ne\lambda_2$，则$\LExi$不是$\lambda_2$的特征向量．
+\begin{booknote}
+\textbf{证}\quad 已知$\LAA\LExi=\lambda_1\LExi$，若$\LAA\LExi=\lambda_2\LExi$，则有$(\lambda_1-\lambda_2)\LExi=\LAZ$，由$\LExi\ne\LAZ$，得$\lambda_1=\lambda_2$，矛盾．
+\end{booknote}

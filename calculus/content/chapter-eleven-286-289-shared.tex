@@ -1,0 +1,25 @@
+% Chapter 11 local cue from printed 289 (under the precise limit, not the whole stem).
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\IntEqKernelCue}{%
+ \tikz[baseline=(kernel.base)]{%
+  \node[inner sep=0pt] (kernel)
+    {$\displaystyle\lim_{h\to0^+}\int_{-1}^1\frac{h}{h^2+x^2}f(x)\,\mathrm dx$};
+  \path (kernel.south)--++(0,-18.0mm);
+  \begin{scope}[overlay]
+   \draw[bookblue,line width=.45bp] ([yshift=-.65pt]kernel.south west)
+      --([yshift=-.65pt]kernel.south east);
+   \node[anchor=west,inner sep=0pt] (notice) at ([xshift=9.0mm,yshift=-6.0mm]kernel.south)
+     {\bookblueannotation[size=8bp]{$=\displaystyle\lim_{h\to0^+} f(\xi)\int_{-1}^1
+           \frac{h}{h^2+x^2}\,\mathrm dx=\cdots$ 行不通（$-1<\xi<1$）。}};
+   \draw[bookblue,line width=.48bp,-{Stealth[length=1.35mm]}]
+    (kernel.south) to[out=-75,in=175] (notice.west);
+   \begin{scope}[shift={([xshift=9mm,yshift=-4.1mm]notice.south west)},
+                  x=1mm,y=1mm,font=\fontsize{7.7bp}{9bp}\selectfont,bookblue]
+    \draw[line width=.47bp] (0,0)--(47,0);
+    \foreach \x/\t in {0/-1,8/-\sqrt h,23.5/0,39/\sqrt h,47/1}{
+     \draw[line width=.47bp] (\x,0)--(\x,1.4);
+     \node[anchor=north,inner sep=.3mm] at (\x,0) {$\t$};
+    }
+   \end{scope}
+  \end{scope}
+ }}

@@ -1,0 +1,65 @@
+% Original printed 412: true details for partial sums, alternating signs, p-log tests, conclusions.
+\begin{bookguidedmap}[bookblue!72!cyan]{201}
+ \tikzset{sroot/.style={guidedetail,text=black,minimum height=8.6mm,font=\zhangyuSong\fontsize{10bp}{13bp}\selectfont},
+ stitle/.style={anchor=north,align=center,text=black,font=\zhangyuSong\fontsize{9.1bp}{12.5bp}\selectfont,inner sep=.9mm},
+ stext/.style={anchor=north,align=left,text width=#1,inner sep=.8mm,font=\zhangyuSong\fontsize{8.8bp}{13.4bp}\selectfont}}
+ \node[sroot] (a) at (90,3) {\SeriesSixteenMark{partial-sum}\SeriesSixteenGoBody{partial-sum}{8. 见到 $f(a_n,S_n)$}};
+ \node[stext=38mm] (a1) at (32,23) {引入“$a_n=S_n-S_{n-1}\ (n>1)$”（定义），
+   $f(a_n,S_n)\to g(S_{n-1},S_n)$};
+ \node[stext=32mm] (a2) at (71,23) {有 $S_n$，考虑写 $\displaystyle\sum_{n=1}^{\infty}a_n$，相互抵消，化简};
+ \node[stext=35mm] (a3) at (111,23) {$\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛是 $S_n$ 有界的充分非必要条件\\
+   （反例：$\displaystyle\sum_{n=1}^{\infty}(-1)^n$）};
+ \node[stext=33mm] (a4) at (151,23) {$\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛是 $S_n$ 有界且
+   $\lim\limits_{n\to\infty}a_n=0$ 的充分非必要条件};
+ \SeriesSixteenFork{a}{a1}{a4}
+ \foreach \leaf in {a2,a3}{\draw[guideedge] (\leaf.north |- s16fork)--(\leaf.north);}
+
+ \node[sroot] (b) at (90,53) {\SeriesSixteenMark{alternating}\SeriesSixteenGoBody{alternating}{9. 见到 $f(n)$，含 $(-1)^{n+1}$}};
+ \node[stext=36mm] (b1) at (29,73) {见到 $f(n)$（含 $(-1)^{n+1}$），且 $f$（或可化）为基本展开型函数，作泰勒展开，分项讨论敛散性};
+ \node[stext=45mm] (b2) at (73,73) {见到 $\sum\frac{f(n)\pm g(n)}{h(n)}$，考虑拆项为
+ $\sum\frac{f(n)}{h(n)}\pm\sum\frac{g(n)}{h(n)}$，瓦解敌人，各个击破};
+ \node[stext=44mm] (b3) at (120,73) {见到 $\sum\frac{h(n)}{f(n)\cdot g(n)}$，考虑拆项为
+ $\sum f_1(n)\pm\sum f_2(n)$，瓦解敌人，各个击破};
+ \node[stext=19mm] (b4) at (156,73) {绝对值\\判别法};
+ \SeriesSixteenFork{b}{b1}{b4}
+ \foreach \leaf in {b2,b3}{\draw[guideedge] (\leaf.north |- s16fork)--(\leaf.north);}
+
+ \node[sroot] (c) at (90,102) {\SeriesSixteenMark{p-log}\SeriesSixteenGoBody{p-log}{10. 见到 $f(n^p,\ln^q n)$}};
+ \node[stext=77mm] (c1) at (52,121) {\bookcircled{1} $
+  \displaystyle\sum_{n=2}^{\infty}\frac1{n^p\ln^q n}\,
+  \left\{\begin{array}{@{}l@{}}
+  \text{收敛， }p>1,\ q\text{ 任意},\\
+  \text{发散， }p<1,\ q\text{ 任意},\\
+  \text{收敛， }p=1,\ q>1,\\
+  \text{发散， }p=1,\ q\le1.
+  \end{array}\right.$};
+ \node[stext=77mm] (c2) at (131,121) {\bookcircled{2} $
+  \displaystyle\sum_{n=2}^{\infty}\frac{(-1)^n}{n^p\ln^q n}\,
+  \left\{\begin{array}{@{}l@{}}
+  \text{绝对收敛， } p>1,\ q\text{ 任意},\\
+  \text{绝对收敛， } p=1,\ q>1,\\
+  \text{条件收敛， } p=1,\ q\le1,\\
+  \text{条件收敛， } 0<p<1,\ q\text{ 任意},\\
+  \text{条件收敛， } p=0,\ q>0,\\
+  \text{发散， }p=0,\ q\le0,\\
+  \text{发散， }p<0,\ q\text{ 任意}.
+  \end{array}\right.$};
+ \SeriesSixteenFork{c}{c1}{c2}
+
+ \node[sroot] (e) at (99,152) {\SeriesSixteenMark{conclusions}\SeriesSixteenGoBody{conclusions}{11. 常用结论大观}};
+ \node[stitle] (e1) at (44,167) {\SeriesSixteenMark{conclusions-positive}\SeriesSixteenGoBody{conclusions-positive}{11.1 单通项（正项）结论}};
+ \node[stitle] (e2) at (103,167) {\SeriesSixteenMark{conclusions-signed}\SeriesSixteenGoBody{conclusions-signed}{\shortstack{11.2 单通项\\（任意项）结论}}};
+ \node[stitle] (e3) at (136,167) {\SeriesSixteenGoMap{conclusions-multi}{\shortstack{11.3 多通\\项结论}}};
+ \node[stitle] (e4) at (163,167) {\SeriesSixteenGoMap{conclusions-inequalities}{\shortstack{11.4 常用\\不等关系}}};
+ \SeriesSixteenFork{e}{e1}{e4}
+ \foreach \leaf in {e2,e3}{\draw[guideedge] (\leaf.north |- s16fork)--(\leaf.north);}
+ \node[stext=95mm,anchor=north west] (e11) at (13,180) {设 $\sum_{n=1}^{\infty}a_n$ 收敛，“有 $a_n\ge0$ 条件”，则\\
+  \bookcircled{1} $\sum_{n=1}^{\infty}a_n^2$ 收敛（$\lim_{n\to\infty}a_n=0$，
+   从某项起 $a_n<\frac12,\ a_n^2<\frac12a_n$）。\\
+  \bookcircled{2} $\sum_{n=1}^{\infty}a_na_{n+1}$ 收敛
+   $\left(a_na_{n+1}\le\frac{a_n^2+a_{n+1}^2}{2}\right)$。\\
+  \bookcircled{3} $\sum_{n=1}^{\infty}a_{2n},\ \sum_{n=1}^{\infty}a_{2n+1}$ 均收敛};
+ \node[stitle] (e21) at (113,189) {\bookcircled{1}--\bookcircled{9}，见 P438--439};
+ \draw[guideedge] (e1.south)--(e1.south |- e11.north)
+   (e2.south)--(e2.south |- e21.north);
+\end{bookguidedmap}

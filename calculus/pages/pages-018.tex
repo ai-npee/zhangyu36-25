@@ -1,0 +1,55 @@
+% Source page: pages-018
+\[
+=1+(-1)\left[\frac13x^2+\frac14x^3+o(x^3)\right]+o(x^3)
+=1-\frac13x^2-\frac14x^3+o(x^3).
+\]
+\end{bookexample}
+
+\begin{bookexample}已知函数
+$f(x)=\bookpiecewise{|x|^a\sin|x|^b, & x\ne0,\\ 0, & x=0,}$，
+且 $a>1$，$b>0$，求 $f'(x)$。
+\bookrole{解}当 $x>0$ 时，$f(x)=x^a\sin x^b$，于是
+\[
+f'(x)=ax^{a-1}\sin x^b+bx^{a+b-1}\cos x^b,
+\]
+又 $a-1>0$，知 $\displaystyle\lim_{x\to0^+}f'(x)=0=f'_+(0)$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又由题设易知，$f(x)$ 为偶函数，故
+\[
+\lim_{x\to0^-}f'(x)=0=f'_-(0).
+\]
+
+\bookproseparagraph 综上，
+\[
+% Source fidelity: printed formula lacks sgn(x) and prints cos x^b.
+f'(x)=\bookpiecewise{a|x|^{a-1}\sin|x|^b+b|x|^{a+b-1}\cos x^b, & x\ne0,\\ 0, & x=0.}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+关于此问题的更深入讨论，见\bookcrossref{example-3-9}{例 3.9}。
+\end{booknote}
+
+\begin{bookexample}设 $g(x)$ 连续可导，$F(x)=f[g(x)]$，$f(x)=|x|$。
+\begin{bookquestions}
+\item 当 $g(x)\ne0$ 时，求 $F'(x)$；
+\item 当 $g(x)\ne0$ 时，求 $f'[g(x)]$；
+\item 当 $g(x)=\cos x$ 时，讨论 $f'[g(x)]$ 在 $(0,\pi)$ 上是否连续，并说明理由。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep\hfill
+$\begin{aligned}[t]
+F'(x)&=[|g(x)|]'=\left\{\sqrt{[g(x)]^2}\right\}'\\
+&=\frac{1}{2\sqrt{[g(x)]^2}}\cdot2g(x)\cdot g'(x)\\
+&=\frac{g(x)}{|g(x)|}g'(x).
+\end{aligned}$\hfill\mbox{}
+
+\noindent\hspace*{\BookRoleIndent}\bookanswerstep\label{ans_composite_absolute_second}\hfill
+$\displaystyle f'[g(x)]=\frac{g(x)}{|g(x)|}.$\hfill\mbox{}
+
+\noindent\hspace*{\BookRoleIndent}\bookanswerstep 由（\ref{ans_composite_absolute_second}）知，
+\[
+f'[g(x)]=\frac{g(x)}{|g(x)|},
+\]
+于是 $f'(\cos x)=\dfrac{\cos x}{|\cos x|}$，即

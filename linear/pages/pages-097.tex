@@ -1,0 +1,33 @@
+% Continuation of note (1) in 096.
+\LArow[2]{\LAparen{vec_thm_square}$n$个$n$维列向量$\LVal n$线性相关$\Leftrightarrow|\LAA|=\LVdet=0\Leftrightarrow\LVz$有非零解．}
+\LArow[2]{（线性无关$\Leftrightarrow|\LAA|\ne0\Leftrightarrow\LVz$只有零解）}
+\end{booknote}
+\begin{booktext}
+\LAsize{9.5}{18.6}
+\LVth6 向量$\LAbe$可由向量组$\LVal s$线性表示
+\LArow[10]{\hspace*{5em}$\Leftrightarrow$非齐次线性方程组$\LVmat s\LVxcol s=\LVcs=\LAbe$有解}
+\LArow[10]{\hspace*{5em}$\Leftrightarrow\LVreps$．}
+其等价命题：向量$\LAbe$不能由向量组$\LVal s$线性表示$\Leftrightarrow\LVxm$无解$\Leftrightarrow\LVr\ne\LVra$．
+
+\LVth7 如果向量组$\LVal m$中有一部分向量组线性相关，则整个向量组也线性相关．
+
+其等价命题：如果$\LVal m$线性无关，则其任一部分向量组线性无关．
+\LAfig{097-001}
+\end{booktext}
+\LVsection{concrete}{研究具体型向量关系}
+\LAtopic[β 与 α1，α2，…，αn]{vec_beta}{$\LAbe$与$\LVal n$}
+\LAmethod{vec_build}{建立方程组}
+\LAeq[10]{\LVmat n\LVxcol n=\LAbe.}
+\LAmethod{vec_reduce}{化阶梯形}
+\LAeq[10]{\LVaug=\bigl[\LVal n\;\vdots\;\LAbe\bigr]\LVrowop\LVechelon1.}
+\LAmethod{vec_discuss}{讨论}
+\begin{booktext}
+\LVitem{repnone}{$\LVr\ne\LVra\Leftrightarrow$无解$\Leftrightarrow$不能表示．}
+\LVitem{repone}{$\LVr=\LVra=n\Leftrightarrow$唯一解$\Leftrightarrow$唯一一种表示法．}
+\LVitem{repmany}{$\LVr=\LVra<n\Leftrightarrow$无穷多解$\Leftrightarrow$无穷多种表示法．}
+\end{booktext}
+\begin{booknote}
+含未知参数的向量组是常考题型．
+\end{booknote}
+\begin{bookexample}[ex_vec_parameter]
+已知$\LAal_1=[\,1,\;-1,\;1\,]\LAT$，$\LAal_2=[\,1,\;a,\;-1\,]\LAT$，$\LAal_3=[\,a,\;1,\;2\,]\LAT$，$\LAbe=[\,4,\;a^2,\;-4\,]\LAT$，若$\LAbe$可由$\LVthree$线性表示，且表示法不唯一．

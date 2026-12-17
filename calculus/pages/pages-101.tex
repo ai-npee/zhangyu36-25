@@ -1,0 +1,51 @@
+% Source page: pages-101 (2025 edition)
+\providecommand{\BookResearchCounterpart}[2]{#2}
+\chapter{一元函数微分学的计算}
+\bookmethod[8mm]{三向解题法}
+
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{158.4}
+  \node[guidehead,minimum width=40mm] (goal) at (86,0) {\BookResearchCounterpart{c04-higher-derivative}{计算高阶导数}};
+  \bookmapgoalprompt{goal}
+  \draw[guideedge] (goal.south)--(86,14) (20,14)--(154,14);
+  \foreach \n/\cx/\cy/\w/\labeltext in {
+    1/20/19/20/{泰勒展开法},
+    2/38/36/37/{莱布尼茨公式法},
+    3/56/19/31/{求导转化法},
+    4/77/36/25/{特殊点的高阶导数},
+    5/99/19/34/{奇偶、周期函数的高阶导数},
+    6/118/36/28/{隐函数的二阶导},
+    7/137/19/27/{参数方程的二阶导},
+    8/154/36/21/{反函数的二阶导}}{
+      \node[guideprimary,text width=\w mm] (calcitem\n) at (\cx,\cy)
+        {\hypertarget{calc-map-\n}{}\bookcrossref{calc-label-\n}{\n.\labeltext}};
+      \draw[guideedge] (\cx,14)--(calcitem\n.north);
+  }
+  \node[guideprimary,minimum width=31mm] (taylor) at (47,59)
+    {\bookcrossref{calc-label-1}{1.泰勒展开法}};
+  \node[guideprimary,minimum width=43mm] (leibniz) at (123,59)
+    {\bookcrossref{calc-label-2}{2.莱布尼茨公式法}};
+  \bookmapdetailprompt{taylor}
+  \bookmapdetailprompt{leibniz}
+  \node[guidepanel,text width=76mm,inner sep=1.3mm,font=\zhangyuSong\fontsize{9.2bp}{12.5bp}\selectfont] (taylordetail) at (47,72) {%
+    若是 $\mathrm e^x$，$\ln(1+x)$，$\sin x$，$\cos x$，$\dfrac1{1+x}$ 的亲戚，则通过简单的恒等变形，变形到已知的展开式，即可进行泰勒展开，用展开式的唯一性，求得 $f^{(n)}(x_0)$。\\[1.2mm]
+    尤其注意：（1）通分的逆运算（瓦解敌人，各个击破）。
+    \[\dfrac1{x(x+1)}=\dfrac1x-\dfrac1{x+1}.\]
+    （2）对数运算性质。
+    \[\ln(2+x)=\ln\left[2\left(1+\dfrac x2\right)\right]=\ln2+\ln\left(1+\dfrac x2\right).\]
+    （3）三角公式。
+    \[\sin^2x=\dfrac{1-\cos2x}2.\]
+    （4）广义化，$x\to$狗。\\
+    （5）“偏导数化”};
+  \node[guidepanel,text width=55mm,inner sep=1.3mm,font=\zhangyuSong\fontsize{9.2bp}{12.5bp}\selectfont] (leibnizdetail) at (123,72) {%
+    若是（或可恒等变形为）
+    \[
+    \begin{gathered}
+      f(x)\cdot(ax^2+bx+c),\quad \mathrm e^x(1+x^2),\\
+      (x^3-1)^n=(x-1)^n(x^2+x+1)^n,
+    \end{gathered}
+    \]
+    则用莱布尼茨乘积求导公式，因为 $(ax^2+bx+c)'''=0$，莱布尼茨求导后只剩三项};
+  \draw[guideedge] (taylor.south)--(taylordetail.north) (leibniz.south)--(leibnizdetail.north);
+\end{bookguidedmap}
+\end{booktext}

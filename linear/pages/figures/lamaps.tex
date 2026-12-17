@@ -1,0 +1,40 @@
+% All coordinates are relative to a local figure canvas; no page overlays or forced page boundaries.
+\newlength\LAunit
+\setlength\LAunit{.1304mm}
+\tikzset{laedge/.style={draw=LAcyan!85!white,line width=.34bp,line join=round},
+ lacard/.style={laedge,rounded corners=3bp,inner xsep=2.2bp,inner ysep=2.5bp,align=left,fill=white},
+ laleaf/.style={lacard,draw=LAcyan!64!white,dash pattern=on 1.3bp off 1.3bp,line width=.28bp},
+ latip/.style={draw=LAcyan,line width=.36bp,-{Straight Barb[length=3.5bp,width=5bp]}},
+ lanote/.style={inner sep=0pt,align=left,text=LAcyan,font=\LAnoteface\LAsize{7.25}{10}},
+ laroot/.style={lacard,text=LAcyan,font=\bfseries\LAsize{10.9}{13},line width=.52bp}}
+\newenvironment{lamap}[3]{%
+  \par\noindent\begingroup\linespread{1}\LAsize{9.4}{12.5}\setlength{\arraycolsep}{2.6bp}\renewcommand\arraystretch{1.04}%
+  \begin{tikzpicture}[x=\LAunit,y=-\LAunit,every node/.style={outer sep=0pt,inner sep=0pt}]
+  \path[use as bounding box] (115,#1) rectangle (1255,#2);
+  \draw[LAcyan,line width=1.06bp,line cap=round,-{Straight Barb[length=7bp,width=7bp]}] (183,#3) -- (183,#2);
+  \node at (143,{(#2+#3)/2+40}) {\LAink{search}{7.2mm}};
+}{\end{tikzpicture}\endgroup\par}
+\newcommand\LAbranch[4]{\draw[laedge] (#1,#2)--(#1,#3);\foreach \LAport/\LAend in {#4}{\draw[laedge] (#1,#3)--(\LAport,#3)--(\LAport,\LAend);}}
+\newcommand\LAhint[2]{\draw[LAcyan,line width=.8bp,-{Straight Barb[length=8bp,width=7bp]}](#1+114,#2)--(#1,#2);\node[lanote] at (#1+68,#2-19) {细节处理};}
+\newcommand\LAtarget[2]{\draw[LAcyan,line width=.75bp,-{Straight Barb[length=7bp,width=7bp]}](#1-110,#2)--(#1,#2);\node[lanote] at (#1-68,#2-21) {盯住目标};}
+\newcommand\LAbox[5]{\draw[laleaf] (#1,#2) rectangle (#3,#4);#5}
+\newcommand\LAformula[4]{\node[anchor=west] at (#1,#2) {\resizebox{#3\LAunit}{!}{$\displaystyle #4$}};}
+\newcommand\LAmapMain[2]{\refstepcounter{laMapMain}\label{#1}\LAconditional{detail_#1}{\thelaMapMain.\,#2}}
+\newcommand\LAmapSub[3]{\refstepcounter{laMapSub}\label{toc_#1}\LAmark{3}{\thelaMapSub\space #2}\LAconditional{map_#1}{\thelaMapSub\,#3}}
+\newcommand\LAdetail[2]{\phantomsection\label{map_#1}\LAconditional{#1}{\ref*{toc_#1}\,#2}}
+\newcommand\LAmapLabel[2]{\phantomsection\label{detail_#1}\LAmark{2}{\thelaMapMain. #2}\LAconditional{#1}{\ref*{#1}.\,#2}}
+\newcommand\LAmapMethod[2]{\phantomsection\label{map_#1}\LAconditional{#1}{\LAdigit{\getrefnumber{#1}}#2}}
+\newcommand\LAschurLine[5]{\node[anchor=west] at (#1,#2) {\LAsize{8.4}{10.8}\LArt{#3}};\LAformula{#1+57}{#2}{#4}{#5}}
+\newcommand\LAdisplayNotes[5]{\draw[latip] (#1,#2) to[bend left=14] (#3,#4);\node[lanote,anchor=west] at (#3+6,#4){#5};}
+\newcommand\LAcallout[6]{\par\addvspace{#1bp}\noindent\hspace*{2em}%
+ \begin{tikzpicture}[x=1bp,y=1bp,baseline=(expr.base),every node/.style={outer sep=0pt,inner sep=0pt}]
+ \node[anchor=west] (expr) at (0,0) {\LAcircle{#2}\,$\displaystyle #3$};
+ \node[anchor=west,lanote] (cue) at ([xshift=15bp,yshift=#5bp]expr.east){#6};
+ \draw[latip] ([xshift=#4bp,yshift=1bp]expr.north west) .. controls +(.35cm,.14cm) and +(-.36cm,.10cm) .. ([yshift=1bp]expr.north east) to[bend left=5] ([xshift=-2bp]cue.west);
+ \ifnum\value{laCircle}=1\draw[LAcyan,line width=.28bp,{Straight Barb[length=1.6bp,width=2bp]}-{Straight Barb[length=1.6bp,width=2bp]}] ([xshift=84.5bp,yshift=7bp]expr.west) to[bend left=18] ([xshift=84.5bp,yshift=-7bp]expr.west);\fi
+ \ifnum\value{laCircle}=2\draw[LAcyan,line width=.28bp,{Straight Barb[length=2bp,width=2bp]}-{Straight Barb[length=2bp,width=2bp]}] ([xshift=16bp,yshift=1bp]expr.north west) to[bend left=24] ([xshift=30bp,yshift=1bp]expr.north west);\fi
+ \end{tikzpicture}\par}
+\newcommand\LAfig[1]{\input{pages/figures/figure-#1.tex}}
+
+\newenvironment{lamindmap}{\par\begingroup\setlength{\parskip}{0pt}}{\par\endgroup}
+

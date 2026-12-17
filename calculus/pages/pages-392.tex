@@ -1,0 +1,58 @@
+% Original printed 392. Continues 15.10, includes 15.11 and the positive Euler substitution.
+\bookproseparagraph 于是该微分方程的通解为
+\[
+ y=C_1\mathrm e^x+C_2\mathrm e^{-x}-\frac12\sin x,
+\]
+由题意，只有 $C_1=C_2=0$ 时，$y=-\frac12\sin x$ 在 $(-\infty,+\infty)$ 上有界，故有界的解只有 $y=-\frac12\sin x$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-15-11]
+设 $y=y(x)$ 为可导函数，且满足 $y(0)=2$ 及
+$\frac{\mathrm dy}{\mathrm dx}+y(x)=\int_0^x2y(t)\,\mathrm dt+\mathrm e^x$，则 $y(x)=\bookblank[4em]$。
+\bookrole{解}应填 $\frac{10}{9}\mathrm e^{-2x}+\frac89\mathrm e^x+\frac13x\mathrm e^x$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题设知 $y(0)=2$，$\frac{\mathrm dy}{\mathrm dx}=-y(x)+\int_0^x2y(t)\,\mathrm dt+\mathrm e^x$，
+则 $y'(0)=-1$，等式右边对 $x$ 可导，所以 $\frac{\mathrm d^2y}{\mathrm dx^2}$ 存在，于是等式两边对 $x$ 求导可得
+\begin{equation}
+ y''+y'-2y=\mathrm e^x,\tag{$*$}\label{ode15_volterra_star}
+\end{equation}
+\bookproseparagraph 微分方程\eqref{ode15_volterra_star}对应的齐次方程的特征方程为
+\[
+ \lambda^2+\lambda-2=(\lambda-1)(\lambda+2)=0,
+\]
+解得特征根 $\lambda_1=-2,\lambda_2=1$，则对应齐次方程的通解为 $Y=C_1\mathrm e^{-2x}+C_2\mathrm e^x$。
+
+\bookproseparagraph 设微分方程\eqref{ode15_volterra_star}的特解为
+\[
+ y^*=Ax\mathrm e^x,
+\]
+代入\eqref{ode15_volterra_star}式解得 $A=\frac13$，从而 $y^*=\frac13x\mathrm e^x$。故微分方程通解为
+\[
+ y=C_1\mathrm e^{-2x}+C_2\mathrm e^x+\frac13x\mathrm e^x.
+\]
+\bookproseparagraph 再由初始条件 $y(0)=2,\ y'(0)=-1$，可得 $C_1=\frac{10}{9},\ C_2=\frac89$，故特解为
+\[
+ y(x)=\frac{10}{9}\mathrm e^{-2x}+\frac89\mathrm e^x+\frac13x\mathrm e^x.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\item {\zhangyuHei \ODEFifteenLocalInline{euler}{能写成 $x^2y''+pxy'+qy=f(x)$（欧拉方程）（仅数学一）。}}
+\begin{bookcircleditems}
+\item 当 $x>0$ 时，令 $x=\mathrm e^t$，则 $t=\ln x$，$\frac{\mathrm dt}{\mathrm dx}=\frac1x$，于是
+\begin{align*}
+ \frac{\mathrm dy}{\mathrm dx}
+ &=\frac{\mathrm dy}{\mathrm dt}\cdot\frac{\mathrm dt}{\mathrm dx}
+  =\frac1x\cdot\frac{\mathrm dy}{\mathrm dt},\\
+ \frac{\mathrm d^2y}{\mathrm dx^2}
+ &=\frac{\mathrm d}{\mathrm dx}\left(\frac1x\frac{\mathrm dy}{\mathrm dt}\right)
+  =-\frac1{x^2}\frac{\mathrm dy}{\mathrm dt}+\frac1x\frac{\mathrm d}{\mathrm dx}
+           \left(\frac{\mathrm dy}{\mathrm dt}\right)\\
+ &=-\frac1{x^2}\frac{\mathrm dy}{\mathrm dt}+\frac1{x^2}\frac{\mathrm d^2y}{\mathrm dt^2},
+\end{align*}
+方程化为
+\[
+ \frac{\mathrm d^2y}{\mathrm dt^2}+(p-1)\frac{\mathrm dy}{\mathrm dt}+qy=f(\mathrm e^t),
+\]
+即可求解（最后结果别忘了用 $t=\ln x$ 回代成 $x$ 的函数）。

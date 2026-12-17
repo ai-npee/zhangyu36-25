@@ -1,0 +1,64 @@
+% Source page: pages-206 (printed); proof of example 8.15 begins here.
+\bookrole{证}（1）由\bookcrossref{example-8-14}{例8.14}证法易证，当 $f(x)$ 单调减少时，$f(x)\geq0$。因为 $\displaystyle\int_a^{+\infty} f(x)\,\mathrm dx$ 收敛，记 $\displaystyle\int_a^{+\infty} f(x)\,\mathrm dx=b$，$F(x)=\displaystyle\int_a^x f(t)\,\mathrm dt$，则 $\displaystyle\lim_{x\to+\infty}F(x)=b$，故对任意 $\varepsilon>0$，存在 $X>a$，当 $x>2X$ 时，
+\[
+\begin{aligned}
+\left|F(x)-F\left(\frac x2\right)\right|
+&=\left|F(x)-b+b-F\left(\frac x2\right)\right|\\
+&\leq|F(x)-b|+\left|F\left(\frac x2\right)-b\right|<2\varepsilon,
+\end{aligned}
+\]
+即 $\displaystyle\int_{\frac x2}^x f(t)\,\mathrm dt<2\varepsilon$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph （2）结合（1），由于 $f(x)$ 单调减少，故 $\dfrac x2 f(x)<\displaystyle\int_{\frac x2}^x f(t)\,\mathrm dt<2\varepsilon$，即 $0\leq xf(x)<4\varepsilon$。于是 $\displaystyle\lim_{x\to+\infty}xf(x)=0$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-8-16]
+设 $f(x)$ 在 $[a,+\infty)$ 上可导，且 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$，$\displaystyle\int_a^{+\infty}f'(x)\,\mathrm dx$ 均收敛，证明 $\displaystyle\lim_{x\to+\infty}f(x)=0$。
+
+\bookrole{证}因为 $\displaystyle\int_a^x f'(t)\,\mathrm dt=f(x)-f(a)$，且 $\displaystyle\int_a^{+\infty}f'(x)\,\mathrm dx$ 收敛，所以 $\displaystyle\lim_{x\to+\infty}f(x)$ 存在，又 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$ 收敛，故由\bookcrossref{example-8-13}{例8.13}知 $\displaystyle\lim_{x\to+\infty}f(x)=0$。
+\end{bookexample}
+
+\begin{booknumberedheadings}
+\setcounter{booknumberedheading}{2}
+\booknumberedheading[improper8_ibp_map][improper8_ibp_body]{用分部积分法：$\displaystyle\ImproperEightByParts$。}
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-8-17]
+设 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$ 收敛，$f(x)$ 在 $[a,+\infty)$ 上可导且单调减少，证明 $\displaystyle\int_a^{+\infty}xf'(x)\,\mathrm dx$ 收敛。
+
+\bookrole{证}由\bookcrossref{example-8-15}{例8.15}知 $\displaystyle\lim_{x\to+\infty}xf(x)=0$。又
+\[
+\int_a^x f(t)\,\mathrm dt=\left.tf(t)\right|_a^x-\int_a^x tf'(t)\,\mathrm dt=xf(x)-af(a)-\int_a^x tf'(t)\,\mathrm dt,
+\]
+$\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$ 收敛，故当 $x\to+\infty$ 时，$\displaystyle\int_a^{+\infty}xf'(x)\,\mathrm dx$ 收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-8-18]
+设函数 $f(x)$ 在 $[1,+\infty)$ 上二阶可导，且 $f(x)>0$，$\displaystyle\lim_{x\to+\infty}f''(x)=+\infty$，\par\noindent 证明 $\displaystyle\int_1^{+\infty}\frac1{f(x)}\,\mathrm dx$ 收敛。
+
+\bookrole{证}由题意，得
+\[
+\lim_{x\to+\infty}\frac{f(x)}{x^2}
+=\lim_{x\to+\infty}\frac{f'(x)}{2x}
+=\lim_{x\to+\infty}\frac{f''(x)}2
+=\tikz[remember picture,baseline=(improperEightHuge.base)]{\node[draw=bookblue,ellipse,inner sep=.45pt,line width=.4bp](improperEightHuge){$+\infty$};}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 故 $\displaystyle\lim_{x\to+\infty}x^2\cdot\frac1{f(x)}
+=\tikz[remember picture,baseline=(improperEightZero.base)]{\node[draw=bookblue,circle,inner sep=.45pt,line width=.4bp](improperEightZero){$0$};}$，则 $\displaystyle\int_1^{+\infty}\frac1{f(x)}\,\mathrm dx$ 收敛。
+\hfill
+\tikz[remember picture,baseline=(improperEightNote.base)]{
+  \node[inner sep=0pt,outer sep=0pt] (improperEightNote)
+    {\raisebox{5.5pt}[0pt][0pt]{\bookannotation{想到无穷大量与无穷小量的关系}}};
+}%
+\tikz[remember picture,overlay]{
+ \draw[bookblue,line width=.38bp,-{Stealth[length=1.7mm,width=1.15mm]}]
+   (improperEightHuge.south) -- ++(-9pt,-10pt);
+ \draw[bookblue,line width=.38bp,-{Stealth[length=1.8mm,width=1.2mm]}]
+   (improperEightZero.north)
+   to[out=20,in=163] ([xshift=-4pt,yshift=5pt]improperEightNote.west);
+}%
+\end{bookcjkbody}
+\end{bookexample}

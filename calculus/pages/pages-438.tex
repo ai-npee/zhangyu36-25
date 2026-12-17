@@ -1,0 +1,28 @@
+% 原印 438：续原印437注框，从真结论开始。
+当 $p>1$ 时，$\SeriesSliceSumTwo(-1)^n\dfrac1{n^p\ln^2n}$ 显然绝对收敛。
+
+综上，当且仅当 $0\le p<1$ 时，$\SeriesSliceSumTwo(-1)^n\cdot\dfrac1{n^p\ln^2n}$ 条件收敛。
+\end{booknote}
+
+\SeriesSixteenTopic{conclusions}{常用结论大观}{常用结论大观}
+现将一些常用的结论列于此处，供考生日常翻阅，熟稔于心。
+
+\setcounter{SeriesSixteenCaseNo}{0}
+\SeriesSliceLinkedRule{conclusions-positive}{单通项（正项）结论。}
+设 $\SeriesSliceSum a_n$ 收敛，“有 $a_n\ge0$ 条件”，则
+\begin{bookcircleditems}
+\item $\SeriesSliceSum a_n^2$ 收敛（$\displaystyle\lim_{n\to\infty}a_n=0$，从某项起，$a_n<\dfrac12$，$a_n^2<\dfrac12a_n$）。
+\item $\SeriesSliceSum a_na_{n+1}$ 收敛 $\left(a_na_{n+1}\le\dfrac{a_n^2+a_{n+1}^2}{2}\right)$。
+\item $\SeriesSliceSum a_{2n}$，$\SeriesSliceSum a_{2n+1}$ 均收敛。
+\end{bookcircleditems}
+
+\SeriesSliceLinkedRule{conclusions-signed}{单通项（任意项）结论。}
+设 $\SeriesSliceSum a_n$ 收敛，“无 $a_n\ge0$ 条件”，则
+\begin{bookcircleditems}
+\item $\SeriesSliceSum |a_n|$ 不定（例如 $\SeriesSliceSum(-1)^n\dfrac1n$ 收敛，但 $\SeriesSliceSum\dfrac1n$ 发散）。
+\item $\SeriesSliceSum a_n^2$ 不定（例如 $\SeriesSliceSum(-1)^n\dfrac1{\sqrt n}$ 收敛，但 $\SeriesSliceSum\dfrac1n$ 发散）。
+\item \SeriesSliceMark{signed-three}$\SeriesSliceSum a_na_{n+1}$ 不定（例如 $a_n=(-1)^n\dfrac1{\sqrt n}$，$a_na_{n+1}=(-1)^n\dfrac1{\sqrt n}(-1)^{n+1}\dfrac1{\sqrt{n+1}}=-\dfrac1{\sqrt{n(n+1)}}$，级数发散）。
+\item $\SeriesSliceSum(-1)^na_n$ 不定（例如 $\SeriesSliceSum(-1)^n\dfrac1n$ 收敛，但 $\SeriesSliceSum\dfrac1n$ 发散）。
+\item $\SeriesSliceSum(-1)^n\dfrac{a_n}{n}$ 不定（例如 $\SeriesSliceSumTwo(-1)^n\dfrac1{\ln n}$ 收敛，但 $\SeriesSliceSumTwo\dfrac1{n\ln n}$ 发散）。
+\item \SeriesSliceMark{signed-six}$\SeriesSliceSum a_{2n}$，$\SeriesSliceSum a_{2n+1}$ 不定（例如 $1-\dfrac12+\dfrac13-\dfrac14+\dfrac15-\dfrac16+\cdots=\SeriesSliceSum(-1)^{n-1}\dfrac1n$ 收敛，但其奇数项和与偶数项和都发散）。
+

@@ -1,0 +1,49 @@
+% Source page: pages-021
+\bookmappedsection{body-function-properties}{map-overview-properties}{\texorpdfstring{$f(x)$}{f(x)} 的性质}{\ChapterOnePropertyList}
+
+% The paired blue stars point outward from the two wavy-underlined
+% criteria in this printed paragraph. The unrelated QR area is omitted.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 在优秀的数学题中，函数的性质并非直白的形式上的考查，而是要求考生能够做到：\tikz[overlay,baseline=0bp,x=1bp,y=1bp,line cap=round,line join=round]{%
+  \draw[bookcyan,line width=.46bp,-{Stealth[length=3.3bp,width=3.4bp]}]
+    (5,9) .. controls (-2,14) and (-12,16) .. (-23,16);
+  \fill[bookblue,shift={(-29,16)}]
+    (90:3.8) -- (126:1.55) -- (162:3.8) -- (198:1.55) -- (234:3.8) --
+    (270:1.55) -- (306:3.8) -- (342:1.55) -- (18:3.8) -- (54:1.55) -- cycle;
+  \draw[bookcyan,line width=.46bp,-{Stealth[length=3.3bp,width=3.4bp]}]
+    (22,-25) .. controls (31,-34) and (45,-35) .. (56,-35);
+  \fill[bookblue,shift={(62,-35)}]
+    (90:3.8) -- (126:1.55) -- (162:3.8) -- (198:1.55) -- (234:3.8) --
+    (270:1.55) -- (306:3.8) -- (342:1.55) -- (18:3.8) -- (54:1.55) -- cycle;
+}\bookwavyunderline{(1)在自己的知识体系中明确函数性质的重要性，在做题时有意识地去检索函数性质}；\bookwavyunderline{(2)识别具体问题中函数性质的表达方式，并准确地等价转化为我们需要的信息表达}。
+\end{bookcjkbody}
+
+\bookmappedsubsection{body-property-1}{map-property-1}{奇偶性}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \textbf{主要是用好等式两边表达式奇偶性一致}，涉及场合主要是泰勒展开式、微分方程、积分方程等。
+
+\bookproseparagraph 如 $f(x)=\dfrac{\sin x}{1+x^2}=ax+bx^2+\cdots$，显然，由于 $f(x)$ 是奇函数，右边展开式不会出现偶函数项 $bx^2$，则 $b=0$。再如 $f(x)=x\sin x+k\cos x=a+bx+cx^2+\cdots$，由于 $f(x)$ 是偶函数，右边展开式不会有奇函数项 $bx$，则 $b=0$，且 $a=k$，$c=1-\dfrac{k}{2}$。若进一步再探讨，当 $x=0$ 是极小值点时，则 $k$ 的取值范围为 $1-\dfrac{k}{2}\ge0$，即 $k\le2$。
+
+\bookproseparagraph 求微分方程 $y''+y=x\sin x$ 的通解时，需设特解 $y^*=x[(A_1x+B_1)\cos x+(A_2x+B_2)\sin x]$，这里有 4 个待定常数，计算量很大。若此时注意到 $x\sin x$ 为偶函数，当 $y$ 为偶函数时，$y''$ 亦为偶函数，成立；而若 $y$ 为奇函数，则 $y''$ 亦为奇函数，则 $x\sin x$ 为奇函数，矛盾。于是可知 $y$ 为偶函数，也即 $y^*$ 为偶函数，显然 $B_1=0$，$A_2=0$，于是只将 $y^*=x(A_1x\cos x+B_2\sin x)$ 代入原方程，求出两个参数 $A_1$，$B_2$ 即可。
+
+\bookproseparagraph 可见，在解题中，考生要保持一个状态：函数写在那里，它是不讲话的，它不会说“你看，你看，我是偶函数！我是单调函数”等。要我们替它说出来。
+
+\bookproseparagraph 当然，善于观察函数的奇偶性，可能在讨论函数性态时节省一半的气力。
+\end{bookcjkbody}
+
+\begin{bookexample}证明：$x\ln\dfrac{1+x}{1-x}+\cos x\ge1+\dfrac{x^2}{2}\quad(-1<x<1)$。
+\bookrole{证}令 $f(x)=x\ln\dfrac{1+x}{1-x}+\cos x-1-\dfrac{x^2}{2}\quad(-1<x<1)$，则 $f(x)$ 是偶函数。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $0\le x<1$ 时，
+\[
+f'(x)=\ln\frac{1+x}{1-x}+x\frac{1+x^2}{1-x^2}-\sin x
+\ge\ln\frac{1+x}{1-x}+(x-\sin x)\ge0,
+\]
+因为 $f(0)=0$，所以 $f(x)\ge0\ (0\le x<1)$。
+
+\bookproseparagraph 由于 $f(x)$ 为偶函数，所以 $f(x)\ge0\ (-1<x<0)$，故
+\[
+x\ln\frac{1+x}{1-x}+\cos x\ge1+\frac{x^2}{2}\quad(-1<x<1).
+\]
+\end{bookcjkbody}
+\end{bookexample}

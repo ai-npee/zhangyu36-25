@@ -1,0 +1,64 @@
+% 2025 scan physical p328, printed p311. Continues 13.20 and begins 13.22.
+其中 $0<\alpha<1$，$0<\beta<1$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为 $\dfrac{\partial f(x,y)}{\partial x}$，
+$\dfrac{\partial f(x,y)}{\partial y}$ 在点 $(0,0)$ 处连续，所以
+\[
+\lim_{h\to0}\frac{f(h,h)-f(0,0)}h
+=\lim_{h\to0}\left[\frac{\partial f(\alpha h,h)}{\partial x}+
+\frac{\partial f(0,\beta h)}{\partial y}\right]
+=f'_x(0,0)+f'_y(0,0)=1+2=3.
+\]
+\bookproseparagraph \textbf{法二}\quad 因为 $\dfrac{\partial f(x,y)}{\partial x}$，
+$\dfrac{\partial f(x,y)}{\partial y}$ 在点 $(0,0)$ 处连续，所以 $f(x,y)$ 在点 $(0,0)$ 处可微，故
+\[
+f(h,h)-f(0,0)=f'_x(0,0)h+f'_y(0,0)h+o(h),
+\]
+所以 $\displaystyle\lim_{h\to0}\dfrac{f(h,h)-f(0,0)}h=f'_x(0,0)+f'_y(0,0)
++\lim_{h\to0}\dfrac{o(h)}h=1+2+0=3$。
+
+\bookproseparagraph \textbf{法三（仅数学一）}\quad 因为 $\dfrac{\partial f(x,y)}{\partial x}$，
+$\dfrac{\partial f(x,y)}{\partial y}$ 在点 $(0,0)$ 处连续，所以 $f(x,y)$ 在点 $(0,0)$ 处沿
+$\mathbf n=\left(\dfrac1{\sqrt2},\dfrac1{\sqrt2}\right)$ 的方向导数存在。所以
+\[
+\begin{aligned}
+\lim_{h\to0}\frac{f(h,h)-f(0,0)}h
+&=\sqrt2\lim_{h\to0}
+ \frac{f\left(\sqrt2h\cdot\dfrac1{\sqrt2},\sqrt2h\cdot\dfrac1{\sqrt2}\right)-f(0,0)}{\sqrt2h}
+=\left.\sqrt2\frac{\partial f}{\partial\mathbf n}\right|_{(0,0)}\\
+&=\sqrt2\left[f'_x(0,0)\cdot\frac1{\sqrt2}+f'_y(0,0)\cdot\frac1{\sqrt2}\right]=1+2=3.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-21]
+设 $\dfrac{(x+ay)\,\mathrm dx+y\,\mathrm dy}{(x+y)^2}$ 是某个二元函数的全微分，求 $a$ 的值。
+\bookrole{解}记 $u(x,y)=\dfrac{x+ay}{(x+y)^2}$，$v(x,y)=\dfrac y{(x+y)^2}$，则
+\[
+\frac{\partial u(x,y)}{\partial y}
+=\frac{a(x+y)^2-2(x+ay)(x+y)}{(x+y)^4}
+=\frac{a(x+y)-2(x+ay)}{(x+y)^3},
+\]
+\[
+\frac{\partial v(x,y)}{\partial x}=-\frac{2y}{(x+y)^3}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 依题意，$\dfrac{\partial u(x,y)}{\partial y}=\dfrac{\partial v(x,y)}{\partial x}$，即
+$\dfrac{a(x+y)-2(x+ay)}{(x+y)^3}=-\dfrac{2y}{(x+y)^3}$，
+所以 $(a-2)x-ay=-2y$。故 $a=2$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-22]
+设函数 $z=f(x,y)$ 满足 $\dfrac{\partial z}{\partial x}=\sin y+\dfrac1{1-xy}$，且 $z(1,y)=\sin y$，求 $f(x,y)$。
+\bookrole{解}因为
+\[
+f(x,y)=\int\frac{\partial z}{\partial x}\,\mathrm dx+g(y)
+=\int\left(\sin y+\frac1{1-xy}\right)\,\mathrm dx+g(y)
+=x\sin y-\frac1y\ln|1-xy|+g(y),
+\]
+所以
+\[
+z(1,y)=\sin y-\frac1y\ln|1-y|+g(y).
+\]

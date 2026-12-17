@@ -1,0 +1,60 @@
+% Source page: pages-106 (printed)
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\begin{booknote}
+中学知识告诉我们，三角函数幂和倍之间可以进行等价转换。本题所给函数的幂次很高，一定可以（通过二倍角公式、积化和差公式等）转化成高倍低幂的形式，但这显然是过于复杂的变形，不能达到考查学生能力的目的。
+
+\bookproseparagraph 本题是求高阶导数，求导，不就可以降幂吗？这是理所应当的想法，而求一次导数之后，函数的导数就可以被化成非常简单的形式，后面的运算也就顺理成章了，一道优秀的试题，意料之外，情理之中，可以有效地培养思考问题、解决问题的能力。
+\end{booknote}
+\end{bookcjkbody}
+
+\begin{bookexample}[example-4-7]设 $y=\dfrac{x}{1+x^2}$，求 $y^{(n)}$ 满足的递推关系及 $y^{(2n+1)}(0)$。
+
+\bookrole{解}由 $y=\dfrac{x}{1+x^2}$，得 $(1+x^2)y=x$，所以
+\[
+(1+x^2)y^{(n)}+2nxy^{(n-1)}+n(n-1)y^{(n-2)}=0\quad(n=2,3,\ldots),
+\]
+其中 $y'=\dfrac{1-x^2}{(1+x^2)^2}$，$y^{(0)}=y=\dfrac{x}{1+x^2}$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $x=0$，得 $y^{(n)}(0)+n(n-1)y^{(n-2)}(0)=0$。又 $y'(0)=1$，$y(0)=0$，故
+\[
+\begin{gathered}
+y'''(0)=-3\times2\times1=-3!,\\
+y^{(5)}(0)=-5\times4\times(-3!)=5!,\\
+\cdots\cdots\\
+y^{(2n+1)}(0)=(-1)^n(2n+1)!.
+\end{gathered}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+\[
+\begin{gathered}
+y''(0)=-2\times1\times0=0,\\
+y^{(4)}(0)=-4\times3\times0=0,\\
+\cdots\cdots\\
+y^{(2n)}(0)=0.
+\end{gathered}
+\]
+\end{booknote}
+
+\begin{bookexample}[example-4-8]设 $f(x)=\arctan\dfrac{1+x}{1-x}$，则 $f^{(11)}(0)=\bookblank[5em]$。
+
+\bookrole{解}应填 $-10!$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题可知
+\[
+f'(x)=\frac1{1+x^2}=\sum_{n=0}^{\infty}(-x^2)^n=\sum_{n=0}^{\infty}(-1)^nx^{2n},
+\]
+则
+\[
+f(x)-f(0)=\int_0^x\sum_{n=0}^{\infty}(-1)^nt^{2n}\,\mathrm dt
+=\sum_{n=0}^{\infty}\int_0^x(-1)^nt^{2n}\,\mathrm dt,
+\]
+即
+\[
+f(x)-\frac\pi4=\sum_{n=0}^{\infty}(-1)^n\cdot\frac{x^{2n+1}}{2n+1},
+\]
+\end{bookcjkbody}

@@ -1,0 +1,39 @@
+% Source page: pages-085
+其中真命题的个数为\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{1}{2}{3}{4}
+
+\bookrole{解}应选(C)。
+
+由复合函数的极限定理一，显然\bookcircled{1}、\bookcircled{3}正确。
+
+对于\bookcircled{4}，由复合函数的极限定理二，$f(x)=e^x$ 为严格单调函数，亦正确。
+
+对于\bookcircled{2}，取 $a_n=n\pi$，$A=0$，则 $\displaystyle\lim_{n\to\infty}\sin a_n=0=\sin A$，但 $\displaystyle\lim_{n\to\infty}a_n$ 不存在。所以\bookcircled{2}错误。
+
+故选(C)。
+\end{bookexample}
+
+\begin{bookexample}[example-2-30]已知数列 $\{a_n\}$（$a_n\ne0$）。若 $\{a_n\}$ 发散，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{$\left\{a_n+\dfrac1{a_n}\right\}$ 发散}
+{$\left\{a_n-\dfrac1{a_n}\right\}$ 发散}
+{$\left\{e^{a_n}+\dfrac1{e^{a_n}}\right\}$ 发散}
+{$\left\{e^{a_n}-\dfrac1{e^{a_n}}\right\}$ 发散}
+
+\bookrole{解}应选(D)。
+
+对于(D)，令 $f(x)=e^x-\dfrac1{e^x}$，则 $f'(x)=e^x+e^{-x}>0$，故 $f(x)$ 为严格单调增加函数，故由复合函数极限定理二，若 $\displaystyle\lim_{n\to\infty}(e^{a_n}-e^{-a_n})$ 存在，则
+$\displaystyle\lim_{n\to\infty}a_n$ 必存在，与 $\{a_n\}$ 发散矛盾。故 $\{e^{a_n}-e^{-a_n}\}$ 发散。此题即解答完毕。
+\end{bookexample}
+
+\begin{booknote}
+至于反例，对于（A），取 $a_n=2,\dfrac12,2,\dfrac12,\ldots$，则
+$\left\{a_n+\dfrac1{a_n}\right\}$ 收敛到 $2+\dfrac12$。（A）错误。
+
+对于（B），取 $a_n=1,-1,1,-1,\ldots$，则 $\left\{a_n-\dfrac1{a_n}\right\}$ 收敛到 $0$。（B）错误。
+
+对于（C），取 $a_n=\ln2,-\ln2,\ln2,-\ln2,\ldots$，则
+$\left\{e^{a_n}+\dfrac1{e^{a_n}}\right\}$ 收敛到 $2+\dfrac12$。（C）错误。在考场上无须举出。
+
+事实上，若不知此题考查的是复合函数极限的定理二，考场上不一定举得出反例。现在考研中的选择题，一定要盯住目标，明确任务，而不能总想碰运气，想排除法。
+\end{booknote}

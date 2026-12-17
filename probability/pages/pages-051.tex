@@ -1,0 +1,41 @@
+% source-page: pages-051
+\pbturn
+\indent 于是，$(X,Y)$的分布函数为$F(x,y)=\pbBCase{0,&x<0\text{或}y<0,\\1-2\mathrm e^{-y}+\mathrm e^{-2y},&0\leqslant y<x,\\1-2\mathrm e^{-y}-\mathrm e^{-2x}+2\mathrm e^{-(x+y)},&0\leqslant x\leqslant y.}$
+\end{booksolution}
+\end{bookexample}
+\ifdefined\pbDCarryIn\endgroup\fi
+\pbBHeading{pbDJointP}{求\texorpdfstring{$p_{ij}$}{pij}（常与求\texorpdfstring{$P(A)$}{P(A)}结合）}
+\begin{bookexample}[probexDAB]
+袋中有编号为$1$，$1$，$2$，$3$的四个球，现从中无放回地取两次，每次取一个，设$X_1$，$X_2$分别为第一次、第二次取到的球的号码，求$(X_1,X_2)$的分布律，并判断$X_1$与$X_2$的独立性．
+\begin{booksolution}
+\pbBSolAnchor{probexDAB}%
+$X_1$与$X_2$可能的取值为$1$，$2$，$3$，则
+\pbgap{9}
+\pbeq{p_{11}=\input{pages/figures/figure-051-001.tex}=\frac24\times\frac13=\frac16\ ,\quad p_{12}=P\{X_1=1,X_2=2\}=\frac24\times\frac13=\frac16\ ,}
+\pbgap{5}
+\pbeq{p_{13}=P\{X_1=1,X_2=3\}=\frac24\times\frac13=\frac16\ ,\quad p_{21}=P\{X_1=2,X_2=1\}=\frac14\times\frac23=\frac16\ ,}
+\pbgap{5}
+\pbeq{p_{22}=0\ ,\quad p_{23}=P\{X_1=2,X_2=3\}=\frac14\times\frac13=\frac1{12}\ ,}
+\pbgap{5}
+\pbeq{p_{31}=P\{X_1=3,X_2=1\}=\frac14\times\frac23=\frac16\ ,\quad p_{32}=P\{X_1=3,X_2=2\}=\frac14\times\frac13=\frac1{12}\ ,\quad p_{33}=0\ .}
+于是$(X_1,X_2)$的分布律为
+\pbgap{4}
+\noindent\makebox[\linewidth][c]{\input{pages/figures/figure-051-002.tex}}\par
+因为$p_{11}\ne p_{\cdot1}\cdot p_{1\cdot}$，所以$X_1$与$X_2$不相互独立．
+\end{booksolution}
+\end{bookexample}
+\pbBHeading{pbDJointFxy}{求\texorpdfstring{$f(x,y)$}{f(x,y)}}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbDUniform}\pbmark{4}{二维均匀分布}二维均匀分布．\par
+称$(X,Y)$在平面有界区域$D$上服从\pbterm{均匀分布}，如果$(X,Y)$的概率密度为
+\pbgap{4}
+\pbeq{f(x,y)=\pbBCase{\dfrac1{S_D},&(x,y)\in D,\\[4bp]0,&\text{其他，}}}
+\noindent 其中$S_D$为区域$D$的面积．
+\pbRule{pbDNormal}\pbmark{4}{二维正态分布}二维正态分布．\par
+如果$(X,Y)$的概率密度为
+\pbgap{5}
+\noindent\phantomsection\label{pbDNormalStar}\makebox[\linewidth][c]{$\displaystyle\pbCDGauss\ ,$%
+ \rlap{\hspace*{.88em}\pbDEqStar}}\par
+\pbgap{4}
+\noindent 其中$\mu_1\in\mathbf R$，$\mu_2\in\mathbf R$，$\sigma_1>0$，$\sigma_2>0$，$-1<\rho<1$，则称$(X,Y)$服从参数为$\mu_1$，$\mu_2$，$\sigma_1^2$，$\sigma_2^2$，$\rho$的%

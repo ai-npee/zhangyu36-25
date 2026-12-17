@@ -1,0 +1,73 @@
+% Print 283 / physical 300. Ends Example 11.28, real estimate section and cross-page Example 11.29.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又因为 $f''(x)>0$，所以
+\[
+ \bookprintedmathcue[direction=right,flow=toward-note,mark=rectangle,annotation-layout=overlay,
+  width=20mm,gap=3mm,side-gap=10mm]
+  {f(x)\leq f(a)+\frac{f(b)-f(a)}{b-a}(x-a),}{凸函数定义}
+\]
+故
+\[
+ \int_a^b f(x)\,\mathrm dx
+ <\int_a^b\left[f(a)+\frac{f(b)-f(a)}{b-a}(x-a)\right]\,\mathrm dx
+ =\frac{f(a)+f(b)}2(b-a).
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\IntPhysSection{estimate}{估值定理}
+\[
+ \IntPhysEstimateFull.
+\]
+\bookneedspace{38mm}
+\begin{bookexample}[example-11-29]
+设函数 $f(x)$ 在 $[a,b]$ 上具有二阶连续导数，且
+$f\left(\bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+  width=7mm,gap=2.3mm,side-gap=2.4mm]{\dfrac{a+b}{2}}{$x_0$}\right)=0$。
+证明：存在 $\xi\in[a,b]$，使得
+\par\noindent
+\begin{tikzpicture}[x=1mm,y=-1mm]
+ \path (0,0) (157,0);
+ \node[inteq printed equation] (intphys-target-taylor) at (57,0)
+   {\IntEqCueMath{f''(\xi)=\frac{24}{(b-a)^3}\int_a^b f(x)\,\mathrm dx.}};
+ \node[inteq printed note] (intphys-integral-note) at (42,14)
+   {$f(x)$ 泰勒展开后再积分，且
+    $\displaystyle\int_a^b\left(x-\frac{a+b}{2}\right)\,\mathrm dx=0$，
+    $\displaystyle\int_a^b\left(x-\frac{a+b}{2}\right)^2\,\mathrm dx=\frac1{12}(b-a)^3$};
+ \draw[inteq printed arrow] ([xshift=-3mm]intphys-target-taylor.south east) to[out=-1,in=110]
+  ([xshift=59mm,yshift=1mm]intphys-integral-note.north west);
+\end{tikzpicture}\par
+\bookrole{证}因为 $f(x)=f\left(\dfrac{a+b}2\right)
+ +f'\left(\dfrac{a+b}2\right)\left(x-\dfrac{a+b}2\right)
+ +\dfrac12f''(\eta)\left(x-\dfrac{a+b}2\right)^2$，
+其中 $\eta$ 介于 $x$，$\dfrac{a+b}2$ 之间，
+所以
+\[
+\begin{aligned}
+ \int_a^b f(x)\,\mathrm dx
+ &=\int_a^b f'\left(\frac{a+b}2\right)\left(x-\frac{a+b}2\right)\,\mathrm dx
+    +\frac12\int_a^b f''(\eta)\left(x-\frac{a+b}2\right)^2\,\mathrm dx\\
+ &=\frac12\int_a^b f''(\eta)\left(x-\frac{a+b}2\right)^2\,\mathrm dx.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 记 $f''(x)$ 在 $[a,b]$ 上的最大值、最小值分别为 $M,m$，则
+\[
+ m\left(x-\frac{a+b}2\right)^2
+ \leq f''(\eta)\left(x-\frac{a+b}2\right)^2
+ \leq M\left(x-\frac{a+b}2\right)^2.
+\]
+\bookproseparagraph 所以
+\[
+ m\leq\frac{\displaystyle\int_a^b f''(\eta)\left(x-\frac{a+b}2\right)^2\,\mathrm dx}
+               {\displaystyle\int_a^b\left(x-\frac{a+b}2\right)^2\,\mathrm dx}
+ =\frac{\displaystyle\int_a^b f''(\eta)\left(x-\frac{a+b}2\right)^2\,\mathrm dx}
+               {\frac1{12}(b-a)^3}\leq M,
+\]
+故存在 $\xi\in[a,b]$，使得
+\[
+ f''(\xi)=\frac{\displaystyle\int_a^b f''(\eta)\left(x-\frac{a+b}2\right)^2\,\mathrm dx}
+               {\frac1{12}(b-a)^3},
+\]
+从而
+% Print 284 begins with the final displayed consequence of Example 11.29.

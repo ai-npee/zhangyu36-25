@@ -1,0 +1,46 @@
+% Source page: pages-202
+$\displaystyle\int_0^1\frac{\ln(1+x)}{x^p}\,\mathrm dx$ 的敛散性与
+$\displaystyle\int_0^1\frac1{x^{p-1}}\,\mathrm dx$ 相同；
+
+$\displaystyle\int_1^{+\infty}\frac{\ln(1+x)}{x^p}\,\mathrm dx$ 的敛散性与
+$\displaystyle\int_1^{+\infty}\frac{1}{x^p}\,\mathrm dx$ 相同。
+
+综上可知，当 $1<p<2$ 时原反常积分收敛，其他情形发散。
+\item $\displaystyle \int_1^{+\infty}\left|\ln\frac{x-1}{1+x}\right|^p\,\mathrm dx
+=\int_1^2\left|\ln\frac{x-1}{1+x}\right|^p\,\mathrm dx
++\int_2^{+\infty}\left|\ln\frac{x-1}{1+x}\right|^p\,\mathrm dx=I_1+I_2$。
+
+对于 $I_1$，由
+\[
+\lim_{x\to1^+}\frac{\left|\ln\frac{x-1}{1+x}\right|^p}{\dfrac1{\sqrt{x-1}}}
+=\lim_{x\to1^+}(x-1)^{\frac12}\left|\ln\frac{x-1}{1+x}\right|^p=0,
+\]
+且 $\displaystyle\int_1^2\frac1{\sqrt{x-1}}\,\mathrm dx$ 收敛，可知，对任意的 $p>0$，都有
+$\displaystyle\int_1^2\left|\ln\frac{x-1}{1+x}\right|^p\,\mathrm dx$ 收敛。
+
+对于 $I_2$，当 $x\to+\infty$ 时，
+$\displaystyle\left|\ln\frac{x-1}{1+x}\right|^p
+\sim\left|\frac{x-1}{1+x}-1\right|^p
+\sim\frac{2^p}{(1+x)^p}$。当 $p>1$ 时，
+$\displaystyle\int_2^{+\infty}\frac{2^p}{(1+x)^p}\,\mathrm dx$ 收敛。此时，
+$\displaystyle\int_2^{+\infty}\left|\ln\frac{x-1}{1+x}\right|^p\,\mathrm dx$ 也收敛。
+
+综上，当 $p>1$ 时，原反常积分收敛，当 $0<p\le1$ 时，发散。
+\item 将反常积分分为两部分：
+$\displaystyle I_1=\int_0^1\frac{x^p\arctan x}{2+x^q}\,\mathrm dx$，
+$\displaystyle I_2=\int_1^{+\infty}\frac{x^p\arctan x}{2+x^q}\,\mathrm dx$。
+
+先看 $I_1$，当 $x\to0^+$ 时，
+
+若 $q\ge0$，则 $\dfrac{x^p\arctan x}{2+x^q}$ 与 $x^p\arctan x$ 同阶，所以当 $-p-1<1$，即 $p>-2$ 时，$I_1$ 收敛；
+
+若 $q<0$，则 $\dfrac{x^p\arctan x}{2+x^q}$ 与 $x^{p-q}\arctan x$ 同阶，所以当 $-p-1+q<1$，即 $p>q-2$ 时，$I_1$ 收敛。
+
+再看 $I_2$，当 $x\to+\infty$ 时，
+
+若 $q\ge0$，则 $\dfrac{x^p\arctan x}{2+x^q}$ 与 $x^{p-q}$ 同阶（当 $x\to+\infty$ 时，$\arctan x\to\dfrac\pi2$），所以当 $q-p>1$，即 $p<q-1$ 时，$I_2$ 收敛；
+
+若 $q<0$，则 $\dfrac{x^p\arctan x}{2+x^q}$ 与 $x^p$ 同阶，所以当 $-p>1$，即 $p<-1$ 时，$I_2$ 收敛。
+
+综上可知，当 $q\ge0$ 且 $-2<p<q-1$，或 $q<0$ 且 $q-2<p<-1$ 时，反常积分
+$\displaystyle\int_0^{+\infty}\frac{x^p\arctan x}{2+x^q}\,\mathrm dx$ 收敛，其他情形发散。

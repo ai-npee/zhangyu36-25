@@ -1,0 +1,48 @@
+% Source page: pages-062
+\begin{booktext}
+\bookmapheading{limit_continuity}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 首先作出无定义点或分段函数分段点的准确判定，然后用间断点定义归类。
+\end{bookcjkbody}
+\begin{bookcircleditems}
+\item \ChapterOneDiscontinuity[\ensuremath{\;\Rightarrow\;}]{1}。
+\item \ChapterOneDiscontinuity[\ensuremath{\;\Rightarrow\;}]{2}。
+\item \ChapterOneDiscontinuity[\ensuremath{\;\Rightarrow\;}]{3}。
+\item \ChapterOneDiscontinuity[\ensuremath{\;\Rightarrow\;}]{4}。
+\item \ChapterOneDiscontinuity[\ensuremath{\;\Rightarrow\;}]{5}。
+\item \ChapterOneDiscontinuity[\ensuremath{\;\Rightarrow\;}]{6}。
+\item \ChapterOneDiscontinuity[\ensuremath{\;\Rightarrow\;}]{7}。
+\item \ChapterOneDiscontinuity[\ensuremath{\;\Rightarrow\;}]{8}。
+\end{bookcircleditems}
+\begin{booknote}
+$\displaystyle\lim_{x\to n^+}[x]=n$，
+$\displaystyle\lim_{x\to n^-}[x]=n-1$。
+\end{booknote}
+\begin{bookcircleditems}
+\setcounter{bookcircleditemsi}{8}
+\item \ChapterOneDiscontinuity[\ensuremath{\;\Rightarrow\;}]{9}。
+\end{bookcircleditems}
+
+\begin{bookexample}[example-1-61]
+指出 $\displaystyle f(x)=\frac{[\sqrt{x}]\ln(1+x)}{1+\sin x}$ 的间断点并讨论类别，其中 $[\;]$ 为取整函数。
+
+\bookrole{解} 当 $\sin x=-1$，即 $x=\dfrac32\pi+2k\pi$，$k=0,1,2,\ldots$ 时，函数无定义。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又 $\displaystyle\lim_{x\to\frac32\pi+2k\pi}\frac{[\sqrt{x}]\ln(1+x)}{1+\sin x}=\infty$，故上述点为无穷间断点。
+
+\bookproseparagraph 当 $x=n^2$，$n=1,2,\ldots$ 时，
+\[
+\lim_{x\to(n^2)^-}\frac{[\sqrt{x}]\ln(1+x)}{1+\sin x}
+=\frac{(n-1)\ln(1+n^2)}{1+\sin n^2}\text{，}
+\]
+\[
+\lim_{x\to(n^2)^+}\frac{[\sqrt{x}]\ln(1+x)}{1+\sin x}
+=\frac{n\ln(1+n^2)}{1+\sin n^2}\text{。}
+\]
+
+\bookproseparagraph 故上述点为跳跃间断点。
+\end{bookcjkbody}
+\end{bookexample}
+\end{booktext}

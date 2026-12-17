@@ -1,0 +1,59 @@
+% Source page: pages-030
+\bookmappedsection{body-transform}{map-overview-transform}{变形}{}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 变形的处理，贯穿始终，这一部分内容请考生务必高度重视，且在多次研读本部分内容后做到实践，总结，再实践，再总结，直至熟稔于心，使变形如行云流水。
+\end{bookcjkbody}
+
+\BookMapSubsection[等式变形与等价变形][map-eq-root][\label{sem-c01-equality-equivalence}]{等式变形与等价变形}{}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 用“$=$”连接数学中的量 $A$ 与量 $B$，称为等式，于是 $A$ 与 $B$ 的相互转化，即为\textbf{等式变形}。
+
+\bookproseparagraph 用“$\Leftrightarrow$”连接命题 $A$ 与命题 $B$，称等价，于是 $A$ 与 $B$ 的相互转化，即为\textbf{等价变形}。
+\end{bookcjkbody}
+
+\booknumberedheading[map-eq-311][body-eq-311][\BookDetailBookmark{c01-eq-method-1}{（1）定义法}]{定义法。}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 定义法是说，\ChapterOneDefinitionCore，这是最基本的方法。
+
+\bookproseparagraph 如 $\displaystyle\lim_{x\to0}f(x)=0$，用定义：任给 $\varepsilon>0$，当 $x\to0$ 时，恒有 $|f(x)|<\varepsilon$，按题意取 $\varepsilon$。
+
+\bookproseparagraph 再如，导数定义是常考题：
+
+\begin{bookcircleditems}
+\item 给出 $f(x)$ 在 $x=x_0$ 处连续，且 $\displaystyle\lim_{x\to x_0}\frac{f(x)}{x-x_0}=a$，则
+\[
+\lim_{x\to x_0}f(x)=0=f(x_0),
+\]
+\booklistcontinuation 于是 $f'(x_0)=\displaystyle\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=a$。
+
+\item 给出 $f(x)$ 在 $x=x_0$ 的某邻域内一阶可导，且 $\displaystyle\lim_{x\to x_0}\frac{f(x)}{(x-x_0)^2}=a$，则
+\[
+\lim_{x\to x_0}f(x)=0=f(x_0),
+\]
+\booklistcontinuation 于是 $f'(x_0)=\displaystyle\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}
+=\lim_{x\to x_0}\frac{f(x)}{(x-x_0)^2}(x-x_0)=a\cdot0=0$。
+
+\item 给出可导函数 $f(x)$ 在 $x=x_0$ 处的切线方程为 $y=g(x)$，则 $f(x_0)=g(x_0)$，$f'(x_0)=g'(x_0)$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}进一步，若 $f''(x)>0$，且令 $F(x)=f(x)-g(x)$，则有
+\[
+F'(x_0)=f'(x_0)-g'(x_0)=0,
+\]
+\[
+F''(x_0)=f''(x_0)>0,
+\]
+\booklistcontinuation 所以 $x=x_0$ 为 $F(x)$ 的极小值点。
+
+\item 给出可导函数 $f(x)$ 与 $g(x)$ 在 $x=x_0$ 处相切，则 $f(x_0)=g(x_0)$，$f'(x_0)=g'(x_0)$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}若 $f''(x)>0$，$g''(x)<0$，且令 $F(x)=f(x)-g(x)$，则有
+\[
+F'(x_0)=f'(x_0)-g'(x_0)=0,
+\]
+\[
+F''(x_0)=f''(x_0)-g''(x_0)>0,
+\]
+\booklistcontinuation 所以 $x=x_0$ 为 $F(x)$ 的极小值点。
+\end{bookcircleditems}
+\end{bookcjkbody}

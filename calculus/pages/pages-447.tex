@@ -1,0 +1,56 @@
+% Original printed 447 / physical 464. Continues the derivative list (3)–(5); opens example16.63.
+\item \begin{SeriesSixteenTableBody}
+\[
+ \frac2{(1-x)^3}=\sum_{n=2}^{\infty}n(n-1)x^{n-2},
+\]
+\end{SeriesSixteenTableBody}
+\item \begin{SeriesSixteenTableBody}
+\[
+ \frac6{(1-x)^4}=\sum_{n=3}^{\infty}n(n-1)(n-2)x^{n-3},
+\]
+\end{SeriesSixteenTableBody}
+\bookcircled{4} 式两边同乘以 $x^3$，得
+\[
+ \frac{6x^3}{(1-x)^4}=\sum_{n=3}^{\infty}n(n-1)(n-2)x^n.
+\]
+又 $an^3+bn^2+cn+d=an(n-1)(n-2)+(3a+b)n(n-1)+(a+b+c)n+d$，故有
+\item
+\begin{SeriesSixteenFormula}{series16_power_poly}
+\begin{aligned}
+ \sum_{n=0}^{\infty}(an^3+bn^2+cn+d)x^n
+ &=ax^3\sum_{n=3}^{\infty}n(n-1)(n-2)x^{n-3}
+   +(3a+b)x^2\sum_{n=2}^{\infty}n(n-1)x^{n-2}\\
+ &\quad +(a+b+c)x\sum_{n=1}^{\infty}nx^{n-1}
+   +d\sum_{n=0}^{\infty}x^n\\
+ &=\frac{6ax^3}{(1-x)^4}+\frac{2(3a+b)x^2}{(1-x)^3}
+   +\frac{(a+b+c)x}{(1-x)^2}+\frac d{1-x}.
+\end{aligned}
+\end{SeriesSixteenFormula}
+\end{bookcircleditems}
+若 $a=0$，则 $\sum_{n=0}^{\infty}(bn^2+cn+d)x^n
+=\frac{2bx^2}{(1-x)^3}+\frac{(b+c)x}{(1-x)^2}+\frac d{1-x}$。
+
+若 $a=b=0$，则 $\sum_{n=0}^{\infty}(cn+d)x^n=\frac{cx}{(1-x)^2}+\frac d{1-x}$。
+
+若 $a=c=0$，则 $\sum_{n=0}^{\infty}(bn^2+d)x^n
+=\frac{2bx^2}{(1-x)^3}+\frac{bx}{(1-x)^2}+\frac d{1-x}$，等等。
+
+\begin{bookexample}[example-16-62]
+幂级数 $\sum_{n=0}^{\infty}(n^3-1)x^{2n}$ 在区间 $(-1,1)$ 内的和函数 $S(x)=\bookblank[4em]$。
+\bookrole{解}应填 $\frac{2x^6+x^4+4x^2-1}{(1-x^2)^4}$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由公式\eqref{series16_power_poly}可知，$a=1,\ b=c=0,\ d=-1$，所以
+\[
+ S(x)=\frac{6(x^2)^3}{(1-x^2)^4}+\frac{6(x^2)^2}{(1-x^2)^3}
+   +\frac{x^2}{(1-x^2)^2}-\frac1{1-x^2}=\frac{2x^6+x^4+4x^2-1}{(1-x^2)^4}.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-63]
+幂级数 $\sum_{n=0}^{\infty}(n^2+2n-1)x^{2n+1}$ 在区间 $(-1,1)$ 内的和函数 $S(x)=\bookblank[4em]$。
+\bookrole{解}应填 $\frac{-2x^5+5x^3-x}{(1-x^2)^3}$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $\sum_{n=0}^{\infty}(n^2+2n-1)x^{2n+1}
+=x\sum_{n=0}^{\infty}(n^2+2n-1)x^{2n}$，又对于 $\sum_{n=0}^{\infty}(n^2+2n-1)x^{2n}$，
+由公式\eqref{series16_power_poly}可知 $a=0,\ b=1,\ c=2,\ d=-1$，所以

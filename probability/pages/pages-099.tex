@@ -1,0 +1,51 @@
+% source-page: pages-099
+\pbturn
+\begin{booktext}
+\pbBDense
+设$X_1,X_2,\cdots,X_n$是来自总体$X$的简单随机样本，则相应的统计量定义如下．
+\setcounter{pbring}{0}
+\pbgap{2}
+\pbHRule{pbHMean}{样本均值}$\displaystyle\pbHmean$．
+\pbgap{2}
+\pbHRule{pbHVar}{样本方差}$\displaystyle S^2=\pbHvar=\pbHvarSum$；
+\pbgap{1}
+\noindent\hspace*{3em}\phantomsection\label{pbHSd}\pbmark{3}{样本标准差}\pbterm{样本标准差}\quad $\displaystyle\pbHsd$．
+\pbgap{2}
+\pbHRule{pbHAk}{样本\texorpdfstring{$k$}{k}阶原点矩}$\displaystyle\pbHak(k=1,2,\cdots)$．
+\pbgap{2}
+\pbHRule{pbHBk}{样本\texorpdfstring{$k$}{k}阶中心矩}$\displaystyle\pbHbk(k=2,3,\cdots)$．
+\pbgap{2}
+\pbHRule{pbHOrder}{顺序统计量}将样本$X_1,X_2,\cdots,X_n$的$n$个观测量按其取值从小到大的顺序排列，得
+\pbeq{X_{(1)}\leqslant X_{(2)}\leqslant\cdots\leqslant X_{(n)}\ .}
+随机变量$X_{(k)}(k=1,2,\cdots,n)$称作\pbterm{第$k$顺序统计量}，其中$X_{(1)}$是最小观测量，$X_{(n)}$是最大观测量，即
+\pbeq{\pbHmin\ ,\quad\pbHmax\ .}
+\end{booktext}
+\begin{booknote}[top=6bp,bottom=7bp]
+\pbFNoteTight
+\phantomsection\label{pbHCommon}\pbmark{2}{常用的统计量的数字特征}常用的统计量的数字特征．\par
+\noindent 设总体$X$（不论$X$服从何种分布）的期望$EX=\mu$，方差$DX=\sigma^2$，$X_1,X_2,\cdots,X_n$为来自总体$X$的一个简单随机样本，记\bookcrossref{pbHMean}{样本均值}$\pbHmean$，\bookcrossref{pbHVar}{样本方差}$S^2=\pbHvar$，则
+\pbgap{5}
+\pbeq{E\pbHX=EX=\mu;\quad D\pbHX=\frac1n DX=\frac{\sigma^2}n;\quad E(S^2)=DX=\sigma^2\ .}
+\end{booknote}
+\pbESection
+\begin{bookexample}[probexHAA]
+\pbEDeriv
+设$X_1,X_2,\cdots,X_n(n>2)$为独立同分布的随机变量，且均服从\bookcrossref{pbHNormal}{正态分布}$N(0,1)$，记\\$\pbHmean,Y_i=X_i-\pbHX,i=1,2,\cdots,n$．求：
+\setcounter{pbq}{0}
+\pbQuestion{pbHAqA}$Y_i$的方差$DY_i$，$i=1,2,\cdots,n$；
+\pbQuestion{pbHAqB}$Y_1$与$Y_n$的协方差$\pbBCov(Y_1,Y_n)$；
+\pbQuestion{pbHAqC}$P\{Y_1+Y_n\leqslant0\}$．
+\begin{booksolution}
+\pbESol{probexHAA}\pbQ{pbHAqA}%
+$\begin{pbAligned}[t]
+ DY_i&=D(X_i-\pbHX)\\[6bp]
+ &=DX_i+D\pbHX-2\,\text{\input{pages/figures/figure-099-001}\unskip}\\[8bp]
+ &=1+\frac1n-2\cdot\frac1n\\[5bp]
+ &=1-\frac1n.
+\end{pbAligned}$
+\pbgap{3}
+\pbELead{\hspace*{2em}\pbQ{pbHAqB}}{\begin{pbAligned}[t]
+ \pbBCov(Y_1,Y_n)&=\pbBCov(X_1-\pbHX,X_n-\pbHX)=\pbBCov(X_1,X_n-\pbHX)-\pbBCov(\pbHX,X_n-\pbHX)\\[4bp]
+ &=\pbBCov(X_1,X_n)-\pbBCov(X_1,\pbHX)-\pbBCov(\pbHX,X_n)+\pbBCov(\pbHX,\pbHX)\ ,
+\end{pbAligned}}
+\pbELead{其中，}{\pbBCov(X_1,X_n)=0\ ,}

@@ -1,0 +1,36 @@
+% 原印 443：真实两类变形引文，例16.59延续至444。
+\begin{bookexample}[example-16-58]
+设 $\SeriesSliceSum a_n(x+1)^n$ 在点 $x=1$ 处条件收敛，则幂级数 $\SeriesSliceSum na_n(x-1)^n$ 在点 $x=2$ 处\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{绝对收敛}{条件收敛}{发散}{敛散性不确定}
+
+\bookrole{解}应选（A）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 根据“一、2.\SeriesSliceStepRef{2}\SeriesSliceRef{power-conditional}{\bookcircled{3}}”，由 $\SeriesSliceSum a_n(x+1)^n$ 在点 $x=1$ 处条件收敛，知
+\[
+R=|x_1-x_0|=|1-(-1)|=2,
+\]
+且收敛区间为 $(-3,1)$；
+
+\bookproseparagraph 根据“一、2.\SeriesSliceStepRef{3}\SeriesSliceRef{power-translate}{\bookcircled{1}} 和 \SeriesSliceRef{power-radius}{\bookcircled{3}}”，将 $(x+1)^n$ 转化为 $(x-1)^n$，也就是把级数的中心点由 $-1$ 转移到 $1$，即将收敛区间平移到 $(-1,3)$，得 $\SeriesSliceSum a_n(x-1)^n$，收敛半径不变；
+
+\bookproseparagraph 根据“\SeriesSliceLinkBody{power-conclusion-two}{一、2.\SeriesSliceStepRef{3}}”，对 $\SeriesSliceSum a_n(x-1)^n$ 逐项求导，得 $\SeriesSliceSum na_n(x-1)^{n-1}$，再乘以 $(x-1)$ 得 $\SeriesSliceSum na_n(x-1)^n$，收敛半径不变。
+
+\bookproseparagraph 故 $\SeriesSliceSum na_n(x-1)^n$ 的收敛区间为 $(-1,3)$，因为 $x=2$ 在收敛区间内部，所以在该点处级数绝对收敛，选（A）。
+\end{bookcjkbody}
+\end{bookexample}
+
+\SeriesSixteenSection{power-operations}{用先积后导法、先导后积法}{用先积后导法、先导后积法}
+\setcounter{SeriesSixteenCaseNo}{0}
+\SeriesSliceLinkedRule{power-integrate-first}{$\sum(an+b)x^n$ 先积后导。}
+\SeriesSliceLinkedRule{power-differentiate-first}{$\displaystyle\sum\dfrac{x^n}{an+b}$ 先导后积。}
+\SeriesSlicePrintedRule{$\displaystyle\sum\frac{cn^2+dn+e}{an+b}x^n
+ \overset{\text{拆}}{=}\underset{\text{\SeriesSliceStepRef{1}}}{\sum}+\underset{\text{\SeriesSliceStepRef{2}}}{\sum}$。}
+
+\begin{bookexample}[example-16-59]
+设 $u_n(x)=\mathrm e^{-nx}+\dfrac{x^{n+1}}{n(n+1)}$（$n=1,2,\ldots$），求级数 $\SeriesSliceSum u_n(x)$ 的收敛域及和函数。
+
+\bookrole{解}因为 $\displaystyle\lim_{n\to\infty}\dfrac{n(n+1)}{(n+1)(n+2)}=1$，所以幂级数
+$\SeriesSliceSum\dfrac{x^{n+1}}{n(n+1)}$ 的收敛半径为 $1$。因为 $\SeriesSliceSum\dfrac1{n(n+1)}$，$\SeriesSliceSum\dfrac{(-1)^{n+1}}{n(n+1)}$ 均收敛，所以
+$\SeriesSliceSum\dfrac{x^{n+1}}{n(n+1)}$ 的收敛域为 $[-1,1]$。又因为级数 $\SeriesSliceSum\mathrm e^{-nx}$ 的收敛域为 \SeriesSliceDomainCue，所以级数 $\SeriesSliceSum u_n(x)$ 的收敛域为 $(0,1]$。
+\par\addvspace{1.7em}
+

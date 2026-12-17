@@ -1,0 +1,67 @@
+% Source page: pages-054
+\begin{booktext}
+\booksmalltypeheading{limit_small_3}{复合函数型。}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\to0$ 时，若 $f(x)\sim ax^m$，$g(x)\sim bx^n$，$ab\ne0$，$m,n$ 为正整数，则 $\ChapterOneCompositionEquivalent$。
+\end{bookcjkbody}
+\begin{booknote}
+\begin{bookcircleditems}
+\item \textbf{证} 当 $x\to0$ 时，
+$f[g(x)]\sim a[g(x)]^m\sim a(bx^n)^m=ab^m x^{mn}$，证毕。
+\item 对于命题\booksmalltyperef{limit_small_3}，若 $m,n$ 为正实数，则要求 $x\to0^+$，此时，该命题亦成立。
+\end{bookcircleditems}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 事实上，命题\booksmalltyperef{limit_small_3}是为后面的\booksmalltyperef{limit_small_5}服务的。
+\end{bookcjkbody}
+\end{booknote}
+
+\begin{bookexample}[example-1-48]
+当 $x\to0$ 时，$\displaystyle\cos\left(e^{\frac{x^2}{2}}-1\right)-1\sim cx^k$，$ck=\bookblank$。
+
+\bookrole{解} 应填 $-\frac12$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\to0$ 时，
+\[
+f(x)=\cos x-1\sim-\frac12x^2,\qquad
+g(x)=e^{\frac{x^2}{2}}-1\sim\frac12x^2,
+\]
+\end{bookcjkbody}
+\noindent 故 $f[g(x)]\sim\left(-\frac12\right)\cdot\left(\frac12\right)^2\cdot x^{2\cdot2}=-\frac18x^4$，于是
+$c=-\frac18$，$k=4$，则 $ck=-\frac12$。
+\end{bookexample}
+
+\begin{bookexample}[example-1-49]
+当 $x\to0^+$ 时，$\displaystyle e^{(\sqrt{\sin^3x})^3}-1\sim cx^k$，$ck=\bookblank$。
+
+\bookrole{解} 应填 $\frac92$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\to0^+$ 时，$f(x)=e^{x^3}-1\sim x^3$，$g(x)=\sqrt{\sin^3x}\sim x^{\frac32}$，则 $f[g(x)]\sim x^{\frac92}$，于是
+\[
+c=1,\quad k=\frac92,\quad ck=\frac92.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\booksmalltypeheading{limit_small_4}{变上限积分型。}
+
+\bookcircled{1}变上限积分一型（$f\to0$）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\to0$ 时，若 $f(x)\sim ax^m$，$a\ne0$，$m$ 为正整数，则 $\ChapterOneIntegralPowerCore$。
+\end{bookcjkbody}
+\begin{booknote}
+\begin{bookcircleditems}
+\item \textbf{证} $
+\lim_{x\to0}\frac{\int_0^x f(t)\,\mathrm dt}{\int_0^x at^m\,\mathrm dt}
+\booklongequal{\text{洛必达法则}}\lim_{x\to0}\frac{f(x)}{ax^m}=1$，证毕。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如：当 $x\to0$ 时，$
+\int_0^x(e^{t^3}-1)\,\mathrm dt\sim\int_0^xt^3\,\mathrm dt
+=\left.\frac14t^4\right|_0^x=\frac14x^4$。
+\end{bookcjkbody}
+\item 对于命题\booksmalltyperef{limit_small_4}\bookcircled{1}，若 $m$ 为正实数，则要求 $x\to0^+$，此时，该命题亦成立。
+\end{bookcircleditems}

@@ -1,0 +1,40 @@
+% Original printed 478 / physical 495. Jacobian and applications outline.
+\begin{bookguidedmap}[bookblue!79!cyan]{202}
+\TripleEighteenMapStyles
+\TripleEighteenDetail{sub}{(87,8)}{substitution}{9. 三重积分的换元法}
+\node[t18text=154mm,align=center] (subt) at (87,30) {%
+ $\displaystyle\iiint_{\Omega_{xyz}}\! f(x,y,z)\,\mathrm dx\mathrm dy\mathrm dz
+ \overset{\substack{x=x(u,v,w)\\[-1pt] y=y(u,v,w)}}{\underset{z=z(u,v,w)}{=}}
+ \iiint_{\Omega_{uvw}}\! f[x(u,v,w),y(u,v,w),z(u,v,w)]
+ \left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|\mathrm du\mathrm dv\mathrm dw$};
+\draw[guideedge] (sub.south)--(subt.north);
+\node[t18text=75mm,align=center] (subfun) at (46,59)
+ {$f(x,y,z)\to f[x(u,v,w),y(u,v,w),z(u,v,w)]$};
+\node[t18text=25mm,align=center] (subdom) at (100,59)
+ {$\displaystyle\iiint_{\Omega_{xyz}}\!\to\iiint_{\Omega_{uvw}}$};
+\node[t18text=49mm,align=center] (subjac) at (140,59)
+ {$\displaystyle\mathrm dx\mathrm dy\mathrm dz\to
+   \left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|\mathrm du\mathrm dv\mathrm dw$};
+\coordinate (subbus) at (87,45);
+\draw[guideedge] (subt.south)--(subbus) (subfun.north |- subbus)--(subjac.north |- subbus);
+\foreach \k in {subfun,subdom,subjac}{\draw[guideedge] (\k.north |- subbus)--(\k.north);}
+\TripleEighteenDetail{apps}{(87,82)}{applications}{10. 重积分的应用}
+\node[t18leaf] (v) at (42,100) {\TripleEighteenGoBody{volume}{10.1 求 $\Omega$ 的体积}};
+\node[t18leaf] (c) at (73,117) {\TripleEighteenGoBody{center}{10.2 求 $\Omega$ 的重心（质心）或形心}};
+\node[t18leaf] (g) at (121,100) {\TripleEighteenGoBody{gravity}{10.3 求引力}};
+\node[t18leaf] (i) at (144,117) {\TripleEighteenGoBody{inertia}{10.4 求转动惯量}};
+\coordinate (appbus) at (87,91);
+\draw[guideedge] (apps.south)--(appbus) (v.north |- appbus)--(i.north |- appbus);
+\foreach \k in {v,c,g,i}{\draw[guideedge] (\k.north |- appbus)--(\k.north);}
+\node[t18leaf] (vol) at (87,139) {\TripleEighteenMapMark{volume}\TripleEighteenGoBody{volume}{10.1 求 $\Omega$ 的体积}};
+\node[t18text=49mm,align=center] (volt) at (87,154) {$\displaystyle V=\iint_D f(x,y)\,\mathrm d\sigma$};
+\draw[guideedge] (vol.south)--(volt.north);
+\node[t18leaf] (cen) at (87,171) {\TripleEighteenMapMark{center}\TripleEighteenGoBody{center}{10.2 求 $\Omega$ 的重心（质心）或形心}};
+\node[t18text=131mm,anchor=north] (cent) at (87,179)
+ {当空间物体 $\Omega$ 的体密度为 $\rho(x,y,z)$ 时，其重心 $(\overline x,\overline y,\overline z)$ 的计算公式为\\[3pt]
+ $\displaystyle
+ \overline x=\frac{\iiint_\Omega x\rho(x,y,z)\,\mathrm dv}{\iiint_\Omega\rho(x,y,z)\,\mathrm dv},\quad
+ \overline y=\frac{\iiint_\Omega y\rho(x,y,z)\,\mathrm dv}{\iiint_\Omega\rho(x,y,z)\,\mathrm dv},\quad
+ \overline z=\frac{\iiint_\Omega z\rho(x,y,z)\,\mathrm dv}{\iiint_\Omega\rho(x,y,z)\,\mathrm dv}.$};
+\draw[guideedge] (cen.south)--(cent.north);
+\end{bookguidedmap}

@@ -1,0 +1,51 @@
+% 原印468（供源物理485），梯度与长蓝注，例17.6续469。
+\MultiPrepSection{grad}{\MultiPrepGradTitle}
+设函数 $f(x,y)$ 在点 $(a,b)$ 及其附近有定义，若单位向量 $\MultiPrepV l_0$ 满足
+\[
+\MultiPrepGradMax,
+\]
+则称向量 $\dfrac{\partial f(a,b)}{\partial l_0}\MultiPrepV l_0$ 为函数 $f(x,y)$ 在点 $(a,b)$ 的梯度向量。记作 $\MultiPrepGrad f(a,b)$。
+
+\begin{booknote}
+\setcounter{bookanswerstep}{0}%
+\bookanswerstep 梯度向量的几何意义：方向为取到最大方向导数的方向；长度为方向导数的最大值。
+
+\bookanswerstep 由定义可知，梯度并不以可微作为必要条件，也就是说，函数在一点即使不可微，依然可能有梯度。不少高等数学（微积分）教材中只是给出了在可微条件下的梯度定义为
+$\left(\dfrac{\partial f}{\partial x},\dfrac{\partial f}{\partial y}\right)$。
+
+\bookanswerstep 考研真题中给出过这样一个函数：
+\[
+f(x,y)=\begin{cases}
+ xy,&xy\ne0,\\
+ y,&x=0,\\
+ x,&y=0.
+\end{cases}
+\]
+下面我们研究其在点 $(0,0)$ 处的微观性态。
+
+首先，由偏导数定义，得 $\dfrac{\partial f(0,0)}{\partial x}=1$，$\dfrac{\partial f(0,0)}{\partial y}=1$。
+
+又对于任意的不平行于坐标轴的单位向量 $\MultiPrepV l=(\cos\alpha,\cos\beta)$，有
+\[
+\MultiPrepPD{f(0,0)}l
+=\lim_{t\to0^+}\frac{f(t\cos\alpha,t\cos\beta)-f(0,0)}t
+=\lim_{t\to0^+}\frac{t\cos\alpha\cdot t\cos\beta}{t}=0.
+\]
+这说明沿向量 $\left(\dfrac{\partial f(0,0)}{\partial x},\dfrac{\partial f(0,0)}{\partial y}\right)=(1,1)$ 的方向导数不是最大的，即
+$\left(\dfrac{\partial f(0,0)}{\partial x},\dfrac{\partial f(0,0)}{\partial y}\right)=(1,1)$ 不是梯度，而 $(1,0)$，$(0,1)$ 均是梯度。该函数在点 $(0,0)$ 的梯度不唯一，两个坐标轴方向都是梯度且该函数在点 $(0,0)$ 也不可微。这个讨论是深刻的。
+\end{booknote}
+
+\begin{bookexample}[example-17-6]
+已知曲面 $\Sigma$ 的方程为 $\mathrm e^z=xy+yz+zx$。
+\begin{bookquestions}
+\item 求 $\Sigma$ 在点 $(1,1,0)$ 处的切平面方程；
+\item 若曲面 $\Sigma$ 的显式方程为 $z=f(x,y)$，求 $\MultiPrepGrad f(1,1)$。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep 记 $F(x,y,z)=\mathrm e^z-(xy+yz+zx)$，则
+\[
+\begin{aligned}
+ F'_x(1,1,0)&=\left.(-y-z)\right|_{(1,1,0)}=-1,\\
+ F'_y(1,1,0)&=\left.(-x-z)\right|_{(1,1,0)}=-1,
+\end{aligned}
+\]
+

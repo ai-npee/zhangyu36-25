@@ -1,0 +1,29 @@
+% 第9讲：共享书写件可用时只替换墨盒；独立校样显示可编辑文字。
+\newcommand\LQFallback{\shortstack[l]{\LAsize{22}{27}\LAheadingface 第9讲\\\LAsize{27}{33}\LAheadingface \hspace{7mm}二次型}}
+\newcommand\LQInkTitle{\ifcsname BookInkTitleInSlot\endcsname\BookInkTitleInSlot[49mm]{linear}{\value{booklecture}}{\LQFallback}\else\LQFallback\fi}
+\newcommand\LQHeadText{\LAblue{\LAsize{11}{15}第9讲\quad 二次型}}
+\newcommand\LQInkHead{\ifcsname BookInkSlot\endcsname\BookInkSlot[22mm]{\BookInkForChapter{linear}{\value{booklecture}}-right}{\LQHeadText}\else\LQHeadText\fi}
+\newcommand\LQx{\LAma x}\newcommand\LQy{\LAma y}
+\newcommand\LQQ{\LAma Q}\newcommand\LQL{\LAma\Lambda}
+\newcommand\LQxi{\LAma\xi}\newcommand\LQeta{\LAma\eta}
+\newcommand\LQf{\LQx\LAT\LAA\LQx}
+\newcommand\LQnorm[1]{#1_1^2+\cdots+#1_p^2-#1_{p+1}^2-\cdots-#1_{p+q}^2}
+\newcommand\LQstd[2]{#1_1#2_1^2+#1_2#2_2^2+\cdots+#1_n#2_n^2}
+\newcommand\LQvec[1]{\LAcol{#1_1\\#1_2\\\vdots\\#1_n}}
+\newcommand\LQcmat{\begin{bmatrix}c_{11}&c_{12}&\cdots&c_{1n}\\c_{21}&c_{22}&\cdots&c_{2n}\\\vdots&\vdots&&\vdots\\c_{n1}&c_{n2}&\cdots&c_{nn}\end{bmatrix}}
+\newcommand\LQlinear{\left\{\begin{array}{@{}c@{}}
+x_1=c_{11}y_1+c_{12}y_2+\cdots+c_{1n}y_n,\\
+x_2=c_{21}y_1+c_{22}y_2+\cdots+c_{2n}y_n,\\
+\cdots\cdots\\
+x_n=c_{n1}y_1+c_{n2}y_2+\cdots+c_{nn}y_n,
+\end{array}\right.}
+\newcommand\LQnosq{\left\{\begin{array}{@{}l@{}}
+x_1=y_1+y_2,\\x_2=y_1-y_2,\\x_3=y_3,\\\cdots\cdots\\x_n=y_n,
+\end{array}\right.}
+\newcommand\LQPart[2]{\par\addvspace{7bp}\noindent\hspace*{2em}\LAstep{laPart}{quad_#1}\LAmark{1}{\thelaPart、#2}%
+ {\color{LAcyan}\bfseries\LAsize{14.2}{19.5}\LinearTaskReturn{quad_#1}\bookcrossref{map_quad_#1}{\thelaPart、#2}}\par\nobreak\smallskip}
+\newcommand\LQfun{f(x_1,\,x_2,\,\cdots,\,x_n)}
+\newcommand\LQsum{\sum_{i=1}^n\sum_{j=1}^n}
+\newcommand\LQnmat[1]{\begin{bmatrix}#1_{11}&#1_{12}&\cdots&#1_{1n}\\#1_{21}&#1_{22}&\cdots&#1_{2n}\\\vdots&\vdots&&\vdots\\#1_{n1}&#1_{n2}&\cdots&#1_{nn}\end{bmatrix}}
+\newcommand\LQxr{[\,x_1,\,x_2,\,\cdots,\,x_n\,]}
+\newcommand\LQthree{f(x_1,\,x_2,\,x_3)}

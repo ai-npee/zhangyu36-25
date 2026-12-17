@@ -1,0 +1,58 @@
+% Source page: pages-116 (printed); example 5.2 continues from 115.
+\[
+\lim_{n\to\infty}(x_n)^{\frac{n^2}{2}}
+=\lim_{n\to\infty}\left(1-\frac1{n^2}\right)^{\frac{n^2}{2}}
+=\mathrm e^{\lim\limits_{n\to\infty}\left[\frac{n^2}{2}\cdot\left(-\frac1{n^2}\right)\right]}
+=\frac1{\sqrt{\mathrm e}}.
+\]
+\end{bookexample}
+\begin{booknote}
+本题还可以改为求 $\displaystyle\lim_{n\to\infty}\frac{\mathrm e^{x_n-1}-1}{\arctan\frac1{n^2}}$，则原式 $=\displaystyle\lim_{n\to\infty}\frac{\mathrm e^{-\frac1{n^2}}-1}{\frac1{n^2}}=-1$。
+\end{booknote}
+
+\begin{bookexample}[example-5-3]
+设 $f(x)$ 有连续的一阶导数，且 $f(0)=0$，$f'(0)=1$。求极限 $\displaystyle\lim_{x\to0}\frac{xf(u)}{uf(x)}$，其中 $u$ 是曲线 $y=f(x)$ 在点 $(x,f(x))$ 处的切线在 $x$ 轴上的截距。
+
+\bookrole{解}曲线在点 $(x,f(x))$ 处的切线方程为 $Y-f(x)=f'(x)(X-x)$。
+
+令 $Y=0$，得 $X=x-\dfrac{f(x)}{f'(x)}$，即 $u=x-\dfrac{f(x)}{f'(x)}$。因为
+\[
+\lim_{x\to0}u
+=\lim_{x\to0}\left[x-\frac{f(x)}{f'(x)}\right]
+=-\frac{f(0)}{f'(0)}=0,
+\]
+所以
+\[
+\lim_{x\to0}\frac{xf(u)}{uf(x)}
+=\lim_{x\to0}\frac{x}{f(x)}\cdot\lim_{u\to0}\frac{f(u)}u
+=\lim_{x\to0}\frac1{\dfrac{f(x)-f(0)}{x-0}}\cdot\lim_{u\to0}\frac{f(u)-f(0)}{u-0}
+=\frac1{f'(0)}\cdot f'(0)=1.
+\]
+\end{bookexample}
+
+\BookMapSection[单调性、极值、凹凸性与拐点][geom-map-2][\hypertarget{geom-body-2}{}\label{geom-label-2}]{单调性、极值、凹凸性与拐点}{}
+\BookMapSubsection[单调性的判别][geom-map-2-1][\hypertarget{geom-body-2-1}{}\label{geom-label-2-1}]{单调性的判别}{}
+\begin{booktext}
+设函数 $y=f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导。
+\begin{bookcircleditems}
+\item 如果在 $(a,b)$ 内 $f'(x)\geq0$，且等号仅在有限多个点处成立，那么函数 $y=f(x)$ 在 $[a,b]$ 上单调增加；
+\item 如果在 $(a,b)$ 内 $f'(x)\leq0$，且等号仅在有限多个点处成立，那么函数 $y=f(x)$ 在 $[a,b]$ 上单调减少。
+\end{bookcircleditems}
+\end{booktext}
+
+\BookMapSubsection[极值的定义][geom-map-2-2][\hypertarget{geom-body-2-2}{}\label{geom-label-2-2}]{极值的定义}{}
+\begin{booktext}
+对于函数 $f(x)$，若存在点 $x_0$ 的某个邻域，使得在该邻域内任意一点 $x$，均有
+\[
+f(x)\leq f(x_0)\ \text{（或 }f(x)\geq f(x_0)\text{）}
+\]
+成立，则称点 $x_0$ 为 $f(x)$ 的\textbf{极大值点}（或\textbf{极小值点}），$f(x_0)$ 为 $f(x)$ 的\textbf{极大值}（或\textbf{极小值}）。
+\end{booktext}
+
+\BookMapSubsection[凹凸性的定义][geom-map-2-3][\hypertarget{geom-body-2-3}{}\label{geom-label-2-3}]{凹凸性的定义}{}
+\begin{booktext}
+\textbf{定义 1}\quad 设函数 $f(x)$ 在区间 $I$ 上连续。如果对 $I$ 上任意不同两点 $x_1,x_2$，恒有
+\[
+f\left(\frac{x_1+x_2}{2}\right)<\frac{f(x_1)+f(x_2)}2,
+\]
+% The same definition and booktext continue on printed page 117.

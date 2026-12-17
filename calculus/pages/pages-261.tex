@@ -1,0 +1,50 @@
+% 2025 scan physical p278, printed p261. Detail panels 1–6; no QR or scan markings.
+\begin{bookguidedmap}[bookblue!80!blue]{199}
+ \tikzset{eqdetails/.style={guidepanel,inner sep=1.25mm,font=\zhangyuSong\fontsize{9.2bp}{13.6bp}\selectfont},
+   eqhead/.style={guideprimary,font=\BookSectionHeadingFont\fontsize{11bp}{14bp}\selectfont}}
+ \node[eqhead,text width=19mm] (t1) at (21,1)
+   {\IntEqMapCard{01}{1. 与字母}\\\IntEqToBodyOrCard{01}{无关性}};
+ \node[eqhead,minimum width=22mm] (t2) at (59,4){\IntEqMapCard{02}{2. 线性性}};
+ \node[eqhead,minimum width=23mm] (t3) at (97,4){\IntEqMapCard{03}{3. 方向性}};
+ \node[eqhead,text width=22mm] (t4) at (137,1)
+   {\IntEqMapCard{04}{4. 可加}\\\IntEqToBodyOrCard{04}{（可拆）性}};
+ \IntEqDetails[10]{t1}\IntEqDetails[10]{t2}\IntEqDetails[10]{t3}\IntEqDetails[11]{t4}
+ \node[eqdetails,text width=23mm] (d1) at (21,23)
+   {$\displaystyle\int_a^b f(x)\,\mathrm dx={}$\\[.65mm]
+    $\displaystyle\int_a^b f(y)\,\mathrm dy$};
+ \node[eqdetails,text width=43mm] (d2) at (59,23)
+   {$\displaystyle\int_a^b[k_1f_1(x)+k_2f_2(x)]\,\mathrm dx$\\[.65mm]
+    \scalebox{.86}{$\displaystyle=k_1\int_a^b f_1(x)\,\mathrm dx+k_2\int_a^b f_2(x)\,\mathrm dx$}};
+ \node[eqdetails,text width=25mm] (d3) at (97,23)
+   {$\displaystyle\int_a^b f(x)\,\mathrm dx={}$\\[.65mm]
+    $\displaystyle-\int_b^a f(x)\,\mathrm dx$};
+ \node[eqdetails,text width=43mm] (d4) at (137,23)
+   {$\displaystyle\int_a^b f(x)\,\mathrm dx=\int_a^c f(x)\,\mathrm dx+{}$\\[.65mm]
+    $\displaystyle\int_c^b f(x)\,\mathrm dx$};
+ \foreach \j in {1,2,3,4}{\draw[guideedge](t\j.south)--(d\j.north);}
+ \node[eqhead,text width=52mm] (t5) at (48,58)
+  {\IntEqMapCard{05}{5. “祖孙三代”$\bigl(\displaystyle\int_a^x f(t)\,\mathrm dt,$}\\[1mm]
+   \IntEqToBodyOrCard{05}{$f(x),f'(x)\bigr)$的奇偶性}};
+ \node[eqhead,text width=52mm] (t6) at (125,58)
+  {\IntEqMapCard{06}{6. “祖孙三代”$\bigl(\displaystyle\int_a^x f(t)\,\mathrm dt,$}\\[1mm]
+   \IntEqToBodyOrCard{06}{$f(x),f'(x)\bigr)$的周期性}};
+ \IntEqDetails[14]{t5}\IntEqDetails[14]{t6}
+ \node[eqdetails,text width=68mm] (d5) at (48,83){%
+ \bookmapcircled{1}\IntEqParityOne\par\medskip
+ \bookmapcircled{2}\IntEqParityTwo\par\medskip
+ \bookmapcircled{3}\IntEqParityThree\par\medskip
+ \bookmapcircled{4}\IntEqParityFour\par\medskip
+ \scalebox{.90}{\bookmapcircled{5}$\displaystyle\int_{-a}^a f(x)\,\mathrm dx
+ =\begin{bookmapcases}[.57em][1.26]2\displaystyle\int_0^a f(x)\,\mathrm dx,&f(x)\text{ 为偶函数},\\
+ 0,&f(x)\text{ 为奇函数}.\end{bookmapcases}$}\par\medskip
+ \bookmapcircled{6}$\displaystyle\int_{-a}^a f(x)\,\mathrm dx
+ =\frac12\int_{-a}^a[f(x)+f(-x)]\,\mathrm dx$\\[.6mm]
+ \hspace*{2.4em}$\displaystyle=\int_0^a[f(x)+f(-x)]\,\mathrm dx$。\par\medskip
+ \scalebox{.90}{\IntEqParityExamples}};
+ \node[eqdetails,text width=67mm] (d6) at (125,83){%
+ \bookmapcircled{1}\IntEqPeriodOne\par\medskip
+ \bookmapcircled{2}\IntEqPeriodTwo\par\medskip
+ \bookmapcircled{3}\IntEqPeriodThree\par\medskip
+ \IntEqPeriodGeneral};
+ \draw[guideedge](t5.south)--(d5.north) (t6.south)--(d6.north);
+\end{bookguidedmap}

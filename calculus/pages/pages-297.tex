@@ -1,0 +1,59 @@
+% Physical 314, printed 297. Continuation of the paper-p296 example 12.8.
+\item 当该厂产品的销售量由 $10$ 个单位减少到 $5$ 个单位时，收益的变化量。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep{}总收益函数为
+\[
+ \begin{aligned}
+ R(x)&=\int_0^x R'(t)\,\mathrm dt=\int_0^x(20-2t)\,\mathrm dt\\
+     &=\left.(20t-t^2)\right|_0^x=20x-x^2.
+ \end{aligned}
+\]
+\bookanswerstep{}设产品的销售量由 $10$ 个单位减少到 $5$ 个单位时，收益的变化量为 $\Delta R$，则
+\[
+ \begin{aligned}
+ \Delta R&=\int_{10}^5R'(x)\,\mathrm dx=\int_{10}^5(20-2x)\,\mathrm dx\\
+   &=\left.(20x-x^2)\right|_{10}^5=-25,
+ \end{aligned}
+\]
+或
+\[
+ \Delta R=R(5)-R(10)=-25.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 所以当产品的销售量由 $10$ 个单位减少到 $5$ 个单位时，该厂的收益减少 $25$ 个单位。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-12-9]
+某厂生产的产品的边际成本为产量 $x$ 的函数，边际成本为 $C'(x)=x^2-4x+6$，固定成本为 $C_0=200$ 千元，
+且每单位产品的售价为 $p=146$ 千元，并假定生产出的产品能全部售出。求：
+\begin{bookquestions}
+\item 总成本函数 $C(x)$；
+\item 产量从 $2$ 个单位增加到 $4$ 个单位时的成本变化量；
+\item 产量为多大时，总利润最大？并求最大利润。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep{}总成本函数
+\[
+ \begin{aligned}
+ C(x)&=\int_0^x C'(t)\,\mathrm dt+C_0=\int_0^x(t^2-4t+6)\,\mathrm dt+200\\
+ &=\frac{x^3}{3}-2x^2+6x+200.
+ \end{aligned}
+\]
+\bookanswerstep{}设产量由 $2$ 个单位增加到 $4$ 个单位时的成本变化量为 $\Delta C$，则
+\[
+ \begin{aligned}
+ \Delta C&=\int_2^4 C'(x)\,\mathrm dx=\int_2^4(x^2-4x+6)\,\mathrm dx\\
+ &=\left.\left(\frac{x^3}{3}-2x^2+6x\right)\right|_2^4\\
+ &=\frac{20}{3}\approx 6.67\text{（千元）},
+ \end{aligned}
+\]
+或
+\[
+ \Delta C=C(4)-C(2)=\frac{20}{3}\approx 6.67\text{（千元）}.
+\]
+\bookanswerstep{}总收益函数为
+\[
+ R(x)=p\cdot x=146x,
+\]
+总利润函数为
+% The real display and concluding paragraph are on paper p298.

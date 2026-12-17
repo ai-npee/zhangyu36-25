@@ -1,0 +1,59 @@
+% Printed 495 / physical 512. True answer to Example 18.9 opened in p494.
+\bookrole{解}$\Omega$ 在球坐标系下可以表示为
+$\left\{(r,\varphi,\theta)\mid 0\le r\le a,\ 0\le\varphi\le\dfrac{\pi}{4},\ 0\le\theta\le2\pi\right\}$，所以
+\[
+\begin{aligned}
+ m&=\iiint_\Omega \rho(x,y,z)\,\mathrm dx\,\mathrm dy\,\mathrm dz
+ =\iiint_\Omega \sqrt{x^2+y^2+z^2}\,\mathrm dx\,\mathrm dy\,\mathrm dz\\
+ &=\int_0^{\pi/4}\mathrm d\varphi\int_0^{2\pi}\mathrm d\theta
+     \int_0^a r\cdot r^2\sin\varphi\,\mathrm dr=\frac{2-\sqrt2}{4}\pi a^4.
+\end{aligned}
+\]
+\end{bookexample}
+\TripleEighteenSection{substitution}{三重积分的换元法}
+\begin{booktext}
+\[
+ \iiint_{D_{xyz}} f(x,y,z)\,\mathrm dx\,\mathrm dy\,\mathrm dz
+\]
+\[
+ \TripleChangeEqual{\substack{x=x(u,v,w)\\y=y(u,v,w)\\z=z(u,v,w)}}
+ \iiint_{D_{uvw}}f[x(u,v,w),y(u,v,w),z(u,v,w)]
+ \left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|
+ \mathrm du\,\mathrm dv\,\mathrm dw.
+\]
+\end{booktext}
+\begin{bookcircleditems}
+ \item $f(x,y,z)\longrightarrow f[x(u,v,w),y(u,v,w),z(u,v,w)]$。
+ \item $\displaystyle\iiint_{D_{xyz}}\longrightarrow\iiint_{D_{uvw}}$。
+ \item $\mathrm dx\,\mathrm dy\,\mathrm dz\longrightarrow
+      \left|\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\right|\mathrm du\,\mathrm dv\,\mathrm dw$。
+\end{bookcircleditems}
+\begin{booktext}
+其中
+\end{booktext}
+\begin{enumerate}[label=\alph*.,leftmargin=2.35em]
+ \item $\begin{cases}
+  x=x(u,v,w),\\
+  y=y(u,v,w),\\
+  z=z(u,v,w),
+ \end{cases}$ 是空间 $(x,y,z)$ 到空间 $(u,v,w)$ 的一一映射；
+ \item $x=x(u,v,w),\, y=y(u,v,w),\,z=z(u,v,w)$ 有一阶连续偏导数，且
+ \[
+  \frac{\partial(x,y,z)}{\partial(u,v,w)}
+  =\begin{vmatrix}
+   \dfrac{\partial x}{\partial u}&\dfrac{\partial x}{\partial v}&\dfrac{\partial x}{\partial w}\\[.42em]
+   \dfrac{\partial y}{\partial u}&\dfrac{\partial y}{\partial v}&\dfrac{\partial y}{\partial w}\\[.42em]
+   \dfrac{\partial z}{\partial u}&\dfrac{\partial z}{\partial v}&\dfrac{\partial z}{\partial w}
+  \end{vmatrix}\ne0,
+ \]
+\end{enumerate}
+\begin{booktext}
+另外，令 $\begin{cases}
+ x=r\cos\theta,\\y=r\sin\theta,\\z=z,
+\end{cases}$ 则
+\[
+ \iiint_{\Omega_{xyz}}f(x,y,z)\,\mathrm dx\,\mathrm dy\,\mathrm dz
+ =\iiint_{\Omega_{r\theta z}} f(r\cos\theta,r\sin\theta,z)
+ \left|\frac{\partial(x,y,z)}{\partial(r,\theta,z)}\right|\,\mathrm dr\,\mathrm d\theta\,\mathrm dz
+\]
+% Original printed 496 continues the aligned equalities by displays under the same booktext owner.

@@ -1,0 +1,32 @@
+% 原印109，物理125。第7讲正文起；例7.1的解保留到110。
+\LEsection{definition}{特征值与特征向量的定义}
+设 $\LAA$ 是 $n$ 阶矩阵，$\lambda$ 是一个数，若存在 $n$ 维非零列向量 $\LExi$，使得
+\LAcycle
+\LVEeq{eigen_def_eq}{\LAA\LExi=\lambda\LExi,}
+则称 $\lambda$ 是 $\LAA$ 的特征值，$\LExi$ 是 $\LAA$ 的对应于特征值 $\lambda$ 的特征向量．
+\begin{booknote}
+由 \LVEcircle{eigen_def_eq}{1} 式，得
+\LAeq[3]{(\LEl)\LExi=\LAZ,}
+因 $\LExi\ne\LAZ$，故齐次方程组 $(\LEl)\LEx=\LAZ$ 有非零解，于是
+\LVEeq{eigen_characteristic_eq}{\left|\LEl\right|=
+ \begin{vmatrix}
+ \lambda-a_{11}&-a_{12}&\cdots&-a_{1n}\\
+ -a_{21}&\lambda-a_{22}&\cdots&-a_{2n}\\
+ \vdots&\vdots&&\vdots\\
+ -a_{n1}&-a_{n2}&\cdots&\lambda-a_{nn}
+ \end{vmatrix}=0.}
+\LVEcircle{eigen_characteristic_eq}{2} 式称为 $\LAA$ 的特征方程，是未知量 $\lambda$ 的 $n$ 次方程，有 $n$ 个根（重根按照重数计），$\LEl$ 称为特征矩阵，$|\LEl|$ 称为特征多项式．求出 $\lambda_i$（$i=1,2,\ldots,n$）后，代回 $(\LEl)\LEx=\LAZ$，得 $(\LEi i)\LEx=\LAZ$；求解此方程组，得出的非零解均为矩阵 $\LAA$ 的属于特征值 $\lambda_i$ 的特征向量．
+\end{booknote}
+\begin{bookexample}[ex_eigen_adjugate]
+设 $\LAA=[\LAal_1,\,\LAal_2,\,\cdots,\,\LAal_n]$，其中 $\LAal_i$（$i=1,2,\ldots,n$）为 $n$ 维列向量，且 $r(\LAA)=n-1$，若 $\LEz=(A_{ij})_{n\times n}$，$\displaystyle\LEs\ne0$，求 $\LEz$ 的特征值与特征向量．
+\begin{booksolution}
+当 $r(\LAA)=n-1$ 时，$r(\LEz)=1$，故 $\LEz$ 的特征值为
+ $\underbrace{0,\,0,\,\cdots,\,0}_{\color{LAcyan}n-1\text{ 个}}$、$\displaystyle\LEs\,(\ne0)$．不妨设 $A_{11}\ne0$，则 $\LAA=[\LAal_1,\,\LAal_2,\,\cdots,\,\LAal_n]$ 中 $\LAal_2,\,\cdots,\,\LAal_n$ 线性无关．又
+\LAeq[2]{\LEz=\LEv[\,A_{11},\,A_{21},\,\cdots,\,A_{n1}\,],}
+故
+\LVEcue{第 $i$ 列元素乘以第 $1$ 列元素对应的代数余子式}
+\LAeq[2]{\LEz\LAal_i=\LEv[\,A_{11},\,A_{21},\,\cdots,\,A_{n1}\,]\LAal_i
+ =0\LEv=\LEc=0\LAal_i,\qquad i=2,3,\ldots,n,}
+故 $\LAal_i$（$i=2,3,\ldots,n$）是对应特征值 $0$ 的线性无关的特征向量．
+
+又设 $\LEz\LExi=\LEs\LExi\,(\LExi\ne\LAZ)$，即 $\bigl(\LEz-\LEs\LAE\bigr)\LExi=\LAZ$．

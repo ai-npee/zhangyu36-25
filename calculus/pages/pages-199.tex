@@ -1,0 +1,45 @@
+% Source page: pages-199
+\BookMapSection[\ImproperEightRangeTitle][improper8_range_map][\booknavigationanchor{improper8_range_body}]{\ImproperEightRangeTitle}{}
+\begin{booktext}
+\begin{bookcircleditems}
+\item\label{improper8_list_one} $\displaystyle\ImproperEightLead{1}\,\ImproperEightState{1}$。
+\begin{booknote}
+令 $\ln x=t$，$\displaystyle I=\int_0^{\ln2}\frac{\mathrm dt}{t^p}\,\ImproperEightSmall p$。
+\end{booknote}
+\item\label{improper8_list_two} $\displaystyle\ImproperEightLead{2}$ 与（\textbf{仅数学一、数学三}）$\displaystyle\sum_{n=2}^\infty\frac1{n\ln^p n}$ 同敛散
+$\ImproperEightState{2}$。
+\begin{booknote}
+令 $\ln x=t$，$\displaystyle I=\int_{\ln2}^{+\infty}\frac{\mathrm dt}{t^p}\,\ImproperEightInfinity p$。
+\end{booknote}
+\item $\displaystyle\ImproperEightLead{3}$ 必发散。
+\begin{booknote}
+$\displaystyle\int_1^{+\infty}\frac1{x\ln^p x}\,\mathrm dx
+=\int_1^2\frac1{x\ln^p x}\,\mathrm dx+\int_2^{+\infty}\frac1{x\ln^p x}\,\mathrm dx$，
+结合\bookcrossref{improper8_list_one}{\bookcircled{1}}、\bookcrossref{improper8_list_two}{\bookcircled{2}}，收敛域为空集，故必发散。
+\end{booknote}
+\item $\displaystyle\ImproperEightLead{4}$，其中 $f(x)$ 不是 $e^{ax}$ 在 $x\to+\infty$ 时的同阶或高阶无穷大，则
+\begin{bookinlinealphaitems}
+\bookinlinealphaitem 当 $a>0$ 时，必收敛；\par
+\bookinlinealphaitem 当 $a<0$ 时，必发散。
+\end{bookinlinealphaitems}
+\item $\displaystyle\ImproperEightLead{5}\,\ImproperEightState{5}$。
+\begin{booknote}
+\begin{bookquestions}
+\item 令 $\ln x=t$，则
+$\displaystyle I=\int_0^{\ln2}e^{-(p-1)t}\cdot\frac1{t^q}\,\mathrm dt\,\ImproperEightSmall q$；
+\item 此积分的敛散性与 $p$ 的取值无关。
+\end{bookquestions}
+\end{booknote}
+\item $\displaystyle\ImproperEightLead{6}$ 与（\textbf{仅数学一、数学三}）
+$\displaystyle\sum_{n=2}^\infty\frac1{n^p\ln^q n}$ 同敛散 $\ImproperEightState{6}$。
+\begin{booknote}
+令 $\ln x=t$，$\displaystyle I=\int_{\ln2}^{+\infty}e^{-(p-1)t}\cdot\frac1{t^q}\,\mathrm dt$，故
+\[
+\left\{\begin{array}{ll}
+p>1\Rightarrow e^{-\infty}\to0 & \text{（与 }q\text{ 无关），收敛，}\\
+p<1\Rightarrow e^{+\infty}\to+\infty & \text{（与 }q\text{ 无关），发散。}
+\end{array}\right.
+\]
+与\bookcrossref{improper8_list_two}{\bookcircled{2}}结合，当 $p=1$，$q>1$ 时，收敛；当 $p=1$，$q\le1$ 时，发散。
+\end{booknote}
+% Item 7 continues the same circled list on the next source page.

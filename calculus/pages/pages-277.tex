@@ -1,0 +1,68 @@
+% Print 277 / source physical 294. Continues Example 11.18; Example 11.20 remains open.
+\[
+\begin{aligned}
+ &\booklongequal{\text{第一积分中值定理}}
+ \mathrm e^{\sin\xi}\int_0^\pi\sin t\,\mathrm dt+
+ \mathrm e^{\sin\eta}\int_\pi^{2\pi}\sin t\,\mathrm dt
+ \quad(\xi\in(0,\pi),\ \eta\in(\pi,2\pi))\\
+ &=2(\mathrm e^{\sin\xi}-\mathrm e^{\sin\eta})>0,
+\end{aligned}
+\]
+从而 $F(x)>0$。
+\end{bookexample}
+
+\begin{bookexample}[example-11-19]
+证明：$\displaystyle\int_0^{\sqrt{2\pi}}\sin x^2\,\mathrm dx>0$。
+\bookrole{证}令 $x^2=u$，则
+\[
+ \int_0^{\sqrt{2\pi}}\sin x^2\,\mathrm dx
+ =\int_0^{2\pi}\frac{\sin u}{2\sqrt u}\,\mathrm du
+ =\int_0^\pi\frac{\sin u}{2\sqrt u}\,\mathrm du
+  +\int_\pi^{2\pi}\frac{\sin u}{2\sqrt u}\,\mathrm du.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $u=t+\pi$，则 $\displaystyle\int_\pi^{2\pi}\frac{\sin u}{2\sqrt u}\,\mathrm du
+=\int_0^\pi\frac{-\sin t}{2\sqrt{t+\pi}}\,\mathrm dt$，故
+\[
+ \int_0^{\sqrt{2\pi}}\sin x^2\,\mathrm dx
+  =\int_0^\pi\left(\frac1{2\sqrt t}-\frac1{2\sqrt{t+\pi}}\right)\sin t\,\mathrm dt.
+\]
+\bookproseparagraph 因 $\displaystyle\lim_{t\to0^+}\frac{\sin t}{2\sqrt t}=0$，知积分非反常积分，
+在 $(0,\pi)$ 内，$\left(\dfrac1{2\sqrt t}-\dfrac1{2\sqrt{t+\pi}}\right)\sin t>0$，故
+\[
+ \int_0^{\sqrt{2\pi}}\sin x^2\,\mathrm dx>0.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-11-20]
+设函数 $f(x)$ 具有二阶导数，$f'(x)<0$，$f''(x)>0$，记
+\[
+ I_1=\int_{-\pi}^{\pi}f(x)\sin x\,\mathrm dx,\quad
+ I_2=\int_{-\pi}^{\pi}f(x)\cos x\,\mathrm dx,
+\]
+则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+ {$I_1>0,\ I_2<0$}{$I_1<0,\ I_2>0$}{$I_1>0,\ I_2>0$}{$I_1<0,\ I_2<0$}
+\bookrole{解}应选(D)。
+\[
+\begin{aligned}
+ I_1&=\int_{-\pi}^{0}f(x)\sin x\,\mathrm dx+\int_0^\pi f(x)\sin x\,\mathrm dx\\
+ &\booklongequal{\text{令 }x=-u}
+   -\int_0^\pi f(-u)\sin u\,\mathrm du+\int_0^\pi f(x)\sin x\,\mathrm dx\\
+ &=\int_0^\pi \bigl[\IntEqBlueWave{f(x)-f(-x)}{$<0$}\bigr]\sin x\,\mathrm dx<0.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 亦可用第一积分中值定理，
+\[
+\begin{aligned}
+ I_1&=f(\xi)\int_{-\pi}^0\sin x\,\mathrm dx+f(\eta)\int_0^\pi\sin x\,\mathrm dx\\
+ &=2[f(\eta)-f(\xi)]<0\qquad(\xi\in(-\pi,0),\ \eta\in(0,\pi)).
+\end{aligned}
+\]
+\[
+ I_2=\left.f(x)\sin x\right|_{-\pi}^\pi-\int_{-\pi}^\pi f'(x)\sin x\,\mathrm dx
+ =-\int_{-\pi}^\pi f'(x)\sin x\,\mathrm dx.
+\]
+% Page 278 continues the same solution and explicit prose scope.

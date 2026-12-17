@@ -1,0 +1,26 @@
+% Six corresponding substitutions.
+\LArow[10]{\begin{tikzpicture}[x=\LAunit,y=-\LAunit,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (115,284) rectangle (1252,566);
+\node at (179,370) {由};
+\node at (130,503) {得};
+\node at (1232,370){\LAcircle{cof_expand_a}};
+\node at (1232,503){\LAcircle{cof_expand_k}};
+\foreach \yy in {370,503}{
+ \node[font=\LAsize{8}{10}] at (439,\yy){$A_{i1}+$};
+ \node[font=\LAsize{8}{10}] at (557,\yy){$A_{i2}+\cdots+$};
+ \node[font=\LAsize{8}{10}] at (677,\yy){$A_{in}=$};
+ \node at (841,\yy){$\cdots$};
+ \node at (933,\yy){，};
+ \node at (818,\yy-45){$*$};\node at (818,\yy+45){$*$};
+ \draw[line width=.4bp] (719,\yy-57)--(719,\yy+57) (915,\yy-57)--(915,\yy+57);
+}
+\foreach \pos/\idx in {394/1,485/2,630/n,740/1,793/2,892/n}{
+ \node[draw=LAcyan,circle,line width=.35bp,minimum size=11.9bp,font=\LAsize{8}{10}] (a\pos) at (\pos,370){$a_{i\idx}$};
+ \node[draw=LAcyan,circle,line width=.35bp,minimum size=11.9bp,font=\LAsize{8}{10}] (k\pos) at (\pos,503){$k_{\idx}$};
+ \draw[latip](a\pos.south)--(k\pos.north);
+}
+\node[lanote,anchor=west] (above) at (643,296) {大$A$配小$a$，逆用展开式};
+\draw[latip](565,350) to[bend left=21] (above.west);
+\node[lanote,anchor=east] (below) at (381,552) {大$A$配小$k$，$k$把小$a$吃};
+\draw[latip](575,520) to[bend left=10] (below.east);
+\end{tikzpicture}}

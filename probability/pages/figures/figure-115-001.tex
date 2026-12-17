@@ -1,0 +1,17 @@
+% source-page: pages-115. The two blue margin sketches form one explanation of the interval length.
+\begin{tikzpicture}[x=1mm,y=.83mm,baseline=0mm,every node/.style={probtxt,font=\pbsize{7.8}{9.4}}]
+ \definecolor{pbtint}{rgb}{.73,.93,.99}
+ \draw[probarr](5,5)to[out=-55,in=2](0,2);
+ \path[fill=pbtint] (34,7)--plot[domain=34:43,samples=33](\x,{9.3+12.7*exp(-((\x-24)^2)/60)})--(43,7)--cycle;
+ \draw[probink]plot[domain=7:46,samples=65](\x,{9.3+12.7*exp(-((\x-24)^2)/60)});
+ \draw[probarr](5,7)--(48,7)node[below=1.5mm]{$x$};
+ \draw[probarr](24,-1)--(24,26)node[right=3mm]{$f(x)$};
+ \node at (21,4.7){$O$};
+ \node at (34,2.8){$z_{\pbLateIA}$};
+ \draw[probink](38,9)--(42,12)node[right=1mm]{$\dfrac\alpha2$};
+ \draw[probink](56,17)--(98,17) (60,17)--(60,18.6) (77,17)--(77,18.6) (94,17)--(94,18.6);
+ \node at (60,13.4){$\pbHX-\Delta$};
+ \node at (77,13.4){$\pbHX$};
+ \node at (94,13.4){$\pbHX+\Delta$};
+ \node[anchor=west]at(55,4.4){$L=2\Delta=\dfrac{2\sigma}{\sqrt n}z_{\pbLateIA}$};
+\end{tikzpicture}

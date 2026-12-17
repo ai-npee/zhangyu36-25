@@ -1,0 +1,64 @@
+% 2025 scan physical p332, printed p315. Ends example 13.29 and its note, no open owner.
+\item $\displaystyle\lim_{x\to0}[f'_x(x,0)-f'_x(0,0)]=0$，且
+$\displaystyle\lim_{y\to0}[f'_y(0,y)-f'_y(0,0)]=0$
+\end{bookquestions}
+\bookrole{解}应选（C）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 选项（A）的等式是函数 $f(x,y)$ 在点 $(0,0)$ 处连续的定义，故它不是 $f(x,y)$ 在点 $(0,0)$ 处可微的充分条件。
+
+\bookproseparagraph 选项（B）的两个等式就是 $f'_x(0,0)=0$，$f'_y(0,0)=0$，两个偏导数存在不是可微的充分条件。
+
+\bookproseparagraph 选项（C）按可微的定义，
+\[
+\begin{aligned}
+&f(x,y)\text{ 在点 }(0,0)\text{ 处可微}\\
+&\quad\Longleftrightarrow f(x,y)=f(0,0)+Ax+By+o(\sqrt{x^2+y^2})\quad((x,y)\to(0,0))\\
+&\quad\Longleftrightarrow
+ \lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)-Ax-By}{\sqrt{x^2+y^2}}=0,
+ \quad\text{其中 }A,B\text{ 是与 }x,y\text{ 无关的常数}.
+\end{aligned}
+\]
+\bookproseparagraph 题中的（C）即 $A=B=0$ 的情形。具体说来，由
+$\displaystyle\lim_{(x,y)\to(0,0)}\dfrac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}=0$，
+在 $(x,y)\to(0,0)$ 的一条特殊路径：$x\to0,y=0$ 上，有
+$\displaystyle\lim_{x\to0}\dfrac{f(x,0)-f(0,0)}{|x|}=0$，于是
+\[
+A=f'_x(0,0)=\lim_{x\to0}\frac{f(x,0)-f(0,0)}x
+=\lim_{x\to0}\frac{f(x,0)-f(0,0)}{|x|}\cdot\frac{|x|}{x}=0.
+\]
+\bookproseparagraph 同理 $B=f'_y(0,0)=0$。因此由（C）可知 $f(x,y)$ 在点 $(0,0)$ 处可微。选（C）。
+
+\bookproseparagraph 选项（D）被排除，可举出反例：
+\[
+f(x,y)=\bookpiecewise{0,&xy=0,\\1,&xy\ne0.}
+\]
+\bookproseparagraph 因为
+\[
+f'_x(0,0)=\lim_{\Delta x\to0}\frac{f(\Delta x,0)-f(0,0)}{\Delta x}=0,
+\]
+\[
+f'_x(x,0)=\lim_{\Delta x\to0}\frac{f(x+\Delta x,0)-f(x,0)}{\Delta x}=0,
+\]
+所以 $\displaystyle\lim_{x\to0}[f'_x(x,0)-f'_x(0,0)]=0$。
+同理 $\displaystyle\lim_{y\to0}[f'_y(0,y)-f'_y(0,0)]=0$。
+
+\bookproseparagraph 但是在点 $(0,0)$ 处，有
+\[
+\begin{aligned}
+\Delta f&=f(0+\Delta x,0+\Delta y)-f(0,0)=1,\\
+\lim_{\substack{\Delta x\to0\\\Delta y\to0}}
+ \frac{\Delta f-f'_x(0,0)\Delta x-f'_y(0,0)\Delta y}{\sqrt{(\Delta x)^2+(\Delta y)^2}}
+ &=\lim_{\substack{\Delta x\to0\\\Delta y\to0}}\frac1{\sqrt{(\Delta x)^2+(\Delta y)^2}}\ne0,
+\end{aligned}
+\]
+故函数在点 $(0,0)$ 处不可微。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+二元函数在一点连续、可导、可微和偏导数连续的概念以及它们的相互关系是多元函数微分学的基本内容，
+这些就是本题要考查的知识点，只要了解各选项中等式的意义，就会得到正确的选项。本题主要利用基本概念和推理，所以有一定的难度。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 注意选项（D）中表示的极限是一元函数的极限，分别表示一元函数 $f'_x(x,0)$ 在 $x=0$ 处与
+$f'_y(0,y)$ 在 $y=0$ 处连续，不要误以为表示一阶偏导数连续。
+\end{bookcjkbody}
+\end{booknote}

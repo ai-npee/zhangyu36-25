@@ -1,0 +1,9 @@
+% source-page: pages-056. The shaded set is x>1/2 and 0<y<x in the upper triangle.
+\begin{tikzpicture}[probink,x=42bp,y=42bp,font=\pbsize{8.1}{10},inner sep=1bp,baseline=0bp]
+ \fill[pblight!35](.5,0)--(.5,.5)--(1,1)--(1,0)--cycle;
+ \draw[probarr](-.45,0)--(1.78,0)node[below left]{$x$};
+ \draw[probarr](0,-.39)--(0,1.54)node[right]{$y$};\node[below left]at(0,0){$O$};
+ \draw(0,0)--(1,1)node[right]{$(1,1)$}--(1,0)node[below]{$1$};
+ \draw(.5,.5)--(.5,0)node[below]{$\frac12$};
+ \draw[probarr](-.95,.56)to[bend right=7](-.12,.54);
+\end{tikzpicture}

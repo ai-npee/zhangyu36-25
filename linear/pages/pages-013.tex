@@ -1,0 +1,47 @@
+% pages-013
+\par\needspace{90bp}\LAmethod{metclaw}{爪形行列式}
+\begin{booktext}
+\LAfig{013-001}
+\end{booktext}
+\LAmethod{metaltclaw}{异爪形行列式}
+\begin{booktext}
+\LAfig{013-002}
+均属于类加边行列式的特例．
+\end{booktext}
+\LAtopic[|A+B₁B₂|型行列式]{toptwo}{$|\LAA+\LAB_1\LAB_2|$型行列式}
+\begin{booktext}
+设$\LAA$为$n$阶可逆矩阵，$\LAB_1$为$n\times2$矩阵，$\LAB_2$为$2\times n$矩阵，则$|\LAA+\LAB_1\LAB_2|=|\LAA|\bigl|\LAE_2+\LAB_2\LAA^{-1}\LAB_1\bigr|$．
+\end{booktext}
+\begin{booknote}
+{\bfseries 证}\quad{\setlength{\arraycolsep}{2.4bp}%
+$\LAm{\LAE_n}{-\LAB_1}\LAO{\LAE_2}\LAm\LAA{\LAB_1}{-\LAB_2}{\LAE_2}
+=\LAm{\LAA+\LAB_1\LAB_2}\LAO{-\LAB_2}{\LAE_2}$，
+$\LAm{\LAE_n}\LAO{\LAB_2\LAA^{-1}}{\LAE_2}\LAm\LAA{\LAB_1}{-\LAB_2}{\LAE_2}
+=\LAm\LAA{\LAB_1}\LAO{\LAE_2+\LAB_2\LAA^{-1}\LAB_1}$，}
+\LArow[10]{则$|\LAA+\LAB_1\LAB_2|=|\LAA|\bigl|\LAE_2+\LAB_2\LAA^{-1}\LAB_1\bigr|$．}
+\end{booknote}
+\begin{booktext}
+\setcounter{laSmall}{0}
+\LArow[11]{\hspace*{2em}\LAparen{rank_two_gram}\hfill
+$\begin{bmatrix}
+a_1^2&1+a_1a_2&\cdots&1+a_1a_n\\
+1+a_2a_1&a_2^2&\cdots&1+a_2a_n\\
+\vdots&\vdots&&\vdots\\
+1+a_na_1&1+a_na_2&\cdots&a_n^2
+\end{bmatrix}=
+\begin{bmatrix}-1&&&\\&-1&&\\&&\ddots&\\&&&-1\end{bmatrix}+
+\begin{bmatrix}1&a_1\\\vdots&\vdots\\1&a_n\end{bmatrix}
+\begin{bmatrix}1&\cdots&1\\a_1&\cdots&a_n\end{bmatrix}=-\LAE+\LAB_1\LAB_2$，}
+\LAeq[11]{\LAB_2=\LAB_1\LAT,\quad D_n=|-\LAE+\LAB_1\LAB_2|
+=|-\LAE|\left|\LAE+\LAB_2(-\LAE)^{-1}\LAB_1\right|=
+(-1)^n\left|\LAm1001-\begin{bmatrix}n&\displaystyle\sum_{i=1}^na_i\\[4bp]
+\displaystyle\sum_{i=1}^na_i&\displaystyle\sum_{i=1}^na_i^2\end{bmatrix}\right|}
+\LArow[11]{\hspace*{10em}$\displaystyle=(-1)^n\left[(1-n)\left(1-\sum_{i=1}^na_i^2\right)-\left(\sum_{i=1}^na_i\right)^2\right].$}
+\LArow[11]{\hspace*{2em}\LAparen{rank_two_sum}\hfill$\LAA=
+\begin{bmatrix}
+0&x_1+x_2&x_1+x_3&\cdots&x_1+x_n\\
+x_2+x_1&0&x_2+x_3&\cdots&x_2+x_n\\
+x_3+x_1&x_3+x_2&0&\cdots&x_3+x_n\\
+\vdots&\vdots&\vdots&&\vdots\\
+x_n+x_1&x_n+x_2&x_n+x_3&\cdots&0\end{bmatrix}$，
+$x_i\ne0$，$n\ge2$，\hfill\null}

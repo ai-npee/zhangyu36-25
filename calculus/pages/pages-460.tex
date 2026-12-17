@@ -1,0 +1,50 @@
+% Printed 460 / physical 477. Continues the original section-one booktext.
+为 $f(x)$ 的以 $2l$ 为周期的傅里叶级数，记作
+\[
+ f(x)\sim\SeriesFourierSumFull.
+\]
+\end{booktext}
+\SeriesFourierSection{dirichlet}{狄利克雷收敛定理}
+\begin{booktext}
+设 $f(x)$ 是以 $2l$ 为周期的可积函数，如果在 $[-l,l]$ 上 $f(x)$ 满足：
+\end{booktext}
+\begin{bookcircleditems}
+ \item 连续或只有有限个第一类间断点；
+ \item 至多只有有限个极值点。
+\end{bookcircleditems}
+\begin{booktext}
+则 $f(x)$ 的傅里叶级数在 $[-l,l]$ 上处处收敛，记其和函数为 $S(x)$，则
+\[
+ S(x)=\begin{cases}
+  f(x), &x\text{ 为连续点},\\
+  \dfrac{f(x-0)+f(x+0)}2, &x\text{ 为间断点},\\
+  \dfrac{f(-l+0)+f(l-0)}2, &x=\pm l.
+ \end{cases}
+\]
+\end{booktext}
+\SeriesFourierSection{parity}{正弦级数和余弦级数}
+\begin{bookcircleditems}
+ \item 当 $f(x)$ 为奇函数时，其展开式是正弦级数
+ \[
+  f(x)\sim\SeriesFourierSine,\qquad \SeriesFourierBHalf.
+ \]
+ \item 当 $f(x)$ 为偶函数时，其展开式是余弦级数
+ \[
+  f(x)\sim\SeriesFourierCosine,
+ \]
+ \[
+  \SeriesFourierAZero,\qquad \SeriesFourierAHalf.
+ \]
+\end{bookcircleditems}
+\SeriesFourierSection{half}{只在 \texorpdfstring{$[0,l]$}{[0,l]} 上有定义的函数的正弦级数和余弦级数展开}
+\begin{booktext}
+若 $f(x)$ 是定义在 $[0,l]$ 上的函数，首先用周期延拓，使其扩展为定义在 $(-\infty,+\infty)$ 上的周期函数 $F(x)$。
+在得到 $F(x)$ 的傅里叶级数展开式后，再将其自变量限制在 $[0,l]$ 上，
+就得到 $f(x)$ 在 $[0,l]$ 上的傅里叶级数展开式。
+《全国硕士研究生招生考试数学考试大纲》中只要求周期奇延拓和周期偶延拓。
+\end{booktext}
+\setcounter{booknumberedheading}{0}
+\SeriesFourierNumbered{half-sine}{周期奇延拓与正弦级数展开。}
+\begin{bookcircleditems}
+ \item 周期奇延拓。
+% Only original bookcircleditems remains open, in its first item, toward printed 461.

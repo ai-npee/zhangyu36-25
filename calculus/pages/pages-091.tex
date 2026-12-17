@@ -1,0 +1,33 @@
+% Source page: pages-091
+因为 $\lim_{x\to0}\frac{\sqrt[3]x}{x}=\infty$，$\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}=0$，故
+$\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}\cdot\frac{\sqrt[3]x}{x}$ 成为未定式，其存在性无法确定。
+
+例如，取 $f(x)=\sqrt{|x|}$，就有 $\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}\cdot\frac{\sqrt[3]x}x=\lim_{x\to0}\frac{\sqrt{|x|}}x=\infty$，满足\bookcircled{1}的条件但在 $x=0$ 处不可导。
+\item 与\bookcircled{1}类似，可知 $f(0)=0$，且
+\[
+\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{f(x)}x
+=\lim_{x\to0}\frac{f(x)}{x^2}\cdot\frac{x^2}x,
+\]
+因为 $\lim_{x\to0}\frac{f(x)}{x^2}=0$，$\lim_{x\to0}\frac{x^2}x=0$，所以
+$\lim_{x\to0}\frac{f(x)}{x^2}\cdot\frac{x^2}x=0$，从而 $f'(0)$ 存在且为 $0$。
+\end{bookcircleditems}
+\par \bookcircled{3}，\bookcircled{4} 因为题目并没有给出条件 $f(0)=0$，所以 $\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}$ 和 $\lim_{x\to0}\frac{f(x)}{x^2}$ 都有可能是无穷大（当 $f(0)\ne0$ 时，这两个式子都是“$\frac10$”型），所以两个说法均不正确。
+
+\bookproseparagraph 综上，只有\bookcircled{2}正确。
+\end{bookexample}
+
+\end{bookcjkbody}
+
+\DiffMajorHeading{3}{绝对值函数的连续与可导}{$f(x)$ 与 $|f(x)|$ 连续、可导的关系总结}
+
+\DiffAbsOverview
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\begin{booknote}
+\bookanswerstep $f(x)$ 在 $x_0$ 处连续 $\mathrel{\substack{\Rightarrow\\[-.5ex]\nLeftarrow}}$ $|f(x)|$ 在 $x_0$ 处必连续，为什么？
+
+\bookproseparagraph 因为在 $x_0$ 处，$f(x)$ 的微观性态图（放大足够多倍）如图（a）～图（c）所示。
+\[
+\DiffMicroPoints{a}{below}\quad\text{或}\quad\DiffMicroPoints{b}{above}\quad\text{或}\quad\DiffMicroPoints{c}{cross}
+\]
+而 $|f(x)|$ 如图（d）～图（f）所示。

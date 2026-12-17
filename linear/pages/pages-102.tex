@@ -1,0 +1,46 @@
+% 原印102，物理118；例6.7题干承同一例至103。
+其等价命题：
+\LArow[1]{\hspace*{2em}\phantomsection\label{vec_equiv_single}\textbf{\bookcrossref{map_vec_equiv_single}{1.}}\,
+$r(\LVal s)=r(\LVbt)$，且可单方向表示．}
+\begin{booknote}
+所谓可单方向表示，是指 $\LVal s$ 与 $\LVbt$ 这两个向量组中的某一个向量组可由另一个向量组线性表示．
+\end{booknote}
+\LArow[1]{\hspace*{2em}\phantomsection\label{vec_equiv_rank}\textbf{\bookcrossref{map_vec_equiv_rank}{2.}}\,
+$r(\LVal s)=r(\LVbt)=r(\LVal s,\,\LVbt)$．（\textbf{三秩相同}）}
+\begin{bookexample}[ex_vec_equal_rank]
+已知向量组
+\LArow[1]{\hspace*{2em}（Ⅰ）：$\LAal_1=\LVEc114$，$\LAal_2=\LVEc104$，$\LAal_3=\LVEc12{a^2+3}$；}
+\LArow[1]{\hspace*{2em}（Ⅱ）：$\LAbe_1=\LVEc11{a+3}$，$\LAbe_2=\LVEc02{1-a}$，$\LAbe_3=\LVEc13{a^2+3}$．}
+若向量组（Ⅰ）与向量组（Ⅱ）等价，求 $a$ 的值，并将 $\LAbe_3$ 用 $\LAal_1,\,\LAal_2,\,\LAal_3$ 线性表示．
+\begin{booksolution}
+记 $\LAA=[\LAal_1,\,\LAal_2,\,\LAal_3\;\vdots\;\LAbe_1,\,\LAbe_2,\,\LAbe_3]$，对 $\LAA$ 作初等行变换，得
+\begingroup\setlength\arraycolsep{3bp}
+\LAeq[3]{\begin{aligned}
+&\LAA=\LVEaug{1&1&1&1&0&1\\1&0&2&1&2&3\\4&4&a^2+3&a+3&1-a&a^2+3}
+ \xrightarrow{\color{LAcyan}\substack{(-1)\\(-4)}}
+ \LVEaug{1&1&1&1&0&1\\0&-1&1&0&2&2\\0&0&a^2-1&a-1&1-a&a^2-1}\\[-1bp]
+&\quad\xrightarrow{\color{LAcyan}\text{第2行乘}(-1)}
+ \LVEaug{1&1&1&1&0&1\\0&1&-1&0&-2&-2\\0&0&a^2-1&a-1&1-a&a^2-1}
+ \xrightarrow{\color{LAcyan}(-1)}
+ \LVEaug{1&0&2&1&2&3\\0&1&-1&0&-2&-2\\0&0&a^2-1&a-1&1-a&a^2-1}=\LAB.
+\end{aligned}}
+\endgroup
+当 $a=-1$ 时，
+\LAeq[1]{\LAB=\LVEaug{1&0&2&1&2&3\\0&1&-1&0&-2&-2\\0&0&0&-2&2&0},}
+因为 $r(\mathrm{I})\ne r(\mathrm{I},\,\mathrm{II})$，所以向量组（Ⅰ）与向量组（Ⅱ）不等价．
+
+当 $a=1$ 时，
+\LAeq[1]{\LAB=\LVEaug{1&0&2&1&2&3\\0&1&-1&0&-2&-2\\0&0&0&0&0&0},}
+因为 $r(\mathrm{I})=r(\mathrm{II})=r(\mathrm{I},\,\mathrm{II})$，所以向量组（Ⅰ）与向量组（Ⅱ）等价，且 $\LAbe_3=3\LAal_1-2\LAal_2$．
+\LVEcue{表示法不唯一，或 $\LAbe_3=\LAal_1+\LAal_3-\LAal_2$，或 $\LAbe_3=-\frac12\LAal_2+\frac32\LAal_3$}
+当 $a\ne\pm1$ 时，因为 $r(\mathrm{I})=r(\mathrm{II})=r(\mathrm{I},\,\mathrm{II})$，所以向量组（Ⅰ）与向量组（Ⅱ）等价．又
+\LAeq[3]{[\LAal_1,\,\LAal_2,\,\LAal_3,\,\LAbe_3]\ \longrightarrow\ 
+\LVEaugfour{1&0&0&1\\0&1&0&-1\\0&0&1&1}.}
+因此 $\LAbe_3=\LAal_1-\LAal_2+\LAal_3$．\textcolor{LAcyan}{（表示唯一）}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_vec_one_way]
+\begingroup\emergencystretch=2em
+求常数 $a$ 的值，使 $\LAal_1=\LVEc11a$、\allowbreak
+$\LAal_2=\LVEc1a1$、\allowbreak $\LAal_3=\LVEc{a}{1}{1}$ 能由 $\LAbe_1=\LVEc11a$、\allowbreak
+$\LAbe_2=\LVEc{-2}a4$、\allowbreak $\LAbe_3=\LVEc{-2}aa$ 线性表示，但 $\LAbe_1,\,\LAbe_2,\,\LAbe_3$ 不能由 $\LAal_1,\,\LAal_2,\,\LAal_3$ 线性表示．\par\endgroup

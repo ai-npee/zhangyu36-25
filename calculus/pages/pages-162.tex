@@ -1,0 +1,45 @@
+% Source page: pages-162. Close example 6.38, then Chapter Six, part III.
+则 $\dfrac1\xi<\dfrac1{x-a}$，于是 $\dfrac1\xi(-a)>-\dfrac a{x-a}$，因此\eqref{mvt-eq-asymptote-derivative}式大于 $0$，即 $f'(x)>0$，$f(x)$ 严格单调增加，因为 $f(x)$ 的水平渐近线为 $y=e^{-a}$，故 $f(x)<e^{-a}$，即 $e^af(x)<1$，证毕。
+\end{bookquestions}
+\end{bookexample}
+
+\Needspace{162mm}
+\bookpartheading{证明不等式}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod{三向解题法}
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{137}
+  \node[guidehead,guidefilled,minimum width=43mm] (goal) at (90,0) {\BookResearchCounterpart{c06-inequality}{证明不等式}};
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,text width=22mm] (one) at (26,22) {\hyperref[mvt-ineq-monotonicity]{1.\ 用单调性}};
+  \node[guideprimary,text width=19mm] (two) at (41,36) {\hyperref[mvt-ineq-extrema]{2.\ 用最值}};
+  \node[guideprimary,text width=22mm] (three) at (58,22) {\hyperref[mvt-ineq-curvature]{3.\ 用凹凸性}};
+  \node[guideprimary,text width=26mm] (four) at (77,36) {\hyperref[mvt-ineq-lagrange]{4.\ 用拉格朗日中值定理}};
+  \node[guideprimary,text width=37mm] (five) at (102,22) {\hyperref[mvt-ineq-cauchy]{5.\ 用柯西中值定理}};
+  \node[guideprimary,text width=36mm] (six) at (140,36) {\hyperref[mvt-ineq-taylor]{6.\ 用带有拉格朗日余项的泰勒公式}};
+  \draw[guideedge] (goal.south)--(90,16) (26,16)--(140,16);
+  \foreach \nd in {one,two,three,four,five,six}
+    \draw[guideedge] (\nd.north)--(\nd.north |- 0,16);
+  \node[guideprimary,text width=22mm] (detailone) at (29,64)
+    {\booknavigationanchor{mvt-ineq-monotonicity-map}\hyperref[mvt-ineq-monotonicity]{1.\ 用单调性}};
+  \node[guideprimary,text width=20mm] (detailtwo) at (68,64)
+    {\booknavigationanchor{mvt-ineq-extrema-map}\hyperref[mvt-ineq-extrema]{2.\ 用最值}};
+  \node[guideprimary,text width=25mm] (detailthree) at (122,64)
+    {\booknavigationanchor{mvt-ineq-curvature-map}\hyperref[mvt-ineq-curvature]{3.\ 用凹凸性}};
+  \SixTwoLinePrompt{detailone}
+  \SixTwoLinePrompt{detailtwo}
+  \SixTwoLinePrompt{detailthree}
+  \node[guidepanel,text width=33mm] (p1) at (29,80) {%
+    \bookmapcircled{1}\MvtMonoLeft。\\[.5em]\bookmapcircled{2}\MvtMonoRight。};
+  \node[guidepanel,text width=29mm] (p2) at (68,80) {\MvtExtrema。};
+  \node[guidepanel,text width=61mm] (p3) at (122,80) {%
+    如果对任意 $x\in I$，$F''(x)\ge0$，则\\
+    \bookmapcircled{1}任意 $x_1,x_2\in I$，有 $\MvtConvexMid$。\\
+    \bookmapcircled{2}任意 $x_1,x_2\in I$，且任意 $\lambda_1,\lambda_2\in(0,1)$，$\lambda_1+\lambda_2=1$，有
+    $\MvtConvexWeight$。\\
+    \bookmapcircled{3}任意 $x,x_0\in I$，且 $x\ne x_0$，有
+    $\MvtConvexTangent$。\\
+    如果任意 $x\in I$，$F''(x)\le0$，则有与上面所述相反的不等式。};
+  \draw[guideedge] (detailone.south)--(p1.north) (detailtwo.south)--(p2.north) (detailthree.south)--(p3.north);
+\end{bookguidedmap}
+\end{booktext}

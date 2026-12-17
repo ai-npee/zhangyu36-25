@@ -1,0 +1,68 @@
+% Parametric region sketches (t01–t09). Drawings are normalized, labels preserve the variables.
+\DoubleLatePlotDef{t01}{\begin{DoubleLateSketch}{x=24mm,y=24mm}
+ \DoubleLateAxes{-.35}{1.56}{-.28}{1.41}
+ \draw[f] (0,1)--(1,0) node[midway,right] {$x+y=t$};
+ \DoubleLateXMark{1}{t}\DoubleLateYMark{1}{t}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{t02}{\begin{DoubleLateSketch}{x=24mm,y=24mm}
+ \DoubleLateAxes{-.32}{1.53}{-.28}{1.4}
+ \draw[f] (0,0)--(1.12,1.12) node[right] {$y=x$} (0,1)--(1,1);
+ \draw[g] (1,0)--(1,1);
+ \DoubleLateXMark{1}{t}\DoubleLateYMark{1}{t}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{t03}{\begin{DoubleLateSketch}{x=24mm,y=24mm}
+ \DoubleLateAxes{-.35}{1.55}{-.29}{1.42}
+ \draw[f] (0,0)--(1,1) node[above right] {$y=x$}--(1,0);
+ \draw[g] (0,1)--(1,1);
+ \DoubleLateXMark{1}{t}\DoubleLateYMark{1}{t}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{t04}{\begin{DoubleLateSketch}{x=24mm,y=23mm}
+ \draw[a] (-.28,0)--(1.63,0) node[below] {$u$};
+ \draw[a] (0,-.25)--(0,1.45) node[left] {$v$};
+ \node[below left] at (0,0) {$O$};
+ \draw[f] plot[domain=0:1.08,samples=47] ({\x^4},\x) node[above right] {$v=\sqrt[4]u$};
+ \draw[f] (0,1)--(1,1);
+ \draw[g] (1,1)--(1,0);
+ \DoubleLateXMark{1}{x^4}\DoubleLateYMark{1}{x}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{t05}{\begin{DoubleLateSketch}{x=5.9mm,y=6.05mm}
+ \foreach \offset/\size/\signature/\condition in {0/.67/a/{0<a<1},7.5/1.17/b/{a>1}}{
+ \begin{scope}[shift={(\offset,0)}]
+ \draw[a] (-2.04,0)--(3.21,0) node[below] {$x$};
+ \draw[a] (0,-2.72)--(0,2.86) node[left] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \draw[f] (0,1) circle (1);
+ \draw[f] (0,0) ellipse ({sqrt(3/2)*\size} and {3/sqrt(2)*\size});
+ \node[anchor=west] at (1.27,1.68) {$(\condition)$};
+ \node[below] at (0,-2.86) {(\signature)};
+ \end{scope}
+ }
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{t06}{\begin{DoubleLateSketch}{x=14.6mm,y=14.6mm}
+ \DoubleLateAxes{-.29}{2.72}{-.32}{1.76}
+ \draw[f] (2,0) arc[start angle=0,end angle=180,radius=1];
+ \draw[f] (0,0)--(1.33,1.33);
+ \node[above left] at (1.15,1.22) {$y=x$};
+ \draw[f] (1.77,.64)--(1.93,1.14) node[above] {$y=\sqrt{2ax-x^2}$};
+ \draw[g] (1,0)--(1,1); \DoubleLateXMark{1}{a}\DoubleLateXMark{2}{2a}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{t07}{\begin{DoubleLateSketch}{x=15.5mm,y=21mm}
+ \DoubleLateAxes{-.29}{2.55}{-.33}{1.48}
+ \draw[f] (0,1)--(2,1)--(2,0);
+ \DoubleLateXMark{2}{2t}\DoubleLateYMark{1}{t}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{t08}{\begin{DoubleLateSketch}{x=16mm,y=16mm}
+ \DoubleLateAxes{-1.2}{2.14}{-1.71}{.62}
+ \draw[f] (1,-1) arc[start angle=0,end angle=180,radius=1];
+ \draw[f] (0,0)--(1.28,-1.28) node[right] {$y=-x$};
+ \draw[g] (-1,-1)--(1,-1)--(1,0);
+ \node[right] at (.86,-.33) {$y=-a+\sqrt{a^2-x^2}$};
+ \DoubleLateXMark{1}{a}\DoubleLateYMark{-1}{-a}
+ \end{DoubleLateSketch}}
+\DoubleLatePlotDef{t09}{\begin{DoubleLateSketch}{x=17.5mm,y=17.5mm}
+ \DoubleLateAxes{-.23}{2.65}{-.24}{2.54}
+ \draw[f] (0,0)--(2.25,2.25) node[right] {$y=x$};
+ \draw[f] (1,1)--(2,1)--(2,2);
+ \draw[g] (0,1)--(1,1)--(1,0) (0,2)--(2,2) (2,1)--(2,0);
+ \DoubleLateXMark{1}{1}\DoubleLateXMark{2}{t}\DoubleLateYMark{1}{1}\DoubleLateYMark{2}{t}
+ \end{DoubleLateSketch}}

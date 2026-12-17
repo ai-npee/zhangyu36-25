@@ -1,0 +1,85 @@
+% Chapter-18-only source-backed implementation for printed pages 535--540.
+\usetikzlibrary{arrows.meta}
+\newcommand{\SecondSurfaceTailDivergence}{%
+ \frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}}
+\newcommand{\SecondSurfaceTailStar}{\ensuremath{(\ast)}}
+\makeatletter
+\newcommand{\SecondSurfaceTailProjectionNormalRef}{%
+ \@ifundefined{r@sem-c18-label-project-normal}{\bookcircled{1}}%
+  {\booknavigationlink{sem-c18-project-normal}{\bookcircled{1}}}}
+\makeatother
+\newcounter{SecondSurfaceTailGaussCaseNo}[subsection]
+\NewDocumentCommand{\SecondSurfaceTailGaussCase}{O{} m m m}{%
+ \par\addvspace{.30em}\refstepcounter{SecondSurfaceTailGaussCaseNo}%
+ \noindent\hspace*{\BookParagraphIndent}\BookDetailBookmark[2]{c18-gauss-#2}{#3}%
+ {\zhangyuHei\bookcircled{\arabic{SecondSurfaceTailGaussCaseNo}}#4}#1\par\nobreak}
+\newcommand{\SecondSurfaceTailSide}[3]{%
+ \par\noindent\hbox to\linewidth{%
+  \begin{minipage}[c]{#1\linewidth}#2\end{minipage}\hfil
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-2mm\relax}\centering #3\end{minipage}}\par}
+\tikzset{second surface tail line/.style={draw=black,line width=.54bp,line cap=round,line join=round},
+ second surface tail rear/.style={second surface tail line,dash pattern=on 1.7bp off 1.6bp},
+ second surface tail normal/.style={second surface tail line,-{Stealth[length=1.40mm,width=.96mm]}},
+ second surface tail label/.style={inner sep=0pt,outer sep=0pt,font=\footnotesize}}
+
+% p537: outside normals on displayed outer and inner surfaces; shell uses Sigma_1^-.
+\newcommand{\SecondSurfaceTailShell}{%
+ \booknavigationanchor{sem-c18-gauss-shell}%
+ \begin{tikzpicture}[x=13.7mm,y=13.7mm]
+  \draw[second surface tail line] (0,.04) ellipse (.83 and .76);
+  \draw[second surface tail rear] (-.826,-.02)
+    .. controls (-.61,.34) and (.68,.34) .. (.829,-.02);
+  \draw[second surface tail line] (-.826,-.02)
+    .. controls (-.74,-.45) and (.68,-.45) .. (.829,-.02);
+  \draw[second surface tail rear] (0,.065) ellipse (.44 and .38);
+  \draw[second surface tail rear] (-.44,.04)
+    .. controls (-.31,.27) and (.32,.27) .. (.44,.04)
+    .. controls (.34,-.16) and (-.30,-.16) .. (-.44,.04);
+  \draw[second surface tail normal] (.22,.77) -- (.36,1.06);
+  \draw[second surface tail normal] (.19,.42) -- (.29,.62);
+  \node[second surface tail label] at (.92,.75) {$\Sigma$};
+  \node[second surface tail label] at (.52,-.26) {$\Sigma_1$};
+ \end{tikzpicture}}
+
+% p538: a true common seam; rear arc dashed, opposite oriented caps.
+\newcommand{\SecondSurfaceTailSameEdge}{%
+ \booknavigationanchor{sem-c18-gauss-same-edge}%
+ \begin{tikzpicture}[x=13.4mm,y=13.4mm]
+  \begin{scope}[rotate=13]
+   \draw[second surface tail line] (0,.08) ellipse (.80 and .57);
+   \draw[second surface tail rear] (-.80,.08)
+     .. controls (-.66,.30) and (.68,.30) .. (.80,.08);
+   \draw[second surface tail line] (-.80,.08)
+     .. controls (-.62,-.19) and (.68,-.19) .. (.80,.08);
+   \draw[second surface tail normal] (-.25,.51) -- (-.32,.87);
+   \draw[second surface tail normal] (-.02,-.38) -- (.025,-.76);
+   \draw[second surface tail line] (.53,.41) -- (.88,.58);
+   \draw[second surface tail line] (.53,-.20) -- (.77,-.54);
+  \end{scope}
+  \node[second surface tail label,anchor=west] at (.78,.82) {$\Sigma_1$};
+  \node[second surface tail label,anchor=west] at (.89,-.38) {$\Sigma_2$};
+ \end{tikzpicture}}
+
+% p538 Example 18.52: the top disk is a substitute surface with DOWN normal;
+% the cone's printed outward/downward arrow and x/y/z axes are not rays of that disk.
+\newcommand{\SecondSurfaceTailCone}{%
+ \booknavigationanchor{sem-c18-ex52-cone}%
+ \begin{tikzpicture}[x=10.4mm,y=10.1mm]
+  \draw[second surface tail line] (-.94,0)--(0,0);
+  \draw[second surface tail normal] (0,0)--(1.50,0);
+  \draw[second surface tail normal] (.35,.52)--(-.38,-.53);
+  \draw[second surface tail rear] (0,0)--(0,1.51);
+  \draw[second surface tail normal] (0,1.51)--(0,2.15);
+  \draw[second surface tail line] (0,0)--(-.71,1.47);
+  \draw[second surface tail line] (0,0)--(.71,1.47);
+  \draw[second surface tail line] (0,1.47) ellipse (.71 and .27);
+  \draw[second surface tail normal] (.23,1.25)--(.23,.95);
+  \draw[second surface tail normal] (.32,.75)--(.62,.51);
+  \node[second surface tail label,below right] at (0,0) {$O$};
+  \node[second surface tail label,below right] at (-.38,-.53) {$x$};
+  \node[second surface tail label,below] at (1.48,-.11) {$y$};
+  \node[second surface tail label,above left] at (-.07,2.02) {$z$};
+  \node[second surface tail label,anchor=east] at (-.70,.90) {$\Sigma$};
+  \node[second surface tail label,anchor=west] at (.72,1.94) {$\Sigma_1$};
+  \node[second surface tail label,anchor=west] at (.68,1.30) {$z\!=\!\sqrt{x^2+y^2}$};
+ \end{tikzpicture}}

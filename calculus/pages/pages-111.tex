@@ -1,0 +1,28 @@
+% Source page: pages-111 (printed)
+\bookproseparagraph 反过来，则有
+\[
+x'_y=\frac1{y'_x},\qquad x''_{yy}=-\frac{y''_{xx}}{(y'_x)^3}.
+\]
+\end{bookcjkbody}
+
+\begin{bookexample}[example-4-14]已知函数 $f(x)=e^x+2x+1$，设 $g(y)$ 与 $f(x)$ 互为反函数，则 $g''(2)=\bookchoiceblank$。
+\bookchoices[mode=four,label=paren,content=math]{\dfrac13}{-3}{-\dfrac1{27}}{-\dfrac{e^2}{(e^2+2)^3}}
+\bookrole{解}应选(C)。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $f(x)=e^x+2x+1$，显然其单调递增，由 $f(0)=2$，知 $g(2)=0$。又
+\[
+g'(y)=\frac1{f'(x)}=\frac1{e^x+2},
+\]
+再对 $y$ 求一次导数（注意 $x$ 是 $y$ 的函数）可得
+\[
+g''(y)=-\frac{e^x}{(e^x+2)^2}\cdot g'(y)
+=-\frac{e^x}{(e^x+2)^2}\cdot\frac1{e^x+2}
+=-\frac{e^x}{(e^x+2)^3},
+\]
+故
+\[
+g''(2)=\left.-\frac{e^x}{(e^x+2)^3}\right|_{x=0}=-\frac1{27}.
+\]
+\end{bookcjkbody}
+\end{bookexample}

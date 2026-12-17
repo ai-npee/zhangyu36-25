@@ -1,0 +1,39 @@
+% source-page: pages-043; physical 59; folio visually checked.
+\pbturn
+\begin{booknote}[before skip=0bp,after skip=15bp,top=9bp,bottom=10bp,fontupper=\pbsize{9.15}{15.4}]
+本题前半部分实际是证明：若$X\sim E(\lambda)$，$Y=[X]$，即$Y$是$X$的整数部分，且
+\pbeq{\begin{pbAligned}
+ P\{Y+1=k\}&=P\{[X]+1=k\}\\
+ &=P\{k-1\leqslant X<k\}=\mathrm e^{-\lambda(k-1)}-\mathrm e^{-\lambda k}\\
+ &=\mathrm e^{-\lambda(k-1)}(1-\mathrm e^{-\lambda}),k=1,2,\cdots,
+\end{pbAligned}}
+\noindent 即$Y+1$服从参数为$1-\mathrm e^{-\lambda}$的\ProbLink{pbBGeometric}{几何分布}．
+\end{booknote}
+\pbsec{pbCTransforms}{几种重要的随机变量变换}
+\pbgap{10}
+\pbBTopic{pbCCensor}{随机变量的截尾}
+\pbBHeading{pbCCap}{限尾}
+\begin{booktext}
+因仪器精度、试验时间（包括主观耐心度）、成本控制等原因，在$P\{X>M\}>0$，任意的$M>0$时，称$X$上方无界，可令$Y=\pbBCase{X,&X\leqslant m,\\m,&X>m.}$例如$Y=\max\{X,2\}$．
+\end{booktext}
+\pbBHeading{pbCCut}{切尾}
+\begin{booktext}
+为保证事件发展的稳定性，如外汇交易市场的稳定性，要制定规则，如$X\leqslant m$，则允许交易，当$X>m$时，可能引起市场大的波动，则停止交易．故可令$Y=\pbBCase{X,&X\leqslant m,\\0,&X>m.}$例如$Y=\min\{X,2\}$
+\end{booktext}
+\pbBTopic{pbCToUniform}{变换于\texorpdfstring{$U(0,1)$}{U(0,1)}}
+\begin{booktext}
+任一连续型随机变量$X$的分布函数为$F_X(x)$，由\pbE{probexCAD}（$Y\sim U(0,1)$）可知，$Y=F_X(X)\sim U(0,1)$．\par
+如$X\sim F_X(x)=\pbBCase{1-\mathrm e^{-\lambda x},&x>0,\\0,&x\leqslant0.}$则$Y=F_X(X)=\pbBCase{1-\mathrm e^{-\lambda X},&X>0,\\0,&X\leqslant0}\sim U(0,1)$．\par
+事实上，由此可解得$X>0$时，$X=\dfrac1\lambda\ln\dfrac1{1-Y}$．由均匀分布$U(0,1)$的随机值$y_i$即可通过函数关系得到$x_i=\dfrac1\lambda\ln\dfrac1{1-y_i}$，此为指数分布$E(\lambda)$的随机值．\par
+从而，基于均匀分布随机值产生的便捷性，可获得众多复杂分布的随机数，为数值模拟提供了法宝．
+\end{booktext}
+\begin{bookexample}[probexCAD]
+设随机变量$X$的分布函数$F_X(x)$是严格单调增加函数，其反函数$F_X^{-1}(y)$存在，$Y=F_X(X)$．证明：$Y$服从区间$(0,1)$上的均匀分布．
+\begin{bookproof}
+\pbBSolAnchor{probexCAD}$Y=F_X(X)$是在区间$(0,1)$上取值的随机变量，故\par
+当$y<0$时，$F_Y(y)=0$；\par
+当$y\geqslant1$时，$F_Y(y)=1$；\par
+当$0\leqslant y<1$时，
+\pbeq{F_Y(y)=P\{Y\leqslant y\}=P\{F_X(X)\leqslant y\}=P\{X\leqslant F_X^{-1}(y)\}=F_X[F_X^{-1}(y)]=y.}
+综上所述，$Y=F_X(X)$的分布函数为
+\pbeq{F_Y(y)=\pbBCase{0,&y<0,\\y,&0\leqslant y<1,\\1,&y\geqslant1,}}

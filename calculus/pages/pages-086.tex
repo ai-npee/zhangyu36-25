@@ -1,0 +1,47 @@
+% Source page: pages-086
+\providecommand{\BookResearchCounterpart}[2]{#2}
+\chapter{一元函数微分学的概念}
+\bookmethod[2mm]{三向解题法}
+
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{146}
+  \node[guidehead,minimum width=81mm] (goal) at (84,0) {\BookResearchCounterpart{c03-differential-concepts}{研究一元函数微分学的概念}};
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,minimum height=21mm,text width=26mm] (one) at (25,18)
+    {\DiffMapTitle{1}{1. 微分——\\一阶泰勒\\公式}};
+  \node[guideprimary,minimum height=23mm,text width=29mm] (two) at (60,42)
+    {\DiffMapTitle{2}{2. 导数——\\因变量差与\\自变量差的\\比值极限}};
+  \node[guideprimary,minimum height=21mm,text width=34mm] (three) at (89,18)
+    {\DiffMapTitle{3}{3. $f(x)$ 与 $|f(x)|$\\连续、可导的\\关系总结}};
+  \node[guideprimary,minimum height=17mm,text width=38mm] (four) at (128,42)
+    {\DiffMapTitle{4}{4. 导函数 $f'(x)$\\的性质}};
+  \node[guideprimary,minimum height=21mm,text width=29mm] (five) at (148,18)
+    {\DiffMapTitle{5}{5. 函数在一\\点求导的\\问题}};
+  \draw[guideedge] (goal.south)--(84,15) (25,15)--(148,15);
+  \foreach \child in {one,two,three,four,five}
+    \draw[guideedge] (\child.north)--(\child.north |- 84,15);
+  \foreach \child in {one,two,three,four}
+    \bookmapdetailprompt{\child}
+  \node[guidepanel,font=\zhangyuSong\fontsize{8.55bp}{13.1bp}\selectfont,text width=32mm] (taylor) at (26,42)
+    {$\begin{aligned}
+      &f(x)-f(x_0)\\
+      &=f'(x_0)\Delta x+o(1)\Delta x\\
+      &=f'(x_0)\Delta x+o(\Delta x)
+      \end{aligned}$\\（$\Delta x\to0$）};
+  \node[guidepanel,text width=53mm] (quot) at (60,71)
+    {$\begin{aligned}
+      f'(x_0)&=\lim_{\Delta x\to0}\frac{\Delta f}{\Delta x}\\
+      &=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}
+      \end{aligned}$};
+  \node[guidepanel,text width=56mm] (derivative) at (127,65)
+    {\begin{bookquestions}[nosep,labelindent=0pt,labelwidth=1.6em,labelsep=.2em,leftmargin=1.8em]
+      \item 在一点极限存在的导函数，必在该点连续；
+      \item 导函数在一点存在，则该点必不是导函数的第一类间断点；
+      \item $f(x)$ 可导，则 $f'(x)$ 可能连续，也可能含有振荡间断点
+      \end{bookquestions}};
+  \node[guidepanel,font=\zhangyuSong\fontsize{9.1bp}{12.7bp}\selectfont,text width=114mm] (abs) at (96,103) {\DiffAbsOverview*[bookmapcases]};
+  \draw[guideedge] (one.south)--(one.south |- taylor.north) (two.south)--(quot.north)
+    (four.south)--(four.south |- derivative.north)
+    ([xshift=4mm]three.south)--([xshift=4mm]three.south |- abs.north);
+\end{bookguidedmap}
+\end{booktext}

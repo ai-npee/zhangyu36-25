@@ -1,0 +1,49 @@
+% source-page: pages-073; physical 89; folio visually checked.
+\pbturn
+\begin{probmap}{110}{155}{1685}
+\begin{scope}[x=.156mm,y=-.156mm]
+\pbRail{137}{143}{1540}
+\pbCDHead{413}{157}{118}{50}{pbFVarExtreme}{最值}
+\pbCDHead{863}{157}{293}{50}{pbFVarAbs}{绝对值函数$|aX+bY+c|$}
+\draw[pbwire](413,181)--(413,209) (863,181)--(863,209);
+\pbBCard{406}{312}{571}{251}{
+ $\pbFMmin,$\\[3bp]
+ $\displaystyle E(Y^2)=\pbFMint y^2 f_Y(y)\mathrm dy\Rightarrow DY=E(Y^2)-(EY)^2$\\[5bp]
+ $\pbFMmax,$\\[3bp]
+ $\displaystyle E(Z^2)=\pbFMint z^2f_Z(z)\mathrm dz\Rightarrow DZ=E(Z^2)-(EZ)^2$}
+\path[pbframe](672,209)rectangle(1044,415);
+\node[pbcard,font=\pbsize{8.9}{15.2}]at(689,228){若$U=aX+bY+c$ ，则\\[5bp]$\pbFMabs{}$};
+\pbCDHead{307}{467}{118}{50}{pbFVarSplit}{分解}
+\pbCDHead{758}{462}{119}{50}{pbFVarProp}{性质}
+\draw[pbwire](307,492)--(307,523) (758,487)--(758,521);
+\path[pbframe](165,523)rectangle(439,726) (472,521)rectangle(1034,958);
+\node[pbcard,font=\pbsize{8.75}{15.6}]at(186,542){
+ $\quad D(X_1+X_2+\cdots+X_n)$\\
+ $=\pbFMVs$\\[2bp]
+ $\displaystyle +\pbFMcovsum$\\[4bp]
+ $\pbFMcond\pbFMVs$};
+\node[pbcard,font=\pbsize{8.85}{15.8}]at(488,541){
+ \pbFMdot{pbFVarPositive}$\,\pbFMpos$\\
+ \pbFMdot{pbFVarConstant}$\,Dc=0$（$c$ 为常数）\\
+ $\quad\pbFMconst$\\
+ \pbFMdot{pbFVarLinear}$\,D(aX+b)=a^2DX$\\
+ \pbFMdot{pbFVarSum}$\,\pbFMplus$ ，\\[5bp]
+ $\quad\pbFMvar$\\[4bp]
+ \pbFMdot{pbFVarInd}$\,D(aX+bY)\pbFMcond a^2DX+b^2DY$\\[5bp]
+ $\quad D(XY)\pbFMcond\pbFMprod$\\[4bp]
+ \pbFMdot{pbFVarMin}对任意常数$c$，有$DX=\pbFMdef\leqslant E[(X-c)^2]$};
+\pbMenu{579}{1036}{439}{pbFCommon}{常用分布的$EX$，$DX$}{\pbTip{878}{765}{1031}}
+\draw[pbwire](600,1070)--(600,1102);
+\setcounter{pbmapring}{0}
+\path[pbframe](287,1102)rectangle(842,1531);
+\node[pbcard,font=\pbsize{9.0}{16.6}]at(324,1130){
+ \pbFMdot{pbFBernoulli}$\,0$—$1$ 分布，$EX=p\ ,\quad DX=p-p^2=(1-p)p$\\
+ \pbFMdot{pbFBinomial}$\,X\sim B(n,p)\ ,\quad EX=np\ ,\quad DX=np(1-p)$\\
+ \pbFMdot{pbFPoisson}$\,X\sim P(\lambda)\ ,\quad EX=\lambda\ ,\quad DX=\lambda$\\[6bp]
+ \pbFMdot{pbFGeometric}$\,X\sim G(p)\ ,\quad EX=\dfrac1p\ ,\quad DX=\dfrac{1-p}{p^2}$\\[8bp]
+ \pbFMdot{pbFUniform}$\,X\sim U(a,b)\ ,\quad EX=\dfrac{a+b}2\ ,\quad DX=\dfrac{(b-a)^2}{12}$\\[8bp]
+ \pbFMdot{pbFExponential}$\,X\sim E(\lambda)\ ,\quad EX=\dfrac1\lambda\ ,\quad DX=\dfrac1{\lambda^2}$\\[6bp]
+ \pbFMdot{pbFNormal}$\,X\sim N(\mu,\sigma^2)\ ,\quad EX=\mu\ ,\quad DX=\sigma^2$\\
+ \pbFMdot{pbFChi}$\,X\sim\chi^2(n)\ ,\quad EX=n\ ,\quad DX=2n$};
+\end{scope}
+\end{probmap}

@@ -1,0 +1,49 @@
+% source-page: pages-055
+\pbturn
+\pbeq{=1-\frac12=\frac12.}
+\end{booksolution}
+\begin{booknote}[before skip=7bp,after skip=7bp,fontupper=\pbsize{8.81}{15.3}]
+当求$P\{g(X_1,X_2)\leqslant a\}$时，若$g$很复杂，可考虑先求$g$的分布，看是否有数字特征可用于化简．
+\end{booknote}
+\end{bookexample}
+\pbBTopic{pbDMarginal}{求边缘分布}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbDMarginalF}求$F_X(x)$，$F_Y(y)$．
+\pbeq{F_X(x)=F(x,+\infty)\ ,\quad F_Y(y)=F(+\infty,y)\ .}
+\pbRule{pbDMarginalP}求$p_{i\cdot}$，$p_{\cdot j}$．
+\pbgap{3}
+\pbeq{p_{i\cdot}=\sum_jp_{ij}\ ,\quad p_{\cdot j}=\sum_ip_{ij}\ .}
+\pbgap{3}
+\pbRule{pbDMarginalDensity}求$f_X(x)$，$f_Y(y)$．
+\pbgap{3}
+\pbeq{\begin{pbAligned}
+ f_X(x)&=\pbDFullInt f(x,y)\mathrm dy=\pbDFullInt f_Y(y)f_{X\mid Y}(x\mid y)\mathrm dy,\\[5bp]
+ f_Y(y)&=\pbDFullInt f(x,y)\mathrm dx=\pbDFullInt f_X(x)f_{Y\mid X}(y\mid x)\mathrm dx\ .
+\end{pbAligned}}
+\end{booktext}
+\renewcommand\BookOutlineExample{\pbmark{3}{例\space\thebookexample}}
+\begin{bookexample}[probexDAE]
+\pbDShort
+已知二维随机变量$(X,Y)$在以点$(0,0)$，$(1,-1)$，$(1,1)$为顶点的三角形区域上服从均匀分布．
+\begin{bookquestions}[itemsep=5bp,topsep=2bp]
+\item\label{pbDAskDensity}求边缘概率密度$f_X(x)$，$f_Y(y)$及条件概率密度$f_{X\mid Y}(x\mid y)$，$f_{Y\mid X}(y\mid x)$，并判断$X$与$Y$是否独立；
+\item\label{pbDAskProbability}计算概率$P\left\{X>\dfrac12\middle|Y>0\right\}$，$P\left\{X>\dfrac12\middle|Y=\dfrac14\right\}$．
+\end{bookquestions}
+\begin{booksolution}
+\pbBSolAnchor{probexDAE}直接应用公式计算，但要注意非零区域（见\bookcrossref{pbDTriangle}{图}）．
+\par\noindent\phantomsection\label{pbDTriangle}\pbDMargin{-18}{figure-055-001}\hspace*{2em}由于以$(0,0)$，$(1,-1)$，$(1,1)$为顶点的三角形的面积为
+\pbgap{3}
+\pbeq{\frac12\times1\times2=1\ ,}
+\noindent 故
+\pbeq{f(x,y)=\pbBCase{1,&0\leqslant x\leqslant1,|y|<x,\\0,&\text{其他}.}}
+\pbgap{3}
+\bookanswerstep\ $f_X(x)=\displaystyle\pbDFullInt f(x,y)\mathrm dy=\pbBCase{\displaystyle\int_{-x}^x\mathrm dy=2x,&0\leqslant x\leqslant1,\\0,&\text{其他}.}$
+\pbgap{3}
+\noindent\pbDZero{\begin{tikzpicture}[baseline=0bp]\node[probtxt,anchor=west]{求边缘概率密度的口诀：\\求谁不积谁，\\不积先定限，\\限内画条线，\\先交写下限，\\后交写上限．};\end{tikzpicture}}\pbDMargin{-18}{figure-055-002}%
+\makebox[\linewidth][c]{$\begin{pbAligned}[t]
+ f_Y(y)&=\pbDFullInt f(x,y)\mathrm dx=\pbBCase{\displaystyle\int_{-y}^1\mathrm dx=1+y,&-1\leqslant y<0,\\[4bp]\displaystyle\int_y^1\mathrm dx=1-y,&0\leqslant y<1,\\[3bp]0,&\text{其他}}\\[5bp]
+ &=\pbBCase{1-|y|,&|y|\leqslant1,\\0,&\text{其他}.}
+\end{pbAligned}$}
+\pbgap{3}
+\pbeq{f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}=\pbBCase{\dfrac1{1-|y|},&|y|<x\leqslant1,\\[3bp]0,&\text{其他}.}}

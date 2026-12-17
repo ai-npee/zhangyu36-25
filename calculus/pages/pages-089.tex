@@ -1,0 +1,58 @@
+% Source page: pages-089
+\[
+ f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)\ (x\to x_0),
+\]
+因此有
+\[
+\begin{aligned}
+f(x)-l(x)
+&=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)-[f(x_0)+f'(x_0)(x-x_0)]\\
+&=o(x-x_0)\ (x\to x_0).
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 从而
+\[
+\frac{f(x)-l(x)}{f(x)-L(x)}
+=\frac{o(x-x_0)}{[f'(x_0)-a](x-x_0)+o(x-x_0)}=o(1)\ (x\to x_0),
+\]
+故存在 $\delta>0$，使得当 $0<|x-x_0|<\delta$ 时，$\left|\frac{f(x)-l(x)}{f(x)-L(x)}\right|<1$，即
+\[
+|f(x)-l(x)|<|f(x)-L(x)|.
+\]
+\end{bookcjkbody}
+\begin{booknote}
+本题是说，可导函数在一点处的切线是对该点附近函数值变化的最佳线性近似，而其他任何经过该切点的直线，其近似误差都比切线要大。细致说来，由于切线方程包含了一阶项的成分，误差是高于一阶的，而其他任何直线的误差都有一阶项，因此切线的误差远小于其他任何直线，这就是证明过程的由来。
+\end{booknote}
+\end{bookexample}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\begin{bookexample}[example-3-3]
+设 $f(x)$，$g(x)$ 满足 $|f(x)|\le|g(x)|$，且 $g(0)=g'(0)=0$，则 $f(x)$ 在 $x=0$ 处\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{不一定连续}{连续但不一定可导}{可导且导数可能非零}{可导且导数为零}
+\bookrole{解}应选（D）。
+
+\bookproseparagraph 因为 $g(0)=g'(0)=0$，所以 $g(x)=o(x)$，$x\to0$，即 $\lim_{x\to0}\frac{g(x)}x=0$。
+
+\bookproseparagraph 因为 $|f(x)|\le|g(x)|$，即 $\frac{|f(x)|}{|g(x)|}\le1$，故
+$\lim_{x\to0}\left|\frac{f(x)}x\right|=\lim_{x\to0}\left|\frac{g(x)}x\right|\cdot\left|\frac{f(x)}{g(x)}\right|=0$。所以 $f(x)=o(x)$，$x\to0$，故
+\[
+f(0)=f'(0)=0.
+\]
+\bookproseparagraph 因此 $f(x)$ 在 $x=0$ 处一定可导且导数为零。
+\end{bookexample}
+
+\begin{bookexample}[example-3-4]
+设函数 $f(x)$ 在区间 $(a,b)$ 内有定义，且 $f'(x_0)=c$，$x_0\in(a,b)$，又数列 $\{x_n\}$，$\{y_n\}$ 满足
+\[
+a<x_n<x_0<y_n<b,\quad \lim_{n\to\infty}x_n=x_0,\quad \lim_{n\to\infty}y_n=x_0.
+\]
+\bookproseparagraph 计算 $\lim_{n\to\infty}\frac{f(y_n)-f(x_n)}{y_n-x_n}$。
+\bookrole{解}因为 $f(x)$ 在 $x_0$ 处可导，所以可微，即
+\[
+\begin{aligned}
+f(x_n)&=f(x_0)+f'(x_0)(x_n-x_0)+o(x_n-x_0)\ (n\to\infty),\\
+f(y_n)&=f(x_0)+f'(x_0)(y_n-x_0)+o(y_n-x_0)\ (n\to\infty).
+\end{aligned}
+\]

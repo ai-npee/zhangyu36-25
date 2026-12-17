@@ -1,0 +1,39 @@
+\LAeq[4]{\LAP=\LASolvMatrix{k_1}{k_2}{k_3},}
+其中$k_1$，$k_2$，$k_3$为任意常数，且$k_2\ne k_3$．
+\end{booksolution}
+\begin{booknote}
+事实上，有如下定理：
+
+设$\LAA$为$m\times n$矩阵，$\LAB$为$m\times s$矩阵，则矩阵方程$\LAA\LAX=\LAB$有解的充分必要条件为
+\LAeq[4]{r(\LAA)=r(\LAMaug\LAA\LAB).}
+\LArow[3]{将$\LAX$，$\LAB$按列分块：$\LAX=[\LAxm_1,\;\LAxm_2,\;\cdots,\;\LAxm_s]$，$\LAB=[\LAbe_1,\;\LAbe_2,\;\cdots,\;\LAbe_s]$．}
+\LAeq[4]{\begin{aligned}
+\LAA\LAX=\LAB\text{ 有解}&\Longleftrightarrow\LAA[\LAxm_1,\;\LAxm_2,\;\cdots,\;\LAxm_s]=[\LAbe_1,\;\LAbe_2,\;\cdots,\;\LAbe_s]\text{ 有解}\\[3bp]
+&\Longleftrightarrow\LAA\LAxm_i=\LAbe_i\ (i=1,2,\cdots,s)\text{ 有解}\\[3bp]
+&\Longleftrightarrow r(\LAA)=r(\LAMaug\LAA{\LAbe_i})\ (i=1,2,\cdots,s)\\[3bp]
+&\overset{\text{\phantomsection\label{ex_mat_solve_star}（*）}}{\Longleftrightarrow}r(\LAA)=r(\LAMaug\LAA{\LAbe_1,\LAbe_2,\cdots,\LAbe_s})\\[3bp]
+&\Longleftrightarrow r(\LAA)=r(\LAMaug\LAA\LAB).
+\end{aligned}}
+\LArow[4]{其中\bookcrossref{ex_mat_solve_star}{（*）}处的理解：从左至右是显然的，从右至左的思路如下，}
+\LAeq[4]{\LAcompact{\left\{
+\begin{aligned}
+&r(\LAA)=r(\LAMaug\LAA{\LAbe_1,\LAbe_2,\cdots,\LAbe_s}),\\
+&r(\LAA)\le r(\LAMaug\LAA{\LAbe_i})\le r(\LAMaug\LAA{\LAbe_1,\LAbe_2,\cdots,\LAbe_s})
+\end{aligned}\right.\Rightarrow r(\LAA)=r(\LAMaug\LAA{\LAbe_i})\ (i=1,2,\cdots,s).}}
+\LArow[4]{上述定理在考研时可直接使用．}
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[ex_mat_solve_similarity]
+若$\LAA=\LAm1{-2}01$，$\LAB=\LAm1101$，求所有可逆矩阵$\LAP$，使得$\LAP^{-1}\LAA\LAP=\LAB$．
+\begin{booksolution}
+设可逆矩阵$\LAP=\LAm abcd$，其中$ad-bc\ne0$．
+
+由$\LAP^{-1}\LAA\LAP=\LAB$，得$\LAA\LAP=\LAP\LAB$，即
+\LAeq[4]{\LAm1{-2}01\LAm abcd=\LAm abcd\LAm1101,}
+\LArow[5]{得\hfill$\LAm{a-2c}{b-2d}cd=\LAm a{a+b}c{c+d}$，\hfill\null}
+\LArow[5]{从而\hfill$\begin{cases}a-2c=a,\\b-2d=a+b,\\c=c,\\d=c+d,\end{cases}$\hfill\null}
+\LArow[5]{解得$a+2d=0$，$c=0$，$b$为任意常数．故}
+\LAeq[4]{\LAP=\LAm{-2k_1}{k_2}0{k_1},}
+其中$k_1\ne0$，$k_2$为任意常数．
+\end{booksolution}
+\end{bookexample}

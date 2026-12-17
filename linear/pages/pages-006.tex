@@ -1,0 +1,30 @@
+% pages-006
+\begin{booknote}[unbreakable]
+{\LAsize{8.65}{16.5}舒尔公式可以把一般分块矩阵$\LAcompact{\LAblock}$化成上三角形分块矩阵、下三角形分块矩阵或对角线分块矩阵．}
+\end{booknote}
+\LAtopic{topvand}{范德蒙德行列式}
+\begin{booktext}
+\LArow[8]{\makebox[\linewidth][c]{\begin{tikzpicture}[x=1bp,y=1bp,baseline=(v.base)]
+\node[inner sep=0pt] (v) at (0,0) {$\displaystyle\LAvand.$};
+\draw[latip] ([xshift=115bp,yshift=6bp]v.west)--([xshift=1bp,yshift=6bp]v.west) to[bend left=8] ([xshift=-37bp,yshift=-2bp]v.west);
+\node[lanote,anchor=east] at ([xshift=-34bp,yshift=4bp]v.west){盯着第二行，后项减前项\\的所有项的乘积};
+\end{tikzpicture}}}
+\end{booktext}
+\begin{booknote}
+范德蒙德行列式可用于求$f(x)=a+bx+cx^2$的表达式．如测得$(x_1,y_1)$，$(x_2,y_2)$，$(x_3,y_3)$为曲线$y=f(x)$上的点，且$x_1$，$x_2$，$x_3$互不相等，则%
+$\left\{\begin{aligned}a+bx_1+cx_1^2&=y_1,\\a+bx_2+cx_2^2&=y_2,\\a+bx_3+cx_3^2&=y_3,\end{aligned}\right.$即%
+$\LAcompact{\begin{bmatrix}1&x_1&x_1^2\\1&x_2&x_2^2\\1&x_3&x_3^2\end{bmatrix}
+\LAcol{a\\b\\c}=\LAcol{y_1\\y_2\\y_3}}$．由于
+\LAeq{\begin{vmatrix}1&x_1&x_1^2\\1&x_2&x_2^2\\1&x_3&x_3^2\end{vmatrix}=\prod_{1\leq i<j\leq 3}(x_j-x_i)\ne 0,}
+\LArow[6]{由克拉默法则，可求得唯一一组$a$，$b$，$c$．}
+\end{booknote}
+\LAtopic{topx}{X 型行列式}
+\begin{booktext}
+\setcounter{laSmall}{0}
+\LArow{\hspace*{2em}\LAparen{xeven}\hfill$\displaystyle\LAXeven$\hfill\null}
+\LArow[10]{\hspace*{2em}\LAparen{xgen}\hfill$\displaystyle\LAXgeneral.$\hfill\null}
+\end{booktext}
+\LAtopic{topwide}{宽对角行列式}
+\begin{booktext}
+\LAeq{\LAtriDet=\LAtriCases.}
+\end{booktext}

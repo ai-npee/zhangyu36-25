@@ -1,0 +1,33 @@
+% Scope-local visual grammar for the four real map sheets.
+\setcounter{laMapMain}{0}
+\renewcommand\theHlaMapMain{\arabic{booklecture}.\arabic{laMapMain}}
+\renewcommand\theHlaMapSub{\theHlaMapMain.\arabic{laMapSub}}
+\newcounter{vecPoint}[laMapSub]
+\renewcommand\thevecPoint{\thelaMapSub.\arabic{vecPoint}}
+\renewcommand\theHvecPoint{\theHlaMapSub.\arabic{vecPoint}}
+\newcommand\LVmain[2]{\refstepcounter{laMapMain}\label{vec_#1_map}\bookcrossref{detail_vec_#1}{\shortstack[l]{\thelaMapMain.\,#2}}}
+\newcommand\LVhead[2]{\phantomsection\label{detail_vec_#1}\LAmark{2}{\getrefnumber{vec_#1_map}. #2}\ifcsname r@la_vec_#1\endcsname\hyperref[la_vec_#1]{\ref*{vec_#1_map}.\,#2}\else\bookcrossref{vec_#1_map}{\ref*{vec_#1_map}.\,#2}\fi}
+\newcommand\LVidx[2]{\refstepcounter{laMapSub}\label{toc_vec_#1}\bookcrossref{map_vec_#1}{\thelaMapSub\,#2}}
+\newcommand\LVdesc[3]{\phantomsection\label{map_vec_#1}\LAmark{3}{\getrefnumber{toc_vec_#1}\space #2}\ifcsname r@vec_#1\endcsname\hyperref[vec_#1]{\ref*{toc_vec_#1}\,#3}\else\bookcrossref{toc_vec_#1}{\ref*{toc_vec_#1}\,#3}\fi}
+\newcommand\LVpoint[3]{\refstepcounter{vecPoint}\label{map_vec_#1}\LAmark{4}{\thevecPoint\space #2}\bookcrossref{vec_#1}{\shortstack[l]{\thevecPoint\,#3}}}
+\newcommand\LVdirect[3]{\refstepcounter{laMapSub}\label{map_vec_#1}\LAmark{3}{\thelaMapSub\space #2}\bookcrossref{vec_#1}{\shortstack[l]{\thelaMapSub\,#3}}}
+\newcommand\LVfan[3]{\draw[laedge](#1.south)--(#1.south |- 0,#2);
+  \foreach \pin [count=\i,remember=\pin as \prev] in {#3}{
+    \draw[laedge](\pin.north)--(\pin.north |- 0,#2);
+    \ifnum\i>1\relax\draw[laedge](\prev.north |- 0,#2)--(\pin.north |- 0,#2);\fi}}
+\newcommand\LVdetail[1]{\draw[LAcyan,line width=.77bp,-{Straight Barb[length=7bp,width=6bp]}]([xshift=39bp]#1.east)--([xshift=.6bp]#1.east);\node[lanote] at ([xshift=21bp,yshift=7bp]#1.east){细节处理};}
+\newcommand\LVgoal[1]{\draw[LAcyan,line width=.77bp,-{Straight Barb[length=7bp,width=6bp]}]([xshift=-39bp]#1.west)--([xshift=-.6bp]#1.west);\node[lanote] at ([xshift=-21bp,yshift=7bp]#1.west){盯住目标};}
+\newcommand\LVrow[3]{\node[anchor=west]at(#1,#2){#3};}
+\newcommand\LVfit[4]{\LVrow{#1}{#2}{\resizebox{#3\LAunit}{!}{#4}}}
+\newcommand\LVbox[5]{\LAbox{#2}{#3}{#4}{#5}{}\draw[laedge](#1.south)--(#1.south |- 0,#3);}
+\newcommand\LVmark[2]{\LAcircle{map_vec_#1}\bookcrossref{vec_#1}{#2}}
+\newcommand\LVpairmark[2]{\LAstep{laCircle}{map_vec_#1}\bookcrossref{vec_#1}{\LAdigit{\value{laCircle}}#2}}
+
+\newcounter{vecDiagramThm}
+\newcommand\LVthmkey[1]{\refstepcounter{vecDiagramThm}\label{index_vec_thm_#1}%
+ \bookcrossref{map_vec_thm_#1}{定理\,\arabic{vecDiagramThm}}}
+\newcommand\LVcard[5]{\node[laleaf](th#1)at(#2,#3){\phantomsection\label{map_vec_thm_#1}\LAmark{4}{定理 \getrefnumber{index_vec_thm_#1}}%
+  \bookcrossref{vec_thm_#1}{定理\,\ref*{index_vec_thm_#1}}};
+ \node[laleaf,anchor=north,text width=#4\LAunit,inner sep=4bp,font=\LAsize{8.05}{12.85},align=flush left](proof#1) at (#2,#3+65){#5};
+ \draw[laedge](th#1.south)--(proof#1.north);}
+

@@ -1,0 +1,66 @@
+% Original printed p537.
+\bookneedspace{41mm}
+\SecondSurfaceTailGaussCase[（边界无须与原曲面重合）]{closed-singular}
+ {封闭曲面、有奇点在其内部，且除奇点外 div F=0，可换个面积分。}
+ {封闭曲面、有奇点在其内部，且除奇点外 $\mathrm{div}\,\symbfit F=0$，可换个面积分。}
+\begin{booknote}[before upper={}]
+\SecondSurfaceTailSide{.805}{\noindent\hspace*{\BookNoteIndent}\bookrolelabel{注}\nobreak\hspace{.15em}为什么可以换个面积分？$\mathrm{div}\,\symbfit F=0$ 是指所给场无源，
+于是通过任何封闭曲面（且无奇点在其内部）的通量为 $0$。
+\booknavigationlink{sem-c18-gauss-shell}{如图所示}，由于
+$\displaystyle\oiint_{\Sigma+\Sigma_1^-}=0$，于是
+\[
+ \oiint_\Sigma=-\oiint_{\Sigma_1^-}=\oiint_{\Sigma_1}
+ \quad\text{（$\Sigma$ 与 $\Sigma_1$ 同向）}\text{。}
+\]
+}{\SecondSurfaceTailShell}
+\end{booknote}
+
+\begin{booktext}
+有时虽然所给的曲面是一张封闭曲面，法向量指的也是外侧，但“在 $\Sigma$ 所包围的有界闭区域
+$\Omega$ 的内部有奇点，但除奇点外 $P$，$Q$，$R$ 具有连续的一阶偏导数，
+且满足 $\SecondSurfaceTailDivergence\equiv0$”。此时，可以作一封闭曲面 $\Sigma_1\subset\Omega$，
+将上述使偏导数不连续的点都包含在 $\Sigma_1$ 的内部，$\Sigma_1$ 的法向量指向它所包围的有界区域的
+外侧，则有公式
+\[
+ \oiint_\Sigma P\,\mathrm dy\,\mathrm dz+Q\,\mathrm dz\,\mathrm dx+R\,\mathrm dx\,\mathrm dy
+ =\oiint_{\Sigma_1}P\,\mathrm dy\,\mathrm dz+Q\,\mathrm dz\,\mathrm dx+R\,\mathrm dx\,\mathrm dy.
+\]
+如果后一积分比前一积分容易计算，就达到化难为易的目的了。
+\end{booktext}
+
+\begin{bookexample}[example-18-51]
+设 $\Sigma$ 是椭球面 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$，
+法向量指向外侧，则
+$\displaystyle\oiint_\Sigma\frac{x\,\mathrm dy\mathrm dz+y\,\mathrm dz\mathrm dx+z\,\mathrm dx\mathrm dy}{(x^2+y^2+z^2)^{3/2}}=$
+\underline{\hspace{15mm}}。
+\bookrole{解}应填 $4\pi$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 经计算有
+\[
+ \SecondSurfaceTailDivergence\equiv0,\quad\text{当 }(x,y,z)\ne(0,0,0)\text{ 时。}
+\]
+\bookproseparagraph 但是这里不能用高斯公式，因为在 $\Sigma$ 内部的点 $O(0,0,0)$ 处，$P$，$Q$，$R$ 都不连续。
+故在 $\Sigma$ 内部作一球面
+\[
+ \Sigma_1:x^2+y^2+z^2=r^2\ (r>0),
+\]
+\end{bookcjkbody}
+它的法向量指向球面外侧，于是有
+\[
+\begin{aligned}
+ &\oiint_\Sigma\frac{x\,\mathrm dy\,\mathrm dz+y\,\mathrm dz\,\mathrm dx+z\,\mathrm dx\,\mathrm dy}{(x^2+y^2+z^2)^{3/2}}
+ =\oiint_{\Sigma_1}\frac{x\,\mathrm dy\,\mathrm dz+y\,\mathrm dz\,\mathrm dx+z\,\mathrm dx\,\mathrm dy}{(x^2+y^2+z^2)^{3/2}}\\
+ &=\frac{1}{r^3}\oiint_{\Sigma_1}x\,\mathrm dy\,\mathrm dz+y\,\mathrm dz\,\mathrm dx+z\,\mathrm dx\,\mathrm dy
+ \overset{(\ast)}{=}\booknavigationanchor{sem-c18-ex51-gauss-step}
+ \frac{1}{r^3}\iiint_{\Omega_1}3\,\mathrm dv
+ =\frac{1}{r^3}\cdot3\cdot\frac43\pi r^3=4\pi,
+\end{aligned}
+\]
+其中\booknavigationlink{sem-c18-ex51-gauss-step}{\SecondSurfaceTailStar}处来自高斯公式，
+$\Omega_1$ 为 $\Sigma_1$ 所包围的闭球域。
+\end{bookexample}
+
+\SecondSurfaceTailGaussCase[（边界需与原曲面重合）]{open-source-free}
+ {非封闭曲面，且 div F=0，可换个面积分。}
+ {非封闭曲面，且 $\mathrm{div}\,\symbfit F=0$，可换个面积分。}

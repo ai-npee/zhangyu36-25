@@ -1,0 +1,53 @@
+% Physical 359 / print 342. Second and third subheadings, examples 13.59/13.60.
+\MultiExtSub{lagrange-inequality}{证明不等式}
+\MultiExtSub{lagrange-parameter}{有时含参讨论}
+\begin{bookexample}[example-13-59]
+设 $f(x,y)$ 与 $g(x,y)$ 均为可微函数，且 $g'_y(x,y)\ne0$。
+已知 $(x_0,y_0)$ 是 $f(x,y)$ 在约束条件 $g(x,y)=0$ 下的一个极值点，下列选项正确的是\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+ {若 $f'_x(x_0,y_0)=0$，则 $f'_y(x_0,y_0)=0$}
+ {若 $f'_x(x_0,y_0)=0$，则 $f'_y(x_0,y_0)\ne0$}
+ {若 $f'_x(x_0,y_0)\ne0$，则 $f'_y(x_0,y_0)=0$}
+ {若 $f'_x(x_0,y_0)\ne0$，则 $f'_y(x_0,y_0)\ne0$}
+\bookrole{解} 应选(D)。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 构造拉格朗日函数 $F(x,y,\lambda)=f(x,y)+\lambda g(x,y)$，由已知，可得
+\[
+ \left\{\begin{aligned}
+ \left.F'_x\right|_{(x_0,y_0)} &= f'_x(x_0,y_0)+\lambda g'_x(x_0,y_0)=0,\\
+ \left.F'_y\right|_{(x_0,y_0)} &= f'_y(x_0,y_0)+\lambda g'_y(x_0,y_0)=0,\\
+ \left.F'_\lambda\right|_{(x_0,y_0)} &=g(x_0,y_0)=0.
+ \end{aligned}\right.
+\]
+\bookproseparagraph 因为 $g'_y(x_0,y_0)\ne0$，所以 $\lambda=-\dfrac{f'_y(x_0,y_0)}{g'_y(x_0,y_0)}$，从而有
+\[
+ f'_x(x_0,y_0)-\frac{f'_y(x_0,y_0)}{g'_y(x_0,y_0)}\cdot g'_x(x_0,y_0)=0,
+\]
+即
+\[
+ f'_x(x_0,y_0)\cdot g'_y(x_0,y_0)=f'_y(x_0,y_0)\cdot g'_x(x_0,y_0).
+\]
+\bookproseparagraph 当 $f'_x(x_0,y_0)=0$ 时，可推出 $f'_y(x_0,y_0)\cdot g'_x(x_0,y_0)=0$，
+但得不出 $f'_y(x_0,y_0)\ne0$ 或 $f'_y(x_0,y_0)=0$。因而排除(A)和(B)。
+
+\bookproseparagraph 当 $f'_x(x_0,y_0)\ne0$ 时，由于 $g'_y(x_0,y_0)\ne0$，因此
+\MultiExtLastDeterminantCue
+从而 $f'_y(x_0,y_0)\ne0$。故正确选项为(D)。
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookneedspace{26mm}
+\begin{bookexample}[example-13-60]
+已知 $(x-1)^2+y^2=1$ 内切于 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>0,b>0$），求 $a,b$ 的值使后者面积 $S$ 最小。
+\bookrole{解} 已知 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 的面积为 $S=\pi ab$，所求问题转化为求 $ab$ 的最小值。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 二者相切，设切点为 $(x_0,y_0)$，$x_0\geq0$，$y_0\geq0$，则
+\begin{equation*}
+ \left\{\begin{aligned}
+ (x_0-1)^2+y_0^2&=1,\\
+ \frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}&=1,
+ \end{aligned}\right.
+ \tag*{\ensuremath{\vcenter{\hbox{\shortstack{\bookcircled{1}\\[1.02em]\bookcircled{2}}}}}}
+\end{equation*}
+\end{bookcjkbody}
+% p343 continues eliminating y0^2 in the still-open Example 13.60.

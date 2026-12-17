@@ -1,0 +1,82 @@
+% Four source cues/figures of the actual closing portion of Chapter 14.
+% Physical393: printed blue cues, only vector/caption geometry overlays the measured text width.
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\tikzset{
+ double14 closing axis/.style={draw=bookblack,line width=.45bp,-{Stealth[length=1.75mm,width=1.32mm]}},
+ double14 closing line/.style={draw=bookblack,line width=.50bp,line cap=round,line join=round},
+ double14 closing label/.style={font=\fontsize{9bp}{10.1bp}\selectfont,inner sep=.55mm},
+ double14 closing arrow/.style={draw=bookblue,line width=.5bp,-{Stealth[length=1.55mm,width=1.02mm]}},
+ double14 closing cue text/.style={text=bookblue,font=\zhangyuHand\fontsize{9bp}{11bp}\selectfont,inner sep=0pt},
+}
+\newsavebox{\DoubleFourteenPolarChainDiagram}
+\AtBeginDocument{\sbox{\DoubleFourteenPolarChainDiagram}{\tikz[x=1mm,y=1mm,baseline=(fn.base),
+ text=bookblue,every node/.style={double14 closing label,outer sep=0pt}]{
+ \node (fn) at (0,0) {$f$};
+ \node (x) at (6,4.25) {$x$};
+ \node (y) at (6,-4.25) {$y$};
+ \node (r) at (15,4.25) {$r$};
+ \node (t) at (15,-4.25) {$\theta$};
+ \draw[bookblue,line width=.38bp] (fn)--(x)--(r) (fn)--(y)--(t) (x)--(t) (y)--(r);
+}}}
+\newcommand{\DoubleFourteenPolarChainCue}{%
+ \bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+ width=19mm,align=left,gap=2.6mm,side-gap=6mm]{%
+ r\left[\frac{\partial f(x,y)}{\partial x}\cos\theta+\frac{\partial f(x,y)}{\partial y}\sin\theta\right]}
+ {\usebox{\DoubleFourteenPolarChainDiagram}}}
+\newcommand{\DoubleFourteenBoundaryDifferenceCue}{%
+ \mathord{\hbox{\tikz[baseline=(d14c-target.base)]{
+  \node[inner sep=0pt,outer sep=0pt] (d14c-target)
+   {$\displaystyle\left.g(r,\theta)\right|_{r=\delta}^{r=1}$};
+  \begin{scope}[overlay]
+   \draw[bookblue,line width=.47bp,rounded corners=2.2mm]
+    ([xshift=-.9mm,yshift=-.45mm]d14c-target.south west)
+     rectangle ([xshift=.65mm,yshift=.42mm]d14c-target.north east);
+   \node[double14 closing cue text,anchor=west] (d14c-note)
+     at ([xshift=18.5mm,yshift=1.0mm]d14c-target.north east) {$g(1,\theta)-g(\delta,\theta)$};
+   \draw[double14 closing arrow] ([xshift=.67mm,yshift=-1.85mm]d14c-target.north east)
+    to[out=43,in=167] ([xshift=-.6mm]d14c-note.west);
+  \end{scope}
+ }}}}
+\newcommand{\DoubleFourteenZeroBoundaryCue}{%
+ \mathord{\hbox{\tikz[baseline=(d14c-zero.base)]{
+ \node[inner sep=0pt,outer sep=0pt] (d14c-zero) {$\displaystyle f(\cos\theta,\sin\theta)$};
+ \begin{scope}[overlay]
+  \draw[bookblue,line width=.44bp,decorate,decoration={snake,segment length=4.8mm,amplitude=.42mm}]
+   ([yshift=-.54mm]d14c-zero.south west)--([yshift=-.54mm]d14c-zero.south east);
+  \node[double14 closing cue text,anchor=west] (d14c-zeronote)
+   at ([xshift=16mm,yshift=-6.1mm]d14c-zero.south east) {$0$};
+  \draw[double14 closing arrow] ([xshift=-.4mm,yshift=-.50mm]d14c-zero.south east)
+   to[out=-43,in=181] ([xshift=-.58mm]d14c-zeronote.west);
+ \end{scope}
+ }}}}
+% Physical 395: support-line diagram from actual intersections, no added shading.
+\newcommand{\DoubleFourteenWedgeChangeFigure}{%
+ \vcenter{\hbox{\tikz[x=14.1mm,y=14.1mm,every node/.append style={double14 closing label}]{
+ \draw[double14 closing axis] (-.48,0)--(2.91,0) node[right] {$x$};
+ \draw[double14 closing axis] (0,-.46)--(0,2.57) node[above] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \draw[double14 closing line] (0,2)--(2,0) node[pos=.73,above right] {$x+y=2$};
+ \draw[double14 closing line] (0,1)--(1,0);
+ \draw[double14 closing line] (.67,.33)--(.75,-.27) node[below right] {$x+y=1$};
+ \draw[double14 closing line] (0,0)--(1.24,2.48) node[right] {$y=2x$};
+ \draw[double14 closing line] (0,0)--(1.34,1.34) node[right] {$y=x$};
+ \node at (.56,.86) {$D$};
+ }}}}
+% Physical 396: equal mathematical unit scale, exact common (+/-1,+/-1)
+% angular rays for the analytic solid and dashed half-circles.
+\newcommand{\DoubleFourteenShiftedSemidiskFigure}{%
+ \vcenter{\hbox{\tikz[x=13mm,y=13mm,every node/.append style={double14 closing label}]{
+ \draw[double14 closing axis] (-1.62,0)--(1.79,0) node[right] {$u$};
+ \draw[double14 closing axis] (0,-1.72)--(0,1.83) node[above] {$v$};
+ \node[below right] at (0,0) {$O$};
+ \draw[double14 closing line] (1,1) arc[start angle=45,end angle=225,radius={sqrt(2)}];
+ \draw[double14 closing line,dash pattern=on 2.4bp off 1.8bp] (-1,-1)
+    arc[start angle=225,end angle=405,radius={sqrt(2)}];
+ \draw[double14 closing line] (-1.15,-1.15)--(1.43,1.43) node[right] {$v=u$};
+ \node at (-.62,.57) {$D$};
+ }}}}
+
+\newcommand{\DoubleFourteenCloseFigAnchor}[1]{%
+ \mathord{\text{\raisebox{70pt}[0pt][0pt]{\booknavigationanchor{double14-fig-#1}\label{double14-label-fig-#1}}}}}
+\newcommand{\DoubleFourteenCloseFigLink}[2]{%
+ \IfRefUndefinedExpandable{double14-label-fig-#1}{#2}{\booknavigationlink{double14-fig-#1}{#2}}}

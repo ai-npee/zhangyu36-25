@@ -1,0 +1,44 @@
+% 原印466（供源物理483），两个选择题与方向导数的计算定理。
+\bookneedspace{56mm}
+\begin{bookexample}[example-17-2]
+设函数 $f(x,y)=\begin{cases}1,& y=x^2,\ x\ne0,\\0,&\text{其他，}\end{cases}$
+$f(x,y)$ 在点 $(0,0)$ 处沿任意方向的方向导数记为 $\dfrac{\partial f(0,0)}{\partial l}$，则\bookchoiceblank。
+\MultiPrepChoices
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 存在，$f(x,y)$ 在 $(0,0)$ 处连续}
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 存在，$f(x,y)$ 在 $(0,0)$ 处不连续}
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 不存在，$f(x,y)$ 在 $(0,0)$ 处不连续}
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 不存在，$f(x,y)$ 在 $(0,0)$ 处连续}
+\bookrole{解}应选（B）。
+\[
+\lim_{t\to0^+}\frac{f(t\cos\alpha,t\cos\beta)-f(0,0)}t
+=\lim_{t\to0^+}\frac{0-0}{t}=0,
+\]
+存在，但 $\displaystyle\lim_{\substack{x\to0\\y=x^2}}f(x,y)=1$，$\displaystyle\lim_{\substack{x\to0\\y=x}}f(x,y)=0$，故 $f(x,y)$ 在 $(0,0)$ 处不连续，故选（B）。
+\end{bookexample}
+
+\begin{bookexample}[example-17-3]
+设函数 $f(x,y)$ 在 $\mathbf{R}^2$ 上具有连续偏导数，满足 $\dfrac{\partial f(x,y)}{\partial x}=\dfrac{\partial f(x,y)}{\partial y}$，$f(x,0)>0$，则\bookchoiceblank。
+\MultiPrepChoices[22bp]
+ {对任意 $(x,y)\in\mathbf{R}^2$，有 $f(x,y)>0$}
+ {对 $x+y=C>0$，有 $f(x,y)>C$}
+ {对任意 $y\in\mathbf{R}$，有 $f(0,y)=0$}
+ {对 $x+y=C>0$，有 $f(x,y)=C$}
+\bookrole{解}应选（A）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为对任意 $(x,y)\in\mathbf{R}^2$，$\dfrac{\partial f(x,y)}{\partial x}-\dfrac{\partial f(x,y)}{\partial y}=0$，即
+\[
+\MultiPrepGrad f(x,y)\cdot(1,-1)=0,
+\]
+所以函数 $f(x,y)$ 在任一点沿方向 $\MultiPrepV n=(1,-1)$ 的方向导数为零，故 $f(x,y)$ 在该方向上为常数，即在直线 $x+y=C$ 上 $f(x,y)$ 为常数。
+
+\bookproseparagraph 对任意 $(x,y)\in\mathbf{R}^2$，总存在直线 $L:x+y=c_0\ (c_0>0)$，使得 $(x,y)\in L$，所以
+\[
+f(x,y)=f(c_0,0)>0.
+\]
+\bookproseparagraph 故选（A）。
+\end{bookcjkbody}
+\end{bookexample}
+
+\MultiPrepSubsection{dir-compute}{计算}
+\textbf{定理：}若函数 $f(x,y)$ 在点 $(a,b)$ 可微，则其在点 $(a,b)$ 沿任意方向 $\MultiPrepV l=(\cos\alpha,\cos\beta)$ 的方向导数都存在，且 $\displaystyle\MultiPrepDirCompute$。
+

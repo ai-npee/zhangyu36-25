@@ -1,0 +1,7 @@
+% Cross-reference points back to the exact first statement in part four.
+\LArow[6]{\makebox[\linewidth][c]{\begin{tikzpicture}[x=1bp,y=1bp,baseline=(eq.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node (eq) {$\begin{vmatrix}1+1&-1+1&-1+1&-1+1\\-1+1&1+1&-1+1&-1+1\\-1+1&-1+1&1+1&-1+1\\-1+1&-1+1&-1+1&1+1\end{vmatrix}=|\LAA|$};
+\node[anchor=west] (sum) at (eq.east) {$\displaystyle+\LAcofsum4=\begin{vmatrix}2&&&\\&2&&\\&&2&\\&&&2\end{vmatrix}\,.$};
+\node[lanote,anchor=west] (cue) at ([xshift=16bp,yshift=6bp]sum.north west){由“\LAcoffour”};
+\draw[latip] ([xshift=4bp,yshift=6bp]sum.west) to[out=80,in=165] (cue.west);
+\end{tikzpicture}}}

@@ -1,0 +1,48 @@
+% Original printed 239 (scan 256), continuation of Example 10.1.
+\[
+\begin{aligned}
+ s&=2\int_0^\pi\sqrt{r^2(\theta)+[r'(\theta)]^2}\,\mathrm d\theta
+   =2\int_0^\pi\sqrt{a^2(1-\cos\theta)^2+a^2\sin^2\theta}\,\mathrm d\theta\\
+  &=2\int_0^\pi\sqrt{a^2(1-2\cos\theta+\cos^2\theta)+a^2\sin^2\theta}\,\mathrm d\theta\\
+  &=2\sqrt2\,a\int_0^\pi\sqrt{1-\cos\theta}\,\mathrm d\theta
+   =2\sqrt2\,a\int_0^\pi\sqrt{2\sin^2\frac{\theta}{2}}\,\mathrm d\theta\\
+  &=4a\int_0^\pi\sin\frac{\theta}{2}\,\mathrm d\theta=8a.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph\bookcircled{2}所围图形的面积为
+\[
+\begin{aligned}
+ S&=2\int_0^\pi\frac12r^2(\theta)\,\mathrm d\theta
+   =2\int_0^\pi\frac12a^2(1-\cos\theta)^2\,\mathrm d\theta
+   =a^2\int_0^\pi4\sin^4\frac{\theta}{2}\,\mathrm d\theta\\
+ &=8a^2\int_0^{\frac\pi2}\sin^4t\,\mathrm dt
+   =8a^2\cdot\frac34\cdot\frac12\cdot\frac\pi2=\frac32\pi a^2.
+\end{aligned}
+\]
+\bookproseparagraph\bookcircled{3}曲线绕 $Ox$ 轴旋转得到的旋转体的体积为
+\[
+\begin{aligned}
+ V&=\frac{2\pi}3\int_0^\pi r^3(\theta)\sin\theta\,\mathrm d\theta
+   =-\frac{2\pi}3\int_0^\pi a^3(1-\cos\theta)^3\,\mathrm d(\cos\theta)\\
+  &=-\frac{2\pi}3a^3\int_1^{-1}(1-t)^3\,\mathrm dt
+   =\frac{2\pi}3a^3\int_0^2u^3\,\mathrm du=\frac83\pi a^3.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+\booknavigationlink{sem-c10-ex-10-1-panel-b}{图(b)}\CJKecglue{}心形线的弧长为 $8a$，所围图形的面积为 $\dfrac32\pi a^2$，曲线绕 $Ox$ 轴旋转得到的旋转体的体积为 $\dfrac83\pi a^3$；
+
+\booknavigationlink{sem-c10-ex-10-1-panel-c}{图(c)}\CJKecglue{}心形线的弧长为 $8a$，所围图形的面积为 $\dfrac32\pi a^2$，曲线绕 $Ox$ 轴旋转得到的旋转体的体积为
+$\dfrac{2\pi a^3}{3}\left(6+\dfrac{15\pi}8\right)$；
+
+\booknavigationlink{sem-c10-ex-10-1-panel-d}{图(d)}\CJKecglue{}心形线的弧长为 $8a$，所围图形的面积为 $\dfrac32\pi a^2$，曲线绕 $Ox$ 轴旋转得到的旋转体的体积为
+$\dfrac{2\pi a^3}{3}\left(6+\dfrac{15\pi}8\right)$。
+\begin{bookfiguregrid}[3]
+ \bookfigureitem{}{\IntGeomCard[8.1mm]{2}\makebox[0pt][r]{\raisebox{34bp}[0pt][0pt]{\booknavigationanchor{sem-c10-ex-10-1-panel-b}}}}{$r=a(1+\cos\theta)$（$a>0$）\par(b)}
+ \bookfigureitem{}{\IntGeomCard[8.1mm]{3}\makebox[0pt][r]{\raisebox{34bp}[0pt][0pt]{\booknavigationanchor{sem-c10-ex-10-1-panel-c}}}}{$r=a(1-\sin\theta)$（$a>0$）\par(c)}
+ \bookfigureitem{}{\IntGeomCard[8.1mm]{4}\makebox[0pt][r]{\raisebox{34bp}[0pt][0pt]{\booknavigationanchor{sem-c10-ex-10-1-panel-d}}}}{$r=a(1+\sin\theta)$（$a>0$）\par(d)}
+\end{bookfiguregrid}
+\end{booknote}

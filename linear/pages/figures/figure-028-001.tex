@@ -1,0 +1,73 @@
+% 028-001. Join the formulas and their conditions through real anchors.
+\begin{lamap}{182}{1854}{192}
+\node[laleaf,minimum height=7.35mm] (dec) at (818,219){\LAmatDesc{decomp}{$\LAmatdecomp$}};
+\LAmatHint{dec}
+\draw[laedge](dec.south)--(818,270) (396,270)--(1122,270);
+\foreach \xx in {396,818,1122}{\draw[laedge](\xx,270)--(\xx,290);}
+\LAcycle
+\LAbox{205}{290}{591}{397}{}
+\LAbox{604}{290}{988}{397}{}
+\LAbox{1001}{290}{1241}{403}{}
+\LAmatrows{214}{341}{15.4}{\LAcircle{mat_binom}若$\LAA=\LAB+\LAC$，$\LAB\LAC=\LAC\LAB$，则$\LAA^n=\LAB^n+$\\[1bp]
+$\displaystyle n\LAB^{n-1}\LAC+\frac{n(n-1)}2\,\LAB^{n-2}\LAC^2+\cdots+\LAC^n$}
+\LAmatrows{614}{341}{15.4}{\LAcircle{mat_binom_unit}在“\LAcircref{mat_binom}”的条件下，若$\LAB=\LAE$，则\\[1bp]
+$\displaystyle \LAA^n=\LAE+n\LAC+\frac{n(n-1)}2\,\LAC^2+\cdots+\LAC^n$}
+\LAmatrows{1011}{346}{12.9}{\LAcircle{mat_binom_zero}在“\LAcircref{mat_binom}”的条件下，\\若$\LAB\LAC=\LAC\LAB=\LAO$，则\\$\LAA^n=\LAB^n+\LAC^n$}
+\node[laleaf,minimum height=6.6mm] (elem) at (489,445){\LAmatDesc{elp}{用初等矩阵知识求$\LAP_1^m\LAA\LAP_2^n$}};
+\node[laleaf,minimum height=6.6mm] (sim) at (986,445){\LAmatDesc{similar}{用相似理论求$\LAA^n$}};
+\LAmatHint{elem}\LAmatHint{sim}
+\draw[laedge](elem.south)--(489,510) (sim.south)--(986,490) (883,510)--(883,490)--(1103,490)--(1103,510);
+\LAbox{218}{510}{772}{642}{}
+\LAbox{805}{510}{969}{652}{}
+\LAbox{1003}{510}{1172}{652}{}
+\LAmatrows{229}{574}{15}{若$\LAP_1$，$\LAP_2$均为初等矩阵，$m$，$n$为正整数，则$\LAP_1^m\LAA\LAP_2^n$\\表示先对$\LAA$作了与$\LAP_1$相同的初等行变换，且重复$m$次；\\再对$\LAP_1^m\LAA$作与$\LAP_2$相同的初等列变换，且重复$n$次}
+\LAcycle
+\LAmatrows{815}{581}{12.8}{\LAcircle{mat_similar_B}若$\LAA\sim\LAB$，\\即$\LAP^{-1}\LAA\LAP=\LAB$，\\则$\LAA=\LAP\LAB\LAP^{-1}$，\\$\LAA^n=\LAP\LAB^n\LAP^{-1}$}
+\LAmatrows{1013}{581}{12.8}{\LAcircle{mat_similar_diag}若$\LAA\sim\LALambda$，\\即$\LAP^{-1}\LAA\LAP=\LALambda$，\\则$\LAA=\LAP\LALambda\LAP^{-1}$，\\$\LAA^n=\LAP\LALambda^n\LAP^{-1}$}
+\setcounter{laMapMain}{3}\setcounter{laMapSub}{0}
+\node[laroot,minimum height=6.4mm] (ainv) at (744,697) {\LAmatHead{inverse}{A*，A⁻¹ 与初等矩阵的计算}{$\LAA^*$，$\LAA^{-1}$与初等矩阵的计算}{}};
+\node[laleaf,minimum height=6.4mm] (a) at (596,794){\LAmatIntro{adj}{$\LAA^*$}};
+\node[laleaf,minimum height=6.4mm] (b) at (741,794){\LAmatIntro{inv}{$\LAA^{-1}$}};
+\node[laleaf,minimum height=6.4mm] (c) at (926,794){\LAmatIntro{elementary}{初等矩阵}};
+\LAMatFan{ainv}{747}{a,b,c}
+\setcounter{laMapSub}{1}\setcounter{matMapPoint}{0}
+\node[laleaf,minimum height=6.4mm] (ad) at (730,868){\LAmatSection{adj}{A*}{$\LAA^*$}};
+\node[laleaf,minimum height=6.4mm] (a) at (380,961){\LAmatPoint{adj_def}{定义}{定义}};
+\node[laleaf,minimum height=6.4mm] (b) at (540,961){\LAmatPoint{adj_formula}{公式}{公式}};
+\node[laleaf,minimum height=6.4mm] (c) at (730,961){\LAmatPoint{adj_perturb}{扰动法}{扰动法}};
+\node[laleaf,minimum height=6.4mm] (d) at (892,961){\LAmatPoint{adj_rank}{秩}{秩}\LAmatAlphaMark{two}{当 n = 2 时}\LAmatAlphaMark{yes}{当 n > 2，A 可逆时}\LAmatAlphaMark{no}{当 n > 2，A 不可逆时}};
+\node[laleaf,minimum height=6.4mm] (e) at (1100,961){\LAmatPoint{adj_reverse}{已知 A*，反求 A}{已知$\LAA^*$，反求$\LAA$}};
+\LAMatFan{ad}{915}{a,b,c,d,e}
+\node[lanote] (ex) at (1152,1019){\LAfutureEx{ex_mat_adj_reverse}{8}};
+\draw[latip] ([xshift=-10bp]e.south) to[bend right=14] ([xshift=-2bp]ex.west);
+\node[laleaf,minimum height=6.4mm] (defn) at (730,1040){\LAmatDesc{adj_def}{定义}};
+\LAmatHint{defn}
+\node[laleaf,minimum height=20mm,minimum width=34mm,font=\LAsize{8.1}{11.6}] (formula) at (730,1169){$\LAA^*=\LAcol{A_{11}&A_{21}&\cdots&A_{n1}\\A_{12}&A_{22}&\cdots&A_{n2}\\\vdots&\vdots&&\vdots\\A_{1n}&A_{2n}&\cdots&A_{nn}}$};
+\draw[laedge](defn.south)--(formula.north);
+\node[laleaf,minimum height=6.4mm] (form) at (730,1291){\LAmatDesc{adj_formula}{公式}};
+\LAmatHint{form}\draw[laedge](form.south)--(730,1344);
+\LAbox{263}{1344}{1216}{1851}{}
+\begin{scope}[font=\LAsize{8.1}{11.3}]
+\renewcommand\arraystretch{.94}\LAcycle
+\node[anchor=west] at (278,1371){设$\LAA$，$\LAB$为$n$（$n\geqslant2$）阶矩阵，其中\LAcircref{mat_adj_by_det}，\LAcircref{mat_adj_by_inv}，\LAcircref{mat_adj_inv}要求$\LAA$可逆，则};
+\LAmatDot{278}{1412}{adj_ident}{$\LAA\LAA^*=\LAA^*\LAA=|\LAA|\LAE$．}
+\LAmatDot{765}{1412}{adj_det}{$|\LAA^*|=|\LAA|^{n-1}$．}
+\LAmatDot{278}{1446}{adj_trans}{$(\LAA\LAT)^*=(\LAA^*)\LAT$．}
+\LAmatDot{765}{1446}{adj_k}{$(k\LAA)^*=k^{n-1}\LAA^*$，$(-\LAA)^*=(-1)^{n-1}\LAA^*$．}
+\LAmatDot{278}{1484}{adj_by_det}{$\LAA^{-1}=\dfrac1{|\LAA|}\LAA^*$．}
+\LAmatDot{765}{1484}{adj_by_inv}{$\LAA^*=|\LAA|\LAA^{-1}$．}
+\LAmatDot{278}{1544}{adj_inv}{$(\LAA^*)^{-1}=\dfrac1{|\LAA|}\LAA=(\LAA^{-1})^*$．}
+\LAmatDot{765}{1544}{adj_twice}{$(\LAA^*)^*=|\LAA|^{n-2}\LAA$．}
+\LAmatDot{278}{1595}{adj_twicedet}{$|(\LAA^*)^*|=|\LAA|^{(n-1)^2}$．}
+\LAmatDot{765}{1595}{adj_product}{$(\LAA\LAB)^*=\LAB^*\LAA^*$．}
+\LAmatDot{278}{1650}{adj_rankone}{若$r(\LAA)=n-1$，则$(\LAA^*)^n=[\operatorname{tr}(\LAA^*)]^{n-1}\LAA^*$．}
+\LAmatDot{765}{1650}{adj_block}{$\LAm\LAA\LAO\LAO\LAB^*=\LAm{|\LAB|\LAA^*}\LAO\LAO{|\LAA|\LAB^*}$．}
+\LAmatDot{278}{1721}{adj_antiblock}{$\LAm\LAO\LAA\LAB\LAO^*=(-1)^{n^2}\LAm\LAO{|\LAA|\LAB^*}{|\LAB|\LAA^*}\LAO$．}
+\LAmatDot{765}{1721}{adj_upperblock}{$\LAm\LAA\LAC\LAO\LAB^*=\LAm{|\LAB|\LAA^*}{-\LAA^*\LAC\LAB^*}\LAO{|\LAA|\LAB^*}$．}
+\LAmatDot{278}{1779}{adj_commute}{若$\LAA\LAB=\LAB\LAA$，则$\LAA^*\LAB=\LAB\LAA^*$．}
+\LAmatDot{765}{1779}{adj_equiv}{若$\LAA$与$\LAB$等价，则$\LAA^*$与$\LAB^*$等价．}
+\LAmatDot{278}{1821}{adj_similar}{若$\LAA$与$\LAB$相似，则$\LAA^*$与$\LAB^*$相似．}
+\LAmatDot{765}{1821}{adj_congruent}{若$\LAA$与$\LAB$合同，则$\LAA^*$与$\LAB^*$合同}
+\end{scope}
+\setcounter{laMapSub}{3}
+\end{lamap}

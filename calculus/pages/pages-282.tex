@@ -1,0 +1,67 @@
+% Print 282 / physical 299. Example 11.28 and its actual printed blue side cue.
+\begin{bookexample}[example-11-27]
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 内具有二阶连续导数。
+证明：$f''(x)\geq0$ 的充分必要条件是对不同的实数 $a,b$，
+$f\left(\dfrac{a+b}2\right)\leq\dfrac1{b-a}\displaystyle\int_a^b f(x)\,\mathrm dx$。
+\bookrole{证}必要性：对不同的实数 $a,b$，根据泰勒公式，得
+\[
+ f(x)=f\left(\dfrac{a+b}2\right)
+ +f'\left(\dfrac{a+b}2\right)\left(x-\dfrac{a+b}2\right)
+ +\frac12f''(\xi)\left(x-\dfrac{a+b}2\right)^2,
+\]
+其中 $\xi$ 介于 $x$ 与 $\dfrac{a+b}2$ 之间。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为 $f''(x)\geq0$，所以
+$f(x)\geq f\left(\dfrac{a+b}2\right)+f'\left(\dfrac{a+b}2\right)\left(x-\dfrac{a+b}2\right)$。
+\bookproseparagraph 当 $a<b$ 时，
+\[
+ \int_a^b f(x)\,\mathrm dx
+ \geq f\left(\frac{a+b}2\right)(b-a)
+  +\int_a^b f'\left(\frac{a+b}2\right)\left(x-\frac{a+b}2\right)\,\mathrm dx,
+\]
+又因为 $\displaystyle\int_a^b f'\left(\dfrac{a+b}2\right)\left(x-\dfrac{a+b}2\right)\,\mathrm dx=0$，
+所以 $f\left(\dfrac{a+b}2\right)\leq\dfrac1{b-a}\displaystyle\int_a^b f(x)\,\mathrm dx$。
+\bookproseparagraph 当 $a>b$ 时，同理可证 $f\left(\dfrac{a+b}2\right)\leq\dfrac1{b-a}\displaystyle\int_a^b f(x)\,\mathrm dx$。
+\bookproseparagraph 综上，必要性得证。
+\bookproseparagraph 充分性：假设 $f''(x)\geq0$ 不成立，则存在 $x_0$，使得 $f''(x_0)<0$。
+\bookproseparagraph 因为 $f''(x)$ 在 $x_0$ 处连续，所以存在 $\delta>0$，使得当 $x\in[x_0-\delta,x_0+\delta]$，$f''(x)<0$。
+\bookproseparagraph 从而，当 $0<|x-x_0|\leq\delta$ 时，
+\[
+ f(x)=f(x_0)+f'(x_0)(x-x_0)+\frac12f''(\xi)(x-x_0)^2
+ <f(x_0)+f'(x_0)(x-x_0),
+\]
+因此 $\dfrac1{2\delta}\displaystyle\int_{x_0-\delta}^{x_0+\delta}f(x)\,\mathrm dx<f(x_0)$。
+这与条件“对不同的实数 $a,b$，$f\left(\dfrac{a+b}2\right)\leq\dfrac1{b-a}\displaystyle\int_a^b f(x)\,\mathrm dx$”矛盾。
+\bookproseparagraph 综上，$f''(x)\geq0$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookneedspace{46mm}
+\begin{bookexample}[example-11-28]
+设函数 $f(x)$ 在 $[a,b]$ 上连续且严格单调递增，且 $f''(x)>0$。
+\tikz[remember picture,baseline=(intphys-convex-task.base)]\node[inner sep=0,outer sep=0] (intphys-convex-task) {求证：};
+\par\noindent
+\begin{tikzpicture}[x=1mm,y=-1mm,remember picture]
+ \path (0,0) (158,0);
+ \node[inteq printed equation] at (44,0)
+ {\IntEqCueMath{(b-a)f(a)<\int_a^b f(x)\,\mathrm dx<(b-a)\frac{f(a)+f(b)}2.}};
+ \node[inteq printed note,anchor=north west,align=left] (intphys-convex-note) at (123,-5)
+ {\bookcircled{1}$f'(x)>0$，$f'(x)$ 非常数\\
+  \bookcircled{2}$f(x)$ 单调递增，$f(x)$\\
+  非常数\\
+  \bookcircled{3}余项放缩\\
+  \bookcircled{4}凹凸性不等式};
+ \draw[bookblue,line width=.39bp,decorate,decoration={brace,mirror,amplitude=1mm}]
+   ([xshift=-1.1mm]intphys-convex-note.north west)--([xshift=-1.1mm]intphys-convex-note.south west);
+ \draw[inteq printed arrow,overlay] (intphys-convex-task.east)
+   to[out=0,in=146] ([xshift=11mm,yshift=1mm]intphys-convex-note.north west);
+\end{tikzpicture}\par
+\bookrole{证}因为 $f(x)-f(a)$ 在 $[a,b]$ 上连续且严格单调递增，所以
+\[
+ \int_a^b[f(x)-f(a)]\,\mathrm dx>0,
+\]
+即
+\[
+ (b-a)f(a)<\int_a^b f(x)\,\mathrm dx.
+\]
+% Example 11.28 continues at the start of print 283.

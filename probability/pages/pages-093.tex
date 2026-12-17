@@ -1,0 +1,61 @@
+% source-page: pages-093
+\pbturn
+\begin{probmap}{72}{114}{526}
+\pbRail{122}{120}{631}
+\draw[pbwire](685,195)--(685,235) (338,277)--(338,235)--(1035,235)--(1035,277)
+ (678,235)--(678,277) (336,334)--(336,374) (683,334)--(683,372) (1038,334)--(1038,372);
+\pbMenu{678}{155}{393}{pbGclt}{用中心极限定理求概率}{\pbTip{1010}{874}{145}}
+\setcounter{pbminor}{0}
+\pbLeaf{318}{306}{310}{58}{pbGLevy}{列维 - 林德伯格定理}
+\pbLeaf{682}{306}{325}{58}{pbGMoivre}{棣莫弗 - 拉普拉斯定理}
+\pbLeaf{1042}{305}{234}{58}{pbGcltResult}{考结论}
+\pbGbranch{327}{496}{337}{246}{pbGLevy}{$\begin{pbAligned}
+ &\quad\pbGlev\\[6bp]
+ &=\pbGnorm{-\frac12t^2}
+\end{pbAligned}$}
+\pbGbranch{684}{480}{334}{216}{pbGMoivre}{$\begin{pbAligned}
+ &\quad\pbGmoi\\[6bp]
+ &=\pbGnorm{-\frac{t^2}2}
+\end{pbAligned}$}
+\pbGbranch{1037}{479}{337}{216}{pbGcltResult}{$\begin{pbAligned}
+ &\quad\pbGlev\\[5bp]
+ &=\Phi(x)
+\end{pbAligned}$}
+\end{probmap}
+\pbgap{12}
+\pbsec{pbGconv}{判别或证明依概率收敛}
+\begin{booktext}
+\pbBDense
+设随机变量$X$与随机变量序列$\{X_n\}(n=1,2,3,\cdots)$，如果对任意的$\varepsilon>0$，有
+\pbeq{\pbGconvA\ \text{或}\ \pbGconvB\ ,}
+\noindent 则称随机变量序列$\{X_n\}$\pbterm{依概率收敛于随机变量$X$}，记为$\pbGnlim X_n=X(P)$或$X_n\pbGp X(n\to\infty)$．
+\end{booktext}
+\begin{booknote}[top=4bp,bottom=4bp]
+\pbFNoteTight
+\setcounter{pbBtype}{0}\pbBInline 以上定义中将随机变量$X$写成数$a$也成立．
+\pbBType 设$X_n\pbGp X$，$Y_n\pbGp Y$，$g(x,y)$是二元连续函数，则$g(X_n,Y_n)\pbGp g(X,Y)$．\par
+\noindent 一般地，对$m$元连续函数$g(x_1,x_2,\cdots,x_m)$，上述结论亦成立．
+\pbBType\pbterm{（仅数学一）}在讨论未知参数估计量是否具有一致性（相合性）时，常常要用到依概率收敛这一性质和\bookcrossref{pbGllnSec}{大数定律}．
+\end{booknote}
+\pbESection
+\begin{bookexample}[probexGAA]
+\pbECompact
+设$\{X_n\}$是一随机变量序列，$X_n(n=1,2,\cdots)$的概率密度为
+\pbeq{f_n(x)=\frac n{\pi(1+n^2x^2)}\ ,\quad-\infty<x<+\infty\ ,}
+\noindent 证明：$X_n\pbGp0(n\to\infty)$．
+\begin{bookproof}
+\pbESol{probexGAA}对任意给定的$\varepsilon>0$，由于
+\pbeq{P\{|X_n-0|<\varepsilon\}=\int_{-\varepsilon}^\varepsilon\frac n{\pi(1+n^2x^2)}\mathrm dx=\frac2\pi\arctan(n\varepsilon)\ ,}
+\noindent 故$\pbGnlim P\{|X_n|<\varepsilon\}=\pbGnlim\dfrac2\pi\arctan(n\varepsilon)=1$，所以$X_n\pbGp0(n\to\infty)$．
+\end{bookproof}
+\end{bookexample}
+\pbgap{6}
+\pbsec{pbGllnSec}{用大数定律计算收敛值}
+\pbgap{22}
+\pbBTopic{pbGChebLaw}{切比雪夫大数定律}
+\pbgap{6}
+\begin{booktext}
+\pbECompact
+\setcounter{pbDCue}{0}
+\indent\pbGnote{36}{9.7}{\pbGArrow{6.5}{2.8}\pbGCue{7.4,.1}{切比雪夫大数定律要求：\\\pbDCue 相互独立（可放宽到两两不相关）；\\\pbDCue 方差存在且一致有上界．}}%
+假设$\{X_n\}(n=1,2,\cdots)$是相互独立的随机变量序列，如果方差$DX_i(i\geqslant1)$存在且一致有上界，即存在%

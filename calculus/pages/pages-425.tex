@@ -1,0 +1,65 @@
+% Original physical 442 / printed 425. No environment stays open into 426.
+\SeriesSixteenTopic{successive}{f(aₙ,aₙ₊₁)}{$f(a_n,a_{n+1})$}
+\SeriesSixteenCase{对于所给条件 $f(a_n,a_{n+1})$ 为等式或不等式关系，首先要通过恒等变形捋清关系，
+尤以找出 $f(a_n)$ 与 $f(a_{n+1})$ 的递推等式或不等式为方向。}
+
+\begin{bookexample}[example-16-31]
+设 $\{a_n\}$ 为正项数列，且 $\dfrac{a_{n+1}}{a_n}+\dfrac1n>1$。则以下 $4$ 个命题：
+\[
+ \bookcircled{1}\sum_{n=1}^\infty a_n\text{ 收敛；}\quad
+ \bookcircled{2}\sum_{n=1}^\infty a_n\text{ 发散；}\quad
+ \bookcircled{3}\lim_{n\to\infty}a_n=0\text{；}\quad
+ \bookcircled{4}\lim_{n\to\infty}a_n^2=+\infty.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 正确命题的个数为\bookchoiceblank。
+\end{bookcjkbody}
+\bookchoices[mode=four,label=paren]{1}{2}{3}{4}
+\bookneedspace{31mm}
+\bookrole{解}应选（A）。
+\[
+ \frac{a_{n+1}}{a_n}+\frac1n>1
+ \Rightarrow\SeriesSixteenSeparateSequenceCue{(n-1)a_n<na_{n+1}},
+\]
+\par\addvspace{1.65em}
+故 $f(n)=na_{n+1}$ 单调递增，于是 $na_{n+1}\ge1\cdot a_2$，即 $a_{n+1}\ge\dfrac{a_2}n>0$，
+因此 $\displaystyle\sum_{n=1}^\infty a_n$ 发散，所以\bookcircled{1}错误，\bookcircled{2}正确。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 举例说明\bookcircled{3}和\bookcircled{4}：若 $a_n\equiv2$，符合题设，
+则\bookcircled{3}、\bookcircled{4}都不正确。故选（A）。
+\end{bookcjkbody}
+\end{bookexample}
+
+\SeriesSixteenCase{对于通项为 $f(a_n,a_{n+1})$，$f$ 较复杂，一时看不清关系时，
+根据条件，考虑写其 $S_n$ 或放缩成 $f(a_{n+1})-f(a_n)$，写 $S_n$。}
+\begin{bookexample}[example-16-32]
+设 $\{a_n\}$ 为正项数列，单调递增且有上界，判别级数
+$\displaystyle\sum_{n=1}^\infty\left(\sqrt{a_{n+1}}-\dfrac{a_n}{\sqrt{a_{n+1}}}\right)$ 的敛散性。
+\bookrole{解}
+\[
+ \sqrt{a_{n+1}}-\frac{a_n}{\sqrt{a_{n+1}}}
+ =\frac{a_{n+1}-a_n}{\sqrt{a_{n+1}}}
+ =\frac{(\sqrt{a_{n+1}}+\sqrt{a_n})(\sqrt{a_{n+1}}-\sqrt{a_n})}{\sqrt{a_{n+1}}},
+\]
+又由题设可知，
+\[
+ 0<a_n\le a_{n+1}\Rightarrow\frac{a_n}{a_{n+1}}\le1,
+\]
+故
+\[
+ \sqrt{a_{n+1}}-\frac{a_n}{\sqrt{a_{n+1}}}
+ =\left(1+\sqrt{\frac{a_n}{a_{n+1}}}\right)(\sqrt{a_{n+1}}-\sqrt{a_n})
+ \le2(\sqrt{a_{n+1}}-\sqrt{a_n}),
+\]
+记 $S_n$ 为级数 $\displaystyle\sum_{n=1}^\infty
+ \left(\sqrt{a_{n+1}}-\dfrac{a_n}{\sqrt{a_{n+1}}}\right)$ 的前 $n$ 项和，
+于是 $S_n\le2\displaystyle\sum_{k=1}^n(\sqrt{a_{k+1}}-\sqrt{a_k})
+ =2(\sqrt{a_{n+1}}-\sqrt{a_1})$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又由 $\{a_n\}$ 单调递增且有上界，因此 $S_n$ 单调递增且有上界，
+故 $\displaystyle\lim_{n\to+\infty}S_n$ 存在，所以
+\[
+ \sum_{n=1}^\infty\left(\sqrt{a_{n+1}}-\frac{a_n}{\sqrt{a_{n+1}}}\right)\text{ 收敛。}
+\]
+\end{bookcjkbody}
+\end{bookexample}

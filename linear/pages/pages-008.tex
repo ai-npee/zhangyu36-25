@@ -1,0 +1,25 @@
+% pages-008
+\LArow[8]{当$c=-b$时，原行列式$=\dfrac12[(a+b)^n+(a-b)^n]$．}
+\end{booknote}
+\begin{bookexample}[ex_hollow]
+计算$\LAhollow$．
+\begin{booksolution}
+$\LAhollow=[0+(n-1)\cdot 1](0-1)^{n-1}=(-1)^{n-1}(n-1)$．
+\end{booksolution}
+\begin{booknote}
+此矩阵可写为$\LAA=\LAones[1,\,1,\,\cdots,\,1]-\LAE$．
+\end{booknote}
+\end{bookexample}
+\LAtopic[|A+αβᵀ| 型行列式]{toprank}{$\LArank$型行列式}
+\begin{booktext}
+\LArow[10]{\hspace*{2em}设$\LAA$可逆，$\LAal$，$\LAbe$是$n$维列向量，$\LAal=\LAcol{x_1\\\vdots\\x_n}$，$\LAbe=\LAcol{y_1\\\vdots\\y_n}$，则$\LArank=\LArankR$．}
+\end{booktext}
+\begin{booknote}
+\LAcycle\textbf{证}\hfill
+$\LAm\LAE{-\LAal}\LAZ{1}\LAm\LAA\LAal{-\LAbe\LAT}{1}=\LAm{\LAA+\LAal\LAbe\LAT}\LAZ{-\LAbe\LAT}{1}$，\hfill\LAcircle{eq_rankoneA}
+\LArow[11]{\hfill$\LAm\LAE\LAZ{\LAbe\LAT\LAA^{-1}}{1}\LAm\LAA\LAal{-\LAbe\LAT}{1}=\LAm\LAA\LAal\LAZ{1+\LAbe\LAT\LAA^{-1}\LAal}$，\hfill\LAcircle{eq_rankoneB}}
+\LArow[9]{\LAcircref{eq_rankoneA}\LAcircref{eq_rankoneB}均取行列式，有}
+\LAeq[10]{\LArank=\LArankR.}
+\LArow[11]{特别地，有$\left|\LAA+\LAal\LAal\LAT\right|=|\LAA|(1+\LAal\LAT\LAA^{-1}\LAal)$．}
+\LArow[11]{且由$\LArank=\LAd\LAA\LAal{-\LAbe\LAT}{1}$，即可推广至“\LAfutureTopic{topborder}{7}.”的计算公式了．}
+\end{booknote}

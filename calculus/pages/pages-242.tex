@@ -1,0 +1,61 @@
+% Original printed 242 (scan 259). Completes Example 10.3, Example 10.5 continues.
+\[
+ \mathrm dS=\frac12(a\theta)^2\,\mathrm d\theta,
+\]
+于是所求面积为
+\[
+ S=\int_0^{2\pi}\frac{a^2}2\theta^2\,\mathrm d\theta
+ =\left.\frac{a^2}2\frac{\theta^3}3\right|_0^{2\pi}
+ =\frac43a^2\pi^3.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-4]
+求对数螺线 $r=\mathrm e^{a\theta}$（$a>0,\,0\leq\theta\leq2\pi$）的弧长
+（\textbf{仅数学一、数学二}）、与极轴所围图形的面积。
+\begin{center}
+ \IntGeomSpiral{2}
+\end{center}
+\bookrole{解}\bookcircled{1}所求曲线的弧长为
+\[
+ s=\int_0^{2\pi}\sqrt{r^2(\theta)+[r'(\theta)]^2}\,\mathrm d\theta
+  =\int_0^{2\pi}\sqrt{1+a^2}\,\mathrm e^{a\theta}\,\mathrm d\theta
+  =\frac{\sqrt{1+a^2}}a(\mathrm e^{2a\pi}-1).
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph\bookcircled{2}所围图形的面积为
+\[
+ S=\int_0^{2\pi}\frac12(\mathrm e^{a\theta})^2\,\mathrm d\theta
+   =\frac1{4a}\int_0^{2\pi}\mathrm e^{2a\theta}\,\mathrm d(2a\theta)
+   =\left.\frac1{4a}\mathrm e^{2a\theta}\right|_0^{2\pi}
+   =\frac1{4a}(\mathrm e^{4a\pi}-1).
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-5]
+求双曲螺线 $r\theta=a$（$a>0,\,1\leq\theta\leq\sqrt3$）的弧长（\textbf{仅数学一、数学二}）及与 $\theta=1,\ \theta=\sqrt3$ 所围图形的面积。
+\begin{center}
+ \IntGeomSpiral{3}
+\end{center}
+\bookrole{解}\bookcircled{1}所求曲线的弧长为
+\[
+\begin{aligned}
+s&=\int_1^{\sqrt3}\sqrt{[r(\theta)]^2+[r'(\theta)]^2}\,\mathrm d\theta
+ =\int_1^{\sqrt3}\sqrt{\left(\frac a\theta\right)^2+
+          \left(-\frac a{\theta^2}\right)^2}\,\mathrm d\theta
+ =a\int_1^{\sqrt3}\frac{\sqrt{\theta^2+1}}{\theta^2}\,\mathrm d\theta\\
+ &\booklongequal{\theta=\tan t}a\int_{\frac\pi4}^{\frac\pi3}\frac{\sec^3t}{\tan^2t}\,\mathrm dt
+ =a\int_{\frac\pi4}^{\frac\pi3}\frac{\cos t}{\cos^2t\,\sin^2t}\,\mathrm dt
+ =a\int_{\frac\pi4}^{\frac\pi3}\frac{\mathrm d(\sin t)}{(1-\sin^2t)\sin^2t}\\
+ &\booklongequal{u=\sin t}a\int_{\frac{\sqrt2}2}^{\frac{\sqrt3}2}\frac{\mathrm du}{(1-u^2)u^2}
+ =a\left(\int_{\frac{\sqrt2}2}^{\frac{\sqrt3}2}\frac1{u^2}\,\mathrm du
+       -\int_{\frac{\sqrt2}2}^{\frac{\sqrt3}2}\frac1{u^2-1}\,\mathrm du\right)\\
+ &=a\left(\left.-\frac1u\right|_{\frac{\sqrt2}2}^{\frac{\sqrt3}2}
+   -\left.\frac12\ln\left|\frac{u-1}{u+1}\right|\right|_{\frac{\sqrt2}2}^{\frac{\sqrt3}2}\right)\\
+ &=\left[\sqrt2-\frac{2\sqrt3}3-\ln(2-\sqrt3)(2+\sqrt2)+\frac12\ln2\right]a.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph\bookcircled{2}所围图形的面积为

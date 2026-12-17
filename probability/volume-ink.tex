@@ -1,0 +1,29 @@
+% Opt-in proven handwriting vectors from the sibling handwriting verification batch.
+\usepackage{bookink}
+\input{bookink-adapters.tex}
+\input{ink-location.tex}
+\newcommand\ProbInkOddId{prob-\ifnum\value{pblecture}<10 0\fi\arabic{pblecture}-right}
+\makeatletter
+\newcommand\ProbInkOddHead{%
+ \ifdefstring{\pbheadright}{probHeadAppendix}%
+  {\BookInkSlot{prob-app-right}{\includegraphics{assets/probHeadAppendix.pdf}}}%
+  {\BookInkSlot{\ProbInkOddId}{\includegraphics{assets/\pbheadright.pdf}}}}
+\patchcmd{\ps@pbbase}{\includegraphics{assets/\pbheadright.pdf}}{\ProbInkOddHead}{}{\PackageError{probability}{Probability odd running head hook changed}{}}
+\patchcmd{\ps@pbbase}{\includegraphics{assets/probHeadL.pdf}}{\BookInkSlot{prob-left}{\includegraphics{assets/probHeadL.pdf}}}{}{\PackageError{probability}{Probability even running head hook changed}{}}
+\patchcmd{\pbLateIHeader}{\includegraphics[width=32mm]{assets/probTitleAppendix.pdf}}{\BookInkSlot[32mm]{prob-app-title}{\includegraphics[width=32mm]{assets/probTitleAppendix.pdf}}}{}{\PackageError{probability}{Probability appendix opening hook changed}{}}
+\makeatother
+\NewCommandCopy\ProbInkNativeImage\includegraphics
+\NewDocumentCommand\ProbInkOpenerImage{s o m}{%
+ \IfStrEqCase{#3}{%
+ {assets/probTitleA.pdf}{\BookInkTitleInSlot[85.94mm]{prob}{1}{\ProbInkNativeImage[width=85.94mm]{#3}}}%
+ {assets/probTitleB.pdf}{\BookInkTitleInSlot[113.70mm]{prob}{2}{\ProbInkNativeImage[width=113.70mm]{#3}}}%
+ {assets/probTitleC.pdf}{\BookInkTitleInSlot[123.18mm]{prob}{3}{\ProbInkNativeImage[width=123.18mm]{#3}}}%
+ {assets/probTitleD.pdf}{\BookInkTitleInSlot[115.1mm]{prob}{4}{\ProbInkNativeImage[width=115.1mm]{#3}}}%
+ {assets/probTitleE.pdf}{\BookInkTitleInSlot[122.4mm]{prob}{5}{\ProbInkNativeImage[width=122.4mm]{#3}}}%
+ {assets/probTitleF.pdf}{\BookInkTitleInSlot[55.53mm]{prob}{6}{\ProbInkNativeImage[width=55.53mm]{#3}}}%
+ {assets/probTitleG.pdf}{\BookInkTitleInSlot[131.3mm]{prob}{7}{\ProbInkNativeImage[width=131.3mm]{#3}}}%
+ {assets/probTitleH.pdf}{\BookInkTitleInSlot[91.2mm]{prob}{8}{\ProbInkNativeImage[width=91.2mm]{#3}}}%
+ {assets/probTitleI.pdf}{\BookInkTitleInSlot{prob}{9}{\ProbInkNativeImage{#3}}}%
+ }[\IfBooleanTF{#1}{\IfNoValueTF{#2}{\ProbInkNativeImage*{#3}}{\ProbInkNativeImage*[#2]{#3}}}%
+ {\IfNoValueTF{#2}{\ProbInkNativeImage{#3}}{\ProbInkNativeImage[#2]{#3}}}]}
+\AtBeginEnvironment{probmap}{\let\includegraphics\ProbInkOpenerImage}

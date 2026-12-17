@@ -1,0 +1,41 @@
+% Original printed 333. Annotated detailed map: unconstrained extrema.
+\begin{bookguidedmap}[bookblue!77!cyan]{190}
+ \tikzset{etitle/.style={guidebox,text width=#1,font=\BookSectionHeadingFont\fontsize{8.7bp}{11.7bp}\selectfont},
+ etext/.style={guidepanel,text width=#1,font=\zhangyuSong\fontsize{8.5bp}{11.7bp}\selectfont}}
+ \node[guidehead] (goal) at (88,2) {\MultiExtMapAnchor{free-extremum}\MultiExtToBody{free-extremum}{1. 无条件极值}};
+ \bookmapdetailprompt{goal}
+ \node[etitle=20mm] (a) at (22,26) {\MultiExtMapAnchor{free-necessary}\MultiExtToBody{free-necessary}{1.1 二元函}\\\MultiExtToBody{free-necessary}{数取极值的}\\\MultiExtToBody{free-necessary}{必要条件}\\\MultiExtToBody{free-necessary}{（类比一元}\\\MultiExtToBody{free-necessary}{函数）}};
+ \node[etitle=21mm] (b) at (50,26) {\MultiExtMapAnchor{free-sufficient}\MultiExtToBody{free-sufficient}{1.2 二元函}\\\MultiExtToBody{free-sufficient}{数取极值的}\\\MultiExtToBody{free-sufficient}{充分条件}};
+ \node[etitle=34mm] (c) at (82,26) {\MultiExtMapAnchor{free-steps}\MultiExtToBody{free-steps}{1.3 求 $\left\{\begin{smallmatrix}\text{二元显函数}\\\text{二元隐函数}\end{smallmatrix}\right.$}\\\MultiExtToBody{free-steps}{极值的步骤}};
+ \node[etitle=20mm] (d) at (115,26) {\MultiExtMapAnchor{free-compare}\MultiExtToBody{free-compare}{1.4 与一元}\\\MultiExtToBody{free-compare}{函数结论}\\\MultiExtToBody{free-compare}{的不同}};
+ \node[etitle=18mm] (e) at (138,26) {\MultiExtMapAnchor{free-parameter}\MultiExtToBody{free-parameter}{1.5 有时含}\\\MultiExtToBody{free-parameter}{参讨论}};
+ \node[etitle=21mm] (f) at (162,26) {\MultiExtMapAnchor{free-closed-concept}\MultiExtToBody{free-closed-concept}{1.6 结合闭}\\\MultiExtToBody{free-closed-concept}{区域连续}\\\MultiExtToBody{free-closed-concept}{函数性质}\\\MultiExtToBody{free-closed-concept}{的概念题}};
+ \coordinate (bus) at ($(goal.south)!.56!(goal.south |- a.north)$);
+ \draw[guideedge] (goal.south)--(bus) (a.north |- bus)--(f.north |- bus);
+ \foreach \i in {a,b,c,d,e,f}{\draw[guideedge] (\i.north |- bus)--(\i.north);}
+ \node[guidehint,text width=22mm,align=left,font=\zhangyuHand\fontsize{7.6bp}{9.2bp}\selectfont] (hint) at (147,9) {均在函数连续的\\条件下讨论};
+ \draw[guideedge,-{Stealth[length=1.3mm]}] ([xshift=4.2mm]d.north) .. controls +(0,-12mm) and +(-10mm,0) .. (hint.west);
+ \node[etext=41mm,anchor=north west] (a1) at (10,66) {设 $z=f(x,y)$ 在点 $(x_0,y_0)$\\
+  处 $\left\{\begin{smallmatrix}\text{一阶偏导数存在，}\\\text{取极值，}\end{smallmatrix}\right.$，则\\$\MultiExtNecessary$};
+ \node[etext=53mm] (d1) at (110,53) {\bookcircled{1} 多元函数中唯一极值点不一定是最值点；\\
+ \bookcircled{2} 可以只有多个极大值或只有多个极小值。\\
+ \bookprinciple{【注】}一元函数的结论：\bookcircled{1} 唯一极值必为最值；\\
+ \bookcircled{2} 若两个极值点，必一极大值点一极小值点};
+ \node[etext=24mm] (f1) at (162,58) {\bookcircled{1} 最值定理；\\ \bookcircled{2} $\Delta$ 判别法};
+ \foreach \i/\j in {a/a1,d/d1,f/f1}
+   {\draw[guideedge] (\i.south)--(\i.south |- \j.north);}
+ \node[etitle=41mm] (b2) at (51,112) {\MultiExtToBody{free-sufficient}{1.2 二元函数取极值}\\\MultiExtToBody{free-sufficient}{的充分条件}};
+ \node[etitle=48mm] (c2) at (124,112) {\MultiExtToBody{free-steps}{1.3 求 $\left\{\begin{smallmatrix}\text{二元显函数}\\\text{二元隐函数}\end{smallmatrix}\right.$ 极值的步骤}};
+ \node[etext=64mm] (b3) at (46,134) {记 $\scriptstyle\MultiExtHessian$，则\\[.7em]
+ \centering$\scriptstyle\Delta=AC-B^2\MultiExtTests$};
+ \node[etext=58mm] (c3) at (126,135) {\bookcircled{1} 求驻点。
+  {\color{guideink}\zhangyuHand\scriptsize $\longrightarrow$ \MultiExtCaution}\\
+  $\scriptstyle\MultiExtStationary$\\
+  \bookcircled{2} 求 $f''_{xx}(P_i)=A,\ f''_{xy}(P_i)=B,\ f''_{yy}(P_i)=C$。\\
+  \bookcircled{3} 用 $\Delta$ 判别法。\\
+  \bookcircled{4} 关于 $\Delta=0$ 时，否定极值性。\\
+  a. 沿坐标轴，如沿 $x$ 轴，极小值；沿 $y$ 轴，极大值。\\
+  b. 沿 $y=kx$，有极大值，有极小值。\\
+  c. 看区域，邻域内不同区域，有极大值，有极小值均可否定极值性};
+ \draw[guideedge] (b2.south)--(b2.south |- b3.north) (c2.south)--(c2.south |- c3.north);
+\end{bookguidedmap}

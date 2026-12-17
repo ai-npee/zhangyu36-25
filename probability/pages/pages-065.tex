@@ -1,0 +1,49 @@
+% source-page: pages-065
+\pbturn
+\begin{bookexample}[probexEAD]
+\pbECompact
+设随机变量$X_1$与$X_2$相互独立同分布，其概率密度为
+\pbeq{f(x)=\pbBCase{ax,&0<x<1,\\0,&\text{其他}.}}
+\setcounter{pbq}{0}
+\pbQuestion{pbEDqA}求$a$的值；
+\pbQuestion{pbEDqB}求$Z=\max\{X_1,X_2\}-\min\{X_1,X_2\}$的概率密度．
+\begin{booksolution}
+\pbESol{probexEAD}\pbQ{pbEDqA}由归一性，$\pbEall f(x)\mathrm dx=\int_0^1 ax\mathrm dx=\dfrac12 a=1$，故$a=2$．
+\pbAnswer{pbEDqB}$Z=\max\{X_1,X_2\}-\min\{X_1,X_2\}=
+ \dfrac{X_1+X_2+|X_1-X_2|}2-\dfrac{X_1+X_2-|X_1-X_2|}2=|X_1-X_2|$．\par
+令$\pbBSystem{x_1-x_2=u,\\x_2=v,}$即$\pbBSystem{x_1=u+v,\\x_2=v,}$则$J=\pbEDet1101=1$，且$\pbBSystem{0{<}u+v{<}1,\\0{<}v{<}1.}$\par
+\pbSide{-62}{figure-065-001}
+\hspace*{2em}当$0<u+v<1$，且$0<v<1$时（见\bookcrossref{pbESkew}{图}），有
+\pbeq{f_{U,V}(u,v)=f_{X_1}(u+v)f_{X_2}(v)=2(u+v)\cdot2v,}
+\noindent 故
+\pbeq{f_U(u)=\pbEall f_{U,V}(u,v)\mathrm dv=\pbBCase{
+ \int_{-u}^1 4(u+v)\cdot v\mathrm dv=-\dfrac23u^3+2u+\dfrac43,&-1<u<0,\\[3bp]
+ \int_0^{1-u}4(u+v)\cdot v\mathrm dv=\dfrac23u^3-2u+\dfrac43,&0<u<1,\\[3bp]
+ 0,&\text{其他}.}}
+又当$0<z<1$时，$Z=|U|$的分布函数为
+\pbeq{F_Z(z)=P\{|U|\leqslant z\}=P\{-z\leqslant U\leqslant z\}=F_U(z)-F_U(-z),}
+\noindent 故$Z$的概率密度为
+\pbeq{f_Z(z)=f_U(z)+f_U(-z)=\frac23z^3-2z+\frac43+\left[-\frac23(-z)^3\right]+2(-z)+\frac43=\frac43 z^3-4z+\frac83,0<z<1.}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexEAE]
+\pbECompact
+设随机变量$X\sim U(1,2)$，在$X=x$的条件下，$Y$的条件分布为$E(x)$，则$D(XY)={}$\bookchoiceblank[2em]．
+\bookchoices[mode=four,label=cnparen]{$1$}{$2$}{$x$}{$2x$}
+\begin{booksolution}
+\pbESol{probexEAE}应选（A）．\par
+设$f(x,y)=f_X(x)\cdot f_{Y\mid X}(y\mid x)=1\cdot x\mathrm e^{-xy},1<x<2,y>0$．\par
+令$\pbBSystem{u=xy,\\v=y,}$得$\pbBSystem{x=\dfrac uv,\\y=v,}$有$J=\pbEDet{\dfrac1v}{-\dfrac u{v^2}}01=\dfrac1v$．\par
+故$f_{U,V}(u,v)=\pbBCase{\dfrac uv\mathrm e^{-u}\cdot\dfrac1v,&\pbEArrow{1<\dfrac uv<2,v>0,}{\input{pages/figures/figure-065-002}}\\[3bp]0,&\text{其他}.}$
+\pbELead{\hspace*{2em}即有}{\begin{pbAligned}[t]
+ f(u)&=\pbEall f_{U,V}(u,v)\mathrm dv\\[3bp]
+ &=\pbBCase{\int_{\frac u2}^u u\mathrm e^{-u}\cdot\dfrac1{v^2}\mathrm dv,&u>0,\\0,&\text{其他}}
+ =\pbBCase{\mathrm e^{-u},&u>0,\\0,&\text{其他}.}
+\end{pbAligned}}
+故$XY$服从$E(1)$．于是$D(XY)=1$．
+\end{booksolution}
+\end{bookexample}
+\pbBHeading{pbEExtreme}{最值函数的分布}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbEp{pbEMax}$\max\{X,Y\}$分布．

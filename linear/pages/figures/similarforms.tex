@@ -1,0 +1,17 @@
+% 第8讲：共享书写件可用时只替换墨盒；独立校样显示可编辑文字。
+\newcommand\LSimFallback{\shortstack[l]{\LAsize{22}{27}\LAheadingface 第8讲\\\LAsize{27}{33}\LAheadingface \hspace{7mm}相似理论}}
+\newcommand\LSimInkTitle{\ifcsname BookInkTitleInSlot\endcsname\BookInkTitleInSlot[49mm]{linear}{\value{booklecture}}{\LSimFallback}\else\LSimFallback\fi}
+\newcommand\LSimHeadText{\LAblue{\LAsize{11}{15}第8讲\quad 相似理论}}
+\newcommand\LSimInkHead{\ifcsname BookInkSlot\endcsname\BookInkSlot[25mm]{\BookInkForChapter{linear}{\value{booklecture}}-right}{\LSimHeadText}\else\LSimHeadText\fi}
+\newcommand\LSimP{\LAma P}
+\newcommand\LSimQ{\LAma Q}
+\newcommand\LSimXi{\LAma\xi}
+\newcommand\LSimL{\LAma\Lambda}
+\newcommand\LSimA{\LAA\sim\LSimL}
+\newcommand\LSimB{\LAA\sim\LAB}
+\newcommand\LSimD{\begin{bmatrix}\lambda_1&&&\\&\lambda_2&&\\&&\ddots&\\&&&\lambda_n\end{bmatrix}}
+\newcommand\LSimGroup{[\,\LSimXi_1,\,\LSimXi_2,\,\cdots,\,\LSimXi_n\,]}
+\newcommand\LSimPart[3]{\par\addvspace{7bp}\noindent\hspace*{2em}\LAstep{laPart}{sim_#1}\LAmark{1}{\thelaPart、#3}%
+ {\color{LAcyan}\bfseries\LAsize{14.2}{19.5}\LinearTaskReturn{sim_#1}\bookcrossref{map_sim_#1}{\thelaPart、#2}}\par\nobreak\smallskip}
+\newcommand\LSimRule[2]{\par\noindent\hspace*{2em}\LAstep{laMethod}{sim_#1}\LAmark{3}{（\arabic{laMethod}）#2}\bookcrossref{map_sim_#1}{\textbf{（\arabic{laMethod}）}}}
+

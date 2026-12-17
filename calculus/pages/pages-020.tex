@@ -1,0 +1,56 @@
+% Source page: pages-020
+\begin{bookexample}设函数 $f(x)=\dfrac{x}{1+x}$，$x\in[0,1]$，定义函数列：
+\[
+f_1(x)=f(x),\quad f_2(x)=f[f_1(x)],\quad\cdots,\quad f_n(x)=f[f_{n-1}(x)],\quad\cdots.
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 记 $S_n$ 是由曲线 $y=f_n(x)$、直线 $x=1$ 及 $x$ 轴所围平面图形的面积，求极限 $\displaystyle\lim_{n\to\infty}nS_n$。
+\end{bookcjkbody}
+\bookrole{解}
+\[
+f_2(x)=f[f_1(x)]=\frac{f_1(x)}{1+f_1(x)}
+=\frac{\dfrac{x}{1+x}}{1+\dfrac{x}{1+x}}=\frac{x}{1+2x},
+\]
+\[
+f_3(x)=f[f_2(x)]=\frac{f_2(x)}{1+f_2(x)}=\frac{x}{1+3x},
+\]
+\[
+\cdots
+\]
+
+\noindent 由数学归纳法得 $f_n(x)=\dfrac{x}{1+nx}\ (n=1,2,3,\ldots)$。于是
+\[
+S_n=\int_0^1\frac{x}{1+nx}\,\mathrm dx
+=\frac1n\int_0^1\left(1-\frac1{1+nx}\right)\,\mathrm dx
+=\frac1n-\frac{\ln(1+n)}{n^2}.
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 故 $\lim_{n\to\infty}nS_n
+=\lim_{n\to\infty}\left[1-\frac{\ln(1+n)}n\right]=1$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}\textbf{（仅数学一、数学二）}设非负函数 $y(x)$ 是微分方程 $2yy'=\cos x$ 满足条件 $y(0)=0$ 的解，求曲线
+$f_n(x)=n\int_0^{\frac xn}y(t)\,\mathrm dt\quad(0\le x\le n\pi)$
+的弧长。
+\bookrole{解}由 $2yy'=\cos x$ 分离变量，得 $2y\,\mathrm dy=\cos x\,\mathrm dx$，两边积分，得 $y^2=\sin x+C$，又 $y(0)=0$，有 $C=0$，且 $y(x)$ 非负，故 $y(x)=\sqrt{\sin x}$。于是
+\[
+f_n(x)=n\int_0^{\frac xn}\sqrt{\sin t}\,\mathrm dt,\qquad f'_n(x)=\sqrt{\sin\frac xn}.
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 故
+\[
+\begin{aligned}
+s_n&=\int_0^{n\pi}\sqrt{1+[f'_n(x)]^2}\,\mathrm dx
+=\int_0^{n\pi}\sqrt{1+\sin\frac xn}\,\mathrm dx\\
+&=\int_0^{n\pi}\sqrt{\left(\sin\frac{x}{2n}+\cos\frac{x}{2n}\right)^2}\,\mathrm dx
+=\int_0^{n\pi}\left(\sin\frac{x}{2n}+\cos\frac{x}{2n}\right)\,\mathrm dx\\
+&\booklongequal{\text{令}\,\frac{x}{2n}=u}2n\int_0^{\frac\pi2}(\sin u+\cos u)\,\mathrm du
+=2n(1+1)=4n.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}

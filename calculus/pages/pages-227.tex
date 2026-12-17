@@ -1,0 +1,64 @@
+% 2025 source physical 244, printed 227. Completes example 9.26, then 9.27.
+\[
+=e^{2x}-\frac12(e^2+e^{-2})\booklongequal{\text{令}}0,
+\]
+得 $x=\dfrac12\ln\dfrac{e^2+e^{-2}}{2}$ 为唯一驻点，$I''(x)=2e^{2x}>0$，故 $x=\dfrac12\ln\dfrac{e^2+e^{-2}}{2}$ 为 $I(x)$ 在 $[-1,1]$ 上的最小值点，最大值只能在端点 $x=-1$、$x=1$ 处取得。又
+\[
+I(-1)=\frac34e^2+\frac14e^{-2},\qquad
+I(1)=\frac14e^2-\frac54e^{-2},
+\]
+所以 $I_{\max}=I(-1)=\dfrac34e^2+\dfrac14e^{-2}$。
+\end{bookexample}
+
+\Needspace{42mm}
+\begin{bookexample}[example-9-27]
+设函数 $\IntNineDomainCue[split]{f(x)=\int_0^1|t^2-x^2|\,\mathrm dt}$（$x>0$），求 $f'(x)$，并求 $f(x)$ 的最小值。
+
+\bookrole{解}当 $0<x\le1$ 时，
+\[
+\begin{aligned}
+f(x)&=\int_0^x|t^2-x^2|\,\mathrm dt+\int_x^1|t^2-x^2|\,\mathrm dt\\
+&=\int_0^x(x^2-t^2)\,\mathrm dt+\int_x^1(t^2-x^2)\,\mathrm dt
+=\frac43x^3-x^2+\frac13;
+\end{aligned}
+\]
+当 $x>1$ 时，
+\[
+f(x)=\int_0^1(x^2-t^2)\,\mathrm dt=x^2-\frac13.
+\]
+所以
+\[
+f(x)=\begin{cases}
+\dfrac43x^3-x^2+\dfrac13,&0<x\le1,\\[.3em]
+x^2-\dfrac13,&x>1,
+\end{cases}
+\]
+又
+\[
+f'_-(1)=\lim_{x\to1^-}\frac{\dfrac43x^3-x^2+\dfrac13-\dfrac23}{x-1}=2,\quad
+f'_+(1)=\lim_{x\to1^+}\frac{x^2-\dfrac13-\dfrac23}{x-1}=2,
+\]
+故
+\[
+f'(x)=\begin{cases}
+4x^2-2x,&0<x\le1,\\
+2x,&x>1.
+\end{cases}
+\]
+由 $f'(x)=0$ 得唯一驻点 $x=\dfrac12$，又 $f''\!\left(\dfrac12\right)>0$，从而 $x=\dfrac12$ 为 $f(x)$ 的最小值点，最小值为 $f\!\left(\dfrac12\right)=\dfrac14$。
+\end{bookexample}
+
+\subsection{换序型}
+\begin{booktext}
+若积分是一种累次积分（即先算里面一层积分，再算外面一层积分），一般里面一层积分不易处理，故化为二重积分再交换积分次序，称这种类型的积分为换序型积分。
+\end{booktext}
+\begin{bookexample}[example-9-28]
+\noindent\begin{minipage}[c]{.58\linewidth}
+极限 $\displaystyle\lim_{t\to0^+}\frac1{t^5}\int_0^t\mathrm dy\int_y^t\frac{\sin^2(xy)}{x}\,\mathrm dx=\bookblank$。
+\end{minipage}\hfill
+\begin{minipage}[c]{.21\linewidth}\centering\IntNineOrderTriangle\end{minipage}\par
+
+\bookrole{解}应填 $\dfrac1{15}$。
+
+将二次积分交换积分次序，得
+% Continue example 9.28 in printed p228.

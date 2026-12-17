@@ -1,0 +1,50 @@
+% source-page: pages-005
+\pbturn
+\pbeq{\pbC_N^n=\frac{\pbP_N^n}{n!}\ .}
+\end{probexplain}
+\pbgap{3}
+\begin{probexample}{probexAAB}
+袋中有$10$个球，$4$个白球，$6$个黑球．
+\pbQuestion{pbABqA}先后无放回取$3$个球；
+\pbQuestion{pbABqB}任取$3$个球．\par
+求取的$3$个球中至少$1$个是白球的概率．
+\begin{probsolution}
+用对立事件思想，计算“$3$球全黑”的种数，再用总数减去它．
+\pbAnswer{pbABqA}$10\times9\times8-6\times5\times4=600$（种）．
+\pbAnswer{pbABqB}$\pbC_{10}^3-\pbC_6^3=100$（种）．\par
+下面计算概率．
+\pbgap{5}
+\pbAnswer{pbABqA}$\dfrac{10\times9\times8-6\times5\times4}{10\times9\times8}=1-\dfrac{6\times5\times4}{10\times9\times8}=\dfrac56$．
+\pbgap{10}
+\pbAnswer{pbABqB}$\dfrac{\pbC_{10}^3-\pbC_6^3}{\pbC_{10}^3}=1-\dfrac{\pbC_6^3}{\pbC_{10}^3}=\dfrac56$．
+\end{probsolution}
+\pbgap{10}
+\begin{probnote}
+本题中的\pbQ{pbABqA}与\pbQ{pbABqB}概率相同，如何理解？\par
+\noindent$\dfrac{6\times5\times4}{10\times9\times8}
+=\dfrac{\pbC_6^3\cdot\pbP_3^3}{\pbC_{10}^3\cdot\pbP_3^3}
+=\dfrac{\pbC_6^3}{\pbC_{10}^3}$，左边上下有序，右边上下无序，相当于把顺序“消掉”了，故“先后无放回取$k$个球”与“任取$k$个球”的概率相同．由于\pbQ{pbABqB}较方便，因此计算\pbQ{pbABqA}时，可按\pbQ{pbABqB}来计算．
+\end{probnote}
+\end{probexample}
+\pbgap{14}
+\pbtopic{pbDivide}{均等划分}
+\pbgap{4}
+\begin{probexample}{probexAAC}
+长度为$1$的直杆被任意切割成两段，则较长一段不小于较短一段$n$倍的概率为\pbblank．
+\pbgap{4}
+\begin{probsolution}
+应填$\dfrac{2}{n+1}$．
+\pbSide{-14}{figure-005-001}\phantomsection\label{pbRod}\hspace*{2em}如\ProbLink{pbRod}{图}所示，设$l_1$长为$x$，则$l_2$长为$1-x$，$0<x<1$，由题意有$n(1-x)\leqslant x$或\hfil\break
+$nx\leqslant1-x$，即$x\geqslant\dfrac{n}{n+1}$或$x\leqslant\dfrac1{n+1}$．现将$[0,1]$等分成$n+1$段，$x\leqslant\dfrac1{n+1}$即为切点落入\hfil\break
+第$1$段，$x\geqslant\dfrac n{n+1}$即为切点落入第$n+1$段．由于切点落入任一段等可能，故$p=\dfrac2{n+1}$．
+\end{probsolution}
+\end{probexample}
+\pbgap{17}
+\pbtopic{pbCycle}{字母的轮换对称性}
+\pbgap{3}
+\begin{probexample}{probexAAD}
+设$X_1$，$X_2$，$X_3$独立同分布于$N(0,1)$，记$p_1=P\{X_1>X_2>X_3\}$，$p_2=P\{X_1>X_2,X_1>X_3\}$，则$p_1p_2=$\pbblank．
+\pbgap{5}
+\begin{probsolution}
+应填$\dfrac1{18}$．\par
+记$A_1=\{X_1>X_2>X_3\}$，$A_2=\{X_1<X_2<X_3\}$，$A_3=\{X_1<X_3<X_2\}$，$A_4=\{X_2<X_1<X_3\}$，$A_5=\{X_2<X_3<X_1\}$，$A_6=\{X_3<X_1<X_2\}$．由于$X_1$，$X_2$，$X_3$存在轮换对称性，故它们发生的可能性相同，于是$P(A_1)=\dfrac16$．

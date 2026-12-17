@@ -1,0 +1,54 @@
+% source-page: pages-009
+\pbturn
+\begin{probnote}
+于是有$P(A)=P(AB_1)+P(AB_2)+P(AB_3)$．
+\end{probnote}
+\pbgap{13}
+\pbRule{pbSubtract}$\,P(A\bar B)=P(A-B)=P(A)-P(AB)$．
+\pbRule{pbAddPair}$\,P(A+B)=P(A)+P(B)-P(AB)$．
+\pbRule{pbAddTriple}$\,P(A+B+C)=P(A)+P(B)+P(C)-P(AB)-P(BC)-P(AC)+P(ABC)$．
+\pbRule{pbAddMany}若$\,A_1$，$A_2$，$\cdots$，$A_n(n>2)$两两互斥，则
+\pbgap{4}
+\pbeq{P\left(\bigcup_{i=1}^n A_i\right)=\sum_{i=1}^n P(A_i)\ .}
+\end{probknowledge}
+\pbgap{4}
+\begin{probexample}{probexAAI}
+设$A$，$B$，$C$两两独立，且$ABC=\varnothing$．
+\pbQuestion{pbAIqA}若$P(A)=P(B)=P(C)=a$，$P(A\cup B\cup C)$取得最大值，求$a$的值；
+\pbgap{7}
+\pbQuestion{pbAIqB}若$P(A)=P(B)=P(C)=b\leqslant\dfrac12$，且$P(A\cup B\cup C)=\dfrac9{16}$，求$b$的值．
+\begin{probsolution}
+\pbQ{pbAIqA}由$A$，$B$，$C$两两独立，得
+\pbeq{P(AB)=P(A)P(B),P(AC)=P(A)P(C),P(BC)=P(B)P(C),}
+\noindent 又$ABC=\varnothing$，故$P(ABC)=0$，于是
+\pbgap{3}
+\pbeq{\begin{pbAligned}
+P(A\cup B\cup C)&=P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)\\
+&=P(A)+P(B)+P(C)-P(A)P(B)-P(A)P(C)-P(B)P(C).
+\end{pbAligned}}
+当$P(A)=P(B)=P(C)=a$时，$P(A\cup B\cup C)=3a-3a^2$，令
+\pbgap{3}
+\pbeq{f(x)=3x-3x^2\ ,}
+\pbgap{5}
+\noindent 则$f'(x)=3-6x\overset{\text{令}}=0$，得$x=\dfrac12$．又$f''(x)=-6<0$，故$x=\dfrac12$为$f(x)$的最大值点，即$a=\dfrac12$．
+\pbgap{4}
+\pbAnswer{pbAIqB}由\pbQ{pbAIqA}知，$3b-3b^2=\dfrac9{16}$，解得$b=\dfrac14$或$\dfrac34$，因为$b\leqslant\dfrac12$，故$b=\dfrac14$．
+\end{probsolution}
+\end{probexample}
+\pbgap{18}
+\pbtopic{pbCondition}{用条件处理}
+\begin{probknowledge}
+\pbgap{6}
+\pbRule{pbConditional}$\,P(A\mid B)=\dfrac{P(AB)}{P(B)}(P(B)>0)$．
+\pbgap{10}
+\begin{probnote}
+注意$P(B)>0$的条件，若$P(B)=0$，此公式不能用．如设$(X,Y)\sim f(x,y)$，则
+\pbgap{3}
+\pbeq{P\{x_1\leqslant X\leqslant x_2\mid Y=y_0\}\neq\frac{P\{x_1\leqslant X\leqslant x_2,Y=y_0\}}{P\{Y=y_0\}}\ ,}
+\noindent 显然是因为$P\{Y=y_0\}=0$．故应先求$Y=y_0$条件下的$X$的条件概率密度，再作积分，即先求\hfil\break
+$f_{X\mid Y}(x\mid y_0)=\dfrac{f(x,y_0)}{f_Y(y_0)}$，则$P\{x_1\leqslant X\leqslant x_2\mid Y=y_0\}=\displaystyle\int_{x_1}^{x_2}\dfrac{f(x,y_0)}{f_Y(y_0)}\mathrm dx$．
+\end{probnote}
+\pbgap{5}
+\pbRule{pbProduct}$\,P(AB)=P(B)P(A\mid B)(P(B)>0)$\par
+\noindent\hspace*{6.45em}$=P(A)P(B\mid A)(P(A)>0)$\par
+\noindent\hspace*{6.45em}$=P(A)+P(B)-P(A+B)$（由“\pbRuleRef{pbFormulas}{pbDisjoint}{pbAddPair}”知）

@@ -1,0 +1,42 @@
+
+\usetikzlibrary{decorations.pathreplacing}
+\newcommand\pbHBrace[1]{\par\noindent\begin{tikzpicture}
+ \node[inner sep=0pt,outer sep=0pt,text width=\dimexpr\linewidth-7mm\relax,align=justify](para){\hspace*{2em}#1};
+ \draw[probink,decorate,decoration={brace,amplitude=2.25mm}]([xshift=.45mm]para.north east)--([xshift=.45mm]para.south east)node[midway,right=2.55mm,inner sep=0pt]{\pbDCue};
+ \end{tikzpicture}\par}
+\newcommand\pbHRule[2]{\par\noindent\hspace*{2em}\pbId{#1}\pbmark{2}{\arabic{pbring}. #2}\pbterm{#2}\quad}
+\newcommand\pbHUVo[2]{\bookcrossref{#1}{\pbDot\enspace$\displaystyle #2$}}
+% Joint notation used in lecture maps and corresponding definitions.
+\newcommand\pbGnlim{\lim_{n\to\infty}}
+\newcommand\pbGp{\xrightarrow{\ \ P\ \ }}
+\newcommand\pbGsum{\sum_{i=1}^n}
+\newcommand\pbGavg{\frac1n\pbGsum X_i}
+\newcommand\pbGavgSq{\frac1n\pbGsum X_i^2}
+\newcommand\pbGcheb{\pbGavg\pbGp\frac1n\pbGsum EX_i}
+\newcommand\pbGconvA{\pbGnlim P\{|X_n-X|\geqslant\varepsilon\}=0}
+\newcommand\pbGconvB{\pbGnlim P\{|X_n-X|<\varepsilon\}=1}
+\newcommand\pbGbern{\pbGnlim P\left\{\left|\frac{\mu_n}n-p\right|<\varepsilon\right\}=1}
+\newcommand\pbGkh{\pbGnlim P\left\{\left|\pbGavg-\mu\right|<\varepsilon\right\}=1}
+\newcommand\pbGlln{\pbGavg\pbGp E\left(\pbGavg\right)}
+\newcommand\pbGsample{\pbBCase{0,&x<x_{(1)},\\[4bp]\dfrac kn,&x_{(k)}\leqslant x<x_{(k+1)}(k=1,2,\cdots,n-1),\\[4bp]1,&x\geqslant x_{(n)}}}
+\newcommand\pbGstd{\dfrac{\displaystyle\pbGsum X_i-n\mu}{\sqrt{n}\sigma}}
+\newcommand\pbGlev{\pbGnlim P\left\{\vcenter{\hbox{$\displaystyle\pbGstd$}}\leqslant x\right\}}
+\newcommand\pbGmoi{\pbGnlim P\left\{\frac{Y_n-np}{\sqrt{np(1-p)}}\leqslant x\right\}}
+\newcommand\pbGnorm[1]{\frac1{\sqrt{2\pi}}\int_{-\infty}^x\mathrm e^{#1}\mathrm dt=\Phi(x)}
+\newcommand\pbHX{\overline X}
+\newcommand\pbHmean{\pbHX=\pbGavg}
+\newcommand\pbHvar{\frac1{n-1}\pbGsum (X_i-\pbHX)^2}
+\newcommand\pbHvarSum{\frac1{n-1}\left(\pbGsum X_i^2-n\pbHX^2\right)}
+\newcommand\pbHsd{S=\sqrt{\pbHvar}}
+\newcommand\pbHak{A_k=\frac1n\pbGsum X_i^k}
+\newcommand\pbHbk{B_k=\frac1n\pbGsum(X_i-\pbHX)^k}
+\newcommand\pbHmin{X_{(1)}=\min\{X_1,X_2,\cdots,X_n\}}
+\newcommand\pbHmax{X_{(n)}=\max\{X_1,X_2,\cdots,X_n\}}
+\newcommand\pbHalpha{P\{X>\mu_\alpha\}=\alpha(0<\alpha<1)}
+\newcommand\pbGGoal[5]{\node[pbbig,draw=pbblue,rounded corners=3bp,line width=.85bp,minimum width=#3*.1316mm,minimum height=10.75mm,font=\bfseries\pbsize{12.8}{15}]at(#1,#2)
+ {\phantomsection\label{#4}\pbmark{2}{#5}#5};}
+\newcommand\pbGbranch[6]{\node[pbsmall,pbframe,minimum width=#3*.1316mm,minimum height=#4*.1298mm,font=\pbsize{8.93}{12.6},inner xsep=2bp,inner ysep=2bp]at(#1,#2){\ProbLink{#5}{#6}};}
+\newcommand\pbGtop[3]{\node[text=pbblue,font=\sffamily\pbsize{15.2}{18}]at(#1,#2){\phantomsection\label{#3}\pbmark{1}{三向解题法}三\,向\,解\,题\,法};}
+\newcommand\pbGnote[3]{\pbDZero{\hspace*{#1mm}\raisebox{#2mm}{\tikz[x=1mm,y=1mm,baseline=0mm]{\begin{scope}[overlay]#3\end{scope}}}}}
+\newcommand\pbGCue[2]{\node[probtxt,anchor=west]at(#1){#2};}
+\newcommand\pbGArrow[2]{\draw[probarr](0,0)to[out=31,in=170](#1,#2);}

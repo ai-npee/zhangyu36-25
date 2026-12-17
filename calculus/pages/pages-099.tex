@@ -1,0 +1,50 @@
+% Source page: pages-099 (2025 edition)
+\begin{booknote}
+$f(x)=\begin{cases}x^a\sin\dfrac1{x^b},&x\ne0,\\0,&x=0,\end{cases}$ $b>0$，或
+$f(x)=\begin{cases}x^a\cos\dfrac1{x^b},&x\ne0,\\0,&x=0,\end{cases}$ $b>0$，则
+\[
+f(x)\text{ 在 }x=0\text{ 处 }\begin{cases}
+\text{连续},&\text{当 }a>0\text{ 时},\\
+\text{可导},&\text{当 }a>1\text{ 时},\\
+\text{一阶导数连续},&\text{当 }a>b+1\text{ 时},
+\end{cases}
+\]
+客观题中，可直接使用此结论。
+\end{booknote}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\begin{bookexample}[example-3-10]
+定义在 $[-1,1]$ 上的偶函数 $f(x)$ 满足 $f(x)=\dfrac1{n^2}$，$\dfrac1{(n+1)^2}<x\le\dfrac1{n^2}$，其中 $n\in\mathbb N^+$，则\bookchoiceblank。
+\bookchoices[mode=vertical,label=paren]
+  {无论 $f(0)$ 如何取值，$f(x)$ 在 $x=0$ 处都不连续}
+  {存在 $f(0)$ 的取值，使得 $f(x)$ 在 $x=0$ 处连续但不可导}
+  {存在唯一的 $f(0)$ 的取值，使得 $f(x)$ 在 $x=0$ 处可导}
+  {存在多个不同的 $f(0)$ 的取值，使得 $f(x)$ 在 $x=0$ 处可导}
+\bookrole{解}应选（B）。
+
+\bookproseparagraph 由于 $x\to0$ 等价于 $n\to\infty$，因此 $\displaystyle\lim_{x\to0}f(x)=\lim_{n\to\infty}\dfrac1{n^2}=0$，所以当且仅当 $f(0)=\displaystyle\lim_{x\to0}f(x)=0$ 时，$f(x)$ 在 $x=0$ 处连续。
+
+\bookproseparagraph 现在求解 $f(x)$ 在 $x=0$ 处的导数，先研究右导数。
+
+\bookproseparagraph 根据右导数的定义，
+\[
+f'_+(0)=\lim_{x\to0^+}\dfrac{f(x)-f(0)}{x-0}
+=\lim_{x\to0^+}\dfrac{f(x)}x=\lim_{x\to0^+}f(x)\cdot\dfrac1x,
+\]
+由 $n^2\le\dfrac1x<(n+1)^2$，得
+\[
+\dfrac{n^2}{n^2}\le f(x)\cdot\dfrac1x<\dfrac{(n+1)^2}{n^2},
+\]
+显然 $\displaystyle\lim_{n\to\infty}\dfrac{n^2}{n^2}=\lim_{n\to\infty}\dfrac{(n+1)^2}{n^2}=1$，根据夹逼准则，知
+\[
+f'_+(0)=\lim_{x\to0^+}f(x)\cdot\dfrac1x=\lim_{n\to\infty}f(x)\cdot\dfrac1x=1.
+\]
+
+\bookproseparagraph 由于 $f(x)$ 是偶函数，因此 $f'_-(0)=-1$。
+
+\bookproseparagraph 因为 $f'_+(0)\ne f'_-(0)$，所以 $f(x)$ 在 $x=0$ 处不可导。
+\end{bookexample}
+
+\begin{bookexample}[example-3-11]
+已知函数 $y=y(x)$ 满足 $\begin{cases}x=2t+|t|,\\y=5t^2+3t|t|,\end{cases}$ 则 $\left.\dfrac{\mathrm dy}{\mathrm dx}\right|_{t=0}=$\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{0}{2}{$-15$}{不存在}

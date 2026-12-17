@@ -1,0 +1,59 @@
+% Source page: pages-213 (printed).
+\begin{bookexample}[example-9-2]
+求下列不定积分。
+
+（1）$\displaystyle\int\sqrt{a^2-x^2}\,\mathrm dx\ (a>0)$；（2）$\displaystyle\int\sqrt{a^2+x^2}\,\mathrm dx\ (a>0)$；（3）$\displaystyle\int\sqrt{x^2-a^2}\,\mathrm dx\ (a>0)$。
+
+\bookrole{解}（1）令 $x=a\sin u$，则 $\mathrm dx=a\cos u\,\mathrm du$，故
+\[
+\begin{aligned}
+\int\sqrt{a^2-x^2}\,\mathrm dx
+ &=\int a\cos u\cdot a\cos u\,\mathrm du
+ =\frac{a^2}2\int(1+\cos2u)\,\mathrm du
+ =\frac{a^2}2\left(u+\frac12\sin2u\right)+C\\
+ &=\frac{a^2}2(u+\sin u\cos u)+C
+ =\frac{a^2}2\left(\arcsin\frac xa+\frac xa\sqrt{1-\frac{x^2}{a^2}}\right)+C.
+\end{aligned}
+\]
+（2）令 $x=a\tan t$，则 $\mathrm dx=a\sec^2t\,\mathrm dt$，所以
+\[
+\begin{aligned}
+\int\sqrt{a^2+x^2}\,\mathrm dx
+ &=\int a\sec t\cdot a\sec^2 t\,\mathrm dt=a^2\int\sec^3t\,\mathrm dt\\
+ &=\frac{a^2}2\sec t\tan t+\frac{a^2}2\ln|\sec t+\tan t|+C\\
+ &=\frac12x\sqrt{a^2+x^2}+\frac{a^2}2\ln\left(\frac{x+\sqrt{a^2+x^2}}a\right)+C,
+\end{aligned}
+\]
+其中
+\[
+\begin{aligned}
+\int\sec^3t\,\mathrm dt
+ &=\int\sec t\,\mathrm d(\tan t)=\sec t\tan t-\int\sec t\tan^2t\,\mathrm dt\\
+ &=\sec t\tan t-\int\sec^3t\,\mathrm dt+\int\sec t\,\mathrm dt\\
+ &=\frac12\sec t\tan t+\frac12\ln|\sec t+\tan t|+C.
+\end{aligned}
+\]
+（3）令 $x=a\sec t$，则 $x^2-a^2=a^2\tan^2t$，$\mathrm dx=a\sec t\tan t\,\mathrm dt$，所以
+\[
+\begin{aligned}
+\int\sqrt{x^2-a^2}\,\mathrm dx
+ &=\int a\tan t\cdot a\sec t\tan t\,\mathrm dt
+ =a^2\int\sec^3t\,\mathrm dt-a^2\int\sec t\,\mathrm dt\\
+ &=a^2\left(\frac12\sec t\tan t+\frac12\ln|\sec t+\tan t|\right)-a^2\ln|\sec t+\tan t|+C\\
+ &=\frac{a^2}2(\sec t\tan t-\ln|\sec t+\tan t|)+C\\
+ &=\frac{x\sqrt{x^2-a^2}}2-\frac{a^2}2\ln\left|\frac{x+\sqrt{x^2-a^2}}a\right|+C.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-9-3]
+求下列不定积分。
+
+（1）$\displaystyle\int\frac1{x^2\sqrt{1+x^2}}\,\mathrm dx$；（2）$\displaystyle\int\frac1{(1+x^2)^2}\,\mathrm dx$。
+
+\bookrole{解}（1）\textbf{法一}\quad 令 $x=\tan t$，则 $\mathrm dx=\sec^2t\,\mathrm dt$，所以
+\[
+\int\frac1{x^2\sqrt{1+x^2}}\,\mathrm dx=\int\frac{\sec^2t}{\tan^2t\sec t}\,\mathrm dt
+=\int\frac{\cos t}{\sin^2t}\,\mathrm dt=-\frac1{\sin t}+C=-\frac{\sqrt{1+x^2}}x+C.
+\]
+% Same example continues on printed page 214.

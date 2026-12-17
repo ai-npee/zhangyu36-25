@@ -1,0 +1,19 @@
+% Chapter 13: locally owned map/heading destinations.
+\makeatletter
+\newcommand{\MultiHomSub}[2]{%
+  \@ifundefined{r@multi13-label-map-part-three-homogeneous-#1}%
+    {\BookMapSubsection[#2][][\booknavigationanchor{multi13-body-part-three-homogeneous-#1}\label{multi13-label-part-three-homogeneous-#1}]{#2}{}}%
+    {\BookMapSubsection[#2][multi13-map-part-three-homogeneous-#1][\booknavigationanchor{multi13-body-part-three-homogeneous-#1}\label{multi13-label-part-three-homogeneous-#1}]{#2}{}}}
+\makeatother
+
+\newcommand{\MultiInlineHead}[1]{{\zhangyuHei #1}}
+% Printed arrow starts at the beginning of the quote and ends at the right-hand note.
+% Ink has no horizontal width; reserve only a short vertical lane on this actual line.
+\newcommand{\MultiEulerQuotationCue}{%
+  \leavevmode\vadjust{\kern 3.8mm}%
+  \smash{\rlap{\begin{tikzpicture}[overlay,baseline=0pt,x=1mm,y=1mm]
+    \draw[bookblue!82!cyan,line width=.48bp,-{Stealth[length=1.22mm]}]
+      (.25,-.48) .. controls (1.0,-3.45) and (4.7,-3.45) .. (14.1,-3.45);
+    \node[anchor=west,inner sep=0pt,text=bookblue!82!cyan,font=\zhangyuHand\fontsize{7.35bp}{8.65bp}\selectfont]
+      at (15.3,-3.45) {这本书中没有一张图，全是分析};
+  \end{tikzpicture}}}\ignorespaces}

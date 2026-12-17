@@ -1,0 +1,43 @@
+% source-page: pages-036
+\pbturn\pbBDense
+$a,b{>}0$称为形状参数，则$X\sim Be(a,b)$，$EX=\dfrac a{a+b}$，$E(X^2)=\dfrac{a(a+1)}{(a+b)(a+b+1)}$，$DX=\dfrac{ab}{(a+b)^2(a+b+1)}$．\par
+\pbprose 选取不同的参数$(a,b)$，即可得各种各样的“比率”的分布，也可根据抽样来估计参数$(a,b)$，这样“比率”的分布就一目了然了．\par
+如$(a,b)=(1,1)$，则$X\sim f(x)=\pbBCase{\dfrac{\Gamma(2)}{\Gamma(1)\Gamma(1)},&0<x<1,\\[3bp]\hfil0,&\text{其他}.} X\sim U(0,1)$，如$(a,b)=(3,1)$，则
+\pbeq{X\sim f(x)=\pbBCase{3x^2,&0<x<1,\\0,&\text{其他}.}}
+你看，如此简单普通的概率密度，竟然是$X\sim Be(3,1)$．有此扎实背景，可直击本质．
+\end{booktext}
+\pbprose
+\pbBHeading{pbBCauchy}{标准柯西分布}
+\begin{booktext}
+\pbBLead{若}{X\sim f(x)=\frac1{\pi(1+x^2)}\ ,\quad -\infty<x<+\infty\ ,}
+则称$X$服从标准柯西分布，这是用于描述受迫共振的一种分布．
+\setcounter{pbring}{0}
+\pbItem{pbBCauchyMean}它的$EX$，$DX$均不存在，这是考生熟知的．
+\pbItem{pbBCauchyT}这也是自由度为$1$的$t$分布的概率密度．
+\pbItem{pbBCauchyRatio}若$X_1,X_2\overset{iid}\sim N(0,1)$，则$\dfrac{X_1}{X_2}$或$\dfrac{X_2}{X_1}$均服从$f(x)=\dfrac1{\pi(1+x^2)}$．
+\pbItem{pbBCauchyTan}若$X\sim U\left(-\dfrac\pi2,\dfrac\pi2\right)$，$Y=\tan X$，则$Y\sim f(y)=\dfrac1{\pi(1+y^2)}$．
+\end{booktext}
+\pbBHeading{pbBNormal}{正态分布}
+\begin{booktext}
+\noindent\begin{minipage}[t]{.754\linewidth}
+\setlength{\parindent}{2em}
+若$X\sim f(x)=\dfrac1{\sqrt{2\pi}\sigma}\mathrm e^{-\frac{(x-\mu)^2}{2\sigma^2}},-\infty<x<+\infty$，其中$-\infty<\mu<+\infty$，$\sigma>0$，则称$X$服从参数为$(\mu,\sigma^2)$的\pbterm{正态分布}，记为$X\sim N(\mu,\sigma^2)$．\par
+$f(x)$的图形如\bookcrossref{pbBNormGraph}{图}所示．
+\end{minipage}\hfill\begin{minipage}[t]{.238\linewidth}
+\vspace{0pt}\phantomsection\label{pbBNormGraph}\input{pages/figures/figure-036-001}
+\end{minipage}
+\end{booktext}
+\begin{booknote}
+\setcounter{pbBtype}{0}\pbBInline $\mu=0$，$\sigma=1$时的正态分布为标准正态分布，记为$X\sim N(0,1)$．
+\pbgap{5}
+\pbeq{X\sim\varphi(x)=\frac1{\sqrt{2\pi}}\mathrm e^{-\frac{x^2}2}\ ,\quad
+ \Phi(x)=\int_{-\infty}^x\frac1{\sqrt{2\pi}}\mathrm e^{-\frac{t^2}2}\mathrm dt\ ,}
+\pbgap{5}
+\noindent\makebox[0pt][l]{\makebox[\linewidth][r]{\raisebox{-23mm}[0pt][0pt]{\phantomsection\label{pbBStdGraph}\input{pages/figures/figure-036-002}\unskip}}}%
+$\varphi(x)$的图形如\bookcrossref{pbBStdGraph}{图}所示，\par
+\noindent 且
+\pbeq{\pbBSystem{Y=X^2\sim f_Y(y)=\pbBCase{\dfrac1{\sqrt{2\pi y}}\mathrm e^{-\frac y2},&y>0,\\[2bp]0&y\leqslant0.}\\[5bp]
+ Y=|X|\sim f_Y(y)=\pbBCase{\dfrac2{\sqrt{2\pi}}\mathrm e^{-\frac{y^2}2},&y>0,\\[3bp]0,&y\leqslant0}
+ =\pbBCase{2\varphi(y),&y>0,\\\hfil0,&y\leqslant0.}}}
+\pbgap{12}
+\pbBType 计算公式与重要数据．

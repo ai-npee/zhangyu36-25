@@ -1,0 +1,57 @@
+% Source page: pages-109 (printed)
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为 $f(x)=\dfrac{\sin(\sin x)}{2+\cos(\sin x)}$ 是以 $2\pi$ 为周期的周期函数，其各阶导数都是周期不变的周期函数，所以 $f^{(10)}(2\pi)=f^{(10)}(0)$。
+
+\bookproseparagraph 又 $f(x)=\dfrac{\sin(\sin x)}{2+\cos(\sin x)}$ 是奇函数，且 $f(x)$ 的偶数阶导数都是奇函数，所以 $f^{(10)}(0)=0$，即 $f^{(10)}(2\pi)=0$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\BookMapSection[隐函数的二阶导]{\hypertarget{calc-body-6}{}\label{calc-label-6}\hyperlink{calc-map-6}{隐函数的二阶导}}{}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $F[x,y(x)]=0\Rightarrow$ 在 $F[x,y(x)]=0$ 两边对 $x$ 求导，得 $G[x,y(x),y'(x)]=0\Rightarrow y'(x)$；再对 $G[x,y(x),y'(x)]=0$ 求导，得 $y''(x)$。
+\end{bookcjkbody}
+
+\begin{bookexample}[example-4-12]设函数 $y=y(x)$ 由方程 $x^3+y^3+xy=3$ 确定，则
+$\left.[y'(x)e^x]'\right|_{x=1}=\bookchoiceblank$。
+\bookchoices[mode=four,label=paren,content=math]{-\dfrac72 e}{-\dfrac12 e}{\dfrac12 e}{\dfrac72 e}
+\bookrole{解}应选(A)。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $x=1$，得 $1+y^3+y=3$，解得 $y=1$。因此 $y(1)=1$。在方程 $x^3+y^3+xy=3$ 两边对 $x$ 求导，可得
+\[
+3x^2+3y^2y'+y+xy'=0,
+\]
+代入 $x=1$，$y=1$，得
+\[
+3+3y'+1+y'=0,
+\]
+从而 $y'=-1$，即 $y'(1)=-1$。
+
+\bookproseparagraph 在方程 $3x^2+3y^2y'+y+xy'=0$ 两边对 $x$ 求导，可得
+\[
+6x+6y(y')^2+3y^2y''+y'+y'+xy''=0,
+\]
+代入 $x=1$，$y=1$，$y'=-1$，得
+\[
+6+6+3y''-2+y''=0,
+\]
+从而 $y''=-\dfrac52$，即 $y''(1)=-\dfrac52$。因此
+\[
+\left.[y'(x)e^x]'\right|_{x=1}
+=\left.\{[y'(x)+y''(x)]e^x\}\right|_{x=1}
+=[y'(1)+y''(1)]e=-\frac72e.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\BookMapSection[参数方程的二阶导]{\hypertarget{calc-body-7}{}\label{calc-label-7}\hyperlink{calc-map-7}{参数方程的二阶导}}{}
+\[
+\begin{cases}x=x(t),\\y=y(t)\end{cases}\Rightarrow
+\frac{\mathrm dy}{\mathrm dx}
+=\frac{\dfrac{\mathrm dy}{\mathrm dt}}{\dfrac{\mathrm dx}{\mathrm dt}}
+=\frac{y'(t)}{x'(t)}\booklongequal{\text{记为}}\varphi(t),\quad
+\text{则 }\frac{\mathrm d^2y}{\mathrm dx^2}
+=\frac{\dfrac{\mathrm d}{\mathrm dt}\!\left(\dfrac{\mathrm dy}{\mathrm dx}\right)}
+{\dfrac{\mathrm dx}{\mathrm dt}}
+=\frac{\varphi'(t)}{x'(t)}.
+\]

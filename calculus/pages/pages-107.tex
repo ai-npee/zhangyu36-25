@@ -1,0 +1,54 @@
+% Source page: pages-107 (printed)
+\[
+f(x)=\frac\pi4+\sum_{n=0}^{\infty}(-1)^n\cdot\frac{x^{2n+1}}{2n+1}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $2n+1=11$，则 $n=5$，故 $\dfrac{f^{(11)}(0)}{11!}=-\dfrac1{11}$，$f^{(11)}(0)=-10!$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\BookMapSection[特殊点的高阶导数]{\hypertarget{calc-body-4}{}\label{calc-label-4}\hyperlink{calc-map-4}{特殊点的高阶导数}}{}
+\begin{bookquestions}
+\item $f(x)=\bookpiecewise{\dfrac{\sin x}{x},&x\ne0,\\1,&x=0.}$
+\item \textbf{分段函数的分段点。}
+\item \textbf{带绝对值的函数。}
+\end{bookquestions}
+
+\begin{bookexample}[example-4-9]设函数 $y=f(x)$ 由
+$\begin{cases}x=2t+|t|,\\y=|t|\tan t\end{cases}$ 所确定，则在
+$\left(-\dfrac\pi2,\dfrac\pi2\right)$ 内\bookchoiceblank。
+\bookchoices[mode=vertical,label=paren]
+{$f(x)$ 连续，$f'(0)$ 不存在}
+{$f'(0)$ 存在，$f'(x)$ 在 $x=0$ 处不连续}
+{$f'(x)$ 连续，$f''(0)$ 不存在}
+{$f''(0)$ 存在，$f''(x)$ 在 $x=0$ 处不连续}
+
+\bookrole{解}应选(C)。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $t\geq0$ 时，$\begin{cases}x=3t,\\y=t\tan t;\end{cases}$
+当 $t<0$ 时，$\begin{cases}x=t,\\y=-t\tan t,\end{cases}$ 即
+\[
+y=f(x)=\bookpiecewise{\dfrac x3\tan\dfrac x3,&x\geq0,\\-x\tan x,&x<0,}
+\]
+故 $f(x)$ 在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 内连续。
+
+\bookproseparagraph 又
+\[
+\begin{aligned}
+f'_+(0)&=\lim_{x\to0^+}\frac{f(x)-f(0)}{x-0}
+=\lim_{x\to0^+}\frac{\dfrac x3\tan\dfrac x3}{x}=0,\\
+f'_-(0)&=\lim_{x\to0^-}\frac{f(x)-f(0)}{x-0}
+=\lim_{x\to0^-}\frac{-x\tan x}{x}=0,
+\end{aligned}
+\]
+即 $f'_+(0)=f'_-(0)=0$，故 $f'(0)$ 存在且 $f'(0)=0$。
+
+\bookproseparagraph 当 $x>0$ 时，
+\[
+f'(x)=\frac13\tan\frac x3+\frac x9\sec^2\frac x3;
+\]
+\bookproseparagraph 当 $x<0$ 时，
+\[
+f'(x)=-\tan x-x\sec^2x,
+\]

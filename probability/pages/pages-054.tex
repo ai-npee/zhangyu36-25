@@ -1,0 +1,54 @@
+% source-page: pages-054
+\pbturn
+\begin{bookexample}[probexDAC]
+\pbDShort
+设二维随机变量$(X,Y)$的概率密度为
+\pbgap{2.6}
+\pbeq{f(x,y)=A\mathrm e^{-2x^2+2xy-y^2}\ ,\quad -\infty<x<+\infty\ ,\quad-\infty<y<+\infty\ ,}
+\noindent 求常数$A$及条件概率密度$f_{Y\mid X}(y\mid x)$．
+\begin{booksolution}
+\pbBSolAnchor{probexDAC}由“\pbDNoteRef{pbDParametric}”含参概率密度的结构，有$a=2,b=1,c=-2,d=0,e=0$．
+\pbgap{2.6}
+故$\displaystyle\rho=-\frac c2\sqrt{\frac1{ab}}=-\frac{-2}2\sqrt{\frac12}=\frac{\sqrt2}2$，且$\sigma_1^2=\dfrac1{2(1-\rho^2)\cdot a}=\dfrac12$，$\sigma_2^2=\dfrac1{2(1-\rho^2)\cdot b}=1$，于是
+\pbgap{2.6}
+\pbeq{A=\frac1{\pbDBase}=\frac1{2\pi\cdot\dfrac{\sqrt2}2\cdot1\cdot\dfrac{\sqrt2}2}=\frac1\pi\ .}
+\pbgap{2.6}
+或直接计算\qquad$\begin{pbAligned}[t]
+ f_X(x)&=\pbDFullInt f(x,y)\mathrm dy=A\pbDFullInt\mathrm e^{-2x^2+2xy-y^2}\mathrm dy\\[3bp]
+ &=A\pbDFullInt\mathrm e^{-(y-x)^2-x^2}\mathrm dy
+ =A\mathrm e^{-x^2}\pbDFullInt\mathrm e^{-(y-x)^2}\mathrm dy
+ \left(\int_0^{+\infty}\mathrm e^{-x^2}\mathrm dx=\frac{\sqrt\pi}2\right)\\[3bp]
+ &=A\sqrt\pi\mathrm e^{-x^2}\ ,\quad -\infty<x<+\infty\ ,
+\end{pbAligned}$\par
+\noindent 所以
+\pbgap{2.6}
+\pbeq{1=\pbDFullInt f_X(x)\mathrm dx=A\sqrt\pi\pbDFullInt\mathrm e^{-x^2}\mathrm dx=A\pi\ ,}
+\pbgap{2.6}
+\noindent 故$A=\dfrac1\pi$．
+\pbgap{2.6}
+当$x\in(-\infty,+\infty)$时，
+\pbgap{2.6}
+\pbeq{f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}
+ =\frac{\dfrac1\pi\mathrm e^{-2x^2+2xy-y^2}}{\dfrac1{\sqrt\pi}\mathrm e^{-x^2}}
+ =\frac1{\sqrt\pi}\mathrm e^{-x^2+2xy-y^2}
+ =\frac1{\sqrt\pi}\mathrm e^{-(x-y)^2}\ ,\quad -\infty<y<+\infty\ .}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexDAD]
+\pbDShort
+设$X_1$，$X_2$独立同分布于$N(0,1)$，则$\displaystyle P\left\{\pbDFRatio\leqslant1\right\}=$\bookblank[4em]．
+\begin{booksolution}
+\pbBSolAnchor{probexDAD}应填$\dfrac12$．
+\pbgap{2.6}
+记$Y_1=X_1-X_2$，$Y_2=X_1+X_2$，则由于$\begin{vmatrix}1&-1\\1&1\end{vmatrix}\ne0$，故为可逆线性变换，由“\mbox{\pbDNoteRuleRef{pbDTransformNormal}}”可知，$(Y_1,Y_2)$服从二维正态分布，再由“\pbDNoteRuleRef{pbDDifferenceNormal}”可知，$(Y_1,Y_2)\sim N(0,0;2,2;0)$．
+\pbgap{2.6}
+故$\dfrac{Y_1}{\sqrt2}\sim N(0,1)$，$\dfrac{Y_2}{\sqrt2}\sim N(0,1)$，且$Y_1$，$Y_2$相互独立，于是$\dfrac{Y_2^2}2\sim\chi^2(1)$，
+\pbgap{2.6}
+\pbeq{\frac{\dfrac{Y_1}{\sqrt2}}{\sqrt{\dfrac{Y_2^2}2}}=\frac{Y_1}{|Y_2|}=\frac{X_1-X_2}{|X_1+X_2|}\sim t(1)\ .}
+\pbgap{2.6}
+故$\displaystyle\pbDFRatio\sim F(1,1)$，且
+\pbgap{2.6}
+\pbeq{\begin{pbAligned}
+ P\left\{\pbDFRatio\leqslant1\right\}&=1-P\left\{\pbDFRatio>1\right\}\\[3bp]
+ &=1-P\left\{\pbDFRatio>\input{pages/figures/figure-054-001.tex}\right\}
+\end{pbAligned}}

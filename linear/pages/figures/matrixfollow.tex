@@ -1,0 +1,92 @@
+% Source-local mathematical constructions and compact line helpers for 051–060.
+\providecommand\xlongequal[1]{\overset{#1}{=\!=}}
+\newcommand\LAfiftyIndented[1]{\LArow[2]{\hspace*{2em}#1}}
+\newcommand\LAfiftyCircle[2]{\LAfiftyIndented{\LAcircle{#1}#2}}
+\newcommand\LAfiftyAlpha[2]{\LAfiftyIndented{\LAstep{laAlpha}{#1}\alph{laAlpha}.\,#2}}
+\newcommand\LAfiftyStair{\mathord{\vcenter{\hbox{\tikz[x=1bp,y=1bp,line width=.43bp]{
+  \draw(3,-12)--(0,-12)--(0,12)--(3,12) (48,-12)--(51,-12)--(51,12)--(48,12);
+  \draw (13,11)--(26,11)--(26,0)--(36,0)--(36,-11)--(47,-11);}}}}}
+\newcommand\LAfiftyCueRank{\begin{array}{@{}l@{}}
+ \text{\LAblue{可仿\LAfutureEx{ex_mat_rank_inv}{11}，得}}[\LAE-\LAal(k\LAbe\LAT)]^{-1}=\LAE-l\LAal\LAbe\LAT,\\
+ \text{\LAblue{其中}}l=\dfrac{k}{k\LAbe\LAT\LAal-1}
+\end{array}}
+
+\makeatletter
+% Allow a math title and a short text-only outline entry to travel separately.
+\NewDocumentCommand{\LAfiftyMethod}{O{} m m}{%
+  \par\refstepcounter{laMethod}\label{#2}%
+  \LAmark{3}{（\arabic{laMethod}）\if\relax\detokenize{#1}\relax#3\else#1\fi}%
+  \noindent\hspace*{2em}{\bfseries\LAconditional{map_#2}{（\arabic{laMethod}）#3．}}\par\nobreak\LAcycle}
+\makeatother
+\newcommand\LAfiftyAdjA{\LAcol{0&0&0\\0&1&a\\0&0&1}}
+\newcommand\LAfiftyAdjB{\LAcol{1&0&0\\0&0&0\\0&0&0}}
+\newcommand\LAfiftyAdjP{\LAcol{1&0&0\\-1&1&0\\-1&0&1}}
+\newcommand\LAfiftyFactorA{\LAcol{1&1&1&1\\1&1&1&1\\2&1&0&-1\\-1&0&1&2}}
+\newcommand\LAfiftyFactorB{\LAcol{1&1\\1&1\\0&1\\1&0}}
+\newcommand\LAfiftyFactorC{\LAcol{-1&0&1&2\\2&1&0&-1}}
+\newcommand\LAfiftyFactorCols{[\LAal_1,\LAal_2,\LAal_3,\LAal_4]}
+\newcommand\LAfiftyFullP{\LAcol{1&0&0\\-2&1&0\\-1&1&1}}
+\newcommand\LAfiftyFullQ{\LAcol{1&0&-2&4\\0&1&1&-2\\0&0&1&0\\0&0&0&1}}
+% Matrix glyphs use the same native array as the body. TikZ adds only printed
+% rules/arrows; overlay annotations cannot alter the preceding or following atom.
+\newcommand\LAfiftyMatrix[2]{\mathord{\tikz[baseline=(mat.base),x=1bp,y=1bp]{
+  \node[inner sep=0pt,outer sep=0pt] (mat) {$\LAcol{#2}$};
+  \begin{scope}[overlay]#1\end{scope}}}}
+\tikzset{fiftyCueArrow/.style={draw=LAcyan,line width=.40bp,-{Stealth[length=3.3bp,width=2.5bp]}},
+        fiftyCueTiny/.style={text=LAcyan,font=\fontsize{6.55bp}{8.4bp}\selectfont\LAnoteface,inner sep=.5pt}}
+\newcommand\LAfiftyMatrixA[1]{\LAfiftyMatrix{%
+  \draw[fiftyCueArrow] ([xshift=-.7bp,yshift=-4bp]mat.north east) to[bend left=44]
+                      node[fiftyCueTiny,right] {$(-2)$倍加至} ([yshift=-18bp]mat.north east);
+  \draw[fiftyCueArrow] ([xshift=-.3bp,yshift=-4bp]mat.north east) to[bend left=40]
+                      node[fiftyCueTiny,right,pos=.85,xshift=.6bp] {1倍加至} ([yshift=-32bp]mat.north east);
+}{#1}\mkern42mu}
+\newcommand\LAfiftyMatrixB[1]{\LAfiftyMatrix{%
+  \draw[fiftyCueArrow] ([yshift=-18bp]mat.north east) to[bend left=36]
+                      node[fiftyCueTiny,right,xshift=1bp] {1倍加至} ([yshift=-32bp]mat.north east);
+}{#1}\mkern18mu}
+\newcommand\LAfiftyMatrixC[1]{\LAfiftyMatrix{%
+  \draw[fiftyCueArrow] ([xshift=6bp]mat.north west) to[bend left=56]
+    node[fiftyCueTiny,above,pos=.5,xshift=-22bp] {$(-2)$倍加至} ([xshift=35bp]mat.north west);
+  \draw[fiftyCueArrow] ([xshift=22bp]mat.north west) to[bend left=33]
+    node[fiftyCueTiny,above,pos=.5,xshift=6bp] {1倍加至} ([xshift=35bp]mat.north west);
+  \draw[fiftyCueArrow] ([xshift=21bp]mat.south west) to[bend right=17]
+    node[fiftyCueTiny,below] {$(-2)$倍加至} ([xshift=52bp]mat.south west);
+  \draw[fiftyCueArrow] ([xshift=6bp]mat.south west) to[bend right=52]
+    node[fiftyCueTiny,below] {4倍加至} ([xshift=52bp]mat.south west);
+}{#1}}
+% Equal-width native columns make the block separators reproducible.
+\newcommand\LAfiftySplit[3]{\begingroup
+ \setlength\arraycolsep{4.8bp}%
+ \LAfiftyMatrix{%
+   \pgfmathsetmacro{\fiftyColFrac}{#1/(2*#1+.25)}%
+   \pgfmathsetmacro{\fiftyRowFrac}{#2/(2*#2+ifthenelse(#1==4,1,0))}%
+   \ifnum#1=4\pgfmathsetmacro{\fiftyColFrac}{.576}\fi%
+   \draw[LAcyan, densely dotted,line width=.38bp]
+     ($(mat.north west)!\fiftyColFrac!(mat.north east)$)--($(mat.south west)!\fiftyColFrac!(mat.south east)$)
+     ($(mat.north west)!\fiftyRowFrac!(mat.south west)$)--($(mat.north east)!\fiftyRowFrac!(mat.south east)$);%
+ }{#3}\endgroup}
+\newcommand\LAfiftyHintLine[1]{\LArow[0]{\bookblueannotation{#1}}}
+\newcommand\LAfiftyUnder[2]{%
+  \mathord{\tikz[baseline=(m.base)]{%
+    \node[inner sep=0pt,outer sep=0pt](m){$#1$};%
+    \begin{scope}[overlay]%
+      \node[fiftyCueTiny,below=4.6mm,inner sep=0pt](word)at(m.south){#2};%
+      \draw[fiftyCueArrow](word.north)--([yshift=-.7bp]m.south);%
+    \end{scope}%
+  }}}
+
+\providecommand\LAparenref[1]{\bookcrossref{#1}{（\ref*{#1}）}}
+\providecommand\iddots{\mathinner{\raisebox{.1em}{.}\raisebox{.43em}{.}\raisebox{.76em}{.}}}
+\newcommand\LAfiftyQ{\LAma Q}
+\newcommand\LAfiftyXvec{\LAma x}
+\newcommand\LAfiftyGamma{\LAma\gamma}
+\newcommand\LAfiftyXi{\LAma\xi}
+\newcommand\LAfiftyStd{\LAm{\LAE_r}\LAO\LAO\LAO}
+\newcommand\LAfiftyAug[2]{\bigl[#1\,\mathbin{\vcenter{\hbox{\tikz \draw[densely dotted,line width=.46bp] (0,0)--(0,7bp);}}}\,#2\bigr]}
+\newcommand\LAfiftyArrow[1]{\xrightarrow{\;\text{#1}\;}}
+\newcommand\LAfiftyCol[2]{\LAcol{#1\\#2}}
+\newcommand\LAfiftyGen[3]{\LAcol{#1_{11}& #1_{12}&\cdots&#1_{1#3}\\#1_{21}& #1_{22}&\cdots&#1_{2#3}\\\vdots&\vdots&&\vdots\\#1_{#21}& #1_{#22}&\cdots&#1_{#2#3}}}
+\newcommand\LAfiftyRankMark{\mathord{\tikz[baseline=(why.center),x=1bp,y=1bp]{
+  \node[inner sep=0pt,outer sep=0pt,anchor=west,text=LAcyan] (why) {$\LAfiftyCueRank$};
+  \draw[fiftyCueArrow,overlay] ([xshift=-105bp,yshift=12.5bp]why.north west)
+    to[bend left=15] ([xshift=-1.5bp,yshift=-2.4bp]why.north west);}}}

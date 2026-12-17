@@ -1,0 +1,50 @@
+% Physical 420 / print 403. Curvature example 15.23 opens and continues.
+\begin{bookexample}[example-15-23]
+{\zhangyuHei（仅数学一、数学二）}求一条凹曲线 $y=y(x)$（$x\geq1$）的表达式，已知其上任一点处的曲率
+$k=\dfrac{1}{2y^2\cos\alpha}$，其中 $\alpha$ 为该曲线在相应点处的切线的倾角，$\cos\alpha>0$。
+并设曲线在点 $(3,2)$ 处的切线的倾角为 $45^\circ$。
+\bookrole{解}由 $\tan\alpha=y'$ 并且 $\cos\alpha>0$，所以
+\[
+ \cos\alpha=\frac{1}{\sqrt{1+\tan^2\alpha}}=\frac{1}{\sqrt{1+(y')^2}},
+\]
+由题设 $y''>0$，所以
+\[
+ \frac{y''}{[1+(y')^2]^{3/2}}=\frac{[1+(y')^2]^{1/2}}{2y^2},
+\]
+得微分方程
+\[
+ 2y^2y''=[1+(y')^2]^2.
+\]
+\begin{booktext}
+这是缺 $x$ 的二阶微分方程，按常规办法解之。令 $y'=p$，$y''=\dfrac{\mathrm dp}{\mathrm dx}=p\dfrac{\mathrm dp}{\mathrm dy}$，则方程化为
+\[
+ 2y^2p\frac{\mathrm dp}{\mathrm dy}=(1+p^2)^2,
+\]
+分离变量，得
+\[
+ \frac{2p\,\mathrm dp}{(1+p^2)^2}=\frac{\mathrm dy}{y^2},
+\]
+两边积分得
+\[
+ \frac{1}{1+p^2}=\frac1y+C_1=\frac{1+C_1y}{y},
+\]
+整理得
+\[
+ p^2=\frac{(1-C_1)y-1}{1+C_1y}.
+\]
+
+初始条件为 $\left.y\right|_{x=3}=2$，$\left.p\right|_{x=3}=\left.y'\right|_{x=3}=1$。
+将 $y=2$，$p=1$ 代入上式，得
+\[
+ 1=\frac{2(1-C_1)-1}{1+2C_1},
+\]
+解得 $C_1=0$，所以 $p^2=y-1$，则
+\[
+ \frac{\mathrm dy}{\mathrm dx}=\sqrt{y-1},
+\]
+再分离变量，得
+\[
+ \frac{\mathrm dy}{\sqrt{y-1}}=\mathrm dx,
+\]
+\end{booktext}
+% Original p404 continues the same example with the integral result.

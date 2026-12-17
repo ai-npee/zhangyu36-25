@@ -1,0 +1,38 @@
+% 原印122，物理138。同例8.1闭，8.2及8.3均闭。
+\par\indent 令 $\LSimP=[\LSimXi_1,\,\LSimXi_2,\,\LSimXi_3]
+=\begin{bmatrix}-1&0&1\\1&0&1\\0&1&1\end{bmatrix}$，则 $\LSimP^{-1}\LAA\LSimP=\LSBDiii113$．
+\par\indent\LAcircle{ex_sim_1_three}当 $\lambda_1=\lambda_3=3$ 时，有 $b=3$．因为 $\LAA$ 相似于对角矩阵，所以 $r(3\LAE-\LAA)=1$，故 $a=-1$．
+
+解方程组 $(3\LAE-\LAA)\LSBX=\LAZ$，得 $\LAA$ 的对应于特征值 $3$ 的线性无关的特征向量 $\LSBEta_1=\LSBVi110$，$\LSBEta_2=\LSBVi001$．
+
+对于 $\lambda_2=1$，解方程组 $(\LAE-\LAA)\LSBX=\LAZ$，得 $\LAA$ 的对应于特征值 $1$ 的特征向量 $\LSBEta_3=\LSBVi{-1}11$．
+
+令 $\LSimP=[\LSBEta_1,\,\LSBEta_2,\,\LSBEta_3]=\begin{bmatrix}1&0&-1\\1&0&1\\0&1&1\end{bmatrix}$，则 $\LSimP^{-1}\LAA\LSimP=\LSBDiii331$．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_sim_2]
+设 $\LAA$ 是 $n$ 阶非零矩阵，若存在正整数 $k$（$k>1$）使得 $\LAA^k=\LAO$，证明：$\LAA$ 不可相似对角化．
+\begin{bookproof}
+设 $\lambda$ 是 $\LAA$ 的特征值，$\LSimXi\ne\LAZ$ 是 $\LAA$ 的属于 $\lambda$ 的特征向量，则 $\LAA\LSimXi=\lambda\LSimXi$；由第7讲的“\bookcrossref{eigen_zero_one}{二、3.（3）\LAdigit1}”，因 $\LAA^k=\LAO$，故 $\lambda^k=0$，即 $\lambda_1=\lambda_2=\cdots=\lambda_n=0$，$\LAA$ 的特征值全是零．
+
+若 $\LAA$ 能与对角矩阵 $\LSimL$ 相似，则 $\LSimL$ 的主对角线元素为 $\LAA$ 的全部特征值 $\lambda_1,\lambda_2,\ldots,\lambda_n$．而 $\lambda_1=\lambda_2=\cdots=\lambda_n=0$，于是 $\LSimL=\LAO$，即存在可逆矩阵 $\LSimP$，使得
+\LAeq[2]{\LAA=\LSimP\LSimL\LSimP^{-1}=\LSimP\LAO\LSimP^{-1}=\LAO,}
+这与题设 $\LAA\ne\LAO$ 矛盾，故 $\LAA$ 不可相似对角化．
+\end{bookproof}
+\begin{booknote}
+若懂得了\bookcrossref{ex_sim_2}{例8.2}的道理，命题中若出现
+$\begin{bmatrix}0&0&1\\0&0&0\\0&0&0\end{bmatrix}$、$\begin{bmatrix}0&1&1\\0&0&1\\0&0&0\end{bmatrix}$，因
+\LAeq[1]{\begin{bmatrix}0&0&1\\0&0&0\\0&0&0\end{bmatrix}^{\!2}=\LAO,\quad
+\begin{bmatrix}0&1&1\\0&0&1\\0&0&0\end{bmatrix}^{\!3}=\LAO,}
+而它们本身不是零矩阵，则可直接判别出其不可相似对角化．
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[ex_sim_3]
+设
+\LAeq[1]{\LAA=\begin{bmatrix}k&a_1&a_2\\0&k&a_3\\0&0&k\end{bmatrix},\quad
+ \LAB=\begin{bmatrix}k&0&0\\b_1&k&0\\b_2&b_3&k\end{bmatrix},}
+$a_i$ 与 $b_i$（$i=1,2,3$）均不全为零，证明：$\LAA$、$\LAB$ 均不可相似对角化．
+\begin{bookproof}
+设 $\lambda_{\LAA}$、$\lambda_{\LAB}$ 分别是 $\LAA$、$\LAB$ 的特征值，由 $|\lambda_{\LAA}\LAE-\LAA|=0$、$|\lambda_{\LAB}\LAE-\LAB|=0$，知 $\LAA$、$\LAB$ 的特征值全为 $k$．若 $\LAA$、$\LAB$ 均能与对角矩阵 $\LSimL$ 相似，则 $\LSimL=k\LAE$，即存在可逆矩阵 $\LSimP$、$\LSimQ$，使得 $\LSimP^{-1}\LAA\LSimP=\LSimL=k\LAE$、$\LSimQ^{-1}\LAB\LSimQ=\LSimL=k\LAE$，也即 $\LAA=\LSimP(k\LAE)\LSimP^{-1}=k\LAE$、$\LAB=\LSimQ(k\LAE)\LSimQ^{-1}=k\LAE$，这与题设 $a_i$ 与 $b_i$（$i=1,2,3$）均不全为零矛盾，故 $\LAA$、$\LAB$ 均不可相似对角化．
+\end{bookproof}
+\end{bookexample}

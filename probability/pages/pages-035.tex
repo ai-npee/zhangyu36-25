@@ -1,0 +1,55 @@
+% source-page: pages-035
+\pbturn\pbBDense
+\pbBHeading{pbBGamma}{连续型第\texorpdfstring{$r$}{r}次冲击分布（\texorpdfstring{$\Gamma$}{Γ}分布）}
+\begin{booktext}
+当$t>0$时，\quad $A=\{T\leqslant t\}$表示第$n$个质点在不晚于时刻$t$到来；\par
+$B=\{N_t\geqslant n\}$表示在时间$[0,t]$上，有不少于$n$个质点到来，即$A$与$B$是相等事件．\par
+故$P(A)=P(B)$，即$P\{T\leqslant t\}=P\{N_t\geqslant n\}=\sum_{k=n}^{\infty}\dfrac{(\lambda t)^k}{k!}\mathrm e^{-\lambda t},t>0$．\par
+又令$I_2=\int_t^{+\infty} x^{2-1}\mathrm e^{-\lambda x}\mathrm dx=\dfrac{\mathrm e^{-\lambda t}\cdot t}{\lambda}+\dfrac{\mathrm e^{-\lambda t}\cdot t^0}{\lambda^2}$，且
+\par\noindent\begin{tikzpicture}[baseline=(deriv.north)]
+\node[inner sep=0pt,outer sep=0pt](deriv){\begin{minipage}{.805\linewidth}
+\pbeq{\begin{pbAligned}
+ \frac{\lambda^2}{\Gamma(2)}\cdot I_2&=\frac{\lambda^2}1\cdot \left(\frac{\mathrm e^{-\lambda t}\cdot t}\lambda+
+ \frac{\mathrm e^{-\lambda t}\cdot t^0}{\lambda^2}\right)=\mathrm e^{-\lambda t}\big[(\lambda\cdot t)^1+(\lambda\cdot t)^0\big]\\[3bp]
+ &=\sum_{k=0}^{2-1}\frac{(\lambda t)^k}{k!}\mathrm e^{-\lambda t}.
+\end{pbAligned}}
+\pbgap{9}
+\noindent\hspace*{2em}设$\dfrac{\lambda^n}{\Gamma(n)}
+ \bookprintedmathcue[annotation-layout=overlay,direction=above,flow=none,mark=rectangle,gap=.8mm,mark-padding=.35mm]
+ {\int_t^{+\infty}x^{n-1}\mathrm e^{-\lambda x}\mathrm dx}{$=I_n$}
+ =\sum_{k=0}^{n-1}\dfrac{(\lambda t)^k}{k!}\mathrm e^{-\lambda t}$，则
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+ \frac{\lambda^{n+1}}{\Gamma(n+1)}\int_t^{+\infty}x^n\mathrm e^{-\lambda x}\mathrm dx
+ &=\frac{\lambda^n\cdot\lambda}{\Gamma(n)\cdot n}\left(-\frac1\lambda\right)\int_t^{+\infty}x^n\mathrm d(\mathrm e^{-\lambda x})\\[3bp]
+ &=\frac{\lambda^n}{\Gamma(n)}\cdot\frac\lambda n\left(-\frac1\lambda\right)(-t^n\mathrm e^{-\lambda t}-n\cdot I_n)\\[3bp]
+ &=\frac{\lambda^n}{\Gamma(n)}I_n+\frac{\lambda^n}{\Gamma(n)}\cdot\frac{t^n\mathrm e^{-\lambda t}}n
+ =\sum_{k=0}^n\frac{(\lambda t)^k}{k!}\mathrm e^{-\lambda t}.
+\end{pbAligned}}
+\noindent\hspace*{2em}证毕．
+\pbgap{5}
+\pbBLead{\hspace*{1em}于是}{F_T(t)=\sum_{k=n}^{\infty}\frac{(\lambda t)^k}{k!}\mathrm e^{-\lambda t}
+ =\sum_{k=0}^{\infty}\frac{(\lambda t)^k}{k!}\mathrm e^{-\lambda t}
+ -\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}\mathrm e^{-\lambda t}}
+\pbeq{=\frac{\lambda^n}{\Gamma(n)}\int_0^{+\infty}x^{n-1}\mathrm e^{-\lambda x}\mathrm dx
+ -\frac{\lambda^n}{\Gamma(n)}\int_t^{+\infty}x^{n-1}\mathrm e^{-\lambda x}\mathrm dx
+ =\frac{\lambda^n}{\Gamma(n)}\int_0^t x^{n-1}\mathrm e^{-\lambda x}\mathrm dx,}
+\noindent 其中$\Gamma(n)=\int_0^{+\infty}x^{n-1}\mathrm e^{-x}\mathrm dx$．
+\end{minipage}};
+\draw[draw=pbblue,line width=.35bp]([xshift=.5mm]deriv.north east)
+ to[out=0,in=90] ([xshift=4mm,yshift=-7mm]deriv.north east)
+ --([xshift=4mm,yshift=4mm]deriv.east)to[out=-90,in=180]([xshift=6.5mm]deriv.east)
+ to[out=180,in=90]([xshift=4mm,yshift=-4mm]deriv.east)
+ --([xshift=4mm,yshift=7mm]deriv.south east)
+ to[out=-90,in=0] ([xshift=.5mm]deriv.south east);
+\node[anchor=west,text width=20.25mm,inner sep=0pt,text=pbblue,font=\kaishu\pbsize{8.1}{11.5},align=justify] at ([xshift=7.3mm]deriv.east){此过程作为对微积分学的计算训练，供学有余力的考生参考．};
+\end{tikzpicture}\par
+$T\sim f_T(x)=\dfrac{\lambda^n}{\Gamma(n)}x^{n-1}\mathrm e^{-\lambda x}$，$x\geqslant0$．此称为$\Gamma$分布，记作$T\sim Ga(n,\lambda)$．如$X\sim f(x)=\pbBCase{\theta^2x\mathrm e^{-\theta x},&x>0,\\0,&\text{其他},}$
+\pbBLead{则}{X\sim Ga(2,\theta),\quad EX=\frac2\theta,\quad DX=\frac2{\theta^2}\ .}
+如同给出\bookcrossref{pbBPascal}{帕斯卡分布}后的分析，若令$T_i$表示第$i-1$个质点与第$i$个质点到来的时间间隔，有$T=T_1+T_2+\cdots+T_n$，其中$T_i\overset{iid}\sim E(\lambda)$．也就是说，当参数$r=n$（正整数）时，$\Gamma$分布是$n$个独立同分布的指数分布的$T_i$的和的分布．由$ET_i=\dfrac1\lambda$，$DT_i=\dfrac1{\lambda^2}$，则$ET=\dfrac n\lambda$，$DT=\dfrac n{\lambda^2}$．\par
+在引入$\Gamma$分布后，我们可以提出如下一个极为重要的分布——\bookcrossref{pbBBeta}{贝塔分布}（$Be(a,b)$）．
+\end{booktext}
+\pbBHeading{pbBBeta}{概率的概率（贝塔分布）}
+\begin{booktext}
+大千世界，处处有所谓“百分之多少”比率的说法，如果商品的市场占有率，今天降水的概率，学生考试的及格率，记这些“比率”为随机变量，它们显然取值于（0，1）．这就是所谓概率的概率．那么这样的随机变量服从何种概率规律呢？设
+\pbeq{X\sim f(x)=\pbBCase{\dfrac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}x^{a-1}(1-x)^{b-1},&0<x<1,\\[4bp]0,&\text{其他}.}}

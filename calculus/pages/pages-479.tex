@@ -1,0 +1,45 @@
+% Original printed 479 / physical 496. Editable gravity and moment cards.
+\begingroup
+\newcommand{\TripleForcePlanar}[1]{%
+ \iint_DG\frac{\rho(x,y)}{(x-x_0)^2+(y-y_0)^2}\cdot\\
+ &\quad\frac{#1-#1_0}{\sqrt{(x-x_0)^2+(y-y_0)^2}}\mathrm dx\mathrm dy}
+\newcommand{\TripleForceSpace}[1]{%
+ \iiint_\Omega G\frac{\rho(x,y,z)}{(x-x_0)^2+(y-y_0)^2+(z-z_0)^2}\cdot\\
+ &\quad\frac{#1-#1_0}{\sqrt{(x-x_0)^2+(y-y_0)^2+(z-z_0)^2}}
+ \mathrm dx\mathrm dy\mathrm dz}
+\begin{bookguidedmap}[bookblue!79!cyan]{210}
+\TripleEighteenMapStyles
+\node[t18leaf] (grav) at (86,7) {\TripleEighteenMapMark{gravity}\TripleEighteenGoBody{gravity}{10.3 求引力}};
+\node[t18text=65mm,anchor=north] (gp) at (43,22) {%
+ 当平面薄板 $D$ 的面密度为 $\rho(x,y)$ 时，该薄板对位于薄板外一点 $(x_0,y_0)$ 处的单位质点的引力为\\[2pt]
+ $\displaystyle\begin{aligned}
+ F_x&=\TripleForcePlanar{x},\\
+ F_y&=\TripleForcePlanar{y}.
+ \end{aligned}$};
+\node[t18text=84mm,anchor=north] (gs) at (122,22) {%
+ 当空间物体 $\Omega$ 的体密度为 $\rho(x,y,z)$ 时，其对位于物体外一点 $(x_0,y_0,z_0)$ 处的单位质点的引力为\\[2pt]
+ $\displaystyle\begin{aligned}
+ F_x&=\TripleForceSpace{x},\\
+ F_y&=\TripleForceSpace{y},\\
+ F_z&=\TripleForceSpace{z}.
+ \end{aligned}$};
+\TripleEighteenSplit{grav}{gp}{gs}
+\node[t18leaf] (inert) at (86,118) {\TripleEighteenMapMark{inertia}\TripleEighteenGoBody{inertia}{10.4 求转动惯量}};
+\node[t18text=65mm,anchor=north] (ip) at (43,134) {%
+ 当平面薄板 $D$ 的面密度为 $\rho(x,y)$ 时，利用二重积分的定义可得此薄板的关于 $x$ 轴的转动惯量为\\[1pt]
+ $\displaystyle I_x=\iint_D\rho(x,y)y^2\,\mathrm dx\mathrm dy,$\\[2pt]
+ 关于 $y$ 轴的转动惯量为\\[1pt]
+ $\displaystyle I_y=\iint_D\rho(x,y)x^2\,\mathrm dx\mathrm dy,$\\[2pt]
+ 关于原点 $O$ 的转动惯量为\\[1pt]
+ $\displaystyle I_O=\iint_D\rho(x,y)(x^2+y^2)\,\mathrm dx\mathrm dy.$};
+\node[t18text=84mm,anchor=north] (is) at (122,134) {%
+ 当空间物体 $\Omega$ 的体密度为 $\rho(x,y,z)$ 时，其关于 $x$ 轴、$y$ 轴、$z$ 轴和原点 $O$ 的转动惯量分别为\\[2pt]
+ $\displaystyle\begin{aligned}
+ I_x&=\iiint_\Omega\rho(x,y,z)(y^2+z^2)\,\mathrm dx\mathrm dy\mathrm dz,\\
+ I_y&=\iiint_\Omega\rho(x,y,z)(x^2+z^2)\,\mathrm dx\mathrm dy\mathrm dz,\\
+ I_z&=\iiint_\Omega\rho(x,y,z)(x^2+y^2)\,\mathrm dx\mathrm dy\mathrm dz,\\
+ I_O&=\iiint_\Omega\rho(x,y,z)(x^2+y^2+z^2)\,\mathrm dx\mathrm dy\mathrm dz.
+ \end{aligned}$};
+\TripleEighteenSplit{inert}{ip}{is}
+\end{bookguidedmap}
+\endgroup

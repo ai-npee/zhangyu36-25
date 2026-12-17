@@ -1,0 +1,56 @@
+% source-page: pages-100
+\pbturn
+\pbECompact
+\pbeq{\pbBCov(X_i,\pbHX)=\pbBCov\left(X_i,\frac{X_i}n\right)+\pbBCov\left(X_i,\frac1n\sum_{j\ne i}^n X_j\right)=\frac1n DX_i=\frac1n\ ,\quad i=1,2,\cdots,n,}
+\pbgap{5}
+\pbeq{\pbBCov(\pbHX,\pbHX)=D\pbHX=\frac1n\ .}
+\pbgap{5}
+故$\pbBCov(Y_1,Y_n)=0-\dfrac1n-\dfrac1n+\dfrac1n=-\dfrac1n$．
+\pbgap{6}
+\pbAnswer{pbHAqC}由$Y_1+Y_n=X_1-\pbHX+X_n-\pbHX=\dfrac{n-2}n X_1+\dfrac{n-2}n X_n-\dfrac2n\sum_{i=2}^{n-1}X_i$知，$Y_1+Y_n$为相互独立的正态随机变量的线性组合，且由$E(Y_1+Y_n)=0$，有$P\{Y_1+Y_n\leqslant0\}=\dfrac12$．
+\end{booksolution}
+\end{bookexample}
+\pbgap{5}
+\pbsec{pbHSampling}{判别统计量的分布}
+\begin{booktext}
+定义：统计量的分布称为抽样分布．
+\end{booktext}
+\pbgap{10}
+\pbBTopic{pbHNormal}{正态分布}
+\pbBHeading{pbHNormalDef}{概念}
+\begin{booktext}
+\pbBDense
+如果$X$的概率密度为
+\pbgap{8}
+\pbeq{f(x)=\frac1{\sqrt{2\pi}\sigma}\mathrm e^{-\frac12\left(\frac{x-\mu}\sigma\right)^2}(-\infty<x<+\infty)\ ,}
+\noindent 其中$-\infty<\mu<+\infty$，$\sigma>0$，则称$X$服从参数为$(\mu,\sigma^2)$的\pbterm{正态分布}或称$X$为\pbterm{正态变量}，记为$X\sim N(\mu,\sigma^2)$．
+\end{booktext}
+\pbBHeading{pbHNormalAlpha}{\texorpdfstring{上$\alpha$分位数}{上α分位数}}
+\begin{booktext}
+\pbBDense
+\pbSide{-23}{figure-100-001}
+\hspace*{2em}\hangindent=-37mm\hangafter=0 若$X\sim N(0,1)$，$\pbHalpha$，则称$\mu_\alpha$为标准正态分布的\pbterm{上$\alpha$分位数}（见\bookcrossref{pbHNormalPlot}{图}）．\par
+\end{booktext}
+\pbgap{10}
+\begin{booknote}[top=7bp,bottom=7bp]
+\pbFNoteTight
+某分布上$\alpha$分位数（亦称上$\alpha$分位点）为$\mu_\alpha$意指：点$\mu_\alpha$上侧（即右侧），该概率密度曲线下方，$x$轴上方的图形的面积为$\alpha$．
+\end{booknote}
+\pbgap{10}
+\pbBHeading{pbHNormalProp}{性质}
+\begin{booktext}
+\pbECompact
+$f(x)$的图形关于直线$x=\mu$对称，即$f(\mu-x)=f(\mu+x)$，并在$x=\mu$处有唯一最大值
+\pbgap{7}
+\pbeq{f(\mu)=\frac1{\sqrt{2\pi}\sigma}\ .}
+\pbgap{7}
+称$\mu=0$，$\sigma=1$时的正态分布$N(0,1)$为\pbterm{标准正态分布}，通常记标准正态分布的概率密度为$\varphi(x)=\dfrac1{\sqrt{2\pi}}\mathrm e^{-\frac12x^2}$，分布函数为$\Phi(x)=\dfrac1{\sqrt{2\pi}}\int_{-\infty}^x\mathrm e^{-\frac{t^2}2}\mathrm dt$．显然$\varphi(x)$为偶函数，且有
+\pbgap{6}
+\pbeq{\Phi(0)=\frac12,\Phi(-x)=1-\Phi(x)\ .}
+\end{booktext}
+\pbgap{5}
+\pbBTopic{pbHChi}{\texorpdfstring{$\chi^2$分布}{χ²分布}}
+\pbBHeading{pbHChiDef}{概念}
+\begin{booktext}
+\pbBDense
+若随机变量$X_1,X_2,\cdots,X_n$相互独立，且都服从标准正态分布，则随机变量$X=\pbGsum X_i^2$服从自由度为$n$%

@@ -1,0 +1,39 @@
+% Original printed 491 / physical 508. Finishes Cartesian mechanics; Example 18.7 is open.
+\bookcircled{2}计算方法。
+
+如图所示，有
+\[
+ \TripleEighteenF=\iint_{D_{xy}}\mathrm d\sigma
+ \int_{z_1(x,y)}^{z_2(x,y)}f(x,y,z)\,\mathrm dz.
+\]
+\TripleEighteenBodyTwo
+ {\TripleEighteenSliceSolid{0}{1}{}\par (a)}
+ {\TripleEighteenSliceSolid{1}{1}{}\par (b)}
+
+\bookanswerstep {\zhangyuHei 先二后一法（先 $xy$ 后 $z$ 法，也叫定限截面法）。}\par
+\bookcircled{1}适用场合。
+
+$\Omega$ 是旋转体，其旋转曲面方程为 $\Sigma\colon z=z(x,y)$，如图所示。
+\begin{center}\TripleEighteenRotSolid{0}\end{center}
+\bookcircled{2}计算方法。
+
+如图所示，有
+\[
+ \TripleEighteenF=\int_a^b\mathrm dz\iint_{D_z}f(x,y,z)\,\mathrm d\sigma.
+\]
+\begin{center}\TripleEighteenRotSolid{1}\end{center}
+
+\begin{bookexample}[example-18-7]
+设锥面 $\Sigma$ 的顶点是 $A(0,1,1)$，准线是
+\(\begin{cases}x^2+y^2=1,\\z=0,\end{cases}\) 直线 $L$ 过顶点 $A$
+和准线上任一点 $M_1(x_1,y_1,0)$，$\Omega$ 是 $\Sigma(0\le z\le1)$ 与平面 $z=0$ 所围成的锥体。
+\par\noindent\begin{minipage}[c]{.58\linewidth}
+（1）求 $L$ 和 $\Sigma$ 的方程；\par
+（2）求 $\Omega$ 的形心坐标。
+\end{minipage}\hfill
+\begin{minipage}[c]{.38\linewidth}\centering
+\TripleEighteenConeA\par\booknavigationanchor{triple18-example-18-7-fig-a}(a)
+\end{minipage}\par
+\setcounter{bookanswerstep}{0}
+\bookrole{解}\bookanswerstep 如图\booknavigationlink{triple18-example-18-7-fig-a}{(a)}所示，
+从顶点 $A$ 到准线上任一点 $M_1(x_1,y_1,0)$ 作

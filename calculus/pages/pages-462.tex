@@ -1,0 +1,54 @@
+% Printed 462 / physical 479; end of Chapter 16. Printed 463 starts Chapter 17.
+\begin{bookexample}[example-16-76]
+已知函数 $f(x)=x+1$，若其傅里叶展开式
+$f(x)=\dfrac{a_0}{2}+\displaystyle\sum_{n=1}^{\infty}a_n\cos nx$，$x\in[0,\pi]$，则
+$\displaystyle\lim_{n\to\infty} n^2\sin a_{2n-1}=\bookblank[4em]$。
+\bookrole{解}应填 $-\dfrac1\pi$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 这是余弦级数，则
+\[
+\begin{aligned}
+ a_n&=\frac2\pi\int_0^\pi(x+1)\cos nx\,\mathrm dx
+    =\frac2\pi\int_0^\pi x\cos nx\,\mathrm dx
+    =\frac2{n\pi}\int_0^\pi x\,\mathrm d(\sin nx)\\
+    &=\frac2{n\pi}\left(\left.x\sin nx\right|_0^\pi-\int_0^\pi\sin nx\,\mathrm dx\right)
+     =\left.\frac2{n\pi}\cdot\frac1n\cos nx\right|_0^\pi\\
+    &=\frac2{n^2\pi}\big[(-1)^n-1\big],\qquad n=1,2,\cdots.
+\end{aligned}
+\]
+
+\bookproseparagraph 于是 $a_{2n-1}=\dfrac2{(2n-1)^2\pi}\big[(-1)^{2n-1}-1\big]
+ =-\dfrac4{(2n-1)^2\pi}$，此时
+\[
+ \lim_{n\to\infty}n^2\sin a_{2n-1}
+ =\lim_{n\to\infty}n^2\sin\frac{-4}{(2n-1)^2\pi}
+ =\lim_{n\to\infty}n^2\cdot\frac{-4}{(2n-1)^2\pi}=-\frac1\pi.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-77]
+证明 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}\cos nx}{n^2}
+ =\dfrac{\pi^2}{12}-\dfrac{x^2}{4}$，$-\pi\le x\le\pi$，并求数项级数
+$\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{n^2}$ 的和。
+\bookrole{解}记 $f(x)=x^2$，$x\in[-\pi,\pi]$，将 $f(x)=x^2$ 在 $[-\pi,\pi]$ 上展开成余弦级数，则 $b_n=0$，且
+\[
+ a_0=\frac2\pi\int_0^\pi x^2\,\mathrm dx=\frac23\pi^2,
+\]
+\[
+\begin{aligned}
+ a_n&=\frac2\pi\int_0^\pi x^2\cos nx\,\mathrm dx\\
+  &=\left.\frac2\pi\left(\frac{x^2}{n}\sin nx+\frac{2x}{n^2}\cos nx
+                   -\frac2{n^3}\sin nx\right)\right|_0^\pi\\
+  &=\frac2\pi\cdot(-1)^n\frac{2\pi}{n^2}
+   =4\frac{(-1)^n}{n^2}\quad(n=1,2,\cdots),
+\end{aligned}
+\]
+故其傅里叶级数展开式为 $x^2=\dfrac{\pi^2}{3}+4\displaystyle\sum_{n=1}^{\infty}
+ \dfrac{(-1)^n}{n^2}\cos nx$，$-\pi\le x\le\pi$，即
+\[
+ \sum_{n=1}^{\infty}\frac{(-1)^{n-1}\cos nx}{n^2}
+     =\frac{\pi^2}{12}-\frac{x^2}{4},
+\]
+令 $x=0$，有 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{n^2}=\dfrac{\pi^2}{12}$。
+\end{bookexample}

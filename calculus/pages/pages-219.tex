@@ -1,0 +1,83 @@
+% 2025 source physical 236, printed 219.
+\bookrole{解} （1）因为
+\[
+\begin{aligned}
+ I_n=\int\sin^nx\,\mathrm dx
+ &=\int\sin^{n-1}x\,\mathrm d(-\cos x)
+ =-\sin^{n-1}x\cos x+\int(n-1)\sin^{n-2}x\cos^2x\,\mathrm dx\\
+ &=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x(1-\sin^2x)\,\mathrm dx\\
+ &=-\sin^{n-1}x\cos x+(n-1)I_{n-2}-(n-1)I_n,
+\end{aligned}
+\]
+所以 $I_n=\dfrac{n-1}{n}I_{n-2}-\dfrac1n\sin^{n-1}x\cos x$。故
+\[
+\begin{aligned}
+ I_5&=\frac45I_3-\frac15\sin^4x\cos x
+   =\frac45\left(\frac23I_1-\frac13\sin^2x\cos x\right)-\frac15\sin^4x\cos x\\
+   &=-\frac8{15}\cos x-\frac4{15}\sin^2x\cos x-\frac15\sin^4x\cos x.
+\end{aligned}
+\]
+
+（2）
+\[
+\begin{aligned}
+ I_n&=\int\frac{\mathrm dx}{(a^2+x^2)^n}
+ =\frac{x}{(a^2+x^2)^n}+\int\frac{x\cdot n\cdot2x\,\mathrm dx}{(a^2+x^2)^{n+1}}\\
+ &=\frac{x}{(a^2+x^2)^n}
+ +2n\int\frac{\mathrm dx}{(a^2+x^2)^n}-2na^2\int\frac{\mathrm dx}{(a^2+x^2)^{n+1}}\\
+ &=\frac{x}{(a^2+x^2)^n}+2nI_n-2na^2I_{n+1},
+\end{aligned}
+\]
+所以 $I_{n+1}=\dfrac{2n-1}{2na^2}I_n+\dfrac{x}{2na^2(a^2+x^2)^n}$。故
+\[
+\begin{aligned}
+ I_3&=\frac3{4a^2}I_2+\frac{x}{4a^2(a^2+x^2)^2}
+ =\frac3{4a^2}\left[\frac1{2a^2}I_1+\frac{x}{2a^2(a^2+x^2)}\right]
+  +\frac{x}{4a^2(a^2+x^2)^2}\\
+ &=\frac3{8a^5}\arctan\frac xa+\frac{3x}{8a^4(a^2+x^2)}+\frac{x}{4a^2(a^2+x^2)^2}.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-9-13]
+设 $n$ 为非负整数，则 $\displaystyle\int_0^1 x^2\ln^n x\,\mathrm dx=\underline{\hspace{1.8em}}$。
+
+\bookrole{解} 应填 $\dfrac{(-1)^n}{3^{n+1}}n!$。
+
+记
+\[
+\begin{aligned}
+ a_n&=\int_0^1 x^2\ln^n x\,\mathrm dx
+ =\int_0^1\ln^n x\,\mathrm d\left(\frac13x^3\right)\\
+ &=
+ \begin{tikzpicture}[baseline=(limbase.base)]
+   \node[inner sep=0pt,outer sep=0pt] (limbase) {$\displaystyle\left.\frac13x^3\ln^n x\right|_0^1$};
+   \node[anchor=base west,inner sep=0pt,outer sep=0pt] (limint) at ([xshift=1mm]limbase.base east)
+     {$\displaystyle-\int_0^1\frac13x^3\cdot n\ln^{n-1}x\cdot\frac1x\,\mathrm dx$};
+   \node[anchor=north west,inner sep=0pt,outer sep=0pt] (limtip) at ([xshift=2mm,yshift=-1mm]limint.south east)
+     {\bookblueannotation[size=8bp]{$\lim_{x\to0^+} x^\alpha\ln^\beta x=0,\ \forall\alpha,\beta>0$}};
+   \draw[bookblue,line width=.43bp,-{Stealth[length=1.45mm]}]
+     (limbase.south east) to[out=-24,in=-163] ([yshift=-.1mm]limtip.west);
+ \end{tikzpicture}\\
+ &=-\frac n3\int_0^1 x^2\ln^{n-1}x\,\mathrm dx=-\frac n3a_{n-1},\quad n=1,2,\ldots,
+\end{aligned}
+\]
+于是
+\[
+ a_n=-\frac n3a_{n-1}=\left(-\frac n3\right)\left(-\frac{n-1}3\right)a_{n-2}
+ =\cdots=\left(-\frac n3\right)\left(-\frac{n-1}3\right)\cdots\left(-\frac13\right)a_0,
+\]
+又 $a_0=\displaystyle\int_0^1x^2\,\mathrm dx=\dfrac13$，故 $a_n=\dfrac{(-1)^n}{3^{n+1}}n!$。
+\end{bookexample}
+
+\begin{bookexample}[example-9-14]
+设 $a_n=\displaystyle\int_0^{+\infty}x^n\mathrm e^{-x}\,\mathrm dx$，$n=1,2,\ldots$，求 $a_n$ 的表达式。
+
+\bookrole{解}
+\[
+ a_n=\int_0^{+\infty}x^n\mathrm e^{-x}\,\mathrm dx
+ =\int_0^{+\infty}x^n\,\mathrm d(-\mathrm e^{-x})
+ =\left.-\mathrm e^{-x}\cdot x^n\right|_0^{+\infty}
+  +\int_0^{+\infty}\mathrm e^{-x}\cdot nx^{n-1}\,\mathrm dx
+\]
+% Example 9.14 continues on p220.

@@ -1,0 +1,28 @@
+% The last circled item is still part of the same note on 089.
+\LArow[4]{\LAcircle{sys_geo_distinct}$\LAbe_i$与$\LAbe_j$线性无关$\Longleftrightarrow\Pi_i$与$\Pi_j$不重合．}
+\LArow[4]{如$\Pi_1:x+y+z=0$，$\Pi_2:x+y+z=1$，其中}
+\LAeq[4]{\LAbe_1=[1,\;1,\;1,\;0],\quad\LAbe_2=[1,\;1,\;1,\;1],}
+$\LAbe_1$与$\LAbe_2$线性无关，故$\Pi_1$与$\Pi_2$不重合．
+\end{booknote}
+\begin{booktext}
+于是可按不同情形列\bookcrossref{sys_geo_table_a}{表（a）}和\bookcrossref{sys_geo_table_b}{表（b）}．
+\end{booktext}
+\input{pages/figures/systemplanes.tex}
+\LSBGeocaption{yes}{a}{方程组有解的情形}
+\begin{LSgeomtable}
+\LSgeomrow{three-point}{三张平面相交于一点}{$r(\LAA)=r(\overline{\LAA})=3$}
+\LSgeomrow{three-line}{三张平面相交于一条\\直线}{$r(\LAA)=r(\overline{\LAA})=2$，\\
+ 且\LSBgCue{$\LAbe_1$，$\LAbe_2$，$\LAbe_3$中任意两个向量都线性无关}{任何两个面\\都不重合}}
+\LSgeomrow{coincide-cut}{两张平面重合，\\第三张平面与之相交}{$r(\LAA)=r(\overline{\LAA})=2$，\\
+ 且\LSBgCue{$\LAbe_1$，$\LAbe_2$，$\LAbe_3$中有两个向量线性相关}{存在两个\\面重合}}
+\LSgeomrow{coincide-three}{三张平面重合}{$r(\LAA)=r(\overline{\LAA})=1$}
+\end{LSgeomtable}
+
+\LSBGeocaption{no}{b}{方程组无解的情形}
+\begin{LSgeomtable}
+\LSgeomrow{prism}{三张平面两两相交，\\且交线相互平行}{$r(\LAA)=2$，$r(\overline{\LAA})=3$，\\
+ 且\LSBgCue{$\LAal_1$，$\LAal_2$，$\LAal_3$中任意两个向量都线性无关}{任何两个面\\都相交}}
+\LSgeomrow{parallel-cut}{两张平面平行，\\第三张平面与它们相交}{$\phantomsection\label{sys_geo_b_parallel_cut}r(\LAA)=2$，$r(\overline{\LAA})=3$，\\
+ 且\LSBgCue{$\LAal_1$，$\LAal_2$，$\LAal_3$中有两个向量线性相关}{存在两个面\\平行但不重合}}
+\end{LSgeomtable}
+% The next printed page repeats the column heads, signed 续表. No environment left open.

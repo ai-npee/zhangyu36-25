@@ -1,0 +1,48 @@
+% Source page: pages-040
+\begin{booknote}
+尽管法二看起来似乎直接，但考生应当充分意识到，其结果是没有什么实用价值的，例如如果要求 0 处的高阶导数值，法二的结果做不到。真正有价值的结果应该仍然是法一所给出的（至少不带有求和符号），而这就需要对三角函数进行积化和差的变换：题目所给的是乘积的形式，求导是复杂的，但如果能变成加减法，每一项求导是简单的，几个式子的加减当然仍然是简单的。我们常见的裂项、这里的积化和差，都是朝加减法的角度做转化。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 也希望考生能借此记住三角函数的积化和差与和差化积公式，形如此题的积化和差不仅在求高阶导数时会遇到，未来在求原函数时一样可能遇到。
+
+\bookproseparagraph 此题中涉及的公式可以简要推导如下，即寻找 $\cos ax\cos bx$ 的共轭式：
+\[
+\cos ax\cos bx+\sin ax\sin bx=\cos(a-b)x,
+\qquad
+\cos ax\cos bx-\sin ax\sin bx=\cos(a+b)x,
+\]
+\noindent 两式相加、相减即得到两个积化和差公式，类似方法可以得到另外两个积化和差公式。对其换元，即可得到和差化积公式。
+\end{bookcjkbody}
+\end{booknote}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 显然，以上内容还未包括以下常用的等式变形：
+
+\begin{bookcircleditems}
+\item $a=a+b-b$（加项减项）。
+\item $a=\dfrac ab\cdot b$（除项乘项）。
+\item $1=a\cdot\dfrac1a=\sin^2x+\cos^2x=a^0$（1 的转化）（如 $1=e^0$）。
+\item $x^4+1=x^2\left(x^2+\dfrac1{x^2}\right)$（创造 $a+\dfrac1a$）（见\bookcrossref{example-9-6}{例 9.6}）。
+\item $a^b=c^d\Rightarrow b\ln a=d\ln c$（取对数法）。
+\item $\int_a^b f(x)\,\mathrm dx=\int_a^c f(x)\,\mathrm dx+\int_c^b f(x)\,\mathrm dx$。
+\item 洛必达法则的前世今生。
+\end{bookcircleditems}
+
+\bookproseparagraph 见到 $\displaystyle\lim_{x\to\bullet}\dfrac AB$，不一定是求导寻今生，亦有可能是还原其前世，如
+\[
+\lim_{x\to0}\frac{\cos x-\cos(\sin x)}{x(e^{x^3}-1)}
+=\lim_{x\to0}\frac{\displaystyle\int_x^{\sin x}\sin t\,\mathrm dt}{x^4}
+=\lim_{x\to0}\frac{\displaystyle\int_x^{\sin x}t\,\mathrm dt}{x^4}.
+\]
+
+\bookproseparagraph 这些也都是在解题中常用的等式变形方法，篇幅有限，不再赘述。
+
+\bookmappedsubsection{}{map-ineq-root}{不等式变形}
+\bookproseparagraph 用不等号连接数学中的量 $A$ 与量 $B$，称为不等式，于是 $A$ 与 $B$ 的相互转化形成了放大与缩小，即为\textbf{不等式变形}。
+
+\end{bookcjkbody}
+\booknumberedheading[map-ineq-basic][body-ineq-basic][\BookDetailBookmark{c01-ineq-method-1}{（1）抽象型基本不等关系}]{抽象型基本不等关系。}
+
+\begin{bookcircleditems}
+\item $0\le a+|a|\le2|a|$。
+\item $|a|=|a-b+b|\le|a-b|+|b|$。

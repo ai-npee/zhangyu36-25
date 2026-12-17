@@ -1,0 +1,315 @@
+% Original diagrams: independent native TikZ paths projected from (x,y,z).
+% Positive x points down-left, positive y to the right, positive z up.
+\newcommand{\TTripleDef}[2]{\expandafter\newcommand\csname t18figure#1\endcsname{#2}}
+\newcommand{\TTripleAxes}[3]{%
+  \draw[t18axis] (0,0,0)--(#1,0,0) node[below left,inner sep=.1pt] {$x$};
+  \draw[t18axis] (0,-.18,0)--(0,#2,0) node[right,inner sep=.3pt] {$y$};
+  \draw[t18axis] (0,0,-.18)--(0,0,#3) node[above,inner sep=.3pt] {$z$};
+  \node[below right,inner sep=.45pt] at (0,0,0) {$O$};}
+\newcommand{\TTripleAxesFull}[3]{%
+  \draw[t18axis] (-.7,0,0)--(#1,0,0) node[below left,inner sep=.1pt] {$x$};
+  \draw[t18axis] (0,-1.44,0)--(0,#2,0) node[right,inner sep=.3pt] {$y$};
+  \draw[t18axis] (0,0,-1.45)--(0,0,#3) node[above,inner sep=.3pt] {$z$};
+  \node[below right,inner sep=.45pt] at (0,0,0) {$O$};}
+\newcommand{\TTripleAxesZ}[3]{%
+  \draw[t18axis] (-.35,0,0)--(#1,0,0) node[below left,inner sep=.1pt] {$x$};
+  \draw[t18axis] (0,-.30,0)--(0,#2,0) node[right,inner sep=.3pt] {$y$};
+  \draw[t18axis] (0,0,-.22)--(0,0,#3) node[above,inner sep=.3pt] {$z$};
+  \node[below right,inner sep=.45pt] at (0,0,0) {$O$};}
+\newcommand{\TTripleCurve}[4][t18line]{%
+  \draw[#1] plot[domain=#2:#3,samples=32,variable=\targ,smooth] (#4);}
+\newcommand{\TTripleRingZ}[3]{%
+  \TTripleCurve[t18back]{90}{270}{{#1*cos(\targ)},{#2*sin(\targ)},#3}%
+  \TTripleCurve{-90}{90}{{#1*cos(\targ)},{#2*sin(\targ)},#3}}
+\newcommand{\TTripleRingZTop}[3]{%
+  \TTripleCurve{-180}{180}{{#1*cos(\targ)},{#2*sin(\targ)},#3}}
+\newcommand{\TTripleYZRing}[3]{%
+  \TTripleCurve{-180}{180}{#1,{#2*cos(\targ)},{#3*sin(\targ)}}}
+\newcommand{\TTripleXZRing}[3]{%
+  \TTripleCurve{-180}{180}{{#2*cos(\targ)},#1,{#3*sin(\targ)}}}
+\newcommand{\TTripleTubeZ}[4]{%
+ \TTripleRingZTop{#1}{#2}{#4}\TTripleRingZ{#1}{#2}{#3}
+ \draw[t18line] (0,-#2,#3)--(0,-#2,#4) (0,#2,#3)--(0,#2,#4);
+ \draw[t18back] (-#1,0,#3)--(-#1,0,#4);}
+\newcommand{\TTripleEllipsoid}[3]{%
+ % Cholesky factor of the projected ellipsoid's support matrix, in screen cm.
+ \pgfmathsetmacro{\tEighteenaa}{sqrt((.56*#1)^2+(.97*#2)^2)}%
+ \pgfmathsetmacro{\tEighteenab}{.56*.42*(#1)^2/\tEighteenaa}%
+ \pgfmathsetmacro{\tEighteenbb}{sqrt((.42*#1)^2+(.91*#3)^2-\tEighteenab^2)}%
+ \TTripleCurve{0}{360}{0,{\tEighteenaa*cos(\targ)/.97},{(\tEighteenab*cos(\targ)+\tEighteenbb*sin(\targ))/.91}}%
+ % Near/far arcs from projected view direction dot actual surface normals.
+ \pgfmathsetmacro{\tEighteenphi}{atan2(.42/(.91*#3),.56/(.97*#2))}%
+ \pgfmathsetmacro{\tEighteenlo}{\tEighteenphi-90}\pgfmathsetmacro{\tEighteenhi}{\tEighteenphi+90}%
+ \TTripleCurve{\tEighteenlo}{\tEighteenhi}{0,{#2*cos(\targ)},{#3*sin(\targ)}}%
+ \TTripleCurve[t18back]{\tEighteenhi}{\tEighteenlo+360}{0,{#2*cos(\targ)},{#3*sin(\targ)}}%
+ \pgfmathsetmacro{\tEighteenphi}{atan2(.42/(.91*#3),1/#1)}%
+ \pgfmathsetmacro{\tEighteenlo}{\tEighteenphi-90}\pgfmathsetmacro{\tEighteenhi}{\tEighteenphi+90}%
+ \TTripleCurve{\tEighteenlo}{\tEighteenhi}{{#1*cos(\targ)},0,{#3*sin(\targ)}}%
+ \TTripleCurve[t18back]{\tEighteenhi}{\tEighteenlo+360}{{#1*cos(\targ)},0,{#3*sin(\targ)}}%
+ \pgfmathsetmacro{\tEighteenphi}{atan2(.56/(.97*#2),1/#1)}%
+ \pgfmathsetmacro{\tEighteenlo}{\tEighteenphi-90}\pgfmathsetmacro{\tEighteenhi}{\tEighteenphi+90}%
+ \TTripleCurve{\tEighteenlo}{\tEighteenhi}{{#1*cos(\targ)},{#2*sin(\targ)},0}%
+ \TTripleCurve[t18back]{\tEighteenhi}{\tEighteenlo+360}{{#1*cos(\targ)},{#2*sin(\targ)},0}}
+\newcommand{\TripleEighteenRegion}[2]{%
+  \begin{minipage}[t]{.46\linewidth}\centering
+    \begin{tikzpicture}[x={(-.56cm,-.42cm)},y={(.97cm,0cm)},z={(0cm,.91cm)},sharp corners,
+      font=\fontsize{8.2bp}{10bp}\selectfont,
+      t18line/.style={draw=black,line width=.49bp},
+      t18back/.style={t18line,densely dashed,line width=.38bp}, 
+      t18axis/.style={t18line,-{Stealth[length=1.2mm]},line width=.52bp}]
+      \path[use as bounding box] (-2.15cm,-1.76cm) rectangle (2.15cm,2.16cm);
+      \csname t18figure#1\endcsname
+    \end{tikzpicture}\par
+    {\fontsize{10.3bp}{13.5bp}\selectfont
+    \rule{0pt}{4.5mm}$\displaystyle #2$\par}
+  \end{minipage}}
+\newcommand{\TripleEighteenRegionPair}[4]{%
+   \par\smallskip\noindent\hbox to\linewidth{%
+   \hfil\TripleEighteenRegion{#1}{#2}\hfil\TripleEighteenRegion{#3}{#4}\hfil}\par\smallskip}
+
+% Physical 497 / printed 480: two crossed cylinders, generic vertical cylinder,
+% an x-directed offset circular cylinder, and a shifted z-directed cylinder.
+\TTripleDef{dualCylinder}{%
+  \TTripleAxesZ{1.65}{2}{2.1}
+  \TTripleCurve{0}{90}{{1.25*cos(\targ)},{1.25*sin(\targ)},0}
+  \TTripleCurve{0}{90}{{1.25*cos(\targ)},0,{1.25*sin(\targ)}}
+  \TTripleCurve{0}{90}{{1.25*cos(\targ)},{1.25*sin(\targ)},{1.25*sin(\targ)}}
+  \TTripleCurve[t18back]{0}{90}{{1.25*cos(\targ)},{1.25*sin(\targ)},1.53}
+  \TTripleCurve[t18back]{0}{90}{{1.25*cos(\targ)},1.53,{1.25*sin(\targ)}}
+  \draw[t18back] (1.25,0,0)--(1.25,0,1.53) (0,1.25,0)--(0,1.25,1.53)
+    (1.25,1.53,0)--(1.25,1.53,1.25) (0,0,1.25)--(0,1.53,1.25);
+  \node[below] at (0,1.25,0) {$R$};}
+\TTripleDef{implicitCylinder}{%
+ \TTripleAxesZ{1.55}{2.03}{2.1}
+ \foreach \h in {-.7,1.32}{%
+   \TTripleCurve{-1}{1}{{.34*sin(175*\targ)+.20*\targ},{1.15*\targ+.3},\h}}
+ \TTripleCurve[t18back]{-1}{1}{{.34*sin(175*\targ)+.20*\targ},{1.15*\targ+.3},0}
+ \draw[t18line] (-.23,-.85,-.7)--(-.23,-.85,1.32)
+                (.23,1.45,-.7)--(.23,1.45,1.32);
+ \node[below] at (0,.73,0) {$C$};}
+\TTripleDef{circleCylinderY}{%
+ \TTripleAxesZ{1.55}{2.2}{2.05}
+ \TTripleCurve{-180}{180}{{.70*cos(\targ)},1.3,{.70+.70*sin(\targ)}}
+ \TTripleCurve[t18back]{-180}{180}{{.70*cos(\targ)},-.05,{.70+.70*sin(\targ)}}
+ \TTripleCurve{95}{270}{{.70*cos(\targ)},-1.32,{.70+.70*sin(\targ)}}
+ \TTripleCurve[t18back]{-90}{95}{{.70*cos(\targ)},-1.32,{.70+.70*sin(\targ)}}
+ \draw[t18line] (0,-1.32,0)--(0,1.30,0) (0,-1.32,1.4)--(0,1.30,1.4);
+ \node[left] at (0,0,.70) {$a$};}
+\TTripleDef{shiftCylinderZ}{%
+ \TTripleAxesZ{1.75}{2.10}{2.05}
+ \TTripleCurve{-180}{180}{{.60+.60*cos(\targ)},{.64*sin(\targ)},1.42}
+ \TTripleCurve{-90}{90}{{.60+.60*cos(\targ)},{.64*sin(\targ)},0}
+ \TTripleCurve[t18back]{90}{270}{{.60+.60*cos(\targ)},{.64*sin(\targ)},0}
+ \draw[t18line] (.6,-.64,0)--(.6,-.64,1.42) (.6,.64,0)--(.6,.64,1.42);
+ \node[below left] at (1.2,0,0) {$a$};}
+
+% Printed 481. The pairs distinguish the actual extrusion axis for each conic.
+\TTripleDef{ellipseCylinderZ}{%
+ \TTripleAxesZ{1.70}{1.9}{1.90}\TTripleTubeZ{.76}{.61}{-.84}{1.32}
+ \TTripleCurve[t18back]{-180}{180}{{.76*cos(\targ)},{.61*sin(\targ)},0}
+ \node[below] at (.76,0,0) {$a$};\node[above right] at (0,.61,0) {$b$};}
+\TTripleDef{ellipseCylinderY}{%
+ \TTripleAxesZ{1.58}{2.1}{1.94}
+ \TTripleXZRing{1.25}{.61}{.89}
+ \TTripleCurve[t18back]{-180}{180}{{.61*cos(\targ)},0,{.89*sin(\targ)}}
+ \TTripleCurve{75}{270}{{.61*cos(\targ)},-.95,{.89*sin(\targ)}}
+ \TTripleCurve[t18back]{-90}{75}{{.61*cos(\targ)},-.95,{.89*sin(\targ)}}
+ \draw[t18line] (0,-.95,.89)--(0,1.25,.89) (0,-.95,-.89)--(0,1.25,-.89);
+ \node[above left] at (0,0,.89) {$b$};\node[below left] at (.61,0,0) {$a$};}
+\TTripleDef{hyperCylinder}{%
+ \TTripleAxesFull{1.48}{2.02}{2.06}
+ \foreach \s in {-1,1}{
+  \TTripleCurve{-1.05}{1.05}{{\targ},{\s*.56*sqrt(1+\targ*\targ)},1.25}
+  \TTripleCurve{-1.05}{1.05}{{\targ},{\s*.56*sqrt(1+\targ*\targ)},-.95}
+  \TTripleCurve[t18back]{-1.05}{1.05}{{\targ},{\s*.56*sqrt(1+\targ*\targ)},0}
+  \draw[t18line] (-1.05,{\s*.56*sqrt(1+1.05*1.05)},-.95)--++(0,0,2.20)
+    (1.05,{\s*.56*sqrt(1+1.05*1.05)},-.95)--++(0,0,2.20);}}
+\TTripleDef{paraYtoX}{%
+ \TTripleAxesZ{1.88}{1.87}{1.88}
+ \TTripleCurve{-1}{1}{{1.25*\targ*\targ},\targ,.95}
+ \TTripleCurve{-1}{1}{{1.25*\targ*\targ},\targ,-.95}
+ \TTripleCurve[t18back]{-1}{1}{{1.25*\targ*\targ},\targ,0}
+ \draw[t18line] (1.25,1,-.95)--++(0,0,1.90) (1.25,-1,-.95)--++(0,0,1.90);}
+\TTripleDef{paraYtoZ}{%
+ \TTripleAxesZ{1.6}{1.85}{1.98}
+ \TTripleCurve{-1}{1}{1.12,\targ,{1.22*\targ*\targ}}
+ \TTripleCurve{-1}{1}{-1.03,\targ,{1.22*\targ*\targ}}
+ \TTripleCurve[t18back]{-1}{1}{0,\targ,{1.22*\targ*\targ}}
+ \draw[t18line] (-1.03,-1,1.22)--(1.12,-1,1.22)
+                (-1.03,1,1.22)--(1.12,1,1.22);}
+\TTripleDef{paraXToZDown}{%
+ \TTripleAxesZ{1.70}{2.25}{1.85}
+ \TTripleCurve{-1}{1}{\targ,-1.06,{1.07-1.07*\targ*\targ}}
+ \TTripleCurve{-1}{1}{\targ,1.3,{1.07-1.07*\targ*\targ}}
+ \TTripleCurve[t18back]{-1}{1}{\targ,0,{1.07-1.07*\targ*\targ}}
+ \draw[t18line] (-1,-1.06,0)--(-1,1.30,0)
+                (1,-1.06,0)--(1,1.30,0)
+                (0,-1.06,1.07)--(0,1.3,1.07);}
+\TTripleDef{planeXY}{%
+ \TTripleAxesZ{1.8}{1.85}{2}
+ \draw[t18line] (-.9,-.9,1.35)--(1.1,1.1,1.35)--(1.1,1.1,-1.15)--(-.9,-.9,-1.15)--cycle;
+ \draw[t18back] (-.9,-.9,0)--(1.1,1.1,0);}
+\TTripleDef{planeXYshift}{%
+ \TTripleAxesZ{2.1}{1.85}{1.95}
+ \draw[t18line] (-.1,-1.23,1.28)--(1.65,.16,1.28)--(1.65,.16,-1.18)--(-.1,-1.23,-1.18)--cycle;
+ \draw[t18back] (-.1,-1.23,0)--(1.65,.16,0);
+ \node[below] at (1.46,0,0) {$3$};\node[above] at (0,-1.23,0) {$-2$};}
+
+% Printed 482. Parametric wireframes with true sections and axes.
+\TTripleDef{planeYZ}{%
+ \TTripleAxesZ{1.63}{1.92}{2}
+ \draw[t18line] (-.91,-.38,1.44)--(.91,-.38,1.44)--(.91,1.36,-.30)--(-.91,1.36,-.30)--cycle;
+ \draw[t18back] (0,0,1.06)--(0,1.06,0);
+ \node[left] at (0,0,1.06) {$1$};\node[below] at (0,1.06,0) {$1$};}
+\TTripleDef{implicitSurface}{%
+ \TTripleAxesZ{1.48}{1.96}{1.94}
+ % The generic F=0 patch is illustrative; all four rims share the same corner values.
+ \foreach \c in {-1,1}{
+  \TTripleCurve{-1}{1}{\c,\targ,{.85+.23*cos(105*\targ)+.19*\c*\targ+.09*\c*\c}}
+  \TTripleCurve{-1}{1}{\targ,\c,{.85+.23*cos(105*\c)+.19*\targ*\c+.09*\targ*\targ}}}
+ \draw[t18back] (0,0,0)--(0,0,1.08);}
+\TTripleDef{ellipsoid}{%
+ \TTripleAxesFull{1.55}{2.01}{1.76}\TTripleEllipsoid{1.48}{1.13}{.80}
+ \TTripleCurve[t18back]{90}{270}{{1.48*cos(\targ)*cos(46)},{1.13*cos(\targ)*sin(46)},{.80*sin(\targ)}}}
+\TTripleDef{sphere}{%
+ \TTripleAxesFull{1.55}{1.94}{1.85}\TTripleEllipsoid{1.02}{1.02}{1.02}
+ \TTripleCurve[t18back]{90}{270}{{cos(\targ)*cos(56)},{cos(\targ)*sin(56)},{sin(\targ)}}}
+\TTripleDef{rotateZ}{%
+ \TTripleAxesZ{1.63}{1.94}{1.93}
+ \TTripleRingZTop{.39}{.39}{1.50}
+ \TTripleRingZ{1.18}{1.18}{0}
+ \foreach \a in {90,-90}{
+  \TTripleCurve{0}{1.50}{{(.39+.35*(1.5-\targ)^2)*cos(\a)},{(.39+.35*(1.5-\targ)^2)*sin(\a)},\targ}}
+ \TTripleCurve[t18back]{0}{1.50}{{.39+.35*(1.5-\targ)^2},0,\targ}}
+\TTripleDef{saddle}{%
+ \TTripleAxesFull{1.52}{1.77}{2.05}
+ \foreach \a in {-1,1}{
+  \TTripleCurve{-1.14}{1.14}{\targ,\a,{.80-.72*\targ*\targ}}
+  \TTripleCurve{-1}{1}{\a,\targ,{.80*\targ*\targ-.72}}}
+ \TTripleCurve[t18back]{-1.14}{1.14}{\targ,0,{-.72*\targ*\targ}}
+ \TTripleCurve[t18back]{-1}{1}{0,\targ,{.80*\targ*\targ}}}
+\newcommand{\TTripleBowl}[1]{%
+ \TTripleRingZTop{1.04}{1.08}{#1*1.28}
+ \TTripleCurve{-1}{1}{0,{1.08*\targ},{#1*1.28*\targ*\targ}}
+ \TTripleCurve[t18back]{-1}{1}{{1.04*\targ},0,{#1*1.28*\targ*\targ}}}
+\TTripleDef{bowlUp}{%
+ \TTripleAxesZ{1.72}{1.83}{1.93}\TTripleBowl{1}}
+\TTripleDef{bowlDown}{%
+ \TTripleAxesZ{1.66}{1.8}{1.55}
+ \TTripleRingZ{1.04}{1.08}{-1.28}
+ \TTripleCurve{-1}{1}{0,{1.08*\targ},{-1.28*\targ*\targ}}
+ \TTripleCurve[t18back]{-1}{1}{{1.04*\targ},0,{-1.28*\targ*\targ}}}
+
+% Printed 483. Hyperboloids and bounded examples.
+\TTripleDef{hyperOne}{%
+ \TTripleAxesFull{1.45}{2}{2.02}
+ \TTripleRingZTop{1.07}{1.12}{1.37}\TTripleRingZ{1.07}{1.12}{-1.37}
+ \TTripleRingZ{.63}{.66}{0}
+ \foreach \s in {-1,1}
+  {\TTripleCurve{-1.37}{1.37}{0,{\s*.66*sqrt(1+1.0*\targ*\targ)},\targ}}
+ \TTripleCurve[t18back]{-1.37}{1.37}{{.63*sqrt(1+\targ*\targ)},0,\targ}}
+\TTripleDef{hyperTwo}{%
+ \TTripleAxesFull{1.58}{1.92}{2.13}
+ \TTripleRingZTop{1.04}{1.12}{1.58}\TTripleRingZ{1.04}{1.12}{-1.58}
+ \foreach \s in {-1,1}
+  {\TTripleCurve{-1.12}{1.12}{0,\targ,{\s*.63*sqrt(1+4.52*\targ*\targ)}}}}
+\TTripleDef{doubleCone}{%
+ \TTripleAxesFull{1.48}{1.96}{2.06}
+ \TTripleRingZTop{.91}{1.14}{1.42}\TTripleRingZ{.91}{1.14}{-1.42}
+ \draw[t18line] (0,-1.14,1.42)--(0,1.14,-1.42) (0,1.14,1.42)--(0,-1.14,-1.42);
+ \draw[t18back] (.91,0,1.42)--(-.91,0,-1.42);}
+\TTripleDef{paraboloidCap}{%
+ \TTripleAxesZ{1.55}{1.94}{1.87}
+ \TTripleRingZ{1.13}{.83}{0}
+ \TTripleCurve{-1}{1}{0,{.83*\targ},{1.16*(1-\targ*\targ)}}
+ \TTripleCurve[t18back]{-1}{1}{{1.13*\targ},0,{1.16*(1-\targ*\targ)}}
+ \node[left] at (0,0,1.16) {$1$};}
+\TTripleDef{interceptPlane}{%
+ \TTripleAxesZ{1.6}{1.9}{1.88}
+ \draw[t18line] (1.2,0,0)--(0,1.2,0)--(0,0,1.2)--cycle;
+ \draw[t18back] (0,0,0)--(1.2,0,0) (0,0,0)--(0,1.2,0) (0,0,0)--(0,0,1.2);
+ \node[left] at (0,0,1.2) {$1$};\node[below] at (0,1.2,0) {$1$};
+ \node[above left] at (1.2,0,0) {$1$};}
+\TTripleDef{hemicone}{%
+ \TTripleAxesFull{1.46}{2}{1.86}
+ \TTripleRingZ{1.07}{1.07}{0}
+ \TTripleCurve{0}{180}{0,{1.07*cos(\targ)},{1.07*sin(\targ)}}
+ \TTripleCurve[t18back]{0}{180}{{1.07*cos(\targ)},0,{1.07*sin(\targ)}}
+ \draw[t18line] (0,-1.07,0)--(0,0,-1.31)--(0,1.07,0);
+ \draw[t18back] (0,0,0)--(0,0,-1.31);
+ \node[left] at (0,0,1.07) {$R$};\node[above] at (0,-1.07,0) {$-R$};
+ \node[above] at (0,1.07,0) {$R$};\node[right] at (0,0,-1.31) {$-a$};}
+\TTripleDef{octantSphere}{%
+ \TTripleAxesZ{1.65}{1.85}{1.92}
+ \TTripleCurve{0}{90}{{1.27*cos(\targ)},{1.27*sin(\targ)},0}
+ \TTripleCurve{0}{90}{{1.27*cos(\targ)},0,{1.27*sin(\targ)}}
+ \TTripleCurve{0}{90}{0,{1.27*cos(\targ)},{1.27*sin(\targ)}}
+ \draw[t18back] (1.27,0,0)--(0,0,0)--(0,1.27,0) (0,0,0)--(0,0,1.27);
+ \node[below] at (0,1.27,0) {$1$};\node[left] at (0,0,1.27) {$1$};
+ \node[left] at (1.27,0,0) {$1$};}
+\TTripleDef{bowlRight}{%
+ \TTripleAxesZ{1.47}{2.22}{1.9}
+ \TTripleXZRing{0}{1.08}{1.08}
+ \TTripleCurve{-1}{1}{0,{1.60*(1-\targ*\targ)},{1.08*\targ}}
+ \TTripleCurve[t18back]{-1}{1}{{1.08*\targ},{1.60*(1-\targ*\targ)},0}
+ \node[below] at (0,1.60,0) {$4$};}
+
+% Printed 484. Each double boundary comes from the given surface intersections.
+\TTripleDef{coneSphere}{%
+ \TTripleAxesFull{1.55}{1.97}{1.89}\TTripleEllipsoid{1.10}{1.10}{1.10}
+ \TTripleRingZ{.778}{.778}{.778}
+ \draw[t18line] (0,-.778,.778)--(0,0,0)--(0,.778,.778);
+ \draw[t18back] (.778,0,.778)--(0,0,0)--(-.778,0,.778);
+ \node[above left] at (0,0,1.10) {$1$};\node[below left] at (0,0,-1.10) {$-1$};
+ \node[below right] at (0,1.10,0) {$1$};\node[below] at (0,-1.10,0) {$-1$};}
+\TTripleDef{obliqueCylinder}{%
+ \TTripleAxesZ{1.62}{1.91}{2.22}
+ \TTripleRingZ{.91}{.91}{0}
+ \TTripleCurve{-90}{90}{{.91*cos(\targ)},{.91*sin(\targ)},{.91-.91*cos(\targ)}}
+ \TTripleCurve[t18back]{90}{270}{{.91*cos(\targ)},{.91*sin(\targ)},{.91-.91*cos(\targ)}}
+ \draw[t18line] (0,-.91,0)--(0,-.91,.91) (0,.91,0)--(0,.91,.91);
+ \draw[t18back] (-.91,0,0)--(-.91,0,1.82);}
+\TTripleDef{planeSphere}{%
+ \TTripleAxesFull{1.45}{1.98}{1.94}\TTripleEllipsoid{1.3}{1.3}{1.3}
+ \TTripleCurve{0}{180}{{.65+.65*(cos(\targ)/sqrt(2)+sin(\targ)/sqrt(6))},{.65+.65*(-cos(\targ)/sqrt(2)+sin(\targ)/sqrt(6))},{.65-1.3*sin(\targ)/sqrt(6)}}
+ \TTripleCurve[t18back]{180}{360}{{.65+.65*(cos(\targ)/sqrt(2)+sin(\targ)/sqrt(6))},{.65+.65*(-cos(\targ)/sqrt(2)+sin(\targ)/sqrt(6))},{.65-1.3*sin(\targ)/sqrt(6)}}
+ \node[left] at (0,0,1.26) {$a$};}
+\TTripleDef{bowlCylinder}{%
+ \TTripleAxesZ{1.65}{2.01}{2.12}
+ \TTripleRingZTop{1.06}{1.06}{1.66}
+ \TTripleCurve{-1}{1}{0,{1.06*\targ},{1.66*\targ*\targ}}
+ \TTripleCurve[t18back]{-1}{1}{{1.06*\targ},0,{1.66*\targ*\targ}}
+ \TTripleCurve{0}{360}{{.53*cos(\targ)},{.53+.53*sin(\targ)},0}
+ \TTripleCurve[t18back]{-180}{180}{{.53*cos(\targ)},{.53+.53*sin(\targ)},{.83*(1+sin(\targ))}}
+ \draw[t18line] (0,1.06,0)--(0,1.06,1.66);
+ \node[below] at (0,1.06,0) {$2$};}
+\TTripleDef{coneParacylinder}{%
+ \TTripleAxesZ{1.82}{1.62}{1.98}
+ \TTripleRingZTop{1.02}{1.02}{1.35}
+ \draw[t18line] (0,-1.02,1.35)--(0,0,0)--(0,1.02,1.35);
+ \TTripleCurve{0}{1.0}{{.73*\targ*\targ},{1.02*\targ*sqrt(1-.5122*\targ*\targ)},{1.35*\targ}}
+ \TTripleCurve[t18back]{0}{1.0}{{.73*\targ*\targ},{-1.02*\targ*sqrt(1-.5122*\targ*\targ)},{1.35*\targ}}
+ \node[below left] at (.73,0,0) {$2$};}
+\TTripleDef{conePlane}{%
+ \TTripleAxesZ{1.65}{1.90}{1.88}
+ \TTripleRingZTop{1.08}{1.08}{1.15}
+ \TTripleRingZ{.57}{.57}{.61}
+ \draw[t18line] (0,-1.08,1.15)--(0,0,0)--(0,1.08,1.15);
+ \draw[t18back] (-1.08,0,1.15)--(0,0,0)--(1.08,0,1.15);
+ \node[left] at (0,0,1.15) {$1$};}
+\TTripleDef{quarterCylinder}{%
+ \TTripleAxesZ{1.73}{1.98}{1.84}
+ \foreach \zq in {0,1.19}
+   {\TTripleCurve{0}{90}{{1.16*cos(\targ)},{1.16*sin(\targ)},\zq}}
+ \draw[t18line] (1.16,0,0)--(1.16,0,1.19)--(0,0,1.19)--(0,1.16,1.19)--(0,1.16,0);
+ \draw[t18back] (1.16,0,0)--(0,0,0)--(0,1.16,0) (0,0,0)--(0,0,1.19);
+ \node[left] at (0,0,1.19) {$1$};\node[left] at (1.16,0,0) {$R$};
+ \node[above right] at (0,1.16,0) {$R$};}
+\TTripleDef{shiftCone}{%
+ \TTripleAxesZ{1.55}{1.93}{1.85}
+ \TTripleRingZ{1.13}{1.13}{0}
+ \TTripleCurve[t18back]{-180}{180}{{.565*cos(\targ)},{.565+.565*sin(\targ)},.64}
+ \draw[t18line] (0,-1.13,0)--(0,1.13,1.28)--(0,1.13,0);
+ \draw[t18back] (0,0,1.28)--(0,1.13,1.28) (0,-1.13,0)--(0,1.13,0);
+ \node[left] at (0,0,1.28) {$1$};\node[below] at (0,-1.13,0) {$-1$};
+ \node[below right] at (0,1.13,0) {$1$};}

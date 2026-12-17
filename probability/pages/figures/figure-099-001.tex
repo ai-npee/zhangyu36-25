@@ -1,0 +1,12 @@
+% source-page: pages-099  Expand only the indicated covariance.
+\begin{tikzpicture}[baseline=(focus.base),x=1mm,y=1mm]
+\node[inner sep=0pt,outer sep=0pt](focus){$\displaystyle\pbBCov\left(X_i,\frac1n(X_1+X_2+\cdots+X_n)\right)$};
+\begin{scope}[overlay]
+ \draw[probink,rounded corners=2.5mm]([xshift=-.75mm,yshift=.9mm]focus.north west)rectangle([xshift=.8mm,yshift=-.9mm]focus.south east);
+ \draw[probarr]([yshift=-.9mm]focus.south)to[out=-42,in=165]([xshift=7.8mm,yshift=-5.5mm]focus.south);
+ \node[probtxt,anchor=west,font=\pbsize{7.85}{9.8}]at([xshift=8.4mm,yshift=-9.65mm]focus.south){$\begin{pbAligned}
+ &=\frac1n[\pbBCov(X_i,X_1)+\pbBCov(X_i,X_2)+\cdots+\pbBCov(X_i,X_n)]\\[5bp]
+ &=\frac1n\pbBCov(X_i,X_i)=\frac1n
+ \end{pbAligned}$};
+\end{scope}
+\end{tikzpicture}

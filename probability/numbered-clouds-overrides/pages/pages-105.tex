@@ -1,0 +1,40 @@
+% source-page: pages-105
+\pbturn
+\stepcounter{chapter}
+\pbLecture{problectureI}{参数估计与假设检验}
+\renewcommand\pbheadright{probHeadI}
+\begin{probmap}{110}{160}{1666}
+\node[anchor=north west,inner sep=0pt] (SeriesChapterBrush) at(205,160){\ProbLink{probtoc}{\includegraphics{assets/probTitleI.pdf}}};
+\SeriesNumberedChapterCloudsBehind{probability}{\value{pblecture}}{SeriesChapterBrush}
+\pbGtop{678}{512}{probmapI}
+\pbRail{162}{665}{1810}
+\draw[pbwire](667,730)--(667,770) (396,805)--(396,770)--(1070,770)--(1070,804)
+ (659,1235)--(659,1273) (298,1311)--(298,1273)--(1095,1273)--(1095,1309)
+ (534,1273)--(534,1311) (789,1273)--(789,1309)
+ (748,1520)--(748,1555) (506,1587)--(506,1555)--(993,1555)--(993,1587)
+ (507,1640)--(507,1688) (997,1640)--(997,1687);
+\pbGGoal{667}{689}{381}{probgoalI}{参数估计与假设检验}
+\setcounter{pbmajor}{0}\stepcounter{pbmajor}
+\pbObjectiveArrow{181}{334}{909}{proboverviewR}
+\pbISelect{520}{914}{360}{223}{\pbIKeep{pbIPoint}{\arabic{pbmajor}.\,求点估计、作评价\\[6bp]（仅数学一）}\\[6bp]
+ \pbIKeep{pbIPoint}{\arabic{pbmajor}.\,求点估计、求数字特征\\[6bp]（仅数学三）}}
+\stepcounter{pbmajor}
+\pbObjectiveArrow{727}{874}{865}{proboverviewT}
+\pbISelect{1060}{889}{366}{176}{\pbIKeep{pbITest}{\arabic{pbmajor}.\,作区间估计、假设检验、\\[6bp]求两类错误\\[6bp]（仅数学一）}}
+\setcounter{pbmajor}{0}\stepcounter{pbmajor}
+\pbISelect{636}{1174}{535}{132}{\ProbLink{pbIPoint}{\arabic{pbmajor}.\,求点估计、作评价（仅数学一）}\\[5bp]
+ \ProbLink{pbIPoint}{\arabic{pbmajor}.\,求点估计、求数字特征（仅数学三）}}
+\pbTip{1061}{912}{1193}
+\pbLeaf{283}{1340}{162}{58}{pbMapIMoment}{矩估计}
+\pbLeaf{518}{1340}{233}{58}{pbMapIMLE}{最大似然估计}
+\pbLeaf{788}{1352}{232}{87}{pbMapIEval}{估计量的评价\\[3bp]（仅数学一）}
+\pbLeaf{1092}{1352}{304}{87}{pbMapIMoments}{估计量的数字特征\\[3bp]（仅数学三）}
+\setcounter{pbminor}{0}
+\pbIMajorHead{752}{1492}{162}{\phantomsection\label{pbMapIMoment}\ProbLink{pbIMoment}{\arabic{pbmajor}.\arabic{pbminor}\enspace 矩估计}};
+\pbBLabel{507}{1614}{165}{56}{pbIOne}{一个参数}
+\pbBLabel{996}{1613}{164}{56}{pbITwo}{两个参数}
+\setcounter{pbmapring}{0}
+\pbBCard{487}{1756}{524}{139}{\shortstack[l]{\pbIRow{pbIMomentA}{用一阶矩建立方程，令$\pbHX=EX$}\\[6bp]
+ \pbIRow{pbIMomentB}{用二阶矩建立方程，令$\displaystyle\pbGavgSq=E(X^2)$}}}
+\pbGbranch{996}{1736}{243}{104}{pbITwo}{\shortstack[l]{用一阶矩与二阶矩\\[7bp]建立两个方程}}
+\end{probmap}

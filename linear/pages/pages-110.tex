@@ -1,0 +1,17 @@
+% 原印110，物理126；承例7.1后双闭，终在二、1。
+\begingroup\setlength\arraycolsep{2.2bp}\renewcommand\arraystretch{1.06}
+\LAfig{110-001}
+\endgroup
+故 $r\bigl(\LEz-\LEs\LAE\bigr)=n-1$，且
+\LVEcue{因特征值 $\LEs$ 至少有 $1$ 个线性无关的解向量，故 $r(\LEz-\LEs\LAE)\le n-1$}
+\LVEcue{又 $\LEs\ne0$，故 $r(\LEz-\LEs\LAE)\ge n-1$}
+\LAeq[3]{\LEz\LEv=\LEv[\,A_{11},\,A_{21},\,\cdots,\,A_{n1}\,]\LEv
+=\LEsd\LEv,}
+故 $\LEv$ 为 $\LEz$ 的属于特征值 $\displaystyle\LEs$ 的线性无关的特征向量．
+
+综上，$\LEz$ 的特征值为 $\underbrace{0,\,0,\,\cdots,\,0}_{\color{LAcyan}n-1\text{ 个}}$、$\displaystyle\LEs$，对应于特征值 $0$ 的全部特征向量为 $l_2\LAal_2+l_3\LAal_3+\cdots+l_n\LAal_n$，其中 $l_2,\ldots,l_n$ 不全为零；对应于特征值 $\displaystyle\LEs$ 的全部特征向量为 $l_1[1,\,k_2,\,\cdots,\,k_n]\LAT$，$l_1\ne0$．
+\end{booksolution}
+\end{bookexample}
+\LEsection{values}{利用特征值命题}
+\LEpoint{is}{$\lambda_0$ 是 $\LAA$ 的特征值 $\Leftrightarrow |\LEi0|=0$（建方程求参数或证明行列式 $|\LEi0|=0$）；}
+\LArow[1]{\hspace*{2em}$\lambda_0$ 不是 $\LAA$ 的特征值 $\Leftrightarrow |\LEi0|\ne0$（矩阵可逆，满秩）．}

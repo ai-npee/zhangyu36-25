@@ -1,0 +1,47 @@
+% Source page: pages-208 (printed); opening of Lecture 9.
+\providecommand{\BookResearchMapCard}[2]{}
+\chapter{一元函数积分学的计算}
+\bookmethod[8mm]{三向解题法}
+
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{125}
+  \tikzset{introot/.style={guideprimary,font=\BookSectionHeadingFont\fontsize{11.2bp}{15bp}\selectfont,inner sep=1.1mm},
+    intpanel/.style={guidepanel,font=\zhangyuSong\fontsize{9.15bp}{13.5bp}\selectfont,inner sep=1.35mm}}
+  \node[guidehead,minimum width=52mm] (goal) at (100,0) {求一元函数的积分};
+\BookResearchMapCard{c09-univariate-integral}{goal}
+  \bookmapgoalprompt{goal}
+  
+  \node[introot,text width=18.5mm] (ic1) at (17.6,21) {\IntCalcMapTitle{1}{1.恒等\\变形法}};
+  \node[introot,text width=22.5mm] (ic3) at (44,21) {\IntCalcMapTitle{3}{3.第二类\\换元法}};
+  \node[introot,text width=22mm] (ic5) at (74,21) {\IntCalcMapTitle{5}{5.有理函\\数的积分}};
+  \node[introot,text width=24mm] (ic7) at (106,21) {\IntCalcMapTitle{7}{7.隐函数\\$F(x,y)=0$\\的积分}};
+  \node[introot,text width=21.5mm] (ic9) at (135,21) {\IntCalcMapTitle{9}{9.变限积\\分函数的\\求导}};
+  \node[introot,text width=14.3mm] (ic11) at (157.5,21) {\IntCalcMapTitle{11}{11.几\\何法}};
+  \node[introot,text width=25mm] (ic2) at (22.5,50) {\IntCalcMapTitle{2}{2.第一类换\\元法\\（凑微分法）}};
+  \node[introot,text width=37mm] (ic4) at (57,50) {\IntCalcMapTitle{4}{4.分部积分法\\$\displaystyle\int u\,\mathrm dv=uv-\int v\,\mathrm du$\\或 $\displaystyle\int f(x)\cdot g(x)\,\mathrm dx$}};
+  \node[introot,text width=22mm] (ic6) at (90,50) {\IntCalcMapTitle{6}{6.三角有\\理式的积\\分法}};
+  \node[introot,text width=24mm] (ic8) at (119,50) {\IntCalcMapTitle{8}{8.求出原\\函数并计\\算积分值}};
+  \node[introot,text width=19mm] (ic10) at (148,50) {\IntCalcMapTitle{10}{10.分段\\函数的\\积分}};
+  % A true shared bus and clean gutters for the five low branches.
+  \coordinate (intCalcBus) at ($(goal.south)!.5!(goal.south |- ic1.north)$);
+  \draw[guideedge] (goal.south)--(intCalcBus)
+    (ic1.north |- intCalcBus)--(ic11.north |- intCalcBus);
+  \foreach\i in {1,3,5,7,9,11}{\draw[guideedge] (ic\i.north |- intCalcBus)--(ic\i.north);}
+  \foreach\lo/\even/\hi in {1/2/3,3/4/5,5/6/7,7/8/9,9/10/11}{
+    \coordinate (calcLane) at ($(ic\lo.east)!.5!(ic\hi.west)$);
+    \coordinate (calcTurn) at ($(ic\lo.south)!.72!(ic\lo.south |- ic\even.north)$);
+    \draw[guideedge] (calcLane |- intCalcBus)--(calcLane |- calcTurn)-|(ic\even.north);
+  }
+  \node[guideprimary,text width=33mm] (d1) at (38,84) {\IntCalcToBody{1}{1.恒等变形法}};
+  \node[guideprimary,text width=44mm] (d2) at (116,84) {\IntCalcToBody{2}{2.第一类换元法\\（凑微分法）}};
+  \bookmapdetailprompt{d1}
+  \bookmapdetailprompt{d2}
+  \node[intpanel,text width=53mm] (p1) at (39,101) {%
+    通过简单的代数变形（可参考第1讲“第一部分的三、1”，比如三角公式、加项减项、乘项除项、裂项等）将被积函数化成基本积分公式中的被积函数，从而获得原函数};
+  \node[intpanel,text width=91mm] (p2) at (119,108) {%
+    \centerline{$\displaystyle\int f[g(x)]g'(x)\,\mathrm dx=\int f[g(x)]\,\mathrm d[g(x)]=\int f(\text{狗})\,\mathrm d(\text{狗}),$}
+    即如果被积函数是 $g(x)$ 的函数与 $g(x)$ 的导函数的乘积，则凑微分后，获得原函数};
+  \draw[guideedge] (d1.south)--(d1.south |- p1.north)
+    (d2.south)--(d2.south |- p2.north);
+\end{bookguidedmap}
+\end{booktext}

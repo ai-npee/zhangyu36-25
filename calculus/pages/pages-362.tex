@@ -1,0 +1,54 @@
+% Original printed 362. Section three, ends inside Ex.14.4.
+\DoubleFourteenSection{order}{交换积分次序问题}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当一个累次积分的题摆在我们面前时，要注意观察，题目所给积分次序的第一个积分是不是以下情况：
+（1）可积不可求积型；（2）计算困难型。若是，则交换积分次序成为必然。
+事实上，在考试中出现累次积分，基本可以断定是要交换积分次序的。
+
+\bookproseparagraph 这里强调一下可积不可求积型的一般形式：
+$\int\frac{\sin x}{x}\,\mathrm dx$，$\int\frac{\cos x}{x}\,\mathrm dx$，
+$\int\frac{\ln(1+x)}x\,\mathrm dx$，$\int\frac1{\ln x}\,\mathrm dx$，
+$\int\sin x^2\,\mathrm dx$，$\int\cos x^2\,\mathrm dx$，
+$\int\sin\frac1x\,\mathrm dx$，$\int\cos\frac1x\,\mathrm dx$，
+$\int\frac{\tan x}{x}\,\mathrm dx$，$\int\frac{\mathrm e^x}{x}\,\mathrm dx$，
+$\int\tan x^2\,\mathrm dx$，$\int\mathrm e^{ax^2+bx+c}\,\mathrm dx\ (a\ne0)$
+均没有初等函数形式的原函数，见到它们，一般都要交换积分次序。
+\end{bookcjkbody}
+
+\begin{bookexample}[example-14-2]
+$\int_0^{\frac\pi6}\!\mathrm dy\int_y^{\frac\pi6}\frac{\cos x}{x}\,\mathrm dx=\bookblank[3.8em]$。
+\bookrole{解}应填 $\frac12$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 交换积分次序，得
+\[
+ \text{原式}=\int_0^{\frac\pi6}\!\mathrm dx\int_0^x\frac{\cos x}{x}\,\mathrm dy
+ =\int_0^{\frac\pi6}\cos x\,\mathrm dx
+ =\left.\sin x\right|_0^{\frac\pi6}=\frac12.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+由于 $\int\frac{\cos x}{x}\,\mathrm dx$ 不是初等函数，故需要交换积分次序进行求解。
+\end{booknote}
+
+\begin{bookexample}[example-14-3]
+求 $\int_0^2\!\mathrm dy\int_y^2\frac{y}{\sqrt{1+x^3}}\,\mathrm dx$。
+\bookrole{解}
+\begin{align*}
+ \text{原式}&=\int_0^2\!\mathrm dx\int_0^x\frac{y}{\sqrt{1+x^3}}\,\mathrm dy
+ =\int_0^2\frac12 x^2\cdot\frac1{\sqrt{1+x^3}}\,\mathrm dx\\
+ &=\int_0^2\frac16(1+x^3)^{-\frac12}\,\mathrm d(x^3+1)\\
+ &=\left.\frac16\cdot2(1+x^3)^{\frac12}\right|_0^2
+ =1-\frac13=\frac23.
+\end{align*}
+\end{bookexample}
+
+\begin{bookexample}[example-14-4]
+求函数 $f(x)=\int_1^x\sin t^2\,\mathrm dt$ 在区间 $[0,1]$ 上的平均值。
+\bookrole{解}函数 $f(x)=\int_1^x\sin t^2\,\mathrm dt$ 在区间 $[0,1]$ 的平均值为
+\[
+ \overline f=\int_0^1 f(x)\,\mathrm dx=\int_0^1\!\mathrm dx\int_1^x\sin t^2\,\mathrm dt
+   =-\int_0^1\!\mathrm dx\int_x^1\sin t^2\,\mathrm dt.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 交换积分次序，得

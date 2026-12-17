@@ -1,0 +1,10 @@
+\LArow[11]{\makebox[\linewidth][c]{\begin{tikzpicture}[baseline=(old.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node[anchor=east] at (-10bp,0) {$\LAB=$};
+\node[anchor=west] (old) at (0,0) {$\LArankB$};
+\node[anchor=west] at ([xshift=11bp]old.east) {$\longrightarrow$};
+\node[anchor=west] at ([xshift=36bp]old.east) {$\LAcol{1&3&a\\0&1&a+1\\0&0&-2a-1}$．};
+\draw[latip] ([xshift=-1bp,yshift=14bp]old.west) to[bend right=37] ([xshift=-1bp,yshift=-14bp]old.west);
+\node[lanote,anchor=east] at ([xshift=-8bp,yshift=11bp]old.west) {（$-2$）倍加至};
+\draw[latip] ([xshift=1bp,yshift=14bp]old.east) to[bend left=37] ([xshift=1bp]old.east);
+\node[lanote,anchor=west] at ([xshift=6bp,yshift=12bp]old.east) {$1$倍加至};
+\end{tikzpicture}}}

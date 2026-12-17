@@ -1,0 +1,60 @@
+% Source page: pages-066
+\providecommand{\BookResearchMapCard}[2]{}
+\providecommand{\BookResearchCounterpart}[2]{#2}
+\begingroup
+% Chapter-local adjustments measured against the printed opening. The book's
+% shared vector cloud furniture and native chapter/bookmark stay authoritative.
+\BookSetupOpening{-11.8mm}{47.3mm}{6mm}
+\renewcommand{\BookChapterNumberFont}{\qianghuaFolioFont\itshape}
+\chapter{数列极限}
+\bookmethod[7mm]{三向解题法}
+\vspace{4.5mm}
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!66!blue]{111}
+  \tikzset{
+    openerfilled/.style={fill=bookmapfill!58!white},
+    seqtopic/.style={guideprimary,openerfilled,
+      font=\BookSectionHeadingFont\fontsize{12.1bp}{16.1bp}\selectfont,
+      rounded corners=2.15mm,line width=.78bp,inner sep=1mm}
+  }
+  \node[guidehead,openerfilled,rounded corners=1.85mm,text width=98.1mm,
+      minimum height=14mm] (goal) at (91.5,0)
+    {判断 $\{x_n\}$ 是否收敛（$\lim_{n\to\infty}x_n$ 是否存在）};
+  \BookResearchMapCard{c02-sequence-convergence}{goal}
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,rounded corners=2.05mm,line width=.75bp,
+    minimum width=36.5mm] (detail) at (85.5,19.4) {盯住表达式};
+  \bookmapdetailprompt{detail}
+  \draw[guideedge] (goal.south -| detail.north)--(detail.north);
+  \draw[guideedge] (detail.south)--(85.5,34.5) (21.8,34.5)--(151,34.5);
+  % No wrapping inside an already broken line. Each printed line is linked
+  % as text: the card, the glue and the spaces between nodes are not hotspots.
+  \SeqOpeningTopic{1}{21.8}{82.5}{28.4}{26}
+    {\SeqFirstLine{1}{1. $\{x_n\}$ 收敛}\\
+     \SeqToBody{1}{于 $a$ 的速度}\\
+     \SeqToBody{1}{问题}}
+  \SeqOpeningTopic{2}{42.7}{40}{36.8}{28.9}
+    {\SeqFirstLine{2}{2. 见到 $f(x_n,x_{n+1})$，}\\
+     \SeqToBody{2}{且其是含 $x_n$、$x_{n+1}$}\\
+     \SeqToBody{2}{的等式关系}}
+  \SeqOpeningTopic{3}{64.3}{82.5}{45.8}{28}
+    {\SeqFirstLine{3}{3. 见到 $f(x_n,x_{n+1})$，}\\
+     \SeqToBody{3}{且其是含 $x_n$、$x_{n+1}$ 的不}\\
+     \SeqToBody{3}{等式关系}}
+  \SeqOpeningTopic{4}{86.9}{40}{39}{29.1}
+    {\SeqFirstLine{4}{4. 初值 $x_1$ 对}\\
+     \SeqToBody{4}{$x_{n+1}=f(x_n)$}\\
+     \SeqToBody{4}{的敛散性的影响}}
+  \SeqOpeningTopic{5}{108.7}{82.5}{40}{19}
+    {\SeqFirstLine{5}{5. 双通项 $a_n,b_n$}\\
+     \SeqToBody{5}{问题}}
+  \SeqOpeningTopic{6}{129.5}{40}{39.7}{28}
+    {\SeqFirstLine{6}{6. 数列方程}\\
+     \SeqToBody{6}{$f_n(x)=0$ 的解 $\{x_n\}$}\\
+     \SeqToBody{6}{的极限问题}}
+  \SeqOpeningTopic{7}{151}{82.5}{25}{19.5}
+    {\SeqFirstLine{7}{7. 复合函数}\\
+     \SeqToBody{7}{的极限}}
+\end{bookguidedmap}
+\end{booktext}
+\endgroup

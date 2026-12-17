@@ -1,0 +1,39 @@
+% 2025 source physical 307, printed 290. Actual start of Chapter 12.
+\chapter[一元函数积分学的应用（三）——物理应用与经济应用]{一元函数积分学的应用（三）——物理应用与经济应用}
+\bookpartheading{求解物理应用题（仅数学一、数学二）}
+\bookmethod{三向解题法}
+
+\begin{bookguidedmap}[bookblue!80!blue]{91}
+  \node[guidehead,guidefilled,text width=105mm,font=\BookSectionHeadingFont\fontsize{12.9bp}{15.5bp}\selectfont]
+    (goal) at (88,0) {求解物理应用题（仅数学一、数学二）};
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,text width=34mm,font=\BookSectionHeadingFont\fontsize{10.65bp}{13.0bp}\selectfont]
+    (work) at (24,23) {\IntApplyMapAnchor{work}\IntApplyMapText{work}{变力沿直线}\\
+      \IntApplyMapText{work}{做功}\\[.15em]\IntApplyMapText{work}{$W=\displaystyle\IntApplyWorkFormula$}};
+  \node[guideprimary,text width=56mm,font=\BookSectionHeadingFont\fontsize{10.65bp}{13.0bp}\selectfont]
+    (hydro) at (96,23) {\IntApplyMapAnchor{hydro}\IntApplyMapText{hydro}{静水压力}\\[.15em]
+      \IntApplyMapText{hydro}{$P=\displaystyle\IntApplyHydroFormula$}};
+  \node[guideprimary,text width=27mm,font=\BookSectionHeadingFont\fontsize{10.65bp}{13.0bp}\selectfont]
+    (element) at (158,23) {\IntApplyMapAnchor{element}\IntApplyMapText{element}{用微元法}\\
+      \IntApplyMapText{element}{自行建立}\\\IntApplyMapText{element}{表达式}};
+  \node[guideprimary,text width=43mm,font=\BookSectionHeadingFont\fontsize{10.65bp}{13.0bp}\selectfont]
+    (pump) at (62,62) {\IntApplyMapAnchor{pump}\IntApplyMapText{pump}{抽水做功}\\[.15em]
+      \IntApplyMapText{pump}{$W=\displaystyle\IntApplyPumpFormula$}};
+  \node[guideprimary,text width=29mm,font=\BookSectionHeadingFont\fontsize{10.65bp}{13.0bp}\selectfont]
+    (gravity) at (139,59) {\IntApplyMapAnchor{gravity}\IntApplyMapText{gravity}{引力}\\[.15em]
+      \IntApplyMapText{gravity}{$\displaystyle\IntApplyGravityFormula$}};
+  \coordinate (bus) at ($(goal.south)!.5!(goal.south |- work.north)$);
+  \draw[guideedge] (goal.south)--(bus) (work.north |- bus)--(element.north |- bus);
+  \foreach \nodeid in {work,hydro,element,pump,gravity}{%
+    \draw[guideedge] (\nodeid.north |- bus)--(\nodeid.north);}
+  \IntApplyShortPrompt{work}
+  \IntApplyShortPrompt{hydro}
+  \IntApplyShortPrompt{pump}
+  \IntApplyShortPrompt{gravity}
+\end{bookguidedmap}
+
+\IntApplySection{work}{\IntApplyWorkTitle}
+\begin{booktext}
+设方向沿 $x$ 轴正向的力函数为 $F(x)$（$a\le x\le b$），则物体沿 $x$ 轴从点 $a$ 移动到点 $b$ 时，
+变力 $F(x)$ 所做的功（\IntApplyRef{variable-work}{见图}）为
+% p291 continues the formula in this same booktext.

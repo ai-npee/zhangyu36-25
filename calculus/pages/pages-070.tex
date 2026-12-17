@@ -1,0 +1,26 @@
+% Source page: pages-070
+\par 反之，取 $x_n=a+\frac1{\sqrt n}$，则数列 $\{x_n\}$ 收敛于 $a$，但“存在正整数 $N$，当 $n\ge N$ 时，恒有 $|x_n-a|\le\frac1n$”并不成立。
+
+综上，“存在正整数 $N$，当 $n\ge N$ 时，恒有 $|x_n-a|\le\frac1n$”是数列 $\{x_n\}$ 收敛于 $a$ 的充分不必要条件。
+
+\begin{booknote}
+对比本题与上一题，数列极限定义中的 $\varepsilon$ 可以被替换为不依赖于 $n$ 的任意小的正数，即不能与 $n$ 有关，否则相当于对收敛速度提出了要求。比如此题中，若 $x_n=a+\frac1{\sqrt n}$，其收敛于 $a$ 的速度是慢于 $y_n=a+\frac1n$ 的，于是存在正整数 $N$，当 $n\ge N$ 时，$|x_n-a|>\frac1n$，但不影响 $\lim_{n\to\infty}x_n=a$。总之，可作为 $\lim_{n\to\infty}x_n=a$ 的充分必要条件的命题中，不能对收敛速度提要求，因为数列极限定义中只体现收敛目标，不体现收敛速度。
+\end{booknote}
+\end{bookexample}
+
+\begin{bookexample}[example-2-3]
+设 $\lim_{n\to\infty}a_n=a$，且 $a\ne0$，则当 $n$ 充分大时，有\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$|a_n|>\frac{|a|}2$}{$|a_n|<\frac{|a|}2$}
+  {$a_n>a-\frac1n$}{$a_n<a+\frac1n$}
+\bookrole{解}应选（A）。
+
+对于（A），（B），由极限保号性，当 $n\to\infty$ 时，显然有 $|a_n|$ 与 $|a|$ 无限靠近，故 $|a_n|>\frac{|a|}2$，因此（A）正确，（B）不正确。
+
+对于（C），（D），无论是 $b_n=a-\frac1n$，还是 $c_n=a+\frac1n$，当 $n\to\infty$ 时，$b_n$，$c_n$ 均收敛于 $a$，但它们都提出了收敛的速度，而 $\lim_{n\to\infty}a_n=a$ 并不知其收敛速度，所以 $a_n$ 与 $b_n$，$c_n$ 的大小关系显然都不能确定，故（C），（D）都不正确。
+
+\begin{booknote}
+此题亦可举反例，但回顾过往，若一道选择题是通过别人给的反例，用排除法而获得答案的，那么你要问问自己，为什么是这样的反例？我举得出这样的反例吗？若这两个问题均无法回答，此题要考什么就根本无从说起，做与不做，几乎无异。
+\end{booknote}
+\end{bookexample}
+\end{booktext}

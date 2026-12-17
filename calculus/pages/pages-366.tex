@@ -1,0 +1,73 @@
+% 2025 physical 383 / print 366. No open material from p365.
+\begin{bookexample}[example-14-9]
+设函数 $f(x)$ 连续，且 $1\leq f(x)\leq 2$，$x\in[0,1]$，证明：
+$\displaystyle\iint_D\frac{f(x)}{f(y)}\,\mathrm dx\,\mathrm dy\leq\frac98$，其中
+$D=\{(x,y)\mid 0\leq x\leq1,\,0\leq y\leq1\}$。
+\bookrole{证}
+\[
+\begin{aligned}
+ \iint_D\frac{f(x)}{f(y)}\,\mathrm dx\,\mathrm dy
+ &=\iint_D\frac{f(y)}{f(x)}\,\mathrm dx\,\mathrm dy\\
+ &=\int_0^1\frac{1}{f(x)}\,\mathrm dx\int_0^1 f(y)\,\mathrm dy
+  =\int_0^1\frac{1}{f(x)}\,\mathrm dx\cdot\int_0^1 f(x)\,\mathrm dx.
+\end{aligned}
+\]
+\begin{booktext}
+因为 $[2-f(x)][f(x)-1]\geq0$，所以
+\[
+ (2+1)f(x)\geq f^2(x)+2,
+\]
+即
+\[
+ 2+1\geq f(x)+\frac{2}{f(x)},
+\]
+积分得
+\[
+ \int_0^1(2+1)\,\mathrm dx\geq\int_0^1 f(x)\,\mathrm dx
+     +2\int_0^1\frac{1}{f(x)}\,\mathrm dx.
+\]
+
+记 $a=\displaystyle\int_0^1\frac{1}{f(x)}\,\mathrm dx$，
+$b=\displaystyle\int_0^1 f(x)\,\mathrm dx$，则
+\[
+ 2+1\geq b+2a\geq 2\sqrt{2ab},
+\]
+故
+\[
+ ab\leq \frac{(2+1)^2}{4\cdot 2}=\frac98.
+\]
+又 $\displaystyle\iint_D\frac{f(x)}{f(y)}\,\mathrm dx\,\mathrm dy=ab$，
+所以 $\displaystyle\iint_D\frac{f(x)}{f(y)}\,\mathrm dx\,\mathrm dy\leq\frac98$。
+\end{booktext}
+\end{bookexample}
+
+\bookneedspace{25mm}
+\begin{bookexample}[example-14-10]
+已知函数 $f(x,y)$ 具有二阶连续偏导数，且关于变量 $x$ 和 $y$ 的周期均为 $1$，记
+\[
+ I=\int_{-1}^1 \mathrm dx\int_{-1}^1 f(x,y)
+   \left[\frac{\partial^2f(x,y)}{\partial x^2}
+   +\frac{\partial^2f(x,y)}{\partial y^2}\right]\,\mathrm dy.
+\]
+\begin{bookquestions}
+ \item 证明 $\displaystyle I=-\iint_D
+ \left\{\left[\frac{\partial f(x,y)}{\partial x}\right]^2
+      +\left[\frac{\partial f(x,y)}{\partial y}\right]^2\right\}\mathrm dx\,\mathrm dy$，
+ 其中 $D=\{(x,y)\mid -1\leq x\leq1,\,-1\leq y\leq1\}$；
+ \item 若 $I\geq0$，证明 $f(x,y)$ 是常函数。
+\end{bookquestions}
+\bookrole{证}\bookanswerstep{}因为
+\[
+ \begin{aligned}
+ &\int_{-1}^1\mathrm dx\int_{-1}^1 f(x,y)
+   \left[\frac{\partial^2f(x,y)}{\partial x^2}+\frac{\partial^2f(x,y)}{\partial y^2}\right]\mathrm dy\\
+ &=\int_{-1}^1\mathrm dx\int_{-1}^1 f(x,y)\frac{\partial^2f(x,y)}{\partial x^2}\,\mathrm dy
+   +\int_{-1}^1\mathrm dx\int_{-1}^1 f(x,y)\frac{\partial^2f(x,y)}{\partial y^2}\,\mathrm dy,
+ \end{aligned}
+\]
+且
+\[
+ \int_{-1}^1\mathrm dx\int_{-1}^1 f(x,y)\frac{\partial^2 f(x,y)}{\partial x^2}\,\mathrm dy
+ =\int_{-1}^1\mathrm dy\int_{-1}^1 f(x,y)\frac{\partial^2 f(x,y)}{\partial x^2}\,\mathrm dx
+\]
+% p367 continues the displayed equality chain inside this one bookexample.

@@ -1,0 +1,45 @@
+% source-page: pages-006
+\pbturn
+\noindent 又$P\{X_1>X_2,X_1>X_3\}=P(A_1)+P(A_5)=\dfrac26=\dfrac13$，于是$p_1p_2=\dfrac16\times\dfrac13=\dfrac1{18}$．
+\end{probsolution}
+\pbgap{10}
+\begin{probnote}
+若按题设使用积分法，计算两个三重积分（且数三不考三重积分）就比较麻烦了，也非本题命题意图．
+\end{probnote}
+\end{probexample}
+\pbgap{10}
+\begin{probtext}
+传统的等可能事件一般由题设给出，以上两题要求考生根据事件本身表达式的特点，如取值区间或对称性等自行划分出等可能事件，既是对未来考题的预测，也可通过做题拓展提高考生处理问题的能力．
+\end{probtext}
+\pbgap{27}
+\pbsec{pbGeometric}{几何概型求概率}
+\pbgap{5}
+\begin{probtext}
+若$\Omega$是一个可度量的几何区域，且样本点落入$\Omega$中的某一可度量子区域$A$的可能性大小与$A$的几何度量成正比，而与$A$的位置与形状无关，称为\pbterm{几何概型}．
+\pbgap{7}
+\pbeq{P(A)=\pbRegion\ .}
+\end{probtext}
+\pbgap{9}
+\begin{probnote}
+\phantomsection\label{pbGeoNote}区分几何概型（均匀分布）与条件几何概型（条件均匀分布）．
+\end{probnote}
+\pbgap{10}
+\begin{probexample}{probexAAE}
+长为$1$的直杆，任意分成三段，这三段直杆能构成三角形的概率为\pbblank．
+\pbgap{8}
+\begin{probsolution}
+应填$\dfrac14$．\par
+设三段直杆的长分别为$X$，$Y$，$1-X-Y$，则
+\setcounter{pbring}{0}
+\pbgap{4}
+\noindent\makebox[\linewidth][c]{$\left\{\begin{pbAligned}&0<X<1,\\&0<Y<1,\\&0<1-X-Y<1.\end{pbAligned}\right.$}\llap{\pbId{pbTriOmega}}\par
+由三角形中两边之和大于第三边，有
+\pbgap{7}
+\pbeq{\left\{\begin{pbAligned}&X+Y>1-X-Y,\\& X+(1-X-Y)>Y,\\&Y+(1-X-Y)>X,\end{pbAligned}\right.}
+\noindent 解之，得
+\pbgap{9}
+\noindent\makebox[\linewidth][c]{$\left\{\begin{pbAligned}&0<X<\dfrac12,\\[3bp]&0<Y<\dfrac12,\\[3bp]&\dfrac12<X+Y<1.\end{pbAligned}\right.$}\llap{\pbId{pbTriArea}}
+\pbSide{-33}{figure-006-001}\phantomsection\label{pbTriFigure}\hspace*{2em}由几何概型，这三段直杆能构成三角形的概率为（\ProbLink{pbTriFigure}{见图}）
+\pbgap{6}
+\pbeq{p=\frac{S_A}{S_\Omega}=\frac{\dfrac12\times\dfrac12\times\dfrac12}{1\times1\times\dfrac12}=\frac14\ .}
+\end{probsolution}

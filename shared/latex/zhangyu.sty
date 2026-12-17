@@ -1,0 +1,896 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{zhangyu}[2026/12/10 Zhang Yu series shared typography and components]
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{xstring}
+\RequirePackage{xeCJKfntef}
+\definecolor{bookblue}{HTML}{33A2CB}
+\definecolor{bookcyan}{HTML}{7AB9D0}
+\definecolor{boxcyan}{HTML}{D6EDFB}
+\definecolor{bookblack}{HTML}{151515}
+\definecolor{bookmapfill}{HTML}{C7F0F9}
+\definecolor{bookmapborder}{HTML}{50AFCF}
+% Shared first-level section-title color, also used by mapped headings.
+\newcommand{\BookSectionTitleColor}{bookblue}
+\newlength{\bookblueboxrule}
+\newlength{\bookblueboxradius}
+\newlength{\bookblueboxinnerx}
+\newlength{\bookblueboxinnery}
+\setlength{\bookblueboxrule}{.68bp}
+\setlength{\bookblueboxradius}{1.8mm}
+\setlength{\bookblueboxinnerx}{1.2mm}
+\setlength{\bookblueboxinnery}{2.1mm}
+\tikzset{bookbluebox/.style={rounded corners=\bookblueboxradius,draw=bookmapborder,
+  line width=\bookblueboxrule,fill=bookmapfill,
+  inner xsep=\bookblueboxinnerx,inner ysep=\bookblueboxinnery}}
+% Shared shaded-box skin. booknote remains the sole semantic note owner.
+\tcbset{bookshade/.style={enhanced,colback=boxcyan,colframe=bookcyan,
+  boxrule=.52bp,arc=2.1mm,boxsep=0pt}}
+\tcbset{bookbluebox/.style={enhanced,colback=bookmapfill,colframe=bookmapborder,
+  boxrule=\bookblueboxrule,arc=\bookblueboxradius,outer arc=\bookblueboxradius}}
+\setCJKmainfont[AutoFakeBold=1.55]{STZhongsong}
+\setCJKsansfont{SimHei}
+\IfFileExists{assets/example-badge.pdf}
+  {\newcommand{\ZhangyuAssetPath}{assets/}}
+  {\IfFileExists{latex/assets/example-badge.pdf}
+    {\newcommand{\ZhangyuAssetPath}{latex/assets/}}
+    {\IfFileExists{../assets/example-badge.pdf}
+      {\newcommand{\ZhangyuAssetPath}{../assets/}}
+      {\newcommand{\ZhangyuAssetPath}{../latex/assets/}}}}
+\setmainfont{Times New Roman}
+\newcommand{\BookSetLatinFont}[1]{\setmainfont{#1}}
+\newcommand{\BookSetChineseFont}[1]{%
+  \setCJKmainfont{#1}%
+  \BookSetDisplayFont{#1}}
+\newcommand{\BookSetDisplayFont}[1]{%
+  \setCJKfamilyfont{zhangyudisplay}{#1}%
+  \setCJKfamilyfont{zhangyusection}[FakeBold=1.55]{#1}}
+\newcommand{\BookSetHeadingFont}[1]{\setCJKfamilyfont{zhangyuheading}[FakeBold=1.45]{#1}}
+\newcommand{\BookSetEmphasisFont}[1]{\setCJKfamilyfont{zhangyukai}{#1}}
+% Call after setting the base math font; leave all symbols except U+222B alone.
+\newcommand{\BookSetIntegralFont}[1]{%
+  \IfFontExistsTF{#1}{\setmathfont[range={"222B}]{#1}}%
+    {\PackageWarningNoLine{zhangyu}{Integral font #1 unavailable; keeping base math font}}}
+\newcommand{\BookSetMathFont}[2][1]{\BookSetupTypography{math_font={#2},math_scale={#1}}}
+\newlength{\BookBodyFontSize}
+\newlength{\BookBodyBaselineSkip}
+\setlength{\BookBodyFontSize}{10.5bp}
+\setlength{\BookBodyBaselineSkip}{18bp}
+\newcommand{\BookSetBodySize}[2]{%
+  \setlength{\BookBodyFontSize}{#1}%
+  \setlength{\BookBodyBaselineSkip}{#2}%
+  \AtBeginDocument{%
+  \fontsize{\BookBodyFontSize}{\BookBodyBaselineSkip}\selectfont
+  \setlength{\parindent}{\BookParagraphIndent}}}
+% Independently adjustable page-grid and hanging-indent controls.
+\newlength{\BookParagraphIndent}
+\newlength{\BookHeadingIndent}
+\newlength{\BookRoleIndent}
+\newlength{\BookRoleGap}
+\newlength{\BookBoxHorizontalPadding}
+\newlength{\BookNoteIndent}
+\newlength{\BookPrincipleIndent}
+\newlength{\BookFigureGridRowGap}
+\newcount\BookFigureColumns
+\newcount\BookFigureColumnIndex
+\newlength{\BookListLabelIndent}
+\newlength{\BookListLabelWidth}
+\newlength{\BookListLabelGap}
+\setlength{\BookParagraphIndent}{2em}
+\setlength{\BookHeadingIndent}{7mm}
+\setlength{\BookRoleIndent}{7mm}
+\setlength{\BookRoleGap}{.35em}
+\setlength{\BookBoxHorizontalPadding}{2.5mm}
+\setlength{\BookNoteIndent}{4.5mm}
+\setlength{\BookPrincipleIndent}{6mm}
+\setlength{\BookFigureGridRowGap}{1.5mm}
+\setlength{\BookListLabelIndent}{9mm}
+\setlength{\BookListLabelWidth}{4.5mm}
+\setlength{\BookListLabelGap}{1mm}
+\ExplSyntaxOn
+\keys_define:nn {zhangyu/layout}
+  {
+    paragraph_indent .code:n = \dim_set:Nn \BookParagraphIndent {#1},
+    heading_indent .code:n = \dim_set:Nn \BookHeadingIndent {#1},
+    role_indent .code:n = \dim_set:Nn \BookRoleIndent {#1},
+    role_gap .code:n = \dim_set:Nn \BookRoleGap {#1},
+    box_padding .code:n = \dim_set:Nn \BookBoxHorizontalPadding {#1},
+    note_indent .code:n = \dim_set:Nn \BookNoteIndent {#1},
+    principle_indent .code:n = \dim_set:Nn \BookPrincipleIndent {#1},
+    list_label_indent .code:n = \dim_set:Nn \BookListLabelIndent {#1},
+    list_left_margin .code:n = \dim_set:Nn \BookListLabelIndent {#1},
+    list_label_width .code:n = \dim_set:Nn \BookListLabelWidth {#1},
+    list_label_gap .code:n = \dim_set:Nn \BookListLabelGap {#1},
+  }
+\NewDocumentCommand{\BookSetupLayout}{m}{\keys_set:nn {zhangyu/layout}{#1}}
+\tl_new:N \g_zhangyu_math_font_tl
+\tl_new:N \g_zhangyu_math_scale_tl
+\tl_new:N \g_zhangyu_math_style_tl
+\tl_gset:Nn \g_zhangyu_math_font_tl {Cambria Math}
+\tl_gset:Nn \g_zhangyu_math_scale_tl {1}
+\tl_gset:Nn \g_zhangyu_math_style_tl {display}
+\cs_new_protected:Npn \zhangyu_math_style_apply:
+  {
+    \str_if_eq:VnTF \g_zhangyu_math_style_tl {display}
+      {\everymath{\displaystyle}}
+      {\everymath{}}
+  }
+\cs_new_protected:Npn \zhangyu_math_apply:
+  {\setmathfont[Scale=\tl_use:N \g_zhangyu_math_scale_tl]
+    {\tl_use:N \g_zhangyu_math_font_tl}}
+\keys_define:nn {zhangyu/typography}
+  {
+    body_font .code:n = \BookSetChineseFont{#1},
+    display_font .code:n = \BookSetDisplayFont{#1},
+    heading_font .code:n = \BookSetHeadingFont{#1},
+    emphasis_font .code:n = \BookSetEmphasisFont{#1},
+    latin_font .code:n = \BookSetLatinFont{#1},
+    math_font .code:n =
+      {\tl_gset:Nn \g_zhangyu_math_font_tl {#1}\zhangyu_math_apply:},
+    math_scale .code:n =
+      {\tl_gset:Nn \g_zhangyu_math_scale_tl {#1}\zhangyu_math_apply:},
+    math_style .choices:nn = {text,display}
+      {\tl_gset_eq:NN \g_zhangyu_math_style_tl \l_keys_choice_tl
+       \ExplSyntaxOn\zhangyu_math_style_apply:\ExplSyntaxOff},
+    body_size .code:n = \dim_set:Nn \BookBodyFontSize {#1},
+    baseline .code:n = \dim_set:Nn \BookBodyBaselineSkip {#1},
+  }
+\cs_new_eq:NN \zhangyuapplymathstyle \zhangyu_math_style_apply:
+\NewDocumentCommand{\BookSetupTypography}{m}{\keys_set:nn {zhangyu/typography}{#1}}
+\ExplSyntaxOff
+\setmathfont{Cambria Math}
+% Cambria's script integral is a different, compact glyph.  Reuse its display
+% glyph at script size so exponent and nested-fraction integrals keep the
+% same silhouette as the body integral.  Keep the entire style choice inside a
+% math operator: otherwise following subscripts and superscripts attach to an
+% ordinary atom and bunch up at the middle of the integral sign.
+\newcommand{\zhangyuscriptintegral}[1]{%
+  \vcenter{\hbox{\scalebox{#1}{$\m@th\displaystyle\zhangyuoriginalint$}}}}
+% unicode-math finalizes its operators at begin-document, so install this
+% after that initialization and capture the selected font's current operator.
+\AtBeginDocument{%
+  \let\zhangyuoriginalint\int
+  \RenewDocumentCommand{\int}{}{%
+    \mathop{\mathchoice{\zhangyuoriginalint}{\zhangyuoriginalint}%
+      {\zhangyuscriptintegral{.7}}{\zhangyuscriptintegral{.5}}}\nolimits}}
+% Keep limit conditions below the operator even in array cells and scripts.
+\let\zhangyuoriginallim\lim
+\RenewDocumentCommand{\lim}{}{\zhangyuoriginallim\limits}
+\AtBeginDocument{\zhangyuapplymathstyle}
+
+\setCJKfamilyfont{zhangyukai}{KaiTi}
+\BookSetDisplayFont{STZhongsong}
+\newcommand{\BookSectionHeadingFont}{\CJKfamily{zhangyusection}}
+\setCJKfamilyfont{zhangyuheading}[FakeBold=1.45]{SimHei}
+\newcommand{\zhangyuSong}{\CJKfamily{zhangyudisplay}}
+\newcommand{\zhangyuHei}{\CJKfamily{zhangyuheading}}
+\setCJKfamilyfont{zhxing}[Path=C:/Windows/Fonts/]{STXINGKA.TTF}
+\newcommand{\zhangyuBrush}{\CJKfamily{zhxing}}
+\newcommand{\zhangyuHand}{\CJKfamily{zhangyukai}}
+% Blue-note controls are local per invocation; old direction-only calls remain valid.
+\newlength{\BookBlueCalloutTextWidth}
+\setlength{\BookBlueCalloutTextWidth}{36mm}
+\def\BookBlueNoteFamily{\zhangyuHand}
+\def\BookBlueNoteSize{9bp}
+\def\BookBlueNoteLeading{11.5bp}
+\def\BookBlueNoteColor{bookblue}
+\def\BookBlueNoteWidth{0pt}
+\def\BookBlueNoteAlign{left}
+\def\BookBlueNoteXShift{0pt}
+\def\BookBlueCalloutDirection{below}
+\def\BookBlueCalloutGap{4mm}
+\def\BookBlueCalloutSideGap{8mm}
+\def\BookBlueCalloutAlign{center}
+\def\BookBlueCalloutArrowWidth{.62pt}
+\def\BookBlueCalloutArrowHead{1.45mm}
+\def\BookBlueCalloutLooseness{1.08}
+\newif\ifBookBlueNoteOverlay
+\pgfkeys{/zhangyu/blue-note/.is family,/zhangyu/blue-note,
+  family/.store in=\BookBlueNoteFamily,
+  size/.store in=\BookBlueNoteSize,
+  leading/.store in=\BookBlueNoteLeading,
+  color/.store in=\BookBlueNoteColor,
+  overlay/.is if=BookBlueNoteOverlay,
+  raise/.code={\def\BookBlueNoteRaise{#1}},
+  xshift/.store in=\BookBlueNoteXShift,
+  width/.store in=\BookBlueNoteWidth,
+  align/.store in=\BookBlueNoteAlign,
+}
+\pgfkeys{/zhangyu/blue-callout/.is family,/zhangyu/blue-callout,
+  direction/.store in=\BookBlueCalloutDirection,
+  width/.store in=\BookBlueCalloutWidth,
+  size/.store in=\BookBlueNoteSize,
+  leading/.store in=\BookBlueNoteLeading,
+  family/.store in=\BookBlueNoteFamily,
+  color/.store in=\BookBlueNoteColor,
+  gap/.store in=\BookBlueCalloutGap,
+  side-gap/.store in=\BookBlueCalloutSideGap,
+  align/.store in=\BookBlueCalloutAlign,
+  arrow-width/.store in=\BookBlueCalloutArrowWidth,
+  arrow-head/.store in=\BookBlueCalloutArrowHead,
+  looseness/.store in=\BookBlueCalloutLooseness,
+  flow/.is choice,
+  flow/toward-target/.code={\def\BookBlueCalloutFlow{toward-target}},
+  flow/toward-note/.code={\def\BookBlueCalloutFlow{toward-note}},
+  flow/none/.code={\def\BookBlueCalloutFlow{none}},
+  mark/.is choice,
+  mark/none/.code={\def\BookBlueCalloutMark{none}},
+  mark/rectangle/.code={\def\BookBlueCalloutMark{rectangle}},
+  mark/ellipse/.code={\def\BookBlueCalloutMark{ellipse}},
+  mark/capsule/.code={\def\BookBlueCalloutMark{capsule}},
+  mark-padding/.store in=\BookBlueCalloutMarkPadding,
+  annotation-layout/.is choice,
+  annotation-layout/reserve/.code={\BookBlueAnnotationOverlayfalse},
+  annotation-layout/overlay/.code={\BookBlueAnnotationOverlaytrue},
+}
+\newcommand{\bookblueannotation}[2][]{%
+  \def\BookBlueNoteFamily{\zhangyuHand}%
+  \def\BookBlueNoteSize{9bp}%
+  \def\BookBlueNoteLeading{12.5bp}%
+  \def\BookBlueNoteColor{bookblue}%
+  \def\BookBlueNoteRaise{0pt}%
+  \def\BookBlueNoteWidth{0pt}%
+  \def\BookBlueNoteAlign{left}%
+  \def\BookBlueNoteXShift{0pt}%
+  \def\BookBlueNoteAlignedText{#2}%
+  \BookBlueNoteOverlayfalse
+  \pgfkeys{/zhangyu/blue-note/.cd,#1}%
+  \IfStrEqCase{\BookBlueNoteAlign}{%
+    {left}{\def\BookBlueNoteAlignedText{\raggedright #2\par}}%
+    {center}{\def\BookBlueNoteAlignedText{\centering #2\par}}%
+    {right}{\def\BookBlueNoteAlignedText{\raggedleft #2\par}}%
+  }[\PackageError{zhangyu}{Unknown blue note alignment '\BookBlueNoteAlign'}{Use left, center, or right.}]%
+  \ifBookBlueNoteOverlay
+    \makebox[0pt][l]{\hspace*{\BookBlueNoteXShift}\smash{\raisebox{\BookBlueNoteRaise}[0pt][0pt]{%
+      \ifdim\BookBlueNoteWidth=0pt
+        {\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont #2}%
+      \else
+        \parbox[t]{\BookBlueNoteWidth}{{\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont \BookBlueNoteAlignedText}}%
+      \fi}}}%
+  \else
+    {\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont #2}%
+  \fi
+}
+% Filled vector stars match the larger blue emphasis marks in the source scan.
+\newcommand{\bookprioritysymbol}{%
+  \tikz[baseline=-.42ex]{%
+    \node[star,star points=5,star point ratio=2.15,fill=bookblue,draw=none,
+      minimum size=3.1mm,inner sep=0pt] {};}}
+\newcommand{\bookprioritymarks}{%
+  \hbox{\bookprioritysymbol\hspace{.35mm}\bookprioritysymbol\hspace{.35mm}\bookprioritysymbol}}
+\newcommand{\bookprioritysingle}{\ensuremath{\mathord{\vcenter{\hbox{\bookprioritysymbol}}}}\hspace{.18em}}
+\newcommand{\bookpriority}{\ensuremath{\mathord{\vcenter{\hbox{\bookprioritymarks}}}}\hspace{.32em}}
+\newcommand{\bookprioritymath}{\mathord{\vcenter{\hbox{\bookprioritymarks}}}}
+
+\newif\ifBookBlueAnnotationOverlay
+% Direction is placement of the note. Flow is the independently observed
+% arrowhead. Preserve the original incoming arrow and the unmarked target.
+\newcommand{\bookbluecalloutstroke}[1]{%
+  \IfStrEqCase{\BookBlueCalloutFlow}{%
+    {toward-target}{\draw[\BookBlueNoteColor,line width=\BookBlueCalloutArrowWidth,
+      -{Stealth[length=\BookBlueCalloutArrowHead]}] #1;}%
+    {toward-note}{\draw[\BookBlueNoteColor,line width=\BookBlueCalloutArrowWidth,
+      {Stealth[length=\BookBlueCalloutArrowHead]}-] #1;}%
+    {none}{}%
+  }%
+}
+% Use the measured target box rather than a TikZ fit ellipse. A fit ellipse
+% enlarges both axes to enclose the corners; the long printed capsule instead
+% keeps its horizontal flats and only rounds its ends.
+\newcommand{\bookbluecalloutrim}{%
+  \IfStrEq{\BookBlueCalloutMark}{none}{%
+    \foreach \p/\a in {n/north,s/south,e/east,w/west,nw/north west,ne/north east,sw/south west,se/south east}{%
+      \coordinate (bookblue-end-\p) at (bookblue-target.\a);%
+    }%
+  }{%
+    \def\BookBlueCalloutRimDiagX{1}%
+    \def\BookBlueCalloutRimDiagY{1}%
+    \IfStrEq{\BookBlueCalloutMark}{ellipse}{%
+      \def\BookBlueCalloutRimDiagX{.7071068}\def\BookBlueCalloutRimDiagY{.7071068}}{}%
+    \IfStrEq{\BookBlueCalloutMark}{capsule}{\def\BookBlueCalloutRimDiagX{.50}}{}%
+    \path let \p1=(bookblue-target.east),\p2=(bookblue-target.west),
+      \p3=(bookblue-target.north),\p4=(bookblue-target.south),
+      \n1={.5*(\x1-\x2)+\BookBlueCalloutMarkPadding},
+      \n2={.5*(\y3-\y4)+\BookBlueCalloutMarkPadding}
+      in (bookblue-target.center) coordinate (bookblue-rim-center)
+      +( \n1,0pt) coordinate (bookblue-end-e)
+      +(-\n1,0pt) coordinate (bookblue-end-w)
+      +(0pt, \n2) coordinate (bookblue-end-n)
+      +(0pt,-\n2) coordinate (bookblue-end-s)
+      +( {\BookBlueCalloutRimDiagX*\n1}, {\BookBlueCalloutRimDiagY*\n2}) coordinate (bookblue-end-ne)
+      +(-{\BookBlueCalloutRimDiagX*\n1}, {\BookBlueCalloutRimDiagY*\n2}) coordinate (bookblue-end-nw)
+      +( {\BookBlueCalloutRimDiagX*\n1},-{\BookBlueCalloutRimDiagY*\n2}) coordinate (bookblue-end-se)
+      +(-{\BookBlueCalloutRimDiagX*\n1},-{\BookBlueCalloutRimDiagY*\n2}) coordinate (bookblue-end-sw)
+      +( \n1, \n2) coordinate (bookblue-rim-ne)
+      +(-\n1,-\n2) coordinate (bookblue-rim-sw);%
+    \IfStrEqCase{\BookBlueCalloutMark}{%
+      {rectangle}{\draw[\BookBlueNoteColor,line width=\BookBlueCalloutArrowWidth]
+        (bookblue-rim-sw) rectangle (bookblue-rim-ne);}%
+      {ellipse}{\draw[\BookBlueNoteColor,line width=\BookBlueCalloutArrowWidth]
+        let \p1=(bookblue-end-e),\p2=(bookblue-end-w),
+            \p3=(bookblue-end-n),\p4=(bookblue-end-s) in
+        (bookblue-rim-center) ellipse[x radius={.5*(\x1-\x2)},y radius={.5*(\y3-\y4)}];}%
+      {capsule}{\draw[\BookBlueNoteColor,line width=\BookBlueCalloutArrowWidth]
+        let \p1=(bookblue-end-e),\p2=(bookblue-end-w),
+            \p3=(bookblue-end-n),\p4=(bookblue-end-s),
+            \n1={min(.25*(\x1-\x2),.5*(\y3-\y4))}
+        in [rounded corners=\n1] (bookblue-rim-sw) rectangle (bookblue-rim-ne);}%
+    }%
+  }%
+}
+\NewDocumentCommand{\bookbluecallout}{O{below} m m}{%
+  \begingroup
+  \def\BookBlueNoteFamily{\zhangyuHand}%
+  \def\BookBlueNoteSize{9bp}%
+  \def\BookBlueNoteLeading{11.5bp}%
+  \def\BookBlueNoteColor{bookblue}%
+  \def\BookBlueCalloutDirection{below}%
+  \edef\BookBlueCalloutWidth{\the\BookBlueCalloutTextWidth}%
+  \def\BookBlueCalloutGap{4mm}%
+  \def\BookBlueCalloutSideGap{8mm}%
+  \def\BookBlueCalloutAlign{center}%
+  \def\BookBlueCalloutArrowWidth{.62pt}%
+  \def\BookBlueCalloutArrowHead{1.45mm}%
+  \def\BookBlueCalloutLooseness{1.08}%
+  \def\BookBlueCalloutFlow{toward-target}%
+  \def\BookBlueCalloutMark{none}%
+  \def\BookBlueCalloutMarkPadding{1pt}%
+  \BookBlueAnnotationOverlayfalse
+  \IfStrEqCase{#1}{%
+    {above}{\def\BookBlueCalloutDirection{above}}%
+    {below}{\def\BookBlueCalloutDirection{below}}%
+    {left}{\def\BookBlueCalloutDirection{left}}%
+    {right}{\def\BookBlueCalloutDirection{right}}%
+    {above-left}{\def\BookBlueCalloutDirection{above-left}}%
+    {above-right}{\def\BookBlueCalloutDirection{above-right}}%
+    {below-left}{\def\BookBlueCalloutDirection{below-left}}%
+    {below-right}{\def\BookBlueCalloutDirection{below-right}}%
+  }[\pgfkeys{/zhangyu/blue-callout/.cd,#1}]%
+  \tikz[baseline=(bookblue-target.base)]{%
+    \node[inner sep=0pt,outer sep=0pt] (bookblue-target) {#2};%
+    % Overlay hides only note/arrow/outline from TeX's bounding-box
+    % calculation; the original target keeps natural width, height and depth.
+    \ifBookBlueAnnotationOverlay\begin{scope}[overlay]\else\begin{scope}\fi
+    \bookbluecalloutrim
+    \IfStrEqCase{\BookBlueCalloutDirection}{%
+      {above}{%
+        \node[above=\BookBlueCalloutGap of bookblue-target,text width=\BookBlueCalloutWidth,
+          align=\BookBlueCalloutAlign,inner sep=0pt,outer sep=0pt,
+          font=\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont]
+          (bookblue-label) {#3};%
+        \bookbluecalloutstroke{(bookblue-label.south) to[out=-90,in=90,looseness=\BookBlueCalloutLooseness] (bookblue-end-n)}%
+      }%
+      {below}{%
+        \node[below=\BookBlueCalloutGap of bookblue-target,text width=\BookBlueCalloutWidth,
+          align=\BookBlueCalloutAlign,inner sep=0pt,outer sep=0pt,
+          font=\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont]
+          (bookblue-label) {#3};%
+        \bookbluecalloutstroke{(bookblue-label.north) to[out=90,in=-90,looseness=\BookBlueCalloutLooseness] (bookblue-end-s)}%
+      }%
+      {above-left}{%
+        \node[above left=\BookBlueCalloutGap and \BookBlueCalloutSideGap of bookblue-target,text width=\BookBlueCalloutWidth,
+          align=right,inner sep=0pt,outer sep=0pt,
+          font=\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont]
+          (bookblue-label) {#3};%
+        \bookbluecalloutstroke{(bookblue-label.south east) to[out=-45,in=135,looseness=\BookBlueCalloutLooseness] (bookblue-end-nw)}%
+      }%
+      {above-right}{%
+        \node[above right=\BookBlueCalloutGap and \BookBlueCalloutSideGap of bookblue-target,text width=\BookBlueCalloutWidth,
+          align=left,inner sep=0pt,outer sep=0pt,
+          font=\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont]
+          (bookblue-label) {#3};%
+        \bookbluecalloutstroke{(bookblue-label.south west) to[out=-135,in=45,looseness=\BookBlueCalloutLooseness] (bookblue-end-ne)}%
+      }%
+      {below-left}{%
+        \node[below left=\BookBlueCalloutGap and \BookBlueCalloutSideGap of bookblue-target,text width=\BookBlueCalloutWidth,
+          align=right,inner sep=0pt,outer sep=0pt,
+          font=\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont]
+          (bookblue-label) {#3};%
+        \bookbluecalloutstroke{(bookblue-label.north east) to[out=45,in=-135,looseness=\BookBlueCalloutLooseness] (bookblue-end-sw)}%
+      }%
+      {below-right}{%
+        \node[below right=\BookBlueCalloutGap and \BookBlueCalloutSideGap of bookblue-target,text width=\BookBlueCalloutWidth,
+          align=left,inner sep=0pt,outer sep=0pt,
+          font=\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont]
+          (bookblue-label) {#3};%
+        \bookbluecalloutstroke{(bookblue-label.north west) to[out=135,in=-45,looseness=\BookBlueCalloutLooseness] (bookblue-end-se)}%
+      }%
+      {left}{%
+        \node[left=\BookBlueCalloutSideGap of bookblue-target,text width=\BookBlueCalloutWidth,
+          align=right,inner sep=0pt,outer sep=0pt,
+          font=\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont]
+          (bookblue-label) {#3};%
+        \bookbluecalloutstroke{(bookblue-label.east) to[out=0,in=180,looseness=\BookBlueCalloutLooseness] (bookblue-end-w)}%
+      }%
+      {right}{%
+        \node[right=\BookBlueCalloutSideGap of bookblue-target,text width=\BookBlueCalloutWidth,
+          align=left,inner sep=0pt,outer sep=0pt,
+          font=\color{\BookBlueNoteColor}\BookBlueNoteFamily\fontsize{\BookBlueNoteSize}{\BookBlueNoteLeading}\selectfont]
+          (bookblue-label) {#3};%
+        \bookbluecalloutstroke{(bookblue-label.west) to[out=180,in=0,looseness=\BookBlueCalloutLooseness] (bookblue-end-e)}%
+      }%
+    }[\PackageError{zhangyu}{Unknown blue callout direction '\BookBlueCalloutDirection'}
+      {Use direction=above, below, above-left, above-right, below-left, below-right, left, or right.}]%
+    \end{scope}%
+  }%
+  \endgroup
+}
+% New opt-in wrapper. Old \bookblueformula and its full-smash legacy overlay
+% keep their existing behavior. Respect the active math style of the target.
+\newcommand{\bookprintedmathcuestyle}[4]{%
+  \hbox{\bookbluecallout[#1]{\ensuremath{#2#3}}{#4}}}
+\NewDocumentCommand{\bookprintedmathcue}{O{below} m m}{%
+  \mathord{\mathchoice
+    {\bookprintedmathcuestyle{#1}{\displaystyle}{#2}{#3}}%
+    {\bookprintedmathcuestyle{#1}{\textstyle}{#2}{#3}}%
+    {\bookprintedmathcuestyle{#1}{\scriptstyle}{#2}{#3}}%
+    {\bookprintedmathcuestyle{#1}{\scriptscriptstyle}{#2}{#3}}}}
+
+\NewDocumentCommand{\bookblueformula}{O{below} m m}{%
+  \mathord{\text{\bookbluecallout[#1]{\ensuremath{#2}}{#3}}}%
+}
+% Text-mode anchored overlay: retain only the target's width and line height.
+\NewDocumentCommand{\bookbluecalloutoverlay}{O{below} m m}{%
+  \begingroup
+  \settowidth{\dimen@}{#2}%
+  \makebox[\dimen@][l]{\smash{\bookbluecallout[#1]{#2}{#3}}}%
+  \endgroup
+}
+\NewDocumentCommand{\bookblueformulaoverlay}{O{below} m m}{%
+  \begingroup
+  \settowidth{\dimen@}{\ensuremath{#2}}%
+  \mathord{\text{\makebox[\dimen@][l]{\smash{\bookbluecallout[#1]{\ensuremath{#2}}{#3}}}}}%
+  \endgroup
+}
+\NewDocumentEnvironment{bookblueannotationblock}{}{%
+  \par\addvspace{.25em}\noindent\hspace*{\BookRoleIndent}%
+  \color{bookblue}\zhangyuHand\fontsize{9bp}{12.5bp}\selectfont\ignorespaces
+}{\par\addvspace{.25em}}
+% Keep opening labels on the first line and let the content flow across pages.
+\newlength{\bookroleinset}
+\setlength{\bookroleinset}{\BookRoleIndent}
+\newcommand{\bookrolelabel}[2][standard]{%
+  \IfStrEq{#1}{plain}{{\zhangyuHei #2}}%
+    {{\color{bookblue}\zhangyuHei\fontsize{11bp}{16bp}\selectfont【#2】}}}
+\newcommand{\bookrole}[1]{%
+  \par\addvspace{.45em}\noindent\hspace*{\bookroleinset}%
+  \bookrolelabel{#1}\nobreak\hspace{\BookRoleGap}\ignorespaces}
+% At the beginning of an existing \item, keep its label/indentation.
+% A stand-alone \bookrole instead begins its own paragraph with a page inset.
+\NewDocumentCommand{\bookitemrole}{m}{%
+  \bookrolelabel{#1}\nobreak\hspace{\BookRoleGap}\ignorespaces}
+\newenvironment{booktext}{\par\ignorespaces}{\par}
+% Numbered subheadings within a topic, with the book's bold parenthesized form.
+\newcounter{booknumberedheading}[subsection]
+% Number from one in each subsection without reusing a PDF destination.
+\providecommand*{\theHbooknumberedheading}{}
+\renewcommand*{\theHbooknumberedheading}{\theHsubsection.\arabic{booknumberedheading}}
+\newenvironment{booknumberedheadings}{\par\setcounter{booknumberedheading}{0}}{\par}
+% Native links may break along their visible heading text.
+\newcommand{\booknavigationlink}[2]{%
+  \if\relax\detokenize{#1}\relax#2\else\hyperlink{#1}{#2}\fi}
+\newcommand{\booknavigationanchor}[1]{%
+  \if\relax\detokenize{#1}\relax\else\hypertarget{#1}{}\fi}
+% Optional slot 3 holds invisible destination metadata before the visible
+% ordinal/title pair, preserving native CJK punctuation adjacency.
+\NewDocumentCommand{\booknumberedheading}{O{} O{} O{} m}{%
+  \par\addvspace{.3em}\refstepcounter{booknumberedheading}%
+  \noindent\hspace*{\BookParagraphIndent}\booknavigationanchor{#2}#3%
+  {\zhangyuHei\booknavigationlink{#1}{（\arabic{booknumberedheading}）#4}}\par\nopagebreak}
+\newenvironment{bookanalysis}{\bookrole{分析}}{\par}
+\newenvironment{booksolution}{\bookrole{解}}{\par}
+\newenvironment{bookproof}{\bookrole{证}}{\par}
+\newenvironment{bookinlinenote}{\bookrole{注}}{\par}
+\newcommand{\booknoteline}[1]{\begin{bookinlinenote}#1\end{bookinlinenote}}
+% A single semantic note owner carries the box across page breaks.
+\newtcolorbox{booknote}[1][]{bookshade,breakable,
+  left=\BookBoxHorizontalPadding,right=\BookBoxHorizontalPadding,
+  top=2.2mm,bottom=2.2mm,
+  before skip=.7em,after skip=.7em,
+  before upper={\noindent\hspace*{\BookNoteIndent}\bookrolelabel{注}%
+    \nobreak\hspace{.15em}},#1}
+\newcommand{\bookprinciple}[1]{\par\noindent\hspace*{\BookPrincipleIndent}{\zhangyuHei #1}\quad\ignorespaces}
+
+% Numbered example capsule: vector emblem/background with editable white label.
+% The document class may attach navigation without changing example layout.
+\providecommand{\BookOutlineExample}{}
+\newcounter{bookanswerstep}
+\newcommand{\bookanswerstep}{%
+  \refstepcounter{bookanswerstep}（\arabic{bookanswerstep}）}
+\newcommand{\bookexampletitle}{%
+  \tikz[baseline=(badge.base)]{
+    \node[anchor=base west,inner sep=0pt,outer sep=0pt](badge){%
+      \raisebox{-.26\height}{%
+        \includegraphics[width=19.2mm,height=6.2mm]
+          {\ZhangyuAssetPath example-badge.pdf}}};
+    \node[anchor=center,inner sep=0pt,text=white,
+      font=\fontsize{10bp}{11bp}\selectfont\zhangyuSong]
+      at ([xshift=12.05mm,yshift=.08mm]badge.west)
+      {{\xeCJKsetup{CJKecglue={}}例\thebookexample}};
+  }}
+\newenvironment{bookexample}[1][]{%
+  \par\addvspace{.6em}\refstepcounter{bookexample}%
+  \setcounter{bookanswerstep}{0}%
+  % An example embedded in a numbered item still uses the page's text block,
+  % not the item's hanging indent. The environment group restores the list.
+  \ifdim\@totalleftmargin>\z@
+    \advance\linewidth by \@totalleftmargin
+    \@totalleftmargin\z@
+    \parshape\@ne\z@\linewidth
+  \fi
+  % Examples can live inside lists, whose default listparindent is zero.
+  % Restore the book's normal paragraph indent for their solution text.
+  \setlength{\parindent}{\BookParagraphIndent}%
+  \if\relax\detokenize{#1}\relax\else\label{#1}\fi%
+  \BookOutlineExample%
+  \noindent\hspace*{\bookroleinset}%
+  \if\relax\detokenize{#1}\relax\bookexampletitle
+  \else\IfRefUndefinedExpandable{bookanswer_#1}{\bookexampletitle}%
+    {\hyperref[bookanswer_#1]{\bookexampletitle}}\fi
+  \nobreak\hspace{.55em}\ignorespaces
+}{\par\addvspace{.55em}}
+% Long inline formulae in a question stem may have too few legal line-breaks.
+% Keep the stem left-aligned without stretching its CJK characters; the
+% following solution returns to the normal justified paragraph style.
+\NewDocumentCommand{\bookexamplelead}{+m}{%
+  \begingroup\raggedright #1\par\endgroup}
+\newcommand{\bookexampleref}[1]{\hyperref[#1]{例\ref*{#1}}}
+\newcommand{\bookvector}[1]{\symbfit{#1}}
+% The source sometimes places the answer number BEFORE the blue role.
+\newcommand{\bookanswersteprole}[1]{%
+  \par\addvspace{.45em}\noindent\hspace*{\bookroleinset}%
+  \bookanswerstep\nobreak\bookrolelabel{#1}\nobreak\hspace{\BookRoleGap}\ignorespaces}
+% Short outward notes. Reserve the noted side in the owning booknote;
+% the label does not displace or stretch the adjacent proof text.
+\NewDocumentCommand{\booknotecue}{O{above} m m}{%
+  \tikz[baseline=(target.base)]{%
+    \node[inner sep=0pt,outer sep=0pt] (target) {#2};
+    \begin{scope}[overlay,bookblue,>=stealth,
+      every node/.style={inner sep=0pt,font=\zhangyuHand\fontsize{9bp}{11.5bp}\selectfont}]
+      \IfStrEqCase{#1}{%
+        {above}{\node[anchor=south west] (cue) at ([xshift=2mm,yshift=3.4mm]target.north) {#3};
+          \draw[->] (target.north) to[out=70,in=-110] ([xshift=2mm]cue.south west);}
+        {aboveleft}{\node[anchor=south east] (cue) at ([xshift=1mm,yshift=3.4mm]target.north east) {#3};
+          \draw[->] (target.north) to[out=95,in=-60] ([xshift=-3mm]target.north |- cue.south);}
+        {below}{\node[anchor=north west] (cue) at ([xshift=5mm,yshift=-3.8mm]target.south) {#3};
+          \draw[->] (target.south) to[out=-60,in=160] (cue.west);}
+      }[\PackageError{zhangyu}{Unknown note cue '#1'}{Use above, aboveleft, or below.}]
+    \end{scope}}}
+% Optional separated answer. A regular in-place solution keeps the original badge.
+\NewDocumentEnvironment{bookanswer}{O{solution} m}{%
+  \par\addvspace{.45em}\noindent\phantomsection\label{bookanswer_#2}%
+  \bookexampleref{#2}\nobreak\hspace{.3em}%
+  \IfEqCase{#1}{{solution}{\bookrolelabel{解}}{proof}{\bookrolelabel{证}}}%
+    [\PackageError{textbook}{Unknown answer role '#1'}{Use solution or proof.}]%
+  \nobreak\hspace{.45em}\ignorespaces
+}{\par}
+
+% A new paragraph in a list starts at the book's normal paragraph position.
+% enumitem has resolved \leftmargin in its before hook; include the inherited
+% list margin as well so this works for nested lists and custom label widths.
+% The original uses two distinct list marks for questions and solution steps.
+% A display may be followed by a continuation of the same item at the page's
+% text edge; it is not a new, indented paragraph.
+\newcommand{\booklistcontinuation}{\noindent\hspace*{-\@totalleftmargin}\ignorespaces}
+% Some nested subitems in the source start at the same page position as the
+% enclosing item, rather than acquiring another level of indentation.
+\SetEnumitemKey{bookflat}{labelindent=\dimexpr\BookListLabelIndent-\@totalleftmargin\relax,leftmargin=*}
+
+% A measured body CJK grid is opt-in, not the global paragraph default.
+% The level step controls a semantic list tier; prose has its own first-line
+% amount. Keep headings, display math, diagrams and front matter out of the
+% explicit prose command.
+\newlength{\BookCJKBodyUnit}
+\newlength{\BookCJKNestIndent}
+\newlength{\BookCJKProseIndent}
+\newif\ifBookCJKIndentContext
+% Only the extra per-level CJK step is optional. The default is OFF.
+% \BookSetHierarchyIndent{true} restores the previous step; \BookSetHierarchyIndent{false}
+% disables it. At document scope it applies to later semantic lists; inside
+% a TeX group or environment the setting is local to that scope.
+\newif\ifBookHierarchyIndent
+\BookHierarchyIndentfalse
+\newcommand{\bookcjkeffectivenestindent}{%
+  \ifBookHierarchyIndent\BookCJKNestIndent\else 0pt\fi}
+\ExplSyntaxOn
+\NewDocumentCommand{\BookSetHierarchyIndent}{m}
+  {
+    \str_case:nnF {#1}
+      {
+        { true }  { \BookHierarchyIndenttrue }
+        { false } { \BookHierarchyIndentfalse }
+      }
+      {
+        \PackageError{zhangyu}{Invalid~hierarchy~indent~setting~'#1'}%
+          {Use~\string\BookSetHierarchyIndent{true}~or~\string\BookSetHierarchyIndent{false}.}
+      }
+  }
+\keys_define:nn { zhangyu / cjk-body }
+  {
+    nest_indent .dim_set:N = \BookCJKNestIndent,
+    prose_indent .dim_set:N = \BookCJKProseIndent
+  }
+\NewDocumentEnvironment{bookcjkbody}{O{}}
+  {
+    \par
+    \BookCJKIndentContexttrue
+    \settowidth{\BookCJKBodyUnit}
+      {\normalfont\fontsize{\BookBodyFontSize}{\BookBodyBaselineSkip}\selectfont 中}
+    \setlength{\BookCJKNestIndent}{\BookCJKBodyUnit}
+    \setlength{\BookCJKProseIndent}{\BookCJKBodyUnit}
+    \keys_set:nn { zhangyu / cjk-body } {#1}
+  }
+  {\par}
+\ExplSyntaxOff
+\newcommand{\bookcheckcjkbody}{%
+  \ifBookCJKIndentContext\else
+    \PackageError{zhangyu}{CJK grid used outside bookcjkbody}{%
+      Enter the lexical bookcjkbody environment before selecting the grid.}%
+  \fi}
+% Call only for a new prose paragraph; pure continuations keep their baseline.
+\NewDocumentCommand{\bookproseparagraph}{}{%
+  \bookcheckcjkbody\par
+  \begingroup\setlength{\parindent}{\BookCJKProseIndent}\indent\endgroup
+  \ignorespaces}
+% Source convention: punctuation occupies its natural first-line label box;
+% wrapped text returns to the current tier. This is not an ordinary hanging list.
+\SetEnumitemKey{bookcjkinlinegrid}{%
+  labelindent=\bookcjkeffectivenestindent,leftmargin=\bookcjkeffectivenestindent,
+  labelwidth=0pt,labelsep=0pt,itemindent=0pt,align=left,
+  before*={\bookcheckcjkbody\setlength{\listparindent}{\BookCJKProseIndent}}}
+\newcounter{bookinlinealpha}
+\newenvironment{bookinlinealphaitems}{\par\setcounter{bookinlinealpha}{0}}{\par}
+\newcommand{\bookinlinealphaitem}{\stepcounter{bookinlinealpha}\alph{bookinlinealpha}.\ignorespaces}
+\newlist{bookquestions}{enumerate}{1}
+\setlist[bookquestions,1]{label=（\arabic*）,leftmargin=*,labelindent=\BookListLabelIndent,labelwidth=\BookListLabelWidth,labelsep=\BookListLabelGap,itemindent=0pt,
+  before={\setlength{\listparindent}{\dimexpr\BookParagraphIndent-\@totalleftmargin-\leftmargin\relax}},topsep=.3em,itemsep=.28em,parsep=0pt}
+\newlist{bookalphaitems}{enumerate}{1}
+\setlist[bookalphaitems,1]{label=\alph*.,leftmargin=*,labelindent=\BookListLabelIndent,
+  labelwidth=\BookListLabelWidth,labelsep=\BookListLabelGap,itemindent=0pt,
+  before={\setlength{\listparindent}{\dimexpr\BookParagraphIndent-\@totalleftmargin-\leftmargin\relax}},topsep=.2em,itemsep=.22em,parsep=0pt}
+% Draw circled numerals from the current text face: the source uses a light,
+% small ring and a regular-weight numeral rather than a heavy symbol-font glyph.
+\ExplSyntaxOn
+\cs_new_protected:Npn \zhangyu_circled_number:n #1
+  {\tikz[baseline=(bookcircled.base)]
+    \node[circle,draw,line~width=.34pt,minimum~size=.92em,inner~sep=0pt,
+      outer~sep=0pt] (bookcircled) {\scalebox{.72}{#1}};\kern.15em}
+\NewDocumentCommand{\bookcircled}{m}
+  {\mode_if_math:TF {\text{\zhangyu_circled_number:n{#1}}}
+    {\zhangyu_circled_number:n{#1}}}
+\ExplSyntaxOff
+% Piecewise expressions share one narrow, height-matched Bézier brace.  The
+% contents remain text style, as in amsmath cases, despite global displaymath.
+\RequirePackage{array}
+\usetikzlibrary{decorations.pathreplacing}
+\newlength{\BookCasesColumnGap}
+\newlength{\BookCasesBraceRule}
+\setlength{\BookCasesColumnGap}{.8em}
+\setlength{\BookCasesBraceRule}{.45pt}
+\newcommand{\bookpiecewise}[1]{%
+  \begingroup
+  \renewcommand{\arraystretch}{1.2}%
+  \setlength{\arraycolsep}{0pt}%
+  \setbox\z@=\hbox{$\displaystyle\begin{array}{@{}>{\everymath{}}l@{\hspace{\BookCasesColumnGap}}>{\everymath{}}l@{}}#1\end{array}$}%
+  \pgfmathsetlengthmacro{\bookcasesheight}{\ht\z@+\dp\z@}%
+  \mathopen{\vcenter{\hbox{%
+    \begin{pgfinterruptpicture}%
+    \begin{tikzpicture}[baseline=(bookpiecewise.base)]
+      \node[anchor=base west,inner sep=0pt,outer sep=0pt] (bookpiecewise) at (0,0) {\copy\z@};
+      \begin{scope}[x=1em,y=\bookcasesheight,yshift=-\dp\z@]
+        \draw[line width=\BookCasesBraceRule,line cap=round,line join=round]
+          (-.05,1) .. controls (-.31,1) and (-.34,.97) .. (-.34,.89)
+          -- (-.34,.61) .. controls (-.34,.55) and (-.39,.52) .. (-.49,.5)
+          .. controls (-.39,.48) and (-.34,.45) .. (-.34,.39)
+          -- (-.34,.11) .. controls (-.34,.03) and (-.31,0) .. (-.05,0);
+      \end{scope}
+    \end{tikzpicture}%
+    \end{pgfinterruptpicture}%
+  }}}%
+  \endgroup
+}
+% Keep the familiar LaTeX environment and the legacy command visually identical.
+% The original remains available in TikZ nodes, where an embedded picture can
+% inherit the outer picture's transformation and distort the brace.
+\let\BookCasesNative\cases
+\let\BookEndCasesNative\endcases
+\RenewDocumentEnvironment{cases}{+b}{\bookpiecewise{#1}}{}
+% Use a readable, fixed annotation size rather than shrinking it as a script.
+% Both labels are math-mode material; ordinary words can be written with \text.
+\newcommand{\bookequalannotation}[1]{%
+  \text{\fontsize{8.8bp}{10.5bp}\selectfont$\m@th\textstyle#1$}}
+% Two-rule equality sized to its annotation, matching the source's long equal.
+\newcommand{\booklongequal}[2][]{%
+  \mathrel{\mathop{%
+    \begingroup
+    \setbox\z@=\hbox{$\m@th\bookequalannotation{#2}$}%
+    \setbox\tw@=\hbox{$\m@th\bookequalannotation{#1}$}%
+    \dimen@=\wd\z@\ifdim\wd\tw@>\dimen@\dimen@=\wd\tw@\fi
+    \advance\dimen@ by .45em%
+    \ifdim\dimen@<1.6em \dimen@=1.6em\fi
+    \vcenter{\offinterlineskip
+      \hbox to\dimen@{\leaders\hrule height .38pt\hfill}%
+      \kern .18ex
+      \hbox to\dimen@{\leaders\hrule height .38pt\hfill}}%
+    \endgroup}%
+    \limits^{\bookequalannotation{#2}}%
+    \if\relax\detokenize{#1}\relax\else_{\bookequalannotation{#1}}\fi}%
+}
+\newcommand{\booklimitpair}[2]{%
+  \par\addvspace{2pt}\noindent\hspace*{\BookParagraphIndent}%
+  \begin{minipage}[t]{.35\linewidth}\vspace{0pt}#1\end{minipage}%
+  \hspace{.04\linewidth}%
+  \begin{minipage}[t]{.30\linewidth}\vspace{0pt}#2\end{minipage}%
+  \par\addvspace{2pt}%
+}
+\newlist{bookcircleditems}{enumerate}{1}
+\setlist[bookcircleditems,1]{label=\protect\bookcircled{\arabic*},
+  leftmargin=*,labelindent=\BookListLabelIndent,labelwidth=\BookListLabelWidth,
+  labelsep=\BookListLabelGap,itemindent=0pt,
+  before={\setlength{\listparindent}{\dimexpr\BookParagraphIndent-\@totalleftmargin-\leftmargin\relax}},topsep=.3em,itemsep=.28em,parsep=0pt}
+
+% Answer space for multiple-choice questions; optional argument is the interior width.
+\NewDocumentCommand{\bookchoiceblank}{O{2em}}{\mbox{（\hspace*{#1}）}}
+
+% Four-choice questions. The same counter supplies every label and layout.
+\ExplSyntaxOn
+\tl_new:N \l_zhangyu_choices_mode_tl
+\tl_new:N \l_zhangyu_choices_label_tl
+\bool_new:N \l_zhangyu_choices_math_bool
+\seq_new:N \l_zhangyu_choices_seq
+\dim_new:N \l_zhangyu_choices_max_dim
+\dim_new:N \l_zhangyu_choices_width_dim
+\dim_new:N \l_zhangyu_choices_label_gap_dim
+\box_new:N \l_zhangyu_choices_measure_box
+\keys_define:nn {textbook/choices}
+  {
+    mode .choices:nn = {auto,four,two,vertical,display}
+      { \tl_set_eq:NN \l_zhangyu_choices_mode_tl \l_keys_choice_tl },
+    label .choices:nn = {period,paren,cnparen}
+      { \tl_set_eq:NN \l_zhangyu_choices_label_tl \l_keys_choice_tl },
+    label-gap .dim_set:N = \l_zhangyu_choices_label_gap_dim,
+    content .choice:,
+    content / text .code:n = { \bool_set_false:N \l_zhangyu_choices_math_bool },
+    content / math .code:n = { \bool_set_true:N \l_zhangyu_choices_math_bool }
+  }
+\msg_new:nnn {textbook}{unsafe-choices}
+  { Auto~choices~need~literal~text.~Use~a~fixed~mode~for~formulas~or~commands. }
+\msg_new:nnn {textbook}{empty-choice}
+  { Option~#1~is~empty.~This~command~requires~four~options. }
+\cs_new:Npn \zhangyu_choice_label:n #1
+  {
+    \str_case:Vn \l_zhangyu_choices_label_tl
+      {{period}{\int_to_Alph:n {#1}.}{paren}{(\int_to_Alph:n {#1})}{cnparen}{（\int_to_Alph:n {#1}）}}
+    \hspace{\l_zhangyu_choices_label_gap_dim}
+  }
+\cs_new:Npn \zhangyu_choice_print:n #1
+  { \bool_if:NTF \l_zhangyu_choices_math_bool {\ensuremath{\displaystyle #1}}{#1} }
+\cs_new_protected:Npn \zhangyu_choice_measure:nn #1#2
+  {
+    \regex_match:nnT { [^A-Za-z0-9\x{20}\x{2D}\x{2E}\x{2C}\x{3000}-\x{9FFF}] }
+      {#2} { \msg_error:nn {textbook}{unsafe-choices} }
+    \hbox_set:Nn \l_zhangyu_choices_measure_box {\zhangyu_choice_label:n {#1} #2}
+    \dim_set:Nn \l_zhangyu_choices_max_dim
+      {\dim_max:nn {\l_zhangyu_choices_max_dim}{\box_wd:N \l_zhangyu_choices_measure_box + .9em}}
+  }
+\cs_new_protected:Npn \zhangyu_choices_row:nn #1#2
+  {
+    \noindent
+    \int_step_inline:nnn {#1}{#2}
+      {
+        \parbox[t]{\l_zhangyu_choices_width_dim}{\raggedright
+          \zhangyu_choice_label:n {##1}\zhangyu_choice_print:n {\seq_item:Nn \l_zhangyu_choices_seq {##1}}\strut}
+        \int_compare:nNnT {##1} < {#2} {\hfill}
+      }
+    \par
+  }
+\NewDocumentCommand{\bookchoices}{O{} m m m m}
+  {
+    \group_begin:
+    \keys_set:nn {textbook/choices}{mode=auto,label=period,label-gap=.7em,content=text,#1}
+    \seq_clear:N \l_zhangyu_choices_seq
+    \seq_put_right:Nn \l_zhangyu_choices_seq {#2}
+    \seq_put_right:Nn \l_zhangyu_choices_seq {#3}
+    \seq_put_right:Nn \l_zhangyu_choices_seq {#4}
+    \seq_put_right:Nn \l_zhangyu_choices_seq {#5}
+    \seq_map_indexed_inline:Nn \l_zhangyu_choices_seq
+      { \tl_if_blank:nT {##2} { \msg_error:nnn {textbook}{empty-choice}{##1} } }
+    \str_if_eq:VnT \l_zhangyu_choices_mode_tl {auto}
+      {
+        \bool_if:NT \l_zhangyu_choices_math_bool { \msg_error:nn {textbook}{unsafe-choices} }
+        \dim_zero:N \l_zhangyu_choices_max_dim
+        \seq_map_indexed_function:NN \l_zhangyu_choices_seq \zhangyu_choice_measure:nn
+        \tl_set:Nn \l_zhangyu_choices_mode_tl {vertical}
+        \dim_compare:nNnT { \l_zhangyu_choices_max_dim } < {.48\linewidth}
+          { \tl_set:Nn \l_zhangyu_choices_mode_tl {two} }
+        \dim_compare:nNnT { \l_zhangyu_choices_max_dim } < {.235\linewidth}
+          { \tl_set:Nn \l_zhangyu_choices_mode_tl {four} }
+      }
+    \par\addvspace{.35em}
+    \str_case:VnF \l_zhangyu_choices_mode_tl
+      {
+        {four}{ \dim_set:Nn \l_zhangyu_choices_width_dim {.235\linewidth} \zhangyu_choices_row:nn {1}{4} }
+        {two}{ \dim_set:Nn \l_zhangyu_choices_width_dim {.48\linewidth}
+               \zhangyu_choices_row:nn {1}{2}\smallskip\zhangyu_choices_row:nn {3}{4} }
+      }
+      {
+        \dim_set:Nn \l_zhangyu_choices_width_dim {\linewidth}
+        \int_step_inline:nn {4}{ \zhangyu_choices_row:nn {##1}{##1} }
+      }
+    \addvspace{.35em}\group_end:
+  }
+\ExplSyntaxOff
+
+% A semantic inline answer blank. The optional width defaults to 3em and the
+% underline works in both text and math mode, including inside display math.
+\NewDocumentCommand{\bookblank}{O{3em}}{\underline{\hspace{#1}}}
+
+% Reusable inline emphasis rules; ulem preserves ordinary \emph behavior.
+% The optional argument selects the rule color and the content may wrap lines.
+\NewDocumentCommand{\bookunderline}{O{bookblack}m}{%
+  \textcolor{#1}{\CJKunderline{#2}}}
+\NewDocumentCommand{\bookwavyunderline}{O{bookblack}m}{%
+  \textcolor{#1}{\CJKunderwave{#2}}}
+
+% Reusable automatic figure grid. Each item gives its printed index, graphic,
+% and caption; the environment arranges items row by row in the chosen columns.
+\NewDocumentCommand{\bookfigureitem}{mm +m}{%
+  \PackageError{zhangyu}{bookfigureitem used outside bookfiguregrid}%
+    {Place each item inside the bookfiguregrid environment.}}
+\NewDocumentCommand{\bookfigurerow}{m}{%
+  \PackageError{zhangyu}{bookfigurerow used outside bookfiguregrid}%
+    {Place row declarations inside the bookfiguregrid environment.}}
+\NewDocumentEnvironment{bookfiguregrid}{O{2}}{%
+  \par\addvspace{.5em}\begingroup
+  \BookFigureColumns=#1\relax
+  \ifnum\BookFigureColumns<1
+    \PackageError{zhangyu}{bookfiguregrid needs at least one column}{Use a positive integer.}%
+    \BookFigureColumns=2
+  \fi
+  \BookFigureColumnIndex=0
+  \RenewDocumentCommand{\bookfigurerow}{m}{%
+    \ifnum\BookFigureColumnIndex=0\relax
+      \BookFigureColumns=##1\relax
+      \ifnum\BookFigureColumns<1
+        \PackageError{zhangyu}{bookfigurerow needs at least one column}{Use a positive integer.}%
+        \BookFigureColumns=2
+      \fi
+    \else
+      \PackageError{zhangyu}{bookfigurerow declared before the current row is complete}%
+        {Finish the current row before selecting a new column count.}%
+    \fi
+  }%
+  \RenewDocumentCommand{\bookfigureitem}{mm +m}{%
+    \begin{minipage}[t]{\dimexpr\linewidth/\BookFigureColumns-6mm\relax}
+      \centering
+      \if\relax\detokenize{##1}\relax\else
+        {\noindent\makebox[\linewidth][l]{\zhangyuSong ##1}\par}\vspace{.7mm}%
+      \fi
+      ##2\par\vspace{.4mm}
+      {##3\par}
+    \end{minipage}%
+    \advance\BookFigureColumnIndex by 1
+    \ifnum\BookFigureColumnIndex<\BookFigureColumns
+      \hfill
+    \else
+      \par\vspace{\BookFigureGridRowGap}\BookFigureColumnIndex=0
+    \fi
+  }%
+}{%
+  \par\endgroup\addvspace{.4em}%
+}
+
+% A forward-compatible cross-reference: render the supplied text now and
+% turn it into a hyperlink automatically when the target label is added.
+\NewDocumentCommand{\bookcrossref}{mm}{%
+  \ifcsname r@#1\endcsname
+    \hyperref[#1]{#2}%
+  \else
+    #2%
+  \fi}
+
+\endinput

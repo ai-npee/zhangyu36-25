@@ -1,0 +1,32 @@
+% pages-099.
+\Needspace{8\baselineskip}% source note, exercise, and answer together
+\begin{booknote}
+含未知参数的向量组是常考题型．
+\end{booknote}
+\begin{bookexample}[ex_vec_cycle]
+设3维向量组$\LAal_1=\LVvone$，$\LAal_2=\LVvtwo$，$\LAal_3=\LVvthree$，$\LAal_4=\LVvfour$．又设$\LAA$是3阶矩阵，
+\LArow[6]{且满足$\LAA\LAal_1=\LAal_2$，$\LAA\LAal_2=\LAal_3$，$\LAA\LAal_3=\LAal_4$，则$\LAA\LAal_4=$\bookblank[4em]．}
+\begin{booksolution}
+应填$\LVvans$．\par\addvspace{6bp}
+
+因$\LVfour$均为具体型向量（分量为常数），故先寻找它们的关系．设$\LVcoef=\LAal_4$，于是
+\LAfig{099-001}
+\LArow[1]{此方程组有唯一解$x_1=2$，$x_2=-1$，$x_3=1$，得$\LAal_4=2\LAal_1-\LAal_2+\LAal_3$，则}
+\LAeq[11]{\LAA\LAal_4=\LAA\,(2\LAal_1-\LAal_2+\LAal_3)=2\LVsubeq{\LAA\LAal_1}{\LAal_2}-\LVsubeq{\LAA\LAal_2}{\LAal_3}+\LVsubeq{\LAA\LAal_3}{\LAal_4}=2\LVvtwo-\LVvthree+\LVvfour=\LVvans.}
+\end{booksolution}
+\end{bookexample}
+\par\addvspace{10bp}\LAtopic{vec_maximal}{求极大线性无关组}
+\LAmethod{vec_maxdef}{定义}
+\begin{booktext}
+在向量组$\LVal s$中，若存在部分组$\LVpick$满足：
+\par\addvspace{5bp}\LVitem{maxind}{$\LVpick$线性无关；}
+\par\addvspace{5bp}\LVitem{maxspan}{向量组中任一向量$\LAal_i$（$i=1,\,2,\,\cdots,\,s$）均可由$\LVpick$线性表示，则称向量组$\LVpick$是原向量组的一个极大线性无关组．}
+\end{booktext}
+\begin{booknote}
+向量组的极大线性无关组一般不唯一，只由一个零向量组成的向量组不存在极大线性无关组，一个线性无关的向量组的极大线性无关组就是该向量组本身．
+\end{booknote}
+\LAmethod{vec_maxhow}{求法}
+\begin{booktext}
+给出列向量组$\LVal n$，可按如下步骤求其极大线性无关组．
+\LVitem{maxbuild}{构造$\LAA=\LVmat n$；}
+\LVitem{maxred}{$\LAA\LVrowop\LAB$（阶梯形）；}

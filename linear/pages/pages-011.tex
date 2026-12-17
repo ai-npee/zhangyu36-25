@@ -1,0 +1,42 @@
+% pages-011
+\LAtopic{topborder}{类加边行列式}
+\begin{booktext}
+设$\LAA$可逆，$\LAal$，$\LAbe$是$n$维列向量，$\LAal=\LAcol{x_1\\\vdots\\x_n}$，$\LAbe=\LAcol{y_1\\\vdots\\y_n}$，则$\LAd{\LAA}{\LAal}{\LAbe\LAT}{b}=|\LAA|(b-\LAbe\LAT\LAA^{-1}\LAal)=b|\LAA|-\LAbe\LAT\LAA^*\LAal$．
+\LArow[11]{\hspace*{2em}特别地，\hfill$\displaystyle
+\LAd{\LAA}{\LAal}{\LAbe\LAT}{0}=|\LAA|(-\LAbe\LAT\LAA^{-1}\LAal)=-\LAbe\LAT\LAA^*\LAal
+=-\sum_{i=1}^n\sum_{j=1}^n A_{ij}x_iy_j.$\hfill\null}
+\end{booktext}
+\begin{booknote}
+\setcounter{laSmall}{0}
+\LAparen{border_inverse}当$a\ne0$时，由\newline $\begin{bmatrix}
+a&-1&0&\cdots&0&0\\
+0&a&-1&\cdots&0&0\\
+0&0&a&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&a&-1\\
+0&0&0&\cdots&0&a
+\end{bmatrix}_{n-1}^{-1}=$%
+\begin{tikzpicture}[baseline=(inv.base),inner sep=0pt,outer sep=0pt]
+\node (inv) {$\begin{bmatrix}
+\dfrac1a&\dfrac1{a^2}&\dfrac1{a^3}&\cdots&\dfrac1{a^{n-2}}&\dfrac1{a^{n-1}}\\[4bp]
+0&\dfrac1a&\dfrac1{a^2}&\cdots&\dfrac1{a^{n-3}}&\dfrac1{a^{n-2}}\\[4bp]
+0&0&\dfrac1a&\cdots&\dfrac1{a^{n-4}}&\dfrac1{a^{n-3}}\\[3bp]
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&\dfrac1a&\dfrac1{a^2}\\[4bp]
+0&0&0&\cdots&0&\dfrac1a
+\end{bmatrix}_{n-1}$};
+\node[lanote,anchor=west] (cue) at ([xshift=-26bp,yshift=13bp]inv.north east)
+ {见\bookcrossref{mat_invtwo_two}{例3.11的注（2）}};
+\draw[latip] ([xshift=-9bp,yshift=-3bp]inv.north) to[bend left=11] (cue.west);
+\end{tikzpicture}，有
+\LAfig{011-001}
+\LArow[11]{\LAparen{border_companion}同\hyperref[border_inverse]{（\ref*{border_inverse}）}，当$x\ne0$时，有$f(x)=
+\begin{vmatrix}
+x&-1&0&\cdots&0&0\\
+0&x&-1&\cdots&0&0\\
+0&0&x&\cdots&&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&x&-1\\
+a_n&a_{n-1}&a_{n-2}&\cdots&a_2&a_1+x
+\end{vmatrix}=x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_n$．}
+\LAfig{011-002}

@@ -1,0 +1,39 @@
+% source-page: pages-066
+\pbturn
+设$(X,Y)\sim F(x,y)$，则$Z=\max\{X,Y\}$的分布函数为
+\pbeq{F_{\max}(z)=P\{\max\{X,Y\}\leqslant z\}=P\{X\leqslant z,Y\leqslant z\}=F(z,z)\ .}
+当$X$与$Y$相互独立时，
+\pbeq{F_{\max}(z)=F_X(z)\cdot F_Y(z)\ .}
+\pbEp{pbEMin}$\min\{X,Y\}$分布．\par
+设$(X,Y)\sim F(x,y)$，则$Z=\min\{X,Y\}$的分布函数为
+\pbeq{\begin{pbAligned}
+ F_{\min}(z)&=P\{\min\{X,Y\}\leqslant z\}=P\{\{X\leqslant z\}\cup\{Y\leqslant z\}\}\\[2bp]
+ &=P\{X\leqslant z\}+P\{Y\leqslant z\}-P\{X\leqslant z,Y\leqslant z\}\\[2bp]
+ &=F_X(z)+F_Y(z)-F(z,z)\ .
+\end{pbAligned}}
+当$X$与$Y$相互独立时，
+\pbeq{F_{\min}(z)=F_X(z)+F_Y(z)-F_X(z)F_Y(z)=1-[1-F_X(z)][1-F_Y(z)]\ .}
+推广到$n$个相互独立的随机变量$X_1$，$X_2$，$\cdots$，$X_n$的情况，即
+\pbeq{F_{\max}(z)=F_{X_1}(z)F_{X_2}(z)\cdots F_{X_n}(z)\ ,}
+\pbeq{F_{\min}(z)=1-[1-F_{X_1}(z)][1-F_{X_2}(z)]\cdots[1-F_{X_n}(z)]\ .}
+特别地，当$X_i(i=1,2,\cdots,n)$相互独立且有相同的分布函数$F(x)$与概率密度$f(x)$时，
+\pbeq{F_{\max}(z)=[F(z)]^n\ ,\quad f_{\max}(z)=n[F(z)]^{n-1} f(z)\ .}
+\pbeq{F_{\min}(z)=1-[1-F(z)]^n\ ,\quad f_{\min}(z)=n[1-F(z)]^{n-1} f(z)\ .}
+这些结果在数理统计部分极为重要．
+\end{booktext}
+\begin{bookexample}[probexEAF]
+\pbECompact
+设总体$X$服从$[0,\theta]$上的\mbox{\bookcrossref{pbBUniform}{均匀分布}}，$\theta$为正常数，$X_1$，$X_2$，$X_3$是取自$X$的一个样本，求$Y=\max\{X_1,X_2,X_3\}$，$Z=\min\{X_1,X_2,X_3\}$的分布函数和概率密度．
+\begin{booksolution}
+\pbESol{probexEAF}设$F(x)$为$X$的分布函数，$f(x)$为$X$的概率密度，则
+\pbeq{F(x)=\pbBCase{1,&x\geqslant\theta,\\[2bp]\dfrac x\theta,&0\leqslant x<\theta,\\[2bp]0,&x<0,}
+ \quad f(x)=\pbBCase{\dfrac1\theta,&0\leqslant x<\theta,\\[3bp]0,&\text{其他}.}}
+由$Y=\max\limits_{1\leqslant i\leqslant3}\{X_i\}$，$Z=\min\limits_{1\leqslant i\leqslant3}\{X_i\}$，则$Y$的分布函数与概率密度分别为
+\pbeq{F_Y(y)=[F(y)]^3=\pbBCase{1,&y\geqslant\theta,\\[2bp]\left(\dfrac y\theta\right)^3,&0\leqslant y<\theta\ ,\\[2bp]0,&y<0,}
+ \quad f_Y(y;\,\theta)=3[F(y)]^2\cdot f(y)=\pbBCase{3\left(\dfrac y\theta\right)^2\cdot\dfrac1\theta,&0\leqslant y<\theta,\\[3bp]0,&\text{其他},}}
+\noindent $Z$的分布函数与概率密度分别为
+\pbeq{F_Z(z)=1-[1-F(z)]^3=\pbBCase{1,&z\geqslant\theta,\\[2bp]1-\left(1-\dfrac z\theta\right)^3,&0\leqslant z<\theta\ ,\\[2bp]0,&z<0,}}
+\pbgap{5}
+\pbeq{f_Z(z;\,\theta)=3[1-F(z)]^2 f(z)=\pbBCase{3\left(1-\dfrac z\theta\right)^2\cdot\dfrac1\theta,&0\leqslant z<\theta,\\[3bp]0,&\text{其他}.}}
+\end{booksolution}
+\end{bookexample}

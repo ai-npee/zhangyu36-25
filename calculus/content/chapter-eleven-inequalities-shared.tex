@@ -1,0 +1,14 @@
+% Named operations reused between the printed p281 map and its real body.
+\newcommand{\IntPhysCompareFull}{\IntPhysCompareFirst\IntPhysCompareSecond}
+\newcommand{\IntPhysEstimateFull}{\IntPhysEstimateFirst\IntPhysEstimateSecond}
+\newcommand{\IntPhysAbsoluteFull}{\left|\int_a^b f(x)\,\mathrm dx\right|
+   \leq\int_a^b |f(x)|\,\mathrm dx,\quad b>a}
+\newcommand{\IntPhysCompareFirst}{f(x)\leq g(x)\Rightarrow\int_a^b f(x)\,\mathrm dx\leq}
+\newcommand{\IntPhysCompareSecond}{\int_a^b g(x)\,\mathrm dx,\quad b>a}
+\newcommand{\IntPhysEstimateFirst}{m\leq f(x)\leq M \Rightarrow m(b-a)\leq}
+\newcommand{\IntPhysEstimateSecond}{\int_a^b f(x)\,\mathrm dx\leq M(b-a),\quad b>a}
+\newcommand{\IntPhysSection}[2]{%
+ \IfRefUndefinedExpandable{intphys-label-map-#1}
+   {\BookMapSection[#2][][\IntEqTableMarker{#1}]{#2}{}}%
+   {\BookMapSection[#2][intphys-map-#1][\IntEqTableMarker{#1}]{#2}{}}}
+\newcommand{\IntPhysMidpoint}{\frac{a+b}{2}}

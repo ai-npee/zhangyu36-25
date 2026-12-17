@@ -1,0 +1,51 @@
+% Printed 427 / physical 444. Continues Example 16.34.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由(1)可知，$\displaystyle\lim_{n\to\infty}a_n=+\infty$，
+故 $\displaystyle\lim_{n\to\infty}S_n=\dfrac1{a_1}$ 存在，所以级数
+$\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\left(\dfrac1{a_n}+\dfrac1{a_{n+1}}\right)$ 收敛。
+
+\bookproseparagraph 又由(1)可知，当 $n\to\infty$ 时，$\dfrac1{a_n}+\dfrac1{a_{n+1}}$ 与 $\dfrac2n$ 等价，
+故 $\displaystyle\sum_{n=1}^{\infty}\left(\dfrac1{a_n}+\dfrac1{a_{n+1}}\right)$ 发散。
+
+\bookproseparagraph 综上可知，级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^n
+\left(\dfrac1{a_n}+\dfrac1{a_{n+1}}\right)$ 条件收敛。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-35]
+设数列 $\{x_n\}$ 满足 $\sin^2x_n\sin x_{n+1}+2\sin x_{n+1}=1$，
+$x_0=\dfrac{\pi}{6}$，证明：
+\begin{bookquestions}
+ \item 级数 $\displaystyle\sum_{n=0}^{\infty}(\sin x_{n+1}-\sin x_n)$ 收敛；
+ \item $\displaystyle\lim_{n\to\infty}\sin x_n$ 存在，且其极限值 $c$ 是方程 $x^3+2x-1=0$ 的唯一正根。
+\end{bookquestions}
+\bookrole{证}\bookanswerstep{}$\sin x_{n+1}=\dfrac1{\sin^2x_n+2}$，
+$x_0=\dfrac{\pi}{6}$，故 $\sin x_1=\dfrac49$，$0<\sin x_n<\dfrac12$，$n=1,2,\cdots$，
+\[
+\begin{aligned}
+ |\sin x_{n+1}-\sin x_n|
+ &=\left|\frac1{\sin^2x_n+2}-\frac1{\sin^2x_{n-1}+2}\right|
+  =\frac{|\sin^2x_{n-1}-\sin^2x_n|}{(\sin^2x_n+2)(\sin^2x_{n-1}+2)}\\
+ &<\frac{\sin x_n+\sin x_{n-1}}4|\sin x_n-\sin x_{n-1}|\\
+ &<\frac14|\sin x_n-\sin x_{n-1}|<\cdots
+ <\left(\frac14\right)^n|\sin x_1-\sin x_0|\\
+ &=\left(\frac14\right)^n\cdot\frac1{18}.
+\end{aligned}
+\]
+由于 $\displaystyle\sum_{n=0}^{\infty}(\dfrac14)^n$ 收敛，故根据正项级数的比较判别法知，
+$\displaystyle\sum_{n=0}^{\infty}|\sin x_{n+1}-\sin x_n|$ 收敛，
+即 $\displaystyle\sum_{n=0}^{\infty}(\sin x_{n+1}-\sin x_n)$ 绝对收敛，
+所以 $\displaystyle\sum_{n=0}^{\infty}(\sin x_{n+1}-\sin x_n)$ 收敛。
+
+\bookanswerstep{}$\displaystyle\sum_{n=0}^{\infty}(\sin x_{n+1}-\sin x_n)$ 的前 $n$ 项和
+\[
+\begin{aligned}
+ S_n&=\sin x_1-\sin x_0+\sin x_2-\sin x_1+\cdots+\sin x_{n+1}-\sin x_n\\
+    &=\sin x_{n+1}-\sin x_0,
+\end{aligned}
+\]
+由(1)知 $\displaystyle\lim_{n\to\infty}S_n$ 存在，故
+$\displaystyle\lim_{n\to\infty}\sin x_n\overset{\text{存在}}{\underset{\text{记为}}{=}}c$。
+由题设，有 $c^3+2c=1$。令 $f(x)=x^3+2x-1$，则 $f'(x)=3x^2+2>0$，
+$f(x)$ 单调增加，又 $f(0)=-1<0$，$f(+\infty)>0$，故 $c$ 为方程 $x^3+2x-1=0$ 的唯一正根。
+\end{bookexample}

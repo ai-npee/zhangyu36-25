@@ -1,0 +1,112 @@
+% Source page: pages-042
+显然，$\cos\theta\le1$，故有
+$(a_1b_1+a_2b_2)^2\le(a_1^2+a_2^2)\cdot(b_1^2+b_2^2)$。
+$\cos\theta$ 是刻画 $\bookvector{\alpha}$，$\bookvector{\beta}$ 位置关系的量，$\bookvector{\alpha}$，$\bookvector{\beta}$ 越趋向于“正交”位置关系，$a_1b_1+a_2b_2$ 越小。此不等式在积分学中的表达为
+\[
+\left[\int_a^b f(x)g(x)\,\mathrm dx\right]^2
+\le\int_a^b f^2(x)\,\mathrm dx\cdot\int_a^b g^2(x)\,\mathrm dx.
+\]
+\end{booknote}
+
+\booknumberedheading[map-ineq-condition][body-ineq-condition][\BookDetailBookmark{c01-ineq-method-2}{（2）抽象型条件不等关系}]{抽象型条件不等关系。}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 这里的不等关系，是要在相关变量满足一定条件下才能成立的，故称条件不等关系。
+\end{bookcjkbody}
+
+\begin{bookcircleditems}
+
+% Printed, source-bound graph: points, circles and labels have no PDF links.
+% The independent labels are placed after the owning line(s); redrawing the
+% shared label as one callout per target would duplicate real printed content.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\newcommand{\ChOneIneqCueAnchor}[1]{%
+  \tikz[remember picture,overlay,baseline=0pt]\coordinate (#1);%
+}
+\newcommand{\ChOneIneqCueTarget}[3]{%
+  \tikz[remember picture,baseline=(#1.base)]{%
+    \node[inner sep=0pt,outer sep=0pt] (#1) {$\displaystyle #3$};
+    \begin{scope}[overlay]
+      \ifcase#2\relax
+        \draw[bookblue,line width=.44bp,line cap=round]
+          ([yshift=-.8bp]#1.south west)--([yshift=-.8bp]#1.south east);
+      \or
+        \draw[bookblue,line width=.44bp,line join=round]
+          ([yshift=1.25bp]#1.north) to[out=0,in=90] ([xshift=1.1bp]#1.east)
+          to[out=-90,in=0] ([yshift=-1.2bp]#1.south)
+          to[out=180,in=-90] ([xshift=-1.1bp]#1.west)
+          to[out=90,in=180] ([yshift=1.25bp]#1.north);
+      \or
+        \draw[bookblue,line width=.44bp,rounded corners=2.25bp]
+          ([xshift=-1.3bp,yshift=-1.35bp]#1.south west) rectangle
+          ([xshift=1.3bp,yshift=1.35bp]#1.north east);
+      \fi
+    \end{scope}%
+  }%
+}
+\newcommand{\ChOneIneqCuePath}[1]{%
+  \begin{tikzpicture}[remember picture,overlay,baseline=0pt,
+      ink/.style={bookblue,line cap=round,line width=.48bp,-{Stealth[length=3.1bp,width=3.45bp]}},%
+      label ink/.style={font=\zhangyuHand\scriptsize,text=bookblue,inner sep=.9bp,anchor=west,align=left}]%
+    #1
+  \end{tikzpicture}%
+}
+
+
+\item $0<a<1\Longrightarrow a>a^2,\quad \dfrac{a^2}{2}<a-\dfrac{a^2}{2}<a$。
+
+\item $0<a<1\Longrightarrow (1-a)^n-(1-a)^{n+1}=(1-a)^n(1-1+a)=(1-a)^n\cdot a>0$。
+
+\item 若 $\ChOneIneqCueTarget{chonecueCaseJfrom}{1}{ab}=A$，则 $\ChOneIneqCueTarget{chonecueCaseJto}{2}{a+b}\ge2\sqrt A\quad(a,b>0)$。\ChOneIneqCueAnchor{chonecueCaseJend}\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=23bp,yshift=12.5bp]chonecueCaseJend);
+  \draw[ink] ([xshift=1.2bp,yshift=1.2bp]chonecueCaseJfrom.north east)
+    .. controls ([xshift=46bp,yshift=9bp]chonecueCaseJfrom.north east)
+      and ([xshift=-52bp,yshift=2bp]dest) .. (dest);
+  \draw[ink] ([xshift=1.3bp,yshift=-1.3bp]chonecueCaseJto.south east)
+    .. controls ([xshift=28bp,yshift=-12bp]chonecueCaseJto.south east)
+      and ([xshift=-41bp,yshift=-19bp]dest) .. ([yshift=-15bp]dest);
+  \node[label ink,anchor=north west] at ([xshift=2bp,yshift=4bp]dest)
+    {以 “$ab$” 为起点，“$a+b$”\\为目标放缩};
+}
+
+\par\nopagebreak[4]\addvspace{8bp}
+\item 若 $\ChOneIneqCueTarget{chonecueCaseKfrom}{1}{a+b}=A$，则 $\ChOneIneqCueTarget{chonecueCaseKto}{1}{ab}\le\dfrac14A^2\quad(a,b>0)$。\ChOneIneqCueAnchor{chonecueCaseKend}\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=26bp,yshift=10.8bp]chonecueCaseKend);
+  \draw[ink] ([xshift=1.5bp,yshift=1bp]chonecueCaseKfrom.north east)
+    .. controls ([xshift=43bp,yshift=12bp]chonecueCaseKfrom.north east)
+      and ([xshift=-42bp,yshift=4.2bp]dest) .. (dest);
+  \draw[ink] ([xshift=1.6bp,yshift=-1.5bp]chonecueCaseKto.south east)
+    .. controls ([xshift=21bp,yshift=-22bp]chonecueCaseKto.south east)
+      and ([xshift=22bp,yshift=-32bp]dest) .. ([xshift=88bp,yshift=-22bp]dest);
+  \node[label ink] at ([xshift=2bp,yshift=-8.7bp]dest)
+    {以 “$a+b$” 为起点，“$ab$” 为目标放缩};
+}
+\par\nopagebreak[4]\addvspace{13bp}
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如 $x_0+(1-x_0)=1$，$x_0\in(0,1)$，则 $x_0(1-x_0)\le\dfrac14$，$\dfrac1{x_0(1-x_0)}\ge4$。
+
+\item $c\ge M\Longrightarrow a+b+c\ge a+b+M$。
+
+\item $c\le M\Longrightarrow a+b+c\le a+b+M$。
+
+\item $|c|\le M\Longrightarrow |a+b+c|\le|a|+|b|+|c|\le|a|+|b|+M$。
+
+\item $a_n>0$，$a_n$ 单调减少 $\Longrightarrow a_{n+1}\le\sqrt{a_na_{n+1}}$。
+
+\item $a,b>0\Longrightarrow \dfrac1{\sqrt{a+b}}<\dfrac1{\sqrt a}$。
+
+\item $a>1$，$b>0\Longrightarrow \dfrac{a-\sqrt a}{a+b}<\dfrac{a-\sqrt a}{a}<1$。
+
+\item $a>1\Longrightarrow \dfrac a{1+a}>\dfrac12$。
+
+\item $0<a<1\Longrightarrow \dfrac a2<\dfrac a{1+a}<a$。
+
+\item $0<a<\dfrac12\Longrightarrow a<\dfrac a{1-a}<2a$。
+
+\item $0<a<1\Longrightarrow \dfrac a{1-a}>a$。
+
+\item $0<a<1\Longrightarrow 1-\sqrt{1-a}=\dfrac a{1+\sqrt{1-a}}<a$。
+
+\item $a>0\Longrightarrow \sqrt{b^2-2ab+2a^2}=\sqrt{(b-a)^2+a^2}\ge|b-a|$。
+\end{bookcjkbody}

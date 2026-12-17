@@ -1,0 +1,40 @@
+% Thin local support for the original appendix layout, not a separate document class.
+% Source calls this badge 解答, not the common calculus edition's 解析.
+\newcommand\pbAppAnswersHead{%
+ \par\clearpage\nointerlineskip\phantomsection\label{probappendixanswers}%
+ \pbmark{1}{解答}%
+ \noindent\makebox[\linewidth][c]{%
+ \begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+ \path[fill=pbblue] (-6.5,-3.5)--(-7.8,2.8)
+  to[out=33,in=179](-4.5,3.1)to[out=32,in=152](4.5,3.1)
+  to[out=1,in=147](7.8,2.8)--(6.5,-3.5)to[out=158,in=22](-6.5,-3.5)--cycle;
+ \draw[white!68!pbblue,line width=.32bp](-5.85,-2.85)--(-7.02,2.34)
+  to[out=28,in=163](-4.35,2.5)to[out=26,in=154](4.35,2.5)
+  to[out=15,in=152](7.02,2.34)--(5.85,-2.85)to[out=160,in=20](-5.85,-2.85);
+ \foreach \s in {-1,1}{
+ \begin{scope}[xscale=\s]
+  \path[fill=pbblue](6.65,-3.38)to[out=-78,in=-70](7.6,-3.47)
+   --(9,2.73)to[out=102,in=0](8,3.43)to[out=187,in=105](7.48,2.6)
+   to[out=-75,in=-120](8.14,2.23)--cycle;
+  \draw[white,line width=.29bp](8.16,3.16)to[out=16,in=100](8.73,2.64)to[out=-93,in=-8](8.19,2.29);
+ \end{scope}}
+ \node[text=white,font=\pbsize{11.6}{12}\bfseries,inner sep=0pt]at(0,.3){解答};
+ \end{tikzpicture}}\par\nobreak\addvspace{5.7mm}%
+}
+\NewCommandCopy\pbAppRole\bookrolelabel
+\newcommand\pbAppAnswerWithoutRole[1]{\begingroup
+  \renewcommand\bookrolelabel[2][]{}
+  \AppendixAnswer[\relax]{#1}\endgroup}
+\newcommand\pbAppAdvancePart[1]{\par\noindent\hspace*{\BookParagraphIndent}\AppendixAnswerPart{#1}}
+\newcommand\pbAppTri[4]{\node[inner sep=0pt]at({.18*#1},{.77*#2}){$#3$};
+ \node[inner sep=0pt]at({.82*#1},{.27*#2}){$#4$};\draw(0,0)--(#1,#2);}
+\newcommand\pbAppDraw[1]{\par\noindent\input{pages/figures/figure-121-#1.tex}\par}
+\newcommand\pbAppDensity{\frac{4x^2}{a^3\sqrt\pi}\mathrm e^{-\frac{x^2}{a^2}}}
+\newcommand\pbAppMaxThree{\max_{1\leqslant i\leqslant3}\{X_i\}}
+\newcommand\pbAppMinThree{\min_{1\leqslant i\leqslant3}\{X_i\}}
+\newcommand\pbAppMathOne{\pbterm{（仅数学一）}}
+\newcommand\pbAppY{\frac{2}{n(n+1)}\pbGsum iX_i}
+\newcommand\pbAppShort[1]{\bookchoices[mode=four,label=cnparen]#1}
+\newcommand\pbAppBlueLead{\pbGnote{-9}{4}{\draw[probarr](0,0)to[bend left=44](8.9,3.7);
+ \pbGCue{9.3,1.9}{读懂题：甲中$3$合$3$次，但\\取$3$件，次品数$X$的$EX$}}}
+\newcommand\pbAppAnswerDense{\pbsize{8.87}{16.1}\lineskiplimit=0pt\lineskip=.9bp\relax}

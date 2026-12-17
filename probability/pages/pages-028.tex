@@ -1,0 +1,43 @@
+% source-page: pages-028
+\pbturn
+\pbBDense
+\noindent 布，有$(X_1,X_2,X_3)$的边缘分布律$P\{X_1=k\}=\pbC_n^k p_1^k(1-p_1)^{n-k},k=0,1,2,\cdots,n$，故$X_1\sim B(n,p_1)$，$(n-X_1)\sim B(n,1-p_1)$，也即$X_2+X_3\sim B(n,p_2+p_3)$，同理，或者说由字母的轮换对称性，有$X_i\sim B(n,p_i)$，$X_i+X_j\sim B(n,p_i+p_j)$，$i\ne j$．我们看到的这个事实还可以继续推广至有限$n$个结果，均有
+\pbeq{X_i\sim B(n,p_i)\ ,\quad i=1,2,\cdots,n,\quad X_{i1}+X_{i2}+\cdots+X_{im}\sim B(n,p_{i1}+p_{i2}+\cdots+p_{im})\ .}
+\pbRule{pbBJoint}联合分布律．\par
+事实上，仿$X_1$，$X_2$的联合分布律
+\pbgap{2.2}
+{\pbsize{8.36}{15}\pbeq{P\{X_1=k,X_2=n-k\}=\pbC_n^k\cdot p^k\cdot\pbC_{n-k}^{n-k}(1-p)^{n-k}
+ =\frac{n!}{(n-k)!\,k!}p^k\cdot\frac{(n-k)!}{0!(n-k)!}(1-p)^{n-k}
+ =\frac{n!}{k!(n-k)!}p^k\cdot(1-p)^{n-k}\ .}}
+\pbgap{2.2}
+$X_1$，$X_2$，$X_3$的联合分布律亦可轻易获得：
+\pbgap{2.2}
+\pbeq{\begin{pbAligned}
+ P\{X_1=k_1,X_2=k_2,X_3=k_3\}&=\input{pages/figures/figure-028-001.tex}\\[1bp]
+ &=\pbC_n^{k_1}p_1^{k_1}\pbC_{n-k_1}^{k_2}p_2^{k_2}p_3^{k_3}\\[2bp]
+ &=\frac{n!}{(k_1)!(n-k_1)!}\cdot\frac{(n-k_1)!}{(k_2)!(n-k_1-k_2)!}p_1^{k_1}p_2^{k_2}p_3^{k_3}\\[2bp]
+ &=n!\prod_{i=1}^{3}\frac{p_i^{k_i}}{(k_i)!},0\leqslant k_i\leqslant n,
+\end{pbAligned}}
+\pbgap{2.2}
+\noindent 其中$\displaystyle\sum_{i=1}^3 k_i=n,\ \sum_{i=1}^3p_i=1$．
+\pbgap{2.2}
+更一般地，$X_1$，$X_2$，$\cdots$，$X_m$的联合分布律为$\displaystyle P\{X_1=k_1,X_2=k_2,\cdots,X_m=k_m\}=n!\prod_{i=1}^m\frac{p_i^{k_i}}{(k_i)!}$，其中$\displaystyle\sum_{i=1}^m k_i=n$，$0\leqslant k_i\leqslant n$，$\displaystyle\sum_{i=1}^m p_i=1$，称$(X_1,X_2,\cdots,X_m)$服从$m$次多项式分布．
+
+显然，当$m=2$时，$X_1+X_2=n$，$k_1+k_2=n$，$p_1+p_2=1$，
+\pbeq{P\{X_1=k_1,X_2=k_2\}=P\{X_1=k_1,n-X_1=n-k_1\}=P\{X_1=k_1\}=\pbC_n^{k_1}p_1^{k_1}(1-p_1)^{n-k_1}\ ,}
+\noindent 即二项分布．
+\pbRule{pbBMoments}数字特征．
+\setcounter{pbalpha}{0}
+\pbgap{2.2}
+\pbBLetter{pbBMomentTwo}{当 m＝2 时（二项分布）}当$m=2$时（二项分布），令$U_i=\pbBCase{1,&\text{第$i$次$A$发生},\\0,&\text{第$i$次$\bar A$发生},}i=1,2,\cdots,n$，$X=U_1+U_2+\cdots+U_n$．
+\pbBRoman{pbBTwoMean}$EX=np.$
+\pbBRoman{pbBTwoVariance}$DX=np(1-p).$
+\pbBRoman{pbBTwoCovariance}$\pbBCov(X,n-X)=\pbBCov(X,n)-\pbBCov(X,X)=-DX=-np(1-p).$
+\pbgap{2.2}
+\pbBRoman{pbBTwoCorrelation}$\rho_{X,n-X}=\dfrac{-np(1-p)}{\sqrt{DX}\sqrt{D(n-X)}}=\dfrac{-np(1-p)}{\sqrt{np(1-p)}\sqrt{np(1-p)}}=-1$（事实上，由于$X+(n-X)=n$，显然有$\rho_{X,n-X}=-1$）．
+\pbgap{2.2}
+\pbBLetter{pbBMomentThree}{当 m＝3 时}当$m=3$时，令$U_i=\pbBCase{1,&\text{第$i$次$A$发生},\\0,&\text{第$i$次$\bar A$发生},}
+ V_j=\pbBCase{1,&\text{第$j$次$B$发生},\\0,&\text{第$j$次$\bar B$发生},}$
+$\displaystyle X_1=\sum_{i=1}^nU_i,\ X_2=\sum_{j=1}^nV_j$，设每次试验$A$发生概率为$p_1$，$B$发生概率为$p_2$，$i,j=1,2,\cdots,n$．于是
+\pbgap{2.2}
+\pbBRoman{pbBThreeMean}$\pbBSystem{EX_1=nEU_i=np_1,\\EX_2=nEV_j=np_2.}$

@@ -1,0 +1,50 @@
+% 2025 source physical 199, printed 182.
+\begin{bookexample}[example-7-2]
+一个半球体状的雪堆，其体积融化的速率与半球面面积 $S$ 成正比，比例常数 $K>0$。假设在融化过程中雪堆始终保持半球体状，已知半径为 $r_0$ 的雪堆在开始融化的 $3$ 小时内，融化了其体积的 $\dfrac78$，问雪堆全部融化需要多少小时？
+
+\bookrole{解} 设雪堆在时刻 $t$ 的体积 $V=\dfrac23\pi r^3$，侧面积 $S=2\pi r^2$，由题设知
+\[
+ \frac{\mathrm dV}{\mathrm dt}=2\pi r^2\frac{\mathrm dr}{\mathrm dt}=-KS=-2\pi Kr^2,
+\]
+于是 $\dfrac{\mathrm dr}{\mathrm dt}=-K$。积分得 $r=-Kt+C$，由 $r\big|_{t=0}=r_0$，有 $r=r_0-Kt$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又
+\[
+ V\big|_{t=3}=\frac18 V\big|_{t=0},
+\]
+即
+\[
+ \frac23\pi(r_0-3K)^3=\frac18\cdot\frac23\pi r_0^3,
+\]
+解得 $K=\dfrac16r_0$，从而 $r=r_0-\dfrac16r_0t$。
+
+\bookproseparagraph 因雪堆全部融化时 $r=0$，故得 $t=6$，即雪堆全部融化需 $6$ 小时。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-7-3]
+已知高温物体置于低温介质中，任一时刻该物体温度对时间的变化率与该时刻物体和介质的温差成正比。现将一初始温度为 $120\,^\circ\mathrm C$ 的物体在 $20\,^\circ\mathrm C$ 恒温介质中冷却，$30\,\mathrm{min}$ 后该物体温度降至 $30\,^\circ\mathrm C$，若要将该物体的温度继续降至 $21\,^\circ\mathrm C$，还需冷却多长时间？
+
+\bookrole{解} 设该物体在 $t$ 时刻的温度为 $T(t)\,^\circ\mathrm C$，由题意得
+\[
+ \frac{\mathrm dT}{\mathrm dt}=-k(T-20),
+\]
+其中 $k$ 为比例常数，$k>0$，解得
+\[
+ T=C\mathrm e^{-kt}+20.\booknavigationanchor{sem-c07-ex03-initial-formula-1}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 将初始条件 $T(0)=120$ 代入\booknavigationlink{sem-c07-ex03-initial-formula-1}{上式}，解得 $C=100$，故
+\[
+ T=100\mathrm e^{-kt}+20.\booknavigationanchor{sem-c07-ex03-initial-formula-2}
+\]
+\bookproseparagraph 将 $t=30$，$T=30$ 代入\booknavigationlink{sem-c07-ex03-initial-formula-2}{上式}得 $k=\dfrac{\ln10}{30}$，所以
+\[
+ T=100\mathrm e^{-\frac{\ln10}{30}t}+20.
+\]
+\bookproseparagraph 令 $T=21$，得 $t=60$。
+
+\bookproseparagraph 因此要降至 $21\,^\circ\mathrm C$，还需冷却 $60-30=30\,(\mathrm{min})$。
+\end{bookcjkbody}
+\end{bookexample}

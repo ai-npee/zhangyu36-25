@@ -1,0 +1,83 @@
+% Source page: pages-002 -- two continued search tracks in a single diagram.
+% Dark blue printed rail and the handwritten-style blue "细节处理" point into
+% the same root as the print. Reference boxes remain distinct from their parents.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{215}
+  \tikzset{twohead/.style={guidebox,guidefilled,minimum height=8.4mm,font=\zhangyuSong\fontsize{10bp}{11.8bp}\selectfont},
+    twotext/.style={guidepanel,densely dashed,inner sep=1.45mm,font=\zhangyuSong\fontsize{9bp}{13.1bp}\selectfont},
+    tworef/.style={guidedetail,inner sep=1.45mm,font=\zhangyuSong\fontsize{8.45bp}{11.35bp}\selectfont}}
+  \node[twohead,minimum width=31mm] (oa) at (26,0) {\hyperlink{body-o-11}{1.1 函数和差型}};
+  \node[twohead,minimum width=31mm] (ob) at (69,0) {\hyperlink{body-o-12}{1.2 极限定义型}};
+  \node[twohead,minimum width=32mm] (oc) at (123,0) {\hyperlink{body-o-13}{1.3 积分定义型}};
+  \node[twotext] (oat) at (26,13) {\parbox{29mm}{\raggedright 因 $f(x)\pm g(x)$ 不易使用等价无穷小替换，故函数和差型常出现，此时多考虑对 $f(x),g(x)$ 用泰勒展开}};
+  \node[twotext] (obt) at (69,13) {\parbox{43mm}{\raggedright
+    \bookmapcircled{1}识别谁是变量，谁是常数；\\
+    \bookmapcircled{2}判断类型，正确计算；\\
+    \bookmapcircled{3}分类讨论，不重不漏}};
+  \node[tworef] (obr) at (69,37) {\parbox{43mm}{\raggedright
+    \hyperlink{bookmap-target-limit_12}{5 个常见局部表达式及其极限值（P52 \bookmapcircled{1}—\bookmapcircled{5}）}}};
+  \node[twotext] (oct) at (123,13) {\parbox{38mm}{\raggedright
+    用积分形式定义函数，是函数的一种高级表达形式，可综合积分计算法、积分与积分关系等重要内容，是考试命题的重中之重}};
+  \draw[guideedge] (oa.south)--(oat.north) (ob.south)--(obt.north)
+    (obt.south)--(obr.north) (oc.south)--(oct.north);
+
+  \node[twohead,minimum width=31mm] (od) at (44,54) {\hyperlink{body-o-14}{1.4 方程定义型}};
+  \node[twohead,minimum width=32mm] (oe) at (96,54) {\hyperlink{body-o-15}{1.5 综合运算型}};
+  \node[twohead,minimum width=35mm] (of) at (142,54) {\hyperlink{body-o-16}{1.6 函数族 $f_n(x)$ 型}};
+  \node[twotext] (odt) at (44,67) {\parbox{61mm}{\raggedright
+    \bookmapcircled{1}换元消元型；\quad\bookmapcircled{2}递推消元型；\\
+    \bookmapcircled{3}建微分方程型；\quad\bookmapcircled{4}微分等式反问题}};
+  \node[tworef] (odl) at (26,88) {\parbox{32mm}{\raggedright
+    基本初等函数所满足的函数方程（P15 \bookexampleref{example-1-24} 注\bookmapcircled{1}—\bookmapcircled{5}）}};
+  \node[tworef] (odr) at (63,88) {\parbox{32mm}{\raggedright
+    由微分方程确定的常用函数（P12—P13 \bookexampleref{example-1-21} 注\bookmapcircled{1}—\bookmapcircled{7}）}};
+  \node[twotext] (oet) at (96,67) {\parbox{30mm}{\raggedright
+    \bookmapcircled{1}绝对值；\bookmapcircled{2}取整；\\
+    \bookmapcircled{3}开根号；\bookmapcircled{4}取倒数；\\
+    \bookmapcircled{5}作复合；\bookmapcircled{6}联立}};
+  \node[twotext] (oft) at (142,67) {\parbox{33mm}{\raggedright
+    也可称整标函数型，意为表达式与 $n$ 有关，一般记为 $f_n(x)$ 或 $a_n(x)$}};
+  \draw[guideedge] (od.south)--(odt.north) (oe.south)--(oet.north) (of.south)--(oft.north);
+  \draw[guideedge] (odt.south)--(44,84) (26,84)--(63,84)
+    (26,84)--(odl.north) (63,84)--(odr.north);
+
+  \node[guideprimary,guidefilled,text width=77mm,minimum height=15mm] (root) at (85,113)
+    {\hyperlink{body-function-properties}{\shortstack{2. $f(x)$ 的性质\ChapterOnePropertyList[][{\\}]}}};
+  \bookmapdetailprompt{root}
+  \node[twohead,minimum width=26mm] (odd) at (31,138)
+    {\hypertarget{map-property-1}{}\hyperlink{body-property-1}{2.1 奇偶性}};
+  \node[twohead,minimum width=26mm] (mono) at (55,183)
+    {\hypertarget{map-property-2}{}\hyperlink{body-property-2}{2.2 单调性}};
+  \node[twohead,minimum width=26mm] (conv) at (87,138)
+    {\hypertarget{map-property-3}{}\hyperlink{body-property-3}{2.3 凹凸性}};
+  \node[twohead,minimum width=26mm] (sym) at (117,183)
+    {\hypertarget{map-property-4}{}\hyperlink{body-property-4}{2.4 对称性}};
+  \node[twohead,minimum width=32mm] (common) at (142,138)
+    {\hypertarget{map-property-5}{}\hyperlink{body-property-5}{\shortstack{2.5 常见函数及\\其图形}}};
+  \draw[guideedge] (root.south)--(85,134) (31,134)--(142,134);
+  \foreach \y in {odd,mono,conv,sym,common}{\draw[guideedge] (\y.north)--(\y.north |- 85,134);}
+  \node[twotext] (oddt) at (31,150) {\parbox{32mm}{\raggedright 等式两边奇偶性一致\\
+    \bookmapcircled{1}泰勒展开式；\\\bookmapcircled{2}微分方程；\\\bookmapcircled{3}积分方程}};
+  \node[twotext] (monot) at (55,195) {\parbox{43mm}{\raggedright
+    若 $f(x)$ 在 $[a,b]$ 上单调递增，\\则对任意 $x_0\in[a,b]$，都有\\
+    $(x-x_0)[f(x)-f(x_0)]\geqslant0$}};
+  \node[twotext] (convt) at (87,150) {\parbox{51mm}{\raggedright
+   见到 $f''(x)>0$，考虑\\[.25em]
+   $\left\{\begin{array}{@{}l@{}}
+    \text{\bookmapcircled{1}} f'(x)>0,\ f'(x)\text{ 非常数；}\\
+    \text{\bookmapcircled{2}} f(x)\text{ 单调递增，} f(x)\text{ 非常数；}\\
+    \text{\bookmapcircled{3}余项放缩；}\\
+    \text{\bookmapcircled{4}凹凸性不等式}
+   \end{array}\right.$}};
+  \node[tworef] (commont) at (142,155)
+    {\bookmapcircled{1}—\bookmapcircled{43}，见 P24—P29};
+  \draw[guideedge] (odd.south)--(oddt.north) (mono.south)--(monot.north)
+    (conv.south)--(convt.north) (common.south)--(commont.north);
+  \node[tworef] (sa) at (90,200) {\hypertarget{map-symmetry-1}{}\hyperlink{body-symmetry-1}{\shortstack{中心\\对称}}};
+  \node[tworef] (sb) at (108,200) {\hypertarget{map-symmetry-2}{}\hyperlink{body-symmetry-2}{\shortstack{直线\\对称}}};
+  \node[tworef] (sc) at (126,200) {\hypertarget{map-symmetry-3}{}\hyperlink{body-symmetry-3}{\shortstack{完全\\对称}}};
+  \node[tworef] (sd) at (144,200) {\hypertarget{map-symmetry-4}{}\hyperlink{body-symmetry-4}{\shortstack{轮换\\对称}}};
+  \draw[guideedge] (sym.south)--(117,197) (90,197)--(144,197);
+  \foreach \y in {sa,sb,sc,sd}{\draw[guideedge] (\y.north)--(\y.north |- 117,197);}
+\end{bookguidedmap}
+\end{booktext}

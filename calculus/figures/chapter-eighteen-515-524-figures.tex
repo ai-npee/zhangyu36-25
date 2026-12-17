@@ -1,0 +1,218 @@
+% Printable figures for 515--524; source shape/orientation kept as native paths.
+\newcommand{\TripleLinePlanarStyle}{\tikzset{t18l/.style={draw=black,line width=.48bp},
+ t18d/.style={t18l,densely dashed,line width=.38bp},
+ t18a/.style={t18l,-{Stealth[length=1.15mm]}},
+ t18blue/.style={draw=bookblue!73!cyan,line width=.46bp,->},
+ t18btxt/.style={text=bookblue!73!cyan}}}
+\newcommand{\TripleLineAxes}[4]{%
+ \draw[t18a] (#1,0)--(#2,0) node[right,inner sep=.5pt] {$x$};
+ \draw[t18a] (0,#3)--(0,#4) node[above,inner sep=.5pt] {$y$};
+ \node[below left,inner sep=.35pt] at (0,0) {$O$};}
+\newcommand{\TripleLineUCurve}{%
+ \begin{tikzpicture}[scale=.77,font=\fontsize{8.4bp}{10bp}\selectfont]
+ \TripleLinePlanarStyle\TripleLineAxes{-1.58}{1.59}{-.41}{1.49}
+ \draw[t18l] plot[domain=-1.15:1.15,samples=34,variable=\t] (\t,{.19+.57*\t*\t});
+ \draw[t18a] (-1.13,.918)--(-.85,.602) (.84,.592)--(1.12,.905);
+ \node[above left] at (-1.14,.93) {$A$};\node[above right] at (1.14,.93) {$B$};
+ \node[below right] at (.66,.41) {$L_1$};
+ \end{tikzpicture}}
+\newcommand{\TripleLineDirectionCue}{%
+ \begin{tikzpicture}[scale=.72,bookblue!73!cyan,font=\zhangyuSong\fontsize{8.2bp}{10bp}\selectfont,
+   >={Stealth[length=1.15mm]}]
+  \draw[line width=.42bp] (-.99,-.8) rectangle (1.02,.93);
+  \node at (-.53,.54) {$\overrightarrow{\mathrm dx\,\bookvector{i}}$};
+  \node at (.49,.54) {$\overrightarrow{\mathrm dx\,\bookvector{i}}$};
+  \draw[->,line width=.40bp] (-.53,.15)--(-.53,-.28) (.49,-.28)--(.49,.15);
+  \node at (-.53,-.50) {$\mathrm dy(-\bookvector{j})$};
+  \node at (.49,-.50) {$\mathrm dy\,\bookvector{j}$};
+  \node[right,inner sep=1pt] (dt) at (1.58,-.5) {细节};
+  \draw[->,line width=.45bp] (dt.west)--(1.02,-.50);
+ \end{tikzpicture}}
+\newcommand{\TripleLineTent}{%
+ \begin{tikzpicture}[scale=1.03,font=\fontsize{8.6bp}{10bp}\selectfont]
+ \TripleLinePlanarStyle\TripleLineAxes{-1.50}{1.64}{-.20}{1.29}
+ \draw[t18l] (-1,0)--(0,1)--(1,0);
+ \draw[t18a] (-.73,.27)--(-.50,.50) (.37,.63)--(.58,.42);
+ \draw[t18d] (-.46,.54)--(.46,.54);
+ \draw[t18a] (-.46,.54)--(-.21,.54) (.46,.54)--(.71,.54)
+  (-.46,.54)--(-.46,.77) (.46,.54)--(.46,.31);
+ \node[above left,inner sep=.15pt] at (-.49,.60) {$(-x,y)$};
+ \node[above right,inner sep=.15pt] at (.43,.62) {$(x,y)$};
+ \node[below] at (-1,0) {$-1$};\node[below] at (1,0) {$1$};
+ \node[left] at (0,1) {$1$};
+ \end{tikzpicture}}
+\newcommand{\TripleLineCircle}[1]{%
+ \begin{tikzpicture}[scale=.74,font=\fontsize{7.9bp}{9.5bp}\selectfont]
+ \TripleLinePlanarStyle\TripleLineAxes{-1.45}{1.55}{-1.10}{1.35}
+ \draw[t18l] (0,0) circle (.85);
+ \draw[t18a] (0:.85) arc[start angle=0,end angle=11,radius=.85]
+              (58:.85) arc[start angle=58,end angle=72,radius=.85];
+ \coordinate (pr) at (40:.85);\coordinate (pl) at (140:.85);
+ \fill (pr) circle (.85pt) (pl) circle (.85pt);
+ \draw[t18d] (pl)--(pr);
+ \draw[t18a] (pr)--++(-.22,.21) (pr)--++(-.28,0) (pr)--++(0,.24)
+               (pl)--++(-.22,-.20) (pl)--++(-.29,0) (pl)--++(0,-.24);
+ \node[above left,inner sep=.2pt] at (pl) {$(-x,y)$};
+ \node[above right,inner sep=.2pt] at (pr) {$(x,y)$};
+ \node[below right,inner sep=.05pt] at (.85,0) {$1$};
+ \ifnum#1=1\relax
+  \coordinate (pb) at (-40:.85);
+  \fill (pb) circle (.85pt);
+  \draw[t18d] (pr)--(pb);
+  \draw[t18a] (pb)--++(.23,.20) (pb)--++(.24,0);
+  \node[below right,inner sep=.3pt] at (pb) {$(x,-y)$};
+  \node[right,inner sep=.2pt] at (.80,.40) {$\mathrm dx(-\bookvector{i})$};
+  \node[right,inner sep=.2pt] at (.85,-.42) {$\mathrm dx\,\bookvector{i}$};
+  \node[above left,inner sep=.75pt] at (-.86,.28) {$\mathrm dy(-\bookvector{j})$};
+ \fi
+ \end{tikzpicture}}
+\newcommand{\TripleLineSine}{%
+ \begin{tikzpicture}[scale=.76,font=\fontsize{8.1bp}{10bp}\selectfont]
+ \TripleLinePlanarStyle\TripleLineAxes{-1.58}{1.66}{-1.01}{1.08}
+ \draw[t18l] plot[domain=-1.29:1.29,samples=38,variable=\t] (\t,{-.61*sin(139.535*\t)});
+ \node[below,inner sep=.4pt] at (-1.29,0) {$-\pi$};
+ \node[above,inner sep=.4pt] at (1.29,0) {$\pi$};
+ \coordinate (a) at (-.92,.477);\coordinate (b) at (.92,-.477);
+ \draw[t18a] (a)--++(.23,.17) (a)--++(.27,0) (a)--++(0,.25)
+              (b)--++(.23,.17) (b)--++(.27,0) (b)--++(0,.25);
+ \node[above right,inner sep=.4pt] at (a) {$(-x,-y)$};
+ \node[below right,inner sep=.4pt] at (b) {$(x,y)$};
+ \end{tikzpicture}}
+\newcommand{\TripleLineEvenOddCue}{%
+ \begin{tikzpicture}[scale=.69,font=\zhangyuSong\fontsize{8.1bp}{10bp}\selectfont,bookblue!73!cyan,
+   >={Stealth[length=1.05mm]}]
+ \foreach \a in {-.53,.53}{
+  \node at (\a,.65) {$\overrightarrow{\mathrm dx\,\bookvector{i}}$};
+  \node at (\a,.27) {$\mathrm dy$};}
+ \draw[->,line width=.45bp] (-.53,-.07) to[out=-83,in=124] (-.23,-.33)
+  (.53,-.07) to[out=-91,in=56] (.23,-.33)
+  (-.65,-.31) to[out=200,in=-92] (-.90,.02)
+  (.65,-.31) to[out=-10,in=-89] (.90,.02);
+ \node[below] at (0,-.35) {按照偶倍奇零来办};
+ \end{tikzpicture}}
+\newcommand{\TripleLineSphereCut}[1]{%
+ \begin{tikzpicture}[scale=.82,x={(-.54cm,-.42cm)},y={(.95cm,0cm)},z={(0cm,.82cm)},
+   font=\fontsize{8.3bp}{10bp}\selectfont]
+ \TripleEighteenSketchStyle\TTripleAxesZ{1.51}{2.01}{2.12}
+ \TTripleRingZ{1.07}{1.30}{0}
+ \TTripleCurve{0}{180}{0,{1.30*cos(\targ)},{1.46*sin(\targ)}}
+ \ifnum#1=0\relax
+  \TTripleCurve{-90}{90}{{.97*cos(\targ)},{1.3*sin(\targ)},{.97*cos(\targ)}}
+  \draw[t18back] (0,-1.30,0)--(0,1.30,0);
+  \node[below right,inner sep=.3pt] at (0,1.3,0) {$A$};
+  \node[above left,inner sep=.3pt] at (0,-1.3,0) {$B$};
+  \node[above,inner sep=.4pt] at (.65,.91,.87) {$(x,y,z)$};
+  \node[above left,inner sep=.4pt] at (.65,-.91,.87) {$(x,-y,z)$};
+  \node[right,inner sep=.4pt] at (.85,.68,.68) {$L$};
+ \else
+  \TTripleCurve{0}{165}{{.57*(1+cos(\targ))},{.54*sin(\targ)},{.63*sqrt(2-2*cos(\targ))}}
+  \TTripleCurve[t18back]{165}{360}{{.57*(1+cos(\targ))},{.54*sin(\targ)},{.63*sqrt(2-2*cos(\targ))}}
+  \node[below left,inner sep=.35pt] at (1.14,0,0) {$(2,0,0)$};
+  \node[above left,inner sep=.45pt] at (.57,-.54,.89) {$(x,-y,z)$};
+  \node[above right,inner sep=.45pt] at (.57,.54,.89) {$(x,y,z)$};
+  \node[left,inner sep=.15pt,align=left,text=bookblue!73!cyan] at (-.28,-1.03,1.28)
+   {$\mathrm dx\,\bookvector{i}$\\$\mathrm dy\,\bookvector{j}$\\$\mathrm dz(-\bookvector{k})$};
+  \node[right,inner sep=.1pt,align=left,text=bookblue!73!cyan] at (-.28,1.03,1.31)
+   {$\mathrm dx(-\bookvector{i})$\\$\mathrm dy\,\bookvector{j}$\\$\mathrm dz\,\bookvector{k}$};
+ \fi
+ \end{tikzpicture}}
+\newcommand{\TripleLineABCFigure}{%
+ \begin{tikzpicture}[scale=.79,font=\fontsize{8.8bp}{10.6bp}\selectfont]
+ \TripleLinePlanarStyle\TripleLineAxes{-1.54}{1.53}{-1.11}{1.47}
+ \draw[t18l] (1.05,-1.05)--(1.05,1.05)--(-1.05,1.05);
+ \draw[t18d] (-1.05,1.05)--(1.05,-1.05) (0,0)--(1.05,1.05);
+ \node[below right,inner sep=.35pt] at (1.05,-1.05) {$A$};
+ \node[above right,inner sep=.35pt] at (1.05,1.05) {$B$};
+ \node[above left,inner sep=.35pt] at (-1.05,1.05) {$C$};
+ \node at (.62,.17) {$D_1$};\node at (-.12,.62) {$D_2$};
+ \end{tikzpicture}}
+\newcommand{\TripleLinePositive}{%
+ \begin{tikzpicture}[scale=.75,font=\fontsize{8.4bp}{10.4bp}\selectfont]
+ \TripleLinePlanarStyle
+ \draw[t18l] (1.25,-.19) .. controls (1.42,.63) and (.87,1.31) .. (.40,1.06)
+    .. controls (-.20,.67) and (.78,.31) .. (.14,.21)
+    .. controls (-.16,.13) and (.06,.47) .. (-.39,.34)
+    .. controls (-.98,.22) and (-1.22,-.55) .. (-.48,-.78)
+    .. controls (.21,-1.10) and (1.14,-.70) .. (1.25,-.19);
+ \draw[t18a] (-1.02,-.24) to[out=248,in=148] (-.70,-.67)
+              (.69,-.82) to[out=17,in=221] (1.09,-.53);
+ \draw[t18l] (1.32,.38) circle (.075)
+  (1.31,.30)--(1.28,.12)--(1.19,-.01)
+  (1.28,.12)--(1.37,-.08)
+  (1.33,.24)--(1.14,.13) (1.33,.24)--(1.44,.14);
+ \node at (.08,-1.04) {$L$ 正向};
+ \end{tikzpicture}}
+\newcommand{\TripleLineDiamond}{%
+ \begin{tikzpicture}[scale=.8,font=\fontsize{8.6bp}{10bp}\selectfont]
+ \TripleLinePlanarStyle\TripleLineAxes{-1.47}{1.58}{-.99}{1.36}
+ \draw[t18l] (-1.16,0)--(0,.76)--(1.16,0)--(0,-.76)--cycle;
+ \node[below] at (-1.16,0) {$-1$};\node[above] at (1.16,0) {$1$};
+ \node[above left] at (0,.76) {$\frac1a$};\node[below left] at (0,-.76) {$-\frac1a$};
+ \node[above right] at (.52,.42) {$L$};
+ \end{tikzpicture}}
+\newcommand{\TripleLineAnnulus}{%
+ \begin{tikzpicture}[scale=.80,font=\fontsize{8.6bp}{10bp}\selectfont]
+ \TripleLinePlanarStyle
+ \fill[bookblue!32!white,even odd rule] (0,0) circle (.85) (-.08,-.05) circle (.35);
+ \draw[t18l] (0,0) circle (.85) (-.08,-.05) circle (.35);
+ \draw[t18a] (32:.85) arc[start angle=32,end angle=58,radius=.85];
+ \draw[t18a] ([shift={(193:.35)}]-.08,-.05) arc[start angle=193,end angle=216,radius=.35];
+ \fill (-.08,-.05) circle (.58pt);
+ \node[right,inner sep=.5pt] at (-.08,-.05) {$q$};
+ \node[right,inner sep=.3pt] at (.85,.03) {$L$};
+ \node[right,inner sep=.5pt] at (.18,-.45) {$L_1$};
+ \end{tikzpicture}}
+\newcommand{\TripleLinePathPair}{%
+ \begin{tikzpicture}[scale=.81,font=\fontsize{8.6bp}{10bp}\selectfont]
+ \TripleLinePlanarStyle
+ \coordinate (a) at (-1.06,-.35);\coordinate (b) at (1.03,-.24);
+ \draw[t18l] (a).. controls (-.66,.87) and (.85,1.47) .. (b);
+ \draw[t18l] (a).. controls (-.41,.63) and (.48,.58) .. (b);
+ \draw[t18l] (b).. controls (.41,-.96) and (-.27,-1.0) .. (a);
+ \draw[t18a] (-.82,.06) to[out=59,in=239] (-.63,.32)
+   (-.64,.031) to[out=36,in=205] (-.37,.192)
+   (.62,-.60) to[out=201,in=13] (.32,-.70);
+ \node[below left,inner sep=.4pt] at (a) {$A$};
+ \node[below right,inner sep=.4pt] at (b) {$B$};
+ \node[above] at (.52,.70) {$L_2$};\node[above] at (.31,.33) {$L_1$};
+ \node[below] at (.15,-.79) {$L_0$};
+ \end{tikzpicture}}
+\newcommand{\TripleLineUpperArcs}[1]{%
+ \begin{tikzpicture}[scale=.79,font=\fontsize{8.7bp}{10.2bp}\selectfont]
+ \TripleLinePlanarStyle\TripleLineAxes{-1.5}{2.0}{-.35}{1.93}
+ \draw[t18l] (1.10,0) arc[start angle=0,end angle=180,radius=1.10];
+ \ifnum#1=0\relax
+  \draw[t18l] plot[domain=-1.1:1.1,samples=33,variable=\t] (\t,{.81*cos(81.818*\t)});
+  \node[below] at (-1.1,0) {$-\frac\pi2$};\node[below] at (1.1,0) {$\frac\pi2$};
+ \else
+  \draw[t18l] plot[domain=0:360,samples=46,variable=\t]
+    ({1.10*(\t/180-1)-.3501*sin(\t)},{.44*(1-cos(\t))});
+  \node[below] at (-1.1,0) {$-\pi$};\node[below] at (1.1,0) {$\pi$};
+ \fi
+ \draw[t18a] (116:1.10) arc[start angle=116,end angle=99,radius=1.10];
+ \draw[t18a] (-.70,.43) to[out=56,in=222] (-.45,.65);
+ \node[above left,inner sep=.25pt] at (-1.1,0) {$A$};
+ \node[above right,inner sep=.25pt] at (1.1,0) {$B$};
+ \node[right,inner sep=.45pt] at (.78,.84) {$L_1$};
+ \node[right,inner sep=.4pt] at (.38,.67) {$L$};
+ \end{tikzpicture}}
+\newcommand{\TripleLinePrimitive}[1]{%
+ \begin{tikzpicture}[scale=.92,font=\fontsize{8.6bp}{10bp}\selectfont]
+ \TripleLinePlanarStyle\TripleLineAxes{-.15}{2.0}{-.18}{1.73}
+ \coordinate (a) at (.46,.35);\coordinate (b) at (1.45,1.19);
+ \ifnum#1=0\relax
+   \coordinate (c) at (1.45,.35);
+   \draw[t18l] (a)--(c)--(b);
+   \draw[t18a] (.73,.35)--(1.03,.35) (1.45,.64)--(1.45,.94);
+   \node[below,inner sep=.5pt] at (c) {$(x,y_0)$};
+   \node[below,inner sep=.5pt] at (a) {$(x_0,y_0)$};
+ \else
+   \coordinate (c) at (.46,1.19);
+   \draw[t18l] (a)--(c)--(b);
+   \draw[t18a] (.46,.59)--(.46,.87) (.72,1.19)--(1.03,1.19);
+   \node[above,inner sep=.5pt] at (c) {$(x_0,y)$};
+   \node[right,inner sep=.5pt] at (a) {$(x_0,y_0)$};
+ \fi
+ \fill (a) circle (.85pt) (b) circle (.85pt) (c) circle (.85pt);
+ \node[above,inner sep=.5pt] at (b) {$(x,y)$};
+ \end{tikzpicture}}

@@ -1,0 +1,51 @@
+% source-page: pages-016
+\pbturn
+\pbRule{pbFavCompl}$\,A$与$B$相互有利$\Leftrightarrow\ A$与$\bar B$相互抑止$\Leftrightarrow\ \bar A$与$B$相互抑止$\Leftrightarrow\ \bar A$与$\bar B$相互有利．
+\pbgap{10}
+\begin{probnote}
+\pbterm{证}\quad $A$与$B$相互有利，则$P(AB)>P(A)P(B)$，于是$P(A)-P(AB)<P(A)-P(A)P(B)$，即$P(A\bar B)<P(A)P(\bar B)$，故$A$与$\bar B$相互抑止．\par
+\noindent 以上过程可逆．\par
+\noindent 同理，可证$\bar A$与$B$相互抑止．\par
+\noindent 又由$A$与$B$相互有利，且$P(A)=1-P(\bar A)$，$P(B)=1-P(\bar B)$，$P(AB)=1-P(\overline{AB})=1-P(\bar A\cup\bar B)=1-P(\bar A)-P(\bar B)+P(\overline{AB})$，故$1-P(\bar A)-P(\bar B)+P(\bar A\bar B)>[1-P(\bar A)][1-P(\bar B)]$，于是$P(\bar A\bar B)>P(\bar A)P(\bar B)$，故$\bar A$与$\bar B$相互有利．\par
+\noindent 以上过程可逆．
+\end{probnote}
+\pbgap{10}
+\pbRule{pbIndepCombine}对独立事件组不含相同事件作运算，得到的新事件组仍独立．如$A$，$B$，$C$，$D$相互独立，则$AB$与$CD$相互独立，$A$与$BC-D$相互独立．
+\pbgap{7}
+\begin{probnote}
+直接使用，无须证明．
+\end{probnote}
+\pbgap{8}
+\pbRule{pbIndepCond}若$P(A)>0$，则$A$与$B$相互独立$\Leftrightarrow P(B\mid A)=P(B)$．
+\pbgap{9}
+\begin{probnote}
+\pbterm{证}\quad $(\Rightarrow)$ 由$A$与$B$相互独立，有$P(AB)=P(A)P(B)$，于是$P(B\mid A)=\dfrac{P(AB)}{P(A)}=P(B)$．\par
+\noindent $(\Leftarrow)$ 由$P(B\mid A)=P(B)$，知$P(AB)=P(B\mid A)P(A)=P(A)P(B)$，则$A$与$B$相互独立．
+\end{probnote}
+\pbgap{6}
+\pbRule{pbFavCond}\setcounter{pbletordinal}{0}\pbPoint{pbFavGivenA}{给定事件A}若$P(A)>0$，则$A$与$B$相互有利$\Leftrightarrow\ P(B\mid A)>P(B)$．
+\pbgap{9}
+\begin{probnote}
+\pbterm{证}\quad 由$A$与$B$相互有利，有$P(AB)>P(A)P(B)$，于是
+\pbgap{4}
+\pbeq{P(B\mid A)=\frac{P(AB)}{P(A)}>\frac{P(A)P(B)}{P(A)}=P(B)\ .}
+\pbgap{4}
+\noindent 以上过程可逆，证毕．
+\end{probnote}
+\pbgap{6}
+\indent\pbPoint{pbFavGivenB}{给定事件B}若$P(B)>0$，则$A$与$B$相互有利$\Leftrightarrow\ P(A\mid B)>P(A)$．
+\pbgap{6}
+\pbRule{pbIndepIff}若$0<P(A)<1$，则$A$与$B$相互独立$\begin{pbAligned}[t]
+ &\pbArrowStar{pbGivenStar}{pbGivenStarProof}{*}\ P(B\mid\bar A)=P(B\mid A)\\[6bp]
+ &\pbArrowStar{pbGivenDouble}{pbGivenDoubleProof}{**}\ P(B\mid A)+P(\bar B\mid\bar A)=1\ .
+\end{pbAligned}$
+\pbgap{8}
+\begin{probnote}
+\pbterm{证}\quad 由$P(B\mid\bar A)=P(B\mid A)$，有$\dfrac{P(B\bar A)}{P(\bar A)}=\dfrac{P(B)-P(AB)}{1-P(A)}=\dfrac{P(AB)}{P(A)}$，即
+\pbgap{4}
+\pbeq{P(A)P(B)-P(A)P(AB)=P(AB)-P(A)P(AB),}
+\pbgap{3}
+\noindent 也即$P(A)P(B)=P(AB)$．上述过程可逆，故\pbClaimStar{pbGivenStarProof}{pbGivenStar}{*}成立．又$P(B\mid\bar A)=1-P(\bar B\mid\bar A)$，故\pbClaimStar{pbGivenDoubleProof}{pbGivenDouble}{**}成立．
+\end{probnote}
+\pbgap{8}
+\pbRule{pbFavIff}若$0<P(A)<1$，则$A$与$B$相互有利$\Leftrightarrow P(B\mid A)>P(B\mid\bar A)$．

@@ -1,0 +1,12 @@
+% Chapter 15, source p397 etc. Local vector notes; preserving target math's natural dimensions.
+\usetikzlibrary{calc,arrows.meta}
+\newcommand{\OdeFifteenRelationCue}{%
+ 关系图为%
+ \begin{tikzpicture}[x=1mm,y=-1mm,baseline=(Y.base),line width=.38bp,
+   every node/.style={font=\scriptsize,inner sep=.45pt,text=bookblue}]
+  \node (Y) at (0,0) {$y$};
+  \node (X) at (4,-2.4) {$x$};
+  \node (U) at (4,2.4) {$u$};
+  \node (XX) at (10,2.4) {$x$};
+  \draw[bookblue] (Y.east)--(X.west) (Y.east)--(U.west) (U.east)--(XX.west);
+ \end{tikzpicture}}

@@ -1,0 +1,34 @@
+% Source-faithful running matter. Opt-in only; does not set a pagestyle.
+% Shared qianghua36 owns the existing ribbon, odd head, folio and opener.
+\ProvidesPackage{series-running-heads}[2026/12/16 v1 measured brush-width even head]
+\makeatletter
+\newsavebox\SeriesRunningEvenInk
+\newlength\SeriesRunningEvenWidth
+\newcommand\SeriesRunningEvenInkBox{}
+\newcommand\SeriesRunningEvenTarget{}
+\newcommand\SeriesRunningVerifiedLink[2]{%
+  \ifblank{#1}{#2}{\bookcrossref{#1}{\XeTeXLinkBox{#2}}}}
+% #1 = source-backed TOC key or empty; #2 = semantic, searchable ink.
+% ActualText and natural height are retained. No glyph stretching.
+\newcommand\SeriesRunningSetEvenHead[2]{%
+  \gdef\SeriesRunningEvenTarget{#1}%
+  \gdef\SeriesRunningEvenInkBox{#2}%
+  \global\let\qianghua@evenhead\SeriesRunningRenderEvenHead}
+\newcommand\SeriesRunningRenderEvenHead{%
+  \sbox{\SeriesRunningEvenInk}{\color{qianghuaHeadInk}\qianghua@headfont\SeriesRunningEvenInkBox}%
+  \ifdim\wd\SeriesRunningEvenInk>0pt
+    \setlength{\SeriesRunningEvenWidth}{\dimexpr\paperwidth-56mm\relax}%
+    \ifdim\wd\SeriesRunningEvenInk>\SeriesRunningEvenWidth
+      \sbox{\SeriesRunningEvenInk}{\resizebox{\SeriesRunningEvenWidth}{!}{\usebox{\SeriesRunningEvenInk}}}%
+    \fi
+    \setlength{\SeriesRunningEvenWidth}{\dimexpr\wd\SeriesRunningEvenInk+21mm\relax}%
+    \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+      \begin{scope}[shift={([xshift=21.5mm,yshift=-13.25mm]current page.north west)}]
+        \qianghua@headshape{\SeriesRunningEvenWidth}%
+        \node[anchor=base west,inner sep=0pt] at (12.65,-4.68)
+          {\edef\SeriesRunningExpandedTarget{\SeriesRunningEvenTarget}%
+           \expandafter\SeriesRunningVerifiedLink\expandafter{\SeriesRunningExpandedTarget}{\usebox{\SeriesRunningEvenInk}}};
+      \end{scope}
+    \end{tikzpicture}%
+  \fi}
+\makeatother

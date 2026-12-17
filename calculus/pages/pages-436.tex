@@ -1,0 +1,42 @@
+% 原印 436：第16讲 第一部分，例16.54已在上页闭合。
+\SeriesSlicePrintedRule{绝对值判别法。}
+\begin{bookexample}[example-16-55]
+若级数 $\SeriesSliceSum |a_n|$ 收敛，证明级数 $\SeriesSliceSum a_n$ 收敛。
+
+\bookrole{证}由于
+\[
+0\le a_n+|a_n|\le2|a_n|,\quad a_n=(a_n+|a_n|)-|a_n|,
+\]
+又 $\SeriesSliceSum |a_n|$ 收敛，由正项级数比较判别法知，$\SeriesSliceSum(a_n+|a_n|)$ 收敛，所以 $\SeriesSliceSum a_n$ 收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-16-56]
+设 $a_n^+=\dfrac12(a_n+|a_n|)\ge0$，$a_n^-=\dfrac12(a_n-|a_n|)\le0$。
+\begin{bookquestions}
+\item 证明：$\SeriesSliceSum a_n$ 绝对收敛 $\Leftrightarrow \SeriesSliceSum a_n^+$ 与 $\SeriesSliceSum a_n^-$ 均收敛；
+\item 若 $\SeriesSliceSum a_n$ 条件收敛，证明：$\SeriesSliceSum a_n^+=+\infty$，$\SeriesSliceSum a_n^-=-\infty$。
+\end{bookquestions}
+
+\bookrole{证}\setcounter{bookanswerstep}{0}%
+\bookanswerstep{若 $\SeriesSliceSum a_n$ 绝对收敛，由题设条件可知，$\SeriesSliceSum a_n^+$ 与 $\SeriesSliceSum a_n^-$ 均收敛。}
+
+若 $\SeriesSliceSum a_n^+$ 与 $\SeriesSliceSum a_n^-$ 均收敛，又由于
+\[
+a_n=a_n^++a_n^-,\quad |a_n|=a_n^+-a_n^-,
+\]
+因此 $\SeriesSliceSum a_n$ 绝对收敛。
+
+\bookanswerstep{因为 $\SeriesSliceSum a_n$ 条件收敛，所以 $\SeriesSliceSum a_n\overset{\text{存在}}{\underset{\text{记为}}{=}}A$，$\SeriesSliceSum|a_n|$ 发散，因此有}
+\[
+\SeriesSliceSum|a_n|=+\infty,
+\]
+所以 $\SeriesSliceSum a_n^+=+\infty$，$\SeriesSliceSum a_n^-=-\infty$。
+\end{bookexample}
+
+\begin{booknote}
+在 \SeriesSliceStepRef{2} 中，$\SeriesSliceSum a_n^+=+\infty$ 和 $\SeriesSliceSum a_n^-=-\infty$ 仅仅是 $\SeriesSliceSum a_n$ 条件收敛的必要条件。
+\end{booknote}
+
+\SeriesSixteenTopic{p-log}{f(n 的 p 次幂, ln n 的 q 次幂)}{$f(n^p,\ln^q n)$}
+\SeriesSlicePlogFirst
+

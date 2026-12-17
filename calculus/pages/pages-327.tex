@@ -1,0 +1,59 @@
+% Original printed 327. Continue the exact prior prose paragraph and its CJK scope.
+是，拉格朗日悄悄离开了欧拉的家，开始研究 $f$ 的常数倍与什么有关？天才的拉格朗日想到了他正在写作的《分析力学》中的能量积分问题。是的，与 $k$ 齐次函数有关。于是，拉格朗日迅速来到了欧拉的家中，拉着老师的手说：“\MultiEulerQuotationCue 谢谢您的碎碎念，我知道了该如何处理能量稳定性问题了。”
+
+\bookproseparagraph 于是写出了\hyperref[example-13-42]{例13.42}。
+
+\bookproseparagraph 欧拉看着拉格朗日苦笑着说：“我孙子不会背化学式氟化钾（KF），我正在背诵，等他回来好教他呢！”
+\end{bookcjkbody}
+
+\begin{bookexample}[example-13-42]
+设 $f(x,y)$ 具有一阶连续偏导数，证明 $f(x,y)$ 为 $k$ 次齐次函数的充要条件是满足欧拉碎碎念：
+$x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=kf(x,y)$。
+\bookrole{证}必要性。固定 $x,y$，等式 $f(tx,ty)=t^kf(x,y)$ 两边对 $t$ 求导后，令 $t=1$，即得
+\[
+ xf'_1+yf'_2=kf(x,y).
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 充分性。设 $F(t)=\frac{f(tx,ty)}{t^k}$，对任意固定的 $x,y$，有
+\[
+ F'(t)=\frac{xf'_1+yf'_2}{t^k}-\frac{kf(tx,ty)}{t^{k+1}}
+      =\frac{txf'_1+tyf'_2-kf(tx,ty)}{t^{k+1}}=0.
+\]
+\bookproseparagraph 故 $F(t)$ 不依赖于 $t$，仅依赖 $x,y$，而 $F(1)=f(x,y)$，则
+\[
+ f(tx,ty)=t^kf(x,y).
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+\begin{bookquestions}
+\item 当 $k=0$ 时，令 $t=\frac1x$，有 $f\left(1,\frac{y}{x}\right)=f(x,y)=\varphi\left(\frac{y}{x}\right)$，这就可看作微分方程中的一阶齐次微分方程：
+$\frac{\mathrm dy}{\mathrm dx}=\varphi\left(\frac{y}{x}\right)$。
+\item 在多元函数微分学计算中，如果研究对象是 $k$ 次齐次函数，则可考虑用欧拉碎碎念
+\[
+ xf'_x+yf'_y=kf.
+\]
+\end{bookquestions}
+\end{booknote}
+
+\begin{bookexample}[example-13-43]
+设在上半平面 $D=\{(x,y)\mid y>0\}$ 内，函数 $f(x,y)$ 具有连续偏导数，且对任意的 $t>0$，都有
+$f(tx,ty)=t^{-2}f(x,y)$。证明：$yf(x,y)\,\mathrm dx-xf(x,y)\,\mathrm dy=0$ 是全微分方程。
+\bookrole{证}由题设，$f(x,y)$ 为 $-2$ 次齐次函数，故
+\begin{equation}
+ xf'_x(x,y)+yf'_y(x,y)=-2f(x,y). \tag{$*$}\label{multi13_euler_exact_pf}
+\end{equation}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $P(x,y)=yf(x,y)$，$Q(x,y)=-xf(x,y)$，则
+\[
+ \frac{\partial Q}{\partial x}=-f(x,y)-xf'_x(x,y),\qquad
+ \frac{\partial P}{\partial y}=f(x,y)+yf'_y(x,y).
+\]
+\bookproseparagraph 则由\eqref{multi13_euler_exact_pf}式可得
+\[
+ \frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}.
+\]
+\bookproseparagraph 故 $yf(x,y)\,\mathrm dx-xf(x,y)\,\mathrm dy=0$ 是全微分方程。
+\end{bookcjkbody}
+\end{bookexample}

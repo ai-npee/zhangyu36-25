@@ -1,0 +1,51 @@
+% source-page: pages-089
+\pbturn
+\pbRule{pbFIndLaw}若$(X,Y)$是离散型的，则$X$与$Y$相互独立的充要条件是
+\pbeq{\pbFProdI{x_i}{y_j}\ .}
+\end{booktext}
+\begingroup\pbBDense
+\pbgap{14}
+\pbBTopic{pbFIndMom}{用数字特征判不相关}
+\begin{booktext}
+随机变量$X$与$Y$不相关，意指$X$与$Y$之间不存在线性相依性，即$\pbFMrho=0$，其充要条件是
+\pbeq{\pbFZeroOne\Leftrightarrow D(X\pm Y)=DX+DY\ .}
+\end{booktext}
+\pbgap{4}
+\pbBTopic{pbFIndSteps}{步骤}
+\begin{booktext}
+先计算$\pbFMcov$，而后按下列步骤进行判断或再计算：
+\pbgap{4}
+\pbeq{\pbFMcov=E(XY)-EXEY
+ \pbBSystem{\ne0\Leftrightarrow X\text{与}Y\text{相关}\Rightarrow X\text{与}Y\text{不独立}.\\[3bp]
+ =0\Leftrightarrow X\text{与}Y\text{不相关，通过分布推断}\pbBSystem{X,\quad Y\text{独立},\\X,\quad Y\text{不独立}.}}}
+\end{booktext}
+\pbgap{4}
+\pbBTopic{pbFIndSummary}{重要结论}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbFIndImpliesZero}如果$X$与$Y$独立，则$X$，$Y$不相关，反之不然．
+\pbRule{pbFNonzero}由“\pbR{pbFIndImpliesZero}”知，如果$X$与$Y$相关，则$X$，$Y$不独立．
+\pbRule{pbFIndNormal}如果$(X,Y)$服从二维正态分布，则$X$，$Y$独立$\Leftrightarrow X$，$Y$不相关．
+\pbRule{pbFIndBern}如果$X$与$Y$均服从\pbFOneZero\ 分布，则$X$，$Y$独立$\Leftrightarrow X$，$Y$不相关．
+\end{booktext}
+\endgroup
+\begin{booknote}[before skip=9bp,after skip=8bp,top=5bp,bottom=5bp,fontupper=\pbFNoteTight,bottomsep at break=6bp]
+\setcounter{pbBtype}{0}\pbBInline 上述讨论均假设方差存在并且不为零．
+\pbBType 结论\pbR{pbFIndBern}的证明．
+\pbgap{4}
+\pbSo{\pbFProof}{X\sim\pbFBern{p_1},\quad Y\sim\pbFBern{p_2},}
+\pbgap{4}
+\noindent 只需证“$\pbFMrho=0\Rightarrow X$ 与 $Y$ 独立”．
+\par\noindent $EX=p_1\ ,\quad EY=p_2$，由于$\pbFMrho=0$，因此
+\pbeq{E(XY)=EXEY=p_1p_2\ ,}
+\pbgap{4}
+\noindent 即$XY\sim\pbFBern{p_1p_2}$，可得$(X,Y)$的分布律为
+\pbgap{4}
+\noindent\makebox[\linewidth][c]{\input{pages/figures/figure-089-001.tex}\unskip}\par
+\pbSo{所以}{\begin{pbAligned}[t]
+ &\pbFProdI11\ ,\\[1.5bp]
+ &\pbFProdI10\ ,\\[1.5bp]
+ &\pbFProdI01\ ,\\[1.5bp]
+ &\pbFProdI00\ ,
+\end{pbAligned}}
+\ifpbfolioalign\tcbbreak\fi

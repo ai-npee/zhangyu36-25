@@ -1,0 +1,73 @@
+% Physical 317 / print 300. Chapter 13 first part, five examples.
+\MultiThirteenSection{limit-path}{判别二重极限是否存在——特殊路径法}
+\MultiThirteenSub{limit-path-same}{同阶路径法}
+\begin{bookexample}[example-13-1]
+求 $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}$。
+\bookrole{解} 因为
+\[
+ \lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}
+ \mathrel{\bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+  width=21mm,gap=2.1mm,side-gap=3mm]{\overset{y=kx}{=}}{同阶路径法}}
+ \lim_{x\to0}\frac{x^2(1-k^2)}{x^2(1+k^2)}=\frac{1-k^2}{1+k^2},
+\]
+不唯一，所以 $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}$ 不存在。
+\end{bookexample}
+
+\MultiThirteenSub{limit-path-change}{变阶路径法}
+\begin{bookexample}[example-13-2]
+求 $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^3+y^3}{x^2+y}$。
+\bookrole{解} 令 $y=x$，得
+$\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^3+y^3}{x^2+y}=\lim_{x\to0}\frac{2x^3}{x^2+x}=0$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 再令
+$\bookprintedmathcue[direction=above-left,flow=toward-note,annotation-layout=overlay,
+ width=19mm,gap=2.7mm,side-gap=0.8mm]{y=-x^2+x^3}{变阶路径法}$，得
+$\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^3+y^3}{x^2+y}
+ =\lim_{x\to0}\frac{x^3+(-x^2+x^3)^3}{x^3}=1$。
+
+\bookproseparagraph 所以 $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^3+y^3}{x^2+y}$ 不存在。
+\end{bookcjkbody}
+\end{bookexample}
+
+\MultiThirteenSection{limit-compute}{计算二重极限}
+\begin{bookexample}[example-13-3]
+\MultiThirteenReturn{limit-substitution}{求 $\displaystyle\MultiThirteenDLim00(x^2+y^2)^{(x^2+y^2)}$}。
+\bookrole{解}
+$\displaystyle\MultiThirteenDLim00(x^2+y^2)^{(x^2+y^2)}\overset{x^2+y^2=t}{=}
+ \lim_{t\to0^+}t^t=\mathrm e^{\lim_{t\to0^+}t\ln t}=1$。
+\end{bookexample}
+\begin{bookexample}[example-13-4]
+\MultiThirteenReturn{limit-squeeze}{求 $\displaystyle\MultiThirteenDLim\infty\infty
+ \frac{x+y}{x^2-xy+y^2}$}。
+\bookrole{解} 当 $(x,y)\ne(0,0)$ 时，因为
+\[
+ \begin{aligned}
+ 0&\leq\left|\frac{x+y}{x^2-xy+y^2}\right|
+   \mathrel{\bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+    width=17mm,gap=3.1mm,side-gap=6.2mm]{\leq}{夹逼准则}}
+   \left|\frac{x}{x^2-xy+y^2}\right|+\left|\frac{y}{x^2-xy+y^2}\right|\\
+  &=\frac{|x|}{\frac34x^2+(\frac x2-y)^2}
+    +\frac{|y|}{\frac34 y^2+(\frac y2-x)^2}
+    \leq\frac43\left(\frac1{|x|}+\frac1{|y|}\right),
+ \end{aligned}
+\]
+且 $\displaystyle\MultiThirteenDLim\infty\infty\frac43\left(\frac1{|x|}+\frac1{|y|}\right)=0$，
+所以 $\displaystyle\MultiThirteenDLim\infty\infty\frac{x+y}{x^2-xy+y^2}=0$。
+\end{bookexample}
+\begin{bookexample}[example-13-5]
+\MultiThirteenReturn{limit-bounded}{求 $\displaystyle\MultiThirteenDLim{+\infty}1(x^2+y^2)\mathrm e^{-(x+y)}$}。
+\bookrole{解}
+\par\noindent
+\begin{tikzpicture}[x=1mm,y=-1mm]
+ \path (0,0) (152,0);
+ \node[multi13 cue math] (bounded) at (37,0)
+  {$\displaystyle\MultiThirteenDLim{+\infty}1(x^2+y^2)\mathrm e^{-(x+y)}
+   =\MultiThirteenDLim{+\infty}1\left(\frac{x^2}{\mathrm e^x}\cdot\frac1{\mathrm e^y}
+    +\frac{y^2}{\mathrm e^y}\cdot\frac1{\mathrm e^x}\right)=0.$};
+ \node[multi13 cue note] (boundednote) at (124,-12) {无穷小$\times$有界};
+ \draw[multi13 cue arrow] ([xshift=-24mm,yshift=-1mm]bounded.north east)
+  to[out=31,in=175] (boundednote.west);
+ \draw[multi13 cue arrow] ([xshift=-10mm,yshift=-1mm]bounded.north east)
+  to[out=64,in=180] (boundednote.west);
+\end{tikzpicture}\par
+\end{bookexample}

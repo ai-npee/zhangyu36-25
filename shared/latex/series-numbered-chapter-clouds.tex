@@ -1,0 +1,21 @@
+% Single numbered-lecture renderer. Geometry arguments only; no alternate artwork parameter.
+\usetikzlibrary{backgrounds}
+\makeatletter
+\newcommand\SeriesNumberedChapterCloudsAt[8]{%
+  \edef\SeriesChapterCloudKey{#1-\number\numexpr#2\relax}%
+  \@ifundefined{SeriesCloudOnce@\SeriesChapterCloudKey}{%
+    \global\expandafter\let\csname SeriesCloudOnce@\SeriesChapterCloudKey\endcsname\empty
+    \typeout{SERIES-CHAPTER-CLOUD: \SeriesChapterCloudKey\space page \thepage}%
+    \node[anchor=center,inner sep=0pt,outer sep=0pt] at #3
+      {\includegraphics[width=#5,height=#6]{assets/chapter-title-clouds/native-cloud-left-quiet.pdf}};%
+    \node[anchor=center,inner sep=0pt,outer sep=0pt] at #4
+      {\includegraphics[width=#7,height=#8]{assets/chapter-title-clouds/native-cloud-right-quiet.pdf}};%
+  }{\PackageError{series-chapter-clouds}{Duplicate numbered lecture pair \SeriesChapterCloudKey}{Only one original title-node call is allowed.}}}
+\makeatother
+\newcommand\SeriesNumberedChapterCloudsBehind[3]{%
+  \begin{scope}[on background layer]
+    \SeriesNumberedChapterCloudsAt{#1}{#2}%
+      {([xshift=-1.5mm,yshift=-1.7mm]#3.west)}%
+      {([xshift=-3.8mm,yshift=-1.8mm]#3.north east)}%
+      {32.5mm}{17.9mm}{29.5mm}{19.5mm}%
+  \end{scope}}

@@ -1,0 +1,24 @@
+% 印152，物理168。例9.13的柯西不等式与题解注；原注接下页。
+\Needspace{88mm}
+\LAeq[4]{(\LQTab)^2\le(\LQTax)(\LQTbx).}
+\begin{bookproof}
+由于$\LAA$正定，故存在正交矩阵$\LQQ$，使得$\LQQ\LAT\LAA\LQQ=\LQQ^{-1}\LAA\LQQ=\LQTD\lambda=\LQL$，$\lambda_i>0$，$i=1,\,2,\,\cdots,\,n$，则$\LAA=\LQQ\LQL\LQQ\LAT$．
+
+\medskip 记$\LQQ\LAT\LAal=\LQTcl a,\quad\LQQ\LAT\LAbe=\LQTcl b$，于是
+\LAeq[8]{\LQTax=\LAal\LAT\LQQ\LQL\LQQ\LAT\LAal=(\LQQ\LAT\LAal)\LAT\LQL(\LQQ\LAT\LAal)=\LQTsum\lambda_i a_i^2,}
+\LAeq[9]{\LQTbx=\LAbe\LAT\LQQ\LQL\LQQ\LAT\LAbe=(\LQQ\LAT\LAbe)\LAT\LQL(\LQQ\LAT\LAbe)=\LQTsum\lambda_i b_i^2.}
+\par\addvspace{5bp}由柯西不等式，
+\LAeq[7]{\LQTsum\LQTval a\LQTsum\LQTval b\ge\LQTpair,}
+\LArow[8]{\rlap{而}\hfill$\displaystyle\LQTpair=[(\LQQ\LAT\LAal)\LAT\LQL(\LQQ\LAT\LAbe)]^2=(\LAal\LAT\LQQ\LQL\LQQ\LAT\LAbe)^2=(\LQTab)^2,$\hfill\null}
+\LArow[6]{即$(\LQTax)(\LQTbx)\ge(\LQTab)^2$，此为柯西－布涅科夫斯基不等式．}
+\end{bookproof}
+\begin{booknote}
+事实上，$\LAA$可放宽至半正定，$\forall\,t>0$，$\LAA+t\LAE$正定，由上式可得
+\LAeq[3]{[\LAal\LAT\,(\LAA+t\LAE)\LAbe]^2\le[\LAal\LAT\,(\LAA+t\LAE)\LAal][\LAbe\LAT(\LAA+t\LAE)\LAbe],}
+\LArow[4]{左右显然是$t$的连续函数，两边取$t\to0^+$，由极限保号性，成立．}
+
+在$2024$年考研数学中，有如下题：
+
+\medskip 设实矩阵$\LAA=\LAm{a+1}aaa$，若对任意实向量$\LAal=\LAcol{x_1\\x_2},\quad\LAbe=\LAcol{y_1\\y_2}$，$(\LQTab)^2\le\LQTax\LQTbx$都成立，则$a$的取值范围是\bookblank[4em]．
+
+\medskip 按照以上分析，当$\LAA$半正定，即$\LAA$的全部主子式均大于等于零，也即$a+1\ge0$，$a\ge0$，$\LAd{a+1}aaa\ge0$时成立，由此得出$a\ge0$．当$a<0$时，由$|\LAA|=\lambda_1\lambda_2=a<0$，即$\lambda_1$，$\lambda_2$异号．不妨设$\lambda_1>0$，$\lambda_2<0$，$x_1x_2<0$，$y_1y_2>0$，则$\LQTax=\lambda_1 x_1^2+\lambda_2 x_2^2<\lambda_1 x_1^2$，$\LQTbx=\lambda_1 y_1^2+\lambda_2 y_2^2<\lambda_1 y_1^2$，$\LQTab=\lambda_1 x_1y_1+\lambda_2 x_2y_2$．由题设有$(\lambda_1 x_1y_1+\lambda_2 x_2y_2)^2\le\lambda_1^2x_1^2y_1^2$，矛盾；故$a\ge0$．

@@ -1,0 +1,39 @@
+% pages-059; the question begun on 058 retains this one example number.
+分块矩阵$\LAm{\LAma C}\LAA\LAB\LAO$的伴随矩阵为（\hspace{2em}）．
+\bookchoices[mode=four,label=cnparen]
+{$\LAm{\LAA^*\LAma C\LAB^*}{2\LAA^*}{3\LAB^*}\LAO$}
+{$\LAm{-\LAA^*\LAma C\LAB^*}{2\LAB^*}{3\LAA^*}\LAO$}
+{$\LAm\LAO{-2\LAA^*}{-3\LAB^*}{\LAA^*\LAma C\LAB^*}$}
+{$\LAm\LAO{-2\LAB^*}{-3\LAA^*}{\LAA^*\LAma C\LAB^*}$}
+\begin{booksolution}
+应选（D）．
+\LAfiftyIndented{因为$\begin{vmatrix}\LAma C&\LAA\\\LAB&\LAO\end{vmatrix}=(-1)^{3\times3}|\LAA||\LAB|=-6\ne0$，所以}
+\LAeq[5]{\begin{aligned}
+(\LAm{\LAma C}\LAA\LAB\LAO)^*
+ &=\begin{vmatrix}\LAma C&\LAA\\\LAB&\LAO\end{vmatrix}\LAm{\LAma C}\LAA\LAB\LAO^{-1}\\[11bp]
+ &=-|\LAA||\LAB|\LAfiftyMatrix{\LAfiftyBlockInverseArrow}{\LAO&\LAB^{-1}\\\LAA^{-1}&-\LAA^{-1}\LAma C\LAB^{-1}}\\[11bp]
+ &=\LAfiftyMatrix{\LAfiftyBlockAdjArrow}{\LAO&-|\LAA||\LAB|\LAB^{-1}\\-|\LAA||\LAB|\LAA^{-1}&|\LAA||\LAB|\LAA^{-1}\LAma C\LAB^{-1}}\\[13bp]
+ &=\LAm\LAO{-2\LAB^*}{-3\LAA^*}{\LAA^*\LAma C\LAB^*}.
+\end{aligned}}
+\LAfiftyIndented{故选（D）．}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_mat_partition_rank]
+设$\LAA,\LAB$为$n$阶矩阵，记$r\,(\LAX)$为矩阵$\LAX$的秩，$[\LAX\quad\LAma Y]$表示分块矩阵，则（\hspace{2em}）．
+\bookchoices[mode=two,label=cnparen]
+{$r\,([\LAA\quad\LAA\LAB])=r\,(\LAA)$}
+{$r\,([\LAA\quad\LAB\LAA])=r\,(\LAA)$}
+{$r\,([\LAA\quad\LAB])=\max\{r\,(\LAA),r\,(\LAB)\}$}
+{$r\,([\LAA\quad\LAB])=r\,([\LAA\LAT\quad\LAB\LAT])$}
+\begin{booksolution}
+应选（A）．
+\LAfiftyIndented{\textbf{法一}\quad 一方面，$\LAA$是$[\LAA\quad\LAA\LAB]$的子矩阵，因此$r\,([\LAA\quad\LAA\LAB])\ge r\,(\LAA)$．}
+\LAfiftyIndented{另一方面，$[\LAA\quad\LAA\LAB]$是$\LAA$与$[\LAE\quad\LAB]$的乘积，即$[\LAA\quad\LAA\LAB]=\LAA[\LAE\quad\LAB]$，因此$r\,([\LAA\quad\LAA\LAB])\le r\,(\LAA)$，故$r\,([\LAA\quad\LAA\LAB])=r\,(\LAA)$，选（A）．}
+\LAfiftyIndented{\textbf{法二}\quad 设$\LAma C=\LAA\LAB$，则$\LAma C$的列向量可由$\LAA$的列向量组线性表示，故$r\,([\LAA\quad\LAA\LAB])=r\,([\LAA\quad\LAma C])=r\,(\LAA)$，选（A）．}
+\end{booksolution}
+\setcounter{laSmall}{0}
+\begin{booknote}
+\LAparen{matrix_partition_note_product}在法一中，$[\LAA\quad\LAA\LAB]=\LAA[\LAE\quad\LAB]$，但是$[\LAA\quad\LAB\LAA]\ne[\LAE\quad\LAB]\LAA$，因为不满足乘法规则．
+\LArow[0]{\LAparen{matrix_partition_note_counter}对于选项（B）、（C）、（D）可举出反例．}
+\LArow[2]{\raggedright 取$\LAA=\LAm1000$，$\LAB=\LAm0110$，则$\LAB\LAA=\LAm0110\LAm1000=\LAm0010$，从而$r\,(\LAA)=1,\ r\,([\LAA\quad\LAB\LAA])=r\,\left(\LAcol{1&0&0&0\\0&0&1&0}\right)=2$，有$r\,(\LAA)\ne r\,([\LAA\quad\LAB\LAA])$，知选项（B）错误；}
+% The single booknote and bookexample continue through 060 into 061.

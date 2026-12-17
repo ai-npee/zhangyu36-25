@@ -1,0 +1,43 @@
+% Physical 322 / print 305. Sentence continues in the preceding booktext.
+固定不变时，空调价格 $p_2$ 的上涨将引起电风扇需求量 $Q_1$ 增加，所以 $\MultiThirteenDD{Q_1}{p_2}>0$。
+同理，固定空调价格 $p_2$ 及消费者收入 $\gamma$，当电风扇价格 $p_1$ 上涨时，
+也将使空调需求量 $Q_2$ 增加，所以 $\MultiThirteenDD{Q_2}{p_1}>0$。
+
+如果 $\MultiThirteenDD{Q_1}{p_2}<0$ 和 $\MultiThirteenDD{Q_2}{p_1}<0$，则称商品甲和乙是\textbf{互相补充的商品}。
+
+例如，空调（商品甲）和居民用电（商品乙）就是互相补充的两种商品。
+当空调价格 $p_1$ 及消费者收入 $\gamma$ 固定时，电费价格 $p_2$ 的上涨，使开空调的费用随之增加，
+因而空调的需求量 $Q_1$ 将会减少，所以 $\MultiThirteenDD{Q_1}{p_2}<0$。
+同理，$\MultiThirteenDD{Q_2}{p_1}<0$。
+\end{booktext}
+
+\MultiThirteenSection{totaldiff}{全微分}
+\begin{booktext}
+设二元函数 $z=f(x,y)$ 在点 $(x,y)$ 的某邻域内有定义，若 $z=f(x,y)$ 的全增量
+$\Delta z=f(x+\Delta x,y+\Delta y)-f(x,y)$ 可以表示为 $\Delta z=A\Delta x+B\Delta y+o(\rho)$，
+其中 $A,B$ 不依赖于 $\Delta x,\Delta y$，而仅与 $x,y$ 有关，$\rho=\sqrt{(\Delta x)^2+(\Delta y)^2}$，
+则称函数 $z=f(x,y)$ 在点 $(x,y)$ 处可微，$A\Delta x+B\Delta y$ 称为函数 $z=f(x,y)$ 在点 $(x,y)$ 处的全微分，
+记作 $\mathrm dz$，即 $\mathrm dz=A\Delta x+B\Delta y$。
+\end{booktext}
+
+\MultiThirteenSection{lagrange}{二元函数的拉格朗日定理}
+\MultiThirteenSub{lagrange-theorem}{定理}
+\begin{booktext}
+设 $f(x,y)$ 定义在区域 $D$ 上，且 $\MultiThirteenDD{f(x,y)}x=0$，
+$\MultiThirteenDD{f(x,y)}y=0$，$(x,y)\in D$，则 $f(x,y)=C$（常数），$(x,y)\in D$。
+\end{booktext}
+\begin{booknote}
+\textbf{证}\quad 因区域 $D$ 是连通集，故其内任意两点 $X_1(x_1,y_1),X_n(x_n,y_n)$，
+必有连续折线将 $X_1,X_n$ 连接。不妨记 $X_2,X_3,\ldots,X_{n-1}$，则
+$\overline{X_1X_2},\overline{X_2X_3},\ldots,\overline{X_{n-1}X_n}$ 均在 $D$ 内。
+故由二元函数的拉格朗日中值定理，也即（$0$ 阶）泰勒公式，有
+\[
+ \begin{aligned}
+ f(X_2)-f(X_1)&=f(x_2,y_2)-f(x_1,y_1)\\
+ &=f'_x[x_1+\theta(x_2-x_1),y_1+\theta(y_2-y_1)](x_2-x_1)\\
+ &\quad +f'_y[x_1+\theta(x_2-x_1),y_1+\theta(y_2-y_1)](y_2-y_1)=0,
+ \end{aligned}
+\]
+即 $f(X_2)=f(X_1)$，同理可证 $f(X_1)=f(X_2)=f(X_3)=\cdots=f(X_n)$，即 $f(x,y)$ 为常数。
+\end{booknote}
+% Paper p306 starts independent subsection 2. All environments are closed.

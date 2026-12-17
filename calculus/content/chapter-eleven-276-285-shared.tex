@@ -1,0 +1,27 @@
+% Chapter 11, printed 276–285: local semantic navigation and compact editable cue scenes.
+\usetikzlibrary{decorations.pathmorphing}
+\tikzset{
+ inteq printed equation/.style={anchor=base west,inner sep=0pt,outer sep=0pt},
+ inteq printed note/.style={anchor=base west,inner sep=0pt,outer sep=0pt,
+   text=bookblue,font=\zhangyuHand\fontsize{8.45bp}{11.4bp}\selectfont},
+ inteq printed arrow/.style={draw=bookblue,line width=.39bp,
+   -{Stealth[length=1.6mm,width=1.13mm]},line cap=round},
+ inteq printed relation/.style={draw=bookblue,line width=.39bp,
+   {Stealth[length=1.6mm,width=1.13mm]}-{Stealth[length=1.6mm,width=1.13mm]},line cap=round}
+}
+\newcommand{\IntEqCueMath}[1]{\(\displaystyle #1\)}
+\newcommand{\IntEqBlueWave}[2]{%
+ \tikz[baseline=(target.base)]{
+  \node[inner sep=0,outer sep=0] (target) {$\displaystyle #1$};
+  \draw[bookblue,line width=.4bp,decorate,decoration={snake,amplitude=.23mm,segment length=1.8mm}]
+      ([yshift=-.55mm]target.south west)--([yshift=-.55mm]target.south east);
+  \node[anchor=north,inner sep=0,text=bookblue,font=\zhangyuHand\fontsize{8.3bp}{10.8bp}\selectfont]
+      at ([yshift=-1.55mm]target.south) {#2};
+ }}
+\newcommand{\IntEqTableMarker}[1]{\booknavigationanchor{intphys-body-#1}\label{intphys-label-#1}}
+\newcommand{\IntEqPartTap}[2]{%
+ \booknavigationanchor{intphys-map-#1}\label{intphys-label-map-#1}%
+ \IfRefUndefinedExpandable{intphys-label-#1}{#2}{\booknavigationlink{intphys-body-#1}{#2}}}
+\newcommand{\IntEqPartReturn}[2]{%
+ \IntEqTableMarker{#1}%
+ \IfRefUndefinedExpandable{intphys-label-map-#1}{#2}{\booknavigationlink{intphys-map-#1}{#2}}}

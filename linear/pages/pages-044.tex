@@ -1,0 +1,27 @@
+% pages-044. Remaining 17 identities continue the same numbering.
+\LAproofcircle[1]{body_adj_det}{$|\LAA^*|=|\LAA|^{n-1}$．}
+\LAproofcircle[1]{body_adj_trans}{$(\LAA\LAT)^*=(\LAA^*)\LAT$．}
+\LAproofcircle[1]{body_adj_k}{$(k\LAA)^*=k^{n-1}\LAA^*$，$(-\LAA)^*=(-1)^{n-1}\LAA^*$．}
+\LAproofcircle[8]{body_adj_by_det}{$\LAA^{-1}=\dfrac1{|\LAA|}\LAA^*$．}
+\LAproofcircle[6]{body_adj_by_inv}{$\LAA^*=|\LAA|\LAA^{-1}$．}
+\LAproofcircle[8]{body_adj_inv}{$(\LAA^*)^{-1}=\dfrac1{|\LAA|}\LAA=(\LAA^{-1})^*$．}
+\LAproofcircle[5]{body_adj_twice}{$(\LAA^*)^*=|\LAA|^{n-2}\LAA$．}
+\LAproofcircle[2]{body_adj_twicedet}{$|(\LAA^*)^*|=|\LAA|^{(n-1)^2}$．}
+\LAproofcircle[2]{body_adj_product}{$(\LAA\LAB)^*=\LAB^*\LAA^*$．}
+\end{booktext}
+\begin{booknote}
+\textbf{证}\quad 当$|\LAA\LAB|\ne0$时，$(\LAA\LAB)^*=|\LAA\LAB|(\LAA\LAB)^{-1}=|\LAB|\LAB^{-1}|\LAA|\LAA^{-1}=\LAB^*\LAA^*$．
+\LAfig{044-001}
+\LArow[4]{于是$(\LAA_1\LAB_1)^*=\LAB_1^*\LAA_1^*$，因上式两边的元素均为$t$的连续函数，令$t\to0$，有$(\LAA\LAB)^*=\LAB^*\LAA^*$．}
+\LArow[5]{其中，\phantomsection\label{mat_adj_perturb}\bookcrossref{map_mat_adj_perturb}{\textbf{扰动法（摄动法）}}：在$n$阶矩阵$\LAB$满足某条件$T$时，令$\LAA+t\LAE=\LAB$，显然$\LAA+t\LAE$亦满足条件$T$．由于在考研范围内，$\LAA+t\LAE$的元素均是$t$的多项式，也即是$t$的连续函数，故$t\to0$时，$\LAA+t\LAE\to\LAA$，即$\LAA$亦满足条件．}
+\end{booknote}
+\begin{booktext}
+\LAproofcircle[3]{body_adj_rankone}{若$r(\LAA)=n-1$，则$(\LAA^*)^n=[\operatorname{tr}(\LAA^*)]^{n-1}\LAA^*$．}
+\LAproofcircle[10]{body_adj_block}{$\LAm\LAA\LAO\LAO\LAB^*=\LAm{|\LAB|\LAA^*}\LAO\LAO{|\LAA|\LAB^*}$．}
+\LAproofcircle[10]{body_adj_antiblock}{$\LAm\LAO\LAA\LAB\LAO^*=(-1)^{n^2}\LAm\LAO{|\LAA|\LAB^*}{|\LAB|\LAA^*}\LAO$．}
+\LAproofcircle[10]{body_adj_upperblock}{$\LAm\LAA\LAC\LAO\LAB^*=\LAm{|\LAB|\LAA^*}{-\LAA^*\LAC\LAB^*}\LAO{|\LAA|\LAB^*}$．}
+\LAproofcircle[9]{body_adj_commute}{若$\LAA\LAB=\LAB\LAA$，则$\LAA^*\LAB=\LAB\LAA^*$．}
+\LAproofcircle[3]{body_adj_equiv}{若$\LAA$与$\LAB$等价，则$\LAA^*$与$\LAB^*$等价．}
+\LAproofcircle[3]{body_adj_similar}{若$\LAA$与$\LAB$相似，则$\LAA^*$与$\LAB^*$相似．}
+\LAproofcircle[3]{body_adj_congruent}{若$\LAA$与$\LAB$合同，则$\LAA^*$与$\LAB^*$合同．}
+\end{booktext}

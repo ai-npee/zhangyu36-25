@@ -1,0 +1,64 @@
+% Source page: pages-105 (2025 edition)
+\[
+f^{(n)}(x)=n!\,\mathrm e^{-x^2}
++\sum_{k=0}^{n-1}C_n^k[(x+1)^n]^{(k)}(\mathrm e^{-x^2})^{(n-k)},
+\]
+所以 $f^{(n)}(-1)=\dfrac{n!}{\mathrm e}$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-4-4]
+设 $y=x^2\sin x$，求 $y^{(n)}$。
+\bookrole{解}根据莱布尼茨公式，得
+\[
+\begin{aligned}
+y^{(n)}
+  &=x^2\sin\left(x+n\dfrac\pi2\right)+2nx\sin\left[x+(n-1)\dfrac\pi2\right]\\
+  &\quad+n(n-1)\sin\left[x+(n-2)\dfrac\pi2\right].
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-4-5]
+设 $f(x)=(x^3-1)^n$，则 $f^{(n)}(1)=\bookblank[4em]$。
+\bookrole{解}应填 $3^n n!$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $f(x)=(x^3-1)^n=(x-1)^n(x^2+x+1)^n$。由莱布尼茨公式，得
+\[
+f^{(n)}(x)=\sum_{k=0}^{n}C_n^k[(x-1)^n]^{(k)}[(x^2+x+1)^n]^{(n-k)},
+\]
+故 $f^{(n)}(1)=\left.C_n^n[(x-1)^n]^{(n)}(x^2+x+1)^n\right|_{x=1}=3^n n!$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\BookMapSection[求导转化法]{\hypertarget{calc-body-3}{}\label{calc-label-3}\hyperlink{calc-map-3}{求导转化法}}{}
+\begin{bookcircleditems}
+\item \CalcTransformOpening\CalcTransformExample
+\item \CalcTransformMemory。
+\end{bookcircleditems}
+
+\begin{bookexample}[example-4-6]
+已知 $f(x)=\sin^6x+\cos^6x$，则 $f^{(6)}(x)=\bookblank[4em]$。
+\bookrole{解}应填 $-1536\cos4x$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 先求出一阶导数，
+\[
+\begin{aligned}
+f'(x)&=6\sin^5x\cos x-6\cos^5x\sin x=6\sin x\cos x(\sin^4x-\cos^4x)\\
+     &=6\sin x\cos x(\sin^2x+\cos^2x)(\sin^2x-\cos^2x)\\
+     &=6\sin x\cos x(\sin^2x-\cos^2x)=-3\sin2x\cos2x=-\dfrac32\sin4x,
+\end{aligned}
+\]
+因而
+\[
+\begin{aligned}
+f^{(6)}(x)&=[f'(x)]^{(6-1)}
+=\left(-\dfrac32\sin4x\right)^{(6-1)}
+=-\dfrac32\cdot4^{6-1}\sin\left[4x+\dfrac{(6-1)\pi}2\right]\\
+&=-1536\sin\left(4x+\dfrac{5\pi}2\right)=-1536\cos4x.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}

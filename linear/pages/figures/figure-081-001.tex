@@ -1,0 +1,13 @@
+\LArow[9]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node (D){$\LAcompact{|\LAA|=\begin{vmatrix}
+a_1+b&a_2&a_3&\cdots&a_n\\a_1&a_2+b&a_3&\cdots&a_n\\a_1&a_2&a_3+b&\cdots&a_n\\
+\vdots&\vdots&\vdots&&\vdots\\a_1&a_2&a_3&\cdots&a_n+b
+\end{vmatrix}}$};
+\node[anchor=base west] (R) at (D.base east){$\LAcompact{=
+\left|\LAcol{a_1&a_2&\cdots&a_n\\a_1&a_2&\cdots&a_n\\\vdots&\vdots&&\vdots\\a_1&a_2&\cdots&a_n}
++\LSBDiag b\right|}$};
+\node[anchor=base west,lanote] (N) at ([xshift=20bp]R.base east){$\LAones\LSBarow$};
+\draw[latip] ([xshift=25bp]R.north west) .. controls +(45bp,13bp) and +(-42bp,13bp)..(N.north west);
+\end{tikzpicture}}}
+\LArow[7]{\hspace*{4em}$=b^n\left(1+\LSBarow\LSBDiag{\dfrac1b}\LAones\right)$}
+\LArow[7]{\hspace*{4em}$=b^n\left[1+\dfrac1b(a_1+a_2+\cdots+a_n)\right]$．}

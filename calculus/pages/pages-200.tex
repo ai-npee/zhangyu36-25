@@ -1,0 +1,46 @@
+% Source page: pages-200
+\item\label{sem-c08-range-seven} $\displaystyle\ImproperEightLead{7}\,\ImproperEightState{7}$。
+\begin{booknote}
+令 $\ln x=-t$，$x=e^{-t}$，$\mathrm dx=-e^{-t}\,\mathrm dt$，
+\[
+I=\int_{+\infty}^0\frac{-e^{-t}}{t^p}\,\mathrm dt
+=\int_0^{+\infty}e^{-t}\cdot\frac1{t^p}\,\mathrm dt
+=\int_0^1\frac{e^{-t}}{t^p}\,\mathrm dt+\int_1^{+\infty}\frac{e^{-t}}{t^p}\,\mathrm dt,
+\]
+故当 $0<p<1$ 时，原反常积分收敛。
+\end{booknote}
+\item\label{sem-c08-range-eight} $\displaystyle\ImproperEightLead{8}\,\ImproperEightState{8}$。
+\begin{booknote}
+令 $\ln x=t$，$x=e^t$，$\displaystyle I=\int_0^{\ln2}\frac{e^t}{t^p}\,\mathrm dt$，则当 $0<p<1$ 时，原反常积分收敛。
+\end{booknote}
+\item $\displaystyle\ImproperEightLead{9}\,\ImproperEightState{9}$。
+\begin{booknote}
+由\bookcrossref{sem-c08-range-seven}{\bookcircled{7}}、\bookcrossref{sem-c08-range-eight}{\bookcircled{8}}可得。
+\end{booknote}
+\item $\displaystyle\ImproperEightLead{10}$ 必发散。
+\begin{booknote}
+令 $\ln x=t$，$x=e^t$，则 $\displaystyle I=\int_{\ln2}^{+\infty}\frac{e^t}{t^p}\,\mathrm dt$，原反常积分必发散。
+\end{booknote}
+\end{bookcircleditems}
+
+\begin{bookexample}[example-8-9]
+设常数 $p>0$，$q>0$，若 $\displaystyle\int_0^1\frac{\ln x}{x^p(1-x)^q}\,\mathrm dx$ 收敛，则\bookchoiceblank。
+\bookchoices[mode=two,content=math,label=cnparen]
+ {0<p<1,\ 1<q<2}{p>1,\ 1<q<2}{0<p<1,\ 0<q<1}{p>1,\ 0<q<1}
+
+\bookrole{解}应选（A）。
+\[
+\text{原式}\booklongequal{\text{积分可拆性}}
+\int_0^{\frac12}\frac{\ln x}{x^p(1-x)^q}\,\mathrm dx
++\int_{\frac12}^1\frac{\ln x}{x^p(1-x)^q}\,\mathrm dx,
+\]
+抹去无关因式，等价于研究 $\displaystyle\int_0^{\frac12}\frac{\ln x}{x^p}\,\mathrm dx+\int_{\frac12}^1\frac{\ln x}{(1-x)^q}\,\mathrm dx$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于积分 $\displaystyle\int_0^{\frac12}\frac{\ln x}{x^p}\,\mathrm dx$，由基本结论\booknavigationlink{sem-c08-basic-one-b}{“一、\bookcircled{1}b.”}知当 $0<p<1$ 时，收敛。
+
+\bookproseparagraph 对于积分 $\displaystyle\int_{\frac12}^1\frac{\ln x}{(1-x)^q}\,\mathrm dx$，作换元有
+\[
+\int_{\frac12}^1\frac{\ln x}{(1-x)^q}\,\mathrm dx
+\booklongequal{1-x=t}\int_0^{\frac12}\frac{\ln(1-t)}{t^q}\,\mathrm dt,
+\]

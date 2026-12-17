@@ -1,0 +1,56 @@
+% source-page: pages-086
+\pbturn
+\begingroup\pbBDense
+\pbBHeading{pbFCovMethod}{定义法}
+\begin{booktext}
+$\pbBSystem{\displaystyle(X,Y)\sim p_{ij}\Rightarrow\pbFMcov=\sum_i\sum_j(x_i-EX)(y_j-EY)p_{ij},\\[5bp]
+ \displaystyle(X,Y)\sim f(x,y)\Rightarrow\pbFMcov=\pbFMpair(x-EX)(y-EY)f(x,y)\mathrm dx\mathrm dy.}$
+\end{booktext}
+\pbBHeading{pbFCovFormula}{公式法}
+\begin{booktext}
+$\pbFMcov=E(XY)-EXEY$．\hspace*{11em}\input{pages/figures/figure-086-001.tex}
+\end{booktext}
+\pbgap{4}
+\pbBTopic{pbFRhoDef}{\texorpdfstring{$\pbFMrho$}{ρXY} 定义（相关系数，表示线性相依程度）}
+\begin{booktext}
+\pbgap{4}
+$\displaystyle\pbFMrho=\pbFRhoFrac\pbBSystem{=0\Leftrightarrow X,Y\text{不相关},\\[2bp]\ne0\Leftrightarrow X,Y\text{相关}.}$\par
+（量纲为 $1$，无单位）
+\end{booktext}
+\pbgap{6}
+\pbBTopic{pbFCovProp}{性质}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbFCovSym}$\,\pbFMcov=\pbBCov(Y,X)$．
+\pbRule{pbFCovLinear}$\,\pbBCov(aX,bY)=ab\pbFMcov$．
+\pbRule{pbFCovSum}$\,\pbBCov(X_1+X_2,Y)=\pbBCov(X_1,Y)+\pbBCov(X_2,Y)$．
+\pbRule{pbFRhoBound}$\,|\pbFMrho|\leqslant1$．
+\pbRule{pbFRhoFull}$\,\pbFMrho=1\Leftrightarrow P\{Y=aX+b\}=1(a>0)$．
+\par\noindent\hspace*{3em}$\pbFMrho=-1\Leftrightarrow P\{Y=aX+b\}=1(a<0)$．
+\end{booktext}
+\begin{booknote}[before skip=8bp,after skip=8bp,top=5bp,bottom=5bp,fontupper=\pbFNoteTight]
+\setcounter{pbBtype}{0}\pbBInline$Y=aX+b\ ,\quad a>0\Rightarrow\pbFMrho=1$；$Y=aX+b\ ,\quad a<0\Rightarrow\pbFMrho=-1$．
+\pbBType 常见线性关系：
+\setcounter{pbFnoteid}{0}
+\pbFLocalRing{pbFCoin}抛$n$次硬币，正面次数为$X$，反面次数为$Y$，则$X+Y=n$，$X$，$Y$为线性关系．
+\pbFLocalRing{pbFCircle}取自单位圆边界上的点（$X$，$Y$），则$X^2+Y^2=1$，$X^2$，$Y^2$为线性关系．
+\pbFLocalRing{pbFTrig}$\,\sin^2X+\cos^2X=1$，$\sin^2X$与$\cos^2X$为线性关系．
+\end{booknote}
+\begin{booktext}
+\pbRule{pbFRhoZero}五个充要条件．\par
+$\begin{pbAligned}[t]
+ \pbFMrho=0&\Leftrightarrow\pbFMcov=0\Leftrightarrow E(XY)=EXEY\\[4bp]
+ &\Leftrightarrow D(X+Y)=DX+DY\Leftrightarrow D(X-Y)=DX+DY\ .
+\end{pbAligned}$
+\pbRule{pbFRhoInd}$\,X$，$Y$独立$\Rightarrow\pbFMrho=0$．
+\pbRule{pbFRhoNormal}若$(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\pbFMrho)$，则$X$，$Y$独立$\Leftrightarrow X$，$Y$不相关$(\pbFMrho=0)$．
+\end{booktext}
+\endgroup
+\begin{bookexample}[probexFAI]
+$20$ 名同学参加运动会，$10$ 男 $10$ 女，随机地将 $20$ 名同学分为 $10$ 个小组，每组 $2$ 人，以$X$表示男女同组的小组数目，求$X$的期望和方差．
+\begin{booksolution}
+\pbBSolAnchor{probexFAI}设$X_i=\pbBCase{1,&\text{第}i\text{组一男一女，}\\0,&\text{其他，}}$那么
+\pbgap{5}
+\pbeq{EX_i=P\{X_i=1\}=\frac{\pbC_{10}^1\pbC_{10}^1}{\pbC_{20}^2}=\frac{10}{19},E(X_i^2)=\frac{10}{19},}
+\pbgap{5}
+\pbeq{DX_i=E(X_i^2)-(EX_i)^2=\frac{10}{19}-\frac{10}{19}\times\frac{10}{19}=\frac{10}{19}\times\frac9{19}=\frac{90}{361},}

@@ -1,0 +1,29 @@
+% Original printed 475 / physical 492. Chapter 18 begins; no carry from 17.
+\chapter{多元函数积分学（仅数学一）}
+\bookpartheading{计算三重积分}
+\bookmethod{三向解题法}
+\begin{bookguidedmap}[bookblue!79!cyan]{113}
+\TripleEighteenMapStyles
+\tikzset{t18overview/.style={t18head,text width=24mm,inner xsep=.5mm,
+ font=\BookSectionHeadingFont\fontsize{9.5bp}{12bp}\selectfont}}
+\node[guidehead] (calc) at (87,5) {计算三重积分};
+\bookmapgoalprompt{calc}
+\node[t18overview] (s1) at (19,30) {\TripleEighteenGoBody{riemann}{1. 和式}\\\TripleEighteenGoBody{riemann}{极限}};
+\node[t18overview] (s3) at (50,30) {\TripleEighteenGoBody{order}{3. 交换积分}\\\TripleEighteenGoBody{order}{次序问题}};
+\node[t18overview] (s5) at (81,30) {\TripleEighteenGoBody{symmetry}{5. 对称性}\\\TripleEighteenGoBody{symmetry}{的使用}};
+\node[t18overview] (s7) at (112,30) {\TripleEighteenGoBody{cylindrical}{7. 三重积分}\\\TripleEighteenGoBody{cylindrical}{的柱面坐标}\\\TripleEighteenGoBody{cylindrical}{系积分法}};
+\node[t18overview] (s9) at (143,30) {\TripleEighteenGoBody{substitution}{9. 三重积分}\\\TripleEighteenGoBody{substitution}{的换元法}};
+\node[t18overview] (s2) at (34.5,56) {\TripleEighteenGoBody{regions}{2. 空间区}\\\TripleEighteenGoBody{regions}{域 $\Omega$ 大观}};
+\node[t18overview] (s4) at (65.5,56) {\TripleEighteenGoBody{sign}{4. 积分保号}\\\TripleEighteenGoBody{sign}{性的使用}};
+\node[t18overview] (s6) at (96.5,56) {\TripleEighteenGoBody{cartesian}{6. 三重积分}\\\TripleEighteenGoBody{cartesian}{的直角坐标}\\\TripleEighteenGoBody{cartesian}{系积分法}};
+\node[t18overview] (s8) at (127.5,56) {\TripleEighteenGoBody{spherical}{8. 三重积分}\\\TripleEighteenGoBody{spherical}{的球面坐标}\\\TripleEighteenGoBody{spherical}{系积分法}};
+\node[t18overview] (s10) at (158.5,56) {\TripleEighteenGoBody{applications}{10. 重积}\\\TripleEighteenGoBody{applications}{分的应用}};
+\coordinate (calcbus) at (87,16);
+\draw[guideedge] (calc.south)--(calcbus) (s1.north |- calcbus)--(s10.north |- calcbus);
+\foreach \k in {s1,s2,s3,s4,s5,s6,s7,s8,s9,s10}
+ {\draw[guideedge] (\k.north |- calcbus)--(\k.north);}
+\TripleEighteenDetail{r}{(87,79)}{riemann}{1. 和式极限}
+\node[t18text=157mm] (formula) at (87,100)
+ {$\displaystyle\TripleEighteenRiemann,$\\[2pt]其中 $\TripleEighteenBounds$};
+\draw[guideedge] (r.south)--(formula.north);
+\end{bookguidedmap}

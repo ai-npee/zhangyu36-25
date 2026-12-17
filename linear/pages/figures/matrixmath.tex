@@ -1,0 +1,49 @@
+% Numbered objects used within the existing lamindmap only; no changes to the class.
+\setcounter{laMapMain}{0}
+\renewcommand\theHlaMapMain{\arabic{booklecture}.\arabic{laMapMain}}
+\renewcommand\theHlaMapSub{\theHlaMapMain.\arabic{laMapSub}}
+\newcounter{matMapPoint}[laMapSub]
+\renewcommand\thematMapPoint{\thelaMapSub.\arabic{matMapPoint}}
+\renewcommand\theHmatMapPoint{\theHlaMapSub.\arabic{matMapPoint}}
+\newcounter{matMapWay}[matMapPoint]
+\renewcommand\thematMapWay{\thematMapPoint.\arabic{matMapWay}}
+\renewcommand\theHmatMapWay{\theHmatMapPoint.\arabic{matMapWay}}
+\newcommand\LAmatLink[4]{%
+ \ifcsname r@map_mat_#2\endcsname
+   \bookmark[level=#1,dest=\getrefbykeydefault{map_mat_#2}{anchor}{}]{#3}%
+   \bookcrossref{map_mat_#2}{#4}%
+ \else
+   \ifcsname r@ex_mat_#2\endcsname
+     \bookmark[level=#1,dest=\getrefbykeydefault{ex_mat_#2}{anchor}{}]{#3}%
+     \bookcrossref{ex_mat_#2}{#4}%
+   \else\LAmark{#1}{#3}#4\fi
+ \fi}
+\newcommand\LAmatAlphaMark[2]{\ifcsname r@mat_alpha_#1\endcsname
+ \bookmark[level=5,dest=\getrefbykeydefault{mat_alpha_#1}{anchor}{}]{\getrefnumber{mat_alpha_#1}. #2}\fi}
+\newcommand\LAmatAlpha[1]{\renewcommand\thelaAlpha{\alph{laAlpha}}\LAstep{laAlpha}{mat_alpha_#1}\alph{laAlpha}.\,}
+\newcommand\LAmatPow[3]{\refstepcounter{laMapSub}\label{toc_mat_#1}\LAmatLink{3}{#1}{\thelaMapSub\space #2}{\thelaMapSub\,#3}}
+\newcommand\LAmatPoint[3]{\refstepcounter{matMapPoint}\label{toc_mat_#1}\LAmatLink{4}{#1}{\thematMapPoint\space #2}{\thematMapPoint\,#3}}
+\newcommand\LAmatWayMark[2]{\ifcsname r@map_mat_#1\endcsname\bookmark[level=5,dest=\getrefbykeydefault{map_mat_#1}{anchor}{}]{\getrefnumber{map_mat_#1}\space #2}\fi}
+\newcommand\LAmatWay[2]{\refstepcounter{matMapWay}\label{map_mat_#1}\bookcrossref{map_mat_findinv}{\thematMapWay\,#2}}
+\newcommand\LAmatHead[4]{\phantomsection\label{detail_mat_#1}\LAmark{2}{\getrefnumber{mat_#1}. #2}%
+ \ifcsname r@mat_#1_body\endcsname\hyperref[mat_#1_body]{\ref*{mat_#1}.\,#3}\else\bookcrossref{mat_#1}{\ref*{mat_#1}.\,#3}\fi#4}
+\newcommand\LAmatDesc[2]{\phantomsection\label{map_mat_#1}%
+  \ifcsname r@mat_#1\endcsname\hyperref[mat_#1]{\ref*{toc_mat_#1}\,#2}\else\bookcrossref{toc_mat_#1}{\ref*{toc_mat_#1}\,#2}\fi}
+\newcommand\LAmatIntro[2]{\refstepcounter{laMapSub}\label{toc_mat_#1}\bookcrossref{map_mat_#1}{\thelaMapSub\,#2}}
+\newcommand\LAmatSection[3]{\LAmatDesc{#1}{#3}\LAmark{3}{\getrefnumber{toc_mat_#1}\space #2}}
+\newcommand\LAmatCirc[2]{\node[anchor=west] at (224,#1){\LAcircle{mat_#2}};}
+\newcommand\LAmatDot[4]{\node[anchor=west] at (#1,#2){\LAcircle{mat_#3}#4};}
+\newcommand\LAP{\LAma P}\newcommand\LAX{\LAma X}\newcommand\LALambda{\LAma\Lambda}
+\newcommand\LAjord[1]{\LAcol{#1&1&&\\&#1&\ddots&\\&&\ddots&1\\&&&#1}}
+\newcommand\LAshift[1]{\LAm\LAO{\LAE_{n-#1}}{\LAE_{#1}}\LAO}
+\newcommand\LAshiftA{\LAm{\LAZ}{\LAE_{n-1}}{1}{\LAZ}}
+\newcommand\LAunittri[2]{\LAcol{1&#1&#2\\0&1&#1\\0&0&1}}
+\newcommand\LAmatdecomp{\LAA\mathrel{\overset{\text{分解}}{\scalebox{2.6}[1]{$=$}}}\LAB+\LAC}
+\newcommand\LAmatrows[4]{\node[anchor=west,align=left,font=\LAsize{7.72}{#3}] at (#1,#2){#4};}
+\newcommand\LAmatform[4]{\node[anchor=west] at (#1,#2){\resizebox{#3\LAunit}{!}{#4}};}
+\newcommand\LAmatpin[3]{\draw[laedge] (#1.south)--(#1.south |- 0,#2)--(#3,#2);}
+\newcommand\LAMatFan[3]{\draw[laedge](#1.south)--(#1.south |- 0,#2);
+  \foreach \point [count=\i,remember=\point as \prev] in {#3}{
+    \draw[laedge](\point.north)--(\point.north |- 0,#2);
+    \ifnum\i>1\relax\draw[laedge](\prev.north |- 0,#2)--(\point.north |- 0,#2);\fi}}
+\newcommand\LAmatHint[1]{\draw[LAcyan,line width=.8bp,-{Straight Barb[length=8bp,width=7bp]}]([xshift=40bp]#1.east)--(#1.east);\node[lanote] at ([xshift=25bp,yshift=7bp]#1.east){细节处理};}

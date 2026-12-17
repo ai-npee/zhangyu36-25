@@ -1,0 +1,39 @@
+% pages-079. The first two criteria continue item (2) from 078.
+\LSitem{sys_infinite}{当$\LSra=\LSrs<n$时，方程组有无穷多解；}
+\LSitem{sys_none}{当$\LSra\ne\LSrs$时，方程组无解．}
+\end{booktext}
+\LAmethod{sys_inhom_gen}{非齐次线性方程组的通解}
+\begin{booktext}
+设$\LSra=r<n$，若$\LSxiAll$为方程组$\LSfull$相应的齐次线性方程组$\LSzero$的基础解系，$\LSeta^*$为方程组$\LSfull$的一个特解，则方程组$\LSfull$的通解为
+\LAeq[0]{\LSx=\LSeta^*+\LSspan{n-r},}
+\LArow[0]{其中$\LSkg$为任意常数．}
+\end{booktext}
+\begin{booknote}
+\setcounter{laSmall}{0}
+\LAparen{sys_associated}与方程组$\LSfull$对应的齐次方程组$\LSzero$称为非齐次方程组$\LSfull$的导出组，故上述结论可简述为非齐次线性方程组的通解等于它的一个特解与其导出组的通解之和．
+\LArow[0]{\LAparen{sys_cramer}当未知数个数等于方程个数，且$|\LAA|\ne0$时，可用克拉默法则求解．}
+\end{booknote}
+\LAmethod{sys_inhom_sign}{\texorpdfstring{$\LSfull$涵义大观}{Ax = b 涵义大观}}
+\begin{booktext}
+\LSsmall{3}{\LAcircle{sys_column}$\LAA=[\LSa_1,\,\LSa_2,\,\cdots,\,\LSa_s]\Rightarrow x_1\LSa_1+x_2\LSa_2+\cdots+x_s\LSa_s=\LSb$．}
+\LSsmall{3}{\LAcircle{sys_mapping}$\LSfull$，即}
+\LAfig{079-001}
+\end{booktext}
+\begin{booknote}
+{\LAsize{8.65}{16}\textbf{注意：$\LAA$！}可能有$\LAA=\LAA_1\LAA_2\LAA_3\cdots$，可能，其中$\LAA_1$为旋转映射，$\LAA_2$为伸缩映射，$\LAA_3$为剪切映射……}
+\end{booknote}
+\begin{booktext}
+\LSsmall{3}{\LAcircle{sys_normal}$\LSfull\Rightarrow\LAA\LAT\LAA\LSx=\LAA\LAT\LSb$必有解．}
+\end{booktext}
+\LAmethod{sys_inhom_imp}{重要结论}
+\begin{booktext}
+\LSitem{sys_affine}{设$\LScg$是非齐次线性方程组$\LSfull(\LSb\ne\LAZ)$的解，则}
+\LSalphaStart
+\LSsub{5}{sys_affine_zero}{线性组合为零}{当$\LSaa=\LAZ$时，$\displaystyle\LSas=0$；}
+\LSsub{5}{sys_affine_one}{线性组合为解}{若$\LSaa$是$\LSfull$的解，则$\displaystyle\LSas=1$．}
+\end{booktext}
+\begin{booknote}
+\textbf{证}\quad \LSsublink{sys_affine_zero}\,在$\LSaa=\LAZ$两端左边乘$\LAA$，得
+\LAeq[4]{k_1\LAA\LAal_1+k_2\LAA\LAal_2+\cdots+k_n\LAA\LAal_n=\LSas\cdot\LSb=\LAZ,}
+\LArow[4]{因$\LSb\ne\LAZ$，故$\displaystyle\LSas=0$．}
+\LArow[4]{\rlap{\LSsublink{sys_affine_one}}\makebox[\linewidth][c]{$\displaystyle\LAA\,(\LSaa)\booklongequal{\text{由\bookcrossref{sys_affine_zero}{a}}}\LSas\cdot\LSb=\LSb,$}}

@@ -1,0 +1,35 @@
+% pages-022. Continuation of the eigenvalue argument of pages-021.
+\LArow[9]{\rlap{故由}\makebox[\linewidth][c]{$\displaystyle\LAA^*=\LAcol{A_{11}&A_{21}&A_{31}\\A_{12}&A_{22}&A_{32}\\A_{13}&A_{23}&A_{33}},$}}
+\LArow[9]{知$\LAcofdiag=\operatorname{tr}(\LAA^*)=\LAcoftrace=\LAcofpairs$．}
+
+这些公式易记、好用，考生应熟知．
+\end{booktext}
+\begin{bookexample}[ex_cof_eigen]
+已知3阶方阵$\LAA$的特征值为$-1$，$2$，$3$，则$\LAcofdiag=$\bookblank[4em]．
+\begin{booksolution}
+应填$1$．
+
+记$\lambda_1=-1$，$\lambda_2=2$，$\lambda_3=3$，由上述公式，有
+\LAeq[8]{\begin{aligned}
+\LAcofdiag&=\operatorname{tr}(\LAA^*)=\LAcoftrace\\[4bp]
+&=\LAcofpairs\\[4bp]&=2\times3+(-1)\times3+(-1)\times2\\[4bp]&=6-3-2=1.
+\end{aligned}}
+\end{booksolution}
+\end{bookexample}
+\LAcofpart{block}{用分块矩阵的行列式}
+\begin{booktext}
+\LAcoftopic{cof_block_unit}{所有元素均加同一常数}设矩阵$\LAA=(a_{ij})_{3\times3}$，$\LAal=[1,\,1,\,1]\LAT$，$\LAbe=[b,\,b,\,b]\LAT$，则
+\LAeq[10]{|\LAA+\LAbe\LAal\LAT|=\LAcofthree{+b}=|\LAA|+b\LAcofsum3,}
+\LArow[10]{其中$A_{ij}$是$(a_{ij})_{3\times3}$中元素$a_{ij}$的代数余子式．}
+\LAcoftopic{cof_block_rank}{秩一更新}设矩阵$\LAA=(a_{ij})_{3\times3}$，$\LAma x=[x_1,\,x_2,\,x_3]\LAT$，$\LAma y=[y_1,\,y_2,\,y_3]\LAT$，则
+\LAeq[10]{\left|\LAA+\LAcofxy\right|=\LAd\LAA{\LAma x}{-\LAma y\LAT}{1}=|\LAA|+\LAma y\LAT\LAA^*\LAma x=|\LAA|+\LAcofsum3 x_i y_j,}
+\LArow[10]{其中$\LAA^*$为$\LAA$的伴随矩阵．}
+\end{booktext}
+\begin{bookexample}[ex_cof_diff]
+设矩阵$\LAA=(a_{ij})_{3\times3}$，$A_{ij}$是元素$a_{ij}$的代数余子式，且
+\LAeq[9]{\LAcofones=a,}
+\LArow[11]{则$\displaystyle\LAcofsum3=$\bookblank[4em]．}
+\begin{booksolution}
+应填$a$．
+
+由“\LAcoffour”，

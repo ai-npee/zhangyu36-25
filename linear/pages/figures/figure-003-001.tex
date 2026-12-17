@@ -1,0 +1,50 @@
+% pages-003: corrected port clearances; do not draw through card text.
+\begin{lamap}{190}{1860}{194}
+\node[lacard,align=left] (rank) at (340,232){\LAdetail{toprank}{$\LArank$}\\\LAconditional{toprank}{型行列式}};\LAhint{418}{229}
+\node[lacard,align=left] (border) at (671,232){\LAdetail{topborder}{类加边}\\\LAconditional{topborder}{行列式}};\LAhint{745}{229}
+\node[lacard,align=left] (two) at (1022,232){\LAdetail{toptwo}{$|\LAA+\LAB_1\LAB_2|$}\\\LAconditional{toptwo}{型行列式}};\LAhint{1104}{229}
+\draw[laedge] (rank.south)--(340,296) (border.south)--(671,296) (two.south)--(1022,296);
+\begin{scope}[font=\LAsize{8.15}{12}]
+\LAbox{247}{296}{431}{438}{}
+\node[anchor=west,align=left] at (256,367){设$\LAA$可逆，则\\[3bp]$\LArank=$\\[3bp]$\LArankR$};
+\LAbox{466}{296}{859}{556}{}
+\LAformula{483}{336}{361}{\text{设}\LAA\text{可逆，则}\LAd\LAA\LAal{\LAbe\LAT}{b}=|\LAA|(b-\LAbe\LAT\LAA^{-1}\LAal)}
+\LAformula{680}{393}{152}{=b|\LAA|-\LAbe\LAT\LAA^*\LAal.}
+\LAformula{483}{472}{309}{\text{特别地，}\LAd\LAA\LAal{\LAbe\LAT}{0}=|\LAA|(-\LAbe\LAT\LAA^{-1}\LAal)}
+\LAformula{646}{525}{102}{=-\LAbe\LAT\LAA^*\LAal}
+\LAbox{896}{296}{1217}{438}{}
+\node[anchor=west,align=left] at (906,345){设$\LAA$为$n$阶可逆矩阵，$\LAB_1$为\\[3bp]$n\times 2$矩阵，$\LAB_2$为$2\times n$矩阵，};
+\LAformula{906}{406}{301}{\text{则}|\LAA+\LAB_1\LAB_2|=|\LAA||\LAE_2+\LAB_2\LAA^{-1}\LAB_1|}
+\end{scope}
+\node[lacard] (lambda) at (331,675){\LAdetail{toplambda}{$|\lambda\LAE-\LAA\LAB|$}\\\LAconditional{toplambda}{型行列式}};\LAhint{413}{673}
+\draw[laedge] (lambda.south)--(331,741);
+\LAbox{241}{741}{456}{885}{}
+\node[anchor=west,align=left,font=\LAsize{8.1}{13}] at (250,811){设$\LAA_{n\times m}$，$\LAB_{m\times n}$，则\\[2bp]$\lambda^n|\lambda\LAE_m-\LAB\LAA|=$\\[2bp]$\lambda^m|\lambda\LAE_n-\LAA\LAB|$};
+\node[lacard] at (978,672){\LAdetail{topprod}{$|\LAA|=|\LAB\LAC|$ 型行列式}};\LAhint{1124}{672}
+\LAbranch{978}{690}{722}{746/742,1103/938,1239/1132}
+\LAcycle
+\LAbox{493}{742}{1084}{910}{}
+\node at(512,818){\LAstep{laCircle}{map_prod_sum}\bookcrossref{prod_sum}{\LAdigit{\value{laCircle}}}};\LAformula{529}{820}{534}{\LAprodSum}
+\LAbox{614}{938}{1220}{1105}{}
+\node at(633,1014){\LAstep{laCircle}{map_prod_affine}\bookcrossref{prod_affine}{\LAdigit{\value{laCircle}}}};\LAformula{650}{1017}{551}{\LAprodAffine}
+\LAbox{489}{1132}{1253}{1299}{}
+\node[anchor=west] at (497,1211){\LAcircle{prod_gram}设};
+\LAformula{550}{1211}{690}{\sum_{i=1}^na_i=0,\ \LAA=\LAprodGram}
+\node[lacard] at (730,1404){\LAdetail{topblock}{分块型行列式}};\LAhint{850}{1404}
+\LAbranch{730}{1422}{1451}{301/1472,507/1472,721/1472,949/1472,1159/1472}
+\LAcycle
+\begin{scope}[font=\LAsize{7.65}{11.7}]
+\LAbox{218}{1472}{384}{1635}{}
+\node[anchor=west,align=left] at (225,1553){\LAcircle{bloc_d}设$\LAA$可逆，\\$\LAd\LAA\LAB\LAC\LAD=$\\[3bp]$|\LAA||\LASchur|$};
+\LAbox{395}{1472}{607}{1662}{}
+\node[anchor=west,align=left] at (401,1534){\LAcircle{bloc_ac}设$\LAA$可逆，$\LAB$，\\$\LAC$，$\LAD$与$\LAA$同阶，\\$\LAA\LAC=\LAC\LAA$，则};
+\LAformula{402}{1619}{193}{\LAd\LAA\LAB\LAC\LAD=|\LAA\LAD-\LAC\LAB|}
+\LAbox{619}{1472}{840}{1642}{}
+\node[anchor=west,align=left] at (626,1521){\LAcircle{bloc_ab}设$\LAA_{n\times n}$，$\LAB_{n\times n}$均可\\[2bp]逆，$\LAA\LAB=\LAB\LAA$，则};
+\LAformula{626}{1594}{191}{\LAd\LAA{-\LAB}\LAB\LAA=|\LAA^2+\LAB^2|}
+\LAbox{846}{1472}{1059}{1642}{}
+\node[anchor=west,align=left] at (849,1551){\LAcircle{bloc_pm}设$\LAA_{n\times n}$，$\LAB_{n\times n}$，则\\[2bp]$\LAd{\LAA+\LAB}{\LAA-\LAB}{\LAA-\LAB}{\LAA+\LAB}=$\\[2bp]$4^n|\LAA||\LAB|$};
+\LAbox{1070}{1472}{1254}{1803}{}
+\node[anchor=west,align=left] at (1075,1633){\LAcircle{bloc_sym}设$\LAA_{n\times n}$，$\LAB_{n\times n}$，\\[1bp]则$\LAd\LAA\LAB\LAB\LAA$\\[2bp]$=\LAd{\LAA+\LAB}{\LAA+\LAB}\LAB\LAA$\\[2bp]$=\LAd{\LAA+\LAB}\LAO\LAB{\LAA-\LAB}$\\[2bp]$=|\LAA+\LAB||\LAA-\LAB|$};
+\end{scope}
+\end{lamap}

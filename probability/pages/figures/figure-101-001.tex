@@ -1,0 +1,11 @@
+% source-page: pages-101. Right tail of a chi-square density.
+\phantomsection\label{pbHChiPlot}%
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.45bp]\pbHFigStyle
+ \path[pbHtail](21,0)--(21,3.9)..controls(25,1.45)and(29,.63)..(33,.56)--(33,0)--cycle;
+ \draw[pbHaxis](0,0)--(34,0)node[below=.65mm]{$x$};
+ \draw[pbHaxis](0,0)--(0,21.7)node[right=.65mm]{$f(x)$};
+ \draw(0,0)..controls(7,3.6)and(6.5,11.9)..(11,11.9)..controls(13.8,11.9)and(14.9,7.4)..(21,3.9)..controls(25,1.45)and(29,.63)..(33,.56);
+ \draw(21,3.9)--(21,0)node[below=.85mm,xshift=1.75mm]{$\chi^2_\alpha(n)$};
+ \node at(24,1.14){$\alpha$};\node[below left=.55mm]at(0,0){$O$};
+ \node at(17,-7.1){$(n>2)$};
+\end{tikzpicture}

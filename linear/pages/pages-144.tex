@@ -1,0 +1,35 @@
+% 原印144，物理160。例9.5收，三、3 与例9.6跨145。
+\begingroup\setlength\arraycolsep{2.5bp}
+\LAeq[2]{\LAA=\LQQ\LSBDiii200\LQQ\LAT=\LQBQ\LSBDiii200\LQBQt
+ =\frac13\begin{bmatrix}2&-2&-2\\-2&2&2\\-2&2&2\end{bmatrix},}
+\endgroup
+故 $f(x_1,x_2,x_3)=\dfrac23x_1^2+\dfrac23x_2^2+\dfrac23x_3^2
+-\dfrac43x_1x_2-\dfrac43x_1x_3+\dfrac43x_2x_3$．
+\end{booksolution}
+\end{bookexample}
+\LAtopic{quad_extrema}{最值问题}
+若 $\LAA$ 的特征值大小排序为 $\lambda_1\le\lambda_2\le\cdots\le\lambda_n$，则
+\LAcycle
+\LArow[1]{\hspace*{2em}\LAcircle{quad_extrema_1} $\lambda_1\LQx\LAT\LQx\le\LQx\LAT\LAA\LQx\le\lambda_n\LQx\LAT\LQx$．}
+\LArow[1]{\hspace*{2em}\LAcircle{quad_extrema_2} 若 $\LQx\LAT\LQx=1$，则 $f_{\min}=\lambda_1,\ f_{\max}=\lambda_n$．}
+\begin{booknote}
+由 \bookcrossref{quad_extrema_1}{\LAdigit1}，$\lambda_1\le\dfrac{\LQx\LAT\LAA\LQx}{\LQx\LAT\LQx}\le\lambda_n$，若进一步，命 $\LAA\LAT=\LAA$，$\LAB$ 正定，故存在可逆矩阵 $\LAma C$，使 $\LAB=\LAma C\LAT\LAma C$．当 $\LQx\ne\LAZ$ 时，
+\LAeq[2]{\frac{\LQx\LAT\LAA\LQx}{\LQx\LAT\LAB\LQx}
+ =\frac{\LQx\LAT\LAA\LQx}{(\LAma C\LQx)\LAT\LAma C\LQx}
+ \booklongequal{\LQy=\LAma C\LQx}\frac{\LQy\LAT(\LAma C^{-1})\LAT\LAA\LAma C^{-1}\LQy}{\LQy\LAT\LQy},}
+再命 $\LAma D=(\LAma C^{-1})\LAT\LAA\LAma C^{-1}$，于是 $\LAma D=\LAma D\LAT$．由 \bookcrossref{quad_extrema_1}{\LAdigit1} 可知 $\mu_1\le\dfrac{\LQy\LAT\LAma D\LQy}{\LQy\LAT\LQy}\le\mu_n$，其中 $\mu_1\le\mu_2\le\cdots\le\mu_n$ 为 $\LAma D$ 的特征值．因对称矩阵 $\LAA$ 与正定矩阵 $\LAB$ 均易获得，故 $\dfrac{\LQx\LAT\LAA\LQx}{\LQx\LAT\LAB\LQx}$ 比 $\dfrac{\LQx\LAT\LAA\LQx}{\LQx\LAT\LQx}$ 应用更广泛．
+\end{booknote}
+\begin{bookexample}[ex_quad_6]
+已知二次型 $f(x_1,x_2,x_3)=3x_1^2+4x_2^2+3x_3^2+2x_1x_3$．
+\begin{bookquestions}
+\item\label{quad_ex6_diag} 求正交变换 $\LQx=\LQQ\LQy$ 将 $f(x_1,x_2,x_3)$ 化为标准形；
+\item\label{quad_ex6_min} 证明：$\displaystyle\min_{\LQx\ne\LAZ}\dfrac{f(\LQx)}{\LQx\LAT\LQx}=2$．
+\end{bookquestions}
+\begin{booktext}
+\LSBanswer{quad_ex6_diag}{解}二次型 $f(x_1,x_2,x_3)=3x_1^2+4x_2^2+3x_3^2+2x_1x_3$ 对应的矩阵为
+\LAeq[2]{\LAA=\begin{bmatrix}3&0&1\\0&4&0\\1&0&3\end{bmatrix}.}
+由于 $|\lambda\LAE-\LAA|=(\lambda-2)(\lambda-4)^2$，因此 $\LAA$ 的特征值为 $\lambda_1=2,\lambda_2=\lambda_3=4$．
+
+当 $\lambda_1=2$ 时，解方程组 $(2\LAE-\LAA)\LQx=\LAZ$，得 $\LAA$ 的特征向量 $\LQxi_1=\LAcol{-1\\0\\1}$，单位化得 $\LQeta_1=\LAcol{-\frac1{\sqrt2}\\0\\\frac1{\sqrt2}}$；
+
+当 $\lambda_2=\lambda_3=4$ 时，解方程组 $(4\LAE-\LAA)\LQx=\LAZ$，得 $\LAA$ 的两个正交特征向量 $\LQxi_2=\LAcol{0\\1\\0}$、$\LQxi_3=\LAcol{1\\0\\1}$，单位化得

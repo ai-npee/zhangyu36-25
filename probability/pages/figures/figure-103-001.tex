@@ -1,0 +1,10 @@
+% source-page: pages-103. F upper quantile.
+\phantomsection\label{pbHFAlphaPlot}%
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.45bp]\pbHFigStyle
+ \path[pbHtail](13.5,0)--(13.5,5.35)..controls(16.5,2.9)and(18,2.15)..(22.1,2.15)--(22.1,0)--cycle;
+ \draw[pbHaxis](-6.1,0)--(26.4,0)node[below=.7mm]{$x$};
+ \draw[pbHaxis](0,-5.25)--(0,18.5)node[right=.7mm,yshift=-1.35mm]{$f(x)$};
+ \draw(0,0)..controls(3.2,0)and(3.4,9.7)..(8.1,9.7)..controls(10.4,9.7)and(11.3,7.5)..(13.5,5.35)..controls(16.5,2.9)and(18,2.15)..(22.1,2.15);
+ \draw[densely dotted](13.5,5.35)--(13.5,0)node[below=.8mm]{$F_\alpha(n_1,n_2)$};
+ \node at(17.4,1.33){$\alpha$};\node[below left=.55mm]at(0,0){$O$};
+\end{tikzpicture}

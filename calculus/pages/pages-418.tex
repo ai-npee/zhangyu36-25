@@ -1,0 +1,57 @@
+% Original physical 435 / printed 418. Completes Example 16.16; next detail methods.
+又由 $a_n(1)=0$，得 $C=1$，于是
+\[
+ a_n(x)=(1-x)\ln^n(1+x),\quad x>0.
+\]
+\par\noindent\hspace*{\BookRoleIndent}\bookanswerstep\quad
+$\displaystyle\sum_{n=1}^\infty\int_0^1a_n(x)\,\mathrm dx
+=\sum_{n=1}^\infty\int_0^1(1-x)\ln^n(1+x)\,\mathrm dx$
+\par
+为正项级数，由 $\ln(1+x)<x$，知
+\[
+ \int_0^1(1-x)\ln^n(1+x)\,\mathrm dx
+ \le\int_0^1(1-x)x^n\,\mathrm dx
+ =\int_0^1(x^n-x^{n+1})\,\mathrm dx
+ =\frac1{n+1}-\frac1{n+2}=\frac1{(n+1)(n+2)}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为 $\displaystyle\sum_{n=1}^\infty\frac1{(n+1)(n+2)}$ 收敛，
+故根据正项级数的比较判别法，有 $\displaystyle\sum_{n=1}^\infty\int_0^1a_n(x)\,\mathrm dx$ 收敛。
+\end{bookcjkbody}
+\end{bookexample}
+
+\SeriesSixteenDetail{taylor}{泰勒展开}
+\begin{bookexample}[example-16-17]
+设 $f(x)$ 在 $x=0$ 的某邻域内具有二阶连续导数，且 $\displaystyle\lim_{x\to0}\dfrac{f(x)}x=0$，
+判别级数 $\displaystyle\sum_{n=1}^\infty f\left(\dfrac1n\right)$ 的敛散性。
+\bookrole{解}由题设，有 $f(0)=0$，$f'(0)=0$，于是
+\[
+ f(x)=f(0)+f'(0)x+\frac{f''(\xi)}2x^2=\frac{f''(\xi)}2x^2,\quad\text{其中 $\xi$ 介于 $0$ 与 $x$ 之间，}
+\]
+记 $M=\max\{|f''(x)|\}$，故
+\[
+ |f(x)|=\frac{|f''(\xi)|}2x^2\le\frac M2x^2,
+\]
+因此存在 $N>0$，当 $n>N$ 时，$x=\dfrac1n$ 在该邻域内，有
+$\left|f\left(\dfrac1n\right)\right|\le\dfrac M{2n^2}$，所以级数
+$\displaystyle\sum_{n=1}^\infty f\left(\dfrac1n\right)$ 绝对收敛。
+\end{bookexample}
+
+\SeriesSixteenDetail{alternating-sign}{处理 \texorpdfstring{$(-1)^n$}{(−1)ⁿ}}
+\begin{booktext}
+注意一类 $f(n)$ 中，虽含 $(-1)^n$，但非交错级数。当 $(-1)^n$ 不影响通项 $a_n$ 的正负时，可考虑去掉它。
+\begin{bookcircleditems}
+ \item 不等放缩。如 $(-1)^n\le1$，$\cos n\pi=(-1)^n\le1$。
+ \item 恒等变形。如
+ \[
+ \begin{aligned}
+ \sum_{n=2}^\infty\frac{(-1)^n}{\sqrt n+(-1)^n}
+ &=\sum_{n=2}^\infty\frac{(-1)^n[\sqrt n-(-1)^n]}{n-1}\\[.3em]
+ &=\SeriesSixteenUnderSumLeft{\sum_{n=2}^\infty\frac{(-1)^n}{n-1}}\sqrt n
+  -\SeriesSixteenUnderSumRight{\sum_{n=2}^\infty\frac1{n-1}},
+ \end{aligned}
+ \]
+ \par\addvspace{1.5em}
+\end{bookcircleditems}
+显然级数 $\displaystyle\sum_{n=2}^\infty\dfrac{(-1)^n}{\sqrt n+(-1)^n}$ 发散。
+\end{booktext}

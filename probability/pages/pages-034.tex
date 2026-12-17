@@ -1,0 +1,42 @@
+% source-page: pages-034
+\pbturn
+\begin{bookexample}[probexBAF]
+设某大型设备在任何长度为$t$的时间内发生故障的次数$N(t)$服从参数为$\lambda t$的泊松分布．
+\setcounter{pbq}{0}
+\pbQuestion{pbBFqA}求相继出现两次故障之间的时间间隔$T$的概率分布；
+\pbQuestion{pbBFqB}求设备已经无故障工作$8\ \mathrm h$的情况下，再无故障工作$16\ \mathrm h$以上的概率．
+\begin{booksolution}
+\pbBSolAnchor{probexBAF}\pbQ{pbBFqA}$T$的值域为区间，属连续型随机变量．求概率分布，即求分布函数$F(t)$，即求概率$P\{T\leqslant t\}$．由题知，当$t>0$时，
+\pbeq{P\{N(t)=k\}=\frac{(\lambda t)^k}{k!}\mathrm e^{-\lambda t}(k=0,1,2,\cdots),}
+\noindent 事件$\{T>t\}$与$\{N(t)=0\}$等价，有
+\pbeq{F(t)=P\{T\leqslant t\}=1-P\{T>t\}=1-\mathrm e^{-\lambda t};}
+\noindent 当$t\leqslant0$时，$F(t)=0$．则
+\pbeq{F(t)=\pbBCase{1-\mathrm e^{-\lambda t},&t\geqslant0,\\0,&t<0,}}
+\noindent $T$服从参数为$\lambda$的指数分布．
+\pbgap{13}
+\pbAnswer{pbBFqB}由\bookcrossref{pbBMemory}{无记忆性}知$P\{T\geqslant16+8\mid T\geqslant8\}=P\{T\geqslant16\}=1-(1-\mathrm e^{-16\lambda})=\mathrm e^{-16\lambda}$．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexBAG]
+设某种元件的使用寿命$T$的分布函数为
+\pbgap{9}
+\pbeq{F(t)=\pbBCase{1-\bookprintedmathcue[annotation-layout=overlay,direction=above-right,flow=toward-note,gap=1.7mm,side-gap=12.4mm]{\mathrm e^{-\left(\frac t\theta\right)^m}}{$m{=}1$ 时是指数分布},&t\geqslant0,\\[4bp]0,&\text{其他},}}
+\noindent 其中$\theta$，$m$为参数且大于零．\setcounter{pbq}{0}\pbQitem{pbBGqA}求$P\{T>t\}$与$P\{T>s+t\mid T>s\}$，其中$s>0$，$t>0$；\pbQitem{pbBGqB}当$m=\dfrac13$时，求$ET$．
+\begin{booksolution}
+\pbBSolAnchor{probexBAG}\pbQ{pbBGqA}由条件知
+\pbeq{P\{T>t\}=1-P\{T\leqslant t\}=1-F(t)=\mathrm e^{-\frac{t^m}{\theta^m}},}
+\pbeq{P\{T>s+t\mid T>s\}=\frac{P\{T>s+t,T>s\}}{P\{T>s\}}
+ =\frac{P\{T>s+t\}}{P\{T>s\}}=\frac{\mathrm e^{-\frac{(s+t)^m}{\theta^m}}}{\mathrm e^{-\frac{s^m}{\theta^m}}}
+ =\mathrm e^{-\frac{(s+t)^m-s^m}{\theta^m}}\ .}
+\pbBLead{\hspace*{2em}\pbQ{pbBGqB}}{\begin{pbAligned}[t]
+ ET&=\int_0^{+\infty}[1-F(t)]\mathrm dt-\int_{-\infty}^0 F(t)\mathrm dt\\[4bp]
+ &=\int_0^{+\infty}\mathrm e^{-\frac{t^m}{\theta^m}}\mathrm dt
+ \overset{\left(\frac t\theta\right)^m=x}{\mathrel{\scalebox{3.2}[1]{$=$}}}\frac{\theta}m\int_0^{+\infty}\mathrm e^{-x}\cdot x^{-\frac{m-1}m}\mathrm dx\\[6bp]
+ &=\frac\theta m\Gamma\left(\frac1m\right),
+\end{pbAligned}}
+\noindent 当$m=\dfrac13$时，$ET=3\theta\cdot2=6\theta$．
+\end{booksolution}
+\begin{booknote}
+此分布为威布尔分布，是考虑元件损耗的寿命分布；若$m=1$，则成为指数分布，是理想元件（无损耗）的寿命分布．
+\end{booknote}
+\end{bookexample}

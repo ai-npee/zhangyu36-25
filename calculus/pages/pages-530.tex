@@ -1,0 +1,55 @@
+% Printed 530 / physical 547. Ends 18.42, completes oriented line integration, begins section two.
+所以 $a=1$。
+\end{bookexample}
+\begin{booktext}
+\bookcircled{2}\bookprinciple{换路径再计算。}（若 $\operatorname{rot}\symbfit{F}=0$（无旋场），可换路径。）
+
+设 $\symbfit{F}=P\symbfit{i}+Q\symbfit{j}+R\symbfit{k}$，其中 $P,Q,R$ 具有一阶连续偏导数。
+若 $\operatorname{rot}\symbfit{F}=0$，则可换路径积分。
+\end{booktext}
+\begin{booknote}
+“一、2.（3）的\bookcircled{2}、\bookcircled{3}”与“一、2.（5）的\bookcircled{2}”为什么可以换路径？
+平面上的 $\dfrac{\partial Q}{\partial x}=\dfrac{\partial P}{\partial y}$
+与空间上的 $\operatorname{rot}\symbfit{F}=0$，均是指所给场无旋，无旋场中积分与路径无关，于是可“换路径”。
+为什么无旋场积分与路径无关呢？可以这样理解并记忆：在重力场中，你手上拿着一个风车，
+若只有重力作用，风车是不会旋转的，这就是“无旋”，重力场是无旋场，重力场中做功与路径无关，
+这样通俗理解就容易记住了。
+\end{booknote}
+\begin{bookexample}[example-18-43]
+设 $\Gamma$ 是圆柱螺线 $x=\cos\theta$，$y=\sin\theta$，$z=\theta$，
+从点 $A(1,0,0)$ 到点 $B(1,0,2\pi)$，则
+\[
+ I=\int_\Gamma(x^2-yz)\,\mathrm dx+(y^2-zx)\,\mathrm dy+(z^2-xy)\,\mathrm dz=\bookblank[4.5em].
+\]
+\bookrole{解}应填 $\dfrac83\pi^3$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于
+\[
+ \begin{vmatrix}
+  \symbfit{i}&\symbfit{j}&\symbfit{k}\\[.36em]
+  \dfrac\partial{\partial x}&\dfrac\partial{\partial y}&\dfrac\partial{\partial z}\\[.36em]
+  x^2-yz&y^2-zx&z^2-xy
+ \end{vmatrix}=0,
+\]
+因此全空间内曲线积分与路径无关，将 $\Gamma$ 换为直线段 $\overline{AB}:x=1,\ y=0,\ z$ 从0到 $2\pi$，则
+\[
+ I=\int_{\overline{AB}}z^2\,\mathrm dz=\int_0^{2\pi}z^2\,\mathrm dz=\frac83\pi^3.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+\TripleEighteenSection{second-surface}{第二型曲面积分}
+\TripleEighteenSubsection{second-surface-flux}{概念——通量}
+\begin{booktext}
+第二型曲面积分的被积函数
+$\symbfit{F}(x,y,z)=P(x,y,z)\symbfit{i}+Q(x,y,z)\symbfit{j}+R(x,y,z)\symbfit{k}$
+定义在光滑的空间有向曲面 $\Sigma$ 上，其物理背景是向量函数 $\symbfit{F}(x,y,z)$ 通过曲面 $\Sigma$ 的通量：
+\[
+ \iint_\Sigma P(x,y,z)\,\mathrm dy\,\mathrm dz+Q(x,y,z)\,\mathrm dz\,\mathrm dx+R(x,y,z)\,\mathrm dx\,\mathrm dy.
+\]
+由此可以看出，第二型曲面积分是一个向量函数通过某有向曲面的通量（无几何量可言）。
+要加强和前面所学积分的横向对比，理解它们的区别和联系，不要用错或者用混了。
+\[
+ \iint_\Sigma(P,Q,R)\cdot(\mathrm dy\,\mathrm dz,\mathrm dz\,\mathrm dx,\mathrm dx\,\mathrm dy)
+ =\iint_\Sigma P\,\mathrm dy\,\mathrm dz+Q\,\mathrm dz\,\mathrm dx+R\,\mathrm dx\,\mathrm dy.
+\]
+\end{booktext}

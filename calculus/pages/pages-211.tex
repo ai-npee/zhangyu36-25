@@ -1,0 +1,44 @@
+% Source page: pages-211 (printed); Lecture 9 mind map, methods 9–11.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{210}
+  \tikzset{intpanel/.style={guidepanel,font=\zhangyuSong\fontsize{9.15bp}{13.2bp}\selectfont,inner sep=1.35mm}}
+  \node[guideprimary,text width=56mm] (h9) at (87,0) {\IntCalcToBody{9}{9.变限积分函数的求导}};
+  \bookmapdetailprompt{h9}
+  \node[guideleaf,text width=24mm] (a9) at (36,20) {直接求导型};
+  \node[guideleaf,text width=24mm] (b9) at (72,20) {换元求导型};
+  \node[guideleaf,text width=24mm] (c9) at (108,20) {拆分求导型};
+  \node[guideleaf,text width=17mm] (d9) at (146,20) {换序型};
+  \draw[guideedge] (h9.south)--(87,15) (36,15)--(146,15)
+    (a9.north)--(36,15) (b9.north)--(72,15) (c9.north)--(108,15) (d9.north)--(146,15);
+  \node[intpanel,text width=97mm] (ta9) at (59,55) {%
+    可直接用求导公式\bookmapcircled{1}，\bookmapcircled{2}求导的积分称为直接求导型积分。\\
+    \bookmapcircled{1}$\displaystyle\left[\int_a^{\varphi(x)} f(t)\,\mathrm dt\right]'_x=f[\varphi(x)]\cdot\varphi'(x).$\\[1.2mm]
+    \bookmapcircled{2}$\displaystyle\left[\int_{\varphi_1(x)}^{\varphi_2(x)} f(t)\,\mathrm dt\right]'_x=f[\varphi_2(x)]\cdot\varphi'_2(x)-f[\varphi_1(x)]\varphi'_1(x)$};
+  \node[intpanel,text width=28mm] (tb9) at (72,34) {先用换元法处理，再用求导公式求导};
+  \node[intpanel,text width=32mm] (tc9) at (108,34) {需先拆分区间化成若干个积分，再用求导公式};
+  \node[intpanel,text width=34mm] (td9) at (146,34) {若积分是一种累次积分，化为二重积分再交换积分次序};
+  \foreach \k in {b,c,d}{\draw[guideedge] (\k9.south)--(t\k9.north);}
+  \draw[guideedge] (a9.south)--(a9.south |- ta9.north);
+
+  \node[guideprimary,text width=49mm] (h10) at (86,95) {\IntCalcToBody{10}{10.分段函数的积分}};
+  \bookmapdetailprompt{h10}
+  \node[guideleaf,text width=24mm] (a10) at (40,115) {不定积分型};
+  \node[guideleaf,text width=24mm] (b10) at (74,115) {定积分型};
+  \node[guideleaf,text width=24mm] (c10) at (126,115) {变限积分型};
+  \draw[guideedge] (h10.south)--(86,110) (40,110)--(126,110)
+    (a10.north)--(40,110) (b10.north)--(74,110) (c10.north)--(126,110);
+  \node[intpanel,text width=29mm] (ta10) at (40,129) {分段求原函数，并注意分段点的连续性};
+  \node[intpanel,text width=19mm] (tb10) at (74,129) {分段积分再相加};
+  \node[intpanel,text width=67mm] (tc10) at (126,129) {按变量 $x$ 的不同取值分情况讨论，注意 $F(x)=\displaystyle\int_a^x f(t)\,\mathrm dt$ 为累加函数};
+  \foreach \k in {a,b,c}{\draw[guideedge] (\k10.south)--(t\k10.north);}
+
+  \node[guideprimary,text width=29mm] (h11) at (88,156) {\IntCalcToBody{11}{11.几何法}};
+  \bookmapdetailprompt{h11}
+  \node[intpanel,text width=87mm] (t11) at (86,172) {%
+    由定积分的几何背景，可得如下两个式子：\\
+    （1）$\displaystyle\int_{-a}^a\sqrt{a^2-x^2}\,\mathrm dx=\frac{\pi a^2}2$。\\[1mm]
+    （2）$\displaystyle\int_0^a\sqrt{x(2a-x)}\,\mathrm dx=\int_0^a\sqrt{a^2-(x-a)^2}\,\mathrm dx=\frac{\pi a^2}4$（同理有\\[1mm]
+    $\displaystyle\int_0^{2a}\sqrt{x(2a-x)}\,\mathrm dx=\frac{\pi a^2}2,\ \int_a^{2a}\sqrt{x(2a-x)}\,\mathrm dx=\frac{\pi a^2}4$）};
+  \draw[guideedge] (h11.south)--(h11.south |- t11.north);
+\end{bookguidedmap}
+\end{booktext}

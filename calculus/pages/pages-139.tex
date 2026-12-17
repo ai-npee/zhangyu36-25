@@ -1,0 +1,62 @@
+% Source page: pages-139 (printed)
+以存在 $\xi\in(a,b)$，使得 $F'(\xi)=0$，即
+\[
+[g(b)-g(\xi)]f'(\xi)-[f(\xi)-f(a)]g'(\xi)=0.
+\]
+故
+\[
+\frac{f(\xi)-f(a)}{g(b)-g(\xi)}=\frac{f'(\xi)}{g'(\xi)}.
+\]
+\end{bookexample}
+\item\label{mvt-trick-integral-body} \booknavigationlink{mvt-trick-integral-map}{\textbf{题设或结论中出现 $\displaystyle\int_a^b f(x)\,\mathrm dx=c$，$\displaystyle\int_a^\xi f(x)\,\mathrm dx$，$\displaystyle\int_\xi^b f(x)\,\mathrm dx$。}}
+\begin{bookcircleditems}
+\item \textbf{最简单且实用的是直接令被积函数为辅助函数。}
+
+\begin{bookexample}[example-6-3]设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且满足
+$f(1)=k\displaystyle\int_0^{\frac1k}xe^{1-x}f(x)\,\mathrm dx\ (k>1)$，证明至少存在一点 $\xi\in(0,1)$，使得 $f'(\xi)=(1-\xi^{-1})f(\xi)$。
+
+\bookrole{证}由 $f(1)=k\displaystyle\int_0^{\frac1k}xe^{1-x}f(x)\,\mathrm dx$ 及积分中值定理，知至少存在一点 $\xi_1\in\left[0,\dfrac1k\right]\subset[0,1)$，使得
+\[
+f(1)=k\int_0^{\frac1k}xe^{1-x}f(x)\,\mathrm dx
+=\xi_1e^{1-\xi_1}f(\xi_1).
+\]
+在 $[\xi_1,1]$ 上，令 $F(x)=xe^{1-x}f(x)$。由题易得 $F(x)$ 在 $[\xi_1,1]$ 上连续，在 $(\xi_1,1)$ 内可导，且
+\[
+F(\xi_1)=f(1)=F(1),
+\]
+由罗尔定理知，至少存在一点 $\xi\in(\xi_1,1)\subset(0,1)$，使得 $F'(\xi)=e^{1-\xi}[f(\xi)-\xi f(\xi)+\xi f'(\xi)]=0$，即
+\[
+f'(\xi)=(1-\xi^{-1})f(\xi).
+\]
+\end{bookexample}
+\item \textbf{通过寻找原函数或解一阶齐次线性微分方程，写出 $F(x)=C$，令辅助函数为 $F(x)$。}
+
+如
+\[
+\begin{aligned}
+ f'(x)&=\left(1-\frac1x\right)f(x)\Rightarrow f'(x)+\left(\frac1x-1\right)f(x)=0\\
+ &\Rightarrow f(x)=Ce^{\int(1-\frac1x)\,\mathrm dx}
+ =C\cdot e^{x-\ln x}=C\cdot e^x\cdot\frac1x,
+\end{aligned}
+\]
+也即 $f(x)\cdot e^{-x}\cdot x=C$，令 $F(x)=xe^{-x}f(x)$。
+
+\begin{booknote}
+请考生再思考一下 $(uv)'=u'v+uv'$ 的逆用法：
+\[
+\begin{aligned}
+&\text{\SixInverseProductPreview}\\
+&\Rightarrow v=e^{\int(\frac1x-1)\,\mathrm dx},\qquad
+v'=e^{\int(\frac1x-1)\,\mathrm dx}\cdot\left(\frac1x-1\right),
+\end{aligned}
+\]
+故
+\[
+F=uv=f(x)e^{\int(\frac1x-1)\,\mathrm dx}=f(x)\cdot x\cdot e^{-x}.
+\]
+\end{booknote}
+
+\begin{bookexample}[example-6-4]设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(1)=0$，证明存在 $\xi\in(0,1)$，使得
+\[
+(\xi+1)f(\xi)+\xi f'(\xi)=0.
+\]

@@ -1,0 +1,50 @@
+% Original printed 486 / physical 503. Continues Example 18.2, then Sections IV/V.
+\bookrole{解} 将累次积分 \(\displaystyle\int_0^u\mathrm dz\iint_D
+ \TripleEighteenChangeIntegrand\,\mathrm dx\mathrm dy\) 交换积分次序，得
+\[
+\begin{aligned}
+ \int_0^u\mathrm dz\iint_D\TripleEighteenChangeIntegrand\,\mathrm dx\mathrm dy
+ &=\iint_D\mathrm dx\mathrm dy\int_0^u\TripleEighteenChangeIntegrand\,\mathrm dz\\
+ &=\int_0^{2\pi}\mathrm d\theta\int_1^2\mathrm dr\int_0^u
+   \frac{\sin(zr)}r\cdot r\,\mathrm dz\\
+ &=2\pi\left[\ln 2-\int_1^2\frac{\cos(ur)}r\,\mathrm dr\right].
+\end{aligned}
+\]
+令 $ur=t$，得
+\[
+ \int_1^2\frac{\cos(ur)}r\,\mathrm dr=\int_u^{2u}\frac{\cos t}{t}\,\mathrm dt.
+\]
+因为 \(\displaystyle\lim_{u\to+\infty}\int_u^{2u}\frac{\cos t}{t}\,\mathrm dt=0\)，
+所以
+\[
+ I=\lim_{u\to+\infty}\frac1{2\pi}\cdot 2\pi
+   \left[\ln2-\int_1^2\frac{\cos(ur)}r\,\mathrm dr\right]=\ln2.
+\]
+\end{bookexample}
+
+\TripleEighteenSection{sign}{积分保号性的使用}
+\begin{bookcircleditems}
+\item 若连续函数 $f(x,y,z)\geq0$ 且不恒为零，则 \(\displaystyle\TripleEighteenF>0\)。
+\item 若连续函数 $f(x,y,z)$ 满足 \(\displaystyle\TripleEighteenF=0\)，
+ 且 $\Omega$ 是任意有界闭区域，则 $f(x,y,z)=0,\ (x,y,z)\in\Omega$。
+\end{bookcircleditems}
+
+\begin{bookexample}[example-18-3]
+确定 $\Omega$ 的形状，使得三重积分
+\(\displaystyle I=\iiint_\Omega(1-x^2-2y^2-3z^2)\,\mathrm dv\) 取得最大值。
+\bookrole{解} 根据重积分的性质，当
+\[
+ 1-x^2-2y^2-3z^2\ge0,\quad (x,y,z)\in\Omega
+\]
+和
+\[
+ 1-x^2-2y^2-3z^2<0,\quad(x,y,z)\notin\Omega,
+\]
+成立时，\(\displaystyle I=\iiint_\Omega(1-x^2-2y^2-3z^2)\,\mathrm dv\) 取得最大值。
+
+所以当 $\Omega=\{(x,y,z)\mid x^2+2y^2+3z^2\le1\}$ 时，
+\(\displaystyle I=\iiint_\Omega(1-x^2-2y^2-3z^2)\,\mathrm dv\) 取得最大值。
+\end{bookexample}
+
+\TripleEighteenSection{symmetry}{对称性的使用}
+分析方法与二重积分完全一样。

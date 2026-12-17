@@ -1,0 +1,67 @@
+% Per-volume vector slots only; shared typographic and question/answer implementations unchanged.
+\makeatletter
+\NewCommandCopy\LinearLegacyInk\LAink
+
+% A task card return is a separate zero-width link; it never nests around the map/title link.
+\newcommand\LinearRegisterTask[2]{\@namedef{LinearTaskLink@#1}{la_front_task_#2}}
+\newcommand\LinearTaskReturn[1]{%
+ \ifcsname LinearTaskLink@#1\endcsname
+   \leavevmode\llap{\raisebox{0bp}[0bp][0bp]{%
+    \bookcrossref{\csname LinearTaskLink@#1\endcsname}{\XeTeXLinkBox{%
+     \tikz[x=1bp,y=1bp,baseline=-1bp]{%
+      \path[use as bounding box] (0,-2) rectangle (14,8);%
+      \draw[bookblue,line width=.48bp,-{Stealth[length=2.4bp]}] (12,0)--(8,0)--(8,4)--(2,4);}}}}%
+    \kern4bp}%
+ \fi}
+
+\NewDocumentCommand\LinearTitleSlot{m m}{%
+ \XeTeXLinkBox{\BookInkSlot[#2]{linear-#1-title}{}}}
+\renewcommand\LAink[2]{%
+ \ifcsname LinearTitleID@#1\endcsname
+ \expandafter\LinearTitleSlot\expandafter{\csname LinearTitleID@#1\endcsname}{#2}%
+ \else\LinearLegacyInk{#1}{#2}\fi}
+\@namedef{LinearTitleID@dettitle}{01}
+\@namedef{LinearTitleID@matrixtitle}{03}
+\@namedef{LinearTitleID@ranktitle}{04}
+\@namedef{LinearTitleID@systemtitle}{05}
+\@namedef{LinearTitleID@vectitle}{06}
+\newcommand\LinearTinyMathNode[2]{\tikz[remember picture,baseline=(#1.base),inner sep=0pt,outer sep=0pt]{\node(#1){$\textstyle#2$};}}
+\newcommand\LinearRightInkWidth{\ifcase\value{booklecture}24\or24\or48\or30.4\or28.5\or32.7\or24.4\or44\or25\or22\else22\fi mm}
+\newif\ifLinearInAppendix
+\newcommand\LinearAppendixStyle{\clearpage\global\LinearInAppendixtrue\pagestyle{ladeterminants}}
+\renewcommand\ps@ladeterminants{%
+ \def\@oddhead{\hfill\ifLinearInAppendix
+  \raisebox{6bp}[13bp][0bp]{\BookInkSlot[8.4mm]{linear-app-right}{}}\else
+  \bookcrossref{\LinearCurrentChapterKey}{\XeTeXLinkBox{\raisebox{6bp}[13bp][0bp]{%
+   \BookInkSlot[\LinearRightInkWidth]{\BookInkForChapter{linear}{\value{booklecture}}-right}{}}}}%
+  \fi\hspace{9mm}}%
+ \def\@evenhead{\hspace{10mm}\raisebox{6bp}[16bp][0bp]{\BookInkSlot[31.7mm]{linear-left}{}}\hfill}%
+ \let\@oddfoot\LAfootodd\let\@evenfoot\LAfooteven}
+
+% User's uniform series profile: use actual gaoshu paper, body sizing,
+% same header ribbon and the same opaque vector folio cloud.
+\ifLinearSharedBookStyle
+ \SeriesPrintGeometry
+ \colorlet{LAcyan}{bookblue}
+ \renewcommand\qianghuaEvenTitle{\BookInkSlot{linear-left}{线性代数9讲}}
+ \renewcommand\qianghua@oddtitle{%
+  \ifLinearInAppendix\BookInkSlot[8.4mm]{linear-app-right}{附录}\else
+    \bookcrossref{\LinearCurrentChapterKey}{\XeTeXLinkBox{%
+     \BookInkSlot[\LinearRightInkWidth]{\BookInkForChapter{linear}{\value{booklecture}}-right}{}}}%
+  \fi}
+ \def\ps@ladeterminants{\csname ps@qianghua36\endcsname}
+ \def\ps@laopener{\csname ps@qianghua36-opening\endcsname}
+ \NewCommandCopy\LinearOriginalBeginLecture\LAbeginlecture
+ \renewcommand\LAbeginlecture{%
+  \LinearOriginalBeginLecture
+  \fontsize{\BookBodyFontSize}{\BookBodyBaselineSkip}\selectfont
+  \setlength{\parindent}{\BookParagraphIndent}}
+ \NewCommandCopy\LinearOriginalSize\LAsize
+ \renewcommand\LAsize[2]{%
+  \ifstrequal{#1}{14.2}{\mdseries\BookSectionHeadingFont\LinearOriginalSize{15.5}{22}}{%
+   \ifstrequal{#1}{10.4}{\mdseries\zhangyuHei\LinearOriginalSize{11.2}{17}}{%
+    \LinearOriginalSize{#1}{#2}}}}
+ \BeforeBeginEnvironment{lamap}{\begingroup\centering}
+ \AfterEndEnvironment{lamap}{\par\endgroup}
+\fi
+\makeatother

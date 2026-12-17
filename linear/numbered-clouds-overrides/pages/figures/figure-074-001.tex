@@ -1,0 +1,50 @@
+\begin{lamap}{190}{1855}{636}
+\node  (SeriesChapterBrush) at(704,323){\bookcrossref{toc}{\LAink{systemtitle}{60.4mm}}};
+\SeriesNumberedChapterCloudsBehind{linear}{\value{booklecture}}{SeriesChapterBrush}
+\node[font=\bfseries\LAsize{15.8}{18},text=LAcyan]at(675,550){\phantomsection\label{sys_map}\LAmark{1}{三向解题法}三向解题法};
+\node[laroot,minimum height=7.2mm](title)at(712,621){\bookcrossref{overview}{线性方程组}};
+\begin{scope}[every node/.append style={font=\bfseries\LAsize{10.3}{13.8}}]
+\node[laroot,anchor=north](theo)at(321,687){\LSmain{theory}{线性方\\程组理论}};
+\node[laroot,anchor=north](solve)at(595,687){\LSmain{solve}{解线性\\方程组}};
+\node[laroot,anchor=north](com)at(860,687){\LSmain{common}{公共\\解与同\\解问题}};
+\node[laroot,anchor=north](geo)at(1136,687){\LSmain{geometry}{线性方程\\组的几何意\\义（仅数学\\一）}};
+\end{scope}
+\LSfan{title}{669}{theo,solve,com,geo}
+\LSgoal{solve}\LSgoal{com}\LSgoal{geo}
+\setcounter{laMapMain}{1}
+\node[laroot](main)at(768,875){\LShead{theory}{线性方程组理论}};
+\node[laleaf](zero)at(564,958){\LSidx{hom}{齐次线性方程组$\LSzero$}};
+\node[laleaf](inhom)at(933,958){\LSidx{inhom}{非齐次线性方程组$\LSfull$}};
+\LSfan{main}{920}{zero,inhom}
+\setcounter{laMapSub}{1}
+\node[laleaf](h)at(633,1041){\LSdesc{hom}{齐次线性方程组 Ax = 0}{齐次线性方程组$\LSzero$}};
+\node[laleaf,anchor=north](prop)at(296,1101){\LSpoint{hom_prop}{解的性质}{解\\的性质}};
+\node[laleaf,anchor=north](basis)at(518,1101){\LSpoint{hom_basis}{基础解系}{基\\础解系}};
+\node[laleaf,anchor=north](row)at(777,1101){\LSpoint{hom_row}{解与系数的关系}{解与系\\数的关系}};
+\node[laleaf,anchor=north](gen)at(1044,1101){\LSpoint{hom_gen}{齐次线性方程组有非零解的充要条件及其通解}{齐次\\线性方程\\组有非零\\解的充要\\条件及其\\通解}};
+\LSfan{h}{1082}{prop,basis,row,gen}
+\LSdetail{prop}\LSdetail{basis}\LSdetail{row}\LSdetail{gen}
+\begin{scope}[font=\LAsize{8.1}{11.1}]
+\node[laleaf,anchor=north,font=\LAsize{6.95}{11.1}](propb)at(296,1212){$\LSxi_1$，$\LSxi_2$是$\LSzero$\\的解，则$k_1\LSxi_1+k_2\LSxi_2$\\也是它的解（$k_1$，\\$k_2\in\symbf R$）};
+\draw[laedge](prop.south)--(propb.north);
+\LAcycle
+\node[laleaf,anchor=north](ba)at(440,1233){\LSpairmark{basis_sol}{是解}};
+\node[laleaf,anchor=north](bb)at(535,1233){\LSpairmark{basis_ind}{线性}\\\bookcrossref{sys_basis_ind}{无关}};
+\node[laleaf,anchor=north](bc)at(671,1233){\LSpairmark{basis_dim}{$s=n-\LSra$}};
+\LSfan{basis}{1210}{ba,bb,bc}
+\LSbox{row}{219}{1360}{974}{1699}
+\LSrow{230}{1380}{若齐次线性方程组}
+\node at(602,1455){$\LSzs$};
+\LSrow{230}{1546}{有解$\LSbeta$，即}
+\node at(600,1579){$\LSdot$．};
+\LSfit{230}{1613}{732}{记系数矩阵$\LAA$的行向量为$\LSalpha$ $\LSim$，则}
+\node at(600,1645){$\LAal_i\LAbe=0\ \LSim$，};
+\LSrow{230}{1678}{故系数矩阵$\LAA$的行向量与$\LSzero$的解向量正交}
+\node[laleaf](cond)at(690,1759){充要条件};
+\node[laleaf](all)at(1098,1759){通解};
+\LSfan{gen}{1723}{cond,all}
+\node[laleaf](cb)at(690,1815){$\LSra<n$};
+\node[laleaf](ab)at(1022,1815){$\LSx=\LSspan{n-r}$，其中$r=\LSra$};
+\draw[laedge](cond.south)--(cb.north) (all.south)--(all.south |- ab.north);
+\end{scope}
+\end{lamap}

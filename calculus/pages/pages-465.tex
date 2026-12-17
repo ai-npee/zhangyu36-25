@@ -1,0 +1,29 @@
+% 原印465（供源物理482），图5及方向导数正文起始。
+\MultiPrepSurfaceMap
+
+\MultiPrepSection{dir}{\MultiPrepDirTitle}
+\MultiPrepSubsection{dir-def}{概念}
+设函数 $f(x,y)$ 在点 $(a,b)$ 及其附近有定义，$\MultiPrepV l=(\cos\alpha,\cos\beta)$ 是一单位向量，若极限
+\[
+\MultiPrepDirLimit
+\]
+存在，则称其值为 $f(x,y)$ 在点 $(a,b)$ 沿方向 $\MultiPrepV l=(\cos\alpha,\cos\beta)$ 的方向导数，记作 $\dfrac{\partial f(a,b)}{\partial l}$。
+
+\begin{bookexample}[example-17-1]
+设函数 $f(x,y)=\begin{cases}
+ \dfrac{xy}{(x^2+y^2)^2},&(x,y)\ne(0,0),\\[.15em]
+ 0,&(x,y)=(0,0)
+ \end{cases}$，取 $\MultiPrepV l=\left(\dfrac1{\sqrt2},\dfrac1{\sqrt2}\right)$，则\bookchoiceblank。
+\MultiPrepChoices
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 存在，$\dfrac{\partial f(0,0)}{\partial x}$ 存在}
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 存在，$\dfrac{\partial f(0,0)}{\partial x}$ 不存在}
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 不存在，$\dfrac{\partial f(0,0)}{\partial x}$ 存在}
+ {$\dfrac{\partial f(0,0)}{\partial l}$ 不存在，$\dfrac{\partial f(0,0)}{\partial x}$ 不存在}
+\bookrole{解}应选（C）。
+\[
+\lim_{t\to0^+}\frac{f\left(\dfrac t{\sqrt2},\dfrac t{\sqrt2}\right)-f(0,0)}t
+=\lim_{t\to0^+}\frac1{2t^3}=+\infty,
+\]
+不存在。但 $\dfrac{\partial f(0,0)}{\partial x}=0$，选（C）。
+\end{bookexample}
+

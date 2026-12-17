@@ -1,0 +1,41 @@
+% source-page: pages-115
+\pbturn
+\pbeq{\pbLateISig{\displaystyle\pbGsum(X_i-\mu)^2}{n}\ .\pbLateICue{3}{\sigma^2}{\pbGCue{12,-2.6}{此种情况一般不出现}}}
+\pbgap{3}
+\pbLateIRule{pbICId}{未知均值估计方差}$\mu$未知，$\sigma^2$的置信水平是$1-\alpha$的置信区间为
+\pbeq{\pbLateISig{(n-1)S^2}{n-1}\ .\pbLateICue{4}{\sigma^2}{}}
+\end{booktext}
+\pbEThick
+\begin{bookexample}[probexIAI]
+\pbECompact
+已知某机器生产出的零件长度$X$（单位：$\mathrm{cm}$）服从正态分布$N(\mu,\sigma^2)$，现从中随意抽取容量为$16$的一个样本，测得样本均值$\pbLateIx=10$，样本方差$s^2=0.16$，则总体均值$\mu$置信水平为$0.95$的置信区间为\bookblank[4em]．$(t_{0.025}(15)=2.132)$
+\begin{booksolution}
+\pbESol{probexIAI}应填$(9.786\,8,10.213\,2)$．
+
+在总体方差$\sigma^2$未知条件下，求均值$\mu$的\pbLateIRef{pbICIb}{置信区间}，即求置信水平为$1-\alpha$的置信区间为
+\pbeq{\pbLateICl{\pbLateIT}\ .}
+由$\pbLateIx=10$，$s^2=0.16=0.4^2$，得
+\pbeq{\left(10-\frac{2.132\times0.4}4,10+\frac{2.132\times0.4}4\right)=(9.786\,8,10.213\,2)\ .}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexIAJ]
+\pbEDeriv
+设总体$X$服从正态分布$N(\mu,\sigma^2)$，其中$\sigma^2$已知，$n$是给定的样本容量，$\mu$为未知参数，则$\mu$的等尾双侧置信区间长度$L$与置信度$1-\alpha$的关系是\bookchoiceblank[2em]．
+\pbSide{-60}{figure-115-001}
+\bookchoices[mode=vertical,label=cnparen]{当$1-\alpha$减小时，$L$变小}{当$1-\alpha$减小时，$L$增大}{当$1-\alpha$减小时，$L$不变}{当$1-\alpha$减小时，$L$增减不定}
+\begin{booksolution}
+\pbESol{probexIAJ}应选（A）．
+
+由均值$\mu$的\pbLateIRef{pbICIa}{等尾双侧置信区间}$\pbLateICl{\pbLateIZ}$来确定正确选项．事实上，此时置信区间长度$L=\dfrac{2\sigma}{\sqrt n}z_{\pbLateIA}$，当$1-\alpha$减小时，$\alpha$增大，$z_{\pbLateIA}$减小，故$L$变小，所以选择（A）．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexIAK]
+\pbECompact
+设总体$X$服从正态分布$N(\mu,\sigma^2)$，其中$\mu$和$\sigma^2$均为未知参数．从总体$X$中抽取容量为$10$的样本，样本值如下：
+\pbeq{86.0,\ 85.5,\ 85.4,\ 85.5,\ 85.6,\ 85.9,\ 85.7,\ 85.8,\ 85.7,\ 85.9,}
+\noindent 则标准差$\sigma$的置信水平为$0.98$的置信区间是\bookblank[4em]．（$\chi^2_{0.01}(9)=21.67$，$\chi^2_{0.01}(10)=23.21$，$\chi^2_{0.99}(9)=2.09$，$\chi^2_{0.99}(10)=2.56$）
+\begin{booksolution}
+\pbESol{probexIAK}应填$(0.129,0.415)$．
+
+由已知数据算得$s^2=0.04$．由于$n=10$，$\alpha=1-0.98=0.02$，得
+\pbeq{\pbLateIX{n-1}=\chi^2_{0.01}(10-1)=21.67,\quad\pbLateIY{n-1}=\chi^2_{0.99}(10-1)=2.09,}

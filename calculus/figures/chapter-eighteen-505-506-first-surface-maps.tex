@@ -1,0 +1,99 @@
+% Figure family 505–506: actual first-type surface integral map and endpoint cards.
+\newcommand{\SurfaceEighteenMapStyles}{\tikzset{
+ s18primary/.style={guideprimary,inner xsep=1.1mm,inner ysep=1.05mm,minimum height=9mm,
+    font=\BookSectionHeadingFont\fontsize{11.1bp}{15bp}\selectfont},
+ s18leaf/.style={guidedetail,fill=bookmapfill!14!white,inner sep=1.1mm},
+ s18panel/.style={guidedetail,align=left,inner sep=1.5mm,
+    font=\zhangyuSong\fontsize{9.2bp}{13bp}\selectfont},
+ s18record/.style={s18panel,font=\zhangyuSong\fontsize{8.65bp}{12bp}\selectfont}}}
+\newcommand{\SurfaceEighteenMapCard}[2]{\TripleEighteenMapMark{#1}\TripleEighteenGoBody{#1}{#2}}
+\newcommand{\SurfaceEighteenTree}[5]{%
+ \draw[guideedge] (#1.south)--(#1.south |- 0,#4) (#2,#4)--(#3,#4);
+ \foreach \surfacechild in {#5}{\draw[guideedge] (\surfacechild.north)--(\surfacechild.north |- 0,#4);}}
+\newcommand{\SurfaceEighteenTinyPrompt}[1]{%
+ \draw[guideink,line width=.52bp,-{Stealth[length=2.4mm,width=1.55mm]}]
+ ([xshift=10.4mm]#1.east)--(#1.east)
+ node[guidehint,anchor=south west,align=center,font=\zhangyuHand\fontsize{8bp}{9bp}\selectfont]
+ at ([xshift=1mm,yshift=.42mm]#1.east){细节\\处理};}
+\newcommand{\SurfaceEighteenOverviewOne}{%
+\begin{bookguidedmap}[bookblue!82!blue]{133}
+ \SurfaceEighteenMapStyles
+ \node[guidehead,minimum width=57mm] (sgoal) at (82,0) {\SurfaceEighteenFirstTitle};
+ \bookmapgoalprompt{sgoal}
+ \node[s18primary] (sdef) at (17,22)
+   {\TripleEighteenGoBody{first-surface-definition}{1.\SurfaceEighteenDefinitionTitle}};
+ \node[s18primary] (ssub) at (35,34)
+   {\TripleEighteenGoBody{first-surface-substitute}{\shortstack{2.代入曲\\面方程}}};
+ \node[s18primary] (sgeom) at (62,22)
+   {\TripleEighteenGoBody{first-surface-geometry}{\shortstack{3.使用几何\\意义}}};
+ \node[s18primary] (scent) at (89,41)
+   {\TripleEighteenGoBody{first-surface-centroid}{\shortstack{4.使用形心\\公式}}};
+ \node[s18primary] (ssym) at (114,22)
+   {\TripleEighteenGoBody{first-surface-symmetry}{\shortstack{5.使用对称\\性质}}};
+ \node[s18primary] (sphys) at (143,41)
+   {\TripleEighteenGoBody{first-surface-physics}{6.\SurfaceEighteenPhysicsTitle}};
+ \SurfaceEighteenTree{sgoal}{17}{143}{17}{sdef,ssub,sgeom,scent,ssym,sphys}
+ \node[s18primary] (ddef) at (20,79) {\SurfaceEighteenMapCard{first-surface-definition}{1.\SurfaceEighteenDefinitionTitle}};
+ \node[s18primary] (dsub) at (55,79)
+   {\SurfaceEighteenMapCard{first-surface-substitute}{\shortstack{2.代入曲\\面方程}}};
+ \node[s18primary] (dgeom) at (94,79)
+   {\SurfaceEighteenMapCard{first-surface-geometry}{\shortstack{3.使用几何\\意义}}};
+ \node[s18primary] (dcent) at (135,79)
+   {\SurfaceEighteenMapCard{first-surface-centroid}{\shortstack{4.使用形心\\公式}}};
+ \foreach \a in {dsub,dgeom,dcent}{\SurfaceEighteenTinyPrompt{\a}}
+ \node[s18leaf,minimum width=26mm] (formula) at (20,94) {$\displaystyle\SurfaceEighteenFirstForm$};
+ \node[s18panel,text width=36mm] (deriv) at (55,101)
+ {由于 $f(x,y,z)$ 定义在曲面 $\Sigma:z=z(x,y)$ 上，故一定要将 $z=z(x,y)$
+ 的表达式代入 $f(x,y,z)$ 中，以化简运算};
+ \node[s18panel,text width=28mm] (area) at (94,101)
+ {对数字1在某曲面上的第一型曲面积分就是该曲面的面积};
+ \node[s18leaf,minimum width=29mm] (cent) at (135,101)
+ {$\displaystyle\SurfaceEighteenI{\Sigma}x\SurfaceEighteenDS
+ =\bar x\SurfaceEighteenI{\Sigma}\SurfaceEighteenDS$};
+ \draw[guideedge] (ddef.south)--(formula.north) (dsub.south)--(deriv.north)
+  (dgeom.south)--(area.north) (dcent.south)--(cent.north);
+\end{bookguidedmap}}
+\newcommand{\SurfaceEighteenFirstDetailTwo}{%
+\begin{bookguidedmap}[bookblue!82!blue]{198}
+ \SurfaceEighteenMapStyles
+ \node[s18primary] (sm) at (89,0) {\SurfaceEighteenMapCard{first-surface-symmetry}{5.\SurfaceEighteenSymmetryTitle}};
+ \bookmapdetailprompt{sm}
+ \node[s18leaf] (ord) at (48,19) {\SurfaceEighteenMapCard{first-surface-plane}{\SurfaceEighteenPlaneTitle}};
+ \node[s18leaf] (swap) at (129,19) {\SurfaceEighteenMapCard{first-surface-swap}{\SurfaceEighteenSwapTitle}};
+ \SurfaceEighteenTree{sm}{48}{129}{14}{ord,swap}
+ \node[s18record,text width=73mm] (odd) at (49,32) {%
+  设 $\Sigma$ 关于 $xOz$ 面对称，则\\[.6em]
+  $\displaystyle\SurfaceEighteenFirstForm$\\[.35em]
+  $\displaystyle=\begin{cases}
+  2\SurfaceEighteenI{\Sigma_1}f(x,y,z)\SurfaceEighteenDS,&f(x,y,z)=f(x,-y,z),\\
+  0,&f(x,y,z)=-f(x,-y,z),
+  \end{cases}$\\[.4em]
+  其中 $\Sigma_1$ 是 $\Sigma$ 在 $xOz$ 面右边的部分};
+ \node[s18panel,text width=31mm] (flip) at (108,38) {若把 $x$ 与 $y$ 对调后，$\Sigma$ 不变，则\\[.6em]
+  $\displaystyle\SurfaceEighteenFirstForm={}$\\[.65em]
+  $\displaystyle\SurfaceEighteenI{\Sigma}f(y,x,z)\SurfaceEighteenDS$};
+ \node[s18panel,text width=31mm] (rot) at (144,38) {设曲面 $\Sigma$ 关于 $x,y,z$ 完全对称，则\\[.6em]
+  $\displaystyle\SurfaceEighteenFirstForm$\\[.65em]
+  $\displaystyle=\SurfaceEighteenI{\Sigma}f(z,x,y)\SurfaceEighteenDS$\\[.65em]
+  $\displaystyle=\SurfaceEighteenI{\Sigma}f(y,z,x)\SurfaceEighteenDS$};
+ \draw[guideedge] (ord.south)--(ord.south |- odd.north);
+ \SurfaceEighteenTree{swap}{108}{144}{33}{flip,rot}
+ \node[s18primary] (phys) at (84,99) {\SurfaceEighteenMapCard{first-surface-physics}{6.\SurfaceEighteenPhysicsTitle}};
+ \bookmapdetailprompt{phys}
+ \node[s18leaf] (cm) at (59,121) {\SurfaceEighteenMapCard{first-surface-density}{\SurfaceEighteenDensityTitle}};
+ \node[s18leaf] (in) at (113,121) {\SurfaceEighteenMapCard{first-surface-inertia}{\SurfaceEighteenMomentTitle}};
+ \SurfaceEighteenTree{phys}{59}{113}{115}{cm,in}
+ \node[s18record] (cmv) at (59,136) {$\begin{aligned}
+  \SurfaceEighteenCenterFormula{x},\\[.7em]
+  \SurfaceEighteenCenterFormula{y},\\[.7em]
+  \SurfaceEighteenCenterFormula{z}
+ \end{aligned}$};
+ \node[s18record] (inv) at (113,136) {$\begin{aligned}
+  \SurfaceEighteenMoment{x}{y^2+z^2},\\[.55em]
+  \SurfaceEighteenMoment{y}{z^2+x^2},\\[.55em]
+  \SurfaceEighteenMoment{z}{x^2+y^2},\\[.55em]
+  \SurfaceEighteenMoment{O}{x^2+y^2+z^2}
+ \end{aligned}$};
+ \draw[guideedge] (cm.south)--(cmv.north) (in.south)--(inv.north);
+\end{bookguidedmap}}
+

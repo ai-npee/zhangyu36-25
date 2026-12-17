@@ -1,0 +1,47 @@
+% source-page: pages-067
+\pbturn
+\pbBTopic{pbEDC}{\texorpdfstring{（离散型，连续型）$\to$连续型}{（离散型，连续型）→连续型}}
+\begin{booktext}
+\indent 设$X\sim p_i$，$Y\sim f_Y(y)$，$Z=g(X,Y)$（常考$X\pm Y$，$XY$等），则
+\setcounter{pbring}{0}
+\pbEp{pbEDCindependent}$\,X$，$Y$独立时，可用\bookcrossref{pbECDF}{分布函数法}及\bookcrossref{pbTotal}{全概率公式}求$F_Z(z)$．
+\pbEp{pbEDCjoint}$\,X$，$Y$不独立时，用\bookcrossref{pbECDF}{分布函数法}．
+\end{booktext}
+\pbEThin
+\begin{bookexample}[probexEAG]
+\pbECompact
+设随机变量$X_1$，$X_2$，$X_3$相互独立，其中$X_1$与$X_2$均服从\bookcrossref{pbBNormal}{标准正态分布}，$X_3$的概率分布为$P\{X_3=0\}=P\{X_3=1\}=\dfrac12$，$Y=X_3X_1+(1-X_3)X_2$．
+\setcounter{pbq}{0}
+\pbQuestion{pbEGqA}求二维随机变量$(X_1,Y)$的分布函数，结果用标准正态分布函数$\Phi(x)$表示；
+\pbQuestion{pbEGqB}证明随机变量$Y$服从标准正态分布．
+\pbEQRole{pbEGqA}{解}\pbESol{probexEAG}记$(X_1,Y)$的分布函数为$F(x,y)$，则对任意实数$x$和$y$，都有
+\par\indent $\displaystyle\begin{pbAligned}[t]
+ F(x,y)&=P\{X_1\leqslant x,Y\leqslant y\}\\[4bp]
+ &=P\{X_1\leqslant x,X_3X_1+(1-X_3)X_2\leqslant y\}\text{\pbEPlot{0}{0}{067-001}}\\[4bp]
+ &=P\{X_3=0\}P\{X_1\leqslant x,X_3X_1+(1-X_3)X_2\leqslant y\mid X_3=0\}+{}\\[3bp]
+ &\quad P\{X_3=1\}P\{X_1\leqslant x,X_3X_1+(1-X_3)X_2\leqslant y\mid X_3=1\}\\[4bp]
+ &=\frac12 P\{X_1\leqslant x,X_2\leqslant y\mid X_3=0\}+\frac12 P\{X_1\leqslant x,X_1\leqslant y\mid X_3=1\}\\[9bp]
+ &=\frac12 P\{X_1\pbEIndep\leqslant x,X_2\leqslant y\}+\frac12 P\{X_1\leqslant x,X_1\pbEIndep\leqslant y\}\\[5bp]
+ &=\frac12 P\{X_1\leqslant x,X_2\leqslant y\}+\frac12 P\{X_1\leqslant\min\{x,y\}\}\\[5bp]
+ &=\frac12\Phi(x)\Phi(y)+\frac12\Phi(\min\{x,y\})\ .
+\end{pbAligned}$\par
+\pbEQRole{pbEGqB}{证}由\pbQ{pbEGqA}知，$Y$的分布函数为
+\pbeq{\begin{pbAligned}
+ F_Y(y)&=\lim_{x\to+\infty}F(x,y)\\[4bp]
+ &=\lim_{x\to+\infty}\left[\frac12\Phi(x)\Phi(y)+\frac12\Phi(\min\{x,y\})\right]\\[4bp]
+ &=\frac12\Phi(y)+\frac12\Phi(y)=\Phi(y)\ ,
+\end{pbAligned}}
+\noindent 所以$Y$服从标准正态分布．
+\end{bookexample}
+\begin{bookexample}[probexEAH]
+\pbECompact
+设二维随机变量$(X,Y)$在区域$D=\{(x,y)\mid 0<x<1,x^2<y<\sqrt{x}\}$上服从均匀分布，令\\
+$U=\pbBCase{1,&X\leqslant Y,\\0,&X>Y.}$
+\setcounter{pbq}{0}
+\pbQuestion{pbEHqA}写出$(X,Y)$的概率密度；
+\pbQuestion{pbEHqB}问$U$与$X$是否相互独立？并说明理由；
+\pbQuestion{pbEHqC}求$Z=U+X$的分布函数$F_Z(z)$．
+\begin{booksolution}
+\pbESol{probexEAH}\pbQ{pbEHqA}$(X,Y)$的概率密度为$f(x,y)=\pbBCase{3,&(x,y)\in D,\\0,&\text{其他}.}$\pbEPlot{2}{4}{067-002}
+\pbgap{7}
+\pbAnswer{pbEHqB}对于$0<t<1$，$P\{U\leqslant0,X\leqslant t\}=P\{X>Y,X\leqslant t\}=\int_0^t\mathrm dx\int_{x^2}^x3\mathrm dy=\dfrac32t^2-t^3$，\pbEPlot{-17}{-8}{067-003}

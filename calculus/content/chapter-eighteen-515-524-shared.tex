@@ -1,0 +1,42 @@
+% Further Chapter 18 maps and source-local figure/math styling, printed 515--524.
+\makeatletter
+\newcommand{\TripleLineInline}[2]{%
+ \TripleEighteenBodyMark{#1}%
+ \@ifundefined{r@triple18-label-map-#1}{#2}{\booknavigationlink{triple18-map-#1}{#2}}}
+\makeatother
+\newcounter{TripleLineMethod}[subsection]
+\newcommand{\TripleLineType}[2]{%
+ \par\addvspace{.6em}\noindent\hspace*{\BookHeadingIndent}%
+ \stepcounter{TripleLineMethod}%
+ \BookDetailBookmark{c18-second-line-#1}{#2}%
+ {\zhangyuHei\TripleLineInline{second-line-#1}{（\arabic{TripleLineMethod}）#2}}\par\nobreak\smallskip}
+\newcommand{\TripleLineD}{\,\mathrm d}
+\newcommand{\TripleLinePD}{P\TripleLineD x+Q\TripleLineD y}
+\newcommand{\TripleLineGreen}{\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}}
+\newcommand{\TripleLineSymFrame}[1]{%
+ \mathord{\tikz[baseline=(atom.base)]{%
+  \node[inner xsep=.8pt,inner ysep=.5pt,outer sep=0] (atom) {$#1$};
+  \draw[bookblue!77!cyan,line width=.38bp] (atom.south west) rectangle (atom.north east);}}}
+% The blue callouts on the symmetry cards answer terms above/below, not long reserve pads.
+\newcommand{\TripleLineSymNotes}[4]{%
+ \mathord{\tikz[baseline=(target.base),every node/.style={inner sep=0pt,outer sep=0pt}]{%
+  \node[inner xsep=.7pt,inner ysep=.5pt] (target) {$#2$};
+  \begin{scope}[overlay,bookblue!76!cyan,font=\zhangyuSong\fontsize{7.1bp}{8.7bp}\selectfont,
+    >={Stealth[length=1.05mm]},line width=.38bp]
+   \draw (target.south west) rectangle (target.north east);
+   \ifnum#1=1\relax
+    \node[anchor=east] (labL) at ([xshift=-2.8mm,yshift=4.4mm]target.north west) {#3};
+    \node[anchor=west] (labR) at ([xshift=3.2mm,yshift=4.4mm]target.north east) {#4};
+    \draw[->] ([xshift=1.8mm]target.north west) to[out=85,in=0] (labL.east);
+    \draw[->] ([xshift=-1.8mm]target.north east) to[out=95,in=180] (labR.west);
+   \else
+    \node[anchor=east] (labL) at ([xshift=-2.8mm,yshift=-4.4mm]target.south west) {#3};
+    \node[anchor=west] (labR) at ([xshift=3.2mm,yshift=-4.4mm]target.south east) {#4};
+    \draw[->] ([xshift=1.8mm]target.south west) to[out=-80,in=0] (labL.east);
+    \draw[->] ([xshift=-1.8mm]target.south east) to[out=-95,in=180] (labR.west);
+   \fi
+  \end{scope}}}}
+\newcommand{\TripleLineSideFig}[3]{%
+ \par\noindent\hbox to\linewidth{%
+ \begin{minipage}[c]{#1\linewidth}#2\end{minipage}\hfil
+ \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-3mm\relax}\centering #3\end{minipage}}\par}

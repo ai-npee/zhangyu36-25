@@ -1,0 +1,48 @@
+% pages-001: chapter brush title and first block of the mind map
+\begin{lamap}{190}{1860}{640}
+\node  (SeriesChapterBrush) at (661,325) {\LAconditional{toc}{\LAink{dettitle}{40.2mm}}};
+\SeriesNumberedChapterCloudsBehind{linear}{\value{booklecture}}{SeriesChapterBrush}
+\node[font=\bfseries\LAsize{15.8}{18},text=LAcyan] at (689,551) {\phantomsection\label{det_map}\LAmark{1}{三向解题法}三向解题法};
+\node[laroot,font=\bfseries\LAsize{12.7}{15},minimum height=7.2mm] at (755,640) {\LAconditional{overview}{行列式}};
+\LAbranch{755}{665}{715}{538/739,981/739}
+\node[laroot,minimum height=6.6mm] (specific) at (537,760) {\LAmapMain{spec}{具体型行列式计算大观}};
+\node[laroot,minimum height=6.6mm] (abstract) at (1034,760) {\LAmapMain{abst}{抽象型行列式的计算}};
+\LAtarget{365}{761}\LAtarget{881}{761}
+\setcounter{laMapMain}{1}
+\node[laroot,minimum height=6.6mm] at (694,855) {\LAmapLabel{spec}{具体型行列式计算大观}};
+\LAbranch{696}{879}{908}{326/935,397/1034,464/935,532/1034,615/935,697/1034,779/935,863/1034,955/935,1047/1034,1142/935}
+% Numbering is bound to the overview, not the chapter number.
+\node[laleaf] at (327,968) {\LAmapSub{topchange}{初等变换}{初等}\\\LAconditional{map_topchange}{变换}};
+\node[laleaf] at (373,1068) {\LAmapSub{topvand}{范德蒙德行列式}{范德蒙}\\\LAconditional{map_topvand}{德行列式}};
+\node[laleaf] at (463,968) {\LAmapSub{topx}{X 型行列式}{X 型}\\\LAconditional{map_topx}{行列式}};
+\node[laleaf] at (524,1068) {\LAmapSub{topwide}{宽对角行列式}{宽对角}\\\LAconditional{map_topwide}{行列式}};
+\node[laleaf] at (618,968) {\LAmapSub{topsym}{类对称行列式}{类对称}\\\LAconditional{map_topsym}{行列式}};
+\node[laleaf] at (688,1068) {\LAmapSub{toprank}{秩一修正型行列式}{$\LArank$}\\\LAconditional{map_toprank}{型行列式}};
+\node[laleaf] at (778,968) {\LAmapSub{topborder}{类加边行列式}{类加边}\\\LAconditional{map_topborder}{行列式}};
+\node[laleaf] at (869,1068) {\LAmapSub{toptwo}{秩二修正型行列式}{$|\LAA+\LAB_1\LAB_2|$}\\\LAconditional{map_toptwo}{型行列式}};
+\node[laleaf] at (956,968) {\LAmapSub{toplambda}{特征行列式}{$|\lambda\LAE-\LAA\LAB|$}\\\LAconditional{map_toplambda}{型行列式}};
+\node[laleaf] at (1060,1068) {\LAmapSub{topprod}{乘积型行列式}{$|\LAA|=|\LAB\LAC|$}\\\LAconditional{map_topprod}{型行列式}};
+\node[laleaf] at (1142,968) {\LAmapSub{topblock}{分块型行列式}{分块型}\\\LAconditional{map_topblock}{行列式}};
+\node[lacard] at (666,1180) {\LAdetail{topchange}{初等变换}};\LAhint{750}{1180}
+\LAbranch{668}{1200}{1230}{364/1255,667/1255,1028/1255}
+\begin{scope}[font=\LAsize{8.4}{11.5}]
+\node[laleaf] at (364,1270) {\LAmapMethod{metdet}{行列式的初等变换法}};
+\node[laleaf] at (667,1270) {\LAmapMethod{metmat}{矩阵的初等变换法}};
+\node[laleaf] at (1028,1270) {\LAmapMethod{metschur}{分块矩阵的初等变换法（舒尔公式）}};
+\LAbranch{364}{1289}{1317}{270/1344,364/1344,455/1344}
+\LAbranch{667}{1289}{1317}{571/1344,667/1344,759/1344}
+\foreach \xx/\role/\dest in {270/互换/drswap,364/倍乘/drmul,455/倍加/dradd,571/互换/mrswap,667/倍乘/mrmul,759/倍加/mradd}{\node[laleaf] at (\xx,1360){\LAconditional{\dest}{\role}};}
+\end{scope}
+\draw[laedge] (1028,1289)--(1028,1430);
+\LAbox{423}{1430}{1245}{1829}{}
+\LAschurLine{439}{1482}{srs}{309}{\LAschurRowSwap}
+\draw[latip,<->] (697,1463) to[bend left=26] (697,1499);
+\LAdisplayNotes{697}{1452}{816}{1447}{将分块矩阵的第一、二行互换}
+\LAschurLine{439}{1581}{scs}{301}{\LAschurColSwap}
+\draw[latip,<->] (510,1546) to[bend left=42] (554,1546);
+\LAdisplayNotes{539}{1541}{816}{1546}{将分块矩阵的第一、二列互换}
+\LAschurLine{439}{1681}{sbs}{416}{\LAschurBothSwap}
+\LAdisplayNotes{814}{1643}{906}{1632}{综合使用上述\LArr{srs}，\LArr{scs}的手段}
+\LAschurLine{439}{1780}{srm}{373}{\LAschurRowMul}
+\LAdisplayNotes{690}{1740}{855}{1744}{分块矩阵的第一行乘$k_1$倍，第二行乘$k_2$倍}
+\end{lamap}

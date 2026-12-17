@@ -1,0 +1,57 @@
+% Original printed 522 / physical 539. Example 18.36 and the two genuine printed comments.
+\begin{bookexample}[example-18-36]
+设 $L$ 从点 $A(-\frac\pi2,0)$ 沿曲线 $y=\cos x$ 到点 $B(\frac\pi2,0)$，则
+\(\displaystyle\int_L\frac{(x-y)\,\mathrm dx+(x+y)\,\mathrm dy}{x^2+y^2}
+  =\underline{\hspace{12mm}}\)。
+\bookrole{解} 应填 $-\pi$。
+
+直接用 $y=\cos x$ 代入计算非常困难，记
+\[
+ P=\frac{x-y}{x^2+y^2},\qquad Q=\frac{x+y}{x^2+y^2}.
+\]
+经过计算，可知
+\[
+ \frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}
+  =\frac{y^2-x^2-2xy}{(x^2+y^2)^2},\quad(x,y)\ne(0,0).
+\]
+这里将点 $(0,0)$ 去掉，是因为在该点处 $P,Q$ 及其一阶偏导数都不存在，当然谈不上偏导数相等。
+\TripleLineSideFig{.76}
+ {由\booknavigationlink{triple18-green-open-case}{\bookcircled{3}}推知，在不包含 $(0,0)$ 的单连通区域内，
+ 该曲线积分与路径无关，取一条从 $A$ 到 $B$ 的上半圆弧 $L_1$（见图），
+ \[
+  L_1\colon x=\frac\pi2\cos t,\ y=\frac\pi2\sin t,\quad t\text{ 从 }\pi\text{ 到 }0.
+ \]
+ 从而可使原积分中的分母消去，有}
+ {\TripleLineUpperArcs{0}}
+\[
+ \begin{aligned}
+ \text{原式}
+ &=\int_{L_1}\frac{(x-y)\,\mathrm dx+(x+y)\,\mathrm dy}{x^2+y^2}\\
+ &=\int_\pi^0[(\cos t-\sin t)(-\sin t)+(\cos t+\sin t)\cos t]\,\mathrm dt\\
+ &=\int_\pi^0\mathrm dt=-\pi .
+ \end{aligned}
+\]
+\end{bookexample}
+
+\begin{booknote}
+（1）如果 $L_1$ 中参数 $t$ 取为从 $t=-\pi$ 到 $t=0$（或 $t=\pi$ 到 $t=2\pi$），
+虽然起点、终点仍为 $A,B$，但实际上取的是下半圆弧，这种 $L_1$ 与 $L$
+围成的区域内含有点 $O$，不是一个单连通区域，路径无关定理不适用。
+
+\TripleLineSideFig{.75}
+ {（2）还可这样命题：$L$ 为沿摆线
+ \(\begin{cases}x=t-\sin t-\pi,\\y=1-\cos t\end{cases}\)
+ 从 $t=0$ 到 $t=2\pi$ 的弧段，如图所示。由于 $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$，
+ 换路径 \(L_1\colon\begin{cases}x=\pi\cos t,\\y=\pi\sin t,\end{cases}\)
+ $t$ 从 $\pi$ 到 $0$，于是}
+ {\TripleLineUpperArcs{1}}
+\[
+ \begin{aligned}
+ \text{原式}
+ &=\frac1{\pi^2}\int_{L_1}(x-y)\,\mathrm dx+(x+y)\,\mathrm dy\\
+ &=\frac1{\pi^2}\int_\pi^0[(\pi\cos t-\pi\sin t)\,\mathrm d(\pi\cos t)
+      +(\pi\cos t+\pi\sin t)\,\mathrm d(\pi\sin t)]\\
+ &=-\pi .
+ \end{aligned}
+\]
+\end{booknote}

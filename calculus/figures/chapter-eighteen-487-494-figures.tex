@@ -1,0 +1,169 @@
+% Printed 487/488 true diagrams in the prose margins and left-section view.
+\newcommand{\TripleEighteenMirrorPicture}{%
+ \begin{tikzpicture}[scale=.60,blue!63!cyan,line width=.54bp,
+  >={Stealth[length=1.35mm]},font=\fontsize{8bp}{10bp}\selectfont]
+  \draw[->] (0,-.22)--(0,1.8) node[right] {$z$};
+  \draw[->] (-1.25,0)--(1.57,0) node[right] {$y$};
+  \draw[->] (.27,.30)--(-1.1,-1.55) node[below] {$x$};
+  \draw (0,.14) ellipse (.63 and .49);
+  \draw[dashed] (0,.22) ellipse (.63 and .20);
+  \coordinate (L) at (-.38,.40);\coordinate (R) at (.38,.40);
+  \fill (L) circle (1.05pt) (R) circle (1.05pt);
+  \draw[dashed] (L)--(R) (0,.45)--(0,-.32);
+  \node[above left,inner sep=.15pt] at (L) {$(x,-y,z)$};
+  \node[above right,inner sep=.15pt] at (R) {$(x,y,z)$};
+  \node[below right,inner sep=.1pt] at (0,0) {$O$};
+ \end{tikzpicture}}
+\newcommand{\TripleEighteenTetraPicture}{%
+ \begin{tikzpicture}[scale=.52,blue!63!cyan,line width=.50bp,
+  >={Stealth[length=1.45mm]},font=\fontsize{8bp}{10bp}\selectfont]
+  \draw[->] (0,0)--(0,2.11) node[above] {$z$};
+  \draw[->] (0,0)--(1.4,-.48) node[right] {$y$};
+  \draw[->] (0,0)--(-.93,-1.21) node[below] {$x$};
+  \draw (0,1.42)--(-.69,-.94)--(.97,-.34)--cycle;
+  \draw[dashed] (0,.60)--(-.35,.11)--(.49,.42)--cycle;
+  \node[above right,inner sep=.3pt] at (0,0) {$O$};
+ \end{tikzpicture}}
+\newcommand{\TripleEighteenTrianglePicture}{%
+ \begin{tikzpicture}[scale=.67,line width=.49bp,>={Stealth[length=1.25mm]},
+ font=\fontsize{8.4bp}{10bp}\selectfont]
+  \draw[->] (-.23,0)--(2.5,0) node[below] {$x$};
+  \draw[->] (0,-.27)--(0,2.45) node[left] {$y$};
+  \draw (0,1.52)--(1.52,0) node[below] {$1-z$};
+  \node[left] at (0,1.52) {$1-z$};\node[below left] at (0,0) {$O$};
+  \node at (.46,.48) {$D(z)$};\node[right,inner sep=.3pt] at (.66,.92) {$x+y=1-z$};
+ \end{tikzpicture}}
+\newcommand{\TripleEighteenSketchStyle}{\tikzset{
+  t18line/.style={draw=black,line width=.49bp},
+  t18back/.style={t18line,densely dashed,line width=.38bp},
+  t18axis/.style={t18line,-{Stealth[length=1.15mm]},line width=.50bp}}}
+\newcommand{\TripleEighteenBodyTwo}[2]{%
+ \par\noindent\hbox to\linewidth{\hfil
+  \begin{minipage}[t]{.46\linewidth}\centering #1\end{minipage}\hfil
+  \begin{minipage}[t]{.46\linewidth}\centering #2\end{minipage}\hfil}\par}
+\newcommand{\TripleEighteenSliceSolid}[3]{%
+ \begin{tikzpicture}[x={(-.54cm,-.38cm)},y={(.95cm,0cm)},z={(0cm,.86cm)},
+  font=\fontsize{8.4bp}{10bp}\selectfont,sharp corners]
+  \TripleEighteenSketchStyle
+  \path[use as bounding box] (-1.70cm,-.85cm) rectangle (2.6cm,2.28cm);
+  \TTripleAxesZ{1.45}{2.59}{2.6}
+  \TTripleCurve{-1}{1}{0,{.66*\targ+.70},{.34+.72*\targ*\targ}}
+  \TTripleCurve{-1}{1}{0,{.66*\targ+.70},{1.68-.62*\targ*\targ}}
+  \TTripleCurve{-90}{90}{{.63*cos(\targ)},{.70+.66*sin(\targ)},1.06}
+  \TTripleCurve[t18back]{90}{270}{{.63*cos(\targ)},{.70+.66*sin(\targ)},1.06}
+  \ifnum#1=1\relax
+   \TTripleCurve{-90}{90}{{.63*cos(\targ)},{.70+.66*sin(\targ)},1.76}
+   \TTripleCurve[t18back]{90}{270}{{.63*cos(\targ)},{.70+.66*sin(\targ)},1.76}
+   \draw[t18line] (0,.04,1.06)--(0,.04,1.76) (0,1.36,1.06)--(0,1.36,1.76);
+  \fi
+  \ifnum#2=1\relax
+   \draw[t18back] (0,.04,1.06)--(0,.04,-.32) (0,1.36,1.06)--(0,1.36,-.32)
+                  (0,.70,2.15)--(0,.70,-.32);
+   \draw[fill=black!13,t18line] (0,.70,-.32) ellipse[x radius=.64cm,y radius=.18cm];
+   \node[below right] at (0,1.20,-.47) {$D_{xy}$};
+   \fill (0,.70,1.68) circle (.8pt) (0,.70,.34) circle (.8pt);
+  \fi
+  \draw[t18line] (0,1.15,1.55)--(0,1.49,1.72) node[right,inner sep=.6pt] {#3$z=z_2(x,y)$};
+  \draw[t18line] (0,1.14,.68)--(0,1.52,.45) node[right,inner sep=.6pt] {#3$z=z_1(x,y)$};
+ \end{tikzpicture}}
+\newcommand{\TripleEighteenRotSolid}[1]{%
+ \begin{tikzpicture}[x={(-.49cm,-.35cm)},y={(.93cm,0cm)},z={(0cm,.85cm)},
+    font=\fontsize{8.5bp}{10.2bp}\selectfont,sharp corners]
+  \TripleEighteenSketchStyle
+  \TTripleAxesZ{1.58}{1.85}{2.40}
+  \TTripleRingZTop{.63}{.63}{1.82}\TTripleRingZ{.84}{.84}{.40}
+  \foreach \s in {-1,1}{%
+   \TTripleCurve{.40}{1.82}{0,{\s*(.54+.29*(\targ-1.36)^2)},\targ}}
+  \ifnum#1=0\relax
+    \draw[t18line] (0,.55,1.17)--(0,.92,1.44) node[right] {$z=z(x,y)$};
+  \else
+    \TTripleRingZ{.55}{.55}{1.22}
+    \draw[t18line] (0,.59,1.82)--(0,.91,2.08) node[right] {$z=b$};
+    \draw[t18line] (0,.53,1.22)--(0,.91,1.47) node[right] {$D_z$};
+    \draw[t18line] (0,.69,.48)--(0,.98,.54) node[right] {$z=a$};
+  \fi
+ \end{tikzpicture}}
+\newcommand{\TripleEighteenConeA}{%
+ \begin{tikzpicture}[scale=.77,line width=.53bp,font=\fontsize{8.7bp}{11bp}\selectfont]
+  \coordinate (a) at (2.95,1.72);
+  \coordinate (m) at (1.10,.08);
+  \draw (.02,.10) arc[start angle=180,end angle=360,x radius=1.46cm,y radius=.20cm];
+  \draw[dashed] (.02,.10) arc[start angle=180,end angle=0,x radius=1.46cm,y radius=.20cm];
+  \draw (.02,.10)--(a)--(2.94,.10) (m)--(a);
+  \fill (a) circle (.8pt) (m) circle (.75pt);
+  \node[above right,inner sep=.1pt] at (a) {$A(0,1,1)$};
+  \node[below] at (m) {$M_1(x_1,y_1,0)$};
+  \node[above left,inner sep=.5pt] at (2.10,.98) {$M(x,y,z)$};
+  \node[below right,inner sep=.2pt] at (2.75,.07) {$x^2+y^2=1$};
+ \end{tikzpicture}}
+\newcommand{\TripleEighteenConeB}{%
+ \begin{tikzpicture}[x={(-.5cm,-.35cm)},y={(.88cm,0cm)},z={(0cm,.88cm)},
+    font=\fontsize{8.6bp}{10.2bp}\selectfont,sharp corners]
+  \TripleEighteenSketchStyle
+  \csname t18figureshiftCone\endcsname
+ \end{tikzpicture}}
+
+% Printed 494: the three native instructional diagrams and the accompanying captions.
+\newcommand{\TripleEighteenAngles}[1]{%
+ \begin{tikzpicture}[scale=.70,blue!65!cyan,line width=.53bp,
+      >={Stealth[length=1.4mm]},font=\fontsize{8.5bp}{10bp}\selectfont]
+  \path[use as bounding box] (-1.3,-1.55) rectangle (1.58,1.65);
+  \draw[->] (0,0)--(0,1.58) node[right] {$z$};
+  \draw[->] (0,0)--(1.58,0) node[right] {$y$};
+  \draw[->] (0,0)--(-1.12,-1.46) node[below] {$x$};
+  \node[below right,inner sep=.45pt] at (0,0) {$O$};
+  \ifcase#1\relax
+   \draw (0,-.64)--(-.53,-1.26)--(-.53,.64)--(0,1.26)--cycle;
+   \draw[dashed] (-.53,-.62)--(0,0);
+   \draw[->] (-.22,1.07) .. controls (-.47,.72) and (.37,.71) .. (.18,1.12);
+  \or
+   \draw (0,.94) ellipse[x radius=.5cm,y radius=.13cm];
+   \draw (-.49,.95)--(0,0)--(.49,.95);
+   \draw[dashed] (0,0)--(0,1.09);
+   \draw[->] (0,0)--(-.99,1.08); \draw[->] (0,0)--(.99,1.08);
+   \draw[->] (-.74,1.33) .. controls (-1.16,1.17) and (-1.16,.95) .. (-.66,.92);
+   \draw[->] (.74,1.33) .. controls (1.16,1.17) and (1.16,.95) .. (.66,.92);
+  \or
+   \draw[->] (0,0)--(1.13,.94);
+  \fi
+ \end{tikzpicture}}
+\newcommand{\TripleEighteenCaptionSketch}[2]{%
+ \begin{tikzpicture}[scale=.69,line width=.52bp,line cap=round,line join=round,
+    font=\zhangyuHei\fontsize{8.1bp}{10bp}\selectfont]
+    \path[use as bounding box] (-1.45,-1.5) rectangle (1.5,1.82);
+    \fill[black!92] (-.51,-.47) .. controls (-.74,-.34) and (-.74,.63) .. (-.56,.89)
+     .. controls (-.43,1.22) and (.45,1.27) .. (.62,.92)
+     .. controls (.77,.68) and (.69,.02) .. (.58,-.12)
+     .. controls (.23,-.53) and (-.19,-.60) .. (-.51,-.47)--cycle;
+    \fill[white] (-.51,.54) .. controls (-.39,.60) and (.24,.71) .. (.54,.59)
+     .. controls (.69,.32) and (.57,-.29) .. (.20,-.45)
+     .. controls (-.22,-.52) and (-.59,-.09) .. (-.51,.54)--cycle;
+    \draw (-.41,.34)..controls(-.27,.39)and(-.23,.34)..(-.11,.30)
+      (.16,.30)..controls(.28,.35)and(.33,.36)..(.43,.31);
+    \draw[thick] (-.37,.20)--(-.15,.15) (.19,.15)--(.36,.21);
+    \draw (0,.15)--(-.045,-.040)--(.04,-.04) (-.10,-.23)..controls(0,-.29)and(.1,-.24)..(.16,-.19);
+    \ifcase#1\relax
+      \fill[black!94] (-.45,-.43)--(-.71,-.66)--(-.75,-1.13)--(.69,-1.13)
+        ..controls(.74,-.66)and(.60,-.55)..(.33,-.40)--(0,-.48)--cycle;
+      \draw[very thick] (-.18,-.65)--(-.96,-.50)--(-1.10,-.38);
+      \fill[draw=black,fill=white] (-1.04,-.50) circle (.14);
+      \node[font=\zhangyuHei\fontsize{7.3bp}{8.1bp}\selectfont,align=center,anchor=west,inner sep=0]
+       at (-1.42,.03) {拉\\着\\一\\扇\\门\\往\\后\\转};
+    \or
+      \fill[black!94] (-.31,-.43)--(-.80,-.20)--(-1.15,.46)--(-1.32,.35)--(-1.01,-.46)--
+        (-.51,-.91)--(-.46,-1.25)--(.46,-1.25)--(.51,-.88)--(1.02,-.43)--
+        (1.31,.37)--(1.12,.46)--(.77,-.24)--(.33,-.45)--cycle;
+      \draw[fill=white] (-1.15,.46)--(-1.43,.52)--(-1.32,.35)--cycle
+       (1.12,.46)--(1.43,.52)--(1.31,.37)--cycle;
+      \node at (0,1.50) {喇叭花开花};
+    \or
+      \fill[black!94] (-.35,-.40)--(-.86,-.65)--(-.52,-1.26)--(-.25,-1.16)--(-.56,-.75)--
+        (-.30,-.86)--(-.19,-1.27)--(.60,-1.27)--(.54,-.67)--(.97,-.26)--
+        (1.31,.47)--(1.10,.55)--(.66,.02)--(.35,-.40)--cycle;
+      \fill[draw=black,fill=white] (1.23,.52) circle (.13);
+      \node at (0,1.51) {一条射线穿出去};
+    \fi
+ \end{tikzpicture}}
+\newcommand{\TripleEighteenBothAngles}[1]{%
+ \noindent\hbox to\linewidth{\hfil\TripleEighteenAngles{#1}\hspace{15mm}%
+ \TripleEighteenCaptionSketch{#1}{}\hfil}\par}

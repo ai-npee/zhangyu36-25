@@ -1,0 +1,45 @@
+% 印140，物理156。承接“x=Cy,”，配方法第二项下方由141继续同一步中的线性变换。
+\Needspace{62mm}
+\noindent\bookcrossref{quad_star}{（$*$）}式称为\textbf{线性变换}．若线性变换的系数矩阵$\LAC$可逆，即$|\LAC|\ne0$，则称为\textbf{可逆线性变换}（见后面的\bookcrossref{quad_complete}{配方法}）；若$\LAC$为正交矩阵，则称为\textbf{正交变换}（见后面的\bookcrossref{quad_orth}{正交变换法}）．
+\end{booktext}
+\LAtopic{quad_forms}{二次型的标准形、规范形}
+\LAmethod{quad_forms_definition}{定义}
+\begin{booktext}
+若二次型中只含有平方项，没有交叉项（即所有交叉项的系数全为零），即形如
+\LAeq[3]{\LQstd d x}
+\LArow[3]{的二次型称为\textbf{标准形}．}
+若标准形中，系数$d_i\,(i=1,\,2,\,\cdots,\,n)$的取值范围为$\{1,\,-1,\,0\}$，即形如$\LQnorm x$的二次型称为\textbf{规范形}．
+\end{booktext}
+\begin{booknote}
+标准形一般不唯一．规范形在不考虑系数$d_i$的顺序时是唯一的．考生在写规范形时，也不必在意$d_i$的顺序．
+\end{booknote}
+\LAmethod{quad_forms_results}{重要结论}
+\begin{booktext}
+\LAcircle{quad_forms_results_1}\,任何二次型$f=\LQf$均可通过\bookcrossref{quad_complete}{配方法}（作可逆线性变换$\LQx=\LAC\LQy$）化成标准形$\LQstd k y$或规范形$\LQnorm y$．
+\end{booktext}
+\begin{booknote}
+此处$\LAC$的列向量一般不是$\LAA$的特征向量，$k_i$（$i=1,\,2,\,\cdots,\,n$）一般也不是$\LAA$的特征值．
+\end{booknote}
+\begin{booktext}
+\LAcircle{quad_forms_results_2}\,任何二次型$f=\LQf$也可以通过\bookcrossref{quad_orth}{正交变换}$\LQx=\LQQ\LQy$化成标准形$\LQstd\lambda y$．
+\end{booktext}
+\begin{booknote}
+此处$\LQQ$的列向量均是$\LAA$的特征向量，$\lambda_i$（$i=1,\,2,\,\cdots,\,n$）均是$\LAA$的特征值．
+\end{booknote}
+\begin{booktext}
+\LAcircle{quad_forms_results_3}\,（\textbf{惯性定理}）无论选取什么样的可逆线性变换，将二次型化成标准形或规范形，其正项个数$p$，负项个数$q$都是不变的，$p$称为\textbf{正惯性指数}，$q$称为\textbf{负惯性指数}．
+\end{booktext}
+\begin{booknote}
+（1）$r(\LAA)=p+q$．
+
+（2）符号差$s=p-q$．
+\end{booknote}
+\LQPart{complete}{配方法}
+\LAtopic{quad_square}{含平方项}
+\begin{booktext}
+将某个变量的平方项及与其有关的混合项合并在一起，配成一个完全平方项．如法炮制，直到配完．
+\end{booktext}
+\LAtopic{quad_nosquare}{不含平方项}
+\begin{booktext}
+创造平方项，如含有$x_1x_2$项，令
+\end{booktext}

@@ -1,0 +1,40 @@
+% Source page: pages-174
+又 $g'(0)=\dfrac12-c=0$，则 $c=\dfrac12$。故
+\[
+g(x)=\frac12(x+1)+b(x^2-1)+\frac12(x^3-dx^2-x+d).
+\]
+令 $\displaystyle F(x)=f(x)-g(x)=f(x)-\frac12(x+1)-b(x^2-1)-\frac12(x^3-dx^2-x+d)$，则
+\begin{gather*}
+F(-1)=f(-1)-0=0,\\
+F(1)=f(1)-1=0,\\
+F'(0)=f'(0)-\frac12+\frac12=0,\\
+F(0)=f(0)-\frac12+b-\frac12 d=0\qquad
+\left(\text{若取 }f(0)=\frac12-b+\frac12d\right).
+\end{gather*}
+
+根据罗尔定理，存在 $\xi_1\in(-1,0)$，$\xi_2\in(0,1)$，使得 $F'(\xi_1)=F'(\xi_2)=0$。又 $F'(0)=0$，故存在 $\eta_1\in(\xi_1,0)$，$\eta_2\in(0,\xi_2)$，使得 $F''(\eta_1)=F''(\eta_2)=0$，从而存在 $\xi\in(\eta_1,\eta_2)\subset(-1,1)$，使得 $F'''(\xi)=0$，即 $f'''(\xi)-3=0$，则 $f'''(\xi)=3$。
+\end{bookexample}
+
+\bookneedspace{35mm}
+\subsection{第三种情形：给出两个点和一个积分值 \texorpdfstring{$\displaystyle \int_{a_0}^{b_0}f(x)\,\mathrm dx=c_0$}{integral=c0}}\label{sem-c06-newton-integral}
+步骤：
+\begin{booknumberedheadings}
+\booknumberedheading{用两点法写直线方程。}
+设两点 $(x_1,y_1)$，$(x_2,y_2)$，$x_1\ne x_2$，则过此两点的直线方程为
+$y_{(1)}=y_1+\dfrac{y_2-y_1}{x_2-x_1}(x-x_1)$，即用 $y$ 关于 $x$ 的一次多项式近似函数 $f(x)$，是最粗糙的近似。
+
+\noindent\begin{minipage}[c]{.70\linewidth}
+\booknumberedheading{增加 $x$ 的二次项。}
+\indent 令
+\[
+y_{(2)}=y_1+\frac{y_2-y_1}{x_2-x_1}(x-x_1)+b(x-x_1)(x-x_2),
+\]
+代入 $\displaystyle\int_{a_0}^{b_0}f(x)\,\mathrm dx=c_0$，求出 $b$，即用 $y_{(2)}$ 近似 $f(x)$，\booknavigationanchor{chsix_interpolation_return_integral}\hyperref[chsix_interpolation_integral]{如图所示}。
+\end{minipage}\hfill
+\begin{minipage}[c]{.29\linewidth}\centering\ChapterSixInterpDiagram{integral}\end{minipage}\par
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-6-48]
+设函数 $f(x)$ 在区间 $[0,1]$ 上具有二阶连续导数，且 $f(0)=0$，$f(1)=1$，$\displaystyle\int_0^1f(x)\,\mathrm dx=\dfrac23$，证明：存在 $\xi\in(0,1)$，使得 $f''(\xi)=-2$。
+
+\bookrole{证}由题意可知，$f(0)=0$，$f(1)=1$，$\displaystyle\int_0^1f(x)\,\mathrm dx=\dfrac23$。由牛顿插值辅助法，设 $g(0)=0$，$g(1)=1$，$\displaystyle\int_0^1 g(x)\,\mathrm dx=\dfrac23$，令

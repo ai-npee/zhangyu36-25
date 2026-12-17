@@ -1,0 +1,56 @@
+% Chapter 2 shared source statements (printed pages 66–75).
+\newcommand{\SeqSpeedStatement}{%
+设数列 $\{x_n\}$，$\{y_n\}$ 在 $n\to\infty$ 的过程中同时趋于 $a$，记 $u_n=|x_n-a|$，$v_n=|y_n-a|$，$I=\lim_{n\to\infty}\frac{u_n}{v_n}$，且当 $n\to\infty$ 时，$u_n$ 和 $v_n$ 都是无穷小量，则有\par
+若 $I=0$，则说明 $x_n$ 的收敛速度比 $y_n$ 的收敛速度快；\par
+若 $I=b$（$b$ 为大于零的常数），则说明 $x_n$ 的收敛速度是 $y_n$ 的 $\frac1b$ 倍；\par
+若 $I=\infty$，则说明 $x_n$ 的收敛速度比 $y_n$ 的收敛速度慢。\par\smallskip
+如：$x_n=\frac1n$，$y_n=\frac1{\sqrt n}$，$\lim_{n\to\infty}x_n=\lim_{n\to\infty}y_n=0$，故
+$I=\lim_{n\to\infty}\frac{\left|\frac1n-0\right|}{\left|\frac1{\sqrt n}-0\right|}=0$，于是 $x_n$ 比 $y_n$ 收敛于 $0$ 的速度快。\par\smallskip
+而数列极限定义为 $\lim_{n\to\infty}x_n=a\Leftrightarrow\forall\varepsilon>0$，$\exists N>0$，
+当 $n>N$ 时，恒有 $|x_n-a|<\varepsilon$。此定义中不体现收敛速度，这是命制选择题的理论依据}
+\newcommand{\SeqConditionChoices}{%
+\bookchoices[mode=two,label=paren]{充分不必要条件}{必要不充分条件}{充分必要条件}{既不充分也不必要条件}}
+\newcommand{\SeqBlueBox}[1]{%
+  \begingroup\colorlet{seqsavedink}{.}\setlength{\fboxsep}{.9mm}%
+  \fcolorbox{bookblue}{white}{\color{seqsavedink}$\displaystyle #1$}\endgroup}
+% p071 surrounds the stated condition with a tapered oval, not a panel box.
+\newcommand{\SeqBlueOval}[1]{%
+  \tikz[baseline=(target.base)]{
+    \node[inner xsep=1mm,inner ysep=.9mm,outer sep=0pt] (target) {#1};
+    \draw[bookblue,line width=.46bp]
+      let \p1=(target.east),\p2=(target.west),\p3=(target.north),\p4=(target.south) in
+      (target.center) ellipse[x radius={.5*(\x1-\x2)+.45mm},y radius={.5*(\y3-\y4)+.35mm}];}}
+% p076: the original arrow leaves the UPPER EDGE (not the corner) of a
+% large sum box and sweeps right into the note. The join position needs this
+% one chapter-local native vector. p084 uses the additive common helper.
+\NewDocumentCommand\SeqPrintedSumCue{m m}{%
+ \mathord{\text{%
+ \tikz[baseline=(seqtarget.base)]{%
+  \node[inner sep=0pt,outer sep=0pt] (seqtarget) {$#1$};
+  \begin{scope}[overlay]
+    \draw[bookblue,line width=.46bp] ([xshift=-.9mm,yshift=-.55mm]seqtarget.south west)
+      rectangle ([xshift=.9mm,yshift=.55mm]seqtarget.north east);
+    \node[anchor=west,inner sep=0pt,outer sep=0pt] (seqcue)
+      at ([xshift=15.3mm,yshift=4.2mm]seqtarget.north)
+      {\bookblueannotation[size=7.8bp,leading=9.2bp]{#2}};
+    \draw[bookblue,line width=.45bp,-{Stealth[length=1.3mm]}]
+      ([xshift=4.1mm,yshift=.56mm]seqtarget.north) to[out=68,in=167] ([xshift=-.6mm]seqcue.west);
+  \end{scope}
+ }}}}
+\newcommand{\SeqToBody}[2]{%
+  \IfRefUndefinedExpandable{seq-label-#1}{#2}{\hyperlink{seq-body-#1}{#2}}}
+
+% Chapter-specific topology. BookMap headings use the common native title/link
+% API so outline strings aren't wrapped in PDF annotations.
+\newcommand{\SeqMappedSection}[3]{%
+  \BookMapSection[#2][seq-map-#1][\booknavigationanchor{seq-body-#1}\label{seq-label-#1}]{#3}{}}
+\newcommand{\SeqMappedSubsection}[2]{%
+  \BookMapSubsection[#2][seq-map-#1][\booknavigationanchor{seq-body-#1}\label{seq-label-#1}]{#2}{}}
+\newcommand{\SeqFirstLine}[2]{\booknavigationanchor{seq-map-#1}\SeqToBody{#1}{#2}}
+\newcommand{\SeqBodyMark}[1]{\booknavigationanchor{seq-body-#1}\label{seq-label-#1}}
+\newcommand{\SeqOpeningTopic}[6]{%
+  \node[seqtopic,minimum width=#4mm,minimum height=#5mm] (seqtopic#1) at (#2,#3)
+    {{\renewcommand{\arraystretch}{1.32}\begin{tabular}{@{}c@{}}#6\end{tabular}}};
+  \draw[guideedge] (#2,34.5)--(seqtopic#1.north);}
+
+\newcommand{\SeqMapLines}[1]{{\renewcommand{\arraystretch}{1.16}\begin{tabular}{@{}c@{}}#1\end{tabular}}}

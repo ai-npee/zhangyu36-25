@@ -1,0 +1,36 @@
+% Chapter 16 local navigation. A real auxiliary label is required before emitting a link.
+\usetikzlibrary{calc,arrows.meta}
+\makeatletter
+\newcommand{\SeriesSixteenMark}[1]{\booknavigationanchor{series16-map-#1}\label{series16-label-map-#1}}
+\newcommand{\SeriesSixteenBody}[1]{\booknavigationanchor{series16-body-#1}\label{series16-label-#1}}
+\newcommand{\SeriesSixteenGoMap}[2]{\@ifundefined{r@series16-label-map-#1}{#2}{\booknavigationlink{series16-map-#1}{#2}}}
+\newcommand{\SeriesSixteenGoBody}[2]{\@ifundefined{r@series16-label-#1}{#2}{\booknavigationlink{series16-body-#1}{#2}}}
+\newcommand{\SeriesSixteenSection}[3]{%
+ \@ifundefined{r@series16-label-map-#1}%
+ {\BookMapSection[#2][][\SeriesSixteenBody{#1}]{#3}{}}%
+ {\BookMapSection[#2][series16-map-#1][\SeriesSixteenBody{#1}]{#3}{}}}
+\newcommand{\SeriesSixteenTopic}[3]{%
+ \par\addvspace{.8em}\refstepcounter{subsection}%
+ \BookOutlineHeading{\numexpr 2+\BookOutlinePartOffset\relax}{（\chinese{subsection}）#2}%
+ {\noindent\hspace*{\BookHeadingIndent}\BookSectionHeadingFont\fontsize{13bp}{17bp}\selectfont
+ \SeriesSixteenBody{#1}\SeriesSixteenGoMap{#1}{\textcolor{\BookSectionTitleColor}{（\chinese{subsection}）#3}}\par}%
+ \nobreak\smallskip}
+\newcounter{SeriesSixteenDetailNo}[subsection]
+\newcommand{\SeriesSixteenDetail}[2]{%
+ \par\addvspace{.6em}\refstepcounter{SeriesSixteenDetailNo}%
+ \BookOutlineHeading{\numexpr 3+\BookOutlinePartOffset\relax}{\arabic{SeriesSixteenDetailNo}. #2}%
+ {\noindent\hspace*{\BookHeadingIndent}\zhangyuHei\fontsize{11.2bp}{16bp}\selectfont
+ \SeriesSixteenBody{#1}\SeriesSixteenGoMap{#1}{\arabic{SeriesSixteenDetailNo}.~#2}\par}%
+ \nobreak\smallskip}
+\makeatother
+\newcommand{\SeriesSixteenFork}[3]{%
+ \coordinate (s16fork) at ($(#1.south)!.49!(#1.south |- #2.north)$);
+ \draw[guideedge] (#1.south)--(s16fork) (#2.north |- s16fork)--(#3.north |- s16fork);
+ \foreach \seriesleaf in {#2,#3}{\draw[guideedge] (\seriesleaf.north |- s16fork)--(\seriesleaf.north);}}
+\newcommand{\SeriesSixteenSum}{\sum_{n=1}^{\infty}u_n}
+\newcommand{\SeriesSixteenLimitTest}{\lim_{n\to\infty}u_n\overset{?}{=}0}
+
+\newcounter{SeriesSixteenCaseNo}[SeriesSixteenDetailNo]
+\newcommand{\SeriesSixteenCase}[1]{%
+ \par\addvspace{.5em}\refstepcounter{SeriesSixteenCaseNo}%
+ {\noindent\zhangyuHei（\arabic{SeriesSixteenCaseNo}）#1\par}\nobreak\smallskip}

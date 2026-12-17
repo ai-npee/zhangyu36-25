@@ -1,0 +1,61 @@
+% Physical 390 / print 373. Actual seventh section, Cartesian methods and 14.15.
+\DoubleFourteenSection{methods}{二重积分的计算法}
+\DoubleFourteenSubsection{methods-rect}{二重积分的直角坐标系积分法}
+\begin{booktext}
+在直角坐标系下，按照积分次序的不同，一般将二重积分的计算分为两种情况。
+\end{booktext}
+\begin{bookcircleditems}
+ \item $\displaystyle\iint_D f(x,y)\,\mathrm d\sigma
+ =\int_a^b\mathrm dx\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,\mathrm dy$，
+ 其中 $D$ \hyperref[double14-fig-coordinate-x]{如图(a)所示}，为 $X$ 型区域：
+ $\varphi_1(x)\leq y\leq\varphi_2(x)$，$a\leq x\leq b$；
+ \item $\displaystyle\iint_D f(x,y)\,\mathrm d\sigma
+ =\int_c^d\mathrm dy\int_{\psi_1(y)}^{\psi_2(y)}f(x,y)\,\mathrm dx$，
+ 其中 $D$ \hyperref[double14-fig-coordinate-y]{如图(b)所示}，为 $Y$ 型区域：
+ $\psi_1(y)\leq x\leq\psi_2(y)$，$c\leq y\leq d$。
+\end{bookcircleditems}
+\begin{center}
+\DoubleCoordinatePair
+\end{center}
+\begin{booknote}
+下限须小于上限。
+\end{booknote}
+
+\bookneedspace{32mm}
+\begin{bookexample}[example-14-15]
+设 $D=\{(x,y)\mid |x|+|y|\leq2\}$，
+$f(x,y)=\begin{cases}
+ x^2,&|x|+|y|\leq1,\\[.3em]
+ \dfrac{1}{\sqrt{x^2+y^2}},&1<|x|+|y|\leq2,
+ \end{cases}$，计算二重积分
+$\displaystyle\iint_Df(x,y)\,\mathrm dx\,\mathrm dy$。
+\bookrole{解}\hyperref[double14-fig-diamond-zones]{如图所示}，记 $D_1$ 为区域 $D$ 位于第一象限的部分，根据对称性得
+\par\noindent
+\begin{minipage}[c]{.733\linewidth}
+\[
+ \iint_D f(x,y)\,\mathrm dx\,\mathrm dy
+ =4\iint_{D_1} f(x,y)\,\mathrm dx\,\mathrm dy.
+\]
+又
+\[
+ \begin{aligned}
+ &\iint_{D_1} f(x,y)\,\mathrm dx\,\mathrm dy\\
+ &=\iint_{D_{11}} f(x,y)\,\mathrm dx\,\mathrm dy+\iint_{D_{12}} f(x,y)\,\mathrm dx\,\mathrm dy,
+ \end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.244\linewidth}\centering
+\phantomsection\label{double14-fig-diamond-zones}\DoubleDiamondZones
+\end{minipage}\par
+其中
+\[
+ \begin{gathered}
+ D_{11}=\{(x,y)\mid0\leq x\leq1,\,0\leq y\leq1-x\},\\
+ D_{12}=\{(x,y)\mid0\leq x\leq1,\,1-x\leq y\leq2-x\}
+ \cup\{(x,y)\mid1\leq x\leq2,\,0\leq y\leq2-x\}.
+ \end{gathered}
+\]
+\begin{booktext}
+因为
+\end{booktext}
+% p374 evaluates the two real domains, with 14.15 open.

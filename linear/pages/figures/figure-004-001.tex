@@ -1,0 +1,32 @@
+% pages-004: abstract determinant map
+\begin{lamap}{188}{1032}{193}
+\stepcounter{laMapMain}
+\node[laroot,minimum height=6.5mm] at (673,213) {\LAmapLabel{abst}{抽象型行列式的计算}\label{la_det_abstract}};
+\LAbranch{675}{238}{286}{407/315,677/315,936/315}
+\node[lacard,minimum height=6.7mm] at (405,334){\LAmapSub{absdet}{用行列式的性质}{用行列式的性质}};
+\node[lacard,minimum height=6.7mm] at (677,334){\LAmapSub{absmat}{用矩阵知识}{用矩阵知识}};
+\node[lacard,minimum height=6.7mm] at (936,334){\LAmapSub{abssim}{用相似理论}{用相似理论}};
+\draw[latip] (333,352) to[bend right=17] (369,393);
+\node[lanote,anchor=west] at (373,394) {\phantomsection\label{map_absdet}见“\LAfromsub{la_det_concrete}{topchange}{metdet}”};
+\node[lacard,minimum height=6.7mm] at (698,496) {\LAdetail{absmat}{用矩阵知识}};\LAhint{790}{495}
+\LAbranch{698}{519}{551}{391/572,697/572,1059/572}
+\LAcycle\LAalphaStart
+\begin{scope}[font=\LAsize{8.25}{12.8}]
+\node[laleaf,minimum width=31.7mm,anchor=north] at (391,572){\LAcircle{absmul} $\LAC=\LAA\LAB$，$\LAA$，$\LAB$为同\\阶方阵，则$|\LAC|=|\LAA||\LAB|$};
+\node[laleaf,minimum width=39.3mm,anchor=north] at (697,572){\LAcircle{absplus} $\LAC=\LAA+\LAB$，需作恒等变形，\\\LAalpha 由题设条件，如$\LAE=\LAA\LAA\LAT$，\\\LAalpha 用$\LAE=\LAA\LAA^{-1}$等};
+\node[laleaf,minimum width=46mm,anchor=north] at (1059,572){\LAcircle{absadj} $|\LAA^*|=|\LAA|^{n-1}$，$|(\LAA^*)^*|=\bigl||\LAA|^{n-2}\LAA\bigr|=$\\$|\LAA|^{(n-1)^2}$等};
+\end{scope}
+\node[lacard,minimum height=6.7mm] at (658,796) {\LAdetail{abssim}{用相似理论}};\LAhint{752}{797}
+\LAbranch{658}{821}{852}{354/872,558/872,775/872,1027/872}
+\LAcycle
+\begin{scope}[font=\LAsize{8.35}{12.8}]
+\node[laleaf,anchor=north] at (354,872){\LAcircle{absdetval} $\LAA\sim\LAB$，则$|\LAA|=|\LAB|$};
+\node[laleaf,anchor=north] at (558,872){\LAcircle{absroot} $|\LAA|=\displaystyle\prod_{i=1}^n\lambda_i$};
+\node[laleaf,anchor=north] (eigen) at (775,872){\LAcircle{abseigen} 用行列式$|\lambda\LAE-\LAA|=0$\\求特征值};
+\node[laleaf,anchor=north] (det) at (1027,872){\LAcircle{absval} 用特征值求行列式};
+\draw[latip] ([xshift=-23bp]eigen.south) to[bend right=20] (697,1001);
+\draw[latip] ([xshift=-9bp]det.south) to[bend right=20] (1006,963);
+\node[lanote] at (700,1017){\LAfutureEx{ex_det_eigen}{10}};
+\node[lanote] at (1005,981){\LAfutureEx{ex_eigen_det}{9}};
+\end{scope}
+\end{lamap}

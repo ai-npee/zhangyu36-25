@@ -1,0 +1,56 @@
+% 3.3.5 continued. Circled item 7 begins on 032; 8 and 9 follow here.
+\begin{lamap}{186}{1850}{190}
+\node[lacard](u) at (720,216){\LAMdetailNext{elementary_five}{初等变换使用大观}};\LAmatHint{u}
+\draw[laedge](u.south)--(720,262);
+\LAbox{207}{262}{1245}{737}{}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{12.5}}]
+\LAMtext{608}{313}{$\LAA=\LAP^{-1}\LAMeq\LAQm^{-1}$，}
+\LAMtext{217}{379}{称$\LAMeq$为$\LAA$的等价标准形．}
+\LAmatform{217}{445}{997}{其中求$\LAP$，$\LAQm$的方法为：对$\LAm\LAA{\LAE_m}{\LAE_n}\LAO$的前$m$行，前$n$列分别作初等行变换、初等列变换化为$\LAm{\LAma S}\LAP\LAQm\LAO$，}
+\LAMtext{217}{511}{其中$\LAma S=\LAMeq$，则$\LAP$，$\LAQm$可逆且$\LAP\LAA\LAQm=\LAma S$．}
+\LAMtext{217}{566}{\LAMitem{use_fullrank}{用于矩阵的满秩分解．}}
+\LAmatform{217}{615}{996}{若$\LAP\LAA\LAQm=\LAMeq$，则$\LAA=\LAP^{-1}\LAMeq\LAQm^{-1}$．进一步，$\LAA=\LAP^{-1}\LAMxy{\LAE_r}{\LAO}\begin{bmatrix}\LAE_r&\LAO\end{bmatrix}\LAQm^{-1}\mathrel{\overset{\text{记}}{\scalebox{2.5}[1]{$=$}}}\LAP_1\LAQm_1$，$\LAP_1$列满秩，$\LAQm_1$}
+\LAMtext{217}{670}{行满秩．}
+\LAMtext{217}{705}{\LAMitem{use_dimension}{用于求基和维数，这与\LAcircref{mat_use_basis}概念不同，方法都一致}}
+\end{scope}
+\setcounter{laMapMain}{4}\setcounter{laMapSub}{0}
+\node[laroot](head) at (713,793){\LAmatHead{block}{分块矩阵的计算}{分块矩阵的计算}{}};
+\node[lacard](def) at (568,901){\LAmapSub{mat_block_one}{定义}{定义}};
+\node[lacard](op) at (716,901){\LAmapSub{mat_block_two}{运算}{运算}};
+\node[lacard](bc) at (898,901){\LAmapSub{mat_block_three}{AB=C}{$\LAA\LAB=\LAC$}};
+\LAMatFan{head}{857}{def,op,bc}
+\node[lacard](d) at (717,975){\LAmatDesc{block_one}{定义}};\LAmatHint{d}
+\draw[laedge](d.south)--(717,1024) (714,1104)--(714,1127) (498,1147)--(498,1127)--(1018,1127)--(1018,1147);
+\LAbox{388}{1024}{1063}{1104}{}
+\LAmatrows{406}{1064}{12.8}{用几条横线和纵线把一个矩阵分成若干小块，每一小块称为原矩\\阵的子块．把子块看作原矩阵的一个元素，就得到了分块矩阵}
+\LAbox{246}{1147}{725}{1406}{}\LAbox{762}{1147}{1241}{1406}{}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{12.5}}]
+\LAcycle
+\LAMtext{251}{1168}{\LAMitem{block_row}{矩阵$\LAA$按行分块：}}
+\LAMtext{773}{1168}{\LAMitem{block_col}{矩阵$\LAB$按列分块：}}
+\node (row) at (455,1250){$\LAMgen a m n$};
+\node[anchor=east] at (row.west){$\LAA={}$};
+\node[anchor=west] at (row.east){$=\LAcol{\LAA_1\\\LAA_2\\\vdots\\\LAA_m}$，};
+\node (col) at (910,1250){$\LAMgen b m n$};
+\node[anchor=east] at (col.west){$\LAB={}$};
+\node[anchor=west] at (col.east){$=[\LAB_1,\;\LAB_2,\;\cdots,\;\LAB_n]$，};
+\foreach \fraction in {.25,.5,.75}{
+ \draw[densely dotted,line width=.28bp] ([xshift=3bp]$(row.north west)!\fraction!(row.south west)$)--([xshift=-3bp]$(row.north east)!\fraction!(row.south east)$);
+ \draw[densely dotted,line width=.28bp] ($(col.north west)!\fraction!(col.north east)$)--($(col.south west)!\fraction!(col.south east)$);}
+\LAmatform{252}{1341}{449}{其中$\LAA_i=[a_{i1},a_{i2},\cdots,a_{in}]$（$i=1,2,\cdots,m$）}
+\LAmatform{773}{1341}{452}{其中$\LAB_j=[b_{1j},b_{2j},\cdots,b_{mj}]\LAT$（$j=1,2,\cdots,n$）}
+\LAMtext{252}{1382}{是$\LAA$的子块}
+\LAMtext{773}{1382}{是$\LAB$的子块}
+\end{scope}
+\node[lacard](co) at (758,1474){\LAmatDesc{block_two}{运算}};\LAmatHint{co}
+\draw[laedge](co.south)--(758,1540);
+\LAbox{325}{1540}{1190}{1848}{}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{12.5}}]
+\LAcycle
+\renewcommand\arraystretch{.91}
+\LAMtext{349}{1588}{\LAMitem{block_tr}{转置：$\LAblock\LAT=\LAm{\LAA\LAT}{\LAC\LAT}{\LAB\LAT}{\LAD\LAT}$．}}
+\LAMtext{349}{1658}{\LAMitem{block_add}{加法：$\LAm{\LAA_1}{\LAA_2}{\LAA_3}{\LAA_4}+\LAm{\LAB_1}{\LAB_2}{\LAB_3}{\LAB_4}=\LAm{\LAA_1+\LAB_1}{\LAA_2+\LAB_2}{\LAA_3+\LAB_3}{\LAA_4+\LAB_4}$．}}
+\LAMtext{349}{1728}{\LAMitem{block_scale}{数乘：$k\LAblock=\LAm{k\LAA}{k\LAB}{k\LAC}{k\LAD}$．}}
+\LAMtext{349}{1798}{\LAMitem{block_prod}{乘法：$\LAblock\LAm\LAX{\LAma Y}{\LAma Z}{\LAma W}=\LAm{\LAA\LAX+\LAB\LAma Z}{\LAA\LAma Y+\LAB\LAma W}{\LAC\LAX+\LAD\LAma Z}{\LAC\LAma Y+\LAD\LAma W}$．}}
+\end{scope}
+\end{lamap}

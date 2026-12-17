@@ -1,0 +1,60 @@
+% Source physical 333 / printed 316. Independent Example 13.30; 13.31 flows to 317.
+\begin{bookexample}[example-13-30]
+设函数 $f(x,y)=\displaystyle\int_0^{xy}\mathrm e^{xt^2}\,\mathrm dt$，则
+$\left.\dfrac{\partial^2 f}{\partial x\partial y}\right|_{(1,1)}=$\bookblank[4em]。
+\bookrole{解}应填 $4\mathrm e$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \textbf{法一}
+\[
+\begin{gathered}
+ f'_y(x,y)=x\mathrm e^{x^3y^2},\quad f'_y(x,1)=x\mathrm e^{x^3};\\
+ f''_{yx}(x,1)=3x^3\mathrm e^{x^3}+\mathrm e^{x^3},\quad f''_{yx}(1,1)=4\mathrm e.
+\end{gathered}
+\]
+\bookproseparagraph 由于 $f(x,y)$ 的二阶混合偏导数在点 $(1,1)$ 处
+\bookbluecalloutoverlay[direction=above-right,flow=toward-note,width=39mm,gap=3.15mm,side-gap=22.4mm,align=left]{是相等的}{二元初等函数的偏导数仍是初等函数，而初等函数在其定义区域内是连续的。}，
+因此 $f''_{xy}(1,1)=4\mathrm e$。
+
+\bookproseparagraph \textbf{法二}\quad 当 $x>0$ 时，
+\[
+ f(x,y)=\int_0^{xy}\mathrm e^{xt^2}\,\mathrm dt
+ \booklongequal[u=\sqrt{x}t]{\frac{u}{\sqrt{x}}=t}
+ \int_0^{x^{\frac32}y}\mathrm e^{u^2}\frac1{\sqrt{x}}\,\mathrm du
+ =\frac1{\sqrt{x}}\int_0^{x^{\frac32}y}\mathrm e^{u^2}\,\mathrm du,\quad \text{得}
+\]
+\[
+ f'_x(x,y)=-\frac12 x^{-\frac32}\int_0^{x^{\frac32}y}\mathrm e^{u^2}\,\mathrm du
+ +\frac1{\sqrt{x}}\cdot\mathrm e^{x^3y^2}\cdot\frac32 x^{\frac12}y,
+\]
+故当 $x=1$ 时，有 $f'_x(1,y)=-\dfrac12\displaystyle\int_0^y\mathrm e^{u^2}\,\mathrm du+\dfrac32\mathrm e^{y^2}\cdot y$，则
+\[
+\begin{gathered}
+ f''_{xy}(1,y)=-\frac12\mathrm e^{y^2}+\frac32\mathrm e^{y^2}\cdot2y\cdot y+\frac32\mathrm e^{y^2}\cdot1,\\
+ f''_{xy}(1,1)=-\frac12\mathrm e+3\mathrm e+\frac32\mathrm e=4\mathrm e.
+\end{gathered}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-31]
+设函数 $f(x)$ 在 $[1,+\infty)$ 上连续，$f(1)=1$，且满足
+\[
+ \int_1^{xy}f(t)\,\mathrm dt=x\int_1^y f(t)\,\mathrm dt+y\int_1^x f(t)\,\mathrm dt
+ \quad(x\ge1,y\ge1).
+\]
+\par\noindent\hspace*{\BookRoleIndent}求：（1）$f(x)$ 的表达式；
+
+\noindent\hspace*{\BookRoleIndent}（2）由方程 $F[ x\mathrm e^{x+y},f(xy) ]=x^2+y^2$ 确定的隐函数 $y=y(x)$ 的导数 $\dfrac{\mathrm dy}{\mathrm dx}$，其中 $F(u,v)$ 是可微的二元函数。
+\bookrole{分析}（1）所给等式的两边对 $x$ 和 $y$ 求偏导数，然后令 $y=1$ 得 $f'(x)$ 的表达式，积分并利用 $f(1)=1$ 即可求得 $f(x)$ 的表达式。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph （2）由隐函数求导方法计算 $\dfrac{\mathrm dy}{\mathrm dx}$。
+\bookrole{解}（1）所给等式的两边对 $x$ 求偏导数，得
+\begin{equation}
+ f(xy)y=\int_1^y f(t)\,\mathrm dt+yf(x).
+ \tag*{\bookcircled{1}}\label{multi13-example-31-first}
+\end{equation}
+\bookproseparagraph \bookcrossref{multi13-example-31-first}{\bookcircled{1}式}两边对 $y$ 求偏导数，得
+\begin{equation}
+ f'(xy)xy+f(xy)=f(y)+f(x).
+ \tag*{\bookcircled{2}}\label{multi13-example-31-second}
+\end{equation}

@@ -1,0 +1,53 @@
+% source-page: pages-103
+\pbturn
+\pbeq{P\{F>F_\alpha(n_1,n_2)\}=\alpha}
+\noindent 的$F_\alpha(n_1,n_2)$为$\pbHFAB$分布的上$\alpha$分位数（见\bookcrossref{pbHFAlphaPlot}{图}）．
+\par\noindent\makebox[\linewidth][c]{\pbHtailfig{103-001}}\par
+\end{booktext}
+\pbBHeading{pbHFProp}{性质}
+\begin{booktext}
+\pbBDense
+\setcounter{pbring}{0}
+\pbRule{pbHFInverse}若$F\sim\pbHFAB$，则$\dfrac1F\sim\pbHFBA$．
+\pbgap{6}
+\par\noindent\hspace*{2em}\pbDZero{\pbHtailfig{103-002}}\pbId{pbHFQuantileMedian}$F_{1-\alpha}(n_1,n_2)=\displaystyle\pbHFrecip$．常用来求$F$分布表中未列出的上$\alpha$分位数，显然，有些特殊值可直接得出，如$1-\alpha=\alpha$，$n_1=n_2=n$时，有$F_{0.5}(n,n)=\dfrac1{F_{0.5}(n,n)}$，且$F_{0.5}(n,n)>0$，故$F_{0.5}(n,n)=1$．
+\pbRule{pbHFtSq}若$t\sim t(n)$，则$t^2\sim F(1,n)$．
+\end{booktext}
+\pbgap{11}
+\pbsec{pbHUse}{用正态总体下的常用结论判别分布、计算概率}
+\pbESection
+\begin{booktext}
+\pbBDense
+设$X_1,X_2,\cdots,X_n$是取自正态总体$N(\mu,\sigma^2)$的一个样本，$\pbHX$，$S^2$分别是样本均值和样本方差，则
+\setcounter{pbring}{0}
+\pbgap{4}
+\pbRule{pbHUseA}$\displaystyle\pbHX\sim N\left(\mu,\frac{\sigma^2}n\right)$，即$\displaystyle\frac{\pbHX-\mu}{\dfrac{\sigma}{\sqrt n}}=\frac{\sqrt n(\pbHX-\mu)}\sigma\sim N(0,1)$；
+\pbgap{5}
+\pbRule{pbHUseB}$\displaystyle\frac1{\sigma^2}\pbGsum(X_i-\mu)^2\sim\chi^2(n)$；
+\pbgap{5}
+\pbRule{pbHUseC}$\displaystyle\frac{(n-1)S^2}{\sigma^2}=\pbGsum\left(\frac{X_i-\pbHX}\sigma\right)^2\sim\chi^2(n-1)$（$\mu$未知，在“\pbR{pbHUseB}”中用$\pbHX$替代$\mu$）；
+\pbgap{9}
+\pbRule{pbHUseD}$\pbHX$与$S^2$相互独立，$\dfrac{\sqrt n(\pbHX-\mu)}S\sim t(n-1)$（$\sigma$未知，在“\pbR{pbHUseA}”中用\pbGnote{0}{2.5}{\draw[probarr](0,0)to[bend left=20](5.6,3.2);\pbGCue{6,3.2}{\bookcrossref{pbHFtSq}{若$t\sim t(n-1)$，则$t^2\sim F(1,n-1)$}}}$S$替代$\sigma$）．进一步有
+\pbgap{4}
+\pbeq{\frac{n(\pbHX-\mu)^2}{S^2}\sim F(1,n-1)\ .}
+\end{booktext}
+\begin{bookexample}[probexHAC]
+\pbBDense
+设随机变量$X\sim t(n)$，$Y\sim F(1,n)$，给定$\alpha(0<\alpha<0.5)$，常数$c$满足$P\{X>c\}=\alpha$，则$P\{Y>c^2\}=$（\qquad）．
+\par\noindent\pbDMargin{-22}{figure-103-003}%
+\begin{minipage}{.77\linewidth}
+\pbBDense
+\bookchoices[mode=four,label=cnparen]{$\alpha$}{$1-\alpha$}{$2\alpha$}{$1-2\alpha$}
+\end{minipage}\par
+\begin{booksolution}
+\pbESol{probexHAC}应选（C）．
+\pbgap{5}
+由$X\sim t(n)$，可得$X^2\sim F(1,n)$，从而$P\{Y>c^2\}=P\{X^2>c^2\}=P\{X>c\}+P\{X<-c\}=2\alpha$，故正确选项为（C）．
+\end{booksolution}
+\begin{booknote}[top=5bp,bottom=5bp]
+\pbFNoteTight
+\setcounter{pbBtype}{0}\pbBInline 此题只能有概率$P\{Y>c^2\}$与$P\{X^2>c^2\}$相等，而不能说$Y=X^2$，因为服从相同分布的随机变量并不一定相同．
+\pbBType 若随机变量$X\sim t(1)$，则$X^2\sim F(1,1)$，还可求
+\pbeq{P\{|X|\leqslant1\}=P\{X^2\leqslant1\}=1-P\{X^2>1\}=1-P\{X^2>F_{0.5}(1,1)\}=1-0.5=0.5\ .}
+\end{booknote}
+\end{bookexample}

@@ -1,0 +1,27 @@
+% pages-058; continue the numbered block-matrix operations from 057.
+\LAfiftyIndented{\textbf{\LAparen{matrix_block_product}}乘法：$\LAfiftyBlocksABCD
+\LAm\LAX{\LAma Y}{\LAma Z}{\LAma W}
+=\LAm{\LAA\LAX+\LAB\LAma Z}{\LAA\LAma Y+\LAB\LAma W}{\LAma C\LAX+\LAma D\LAma Z}{\LAma C\LAma Y+\LAma D\LAma W}$，其中矩阵相乘、相加要满足相应的运算规律．}
+\begin{booknote}
+对于\LAparenref{matrix_block_product}的运算要注意，分块矩阵相乘后，左边的仍在左边，右边的仍在右边．
+\end{booknote}
+\LAfiftyIndented{\textbf{\LAparen{matrix_block_power}}若$\LAA,\LAB$分别为$m,n$阶方阵，则分块对角矩阵的幂为}
+\LAeq[5]{\LAm\LAA\LAO\LAO\LAB^k=\LAm{\LAA^k}\LAO\LAO{\LAB^k}.}
+\LAfiftyIndented{\textbf{\LAparen{matrix_block_inverse}}已知$\LAA=\LAm\LAB\LAO{\LAma D}{\LAma C}$，其中$\LAB$是$r$阶可逆矩阵，$\LAma C$是$s$阶可逆矩阵，则$\LAA$可逆，且}
+\LAeq[5]{\LAA^{-1}=\LAm{\LAB^{-1}}\LAO{-\LAma C^{-1}\LAma D\LAB^{-1}}{\LAma C^{-1}}.}
+\begin{booknote}
+\leavevmode\phantomsection\label{matrix_block_inverse_note}若
+\LAeq[5]{\LAA_1=\LAm\LAB{\LAma D}\LAO{\LAma C},\quad
+\LAA_2=\LAm\LAO\LAB{\LAma C}{\LAma D},\quad
+\LAA_3=\LAm{\LAma D}\LAB{\LAma C}\LAO,}
+\LArow[0]{其中$\LAB,\LAma C$可逆，则有}
+\LAeq[5]{\LAA_1^{-1}=\LAm{\LAB^{-1}}{-\LAB^{-1}\LAma D\LAma C^{-1}}\LAO{\LAma C^{-1}},
+\ \LAA_2^{-1}=\LAm{-\LAma C^{-1}\LAma D\LAB^{-1}}{\LAma C^{-1}}{\LAB^{-1}}\LAO,
+\ \LAA_3^{-1}=\LAm\LAO{\LAma C^{-1}}{\LAB^{-1}}{-\LAB^{-1}\LAma D\LAma C^{-1}}.}
+\end{booknote}
+\LAfiftyIndented{\textbf{\LAparen{matrix_block_diagonal_inverse}}主对角线分块矩阵$\LAA=\LAcol{\LAA_1&&&\\&\LAA_2&&\\&&\ddots&\\&&&\LAA_s}$，若$\LAA_i$（$i=1,2,\cdots,s$）均可逆，则$\LAA$可逆，且}
+\LAeq[5]{\LAA^{-1}=\LAcol{\LAA_1^{-1}&&&\\&\LAA_2^{-1}&&\\&&\ddots&\\&&&\LAA_s^{-1}}.}
+\LAfiftyIndented{副对角线分块矩阵$\LAA=\LAcol{&&&\LAA_1\\&&\LAA_2&\\&\iddots&&\\\LAA_s&&&}$，若$\LAA_i$（$i=1,2,\cdots,s$）均可逆，则$\LAA$可逆，且}
+\LAeq[5]{\LAA^{-1}=\LAcol{&&&\LAA_s^{-1}\\&&\iddots&\\&\LAA_2^{-1}&&\\\LAA_1^{-1}&&&}.}
+\begin{bookexample}[ex_mat_adjugate_block]
+设$\LAA,\LAB,\LAma C$均为3阶矩阵，$\LAA^*,\LAB^*$分别为$\LAA,\LAB$的伴随矩阵．若$|\LAA|=2,\ |\LAB|=3$，则

@@ -1,0 +1,52 @@
+% Printed formulas shared by Lecture 6's map and body.
+\newcommand\LVlist[2]{#1_1,\,#1_2,\,\cdots,\,#1_{#2}}
+\newcommand\LVal[1]{\LVlist\LAal{#1}}
+\newcommand\LVbt{\LVlist\LAbe t}
+\newcommand\LVxi{\LAma\xi}
+\newcommand\LVeta{\LAma\eta}
+\newcommand\LVx{\LAma x}
+\newcommand\LVy{\LAma y}
+\newcommand\LVz{\LAA\LVx=\LAZ}
+\newcommand\LVxm{\LAA\LVx=\LAbe}
+\newcommand\LVr{r(\LAA)}
+\newcommand\LVra{r([\LAA,\,\LAbe])}
+\newcommand\LVcomb[2]{#1_1\LAal_1+#1_2\LAal_2+\cdots+#1_{#2}\LAal_{#2}}
+\newcommand\LVck{\LVcomb{k}m}
+\newcommand\LVcn{\LVcomb{k}n}
+\newcommand\LVcs{\LVcomb{x}s}
+\newcommand\LVkk[1]{k_1=k_2=\cdots=k_{#1}=0}
+\newcommand\LVmat[1]{[\LVal{#1}]}
+\newcommand\LVxcol[1]{\LAcol{x_1\\x_2\\\vdots\\x_{#1}}}
+\newcommand\LVdet{|\LVal n|}
+\newcommand\LVreps{r(\LVal s)=r(\LVal s,\,\LAbe)}
+\newcommand\LVstarred{\LAal_1^*,\,\LAal_2^*,\,\cdots,\,\LAal_s^*}
+\newcommand\LVrest{\LAal_1,\,\cdots,\,\LAal_{s-1},\,\LAal_{s+1},\,\cdots,\,\LAal_n}
+\newcommand\LVpick{\LAal_{i_1},\,\LAal_{i_2},\,\cdots,\,\LAal_{i_r}}
+\newcommand\LVthree{\LAal_1,\,\LAal_2,\,\LAal_3}
+\newcommand\LVfour{\LVthree,\,\LAal_4}
+\newcommand\LVcoef{x_1\LAal_1+x_2\LAal_2+x_3\LAal_3}
+\newcommand\LVaug{\bigl[\LAA\;\vdots\;\LAbe\bigr]}
+\newcommand\LVrowop{\xrightarrow{\ \ \text{初等行变换}\ \ }}
+\newcommand\LVechelon[1]{\bigl[\vcenter{\hbox{\begin{tikzpicture}[x=.44em,y=.44em,line width=.37bp,sharp corners]
+ \draw (0,2)--(1,2)--(1,1)--(2,1)--(2,0)--(3,0);
+ \ifnum#1=1\relax\draw[densely dashed](3.4,-.4)--(3.4,2.4);\draw (4,-.2) rectangle (5.35,2.2);\fi
+ \end{tikzpicture}}}\bigr]}
+\newcommand\LVsection[2]{\par\addvspace{7bp}\noindent\hspace*{2em}\LAstep{laPart}{la_vec_#1}\LAmark{1}{\thelaPart、#2}%
+ {\color{LAcyan}\bfseries\LAsize{14.2}{19.5}\LinearTaskReturn{la_vec_#1}\bookcrossref{detail_vec_#1}{\thelaPart、#2}}\par\nobreak\smallskip}
+\newcommand\LVmethod[2]{\par\noindent\hspace*{2em}\LAstep{laMethod}{vec_#1}\LAmark{3}{（\arabic{laMethod}）#2}%
+  \bookcrossref{map_vec_#1}{\textbf{（\arabic{laMethod}）}}\LAcycle\ignorespaces}
+\newcommand\LVitem[2]{\LArow[0]{\hspace*{2em}\LAstep{laCircle}{vec_#1}\bookcrossref{map_vec_#1}{\LAdigit{\value{laCircle}}}#2}}
+\newcommand\LVstar[1]{\bookcrossref{vec_#1_star}{（$*$）}}
+\newcommand\LVstareq[2]{\LArow[3]{\makebox[\linewidth]{\hfill$\displaystyle #2$\hfill\llap{\phantomsection\label{vec_#1_star}（$*$）}}}}
+\newcounter{vecTheorem}
+\newcommand\LVth[1]{\par\indent\LAstep{vecTheorem}{vec_thm_#1}\LAmark{3}{定理 \arabic{vecTheorem}}%
+ \bookcrossref{map_vec_thm_#1}{\textbf{定理\,\arabic{vecTheorem}}}\quad\ignorespaces}
+\newcommand\LVsolpart[1]{\par\noindent\hspace*{2em}\bookcrossref{ex_vec_#1}{\bookanswerstep}\nobreak\ignorespaces}
+\newcommand\LVvcol[1]{\LAal_{#1}=[\,a_{1#1},\,a_{2#1},\,\cdots,\,a_{n#1}\,]\LAT}
+\newcommand\LVcol[3]{\LAcol{#1\\#2\\#3}}
+\newcommand\LVvone{\LVcol110}
+\newcommand\LVvtwo{\LVcol532}
+\newcommand\LVvthree{\LVcol13{-1}}
+\newcommand\LVvfour{\LVcol{-2}2{-3}}
+\newcommand\LVvans{\LVcol752}
+

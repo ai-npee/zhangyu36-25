@@ -1,0 +1,19 @@
+% Native local structures and mathematical forms for the second half of Lecture 5.
+\newcommand\LSBmethod[2]{\par\addvspace{4bp}\noindent\hspace*{2em}\LAstep{laMethod}{sys_#1}\LAmark{3}{（\arabic{laMethod}）#2}%
+ \bookcrossref{map_sys_#1}{\textbf{（\arabic{laMethod}）}}\nobreak\ignorespaces}
+\newcommand\LSBStep[1]{\par\addvspace{4bp}\noindent\hspace*{2em}\bookcrossref{#1}{\bookanswerstep}\ignorespaces}
+\newcommand\LSBCirc[2]{\bookcrossref{map_sys_#1}{\LAcircle{sys_#1}}#2}
+\newcommand\LSBLine[2]{\LSsmall{5}{\LSBCirc{#1}{#2}}}
+\newcommand\LReport{\LAR{\LSstack}}
+\newcommand\LSBAugR{\LAR{\LSaugstack}}
+\newcommand\LSBCommon{\LAB_{s\times n}\LSx=\LSga}
+\newcommand\LSBAf{\LAA_{m\times n}\LSx=\LAbe}
+\newcommand\LSBAj{\LAA\LSx=\LAbe}
+\newcommand\LSBsum{\sum_{i=1}^n a_i}
+\newcommand\LSBarow{[a_1,\;a_2,\;\cdots,\;a_n]}
+\newcommand\LSBDiag[1]{\LAcol{#1&&&\\&#1&&\\&&\ddots&\\&&&#1}}
+\newcommand\LSBMat{\LAcol{2&1&-1\\1&-1&1\\4&5&-5}}
+\newcommand\LSBBas{\LAcol{1\\2\\-1}}
+
+\newcommand\LSBstar{\bookcrossref{ex_sys_orthogonal_star}{（$*$）}}
+\newcommand\LSBlackNote[2]{\bookprintedmathcue[annotation-layout=overlay,direction=above-right,flow=toward-note,side-gap=2.5mm,mark=none,gap=1.7mm,width=23mm]{\LARBlueLine{#1}}{#2}}

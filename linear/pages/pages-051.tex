@@ -1,0 +1,39 @@
+% pages-051; continue the single note owned by Example 3.12 on 050.
+\LAeq[13]{\begin{aligned}[c]
+ &=\LAE-\frac{\LAA^{-1}\LAal(-\LAbe\LAT)}{(-\LAbe\LAT)\LAA^{-1}\LAal-1},\\[9bp]
+ &=\LAE-\frac{\LAA^{-1}\LAal\LAbe\LAT}{1+\LAbe\LAT\LAA^{-1}\LAal},
+\end{aligned}\hspace{2mm}\LAfiftyRankMark}
+\LArow[4]{则$(\LAA+\LAal\LAbe\LAT)^{-1}=[\LAE-(\LAA^{-1}\LAal)(-\LAbe\LAT)]^{-1}\LAA^{-1}$}
+\LAeq[1]{=\left(\LAE-\frac{\LAA^{-1}\LAal\LAbe\LAT}{1+\LAbe\LAT\LAA^{-1}\LAal}\right)\LAA^{-1}
+=\LAA^{-1}-\frac{\LAA^{-1}\LAal\LAbe\LAT\LAA^{-1}}{1+\LAbe\LAT\LAA^{-1}\LAal}.\quad\text{故得证．}}
+\end{booknote}
+\end{bookexample}
+\LAtopic{mat_elementary}{初等矩阵}
+\LAfiftyMethod[定义]{mat_elementary_one}{定义（$\LAE_i(k),\,\LAE_{ij},\,\LAE_{ij}(k)$）}
+\LAfiftyCircle{matrix_elementary_transforms}{初等变换．}
+\LAalphaStart
+\LAfiftyAlpha{matrix_elementary_swap}{互换矩阵中某两行（列）的位置．}
+\LAfiftyAlpha{matrix_elementary_scale}{一个非零常数乘矩阵的某一行（列）．}
+\LAfiftyAlpha{matrix_elementary_add}{将矩阵的某一行（列）的$k$倍加到另一行（列）．}
+\begin{booktext}
+以上三种变换称为\textbf{矩阵的初等行（列）变换}，且分别称为互换、倍乘、倍加初等行（列）变换．
+\end{booktext}
+\LAfiftyCircle{matrix_elementary_def}{初等矩阵．}
+\begin{booktext}
+由单位矩阵经过一次初等变换得到的矩阵称为\textbf{初等矩阵}．
+
+定义：$\LAE_i(k)$（$k\ne0$）表示单位矩阵$\LAE$的第$i$行（或第$i$列）乘非零常数$k$所得的初等矩阵，称为\textbf{倍乘初等矩阵}．
+
+定义：$\LAE_{ij}$表示单位矩阵$\LAE$交换第$i$行与第$j$行（或交换第$i$列与第$j$列）所得的初等矩阵，称为\textbf{互换初等矩阵}．
+
+定义：$\LAE_{ij}(k)$表示单位矩阵$\LAE$的第$j$行的$k$倍加到第$i$行（或第$i$列的$k$倍加到第$j$列）所得的初等矩阵，称为\textbf{倍加初等矩阵}．
+\end{booktext}
+\begin{booknote}
+《高等代数》教材（如北京大学《高等代数》第五版）中一般是上述定义．也有教材将$\LAE_{ij}(k)$表示为$\LAE$的第$i$行的$k$倍加到第$j$行，故考研中所有初等变换的描述均用文字描述代替，以避免出现不同教材中不同的提法所带来的不同定义，考生掌握本质即可，不必纠结于此．考试中为统一不引起歧义，通常以“$\LAP,\LAfiftyQ$”来表示．
+\end{booknote}
+\LAfiftyCircle{matrix_equiv}{矩阵等价．}
+\begin{booktext}
+设$\LAA,\LAB$均是$m\times n$矩阵，若存在可逆矩阵$\LAP_{m\times m},\LAfiftyQ_{n\times n}$，使得$\LAP\LAA\LAfiftyQ=\LAB$，则称$\LAA,\LAB$是\textbf{等价矩阵}，记作$\LAA\cong\LAB$．
+
+设$\LAA$是一个$m\times n$矩阵，则$\LAA$等价于形如$\LAfiftyStd$的矩阵（$\LAE_r$中的$r$等于$r\,(\LAA)$），后者称为$\LAA$的\textbf{等价标准形}．等价标准形是唯一的，即若$r\,(\LAA)=r$，则存在可逆矩阵$\LAP,\LAfiftyQ$，使得
+\end{booktext}

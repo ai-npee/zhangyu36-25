@@ -1,0 +1,53 @@
+% 2025 source physical 242, printed 225.
+\IntCalcSection{9}{变限积分函数的求导}{变限积分函数的求导}
+\begin{booktext}
+之所以将此内容置于此，主要是为了强调变限积分的求导问题，本部分内容主要解决导数计算和基本积分计算的综合问题。
+\end{booktext}
+\subsection{直接求导型}
+\begin{booktext}
+可直接用求导公式\bookcrossref{sem-c09-vlimit-derive-one}{\bookcircled{1}}、\bookcrossref{sem-c09-vlimit-derive-two}{\bookcircled{2}}求导的积分称为直接求导型积分。
+\end{booktext}
+\begin{bookcircleditems}
+\item\label{sem-c09-vlimit-derive-one} $\displaystyle\left[\int_a^{\varphi(x)} f(t)\,\mathrm dt\right]'_{\!x}
+         =f[\varphi(x)]\cdot\varphi'(x)$。
+\item\label{sem-c09-vlimit-derive-two} $\displaystyle\left[\int_{\varphi_1(x)}^{\varphi_2(x)}f(t)\,\mathrm dt\right]'_{\!x}
+         =f[\varphi_2(x)]\cdot\varphi'_2(x)-f[\varphi_1(x)]\varphi'_1(x)$。
+\end{bookcircleditems}
+
+\subsection{换元求导型}
+\begin{booktext}
+先用换元法处理，再用求导公式\bookcrossref{sem-c09-vlimit-derive-one}{\bookcircled{1}}、\bookcrossref{sem-c09-vlimit-derive-two}{\bookcircled{2}}求导的积分称为换元求导型积分。
+\end{booktext}
+\begin{bookexample}[example-9-24]
+设函数 $f(x)$ 在 $[0,+\infty)$ 内可导，$f(0)=0$，其反函数为 $g(x)$。若
+$\displaystyle\int_x^{x+f(x)}g(t-x)\,\mathrm dt=x^2\ln(1+x)$，求 $f(x)$。
+
+\bookrole{解} 令 $t-x=u$，则 $\mathrm dt=\mathrm du$，于是
+\[
+ \int_x^{x+f(x)}g(t-x)\,\mathrm dt=\int_0^{f(x)}g(u)\,\mathrm du=x^2\ln(1+x).
+\]
+将等式 $\displaystyle\int_0^{f(x)}g(u)\,\mathrm du=x^2\ln(1+x)$ 两边对 $x$ 求导，同时注意到 $g[f(x)]=x$，于是有
+\[
+ xf'(x)=2x\ln(1+x)+\frac{x^2}{1+x}.
+\]
+当 $x\ne0$ 时，有 $f'(x)=2\ln(1+x)+\dfrac{x}{1+x}$，两边对 $x$ 积分，得
+\[
+\begin{aligned}
+ f(x)&=\int\left[2\ln(1+x)+\frac{x}{1+x}\right]\mathrm dx
+ =2[\ln(1+x)+x\ln(1+x)-x]+x-\ln(1+x)+C\\
+ &=\ln(1+x)+2x\ln(1+x)-x+C,
+\end{aligned}
+\]
+于是 $\displaystyle\lim_{x\to0^+} f(x)=C$，由于 $f(x)$ 在 $x=0$ 处右连续，且 $f(0)=0$，故 $C=0$，于是
+\[
+ f(x)=\ln(1+x)+2x\ln(1+x)-x\quad(x\geq0).
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-9-25]
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 内非负连续，且
+\[
+ \int_0^x tf(x^2)f(x^2-t^2)\,\mathrm dt=\sin^2(x^2),
+\]
+求 $f(x)$ 在 $[0,\pi]$ 上的平均值。
+% Printed p226 starts the solution. Leave this bookexample open in integration.

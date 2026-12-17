@@ -1,0 +1,59 @@
+% Physical 387 / print 370. Examples 14.11 and 14.12; preserve real cube root.
+\begin{bookexample}[example-14-11]
+设 $D=\{(r,\theta)\mid r\leq1,\,r\leq 2\cos\theta,\,\sin\theta\geq0\}$，
+计算 $\displaystyle\iint_D\left(2x-\dfrac12\right)\mathrm d\sigma$。
+\bookrole{解}
+\par\noindent
+\begin{minipage}[c]{.72\linewidth}
+先画出积分区域 $D$。由 $r\leq1$，知 $x^2+y^2\leq1$；由 $r\leq2\cos\theta$，知 $r^2\leq 2r\cos\theta$，
+即 $x^2+y^2\leq2x$；由 $\sin\theta\geq0$，知 $r\sin\theta\geq0$，即 $y\geq0$，
+则积分区域 $D$ \hyperref[double14-fig-lens-a]{如图(a)中阴影部分所示}。
+此积分区域 $D$ 关于 $x=\dfrac12$ 对称，于是
+\end{minipage}\hfill
+\begin{minipage}[c]{.267\linewidth}\centering
+\phantomsection\label{double14-fig-lens-a}\DoubleLensA
+\end{minipage}\par
+\[
+ \text{原式}=\iint_D2\left(x-\frac12\right)\mathrm d\sigma+
+   \iint_D\frac12\,\mathrm d\sigma,
+\]
+其中 $\displaystyle\iint_D2\left(x-\frac12\right)\mathrm d\sigma=0$，
+$\displaystyle\iint_D\dfrac12\,\mathrm d\sigma=\dfrac12 S_D$，
+$S_D$ 表示阴影部分的面积，此面积有两种解法。
+
+\bookprinciple{法一}
+\[
+ \frac12 S_D=\int_{\frac12}^1\sqrt{1-x^2}\,\mathrm dx
+ \overset{\text{\booknavigationanchor{double14-lens-star}$(*)$}}{=}
+ \left.\left(\frac12\arcsin x+\frac{x}{2}\sqrt{1-x^2}\right)\right|_{\frac12}^1
+ =\frac{\pi}{6}-\frac{\sqrt3}{8},
+\]
+其中 \booknavigationlink{double14-lens-star}{$(*)$} 处来自
+$\displaystyle\int\sqrt{a^2-x^2}\,\mathrm dx=\dfrac{a^2}{2}\arcsin\dfrac{x}{a}
+  +\dfrac{x}{2}\sqrt{a^2-x^2}+C$。
+\bookprinciple{法二}\hyperref[double14-fig-lens-b]{如图(b)所示}，
+\[
+\begin{aligned}
+ \frac12 S_D&=S_{\text{扇形}AOC}-S_{\text{三角形}AOB}\\
+ &=\frac16\cdot\pi\cdot1^2-\frac12\cdot\frac{\sqrt3}{2}\cdot\frac12
+ =\frac{\pi}{6}-\frac{\sqrt3}{8}.
+\end{aligned}
+\]
+\begin{booktext}
+故原式 $=\dfrac{\pi}{6}-\dfrac{\sqrt3}{8}$。
+\end{booktext}
+\begin{center}
+\phantomsection\label{double14-fig-lens-b}\DoubleLensB
+\end{center}
+\end{bookexample}
+
+\bookneedspace{36mm}
+\begin{bookexample}[example-14-12]
+设 $J_i=\displaystyle\iint_{D_i}\sqrt[3]{x-y}\,\mathrm dx\,\mathrm dy$（$i=1,2,3$），其中
+$D_1=\{(x,y)\mid0\leq x\leq1,\,0\leq y\leq1\}$，
+$D_2=\{(x,y)\mid0\leq x\leq1,\,0\leq y\leq\sqrt x\}$，
+$D_3=\{(x,y)\mid0\leq x\leq1,\,x^2\leq y\leq1\}$，则\bookchoiceblank。
+\bookchoices[mode=four,label=paren]
+ {$J_1<J_2<J_3$}{$J_3<J_1<J_2$}{$J_2<J_3<J_1$}{$J_2<J_1<J_3$}
+\bookrole{解}应选(B)。
+% p371 takes over Example 14.12 with figure (a) justification.

@@ -1,0 +1,39 @@
+% Original printed 413: detail map of multi-term conclusions and common inequalities.
+\begin{bookguidedmap}[bookblue!72!cyan]{190}
+ \tikzset{stitle/.style={anchor=north,align=center,text=black,font=\zhangyuSong\fontsize{10.2bp}{13.5bp}\selectfont,inner sep=1mm},
+ stext/.style={anchor=north,align=left,text width=#1,inner sep=.8mm,font=\zhangyuSong\fontsize{9.5bp}{15bp}\selectfont}}
+ \node[stitle] (top) at (87,3) {\SeriesSixteenMark{conclusions-multi}\SeriesSixteenGoBody{conclusions-multi}{11.3 多通项结论}};
+ \node[stext=145mm] (body) at (88,17) {
+  \bookcircled{1} 若 $\sum_{n=1}^{\infty}a_n,\ \sum_{n=1}^{\infty}b_n$ 均收敛，则 $\sum_{n=1}^{\infty}(a_n\pm b_n)$ 收敛。\\[.42em]
+  \bookcircled{2} 若 $\sum_{n=1}^{\infty}a_n$ 收敛，$\sum_{n=1}^{\infty}b_n$ 发散，则 $\sum_{n=1}^{\infty}(a_n\pm b_n)$ 发散。\\[.42em]
+  \bookcircled{3} 若 $\sum_{n=1}^{\infty}a_n$ 发散，$\sum_{n=1}^{\infty}b_n$ 发散，则\\[-.15em]
+  $\displaystyle\left\{\begin{aligned}
+  &\text{当 }a_n\ge0,b_n\ge0\text{ 时，}\sum_{n=1}^{\infty}(a_n+b_n)\text{ 发散，}\\
+  &\text{当 }a_n,b_n\text{ 任意时，}\sum_{n=1}^{\infty}(a_n\pm b_n)\text{ 不定（见“（十一）（2）的\bookcircled{6}”）。}
+  \end{aligned}\right.$\\[.42em]
+  \bookcircled{4} 若 $\sum_{n=1}^{\infty}a_n,\ \sum_{n=1}^{\infty}b_n$ 均收敛，则\\[-.13em]
+  $\displaystyle\left\{\begin{aligned}
+    &\text{当 }a_n\ge0,b_n\ge0\text{ 时，}\sum_{n=1}^{\infty}a_nb_n\text{ 收敛 }
+        \left(a_nb_n\le\frac{a_n^2+b_n^2}{2}\right)\text{，}\\
+    &\text{当 }a_n\text{ 任意、}b_n\ge0\text{ 时，}\sum_{n=1}^{\infty}|a_n|b_n\text{ 收敛 }
+       \left(\lim_{n\to\infty}\frac{|a_n|b_n}{b_n}
+             =\lim_{n\to\infty}|a_n|=0\right)\text{，}\\
+    &\text{当 }a_n,b_n\text{ 任意时，}\sum_{n=1}^{\infty}a_nb_n\text{ 不定（见“（十一）（2）的\bookcircled{3}”）。}
+  \end{aligned}\right.$\\[.42em]
+  \bookcircled{5} 设 $a,b,c$ 为非零常数，且 $aa_n+bb_n+cc_n=0$，则在
+  $\sum_{n=1}^{\infty}a_n,\ \sum_{n=1}^{\infty}b_n$ 和 $\sum_{n=1}^{\infty}c_n$ 中
+  只要有两个级数是收敛的，另一个必收敛};
+ \draw[guideedge] (top.south)--(body.north);
+
+ \node[stitle] (ineq) at (87,133) {\SeriesSixteenMark{conclusions-inequalities}\SeriesSixteenGoBody{conclusions-inequalities}{11.4 常用不等关系}};
+ \node[stext=145mm] (details) at (88,149) {
+  \bookcircled{1} $\lim_{n\to\infty}a_n=0\Rightarrow |a_n|<\frac12,\ n\to\infty$。\\[.42em]
+  \bookcircled{2} $\lim_{n\to\infty}a_n=a\ne0\Rightarrow |a_n|>\frac{|a|}{2},\ n\to\infty$。\\[.42em]
+  \bookcircled{3} $\sum_{n=1}^{\infty}a_n$ 收敛 $\Rightarrow\lim_{n\to\infty}a_n=0\Rightarrow|a_n|<\frac12
+    \Rightarrow |a_nb_n|<\frac12|b_n|,\ n\to\infty$。\\[.42em]
+  \bookcircled{4} $\sum_{n=1}^{\infty}a_n,\ \sum_{n=1}^{\infty}b_n$ 均收敛
+    $\Rightarrow\left\{\begin{smallmatrix}\lim_{n\to\infty}a_n=0\Rightarrow|a_n|<\frac12,\\
+       \lim_{n\to\infty}b_n=0\Rightarrow|b_n|<1\end{smallmatrix}\right.
+       \Rightarrow a_n^2b_n^2<\frac14b_n^2<\frac14|b_n|,\ n\to\infty$};
+ \draw[guideedge] (ineq.south)--(details.north);
+\end{bookguidedmap}

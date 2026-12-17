@@ -1,0 +1,53 @@
+% 2025 source physical 310, printed 293.
+由 $\dfrac{P_1}{P_2}=\dfrac54$，得 $6H^2-10H-4=0$，解得 $H=-\dfrac13$（舍去），$H=2$。
+\end{bookexample}
+
+\IntApplySection{gravity}{\IntApplyGravityTitle}
+\begin{booktext}
+设有一长度为 $l$、线密度为常数 $\mu$ 的细棒，在与细棒右端的距离为 $a$ 处有一质量为
+$m$ 的质点 $M$（\IntApplyRef{gravityrod}{见图}），已知引力常量为 $G$，则质点 $M$
+与细棒之间的引力的大小为 $\displaystyle\IntApplyGravityFormula$。
+
+{\centering\IntApplyFigureMark{gravityrod}\IntApplyGravityRod\par}
+\end{booktext}
+
+\begin{bookexample}[example-12-4]
+设沿 $y$ 轴上的区间 $[0,1]$ 放置一长度为 $1$ 且线密度为 $\rho$ 的均匀细杆，
+在 $x$ 轴上 $x=1$ 处有一单位质点，则该细杆对此质点的引力（$G$ 为引力常量）沿 $x$ 轴正向的分力为\bookblank。
+
+\bookrole{解}应填 $-\dfrac{\sqrt2}{2}G\rho$。
+
+\noindent\begin{minipage}[c]{.69\linewidth}
+\indent 依题意画出直角坐标系\IntApplyRef{rodprojection}{如图所示}，用微元法。
+取 $y$ 轴上的 $[y,y+\mathrm dy]\subset[0,1]$，此微段细杆对质点的引力大小为
+$\mathrm dF=G\cdot\dfrac{\rho\,\mathrm dy}{1+y^2}$，其在 $x$ 轴正向的分力为
+\[
+ \mathrm dF_x=\frac{-1}{\sqrt{1+y^2}}\,\mathrm dF
+   =-\frac{G\rho\,\mathrm dy}{(1+y^2)^{3/2}},
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.29\linewidth}\centering
+ \IntApplyFigureMark{rodprojection}\IntApplyGravityProjection
+\end{minipage}\par
+于是该细杆对此质点的引力沿 $x$ 轴正向的分力为
+\[
+ F_x=\int_0^1\left[-\frac{G\rho}{(1+y^2)^{3/2}}\right]\mathrm dy
+ \booklongequal{\scriptstyle\text{令 }y=\tan t}
+ -G\rho\int_0^{\pi/4}\cos t\,\mathrm dt=-\frac{\sqrt2}{2}G\rho .
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-12-5]
+将地面上质量为 $m$ 的物体竖直举高 $H$ 米，求克服重力所做的功 $W(H)$。
+
+\bookrole{解}设地球的半径为 $R$、质量为 $M$，引力常数为 $G$，则
+\[
+ W(H)=\int_R^{R+H}\frac{GMm}{x^2}\,\mathrm dx
+     =GMm\left(\frac1R-\frac1{R+H}\right).
+\]
+\end{bookexample}
+
+\begin{booknote}
+为了摆脱地球引力所做的功为 $\displaystyle\lim_{H\to+\infty}W(H)=\dfrac{GMm}{R}$，
+可以记作 $\displaystyle\int_R^{+\infty}\dfrac{GMm}{x^2}\,\mathrm dx$。
+\end{booknote}

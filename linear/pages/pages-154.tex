@@ -1,0 +1,33 @@
+% 印154，物理170。例9.15(1)续证后(2)；六、变换与分解。
+\Needspace{80mm}
+此方程组的系数矩阵为$\begin{bmatrix}
+1&0&0&\cdots&0&0\\-1&1&0&\cdots&0&0\\0&-1&1&\cdots&0&0\\\vdots&\vdots&\vdots&&\vdots&\vdots\\0&0&0&\cdots&1&0\\0&0&0&\cdots&-1&1
+\end{bmatrix}$，可逆，故只有零解$x_1=x_2=\cdots=x_{n-1}=x_n=0$，于是
+\LArow[6]{当$\LQx=\LQvec x\ne\LAZ$时，$2\LQfun>0$，即$\LQfun$正定．}
+\LSBanswer{quad15_min}{解}由\bookcrossref{quad15_pos}{（1）}，当$x_n=a$时，
+\LAeq[5]{\begin{aligned}
+2f(x_1,\,x_2,\,\cdots,\,a)&=\LQTmin+a^2\\[4bp]
+&=\frac1n[\LQTmin]\cdot(1^2+1^2+\cdots+1^2)+a^2\\[4bp]
+&\ge\frac{[x_1+(x_2-x_1)+(x_3-x_2)+\cdots+(x_{n-1}-x_{n-2})+(a-x_{n-1})]^2}{n}+a^2\\[5bp]
+&=\frac{a^2}n+a^2=\frac{a^2(n+1)}n=\frac{2(n+1)}n,
+\end{aligned}}
+\LArow[6]{故$a=\sqrt2$．且当$x_1=x_2-x_1=x_3-x_2=\cdots=x_{n-1}-x_{n-2}=a-x_{n-1}$时，即$x_i=\dfrac{\sqrt2 i}n\,(i=1,\,2,\,\cdots,\,n-1)$时，等号成立，故最小值为$\dfrac{n+1}n$，且$\left.\dfrac{n+1}n\right|_{n=3}=\dfrac43$，最小值点为$\left[\,\dfrac{\sqrt2}3,\,\dfrac{2\sqrt2}3,\,\sqrt2\,\right]\LAT$．}
+\end{booktext}
+\end{bookexample}
+\LQPart{science}{现代科学的数学基础初探}
+\LAtopic{quad_transforms}{变换与分解}
+\begin{booktext}
+设二次型$f(x,\,y)={}$\begin{tikzpicture}[baseline=(f.base),inner sep=0pt,outer sep=0pt]
+\node(f){$\LQTEll$};\node[anchor=base west](g)at(f.base east){$ {}-\LQTHyp$};
+\foreach \x/\word in {f/椭圆成分,g/双曲线成分}{
+ \draw[laedge](\x.south west)--(\x.south east);
+ \node[lanote,anchor=south](t\x)at([xshift=4bp,yshift=6bp]\x.north){\word};
+ \draw[latip]([yshift=-4bp]\x.north)--([xshift=1bp]t\x.south);}
+\end{tikzpicture}$ {}=1-\rho^2\,(a,\,b>0)$，其中$|\rho|<1$，是调节椭圆与双曲线权重的参数．这是一种重要的圆锥曲线．将其简单变形，即得到
+\LArow[4]{\hfill$\displaystyle\frac1{1-\rho^2}\left(\LQTEll-\LQTHyp\right)=1.$\hfill\null}
+其大致图形如\bookcrossref{quad_fig_ellipse}{图}所示．
+\end{booktext}
+\LAfig{154-001}
+\LAmethod{quad_transforms_1}{放缩、平移变换}
+\begin{booktext}
+\LAcircle{quad_original}（原初）当$\rho=0$，$a=b=1$时，为$x^2+y^2=1$，单位圆．

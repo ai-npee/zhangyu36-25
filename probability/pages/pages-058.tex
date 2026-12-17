@@ -1,0 +1,41 @@
+% source-page: pages-058
+\pbturn
+\pbDCondition{pbDIndependentFactor}{分离变量}设$(X,Y)\sim f(x,y)$，$X\sim f_X(x)$，$Y\sim f_Y(y)$，则$X$与$Y$相互独立$\Leftrightarrow f(x,y)=h(x)g(y)$．
+\end{booktext}
+\begin{booknote}[before skip=10bp,after skip=7bp,fontupper=\pbsize{9.02}{15.8}]
+\pbterm{证}\quad 充分性．若$X$，$Y$相互独立，则$f(x,y)=f_X(x)\cdot f_Y(y)=h(x)g(y)$．显然成立．
+\pbgap{6}
+\noindent 必要性．若$f(x,y)=h(x)g(y)$，由归一性，得$\displaystyle\pbDFullInt\!\pbDFullInt h(x)g(y)\mathrm dx\mathrm dy=\pbDFullInt h(x)\mathrm dx\pbDFullInt g(y)\mathrm dy=1$．
+\pbgap{5}
+\pbBLead{又}{\begin{pbAligned}[t]
+ f_X(x)&=\pbDFullInt f(x,y)\mathrm dy=h(x)\pbDFullInt g(y)\mathrm dy,\\[5bp]
+ f_Y(y)&=\pbDFullInt f(x,y)\mathrm dx=g(y)\pbDFullInt h(x)\mathrm dx,\end{pbAligned}}
+\pbgap{4}
+\noindent 故$f_X(x)f_Y(y)=h(x)\cdot g(y)\cdot1=f(x,y)$，则$X$，$Y$相互独立．
+\end{booknote}
+\begin{booktext}
+由此可有如下一些重要判别方法．
+\setcounter{pbring}{0}
+\pbRule{pbDNotRect}若$f(x,y)$的非零区域不是矩形（包括无界广义矩形），则$X$与$Y$不独立．
+\end{booktext}
+\begin{booknote}[before skip=10bp,after skip=8bp,fontupper=\pbsize{9.02}{15.8}]
+根据独立的充要条件：$f(x,y)=f_X(x)\cdot f_Y(y)$，独立必须要此条件成立．这里关于$f_X(x)$，它的正概率密度区间是个区间，这就意味着这个区间总有个$(a,b)$，同理，$f_Y(y)$的正概率密度区间也有个区间$(c,d)$，因此$f_X(x)$的正概率密度区间$(a,b)$和$f_Y(y)$的正概率密度区间$(c,d)$构成了二维上的一个矩形，也就是$f_X(x)\cdot f_Y(y)$的正概率密度是个矩形．\par
+\noindent 当然也可以广义的，比如$(a,b)$是$(-\infty,+\infty)$，所以这里就是$y=c$和$y=d$这两条线所形成的延伸到正无穷的一个矩形，同理$(c,d)$也可以是$(-\infty,+\infty)$，所以既然$f(x,y)=f_X(x)\cdot f_Y(y)$要成立，就说明$f(x,y)$的正概率密度区域也必须是个矩形，这是从定义出发去理解的．如果$f(x,y)$的非零区域不是矩形，那么$X$与$Y$一定是不独立的．
+\end{booknote}
+\begin{booktext}
+\pbRule{pbDNotSep}若$f(x,y)$不能分解成仅含$x,y$的两个一元函数的乘积，则$X$与$Y$不独立．
+\end{booktext}
+\begin{booknote}[before skip=10bp,after skip=10bp,fontupper=\pbsize{9.02}{15.8}]
+根据充要条件：$f(x,y)=f_X(x)\cdot f_Y(y)$，这个等式要成立，就要变量可分离，等式右边就是只含$x$的$f_X(x)$与只含$y$的$f_Y(y)$两个函数的乘积$f_X(x)\cdot f_Y(y)$，而这个乘积等于$f(x,y)$．所以在独立的情况下，$x$与$y$一定变量可分离．如果不能变量分离，那么$X$与$Y$一定不独立．这也是从定义出发来理解的．
+\end{booknote}
+\begin{booktext}
+\pbRule{pbDRectSep}若$f(x,y)$的非零区域是矩形，且$f(x,y)$可分离变量，即$f(x,y)=h(x)g(y)$，则$X$与$Y$独立．
+\end{booktext}
+\begin{booknote}[before skip=9bp,after skip=9bp,fontupper=\pbsize{9.02}{15.8}]
+结合\pbR{pbDNotRect}与\pbR{pbDNotSep}两条的判断，若$f(x,y)$的非零区域是矩形，且$f(x,y)$能分解成仅含$x,y$的两个一元函数的乘积，那么$X$与$Y$一定是独立的．这里$f_X(x)$在它的正概率密度区间$(a,b)$里面满足归一性，在它的正概率密度区间$(c,d)$里面$f_Y(y)$满足归一性，$f_X(x)$与$f_Y(y)$的乘积一定等于$f(x,y)$，而等式左边$f(x,y)$也满足归一性，也就是$f(x,y)=f_X(x)\cdot f_Y(y)$．
+\end{booknote}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbDCondition{pbDIndependentFunctions}{独立子集及函数}\pbId{pbDIndependentSubset}若$X_1,X_2,\cdots,X_n$相互独立，则其中任意$k(2\leqslant k\leqslant n)$个随机变量也相互独立．
+\pbRule{pbDIndependentImages}若$X_1,X_2,\cdots,X_n$相互独立，则其函数$g_1(X_1),g_2(X_2),\cdots,g_n(X_n)$也相互独立．
+\end{booktext}

@@ -1,0 +1,55 @@
+% Original printed 452 / physical 469. Examples16.66–67, opens 16.68.
+\begin{bookexample}[example-16-66]
+求幂级数 $\sum_{n=0}^{\infty}\frac{x^{2n+2}}{(n+1)(2n+1)}$ 的收敛域及和函数。
+\bookrole{解}由
+$\lim_{n\to\infty}\left|\frac{\dfrac{x^{2n+4}}{(n+2)(2n+3)}}
+     {\dfrac{x^{2n+2}}{(n+1)(2n+1)}}\right|=x^2$，
+则当 $|x|<1$ 时，幂级数绝对收敛；当 $|x|>1$ 时，幂级数发散。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又当 $x=\pm1$ 时，级数 $\sum_{n=0}^{\infty}\frac1{(n+1)(2n+1)}$ 收敛，所以幂级数的收敛域为 $[-1,1]$。
+
+\bookproseparagraph 记 $S(x)=\sum_{n=0}^{\infty}\frac{x^{2n+2}}{(n+1)(2n+1)}$，$x\in[-1,1]$，
+对 $S(x)$ 求导并由公式\eqref{series16_power_artanh}，得
+\[
+ S'(x)=2\sum_{n=0}^{\infty}\frac{x^{2n+1}}{2n+1}=\ln\frac{1+x}{1-x},\quad x\in(-1,1),
+\]
+因为 $S'(0)=0$，$S(0)=0$，所以当 $x\in(-1,1)$ 时，有
+\[
+ S(x)=\int_0^x S'(t)\,\mathrm dt+S(0)=(1+x)\ln(1+x)+(1-x)\ln(1-x).
+\]
+又
+\[
+ S(1)=\lim_{x\to1^-}S(x)=2\ln2,\qquad S(-1)=\lim_{x\to(-1)^+}S(x)=2\ln2,
+\]
+所以
+\[
+ S(x)=\begin{cases}
+ (1+x)\ln(1+x)+(1-x)\ln(1-x),&x\in(-1,1),\\
+ 2\ln2,&x=\pm1 .
+ \end{cases}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-67]
+求幂级数 $\sum_{n=0}^{\infty}(n+1)(n+3)x^n$ 的收敛域及和函数。
+\bookrole{解}记幂级数的系数 $a_n=(n+1)(n+3)$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为
+$\lim_{n\to\infty}\frac{|a_{n+1}|}{|a_n|}
+=\lim_{n\to\infty}\frac{(n+2)(n+4)}{(n+1)(n+3)}=1$，所以收敛半径 $R=1$。
+
+\bookproseparagraph 当 $x=\pm1$ 时，级数 $\sum_{n=0}^{\infty}(n+1)(n+3)$ 和
+$\sum_{n=0}^{\infty}(n+1)(n+3)(-1)^n$ 都发散，故收敛域为 $(-1,1)$。
+
+\bookproseparagraph 设 $S(x)=\sum_{n=0}^{\infty}(n+1)(n+3)x^n$，$x\in(-1,1)$，
+由公式\eqref{series16_power_poly}得 $a=0,\ b=1,\ c=4,\ d=3$，所以
+\[
+ S(x)=\frac{2x^2}{(1-x)^3}+\frac{5x}{(1-x)^2}+\frac3{1-x}
+ =\frac{3-x}{(1-x)^3},\quad x\in(-1,1).
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-68]
+求幂级数 $\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{2n+1}}{n(2n-1)}$ 的收敛域及和函数 $S(x)$。

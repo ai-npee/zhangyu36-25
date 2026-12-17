@@ -1,0 +1,49 @@
+% Source page: pages-168
+\begin{booktext}
+\begin{bookquestions}
+\item \booknavigationanchor{chsix_parameter_absent}\booknavigationlink{chsix_parameter_absent_map}{\textbf{\ChapterSixUnparamCase}}
+\item \booknavigationanchor{chsix_parameter_present}\booknavigationlink{chsix_parameter_present_map}{\textbf{\ChapterSixParamCase}}
+\end{bookquestions}
+
+\setcounter{chsixparametertype}{0}
+\ChapterSixParameterType[chsix_type_fixed_body][chsix_type_fixed_map]{$f(x)=k$。}
+\begin{bookexample}[example-6-42]
+若方程 $x^x(1-x)^{1-x}=k$ 在区间 $(0,1)$ 内有且仅有两个不同的实根，求 $k$ 的取值范围。
+
+\bookrole{解}令 $f(x)=x^x(1-x)^{1-x}$，$0<x<1$，则 $\ln f(x)=x\ln x+(1-x)\ln(1-x)$，且
+\[
+\lim_{x\to0^+}\ln f(x)
+=\lim_{x\to0^+}\frac{\ln x}{\frac1x}
+ +\lim_{x\to0^+}(1-x)\ln(1-x)
+=\lim_{x\to0^+}\frac{\frac1x}{-\frac1{x^2}}+0=0,
+\]
+即 $\lim_{x\to0^+}f(x)=1$；又 $\lim_{x\to1^-}\ln f(x)=\lim_{x\to1^-}x\ln x+\lim_{x\to1^-}(1-x)\ln(1-x)=0$，即 $\lim_{x\to1^-}f(x)=1$。
+
+补充 $f(x)$ 在 $x=0$ 与 $x=1$ 处的定义，令 $f(0)=f(0^+)=1$，$f(1)=f(1^-)=1$，于是 $f(x)$ 成为 $[0,1]$ 上的连续函数。
+
+又
+\[
+\begin{aligned}
+\relax[\ln f(x)]'&=\frac1{f(x)}f'(x)=\ln x+1-\ln(1-x)-(1-x)\cdot\frac1{1-x}\\
+&=\ln x-\ln(1-x)=\ln\frac{x}{1-x},
+\end{aligned}
+\]
+于是
+\[
+f'(x)=f(x)\ln\frac{x}{1-x}.
+\]
+令 $f'(x)=0$，得 $x=\dfrac12$，当 $0<x<\dfrac12$ 时，$f'(x)<0$；当 $\dfrac12<x<1$ 时，$f'(x)>0$。故 $f(x)$ 在 $\left(0,\dfrac12\right]$ 上单调减少，在 $\left[\dfrac12,1\right)$ 上单调增加，$x=\dfrac12$ 为最小值点，且
+\[
+f_{\min}(x)=f\left(\frac12\right)=\left(\frac12\right)^{\frac12}\left(1-\frac12\right)^{1-\frac12}=\frac12.
+\]
+由介值定理，当 $\dfrac12<k<1$ 时，方程在区间 $\left(0,\dfrac12\right)$ 与 $\left(\dfrac12,1\right)$ 内各有一个实根，即在区间 $(0,1)$ 内有且仅有两个不同的实根。
+\end{bookexample}
+
+\begin{bookexample}[example-6-43]
+求方程 $(x+2)e^{\frac1x}-k=0$ 不同实根的个数，其中 $k$ 为参数。
+
+\bookrole{解}令 $f(x)=(x+2)e^{\frac1x}-k$，$x\in(-\infty,0)\cup(0,+\infty)$，则
+\[
+f'(x)=e^{\frac1x}-\frac{x+2}{x^2}e^{\frac1x}
+=e^{\frac1x}\cdot\frac{x^2-x-2}{x^2}\booklongequal{\text{令}}0,
+\]

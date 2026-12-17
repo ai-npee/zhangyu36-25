@@ -1,0 +1,46 @@
+% Source page: pages-156. Continuation of p155 example-6-29; no new heading.
+将 $f(x)$ 在 $x_0$ 处展开，对任意的 $x\in[a,b]$，有
+\[
+f(x)=f(x_0)+\frac12 f''(\xi)(x-x_0)^2,
+\]
+其中 $\xi$ 介于 $x$ 与 $x_0$ 之间，所以
+\[
+|f(x)-f(x_0)|\ge\frac12(x-x_0)^2.
+\]
+\par 由于 $f(a)=f(b)=0$，因此
+\[
+|f(x_0)|\ge\frac12(x_0-a)^2,\qquad |f(x_0)|\ge\frac12(x_0-b)^2,
+\]
+所以
+\[
+\SixSquareLowerBoundCue
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-6-30]
+设函数 $f(x)$ 在 $(-\infty,+\infty)$ 内具有二阶导数，若对任意的 $x\in\mathbb R$，都有 $|f(x)|\le1$，$|f''(x)|\le1$，证明：$|f'(x)|\le\sqrt2$。
+
+\bookrole{分析}当 $x,x_0$ 无提示时，选择任意点 $x_0$，并以关于 $x_0$ 对称的两点 $x_0+h$ 与 $x_0-h$ 为 $x$。
+
+\bookrole{证}任给 $h>0$，将 $f(x+h)$ 与 $f(x-h)$ 都在 $x$ 处展开，得
+\Needspace{37mm}
+\par\noindent\makebox[\linewidth][c]{$\SixPairedTaylorRows$}\par\smallskip
+其中 $\xi_1$ 介于 $x$ 与 $x+h$ 之间，$\xi_2$ 介于 $x$ 与 $x-h$ 之间。
+
+\ref{mvt-eq-taylor-plus}$-$\ref{mvt-eq-taylor-minus} 得
+\[
+2f'(x)h=f(x+h)-f(x-h)-\frac{f''(\xi_1)}2 h^2+\frac{f''(\xi_2)}2 h^2,
+\]
+所以
+\[
+|f'(x)|\le\frac{|f(x+h)|+|f(x-h)|}{2h}
++\frac{|f''(\xi_1)|}{4}h+\frac{|f''(\xi_2)|}{4}h.
+\]
+\par 因为 $|f(x)|\le1$，$|f''(x)|\le1$，所以 $|f'(x)|\le\dfrac1h+\dfrac12h$。又因为 $\dfrac1h+\dfrac12h\ge\sqrt2$，当且仅当 $h=\sqrt2$ 时，$\dfrac1h+\dfrac12h$ 取得最小值 $\sqrt2$，所以 $|f'(x)|\le\sqrt2$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-31]
+设函数 $f(x)$ 在 $[0,1]$ 上存在二阶导数，且对于任意 $x\in[0,1]$，$|f''(x)|\le1$。若 $f(x)$ 在区间 $(0,1)$ 内取到最大值。证明：$|f'(0)|+|f'(1)|\le1$。
+
+\bookrole{证}设 $a\in(0,1)$ 是 $f(x)$ 的最大值点，则 $a$ 是 $f(x)$ 的极大值点，故
+\SixWavePrinted[则取 $a$ 为 $x_0$]{$f'(a)=0$}。\par\vspace{4.7mm}

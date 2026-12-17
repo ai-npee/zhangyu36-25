@@ -1,0 +1,13 @@
+% A column at fixed u, v lies between u/2 and u.
+\begin{scope}[shift={([xshift=32mm,yshift=-10mm]target.east)}]
+ \draw[probarr] ([xshift=.5mm]target.north east) to[out=14,in=156](-2,11.8);
+ \node[probtxt] at(8.5,19){$v<u<2v,v>0$};
+ \fill[pblight!35] (0,0)--(5.6,10.4)--(10.4,6.3)--cycle;
+ \draw[probink] (5.6,10.4)--(0,0)--(10.4,6.3);
+ \draw[probarr] (-3,0)--(20,0)node[below=.6mm,probtxt]{$u$};
+ \draw[probarr] (0,-6.3)--(0,15)node[right=.65mm,probtxt]{$v$};
+ \draw[probarr] (4,-6.3)--(4,12.6);
+ \node[probtxt,below left=.3mm] at(0,0){$O$};
+ \node[probtxt,right=.5mm]at(7,10.4){$u=v$};
+ \node[probtxt,right=.4mm]at(10.6,6.3){$u=2v$};
+\end{scope}

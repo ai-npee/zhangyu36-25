@@ -1,0 +1,99 @@
+% The two plane-position tables are native paths, not imported pictures.
+\begin{lamap}{183}{1854}{192}
+\setcounter{laMapMain}{4}\setcounter{laMapSub}{0}
+\node[laroot](geom)at(719,212){\LShead{geometry}{线性方程组的几何意义（仅数学一）}};
+\LSbox{geom}{232}{271}{1213}{603}
+\begin{scope}[font=\LAsize{8.15}{11.9}]
+\LSrow{244}{295}{设线性方程组}
+\node at(712,360){$\left\{\begin{array}{@{}l@{}}
+a_1x+b_1y+c_1z=d_1,\\a_2x+b_2y+c_2z=d_2,\\a_3x+b_3y+c_3z=d_3.\end{array}\right.$};
+\LSrow{244}{468}{记}
+\node[anchor=east] at(564,468){$\LAA=$};
+\draw[line width=.34bp] (574,420)--(568,420)--(568,516)--(574,516) (677,420)--(683,420)--(683,516)--(677,516);
+\node at(722,468){，$\overline{\LAA}=$};
+\draw[line width=.34bp] (767,420)--(761,420)--(761,516)--(767,516) (913,420)--(919,420)--(919,516)--(913,516);
+\node at(939,468){，};
+\foreach \i/\v in {1/436,2/468,3/500}{
+ \foreach \x/\a in {586/a,626/b,666/c,777/a,818/b,859/c,900/d}{\node at(\x,\v){$\a_{\i}$};}
+ \draw[laedge] (626,\v)ellipse[x radius=53\LAunit,y radius=14\LAunit];
+ \draw[laedge] (900,\v)ellipse[x radius=14\LAunit,y radius=15\LAunit];}
+\draw[latip](581,422) to[bend right=25](500,430)node[lanote,anchor=east]{表达平面$\Pi_i$的方向};
+\draw[latip](910,421) to[bend left=10](979,422)node[lanote,anchor=west]{表达确定方向后$\Pi_i$的位置};
+\LSfit{244}{545}{950}{且$\Pi_i$（$i=1,\,2,\,3$）表示第$i$张平面：$a_ix+b_iy+c_iz=d_i$，$\LAal_i$（$i=1,\,2,\,3$）表示第$i$张平面的法向量}
+\LSrow{244}{580}{$[\,a_i,\,b_i,\,c_i\,]$，即$\LAA$的行向量，$\LAbe_i$（$i=1,\,2,\,3$）表示$[\,a_i,\,b_i,\,c_i,\,d_i\,]$，即$\overline{\LAA}$的行向量．}
+\end{scope}
+\node[laleaf](yes)at(453,671){\LSdirect{geo_yes}{方程组有解的情形}{方程组有解的情形}};
+\node[laleaf](no)at(996,671){\LSdirect{geo_no}{方程组无解的情形}{方程组无解的情形}};
+\draw[laedge](geom.south |- 0,603)--(geom.south |- 0,624)--(yes.north |- 0,624)--(yes.north)
+ (geom.south |- 0,624)--(no.north |- 0,624)--(no.north);
+\LSbox{yes}{211}{716}{730}{1410}
+\LSbox{no}{746}{716}{1250}{1681}
+\begin{scope}[font=\LAsize{7.7}{12.5},every node/.append style={align=center},line width=.33bp,line join=round]
+\newcommand\LSplanegrid[6]{%
+ \draw[line width=.65bp](#1,736)--(#4,736) (#1,#5)--(#4,#5);
+ \draw(#2,736)--(#2,#5) (#3,736)--(#3,#5);
+ \foreach \z in {#6}{\draw(#1,\z)--(#4,\z);}
+ \node at({(#1+#2)/2},758){图形};\node at({(#2+#3)/2},758){几何意义};\node at({(#3+#4)/2},758){代数表达};}
+\LSplanegrid{221}{355}{488}{719}{1389}{781,942,1118,1290}
+\LSplanegrid{756}{890}{1012}{1240}{1657}{781,992,1205,1416}
+\newcommand\LSraug{r\,(\overline{\LAA})}
+\newcommand\LSpltag[5]{%
+ \node at(#1,#2){#3};
+ \node[lanote] at (#1,{#2+55}){#4};
+ \draw[LAcyan,line width=.32bp,decorate,decoration={snake,amplitude=.53bp,segment length=4bp,post length=0pt}]
+ ({#1-#5},{#2-2})--({#1+#5},{#2-2}) ({#1-#5},{#2+31})--({#1+#5},{#2+31});
+ \draw[latip](#1,{#2+31})--(#1,{#2+43});}
+\node at(421,860){三张平面相\\交于一点};
+\node at(421,1030){三张平面相\\交于一条\\直线};
+\node at(421,1203){两张平面重\\合，第三张\\平面与之\\相交};
+\node at(421,1339){三张平面\\重合};
+\node at(603,861){$\LSra=\LSraug=3$};
+\node at(603,968){$\LSra=\LSraug=2$，};
+\LSpltag{603}{1038}{且$\LAbe_1,\,\LAbe_2,\,\LAbe_3$中任意\\两个向量都线性无关}{任何两个面都不重合}{94}
+\node at(603,1146){$\LSra=\LSraug=2$，};
+\LSpltag{603}{1212}{且$\LAbe_1,\,\LAbe_2,\,\LAbe_3$中有两\\个向量线性相关}{存在两个面重合}{87}
+\node at(603,1339){$\LSra=\LSraug=1$};
+\node at(951,886){三张平面\\两两相交，\\且交线相\\互平行};
+\node at(951,1098){两张平面\\平行，第\\三张平面\\与它们\\相交};
+\node at(951,1310){三张平面\\相互平行\\但不重合};
+\node at(951,1537){两张平面\\重合，第\\三张平面\\与它们平\\行但不\\重合};
+\newcommand\LSprank[3]{\node at(1126,#1){$\LSra=#2$，\\$\LSraug=#3$，};}
+\LSprank{824}{2}{3}
+\LSpltag{1126}{909}{且$\LAal_1,\,\LAal_2,\,\LAal_3$中任意\\两个向量都线性无关}{任何两个面都相交}{97}
+\LSprank{1038}{2}{3}
+\LSpltag{1126}{1126}{且$\LAal_1,\,\LAal_2,\,\LAal_3$中有两\\个向量线性相关}{存在两个面平行但不重合}{88}
+\LSprank{1246}{1}{2}
+\LSpltag{1126}{1333}{且$\LAbe_1,\,\LAbe_2,\,\LAbe_3$中任意\\两个向量都线性无关}{任何两个面都不重合}{97}
+\LSprank{1476}{1}{2}
+\LSpltag{1126}{1565}{且$\LAbe_1,\,\LAbe_2,\,\LAbe_3$中有两\\个向量线性相关}{存在两个面重合}{88}
+% Intersecting planes, cut at their shared point or their common line.
+\draw(229,874)--(291,838)--(345,859)--(286,900)--cycle;
+\draw[fill=white](274,828)--(323,845)--(323,882)--(274,866)--cycle;
+\draw[fill=white](268,856)--(326,823)--(326,857)--(268,892)--cycle;
+\draw(301,838)--(301,871)--(323,880) (301,838)--(323,845)--(323,880) (301,871)--(268,892);
+\draw(266,1005)--(317,1016)--(317,1062)--(266,1052)--cycle;
+\draw[fill=white](260,1020)--(310,1000)--(310,1048)--(260,1067)--cycle;
+\draw[fill=white](281,1022)--(295,993)--(295,1040)--(281,1069)--cycle;
+\draw(287,1010)--(287,1056) (287,1010)--(317,1016)--(317,1062)--(287,1056);
+\draw(255,1238)--(260,1207)--(322,1167)--(318,1198)--cycle;
+\draw[fill=white](243,1195)--(261,1168)--(333,1213)--(315,1240)--cycle;
+\draw(242,1198)--(314,1243);
+\draw[fill=white](282,1217)--(296,1189)--(322,1167)--(318,1198)--cycle;
+\draw[line width=1.2bp](250,1376)--(329,1354);
+\draw(246,1323)--(325,1302)--(329,1352)--(250,1374)--cycle;
+% Three pairwise intersections with parallel traces; no common point.
+\draw(785,928)--(791,905)--(840,844)--(840,859)--cycle;
+\draw[fill=white](789,844)--(865,912)--(865,927)--(789,859)--cycle;
+\draw(780,904)--(867,894)--(867,910)--(780,919)--cycle;
+\draw(793,907)--(824,868)--(824,884)--(793,922)--cycle;
+\draw(788,1085)--(840,1061)--(864,1074)--(812,1098)--cycle;
+\draw(788,1111)--(840,1087)--(864,1100)--(812,1124)--cycle;
+\draw(815,1074)--(840,1061)--(840,1124)--(815,1136)--cycle;
+\draw[dashed,dash pattern=on 1.2bp off 1bp](815,1074)--(840,1086) (815,1100)--(840,1112);
+\newcommand\LSplane[2]{\draw(#1,#2)--++(26,-31)--++(67,0)--++(-26,31)--cycle;}
+\LSplane{786}{1285}\LSplane{778}{1326}\LSplane{767}{1367}
+\draw(778,1527)--(810,1482)--(882,1482)--(850,1527)--cycle;
+\draw(767,1587)--(799,1542)--(879,1542)--(847,1587)--cycle;
+\draw(768,1590)--(849,1590)--(881,1545);
+\end{scope}
+\end{lamap}

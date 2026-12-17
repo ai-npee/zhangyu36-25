@@ -1,0 +1,12 @@
+\LArow[9]{\makebox[\linewidth][c]{%
+\begin{tikzpicture}[baseline=(m.base),inner sep=0pt,outer sep=0pt]
+\node(m){$\begin{vmatrix}
+a_1&b_1&&&\\&a_2&b_2&&\\&&\ddots&\ddots&\\&&&a_{n-1}&b_{n-1}\\b_n&0&\cdots&0&a_n\end{vmatrix}$};
+\coordinate (s) at ($(m.north west)!.758!(m.north east)$);
+\coordinate (r) at ($(m.north west)!.8!(m.south west)$);
+\draw[laedge,rounded corners=2.3bp] ([xshift=2bp]m.north west) rectangle ([xshift=-2bp,yshift=1bp]s|-r)
+ ([xshift=1bp]s) rectangle ([xshift=-2bp,yshift=1bp]m.east|-r)
+ ([xshift=2bp,yshift=-1bp]r) rectangle ([xshift=-2bp]s|-m.south)
+ ([xshift=1bp,yshift=-1bp]s|-r) rectangle ([xshift=-2bp]m.south east);
+\end{tikzpicture}%
+$=a_1a_2\cdots a_n+(-1)^{n+1}b_1b_2\cdots b_n$，}}

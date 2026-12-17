@@ -1,0 +1,49 @@
+% Original printed 446 / physical 463. Continues step (3) from printed 445, no open example.
+\bookanswerstep 将通解展开并合并成 $\sum a_nx^n$ 即可求得 $a_n$ 的表达式。
+
+\begin{bookexample}[example-16-61]
+设数列 $\{a_n\}$ 满足 $a_1=1$，$(n+1)a_{n+1}=\left(n+\frac12\right)a_n$，证明：当 $|x|<1$ 时，
+幂级数 $\sum_{n=1}^{\infty}a_nx^n$ 收敛，并求其和函数。
+\bookrole{解}由条件可知，$a_n\ne0$，且
+\[
+ \lim_{n\to\infty}\frac{|a_{n+1}|}{|a_n|}
+ =\lim_{n\to\infty}\frac{n+\frac12}{n+1}=1,
+\]
+所以幂级数 $\sum_{n=1}^{\infty}a_nx^n$ 的收敛半径为1，从而当 $|x|<1$ 时，幂级数 $\sum_{n=1}^{\infty}a_nx^n$ 收敛。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $|x|<1$ 时，设 $S(x)=\sum_{n=1}^{\infty}a_nx^n$，逐项求导得
+\begin{align*}
+ S'(x)&=\sum_{n=1}^{\infty}na_nx^{n-1}
+      =1+\sum_{n=1}^{\infty}(n+1)a_{n+1}x^n\\
+      &=1+\sum_{n=1}^{\infty}na_nx^n+\frac12\sum_{n=1}^{\infty}a_nx^n
+      =1+xS'(x)+\frac12S(x).
+\end{align*}
+所以
+\[
+ S'(x)-\frac1{2(1-x)}S(x)=\frac1{1-x}.
+\]
+\bookproseparagraph 根据一阶线性微分方程的通解公式得
+\[
+ S(x)=\mathrm e^{\int\frac{\mathrm dx}{2(1-x)}}
+ \left[C+\int\mathrm e^{-\int\frac{\mathrm dx}{2(1-x)}}\cdot\frac1{1-x}\,\mathrm dx\right]
+ =\frac C{\sqrt{1-x}}-2.
+\]
+\bookproseparagraph 由题设知 $S(0)=0$，得 $C=2$，所以 $S(x)=2\left(\frac1{\sqrt{1-x}}-1\right)$，$|x|<1$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\SeriesSixteenSection{power-formula}{公式法}{公式法}
+\SeriesSixteenFormulaTopic{power-formula-poly}{\texorpdfstring{$\sum_{n=0}^{\infty}(an^3+bn^2+cn+d)x^n$}{∑(an³+bn²+cn+d)xⁿ}的和函数}
+因为以下简单事实：已知
+\begin{bookcircleditems}
+\item \begin{SeriesSixteenTableBody}
+\[
+ \frac1{1-x}=\sum_{n=0}^{\infty}x^n\quad(-1<x<1),
+\]
+\end{SeriesSixteenTableBody}
+两边对 $x$ 求导三次，依次得
+\item \begin{SeriesSixteenTableBody}
+\[
+ \frac1{(1-x)^2}=\sum_{n=1}^{\infty}nx^{n-1},
+\]
+\end{SeriesSixteenTableBody}

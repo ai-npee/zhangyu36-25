@@ -1,0 +1,11 @@
+% 第6讲末尾局部语义数学；无独立类样式。
+\newcommand\LVEcircle[2]{\bookcrossref{#1}{\LAdigit{#2}}}
+\newcommand\LVEeq[2]{\LArow[2]{\makebox[\linewidth]{\hfill$\displaystyle #2$\hfill\llap{\LAcircle{#1}}}}}
+\newcommand\LVEcue[1]{\LArow[0]{\hfill{\color{LAcyan}\LAnoteface\LAsize{7.4}{11}$\leftarrow$\,#1}\hspace*{1em}}}
+\newcommand\LVEaug[1]{\left[\begin{array}{@{}ccc|ccc@{}}#1\end{array}\right]}
+\newcommand\LVEaugfour[1]{\left[\begin{array}{@{}ccc|c@{}}#1\end{array}\right]}
+\newcommand\LVEc[3]{[\,#1,\,#2,\,#3\,]\LAT}
+\newcommand\LVEa[1]{[\,\LVlist\LAal{#1}\,]}
+\newcommand\LVEu{\LAma\xi}
+\newcommand\LVEv{\LAma\eta}
+\newcommand\LVEp{\LAma P}

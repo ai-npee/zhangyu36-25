@@ -1,0 +1,22 @@
+
+% Numbered cases inside knowledge sections, notes and derivations. Never reset
+% pbq or pbring in a nested note: a later continuation still owns those counters.
+\newcounter{pbsubcase}[pbtopic]
+\newcounter{pbnoteordinal}
+\newcounter{pbeqnordinal}
+\newcounter{pbletordinal}
+\renewcommand\thepbletordinal{\alph{pbletordinal}}
+\newcommand\pbPart[2]{\par\stepcounter{pbuid}\refstepcounter{pbsubcase}\label{#1}\pbmark{3}{（\thepbsubcase）#2}\indent\pbterm{（\thepbsubcase）#2}\par}
+\newcommand\pbNoteNo[1]{\stepcounter{pbuid}\refstepcounter{pbnoteordinal}\label{#1}（\arabic{pbnoteordinal}）}
+\newcommand\pbRightId[2]{\par\noindent\makebox[0pt][l]{\makebox[\linewidth][c]{$\displaystyle#2$}}\hfill\stepcounter{pbuid}\refstepcounter{pbeqnordinal}\label{#1}\pbRing{\arabic{pbeqnordinal}}\par}
+\newcommand\pbPoint[2]{\stepcounter{pbuid}\refstepcounter{pbletordinal}\label{#1}\pbmark{4}{\thepbletordinal.\space #2}\thepbletordinal.\,}
+\newcommand\pbSo[2]{\par\noindent\makebox[0pt][l]{#1}\makebox[\linewidth][c]{$\displaystyle#2$}\par}
+\newcommand\pbArrowStar[3]{\mathrel{\overset{\text{\phantomsection\label{#1}\ProbLink{#2}{\pbsize{6.5}{7}($#3$)}}}{\Longleftrightarrow}}}
+\newcommand\pbClaimStar[3]{\phantomsection\label{#1}\ProbLink{#2}{($#3$)}}
+\newcommand\pbIndepCue{\nobreak\hspace{.28em}\tikz[baseline=.45ex]{\draw[pbblue,line width=.4bp,-{Stealth[length=3.3bp,width=3bp]}](0,0).. controls (.1,.05) and (.32,.05)..(.56,.05);}\nobreak{\kaishu\pbsize{8.35}{10}\color{pbblue}不可能事件或必然事件和任意事件独立．}}
+\makeatletter
+\def\theHpbsubcase{\arabic{pbuid}}
+\def\theHpbnoteordinal{\arabic{pbuid}}
+\def\theHpbeqnordinal{\arabic{pbuid}}
+\def\theHpbletordinal{\arabic{pbuid}}
+\makeatother

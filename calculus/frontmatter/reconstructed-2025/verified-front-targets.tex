@@ -1,0 +1,84 @@
+
+% Keep an exact anchor local to its owner. Making it must NOT retarget
+% unrelated later \label calls (for example the old Chapter 3 map labels).
+\makeatletter
+\newcommand{\BookFrontExactNavigationAnchor}[2]{%
+  \begingroup
+    \let\bookfront@previoushref\@currentHref
+    \MakeLinkTarget*{#1}\label{#2}%
+    \global\let\@currentHref\bookfront@previoushref
+  \endgroup}
+\makeatother
+
+% Candidate adapter: editable source labels are tracked, never inferred from chapter names.
+% \MakeLinkTarget* supplies both an exact named destination and the matching label href.
+\newcommand{\BookFrontPublishedContents}[3]{%
+  \IfStrEq{#1}{app}{#3}{\BookReconstructedContentsLink{#1}{#2}{#3}}}
+\newcommand{\BookFrontPublishedOverview}[2]{%
+  \BookFrontExactNavigationAnchor{book2025-overview-research-#1}{book2025-label-overview-research-#1}%
+  \BookFrontTargetLink{research-#1}{#2}}
+\newcommand{\BookResearchCounterpart}[2]{%
+  \BookFrontExactNavigationAnchor{book2025-body-research-#1}{book2025-body-research-#1}%
+  \BookReconstructedResearchReturn{#1}{#2}}
+\BookFrontRegisterTarget{research-c01-study-function}{book2025-body-research-c01-study-function}
+\BookFrontRegisterTarget{research-c01-study-limit}{book2025-body-research-c01-study-limit}
+\BookFrontRegisterTarget{research-c02-sequence-convergence}{book2025-body-research-c02-sequence-convergence}
+\BookFrontRegisterTarget{research-c03-differential-concepts}{book2025-body-research-c03-differential-concepts}
+\BookFrontRegisterTarget{research-c04-higher-derivative}{book2025-body-research-c04-higher-derivative}
+\BookFrontRegisterTarget{research-c05-geometry-nature}{book2025-body-research-c05-geometry-nature}
+\BookFrontRegisterTarget{research-c06-mvt-proofs}{book2025-body-research-c06-mvt-proofs}
+\BookFrontRegisterTarget{research-c06-equation-roots}{book2025-body-research-c06-equation-roots}
+\BookFrontRegisterTarget{research-c06-inequality}{book2025-body-research-c06-inequality}
+\BookFrontRegisterTarget{research-c06-parametric}{book2025-body-research-c06-parametric}
+\BookFrontRegisterTarget{research-c06-computation-proofs}{book2025-body-research-c06-computation-proofs}
+\BookFrontRegisterTarget{research-c07-physical}{book2025-body-research-c07-physical}
+\BookFrontRegisterTarget{research-c07-economic}{book2025-body-research-c07-economic}
+\BookFrontRegisterTarget{pref-limit-type}{bookmap_body_limit_type}
+\BookFrontRegisterTarget{pref-limit-order}{bookmap_body_limit_13}
+\BookFrontRegisterTarget{pref-limit-difference}{bookmap_body_limit_small_2}
+\BookFrontRegisterTarget{pref-six-taylor-common}{mvt-label-taylor-common}
+\BookFrontRegisterTarget{pref-taylor-third}{book2025-body-research-pref-taylor-third}
+\BookFrontRegisterTarget{pref-substitution}{book2025-body-research-pref-substitution}
+
+% Admitted only when the full Chapter 8 190--207 owner is compiled in this document.
+\BookFrontRegisterTarget{research-c08-sum-product}{book2025-body-research-c08-sum-product}
+\BookFrontRegisterTarget{research-c08-concrete-improper}{book2025-body-research-c08-concrete-improper}
+\BookFrontRegisterTarget{research-c08-abstract-improper}{book2025-body-research-c08-abstract-improper}
+
+% Four punctuation-heavy TikZ labels must keep their original paragraph
+% shaping. The return action is inset into the EXISTING visible card (not
+% an arbitrary overlay); width and height come from that card's actual
+% bounds. XeLaTeX/xdvipdfmx requires an explicit annotation for an empty
+% link region, because a phantom rule produces no PDF action.
+\makeatletter
+\newcommand{\bookfront@attachcard}[2]{%
+  \begin{scope}[overlay]
+    \node[inner sep=0,outer sep=0,anchor=west]
+      at ([xshift=1.8bp]#2.west)
+      {\BookFrontExactNavigationAnchor{book2025-body-research-#1}{book2025-body-research-#1}};%
+    \IfRefUndefinedExpandable{book2025-label-overview-research-#1}{}{%
+      \path let \p1=(#2.south west),\p2=(#2.north east),
+        \n1={\x2-\x1-3.6bp},\n2={\y2-\y1-3.6bp}
+        in node[inner sep=0,outer sep=0,anchor=south west]
+          at ([xshift=1.8bp,yshift=1.8bp]#2.south west)
+        {\special{pdf:ann width \n1\space height \n2\space depth 0pt
+           << /Type /Annot /Subtype /Link /Border [0 0 0]
+              /A << /S /GoTo /D (book2025-overview-research-#1) >> >>}};%
+    }%
+  \end{scope}}
+\ExplSyntaxOn
+\NewDocumentCommand{\BookResearchMapCard}{m m}
+  {
+    \regex_match:nnTF {\Ac[0-9][0-9]-[a-z][a-z0-9-]*\Z} {#1}
+      { \bookfront@attachcard{#1}{#2} }
+      { \PackageError{bookfront}{Invalid~research~card~key}{Use~a~registered~chapter~key.} }
+  }
+\ExplSyntaxOff
+\makeatother
+
+% Exact source-image pairings for the genuinely admitted lectures 9--11.
+\BookFrontRegisterTarget{research-c09-univariate-integral}{book2025-body-research-c09-univariate-integral}
+\BookFrontRegisterTarget{research-c10-geometry-measure}{book2025-body-research-c10-geometry-measure}
+\BookFrontRegisterTarget{research-c11-integral-equality}{book2025-body-research-c11-integral-equality}
+\BookFrontRegisterTarget{research-c11-integral-inequality}{book2025-body-research-c11-integral-inequality}
+\BookFrontRegisterTarget{research-c11-riemann-idea}{book2025-body-research-c11-riemann-idea}

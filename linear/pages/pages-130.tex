@@ -1,0 +1,39 @@
+% 原印130，物理146；例8.10保留 bookexample+booktext 到131。
+\begin{booknote}
+\textbf{证}\quad 设 $\LAA\LAal=\lambda\LAal,\ \LAal\ne\LAZ$，于是 $\LAal\LAT\LAA\LAT=(\LAA\LAal)\LAT=(\lambda\LAal)\LAT=\lambda\LAal\LAT$，因为 $\LAA\LAT\LAA=\LAE$，从而 $\LAal\LAT\LAal=\LAal\LAT\LAA\LAT\LAA\LAal=(\lambda\LAal\LAT)\lambda\LAal=\lambda^2\LAal\LAT\LAal$，则 $(1-\lambda^2)\LAal\LAT\LAal=0$．因为 $\LAal$ 是实特征向量，所以 $\LAal\LAT\LAal=x_1^2+x_2^2+\cdots+x_n^2>0$，可知 $\lambda^2=1$；由于 $\lambda$ 是实数，故只能是 $-1$ 或 $1$．
+\end{booknote}
+\LSBcaption{orthogonal_4}{元素与代数余子式的关系}设 $\LAA$ 为 $n$ 阶非零矩阵，
+$\begin{cases}
+ \text{若 }a_{ij}=A_{ij},\text{ 则 }\LAA\LAT=\LAA^*,\ \LAA\LAA\LAT=\LAE,\ \text{且 }|\LAA|=1;\\
+ \text{若 }a_{ij}=-A_{ij},\text{ 则 }\LAA\LAT=-\LAA^*,\ \LAA\LAA\LAT=\LAE,\ \text{且 }|\LAA|=-1.
+\end{cases}$
+\begin{booknote}
+\textbf{证}\quad 事实上，设 $\LAA$ 为 $n$ 阶非零矩阵，若 $a_{ij}=A_{ij}$，则有 $\LAA\LAT=\LAA^*$．由 $\LAA\LAA^*=|\LAA|\LAE$，有 $\LAA\LAA\LAT=|\LAA|\LAE$、$|\LAA\LAA\LAT|=\bigl||\LAA|\LAE\bigr|$，得 $|\LAA|^2=|\LAA|^n$，于是 $|\LAA|^2(1-|\LAA|^{n-2})=0$．又存在 $a_{ij}\ne0$，则 $|\LAA|=a_{i1}A_{i1}+\cdots+a_{in}A_{in}=a_{i1}^2+\cdots+a_{in}^2>0$，故 $|\LAA|=1$．于是有 $\LAA\LAA\LAT=\LAE$，$\LAA$ 为正交矩阵．同理可得，若 $a_{ij}=-A_{ij}$，则 $\LAA\LAT=-\LAA^*$、$\LAA\LAA\LAT=\LAE$，且 $|\LAA|=-1$．
+\end{booknote}
+\begin{bookexample}[ex_sim_9]
+设 $\LAA$ 为 $3$ 阶正交矩阵，它的第一行、第一列位置的元素是 $1$，又设 $\LAbe=[1,0,0]\LAT$，则方程组 $\LAA\LSBX=\LAbe$ 的解为\bookblank[5em]．
+\begin{booksolution}
+应填 $\LSBVi100$．
+
+已知 $\LAA$ 为 $3$ 阶正交矩阵且 $a_{11}=1$，则 $\LAA$ 可逆且
+$\LAA=\begin{bmatrix}1&0&0\\0&a_{22}&a_{23}\\0&a_{32}&a_{33}\end{bmatrix}$．
+\LSBcue{$\longrightarrow$ 正交矩阵的几何背景：每一列（行）长度为 $1$}
+根据克拉默法则知，$\LAA\LSBX=\LAbe$ 有唯一解，且
+\LAeq[1]{\LSBX=\LAA^{-1}\LAbe=\LAA\LAT\LAbe
+=\begin{bmatrix}1&0&0\\0&a_{22}&a_{32}\\0&a_{23}&a_{33}\end{bmatrix}\LSBVi100=\LSBVi100.}
+\end{booksolution}
+\end{bookexample}
+\LSimPart{both}{$\LAA$、$\LAB$ 同时对角化的三大问题}{A、B 同时对角化的三大问题}
+\LSBpoint{both_1}{$\LAA$、$\LAB$ 为实对称矩阵，$\LAA\LAB=\LAB\LAA$ $\Rightarrow$ 存在正交矩阵 $\LSimQ$，使得 $\LSimQ\LAT\LAA\LSimQ$、$\LSimQ\LAT\LAB\LSimQ$ 同时对角化．}
+\begin{bookexample}[ex_sim_10]
+设 $3$ 阶矩阵 $\LAA$ 与 $\LAB$ 乘积可交换，$\LAal_1,\LAal_2,\LAal_3$ 是线性无关的 $3$ 维列向量，且满足
+\LAeq[2]{\LAA\LAal_1=\LAal_1+\LAal_2+\LAal_3,\quad
+ \LAA\LAal_2=\LAal_3,\quad \LAA\LAal_3=2\LAal_2+\LAal_3.}
+\begin{bookquestions}
+\item\label{ex_sim_10_values} 求 $\LAA$ 的全部特征值；
+\item\label{ex_sim_10_proof} 证明：$\LAB$ 与对角矩阵相似．
+\end{bookquestions}
+\begin{booktext}
+\LSBanswer{ex_sim_10_values}{解}$\LAA[\LAal_1,\,\LAal_2,\,\LAal_3]=\allowbreak
+[\LAal_1,\,\LAal_2,\,\LAal_3]\begin{bmatrix}1&0&0\\1&0&2\\1&1&1\end{bmatrix}$，\par
+\noindent 因为 $\LAal_1,\LAal_2,\LAal_3$ 线性无关，\allowbreak 所以矩阵 $\LSimP=[\LAal_1,\,\LAal_2,\,\LAal_3]$ 可逆，且有\par

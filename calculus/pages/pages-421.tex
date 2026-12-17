@@ -1,0 +1,50 @@
+% Original physical 438 / printed 421. Completes 16.22, then topic (四).
+且 $\displaystyle\sum_{n=2}^\infty\dfrac{\sqrt{n+2}-\sqrt{n-2}}{n^a}$ 发散，因此有
+$a+\dfrac12\le1$，即 $a\le\dfrac12$。所以 $0<a\le\dfrac12$，应选（A）。
+\end{bookexample}
+
+\begin{bookexample}[example-16-23]
+设函数 $f(x)$ 是区间 $(-\infty,+\infty)$ 上的可导函数，$|f'(x)|<kf(x)$，其中 $0<k<1$。
+任取实数 $a_0$，定义 $a_n=\ln f(a_{n-1})$，$n=1,2,\ldots$，证明：
+$\displaystyle\sum_{n=1}^\infty(a_n-a_{n-1})$ 绝对收敛。
+\bookrole{证}令 $F(x)=\ln f(x)$，在以 $a_{n-1},a_{n-2}$ 为端点的闭区间上用拉格朗日中值定理，
+有 $F(a_{n-1})-F(a_{n-2})=F'(\xi)(a_{n-1}-a_{n-2})$，$\xi$ 介于
+$a_{n-1}$ 与 $a_{n-2}$ 之间，即
+\[
+ \ln f(a_{n-1})-\ln f(a_{n-2})
+ =\frac{f'(\xi)}{f(\xi)}(a_{n-1}-a_{n-2}),
+\]
+也即 $a_n-a_{n-1}=\dfrac{f'(\xi)}{f(\xi)}(a_{n-1}-a_{n-2})$，于是有
+\[
+ |a_n-a_{n-1}|=\frac{|f'(\xi)|}{f(\xi)}|a_{n-1}-a_{n-2}|
+ <k|a_{n-1}-a_{n-2}|<k^2|a_{n-2}-a_{n-3}|<\cdots<k^{n-1}|a_1-a_0|.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $0<k<1$ 时，$\displaystyle\sum_{n=1}^\infty k^{n-1}|a_1-a_0|$ 收敛，
+由正项级数的比较判别法，知 $\displaystyle\sum_{n=1}^\infty|a_n-a_{n-1}|$ 收敛，
+即 $\displaystyle\sum_{n=1}^\infty(a_n-a_{n-1})$ 绝对收敛。
+\end{bookcjkbody}
+\end{bookexample}
+
+\SeriesSixteenTopic{a-n}{f(aₙ)}{$f(a_n)$}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 若知 $\{a_n\}$ 收敛，可考虑用有界性或保号性放缩。
+\end{bookcjkbody}
+
+\SeriesSixteenCase{若 $\{a_n\}$ 收敛于 $a$（$a>0$），则当 $n\to\infty$ 时，
+$\bookpiecewise{|a_n|\le M,&\\a_n>\dfrac a2>0.&}$}
+\begin{bookexample}[example-16-24]
+设数列 $\{a_n\}$ 收敛，且 $\displaystyle\lim_{n\to\infty}a_n=a$（$a>0$），
+判别级数 $\displaystyle\sum_{n=1}^\infty\dfrac1{(1+a_n)^n}$ 的敛散性。
+\bookrole{解}由题设可知，存在 $M>0$，当 $n\to\infty$ 时，有 $|a_n|\le M$，
+$a_n>\dfrac a2>0$，因此当 $n\to\infty$ 时，
+\[
+ 0=\frac1{(1+a_n)^n}<\frac1{\left(1+\frac a2\right)^n}
+ =\left(\frac1{1+\frac a2}\right)^n,
+\]
+由于级数 $\displaystyle\sum_{n=1}^\infty\left(\dfrac1{1+\frac a2}\right)^n$ 收敛，
+所以级数 $\displaystyle\sum_{n=1}^\infty\dfrac1{(1+a_n)^n}$ 收敛。
+\end{bookexample}
+
+\SeriesSixteenCase{若 $\{a_n\}$ 单调递减，$\displaystyle\sum_{n=1}^\infty a_n$ 收敛，则
+$\displaystyle\lim_{n\to\infty}na_n=0$。}

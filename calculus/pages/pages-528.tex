@@ -1,0 +1,56 @@
+% Printed 528 / physical 545.
+\begin{booknote}
+本题中 $f(x)$ 只是连续函数，未提供可导的条件，故若考虑加线补成封闭区域，然后用格林公式，是行不通的。
+\end{booknote}
+\TripleLineType{space}{空间问题。}
+\begin{booktext}
+\bookcircled{1}\bookprinciple{直接计算}
+$\begin{cases}\text{一投二代三计算},\\\text{用斯托克斯（Stokes）公式。}\end{cases}$
+\end{booktext}
+\begin{enumerate}[label=\alph*.,leftmargin=2.4em]
+ \item 一投二代三计算。
+
+ 设 $\Gamma:\begin{cases}x=x(t),\\y=y(t),\ t:a\to b\\z=z(t),\end{cases}$，则有
+ \[
+\begin{aligned}
+ \int_\Gamma P\,\mathrm dx+Q\,\mathrm dy+R\,\mathrm dz
+ &=\int_a^b\{P[x(t),y(t),z(t)]x'(t)+Q[x(t),y(t),z(t)]y'(t)\\
+ &\hspace{6mm}+R[x(t),y(t),z(t)]z'(t)\}\,\mathrm dt.
+\end{aligned}
+ \]
+ \item 用斯托克斯公式。
+
+ 设 $\Omega$ 为某空间区域，$\Sigma$ 为 $\Omega$ 内的分片光滑有向曲面片，$\Gamma$ 为逐段光滑的 $\Sigma$ 的边界，
+ 它的方向与 $\Sigma$ 的法向量成右手系，函数 $P(x,y,z)$、$Q(x,y,z)$ 与 $R(x,y,z)$ 在 $\Omega$ 内具有连续的一阶偏导数，
+ 则有斯托克斯公式：
+ \[
+ \begin{aligned}
+ \oint_\Gamma P\,\mathrm dx+Q\,\mathrm dy+R\,\mathrm dz
+ &=\iint_\Sigma
+ \begin{vmatrix}
+  \mathrm dy\,\mathrm dz&\mathrm dz\,\mathrm dx&\mathrm dx\,\mathrm dy\\[.34em]
+  \dfrac\partial{\partial x}&\dfrac\partial{\partial y}&\dfrac\partial{\partial z}\\[.34em]
+  P&Q&R
+ \end{vmatrix}\text{（此为第二型曲面积分形式）}\\
+ &=\iint_\Sigma
+ \begin{vmatrix}
+  \cos\alpha&\cos\beta&\cos\gamma\\[.34em]
+  \dfrac\partial{\partial x}&\dfrac\partial{\partial y}&\dfrac\partial{\partial z}\\[.34em]
+  P&Q&R
+ \end{vmatrix}\,\mathrm dS\text{（此为第一型曲面积分形式）},
+ \end{aligned}
+ \]
+ 其中 $\symbfit{n}^0=(\cos\alpha,\cos\beta,\cos\gamma)$ 为 $\Sigma$ 的单位外法线向量。
+\end{enumerate}
+\begin{booknote}
+\SurfaceSecondSide{可以证明（这里不证），公式的成立与绷在 $\Gamma$ 上的曲面大小、形状无关，
+ \SurfaceSecondFigRef{stokes-surfaces}{如图所示}，有
+ $\displaystyle\oint_\Gamma=\iint_{\Sigma_1}=\iint_{\Sigma_2}$。}
+ {stokes-surfaces}{\SurfaceSecondStokesFigure}
+\end{booknote}
+\begin{bookexample}[example-18-41]
+设 $L$ 是由曲线 $\begin{cases}x^2+y^2=1,\\z=2x+4\end{cases}$ 在第一卦限中的部分，\newline
+方向是从点 $(0,1,4)$ 到点 $(1,0,6)$，计算曲线积分
+$I=\displaystyle\int_L y\,\mathrm dx-(x^2+y^2+z^2)\,\mathrm dz$。
+\bookrole{解}\bookprinciple{法一}\quad 直接化为参数方程。
+% Only example-18-41 is open; the first method genuinely continues on printed 529.

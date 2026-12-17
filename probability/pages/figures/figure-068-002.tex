@@ -1,0 +1,30 @@
+% source-page: pages-068  Two disjoint integration regions for 1 <= z < 2.
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=0mm]
+\begin{scope}[overlay]
+ \draw[probarr](-28,-3.75)to[out=0,in=166](12,-10);
+ \draw[probarr](-4,3.8) to[out=4,in=163](46,0);
+\begin{scope}[shift={(15,-16)},x=13.4mm,y=13.4mm]
+ \fill[pblight!12](0,0)--(1,1)--plot[domain=1:0,samples=41](\x,{\x*\x})--cycle;
+ \draw[probink,dashed](0,1)node[probtxt,left=.6mm]{$1$}--(1,1)--(1,0)node[probtxt,below=.6mm]{$1$};
+ \draw[probink] (0,0)--(1,1) plot[domain=0:1,samples=48] (\x,{\x*\x});
+ \draw[probarr] (-.38,0)--(1.58,0)node[probtxt,below=.6mm]{$x$};
+ \draw[probarr] (0,-.29)--(0,1.37)node[probtxt,right=.6mm]{$y$};
+ \draw[probink](1.29,0)--(1.29,.09)node[probtxt,below=1.8mm]{$z$};
+ \node[probtxt,below left=.5mm]at(0,0){$O$};
+ \draw[probarr](.49,-.28)--(.49,.84);
+ \draw[probink](.8,.8) to[out=124,in=208](.88,1.2)node[probtxt,right=.6mm]{$y=x$};
+ \draw[probink](.75,.563) to[out=-26,in=170](1.26,.42)node[probtxt,right=.6mm]{$y=x^2$};
+\end{scope}
+\begin{scope}[shift={(50,-16)},x=13.4mm,y=13.4mm]
+ \fill[pblight!16] plot[domain=0:.7746,samples=48] ({\x*\x},\x)--(.6,.6)--cycle;
+ \draw[probink,dashed](0,1)node[probtxt,left=.6mm]{$1$}--(1,1)--(1,0)node[probtxt,below=.6mm]{$1$} (.6,.6)--(.6,0)node[probtxt,below=.6mm]{$z{-}1$};
+ \draw[probink] (0,0)--(1,1)plot[domain=0:1,samples=48] ({\x*\x},\x)(.6,.6)--(.6,.7746);
+ \draw[probarr] (-.38,0)--(1.58,0)node[probtxt,below=.6mm]{$x$};
+ \draw[probarr] (0,-.29)--(0,1.37)node[probtxt,left=.6mm]{$y$};
+ \node[probtxt,below left=.5mm]at(0,0){$O$};
+ \draw[probarr](.36,-.28)--(.36,.93);
+ \draw[probink](.6,.775) to[out=131,in=208](.7,1.25)node[probtxt,right=.6mm]{$y=\sqrt x$};
+ \draw[probink](.75,.75) to[out=-28,in=208](1.22,.7)node[probtxt,right=.6mm]{$y=x$};
+\end{scope}
+\end{scope}
+\end{tikzpicture}

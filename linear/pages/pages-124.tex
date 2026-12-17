@@ -1,0 +1,44 @@
+% 原印124，物理140；例8.6公式承125。
+\begin{booknote}
+（1）若性质 \bookcrossref{sim_properties_1}{（1）}、\bookcrossref{sim_properties_2}{（2）}、\bookcrossref{sim_properties_3}{（3）}、\bookcrossref{sim_properties_4}{（4）}、\bookcrossref{sim_properties_5}{（5）}、\bookcrossref{sim_properties_6}{（6）}中至少有一个不成立，则 $\LAA$ 不相似于 $\LAB$．
+
+（2）性质 \bookcrossref{sim_properties_5}{（5）} 的两种证明方法如下．
+
+\textbf{证\quad 法一}\quad 若 $\LSimB$，则 $\lambda\LAE-\LAA\sim\lambda\LAE-\LAB$，所以 $r(\lambda\LAE-\LAA)=r(\lambda\LAE-\LAB)$，故 $n-r(\lambda\LAE-\LAA)=n-r(\lambda\LAE-\LAB)$，即性质 \bookcrossref{sim_properties_5}{（5）} 成立．
+
+\textbf{法二}\quad 由 $\LSimB$，则存在可逆矩阵 $\LSimP$，使得 $\LSimP^{-1}\LAA\LSimP=\LAB$，若 $\LAA$ 属于 $\lambda$ 的线性无关的特征向量是 $\LSimXi_1,\LSimXi_2,\ldots,\LSimXi_s$，可知 $\LAB$ 属于 $\lambda$ 的线性无关的特征向量是 $\LSimP^{-1}\LSimXi_1,\LSimP^{-1}\LSimXi_2,\ldots,\LSimP^{-1}\LSimXi_s$，故 $\LAA$ 和 $\LAB$ 对应于特征值 $\lambda$ 的线性无关的特征向量的个数相同．
+\end{booknote}
+\LAtopic{sim_results}{重要结论}
+\LSBcaption{results_1}{转置、伴随与逆}$\LSimB\Rightarrow\LAA\LAT\sim\LAB\LAT,\ \LAA^*\sim\LAB^*,\ \LAA^{-1}\sim\LAB^{-1}$（$\LAA$ 可逆）．
+\LSBcaption{results_2}{幂与多项式}$\LSimB\Rightarrow\LAA^m\sim\LAB^m,\ f(\LAA)\sim f(\LAB)$．
+\begin{booknote}
+（1）由 $\LSimP^{-1}\LAA^m\LSimP=\LAB^m$、$\LSimP^{-1}f(\LAA)\LSimP=f(\LAB)$，有 $\LAA^m=\LSimP\LAB^m\LSimP^{-1}$、$f(\LAA)=\LSimP f(\LAB)\LSimP^{-1}$．若 $\LAB=\LSimL$，则 $\LAA^m=\LSimP\LSimL^m\LSimP^{-1}$、$f(\LAA)=\LSimP f(\LSimL)\LSimP^{-1}$．
+
+（2）进一步地，若 $\LSimP^{-1}\LAA\LSimP=\LAB$ 且当 $\LAA$ 可逆时，记 $L(\LAA)=af(\LAA)\pm b\LAA^{-1}\pm c\LAA^*$，则 $\LSimP^{-1}L(\LAA)\LSimP=L(\LAB)$，即 $L(\LAA)\sim L(\LAB)$，且当 $b=0$ 时，不再要求 $\LAA$ 可逆．
+\end{booknote}
+\begin{bookexample}[ex_sim_5]
+设 $\LAA$、$\LAB$ 是可逆矩阵，且 $\LAA$ 与 $\LAB$ 相似，则下列结论错误的是\bookchoiceblank[3em]．
+\bookchoices[mode=two,label=paren]
+ {$\LAA\LAT$ 与 $\LAB\LAT$ 相似}
+ {$\LAA^2+\LAA^{-1}$ 与 $\LAB^2+\LAB^{-1}$ 相似}
+ {$\LAA+\LAA\LAT$ 与 $\LAB+\LAB\LAT$ 相似}
+ {$\LAA^*-\LAA^{-1}$ 与 $\LAB^*-\LAB^{-1}$ 相似}
+\begin{booksolution}
+应选（C）．
+
+由“\bookcrossref{sim_properties}{二、1.}”，“\bookcrossref{sim_results}{二、2.}”可知，（A）、（B）、（D）均正确，故（C）错误．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_sim_6]
+\begingroup\emergencystretch=2em
+已知 $\LAA$ 是 $3$ 阶矩阵，且 $\LSimA=\LSBDiii123$．\allowbreak 设 $\LAB=\LAA^3-6\LAA^2+11\LAA-\LAE$，\allowbreak 则 $\LAB=$\bookblank[3.65em]．\par\endgroup
+\begin{booksolution}
+应填 $5\LAE$．
+
+由 $\LSimA=\LSBDiii123$，知存在可逆矩阵 $\LSimP$，使得 $\LSimP^{-1}\LAA\LSimP=\LSimL$，则
+\LAeq[2]{\begin{aligned}
+ \LAB&=f(\LAA)=\LSimP f(\LSimL)\LSimP^{-1}\\
+ &=\LSimP(\LSimL^3-6\LSimL^2+11\LSimL-\LAE)\LSimP^{-1}\\
+ &=\LSimP\biggl(\LSBDiii123^{\!3}-6\LSBDiii123^{\!2}+11\LSBDiii123-\LSBDiii111\biggr)\LSimP^{-1}\\
+ &=\LSimP\LSBDiii{1-6+11-1}{8-24+22-1}{27-54+33-1}\LSimP^{-1}
+\end{aligned}}

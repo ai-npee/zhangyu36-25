@@ -1,0 +1,47 @@
+% Source page: pages-048. The vertical search rail and the short instruction
+% at the second integral branch are on the printed page, not handwritten.
+\begin{bookguidedmap}[bookblue!80!blue]{187}
+  \node[guidebox] (head3) at (77,4)
+    {\hyperref[bookmap_body_limit_small_3]{1.3.3 复合函数型 $f[g(x)]$}};
+  \node[guidedetail,text width=79mm,align=left,inner sep=2.2mm] (body3) at (77,19)
+    {当 $x\to0$ 时，$f(x)\sim ax^m$，$g(x)\sim bx^n$，$ab\ne0$，\\[.25em]
+    $m,n$ 为正整数，则 $\ChapterOneCompositionEquivalent$。};
+  \draw[guideedge] (head3.south)--(body3.north);
+
+  \node[guidebox,minimum height=12mm] (head4) at (77,44)
+    {\hyperref[bookmap_body_limit_small_4]{1.3.4 变上限积分型 $\displaystyle\int_0^x f(t)\,\mathrm dt$}};
+  \node[guidedetail,minimum height=9mm] (left4) at (47,68) {一型 $f\to0$};
+  \node[guidedetail,minimum height=9mm] (right4) at (107,68) {二型 $f\not\to0$};
+  \draw[guideedge] (head4.south)--(77,63) (47,68)--(47,63)--(107,63)--(107,68);
+  \draw[guideedge] (left4.south)--(47,82) (right4.south)--(107,82);
+  \node[anchor=north,align=left,inner sep=0mm,font=\zhangyuSong\fontsize{9.45bp}{14.6bp}\selectfont,
+      text width=45mm] (lb4) at (47,85)
+    {当 $x\to0$ 时，$f(x)\sim ax^m$，\\[.25em]
+    $a\ne0$，$m$ 为正整数，则\\[.25em]
+    $\displaystyle\ChapterOneIntegralPowerCore$。};
+  \node[anchor=north,align=left,inner sep=0mm,font=\zhangyuSong\fontsize{9.45bp}{14.6bp}\selectfont,
+      text width=64mm] (rb4) at (109,85)
+    {若 $\lim_{x\to0}f(x)=A\ne0$，$\lim_{x\to0}h(x)=0$，且\\[.25em]
+    在 $x\to0$ 时 $h(x)\ne0$，则当 $x\to0$ 时，\\[.25em]
+    $\displaystyle\ChapterOneIntegralNonzero$。};
+  % Arrow points left into branch two; keep the two printed handwritten-font
+  % lines above it outside any of the menu link rectangles.
+  \draw[guideink,line width=.61bp,-{Stealth[length=2.7mm,width=1.85mm]}]
+    ([xshift=15.3mm]right4.east)--([xshift=1.8mm]right4.east);
+  \node[guidehint,above right=.65mm and 4.4mm of right4.east,align=left] {细节\\处理};
+
+  \node[guidebox,minimum height=13mm] (head5) at (77,116)
+    {\hyperref[bookmap_body_limit_small_5]{1.3.5 复合函数与变上限积分型 $\displaystyle\int_0^{g(x)}f(t)\,\mathrm dt$}};
+  \node[guidedetail,text width=87mm,align=left,inner sep=2mm] (body5) at (77,135)
+    {当 $x\to0$ 时，$f(x)\sim ax^m$，$g(x)\sim bx^n$，$ab\ne0$，\\[.3em]
+    $m,n$ 为正整数，则 $\displaystyle\ChapterOneComposedIntegralCore$。};
+  \draw[guideedge] (head5.south)--(body5.north);
+
+  \node[guidebox] (head6) at (77,158)
+    {\hyperref[bookmap_body_limit_small_6]{1.3.6 带头大哥型}};
+  \node[guidedetail,text width=93mm,align=left,inner sep=2.15mm] (body6) at (77,170)
+    {若 $\alpha,\beta$ 都是同一自变量变化过程 $x\to\bullet$ 下的无穷\\
+    小量，且 $\alpha=o(\beta)$（$x\to\bullet$），则\bookmapcircled{1}$\alpha+\beta\sim\beta$（$x\to\bullet$）；\\[.18em]
+    \bookmapcircled{2}$\alpha+\beta$ 与 $\beta$ 在 $x\to\bullet$ 时同号。};
+  \draw[guideedge] (head6.south)--(body6.north);
+\end{bookguidedmap}

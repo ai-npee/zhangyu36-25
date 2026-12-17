@@ -1,0 +1,63 @@
+% Printed 503 / physical 520.
+\begin{booktext}
+\[
+ \int_\Gamma f(x,y,z)\,\mathrm ds=
+ \begin{cases}
+  2\int_{\Gamma_1}f(x,y,z)\,\mathrm ds,& f(x,y,z)=f(x,-y,z),\\[.26em]
+  0,& f(x,y,z)=-f(x,-y,z),
+ \end{cases}
+\]
+其中 $\Gamma_1$ 是 $\Gamma$ 在 $xOz$ 面右边的部分。
+
+关于其他坐标面对称的情况与此类似。
+\end{booktext}
+\CurveFirstNumbered{symmetry-swap}{轮换对称性。}
+\begin{booktext}
+若把 $x$ 与 $y$ 对调后，$\Gamma$ 不变，则
+$\displaystyle\int_\Gamma f(x,y,z)\,\mathrm ds=\int_\Gamma f(y,x,z)\,\mathrm ds$，这就是轮换对称性。
+
+关于其他情况与此类似，且对平面曲线也有类似的结果。
+
+若曲线 $L$ 关于直线 $y=x$ 对称，则
+$\displaystyle\int_L f(x,y)\,\mathrm ds=\int_L f(y,x)\,\mathrm ds$，故
+\[
+ \bookprintedmathcue[direction=right,flow=toward-target,mark=none,annotation-layout=overlay,
+   width=10mm,gap=1mm,side-gap=6.3mm]{\CurveFirstSymmetricAverage.}{细节}
+\]
+\end{booktext}
+\CurveFirstSection{physics}{物理应用}
+\setcounter{booknumberedheading}{0}
+\CurveFirstNumbered{mass-center}{重心（质心）或形心。}
+\begin{booktext}
+对光滑曲杆 $L$，其线密度为 $\rho(x,y,z)$，则其重心 $(\bar x,\bar y,\bar z)$ 的计算公式为
+\[
+ \CurveFirstCenterX,\qquad \CurveFirstCenterY,\qquad \CurveFirstCenterZ.
+\]
+\end{booktext}
+\begin{booknote}
+\setcounter{bookanswerstep}{0}%
+\bookanswerstep{}在考研的范畴内，重心就是质心。
+
+\bookanswerstep{}当线密度 $\rho(x,y,z)$ 为常数时，重心就成了形心。
+\end{booknote}
+
+\CurveFirstNumbered{inertia}{转动惯量。}
+\begin{booktext}
+对光滑曲杆 $L$，其线密度为 $\rho(x,y,z)$，则该曲杆对 $x$ 轴、$y$ 轴、$z$ 轴和原点 $O$ 的转动惯量
+$I_x,I_y,I_z$ 和 $I_O$ 的计算公式分别为
+\[
+ \begin{aligned}
+  \CurveFirstInertiaX,\quad &\CurveFirstInertiaY,\\
+  \CurveFirstInertiaZ,\quad &\CurveFirstInertiaO.
+ \end{aligned}
+\]
+第一型曲线积分一般计算量不大，考不了大题。
+\end{booktext}
+
+\bookneedspace{19mm}
+\TripleCueDiamondHeight
+\begin{bookexample}[example-18-16]
+设封闭曲线 $L$ 的方程为 \TripleDiamondCueStart{$|x|+2|y|=1$}，
+计算曲线积分 \TripleDiamondCueEnd{$\displaystyle I=\oint_L\dfrac1{|x|+2|y|+2}\,\mathrm ds$}。
+\TripleDiamondArrow
+% Only original Example 18.16 remains open; its answer starts in p504.

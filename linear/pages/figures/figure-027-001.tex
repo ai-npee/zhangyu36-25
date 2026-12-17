@@ -1,0 +1,48 @@
+% 027-001. Read downward within a single dashed leaf.
+\begin{lamap}{174}{1857}{193}
+\node[laleaf,minimum height=5.4mm] (trial) at (701,197) {\LAmatDesc{trial}{试算$\LAA^2$（或$\LAA^3$），找规律}};
+\LAmatHint{trial}\draw[laedge](trial.south)--(701,232);
+\LAbox{210}{232}{1248}{1856}{}
+\begin{scope}[font=\LAsize{8.05}{11.5}]
+\setlength{\arraycolsep}{3.1bp}\renewcommand\arraystretch{.935}
+\LAcycle
+\LAmatDot{224}{250}{trial_scaled}{若$\LAA^2=k\LAA$，则$\LAA^n=k^{n-1}\LAA$．}
+\LAmatDot{224}{297}{trial_unit}{若$\LAA^2=k\LAE$，则$\left\{\begin{array}{@{}l@{}}\LAA^{2n}=k^n\LAE\,(\text{若}k=-1,\ \text{则}\LAA^4=\LAE),\\\LAA^{2n+1}=k^n\LAA.\end{array}\right.$}
+\LAmatDot{224}{382}{trial_upper}{若$\LAA=\LAunittri ab$，则$\LAA^2=\LAunittri{2a}{a^2+2b}$，$\LAA^3=\LAunittri{3a}{\mathrm C_3^2 a^2+3b}$，$\cdots$，}
+\node[anchor=west] at (224,487){$\LAA^n=\LAunittri{na}{\mathrm C_n^2 a^2+nb}$，$n\geqslant 2$．};
+\LAmatDot{224}{571}{trial_two}{若$\LAA=\LAm1a01$，则$\LAA^n=\LAm1{na}01$；}
+\node[anchor=west] at (224,637){若$\LAA=\LAm{-1}a0{-1}$，则$\LAA^n=(-1)^n\LAm1{-na}01$；};
+\node[anchor=west] at (224,703){若$\LAA=\LAm1a0{-1}$，则$\LAA^{2n}=\LAm1001$，$\LAA^{2n+1}=\LAm1a0{-1}$；};
+\node[anchor=west] at (224,769){若$\LAA=\LAm{-1}a01$，则$\LAA^{2n}=\LAm1001$，$\LAA^{2n+1}=\LAm{-1}a01$．};
+\LAmatDot{224}{835}{trial_cyclic}{若$\LAA=\LAshiftA$，则$\LAA^2=\LAshift2$，$\LAA^3=\LAshift3$，$\cdots$，$\LAA^n=\LAE_n$，$n\geqslant2$．}
+\LAmatform{224}{967}{955}{比如$\LAB=\LAcol{
+a_0&a_1&a_2&\cdots&a_{n-2}&a_{n-1}\\
+a_{n-1}&a_0&a_1&\cdots&a_{n-3}&a_{n-2}\\
+a_{n-2}&a_{n-1}&a_0&\cdots&a_{n-4}&a_{n-3}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+a_2&a_3&a_4&\cdots&a_0&a_1\\
+a_1&a_2&a_3&\cdots&a_{n-1}&a_0}
+=a_0\LAE_n+a_1\LAshiftA+a_2\LAshift2+\cdots+a_{n-1}\LAm{\LAZ}1{\LAE_{n-1}}{\LAZ}$}
+\node[anchor=west] at (289,1091) {$=a_0\LAE_n+a_1\LAA+a_2\LAA^2+\cdots+a_{n-1}\LAA^{n-1}$};
+\node[anchor=west] at (289,1138) {$\displaystyle=\sum_{i=0}^{n-1}a_i\LAA^i$．};
+\LAmatDot{224}{1198}{trial_nilpotent}{记2阶矩阵$\LAma N_2=\LAm0100$，则$\LAma N_2^2=\LAm0000$．}
+\node[anchor=west] at (224,1282){记3阶矩阵$\LAma N_3=\LAcol{0&1&0\\0&0&1\\0&0&0}$，则$\LAma N_3^2=\LAcol{0&0&1\\0&0&0\\0&0&0}$，$\LAma N_3^3=\LAO$．};
+\node[anchor=west] at (224,1352){……};
+\node[anchor=west] (nil) at (224,1420){记$n$阶矩阵$\LAma N_n=$};
+\node[anchor=west] (part) at (nil.east){$\LAcol{0&1&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&1\\0&0&\cdots&0}$};
+\node[anchor=west] at (part.east){，则$\LAma N_n^2=\LAm\LAO{\LAE_{n-2}}\LAO\LAO$，$\cdots$，$\LAma N_n^{n-1}=\LAm\LAZ{\LAE_1}\LAO\LAZ$，$\LAma N_n^n=\LAO$，$\LAma N_n^{n+1}=\LAO$，$\cdots$．};
+% Four original dashed subblocks in N_n; all entries remain editable.
+\foreach \a/\b in {.055/.206,.297/.942}{
+\draw[laedge,dash pattern=on .9bp off 1.1bp,rounded corners=1.5bp] ($(part.north west)!\a!(part.north east)+(0,0)$) rectangle ($(part.south west)!\b!(part.south east)+(0,-35)$);
+\draw[laedge,dash pattern=on .9bp off 1.1bp,rounded corners=1.5bp] ($(part.south west)!\a!(part.south east)+(0,-28)$) rectangle ($(part.south west)!\b!(part.south east)+(0,0)$);}
+\node[anchor=west] at (224,1506){即当幂次$t$大于等于阶数$n$时，$\LAma N_n^t=\LAO$，且$r\big(\LAma N_n^i\big)=n-i$，$i=1,\,2,\,\cdots,\,n$．};
+\LAmatCirc{1592}{trial_jordan}
+\LAmatform{249}{1592}{979}{记$\LAma J_0=\LAjord{\lambda_0}$，当$k=\lambda_0$时，有$\LAma J_0-k\LAE=\LAjord0=\LAma N_n$，则$r[(\LAma J_0-k\LAE)^t]=\left\{\begin{array}{@{}ll@{}}n-t,&t\leqslant n,\\0,&t>n.\end{array}\right.$}
+\node[anchor=west] at (224,1679){当$k\ne\lambda_0$时，$r[(\LAma J_0-k\LAE)^t]=n$．};
+\LAmatDot{224}{1773}{trial_jordanpower}{若$\LAA=\LAjord\lambda_k$，则$\LAA^n=
+\LAcol{\lambda^n&\mathrm C_n^1\lambda^{n-1}&\mathrm C_n^2\lambda^{n-2}&\cdots&\mathrm C_n^{k-1}\lambda^{n-k+1}\\
+&\lambda^n&\mathrm C_n^1\lambda^{n-1}&\cdots&\mathrm C_n^{k-2}\lambda^{n-k+2}\\
+&&\lambda^n&\cdots&\mathrm C_n^{k-3}\lambda^{n-k+3}\\
+&&&\ddots&\vdots\\&&&&\lambda^n}$．}
+\end{scope}
+\end{lamap}

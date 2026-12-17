@@ -1,0 +1,43 @@
+% Original printed 414. Guide ends; starts the first two numbered parts of judging series.
+\bookneedspace{6.5\baselineskip}
+\SeriesSixteenSection{limit}{计算 lim uₙ 是否为0}{计算 $\SeriesSixteenLimitTest$}
+\begin{bookexample}[example-16-1]
+判别级数 $\sum_{n=2}^{\infty}\left(1-\frac1n\right)^n$ 的敛散性。
+\bookrole{解}由于
+$\lim_{n\to\infty}\left(1-\frac1n\right)^n
+ =\mathrm e^{\lim_{n\to\infty}n(-\frac1n)}=\mathrm e^{-1}\ne0$，
+故级数 $\sum_{n=2}^{\infty}\left(1-\frac1n\right)^n$ 发散。
+\end{bookexample}
+
+\begin{bookexample}[example-16-2]
+判别级数 $\sum_{n=2}^{\infty}\left(2-\frac2n\right)^n\ln\left(\frac1{2^n}+1\right)$ 的敛散性。
+\bookrole{解}由于
+\[
+ \lim_{n\to\infty}\left(2-\frac2n\right)^n\ln\left(\frac1{2^n}+1\right)
+ =\lim_{n\to\infty}\left(2-\frac2n\right)^n\cdot\frac1{2^n}
+ =\lim_{n\to\infty}\left(1-\frac1n\right)^n=\mathrm e^{-1}\ne0,
+\]
+故级数 $\sum_{n=2}^{\infty}\left(2-\frac2n\right)^n\ln\left(\frac1{2^n}+1\right)$ 发散。
+\end{bookexample}
+
+\SeriesSixteenSection{research}{研究 uₙ}{研究 $u_n$}
+\SeriesSixteenTopic{f-n}{f(n)}{$f(n)$}
+\SeriesSixteenDetail{identity}{恒等变形与不等放缩}
+\SeriesSixteenCase{见到“$a^n-b^n$”或“$a^n-1^n$”，考虑提出 $a^n$，使其成为
+$a^n\left[1-\left(\frac ba\right)^n\right]$ 或 $a^n\left[1-\left(\frac1a\right)^n\right]$。}
+\begin{bookexample}[example-16-3]
+判别级数 $\sum_{n=1}^{\infty}\frac{3^n}{\mathrm e^n-1}$ 的敛散性。
+\bookrole{解}由于
+$\frac{3^n}{\mathrm e^n-1}=\frac{3^n}{\mathrm e^n[1-(\frac1{\mathrm e})^n]}
+  \sim\left(\frac3{\mathrm e}\right)^n\ (n\to\infty)$，
+故级数 $\sum_{n=1}^{\infty}\frac{3^n}{\mathrm e^n-1}$ 发散。
+\end{bookexample}
+
+\SeriesSixteenCase{见到“$\ln$”，考虑\bookcircled{1}
+$\ln b-\ln a=\ln\frac ba$，$\ln b+\ln a=\ln ba$，$\ln b^a=a\ln b$；
+\bookcircled{2} $\ln n<n,\ \ln(1+n)<n$。}
+\begin{bookexample}[example-16-4]
+判别级数 $\sum_{n=2}^{\infty}\frac1{\ln\sqrt n}$ 的敛散性。
+\bookrole{解}由于 $\frac1{\ln\sqrt n}=\frac1{\frac12\ln n}=\frac2{\ln n}>\frac2n$，
+故级数 $\sum_{n=2}^{\infty}\frac1{\ln\sqrt n}$ 发散。
+\end{bookexample}

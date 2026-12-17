@@ -1,0 +1,59 @@
+% source-page: pages-018
+\pbturn
+\begin{probnote}
+\ProbLink{probexAAS}{本题}即证$A$与$B$相互有利$\Leftrightarrow$ $B$与$A$相互有利，也即相互有利的对称性．
+\end{probnote}
+\end{probexample}
+\pbgap{9}
+\begin{probexample}{probexAAT}
+设$A$，$B$为随机事件，且$0<P(B)<1$，则下列命题中为假命题的是（\hspace{2em}）．
+\pbgap{3}
+\bookchoices[mode=vertical,label=cnparen]
+ {\phantomsection\label{pbATa}若$P(A\mid B)>P(A)$，则$P(\bar A\mid\bar B)>P(\bar A)$}
+ {\phantomsection\label{pbATb}若$P(A\mid B)=P(A)$，则$P(A\mid\bar B)=P(A)$}
+ {\phantomsection\label{pbATc}若$P(A\mid B)>P(A\mid\bar B)$，则$P(A\mid B)>P(A)$}
+ {\phantomsection\label{pbATd}若$P(A\mid A\cup B)>P(\bar A\mid A\cup B)$，则$P(A)>P(B)$}
+\begin{probsolution}
+应选\ProbLink{pbATd}{（D）}．\par
+\ProbLink{pbATa}{选项（A）}，由$P(A\mid B)>P(A)$可得$P(AB)>P(A)P(B)$，即$A$与$B$相互有利，于是$\bar A$与$\bar B$\ProbLink{pbFavCompl}{相互有利}，则$P(\bar A\bar B)>P(\bar A)P(\bar B)$，即$\dfrac{P(\bar A\bar B)}{P(\bar B)}>P(\bar A)$，也即$P(\bar A\mid\bar B)>P(\bar A)$．故\ProbLink{pbATa}{选项（A）}正确．\par
+\ProbLink{pbATb}{选项（B）}，由$P(A\mid B)=P(A)$，知$A$，$B$相互独立，故$A$与$\bar B$\ProbLink{pbIndepComplements}{相互独立}，于是$P(A\mid\bar B)=P(A)$，\ProbLink{pbATb}{选项（B）}显然正确．\par
+\ProbLink{pbATc}{选项（C）}，由$P(A\mid B)>P(A\mid\bar B)$知，$A$与$B$\ProbLink{pbFavIff}{相互有利}，于是$P(A\mid B)>P(A)$，故\ProbLink{pbATc}{选项（C）}正确．\par
+\ProbLink{pbATd}{选项（D）}，$\begin{pbAligned}[t]
+ P(A\mid A\cup B)&=\frac{P[A(A\cup B)]}{P(A\cup B)}=\frac{P(A)}{P(A\cup B)}=\frac{P(A)}{P(A)+P(B)-P(AB)},\\[5bp]
+ P(\bar A\mid A\cup B)&=\frac{P[\bar A(A\cup B)]}{P(A\cup B)}=\frac{P(\bar AB)}{P(A\cup B)}=\frac{P(B)-P(AB)}{P(A)+P(B)-P(AB)},
+\end{pbAligned}$\par
+\noindent 则有$P(A)>P(B)-P(AB)$，不能说明$P(A)>P(B)$一定成立，故\ProbLink{pbATd}{选项（D）}不正确．故选\ProbLink{pbATd}{（D）}．
+\end{probsolution}
+\end{probexample}
+\pbgap{3}
+\begin{probexample}{probexAAU}
+设随机事件$A$与$B$相互独立，$0<P(A)<1$，$P(C)=1$，则下列事件中不相互独立的是\mbox{（\hspace{2em}）}．
+\pbgap{3}
+\bookchoices[mode=four,label=cnparen]
+ {\phantomsection\label{pbAUa}$A,\ B,\ A\cup C$}
+ {\phantomsection\label{pbAUb}$A,\ B,\ A-C$}
+ {\phantomsection\label{pbAUc}$A,\ B,\ AC$}
+ {\phantomsection\label{pbAUd}$A,\ B,\ \bar A\bar C$}
+\begin{probsolution}
+应选\ProbLink{pbAUc}{（C）}．\par
+由$P(C)=1$，有$P(\bar C)=1-P(C)=0$，且$P(A\cup C)\geqslant P(C)=1$，故$P(A\cup C)=1$．\par
+$P(A-C)=P(A\bar C)\leqslant P(\bar C)=0$，故$P(A-C)=0$．\par
+$P(AC)=P(A)-P(A\bar C)=P(A)$，由题设，$0<P(AC)<1$．\par
+$P(\bar A\bar C)\leqslant P(\bar C)=0$，故$P(\bar A\bar C)=0$．\par
+又根据\ProbLink{pbCertain}{“概率为$0$或$1$的事件与任何事件相互独立”}，而$A$、$B$也相互独立，所以\ProbLink{pbAUa}{（A）}，\ProbLink{pbAUb}{（B）}，\ProbLink{pbAUd}{（D）}中的事件相互独立，如$P[AB(A\cup C)]=P(AB)P(A\cup C)=P(A)P(B)P(A\cup C)$，而
+\pbeq{P(AAC)=P(AC)=P(A)\ne P(A)P(AC),}
+\noindent 所以\ProbLink{pbAUc}{（C）}中的事件$A$，$B$，$AC$不相互独立，故选\ProbLink{pbAUc}{（C）}．
+\end{probsolution}
+\end{probexample}
+\pbgap{3}
+\begin{probexample}{probexAAV}
+对于下列命题：
+\setcounter{pbring}{0}
+\pbItem{pbAVone}若事件$A$，$B$相互独立，且$B$，$C$相互独立，则$A$，$C$相互独立；
+\pbItem{pbAVtwo}若事件$A$，$B$相互独立，且$C\subset A$，$D\subset B$，则$C$，$D$相互独立．\par
+说法正确的是（\hspace{2em}）．
+\bookchoices[mode=two,label=cnparen]
+ {\pbR{pbAVone}正确，\pbR{pbAVtwo}不正确}
+ {\pbR{pbAVtwo}正确，\pbR{pbAVone}不正确}
+ {\pbR{pbAVone}\pbR{pbAVtwo}都正确}
+ {\phantomsection\label{pbAVd}\pbR{pbAVone}\pbR{pbAVtwo}都不正确}

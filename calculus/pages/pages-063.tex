@@ -1,0 +1,86 @@
+% Source page: pages-063
+\begin{booktext}
+\bookmapheading{limit_micro}
+\BookMapSubsection[\ChapterOneMicroDefTitle]{\hypertarget{micro-body-def}{}\hyperlink{micro-map-def}{\ChapterOneMicroDefTitle}}{}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \ChapterOneMicroDefCore{}。
+\end{bookcjkbody}
+\begin{bookexample}[example-1-62]
+设函数 $f(x)$ 在 $x_0$ 附近有定义，$\lim_{x\to x_0}f(x)$ 存在，证明 $\forall\varepsilon>0$，$\exists\delta>0$，当 $0<|x_1-x_0|<\delta$，$0<|x_2-x_0|<\delta$ 时，有 $|f(x_1)-f(x_2)|<\varepsilon$。
+
+\bookrole{证}记 $\lim_{x\to x_0}f(x)=A$，因 $f(x_1)-f(x_2)=f(x_1)-A+A-f(x_2)$，故 $\forall\varepsilon>0$，$\exists\delta>0$，当 $0<|x_1-x_0|<\delta$，$0<|x_2-x_0|<\delta$ 时，
+$|f(x_1)-f(x_2)|\le|f(x_1)-A|+|f(x_2)-A|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon$。
+\end{bookexample}
+
+\begin{bookexample}[example-1-63]
+设 $f(x)$ 具有一阶连续导数，且 $\lim_{x\to+\infty}[x-f(x)]=0$，$f(1)<1$，证明：
+\begin{bookquestions}
+\item 存在 $\xi>1$，使得 $|\xi-f(\xi)|<1-f(1)$；
+\item 存在 $\eta>1$，使得 $f'(\eta)>1$。
+\end{bookquestions}
+
+\bookrole{证}\bookanswerstep\label{limit_first_step}由 $\lim_{x\to+\infty}[x-f(x)]=0$，得 $\forall\varepsilon>0$，$\exists X>1$，当 $\xi>X>1$ 时，有 $|\xi-f(\xi)|<\varepsilon$，取 $\varepsilon=1-f(1)>0$，得证。
+
+\bookanswerstep 由 $|\xi-f(\xi)|\ge\xi-f(\xi)$，结合（\ref{limit_first_step}），有 $\xi-f(\xi)\le|\xi-f(\xi)|<1-f(1)$，移项得 $\xi-1<f(\xi)-f(1)$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由拉格朗日中值定理，存在 $\eta\in(1,\xi)$，使 $f'(\eta)=\dfrac{f(\xi)-f(1)}{\xi-1}>1$，得证。
+\end{bookcjkbody}
+\end{bookexample}
+
+\BookMapSubsection[\ChapterOneMicroSignTitle]{\hypertarget{micro-body-sign}{}\hyperlink{micro-map-sign}{\ChapterOneMicroSignTitle}}{}
+\noindent\begin{minipage}[c]{.755\linewidth}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \ChapterOneMicroSignCore{}。
+\end{bookcjkbody}
+\end{minipage}\hfill
+\begin{minipage}[c]{.23\linewidth}\centering
+% Printed blue mnemonic, kept separate from the theorem.
+\begin{tikzpicture}[color=bookblue,>=stealth]
+\node[inner xsep=3.3mm,inner ysep=3mm,
+  align=center,font=\zhangyuHand\fontsize{9bp}{11bp}\selectfont] (sign) {%
+  $\lim f>0\Rightarrow f>0$\\
+  $\lim f<0\Rightarrow f<0$\\
+  （脱帽严格不等）\\
+  $f\ge0\Rightarrow\lim f\ge0$\\
+  $f\le0\Rightarrow\lim f\le0$\\
+  （戴帽非严格不等）};
+% The printed mnemonic uses a freehand outline, not the shaded theorem skin.
+\draw[bookblue,line width=.45bp,rounded corners=2mm]
+  ([xshift=3.7mm,yshift=-1.0mm]sign.north west) --
+  ([xshift=-1.2mm,yshift=1.0mm]sign.north) --
+  ([xshift=-3.2mm,yshift=.25mm]sign.north east) --
+  ([xshift=-.55mm,yshift=3mm]sign.east) --
+  ([xshift=-1.4mm,yshift=-.15mm]sign.east) --
+  ([xshift=-2.6mm,yshift=1.7mm]sign.south east) --
+  ([xshift=1.1mm,yshift=-.3mm]sign.south) --
+  ([xshift=3.5mm,yshift=.5mm]sign.south west) --
+  ([xshift=.3mm,yshift=-3.1mm]sign.west) --
+  ([xshift=.2mm,yshift=3.2mm]sign.west) -- cycle;
+\draw[bookblue,line width=.45bp] ([xshift=4mm,yshift=-1.15mm]sign.north west)
+  to[out=18,in=177] ([xshift=-2.5mm]sign.north);
+\begin{scope}[shift={([yshift=-7mm]sign.south)},font=\zhangyuHand\fontsize{9bp}{11bp}\selectfont]
+  \draw (-9mm,0)--(9mm,0) (0,1mm)--(0,0);
+  \node at (-5mm,0) {$($}; \node at (5mm,0) {$)$};
+  \node (me) at (-3mm,3.8mm) {我};
+  \draw[->] (me.south east) to[out=-30,in=120] (0,1mm);
+  \node at (0,-3mm) {你};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\par
+\begin{booknote}[unbreakable,top=2.2mm,bottom=2.2mm,before skip=2.05em,after skip=2.20em]
+\begingroup\fontsize{10bp}{17bp}\selectfont
+\thinmuskip=1.5mu\medmuskip=2mu\thickmuskip=1.5mu
+\booknotecue[above]{\zhangyuHei 证}{证明一定要会}\hspace{.4em}%
+$\lim_{x\to x_0}f(x)=A$（$A>0$）$\Longleftrightarrow\forall\varepsilon>0$，存在 $\delta>0$，\mbox{使得当 $0<|x-x_0|<\delta$ 时，有%
+\booknotecue[aboveleft]{$|f(x)-A|<\varepsilon$}{$\lim$ 我 $=$ 你，即使给我整个世界，我也只在你身边。}。}\par\endgroup
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 取 $\varepsilon=\frac A2>0$，即有 $|f(x)-A|<\frac A2$，所以 $f(x)>\frac A2>0$，\booknotecue[below]{证毕}{结论一定记住}。
+\end{bookcjkbody}
+\end{booknote}
+\begin{bookexample}[example-1-64]
+设 $f(x)$ 单调减少，$\lim_{x\to+\infty}f(x)=0$，证明 $f(x)\ge0$。
+
+\bookrole{证}由 $f(x)$ 单调减少，知对任意 $t>0$，有 $f(x)\ge f(x+t)$，则

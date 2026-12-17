@@ -1,0 +1,18 @@
+% Local constants and guarded reciprocal navigation for the native ODE branch labels.
+\makeatletter
+\newcommand{\ODEFifteenPrintedType}[2]{%
+ \par\addvspace{.65em}\refstepcounter{subsection}%
+ \BookOutlineHeading{\numexpr2+\BookOutlinePartOffset\relax}{\arabic{subsection}. #2}%
+ {\noindent\hspace*{\BookHeadingIndent}\zhangyuHei\fontsize{11.2bp}{17bp}\selectfont
+ \booknavigationanchor{ode15-body-#1}\label{ode15-label-#1}%
+ \@ifundefined{r@ode15-label-map-#1}%
+  {（\arabic{subsection}）#2}{\booknavigationlink{ode15-map-#1}{（\arabic{subsection}）#2}}\par}%
+ \nobreak\smallskip}
+\newcommand{\ODEFifteenMapTap}[2]{%
+ \@ifundefined{r@ode15-label-#1}{#2}{\booknavigationlink{ode15-body-#1}{#2}}}
+\newcommand{\ODEFifteenLocalMapAnchor}[1]{%
+ \booknavigationanchor{ode15-map-#1}\label{ode15-label-map-#1}}
+\newcommand{\ODEFifteenLocalInline}[2]{%
+ \booknavigationanchor{ode15-body-#1}\label{ode15-label-#1}%
+ \@ifundefined{r@ode15-label-map-#1}{#2}{\booknavigationlink{ode15-map-#1}{#2}}}
+\makeatother

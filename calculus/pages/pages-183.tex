@@ -1,0 +1,77 @@
+% 2025 source physical 200, printed 183.
+\providecommand{\BookResearchMapCard}[2]{}
+\bookneedspace{134mm}
+\bookpartheading[求解经济应用题（仅数学三）]{求解经济应用题（仅数学三）}
+% The printed second part restarts section numbering; the examples do not restart.
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod[7mm]{三向解题法}
+
+\begin{bookguidedmap}[bookblue!80!blue]{87}
+  \node[guidehead,text width=70mm,minimum height=10mm] (eg) at (77,0)
+    {求解经济应用题（仅数学三）};
+  \BookResearchMapCard{c07-economic}{eg}
+  \bookmapgoalprompt{eg}
+  \node[guideprimary,text width=29mm] (marg) at (35,19)
+    {\hypertarget{app7-map-marginal}{}\hyperlink{app7-body-marginal}{边际函数及其经济意义}};
+  \node[guideprimary,text width=30mm] (elast) at (110,19)
+    {\hypertarget{app7-map-elastic}{}\hyperlink{app7-body-elastic}{弹性函数及其经济意义}};
+  \draw[guideedge] (eg.south)--(77,14) (35,14)--(110,14)
+    (35,14)--(marg.north) (110,14)--(elast.north);
+  \bookmapdetailprompt{marg}
+  \bookmapdetailprompt{elast}
+  \node[guideleaf,text width=15.2mm] (mc) at (17,41)
+    {\hypertarget{app7-map-cost}{}\hyperlink{app7-body-cost}{边际成本}};
+  \node[guideleaf,text width=15.2mm] (mr) at (35,41)
+    {\hypertarget{app7-map-revenue}{}\hyperlink{app7-body-revenue}{边际收益}};
+  \node[guideleaf,text width=15.2mm] (mp) at (53,41)
+    {\hypertarget{app7-map-profit}{}\hyperlink{app7-body-profit}{边际利润}};
+  \node[guideleaf,text width=17.8mm] (ed) at (75,41)
+    {\hypertarget{app7-map-demand}{}\hyperlink{app7-body-demand}{需求弹性}};
+  \node[guideleaf,text width=31mm] (er) at (110,41)
+    {\hypertarget{app7-map-total}{}\hyperlink{app7-body-total}{用需求弹性分析总收益变化}};
+  \node[guideleaf,text width=21.5mm] (es) at (142,41)
+    {\hypertarget{app7-map-supply}{}\hyperlink{app7-body-supply}{供给弹性}};
+  \draw[guideedge] (marg.south)--(35,36) (17,36)--(53,36)
+    (17,36)--(mc.north) (35,36)--(mr.north) (53,36)--(mp.north)
+    (elast.south)--(110,36) (75,36)--(142,36)
+    (75,36)--(ed.north) (110,36)--(er.north) (142,36)--(es.north);
+  \tikzset{apppanel/.style={guidepanel,inner sep=1.05mm,
+    font=\zhangyuSong\fontsize{8.25bp}{12.5bp}\selectfont}}
+  \node[apppanel,text width=15.2mm] (cp) at (17,53)
+    {$C'(q)$ 表示生产第 $q+1$ 个单位商品的成本};
+  \node[apppanel,text width=15.2mm] (rp) at (35,53)
+    {$R'(q)$ 表示销售第 $q+1$ 个单位商品的收益};
+  \node[apppanel,text width=15.2mm] (pp) at (53,53)
+    {$L'(q)$ 表示生产或销售第 $q+1$ 个单位商品的利润};
+  \node[apppanel,text width=21.4mm] (dp) at (75,53)
+    {$\eta(p)\big|_{p=p_0}$\\$=\eta(p_0)$\\
+      $=\dfrac{p_0}{f(p_0)}f'(p_0)$，\\
+      $\eta(p_0)$ 一般为负值};
+  \node[apppanel,text width=33.4mm] (tp) at (110,59)
+    {$R'(p)=Q(p)+pQ'(p)$\\
+      $=Q(p)\left[1+\dfrac{p}{Q(p)}Q'(p)\right]$\\
+      $=Q(p)(1+\eta)$};
+  \node[apppanel,text width=21.5mm] (sp) at (142,53)
+    {$\varepsilon(p)\big|_{p=p_0}$\\$=\varepsilon(p_0)$\\
+      $=\dfrac{p_0}{g(p_0)}g'(p_0)$，\\
+      $\varepsilon(p_0)$ 一般为正值};
+  \foreach \start/\finish in {mc/cp,mr/rp,mp/pp,ed/dp,er/tp,es/sp}
+    {\draw[guideedge] (\start.south)--(\finish.north);}
+\end{bookguidedmap}
+
+\BookMapSection[边际函数及其经济意义][app7-map-marginal]%
+  [\hypertarget{app7-body-marginal}{}\label{app7-label-marginal}]%
+  {边际函数及其经济意义}{}
+\BookMapSubsection[边际成本][app7-map-cost]%
+  [\hypertarget{app7-body-cost}{}\label{app7-label-cost}]{边际成本}{}
+\begin{booktext}
+设成本函数为 $C(q)$，根据微分定义，当 $|\Delta q|$ 很小时，有
+\[
+ C(q+\Delta q)-C(q)\approx C'(q)\Delta q.
+\]
+在经济上对大量商品而言，$\Delta q=1$ 认为很小，不妨令 $\Delta q=1$，得
+\[
+ C(q+1)-C(q)\approx C'(q),
+\]
+因此边际成本 $C'(q)$ 表示产量为 $q$ 个单位时，再生产 $1$ 个单位商品所需的成本，即表示生产第 $q+1$ 个单位商品的成本。
+\end{booktext}

@@ -1,0 +1,13 @@
+% source-page: pages-086. Range, strength and the printed return to property five.
+\begin{tikzpicture}[overlay,baseline=0bp,x=1bp,y=1bp,inner sep=0pt,outer sep=0pt,probink,font=\pbsize{8.05}{10.4}]
+ \draw[probarr](-51,-7)..controls(-19,6)and(19,-4)..(49,-4);
+ \node at(77,-4){$-1\leqslant\rho\leqslant1$};
+ \draw(49,-14)--(49,-16)--(105,-16)--(105,-14) (77,-16)--(77,-14);
+ \draw[probarr](74,-21)--(54,-21);\draw[probarr](80,-21)--(101,-21);
+ \node at(48,-21){$-1$};\node at(77,-21){$0$};\node at(105,-21){$1$};
+ \node at(77,-35){强\quad$\leftarrow$\quad 弱\quad$\rightarrow$\quad 强};
+ \node[probtxt,anchor=north west]at(25,-44){在 $\rho=0$ 时，线性相依程度为 $0$，\\
+ 往两边走，线性相依程度增\\
+ 强．在 $\rho=1$，$\rho=-1$ 时线性相\\
+ 依程度最强．见下面\pbQ{pbFCovProp}的\ProbLink{pbFRhoFull}{\tikz[baseline=-.32em]{\node[circle,draw=pbblue,text=pbblue,font=\pbsize{6.3}{7},line width=.3bp,minimum size=7.45bp,inner sep=0pt]{\ref*{pbFRhoFull}};}}．};
+\end{tikzpicture}

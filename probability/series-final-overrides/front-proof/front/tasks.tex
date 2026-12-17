@@ -1,0 +1,66 @@
+% The pale backing, white paper, marks and cards are the same shared family component.
+% Sizes respond to probability's original trim. Labels and all 22 titles are from physical 16.
+\clearpage\thispagestyle{empty}\PFAnchor{概率论与数理统计任务大观}{probtasks}
+\begingroup
+\providecommand{\BookFrontPublishedOverview}[2]{#2}
+\renewcommand{\BookFrontPublishedOverview}[2]{\phantomsection\label{proboverview#1}\csname PFTaskLink#1\endcsname{#2}}
+\newcommand\PFTaskBind[2]{\expandafter\def\csname PFTaskLink#1\endcsname##1{\PFLink{#2}{##1}}}
+\PFTaskBind{A}{probgoalA}
+\PFTaskBind{B}{pbJudgeDistribution}
+\PFTaskBind{C}{pbFindDistribution}
+\PFTaskBind{D}{pbUseDistribution}
+\PFTaskBind{E}{probgoalC}
+\PFTaskBind{F}{pbDJudge}
+\PFTaskBind{G}{pbDFind}
+\PFTaskBind{H}{pbDUse}
+\PFTaskBind{I}{probgoalE}
+\PFTaskBind{J}{probgoalF}
+\PFTaskBind{K}{pbFInd}
+\PFTaskBind{L}{pbFCheb}
+\PFTaskBind{M}{pbGconv}
+\PFTaskBind{N}{pbGllnSec}
+\PFTaskBind{O}{pbGclt}
+\PFTaskBind{P}{pbHSampling}
+\PFTaskBind{Q}{pbHUse}
+\PFTaskBind{R}{pbIPoint}
+\PFTaskBind{S}{pbIMoments}
+\PFTaskBind{T}{pbIInterval}
+\PFTaskBind{U}{pbIHypothesis}
+\PFTaskBind{V}{pbIErrors}
+% The exact common background uses .5mm–1mm outer gutters in the printed variant.
+% Substitute only the physical trim bounds; the environment's native artwork stays authoritative.
+\begin{FMOverviewPicture}
+% Clip-paint is native paper, not any raster. Shared paper remains the same vector path.
+\path[fill=white] (179,0) rectangle (180,261);
+\path[fill=white] (0,260) rectangle (180,261);
+\FMOverviewPaper{6.9}{55.6}{173}{248.1}
+\node[anchor=center] at (48,37){\includegraphics[width=28mm]{\QianghuaAssetPath front-task-paper-cloud-left.pdf}};
+\node[anchor=center] at (126,29){\includegraphics[width=26.5mm]{\QianghuaAssetPath front-task-paper-cloud-right.pdf}};
+\node[align=center,font=\zhangyuBrush\fontsize{27.4bp}{34bp}\selectfont,text=FMblack] at (90,29.7) {概率论与数理统计\\任务大观};
+\draw[FMdeep,line cap=round,line width=1.15bp] (69,45)..controls (89,43.5) and (95,44.3)..(107,43.9);
+\draw[FMdeep,line cap=round,line width=.66bp] (72,46)..controls (84,46.4) and (101,45.7)..(104,46.5);
+\tikzset{fmgoal/.append style={minimum height=10.35mm,inner xsep=2.43mm,inner ysep=.84mm,font=\BookSectionHeadingFont\fontsize{11.43bp}{14.9bp}\selectfont},guideprompt/.append style={font=\zhangyuHand\fontsize{7.64bp}{8.70bp}\selectfont}}
+\FMGoalRow{A}{30}{63.25}{计算随机事件的概率}
+\FMGoalRow{B}{103.7}{63.25}{一维随机变量判分布}
+\FMGoalRow{C}{30}{79.33}{一维随机变量求分布}
+\FMGoalRow{D}{103.7}{79.33}{一维随机变量用分布}
+\FMGoalRow{E}{30}{95.13}{求一维随机变量函数的分布}
+\FMGoalRow{F}{103.7}{95.13}{多维随机变量判分布}
+\FMGoalRow{G}{30}{111.07}{多维随机变量求分布}
+\FMGoalRow{H}{103.7}{111.07}{多维随机变量用分布}
+\FMGoalRow{I}{30}{127.02}{求多维随机变量函数的分布}
+\FMGoalRow{J}{103.7}{127.02}{计算数字特征}
+\FMGoalRow{K}{30}{142.40}{判别独立与不相关}
+\FMGoalRow{L}{103.7}{142.40}{\shortstack[l]{用切比雪夫不等式\\做概率估计}}
+\FMGoalRow{M}{30}{158.76}{判别或证明依概率收敛}
+\FMGoalRow{N}{103.7}{158.76}{用大数定律计算收敛值}
+\FMGoalRow{O}{30}{174.56}{用中心极限定理求概率}
+\FMGoalRow{P}{103.7}{174.56}{判别统计量的分布}
+\FMGoalRow{Q}{30}{190.37}{\shortstack[l]{用正态总体下的常用结论判别分布、\\计算概率}}
+\FMGoalRow{R}{30}{205.89}{求点估计、作评价（仅数学一）}
+\FMGoalRow{S}{30}{221.42}{\shortstack[l]{求点估计及其数字特征\\（仅数学三）}}
+\FMGoalRow{T}{112.2}{221.42}{作区间估计（仅数学一）}
+\FMGoalRow{U}{30}{236.94}{假设检验（仅数学一）}
+\FMGoalRow{V}{112.2}{236.94}{求两类错误（仅数学一）}
+\end{FMOverviewPicture}
+\endgroup\clearpage

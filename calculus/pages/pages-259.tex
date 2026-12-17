@@ -1,0 +1,14 @@
+% 2025 scan physical p276, printed p259. Exact end of Chapter 10, no open environments.
+\begin{bookexample}[example-10-40]
+\bookexamplelead{\textbf{（仅数学一、数学二）}设 $D$ 是由曲线 $y=\sqrt{1-x^2}$（$0\leq x\leq1$）与
+$\begin{cases}x=\cos^3t,\\y=\sin^3t\end{cases}\left(0\leq t\leq\dfrac\pi2\right)$ 围成的平面区域，
+求 $D$ 绕 $x$ 轴旋转一周所得的旋转体的表面积。}
+\bookrole{解}设 $D$ 绕 $x$ 轴旋转一周所得的旋转体的表面积为 $S$，则
+\[
+\begin{aligned}
+S&=2\pi+\int_0^{\frac\pi2}2\pi y(t)\sqrt{[x'(t)]^2+[y'(t)]^2}\,\mathrm dt\\
+&=2\pi+2\pi\int_0^{\frac\pi2}\sin^3t\sqrt{9\cos^4t\sin^2t+9\sin^4t\cos^2t}\,\mathrm dt\\
+&=2\pi+6\pi\int_0^{\frac\pi2}\sin^4t\cos t\,\mathrm dt=\frac{16}{5}\pi.
+\end{aligned}
+\]
+\end{bookexample}

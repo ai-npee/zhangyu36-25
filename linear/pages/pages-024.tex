@@ -1,0 +1,27 @@
+% pages-024. The n-dimensional proof is part of the same booknote.
+\LAeq[10]{D_n=\left|\LAA+\LAcol{x\\\vdots\\x}[1,\,\cdots,\,1]\right|=|\LAA|+[1,\,\cdots,\,1]\,\LAA^*\LAcol{x\\\vdots\\x}=\LAcofn{}+x\LAcofsum n\,.}
+\LArow[10]{故结论成立．}
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[ex_cof_signs]
+设$\LAA=\LAcol{1&-1&-1&-1\\-1&1&-1&-1\\-1&-1&1&-1\\-1&-1&-1&1}$，则$\displaystyle\LAcofsum4=$\bookblank[4em]．
+\begin{booksolution}
+应填$32$．
+\LAeq[10]{A_{11}+A_{12}+A_{13}+A_{14}=
+\begin{vmatrix}1&1&1&1\\-1&1&-1&-1\\-1&-1&1&-1\\-1&-1&-1&1\end{vmatrix}=
+\begin{vmatrix}1&1&1&1\\0&2&0&0\\0&0&2&0\\0&0&0&2\end{vmatrix}=8\,.}
+\LArow[10]{同理$A_{i1}+A_{i2}+A_{i3}+A_{i4}=8(i=2,\,3,\,4)$．于是$\displaystyle\LAcofsum4=8\times4=32$．}
+\end{booksolution}
+\begin{booknote}
+亦可$\LAA$的每个元素均加$1$，有
+\LAfig{024-001}
+\LArow[11]{即$\displaystyle-16+\LAcofsum4=16$，故$\displaystyle\LAcofsum4=32$．}
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[ex_cof_skew]
+设
+\LAeq[10]{|\LAA|=\LAcofn{}=1,}
+\LArow[10]{且满足$a_{ij}=-a_{ji}\,(i,\,j=1,\,2,\,\cdots,\,n)$．则对任意实数$b$，$n$阶行列式}
+\LAeq[10]{\LAcofn{+b}=\text{\bookblank[4em]}\,.}
+\begin{booksolution}
+应填$1$．

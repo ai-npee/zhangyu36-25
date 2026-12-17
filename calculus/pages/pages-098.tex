@@ -1,0 +1,52 @@
+% Source page: pages-098 (2025 edition)
+故 $g'(1)=\operatorname{sgn}(f(0))f'(0)=-1$。
+\end{bookexample}
+
+\end{bookcjkbody}
+
+\DiffSubheading{5-piecewise}{\DiffPiecewiseTitle{}}
+\begin{bookexample}[example-3-9]
+设 $f(x)=\begin{cases}x^\alpha\sin x^\beta,&x>0,\\0,&x\le0,\end{cases}$ 其中 $\alpha,\beta$ 是常数，且 $\beta<0$。
+\begin{bookquestions}
+\item 在什么情况下，$f(x)$ 不是连续函数？
+\item 在什么情况下，$f(x)$ 连续但不可微？
+\item 在什么情况下，$f(x)$ 可微，但 $f'(x)$ 在 $[-1,1]$ 上无界？
+\item 在什么情况下，$f(x)$ 可微，且 $f'(x)$ 在 $[-1,1]$ 上有界，但 $f'(x)$ 不连续？
+\item 在什么情况下，$f'(x)$ 连续？
+\end{bookquestions}
+
+\bookrole{解}$f(x)$ 的定义域为 $(-\infty,+\infty)$，显然，只有分段点 $x=0$ 对题中每一个问题的结论是否成立有影响，故只需针对 $x=0$ 进行讨论。
+\begin{bookquestions}
+\item 欲使 $f(x)$ 在点 $x=0$ 处不连续，只需极限 $\displaystyle\lim_{x\to0}f(x)$ 不存在，即只需
+\[
+\lim_{x\to0^+}f(x)\ne\lim_{x\to0^-}f(x),
+\]
+\booklistcontinuation 亦即 $\displaystyle\lim_{x\to0^+}x^\alpha\sin x^\beta\ne0$。故当且仅当 $\alpha\le0$ 时，$f(x)$ 在 $x=0$ 处不连续。
+
+\item 由（1）知，当 $\alpha>0$ 时，$f(x)$ 是处处连续的函数。欲使 $f(x)$ 在 $x=0$ 处不可微，只需极限
+\[
+\lim_{x\to0^+}\dfrac{f(x)-f(0)}{x-0}
+=\lim_{x\to0^+}\dfrac{x^\alpha\sin x^\beta}{x}
+=\lim_{x\to0^+}x^{\alpha-1}\sin x^\beta
+\]
+\booklistcontinuation 不存在，即只需 $\alpha-1\le0$。因此，当 $0<\alpha\le1$ 时，$f(x)$ 在 $x=0$ 处连续但不可微。
+
+\item 由（2）知，当 $\alpha>1$ 时，$f(x)$ 在 $x=0$ 处可微，且
+\[
+f'(x)=\begin{cases}
+\alpha x^{\alpha-1}\sin x^\beta+\beta x^{\alpha+\beta-1}\cos x^\beta,&x>0,\\
+0,&x\le0.
+\end{cases}
+\]
+
+由 $f'(x)$ 的表达式知，要使 $f'(x)$ 在 $[-1,1]$ 上无界，只需 $\alpha+\beta-1<0$。
+
+因此，当 $\alpha>1$ 且 $\alpha+\beta-1<0$，即 $1<\alpha<1-\beta$ 时，$f(x)$ 可微，但 $f'(x)$ 在 $[-1,1]$ 上无界。
+
+\item 由（3）知，当 $\alpha\ge1-\beta$ 时，$f'(x)$ 在 $[-1,1]$ 上有界。要使 $f'(x)$ 在 $x=0$ 处不连续，只需 $\displaystyle\lim_{x\to0^+}f'(x)=\lim_{x\to0^+}(\alpha x^{\alpha-1}\sin x^\beta+\beta x^{\alpha+\beta-1}\cos x^\beta)\ne0$，即只需 $\alpha+\beta-1=0$。
+
+因此，当 $\alpha=1-\beta$ 时，$f(x)$ 可微，$f'(x)$ 在 $[-1,1]$ 上有界，但 $f'(x)$ 不连续。
+
+\item 由（4）知，当 $\alpha>1-\beta$ 时，$f'(x)$ 连续。
+\end{bookquestions}
+\end{bookexample}

@@ -1,0 +1,33 @@
+\providecommand\LAMxy[2]{\LAcol{#1\\#2}}
+\providecommand\LAxm{\LAma x}
+% ② continues the same booknote belonging to Example 3.18, opened on 059.
+\LArow[0]{\LAcircle{matrix_partition_note_row}$\bookprintedmathcue[annotation-layout=overlay,direction=below,mark=none,gap=1.6mm]{\LAC}{（$\LAA\LAB$）}$的行向量可由$\LAB$的行向量组表示．}
+\LArow[10]{\bookblueannotation{推广：（狗猫）的行可由猫的行表示$\Rightarrow$竖拼右同多化零．}}
+\LAfig{061-001}
+\end{booknote}
+\end{bookexample}
+\input{pages/figures/matrixsolve.tex}
+\Needspace{3\baselineskip}\LAmBodyTitle{solve}{求解矩阵方程}
+\LAtopic{mat_solve_one}{定义}
+\begin{booktext}
+含有未知矩阵的方程称为矩阵方程．
+\end{booktext}
+\LAtopic{mat_solve_two}{化简}
+\begin{booktext}
+解矩阵方程，应先根据题设条件和矩阵的运算规则，将方程进行恒等变形，使方程化成$\LAA\LAX=\LAB$，$\LAX\LAA=\LAB$或$\LAA\LAX\LAB=\LAC$的形式，其化简手段如下．
+\end{booktext}
+\LASolvSub{cancel}{sim_cancel}{消公因式}消公因式，即若$\LAC\LAA=\LAC\LAB$，且$\LAC$可逆，则$\LAA=\LAB$．
+\begin{booknote}
+还有以下结论：
+\begin{bookquestions}
+\item 若$\LAC\LAA=\LAC\LAB$，$\LAC$列满秩，则$\LAA=\LAB$；
+\item 若$\LAA\LAC=\LAB\LAC$，$\LAC$行满秩，则$\LAA=\LAB$．
+\end{bookquestions}
+\end{booknote}
+\LASolvSub{factor}{sim_factor}{提取公因式}提取公因式，即$\LAC\LAA+\LAC\LAB=\LAC(\LAA+\LAB)$．
+\LASolvSub{move}{sim_move}{移项}移项，即将已知表达式与未知表达式分别移至方程的两边．
+\LASolvSub{formulas}{sim_id}{利用公式}利用公式．
+\LAcycle
+\LArow[3]{\hspace*{2em}\LAcircle{mat_solve_adj}$\LAA\LAA^*=|\LAA|\LAE$，$\LAA$可逆时，$\LAA^*=|\LAA|\LAA^{-1}$，$(\LAA^*)^*=|\LAA|^{n-2}\LAA$（$n\ge2$）．}
+\LArow[3]{\hspace*{2em}\LAcircle{mat_solve_poly}$\LAA^2-\LAE=(\LAA+\LAE)(\LAA-\LAE)=(\LAA-\LAE)(\LAA+\LAE)$，$\LAA^3\pm\LAE=(\LAA\pm\LAE)(\LAA^2\mp\LAA+\LAE)$．}
+\LArow[3]{\hspace*{2em}\LAcircle{mat_solve_prod}$\LAA\LAT\LAB\LAT=(\LAB\LAA)\LAT$，$\LAA$，$\LAB$可逆时，$\LAA^{-1}\LAB^{-1}=(\LAB\LAA)^{-1}$，$\LAA^*\LAB^*=(\LAB\LAA)^*$．}

@@ -1,0 +1,73 @@
+% Source page: pages-114 (printed)
+\begin{bookguidedmap}[bookblue!80!blue]{220}
+  \node[guideleaf,text width=25mm] (inflh) at (30,0)
+    {\hyperlink{geom-body-2-4}{2.4 拐点的定义}};
+  \node[guidepanel,text width=25mm] (inflt) at (30,16)
+    {连续曲线的凹弧与凸弧的分界点称为该曲线的拐点};
+  \draw[guideedge] (inflh.south)--(inflt.north);
+  \node[guideleaf,text width=29mm] (conclh) at (110,0)
+    {\hyperlink{geom-body-2-5}{2.5 重要结论}};
+  \node[guidepanel,text width=107mm] (conclt) at (110,16) {%
+    （1）设 $f(x)$ 可导，
+    $\begin{cases}\text{有极值点 }\BookGeomOneWay f'(x)\text{ 有零点},\\
+    \text{无极值点 }\Rightarrow f(x)\text{ 的单调性不变，} f'(x)\begin{cases}\geq0,\\ \leq0.\end{cases}
+    \end{cases}$\par
+    （2）设 $f(x)$ 二阶可导，
+    $\begin{cases}\text{有拐点 }\BookGeomOneWay f''(x)\text{ 有零点},\\
+    \text{无拐点 }\Rightarrow f'(x)\text{ 的单调性不变，} f''(x)\begin{cases}\geq0,\\ \leq0.\end{cases}
+    \end{cases}$\par
+    （3）（仅数学一、数学二）若 $f(x)$ 在点 $P_0(x_0,y_0)$ 处的曲率圆方程为
+    $(x-a)^2+(y-b)^2=r^2$，对 $x$ 求导可得 $y'_x$，再对 $x$ 求导可得 $y''_{xx}$，则
+    $\left.y'_x\right|_{x=x_0}=f'(x_0)$，$\left.y''_{xx}\right|_{x=x_0}=f''(x_0)$
+  };
+  \draw[guideedge] (conclh.south)--(conclt.north);
+
+  \node[guideprimary,text width=23mm] (asymh) at (87,81)
+    {\hyperlink{geom-body-3}{3.渐近线}};
+  \bookmapdetailprompt{asymh}
+  \draw[guideedge] (asymh.south)--(87,93);
+  \begin{scope}[yshift=-11mm]
+  \draw[bookmapborder,rounded corners=1.65mm,line width=.4bp,fill=bookmapfill!31!white]
+    (12,82) rectangle (169,166);
+  \begin{scope}[
+    flow/.style={draw=bookblack,line width=.35bp,fill=none,align=center,inner sep=.8mm,font=\zhangyuSong\fontsize{8.3bp}{10.8bp}\selectfont},
+    next/.style={draw=bookblack,line width=.44bp,-{Stealth[length=1.5mm,width=1.05mm]}},
+    yn/.style={font=\zhangyuSong\fontsize{8.3bp}{10.8bp}\selectfont,inner sep=.35mm}]
+    \node[flow] (f) at (83,88) {$y=f(x)$};
+    \node[flow,text width=46mm] (find) at (57,105) {找无定义点、端点、分段点 $x_0$};
+    \node[flow,text width=46mm] (verq) at (57,123)
+      {$\displaystyle\lim_{x\to x_0^+}f(x)=\infty$（或 $\displaystyle\lim_{x\to x_0^-}f(x)=\infty$）};
+    \node[flow,text width=14mm] (vern) at (21,123) {无铅直\\渐近线};
+    \node[flow,text width=32mm] (very) at (57,141) {铅直渐近线 $x=x_0$};
+    \node[flow,text width=34mm] (horq) at (104,98) {$\displaystyle\lim_{x\to\infty}f(x)=A$（常数）};
+    \node[flow,text width=30mm] (hory) at (148,98) {水平渐近线 $y=A$，\\$x\to\infty$ 方向无斜渐近线};
+    \node[flow,text width=27mm] (slope) at (104,121)
+      {$\displaystyle\lim_{x\to\infty}\frac{f(x)}x=a$\\（非零常数）};
+    \node[flow,text width=20mm] (slopen) at (148,121) {无斜渐近线};
+    \node[flow,text width=30mm] (intr) at (104,142) {$b=\displaystyle\lim_{x\to\infty}[f(x)-ax]$};
+    \node[flow,text width=20mm] (intrn) at (148,142) {无斜渐近线};
+    \node[flow,text width=32mm] (intry) at (104,159) {斜渐近线 $y=ax+b$};
+    \draw[next] (f.west)-|(find.north);
+    \draw[next] (find.south)--(verq.north);
+    \draw[next] (verq.west)--node[yn,above]{否}(vern.east);
+    \draw[next] (verq.south)--node[yn,right]{是}(very.north);
+    \draw[next] (f.east)-|(horq.north);
+    \draw[next] (horq.east)--node[yn,above]{是}(hory.west);
+    \draw[next] (horq.south)--node[yn,right]{否}(slope.north);
+    \draw[next] (slope.east)--node[yn,above]{否}(slopen.west);
+    \draw[next] (slope.south)--node[yn,right]{是}(intr.north);
+    \draw[next] (intr.east)--node[yn,above]{不存在}(intrn.west);
+    \draw[next] (intr.south)--node[yn,right]{存在}(intry.north);
+  \end{scope}
+  \end{scope}
+
+  \node[guideprimary,text width=35mm] (rangeh) at (87,184)
+    {\hyperlink{geom-body-4}{4.最值或值域}};
+  \bookmapdetailprompt{rangeh}
+  \node[guidepanel,text width=56mm] (rangec) at (49,205)
+    {当 $f(x)$ 在 $[a,b]$ 上连续时：最值只可能在驻点、导数不存在的点或区间端点上取到};
+  \node[guidepanel,text width=60mm] (ranged) at (126,205)
+    {当有唯一极值点时：若函数 $f(x)$ 在 $(a,b)$ 内连续，且有唯一的极值点 $x_0$，则 $x_0$ 是 $f(x)$ 在 $(a,b)$ 内的最值点};
+  \draw[guideedge] (rangeh.south)--(87,200) (49,200)--(126,200)
+    (49,200)--(rangec.north) (126,200)--(ranged.north);
+\end{bookguidedmap}

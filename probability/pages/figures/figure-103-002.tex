@@ -1,0 +1,12 @@
+% source-page: pages-103. Printed blue proof, coordinates relative to the second ring.
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=0mm]
+ \begin{scope}[overlay]
+ \draw[probarr](32,4.6)..controls(64,4.7)and(59,20.5)..(87,21.6);
+ \node[probtxt,anchor=south west,font=\kaishu\pbsize{8.05}{10.45}]at(88,4.8)
+  {证明：设$F\sim\pbHFBA$，则\\[4bp]$P\{F>F_\alpha(n_2,n_1)\}=\alpha$，\\[4bp]
+   $P\{F\leqslant F_\alpha(n_2,n_1)\}=1-\alpha$，\\[4bp]
+   $\displaystyle P\left\{\frac1F\geqslant\pbHFrecip\right\}=1-\alpha$．\\[6bp]
+   因为$\dfrac1F\sim\pbHFAB$，结合上$\alpha$分位数\\[5bp]
+   的定义，可知$\displaystyle\pbHFrecip=F_{1-\alpha}(n_1,n_2)$．};
+ \end{scope}
+\end{tikzpicture}

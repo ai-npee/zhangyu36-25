@@ -1,0 +1,30 @@
+% pages-060; all content on this leaf belongs to the booknote begun on 059.
+\LArow[0]{取$\LAA=\LAm1000$，$\LAB=\LAm0010$，则$r\,(\LAA)=r\,(\LAB)=1$，而}
+\LAeq[4]{r\,([\LAA\quad\LAB])=r\,\left(\LAcol{1&0&0&0\\0&0&1&0}\right)=2\ne\max\{r\,(\LAA),r\,(\LAB)\},}
+\LArow[0]{知选项（C）错误；}
+\LArow[5]{取$\LAA=\LAm1000$，$\LAB=\LAm0100$，则$r\,([\LAA\quad\LAB])=r\,\left(\LAcol{1&0&0&1\\0&0&0&0}\right)=1$，而}
+\LAeq[4]{r\,([\LAA\LAT\quad\LAB\LAT])=r\,\left(\LAcol{1&0&0&0\\0&0&1&0}\right)=2\ne r\,([\LAA\quad\LAB]),}
+\LArow[0]{知选项（D）也错误．}
+\LArow[0]{\LAparen{matrix_partition_null}若$\LAA_{m\times n}\LAB_{n\times s}=\LAO$，将$\LAB,\LAO$按列分块，有}
+\LAeq[4]{\LAA\LAB=\LAA[\LAbe_1,\LAbe_2,\cdots,\LAbe_s]=[\LAA\LAbe_1,\LAA\LAbe_2,\cdots,\LAA\LAbe_s]=[0,0,\cdots,0],}
+\LArow[0]{则$\LAA\LAbe_i=0$（$i=1,2,\cdots,s$），故$\LAbe_i$（$i=1,2,\cdots,s$）是$\LAA\LAfiftyXvec=0$的解．}
+\LArow[2]{\LAparen{matrix_partition_relations}设矩阵$\LAA_{m\times n},\LAB_{n\times s}$，若$\LAA\LAB=\LAma C$，则$\LAma C$是$m\times s$矩阵．将$\LAB,\LAma C$按行分块，有}
+\LAeq[4]{\LAfiftyGen{a}{m}{n}\LAcol{\LAbe_1\\\LAbe_2\\\vdots\\\LAbe_n}
+ =\LAcol{\LAfiftyGamma_1\\\LAfiftyGamma_2\\\vdots\\\LAfiftyGamma_m},}
+\LArow[0]{则$\LAfiftyGamma_i=a_{i1}\LAbe_1+a_{i2}\LAbe_2+\cdots+a_{in}\LAbe_n$（$i=1,2,\cdots,m$），故$\LAma C$的行向量是$\LAB$的行向量组的线性组合．}
+\LArow[2]{类似地，若$\LAA,\LAma C$按列分块，则有}
+\LAeq[4]{[\LAal_1,\LAal_2,\cdots,\LAal_n]\LAfiftyGen{b}{n}{s}
+=[\LAfiftyXi_1,\LAfiftyXi_2,\cdots,\LAfiftyXi_s],}
+\LArow[0]{则$\LAfiftyXi_i=b_{1i}\LAal_1+b_{2i}\LAal_2+\cdots+b_{ni}\LAal_n$（$i=1,2,\cdots,s$），故$\LAma C$的列向量是$\LAA$的列向量组的线性组合．}
+\LArow[2]{\phantomsection\label{mat_block_three}于是，将$\LAA\LAB$看作整体，令\bookcrossref{map_mat_block_three}{$\LAA\LAB=\LAma C$}．}
+\LAcycle
+\LArow[0]{\LAcircle{matrix_partition_note_col}$\bookprintedmathcue[annotation-layout=overlay,direction=below,mark=none,gap=1.6mm]{\LAma C}{（$\LAA\LAB$）}$的列向量可由$\LAA$的列向量组表示．}
+\LArow[9]{\bookblueannotation{推广：（狗猫）的列可由狗的列表示$\Rightarrow$横拼左同多化零．}}
+\LAeq[3]{[\LAA\LAB\quad\LAA]\to[\LAO\quad\LAA],\quad
+[\LAA\quad\LAA\LAB]\to[\LAA\quad\LAO],}
+\LAeq[3]{[\LAfiftyUnder{\LAA\LAB\LAT}{狗}\,\LAfiftyUnder{\LAA}{猫}\quad
+ \LAfiftyUnder{\LAA\LAB\LAT}{狗}]
+ \to[\LAfiftyUnder{\LAO}{$\LAO$}\quad\LAfiftyUnder{\LAA\LAB\LAT}{狗}],\quad
+ [\LAA\LAB\LAT\quad\LAA\LAB\LAT\LAB]\to[\LAA\LAB\LAT\quad\LAO].}
+\par\vspace{8bp}
+% The same booknote continues in 061 with circle number 2; no closure here.

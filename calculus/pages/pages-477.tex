@@ -1,0 +1,32 @@
+% Original printed 477 / physical 494: Cartesian, cylindrical, spherical formulas.
+\begin{bookguidedmap}[bookblue!79!cyan]{173}
+\TripleEighteenMapStyles
+\TripleEighteenDetail{cart}{(87,8)}{cartesian}{6. 三重积分的直角坐标系积分法}
+\node[t18text=75mm] (line) at (48,29) {先一后二法（投影穿线法）：\\[1pt]
+ $\displaystyle\TripleEighteenF=\iint_{D_{xy}}\mathrm d\sigma\int_{z_1(x,y)}^{z_2(x,y)}f(x,y,z)\,\mathrm dz$};
+\node[t18text=74mm] (section) at (127,29) {先二后一法（定限截面法）：\\[1pt]
+ $\displaystyle\TripleEighteenF=\int_a^b\mathrm dz\iint_{D_z}f(x,y,z)\,\mathrm d\sigma$};
+\TripleEighteenSplit{cart}{line}{section}
+\TripleEighteenDetail{cyl}{(87,69)}{cylindrical}{7. 三重积分的柱面坐标系积分法}
+\node[t18text=147mm,align=center] (cylt) at (87,91)
+ {令 $\begin{cases}x=r\cos\theta,\\y=r\sin\theta,\end{cases}$ 则
+ $\displaystyle\iiint_\Omega f(x,y,z)\,\mathrm dx\mathrm dy\mathrm dz
+ =\iiint_\Omega f(r\cos\theta,r\sin\theta,z)\,r\mathrm dr\mathrm d\theta\mathrm dz$};
+\draw[guideedge] (cyl.south)--(cylt.north);
+\TripleEighteenDetail{sph}{(87,123)}{spherical}{8. 三重积分的球面坐标系积分法}
+\node[t18text=153mm,anchor=north] (spht) at (87,135)
+ {令 $\begin{cases}x=r\sin\varphi\cos\theta,\\
+    y=r\sin\varphi\sin\theta,\\z=r\cos\varphi,\end{cases}$ 则\\[1pt]
+ \centering $\mathrm dv=r^2\sin\varphi\,\mathrm d\theta\mathrm d\varphi\mathrm dr,$\\
+ $\displaystyle\begin{aligned}
+ \TripleEighteenF
+ &=\iiint_\Omega f(r\sin\varphi\cos\theta,r\sin\varphi\sin\theta,r\cos\varphi)
+   r^2\sin\varphi\,\mathrm dr\mathrm d\varphi\mathrm d\theta\\[-1pt]
+ &=\int_{\theta_1}^{\theta_2}\mathrm d\theta
+   \int_{\varphi_1(\theta)}^{\varphi_2(\theta)}\mathrm d\varphi
+   \int_{r_1(\varphi,\theta)}^{r_2(\varphi,\theta)}
+   f(r\sin\varphi\cos\theta,r\sin\varphi\sin\theta,r\cos\varphi)
+   r^2\sin\varphi\,\mathrm dr .
+ \end{aligned}$};
+\draw[guideedge] (sph.south)--(spht.north);
+\end{bookguidedmap}

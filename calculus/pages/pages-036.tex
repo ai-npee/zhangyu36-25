@@ -1,0 +1,89 @@
+% Source page: pages-036
+\begin{bookcircleditems}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\item 倒数之和，即若 $a=\dfrac1b$，则有
+\[
+a^2+b^2=(a+b)^2-2=(a-b)^2+2,
+\]
+\[
+a^2+b^2+ab=(a+b)^2-1=(a-b)^2+3.
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如
+\[
+x^2+\frac1{x^2}=\left(x+\frac1x\right)^2-2
+=\left(x-\frac1x\right)^2+2,
+\]
+\[
+e^{2x}+e^{-2x}=(e^x+e^{-x})^2-2=(e^x-e^{-x})^2+2.
+\]
+
+\item 线性组合，即若 $a+\dfrac b2=c$（定值），则
+\[
+a^2+ab+b^2=\left(a+\frac b2\right)^2+\frac34b^2
+=c^2+\frac34b^2.
+\]
+
+\item $a^2+b^2+c^2$，$a+b+c$，$ab+bc+ac$，$(a+b)^2+(b+c)^2+(c+a)^2$ 的关系。
+\begin{equation}\tag{*}\label{eq:identity-sum-squares}
+a^2+b^2+c^2=(a+b+c)^2-2(ab+bc+ac).
+\end{equation}
+\begin{equation}\tag{**}\label{eq:identity-pair-squares}
+a^2+b^2+c^2+ab+bc+ac
+=\frac12\left[(a+b)^2+(b+c)^2+(a+c)^2\right].
+\end{equation}
+
+\hyperref[eq:identity-sum-squares]{(*)}、\hyperref[eq:identity-pair-squares]{(**)}式可将上述表达式联系起来，遇到相关表达式时，可用\hyperref[eq:identity-sum-squares]{(*)}、\hyperref[eq:identity-pair-squares]{(**)}式作等式变形与转化。
+
+\item 三角函数的倍角公式。
+\[
+1+\sin2\theta=(\sin\theta+\cos\theta)^2.
+\]
+\begin{booknote}
+这里可有启发：若 $x^2+y^2=1\ (x>0,\ y>0)$，令
+$\begin{cases}x=\cos\theta,\\y=\sin\theta,\end{cases}\quad\theta\in\left(0,\frac\pi2\right)$，
+则可化简一些式子，如
+\[
+\begin{aligned}
+z&=\frac1{y^2}+\frac xy+1
+=\frac1{\sin^2\theta}+\cot\theta+1\\
+&=\mathord{\tikz[baseline=(identitytarget.base)]{%
+  \node[inner sep=0pt,outer sep=0pt] (identitytarget) {$\csc^2\theta$};
+  \begin{scope}[overlay]
+    \draw[bookblue,line width=.55pt,-{Stealth[length=1.4mm]}]
+      ([xshift=-1mm]identitytarget.south) to[out=-90,in=170] ++(4.5mm,-8mm)
+      node[right,inner sep=1pt,text=bookblue,font=\small] {$1+\cot^2\theta$};
+  \end{scope}}}+\cot\theta+1
+=\left(\cot\theta+\frac12\right)^2+\frac74\ge\frac74.
+\end{aligned}
+\]
+\end{booknote}
+\par\addvspace{4mm}
+
+\item 平方后可简化。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}若 $a^2+b^2=A$，$ab=B$，则 $|a+b|=\sqrt{(a+b)^2}=\sqrt{A+2B}$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如
+\[
+\sqrt{1+\sqrt{a_n}}+\sqrt{1-\sqrt{a_n}}
+=\sqrt{2+2\sqrt{1-a_n}},
+\]
+\[
+\sqrt{2+\sqrt3}+\sqrt{2-\sqrt3}=\sqrt{4+2\cdot1}=\sqrt6.
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}又如
+\[
+y=\sqrt{x+1}+\sqrt{2-x}
+\quad\Longrightarrow\quad y^2=3+2\sqrt{(2-x)(x+1)},
+\]
+\booklistcontinuation 这样一变形，方便讨论最值。
+\end{bookcjkbody}
+\end{bookcircleditems}
+
+\booknumberedheading[map-eq-318][body-eq-318][\BookDetailBookmark{c01-eq-method-8}{（8）特殊值法}]{特殊值法。}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $x=x_0$，使欲求表达式与条件表达式产生联系。
+\end{bookcjkbody}

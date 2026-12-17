@@ -1,0 +1,50 @@
+% Original printed 389. Completes 15.5 and first-order ODE; starts reduction and Example 15.6.
+\[
+ =\frac1{\mathrm e^T}\int_0^T\mathrm e^t f(t)\,\mathrm dt
+  +\frac{\mathrm e^T}{\mathrm e^T}\int_0^x\mathrm e^{u}f(u)\,\mathrm du
+  =\frac1{\mathrm e^T}\int_0^T\mathrm e^t f(t)\,\mathrm dt
+  +\int_0^x\mathrm e^t f(t)\,\mathrm dt,
+\]
+从而
+\[
+ y(x+T)-y(x)=\mathrm e^{-x}\left[\left(\frac1{\mathrm e^T}-1\right)C_2
+     +\frac1{\mathrm e^T}\int_0^T\mathrm e^t f(t)\,\mathrm dt\right].
+\]
+\bookproseparagraph 所以，当且仅当 $C_2=\frac1{\mathrm e^T-1}\int_0^T\mathrm e^t f(t)\,\mathrm dt$ 时，
+$y(x+T)-y(x)=0$，故方程存在唯一的以 $T$ 为周期的解。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+在微分方程中涉及讨论解的性质（有界性、周期性等）及极限等问题时，要用变限积分来表示具体的一个原函数。
+\end{booknote}
+
+\ODEFifteenPrintedType{bernoulli}{伯努利方程（仅数学一）。}
+能写成 $y'+p(x)y=q(x)y^n\ (n\ne0,1)$。
+\begin{bookcircleditems}
+ \item 先变形为 $y^{-n}\cdot y'+p(x)y^{1-n}=q(x)$；
+ \item 令 $z=y^{1-n}$，得 $\frac{\mathrm dz}{\mathrm dx}=(1-n)y^{-n}\frac{\mathrm dy}{\mathrm dx}$，
+ 则 $\frac1{1-n}\frac{\mathrm dz}{\mathrm dx}+p(x)z=q(x)$；
+ \item 解此一阶线性微分方程即可。
+\end{bookcircleditems}
+
+\ODEFifteenSection{reducible}{二阶可降阶微分方程的求解（仅数学一、数学二）}
+若是“$y''$”，则
+\begin{bookquestions}
+\item {\zhangyuHei 能写成 $y''=f(x,y')$ 或 $y''=f(y')$。}
+\begin{bookcircleditems}
+ \item 缺 $y$，令 $y'=p$，%
+ $\bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,width=14mm,gap=.9mm]{y''=p'}{$p=p(x)$}$，
+ 则原方程变为一阶方程 $\frac{\mathrm dp}{\mathrm dx}=f(x,p)$ 或 $\frac{\mathrm dp}{\mathrm dx}=f(p)$；
+ \item 若求得其通解为 $p=\varphi(x,C_1)$，即 $y'=\varphi(x,C_1)$，则原方程的通解为
+ \[
+  y=\int\varphi(x,C_1)\,\mathrm dx+C_2.
+ \]
+\end{bookcircleditems}
+\begin{bookexample}[example-15-6]
+求解定解问题 $\begin{cases}y''+2x(y')^2=0,\\y(0)=1,\\y'(0)=0.\end{cases}$
+\bookrole{解}令 $u(x)=y'(x)$，则原方程化为 $u'+2xu^2=0$，
+这是一个关于未知函数 $u(x)$ 的变量可分离方程，分离变量，两边积分，解得
+\[
+ u=\frac1{x^2+C}\quad\text{或}\quad u\equiv0,
+\]
+根据 $u(0)=y'(0)=0$，得 $u\equiv0$。

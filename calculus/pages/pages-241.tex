@@ -1,0 +1,51 @@
+% Original printed 241 (scan 258), finishes Example 10.2 and opens Example 10.3.
+\[
+\begin{aligned}
+ V_y&=2\cdot\frac{2\pi}3\int_0^{\frac\pi4}r^3(\theta)\cos\theta\,\mathrm d\theta
+    =\frac{4\pi}3\int_0^{\frac\pi4}a^3\cos^{\frac32}2\theta\cdot\cos\theta\,\mathrm d\theta\\
+    &=\frac{4\pi a^3}3\int_0^{\frac\pi4}\cos^{\frac32}2\theta\cdot\cos\theta\,\mathrm d\theta
+    =\frac{4\pi a^3}3 I_1.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ I_1&=\int_0^{\frac\pi4}\cos^{\frac32}2\theta\cdot\cos\theta\,\mathrm d\theta
+    =\int_0^{\frac\pi4}(1-2\sin^2\theta)^{\frac32}\,\mathrm d(\sin\theta)\\
+   &=\int_0^{\frac{\sqrt2}2}(1-2u^2)^{\frac32}\,\mathrm du
+    =\int_0^{\frac{\sqrt2}2}[1-(\sqrt2u)^2]^{\frac32}\,\mathrm du\\
+   &\booklongequal{\sqrt2u=\sin\alpha}\frac{\sqrt2}2\int_0^{\frac\pi2}\cos^4\alpha\,\mathrm d\alpha\\
+   &=\frac{\sqrt2}2\cdot\frac34\cdot\frac12\cdot\frac\pi2=\frac{3\sqrt2\pi}{32},
+\end{aligned}
+\]
+故 $\displaystyle V_y=\frac{4\pi a^3}3 I_1=\frac{\sqrt2}8\pi^2a^3$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+\booknavigationlink{sem-c10-ex-10-2-panel-b}{图(b)}\CJKecglue{}伯努利双纽线所围图形的面积为 $a^2$，曲线绕 $Ox$ 轴旋转得到的旋转体的体积为
+$\dfrac{\pi a^3}4$。
+\begin{center}
+ \booknavigationanchor{sem-c10-ex-10-2-panel-b}\IntGeomLemniscate[12.8mm]{2}\par
+ $r^2=a^2\sin2\theta$（$a>0$）\par
+ (b)
+\end{center}
+\end{booknote}
+
+\begin{bookexample}[example-10-3]
+求阿基米德螺线 $r=a\theta$（$a>0,\,0\leq\theta\leq2\pi$）的弧长
+（\textbf{仅数学一、数学二}）、与 $Ox$ 轴所围图形的面积。
+\begin{center}
+ \IntGeomSpiral{1}
+\end{center}
+\bookrole{解}\bookcircled{1}弧长微元为
+\[
+ \mathrm ds=\sqrt{a^2\theta^2+a^2}\,\mathrm d\theta
+   =a\sqrt{1+\theta^2}\,\mathrm d\theta,
+\]
+于是所求弧长为
+\[
+ s=a\int_0^{2\pi}\sqrt{1+\theta^2}\,\mathrm d\theta
+  =\frac a2\left[2\pi\sqrt{1+4\pi^2}+\ln(2\pi+\sqrt{1+4\pi^2})\right].
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph\bookcircled{2}在指定的这段螺线上，$\theta$ 的变化区间为 $[0,2\pi]$，面积微元为

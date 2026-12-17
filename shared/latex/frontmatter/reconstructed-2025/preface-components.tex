@@ -1,0 +1,48 @@
+
+\newcounter{fmprefexample}
+\newcounter{fmprefsect}
+\newcounter{fmprefsub}[fmprefsect]
+\newcommand{\FMPrefStart}{%
+  \clearpage\setcounter{page}{1}\thispagestyle{textbook-opening}%
+  \pdfbookmark[0]{如何解决问题（代前言）}{book2025-preface}%
+  \BookSetRunningMarks{}{如何解决问题}%
+  \null\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+    \begin{scope}[shift={(current page.north west)}]
+      \node at (70,34){\includegraphics[width=29mm]{\QianghuaAssetPath chapter-cloud-left.pdf}};
+      \node at (134,48){\includegraphics[width=29mm]{\QianghuaAssetPath chapter-cloud-right.pdf}};
+      \node[font=\zhangyuBrush\fontsize{34bp}{37bp}\selectfont,text=FMblack] at (101,35){如何解决问题};
+      \node[font=\BookSectionHeadingFont\fontsize{17bp}{21bp}\selectfont] at (138,47.5){代前言};
+    \end{scope}
+  \end{tikzpicture}\par\vspace*{44mm}}
+\newcommand{\FMPrefSection}[1]{%
+  \par\addvspace{1.55em}\refstepcounter{fmprefsect}\noindent\hspace*{\BookParagraphIndent}%
+  \BookOutlineHeading{1}{\chinese{fmprefsect}、#1}%
+  {\color{FMdeep}\BookSectionHeadingFont\fontsize{17bp}{22bp}\selectfont\chinese{fmprefsect}、#1}%
+  \par\nopagebreak[4]\addvspace{.65em}}
+\newcommand{\FMPrefSubsection}[1]{%
+  \par\addvspace{.75em}\refstepcounter{fmprefsub}\noindent\hspace*{\BookParagraphIndent}%
+  \BookOutlineHeading{2}{\arabic{fmprefsub}. #1}%
+  {\BookSectionHeadingFont \arabic{fmprefsub}. #1}\par\nobreak}
+\newcommand{\FMStudyRule}[1]{%
+  \par\addvspace{.55em}\noindent\hspace*{\BookParagraphIndent}{\BookSectionHeadingFont #1}\par\nobreak}
+\newenvironment{FMPrefExample}{%
+  \par\addvspace{.48em}\refstepcounter{fmprefexample}\noindent\hspace*{\BookParagraphIndent}%
+  \phantomsection\BookOutlineHeading{3}{示例\chinese{fmprefexample}}%
+  \tikz[baseline=(prefbadge.base)]{%
+     \node[anchor=base west,inner sep=0] (prefbadge) {\raisebox{-.24\height}{\includegraphics[width=20mm,height=6.25mm]{\ZhangyuAssetPath example-badge.pdf}}};
+     \node[anchor=center,inner sep=0,text=white,font=\zhangyuSong\fontsize{10bp}{11bp}\selectfont]
+       at ([xshift=12.5mm]prefbadge.west){示例\chinese{fmprefexample}};}\hspace{.35em}\ignorespaces
+}{\par\addvspace{.4em}}
+\NewDocumentCommand{\FMPrefGoal}{O{盯住目标} m}{%
+  \tikz[baseline=(prefchip.base),guideink/.style={draw=FMink}]{%
+    \node[draw=FMink,text=FMdeep,rounded corners=.85mm,inner sep=.85mm,font=\BookSectionHeadingFont\small] (prefchip) {#2};
+    \if\relax\detokenize{#1}\relax\else\draw[FMink,-{Stealth[length=1.2mm]}] ([xshift=-8mm]prefchip.west)--(prefchip.west)
+      node[midway,above=.2mm,inner sep=0,font=\zhangyuHand\fontsize{5.5bp}{6.5bp}\selectfont,text=FMink]{#1};\fi}}
+
+\newcounter{fmmatrix}
+\newcommand{\FMMatrixRow}[1]{\stepcounter{fmmatrix}\Leftrightarrow\text{\bookcircled{\arabic{fmmatrix}}\strut\ #1}}
+\newcommand{\FMMatrixGroup}[2]{%
+  \par\noindent\(\left.\begin{array}{@{}l@{}}#1\end{array}\right\}\ \text{#2}\)\par}
+\newtcolorbox{FMMatrixPanel}{bookbluebox,breakable,colback=white,
+  boxrule=.35bp,boxsep=1mm,left=1.2mm,right=1.2mm,top=1mm,bottom=1mm,
+  fontupper=\fontsize{9.25bp}{12.6bp}\selectfont}

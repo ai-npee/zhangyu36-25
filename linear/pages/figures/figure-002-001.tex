@@ -1,0 +1,38 @@
+% pages-002: continued Schur operations; concrete determinant entries
+\begin{lamap}{188}{1850}{198}
+\node[laleaf,font=\LAsize{8.4}{10}] at (730,211) {\LAconditional{metschur}{\LAdigit{\getrefnumber{metschur}}分块矩阵的初等变换法（舒尔公式）}};
+\draw[laedge](730,230)--(730,273);
+\LAbox{338}{273}{1175}{910}{}
+\LAschurLine{350}{341}{scm}{370}{\LAschurColMul}
+\LAdisplayNotes{456}{307}{777}{309}{分块矩阵的第一列乘$k_1$倍，第二列乘$k_2$倍}
+\LAschurLine{350}{442}{sbm}{552}{\LAschurBothMul}
+\LAdisplayNotes{798}{402}{848}{383}{综合使用上述\LArr{srm}，\LArr{scm}的手段}
+\node[anchor=west,font=\LAsize{8.6}{10}] at (351,535) {当$\LAA$可逆时，};
+\LAschurLine{350}{615}{sra}{422}{\LAschurRowAdd}
+\draw[latip] (648,593) to[bend left=47](648,635);
+\LAdisplayNotes{648}{593}{674}{529}{将分块矩阵的第一行的$-\LAC\LAA^{-1}$倍加\\至第二行，使$\LAC$处为$\LAO$}
+\LAschurLine{350}{719}{sca}{405}{\LAschurColAdd}
+\draw[latip] (446,684) to[bend left=45](490,684);
+\LAdisplayNotes{467}{676}{844}{682}{将分块矩阵的第一列的\\$-\LAA^{-1}\LAB$倍加至第二列，\\使$\LAB$处为$\LAO$}
+\LAschurLine{350}{823}{sba}{541}{\LAschurBothAdd}
+\LAdisplayNotes{775}{856}{796}{886}{综合使用上述\LArr{sra}，\LArr{sca}的手段}
+\node[lacard] (vand) at (445,998) {\LAdetail{topvand}{范德蒙德行列式}};\LAhint{566}{998}
+\draw[laedge] (vand.south)--(445,1047);\LAbox{221}{1047}{638}{1299}{}
+\LAformula{230}{1140}{395}{\LAvand}
+\draw[latip] (472,1123)--(292,1123) to[bend right=10] (269,1237);\draw[laedge] (292,1123)--(232,1123);
+\node[lanote,anchor=west] at (230,1266) {盯着第二行，后一项减前一\\项的所有项的乘积};
+\node[lacard] (xdet) at (926,998) {\LAdetail{topx}{X 型行列式}};\LAhint{1025}{998}
+\draw[laedge] (xdet.south)--(926,1047);\LAbox{689}{1047}{1251}{1482}{}
+\LAcycle
+\node at(710,1150){\LAcircle{map_xeven}};
+\LAformula{729}{1150}{340}{\LAXeven}
+\node at(710,1355){\LAcircle{map_xgen}};
+\LAformula{729}{1355}{505}{\LAXgeneral}
+\node[lacard] (wide) at (442,1449) {\LAdetail{topwide}{宽对角行列式}};\LAhint{556}{1449}
+\draw[laedge] (wide.south)--(442,1495);\LAbox{200}{1495}{692}{1814}{}
+\LAformula{211}{1569}{165}{\LAtriDet=}
+\LAformula{211}{1714}{471}{\LAtriCases}
+\node[lacard] (sym) at (974,1587) {\LAdetail{topsym}{类对称行列式}};\LAhint{1081}{1587}
+\draw[laedge] (sym.south)--(974,1634);\LAbox{742}{1634}{1208}{1785}{}
+\LAformula{752}{1707}{447}{\LAsymDet=\LAsymCases}
+\end{lamap}

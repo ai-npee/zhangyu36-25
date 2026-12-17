@@ -1,0 +1,55 @@
+% Probability D/E content helpers. The shared class owns page, font and semantic environments.
+\newcounter{pbDNotePart}
+\newcounter{pbDPanel}
+\newcounter{pbDCue}
+\renewcommand\thepbDPanel{\alph{pbDPanel}}
+\newcommand\pbDPanel[1]{\refstepcounter{pbDPanel}\label{#1}（\thepbDPanel）}
+\newcommand\pbDCue{\stepcounter{pbDCue}\tikz[baseline=-.33em]{\node[draw=pbblue,text=pbblue,circle,inner sep=0pt,minimum size=.92em,line width=.28bp,font=\pbsize{6.15}{7.2}]{\arabic{pbDCue}};}}
+\newcommand\pbDNotePart[2]{\refstepcounter{pbDNotePart}\label{#1}\pbmark{4}{注（\arabic{pbDNotePart}）#2}（\arabic{pbDNotePart}）}
+\newcommand\pbDNoteRef[1]{\bookcrossref{#1}{\thepbsection、\thepbtopic.（\ref*{pbDJointFxy}）的注（\ref*{#1}）}}
+\newcommand\pbDNoteRuleRef[1]{\bookcrossref{#1}{\thepbsection、\thepbtopic.（\ref*{pbDJointFxy}）的注（\ref*{pbDImportant}）\pbRing{\ref*{#1}}}}
+\newcommand\pbDNoteRule[1]{\par\noindent\pbId{#1}\pbmark{5}{第\arabic{pbring}条}\ignorespaces}
+\newcommand\pbDFullInt{\int_{-\infty}^{+\infty}}
+\newcommand\pbDNormalSymbol{N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\rho)}
+\newcommand\pbDX{\symbfit{x}}
+\newcommand\pbDS{\symbfit{\Sigma}}
+\newcommand\pbDM{\symbfit{\mu}}
+\newcommand\pbDQuad{(\pbDX-\pbDM)^{\mathrm T}\pbDS^{-1}(\pbDX-\pbDM)}
+\newcommand\pbDQ{\mathrm e^{-\frac12\pbDQuad}}
+\newcommand\pbDInvMatrix{\begin{bmatrix}
+ \dfrac1{\sigma_1^2}&-\dfrac{\rho}{\sigma_1\sigma_2}\\[5bp]
+ -\dfrac{\rho}{\sigma_1\sigma_2}&\dfrac1{\sigma_2^2}\end{bmatrix}}
+\newcommand\pbDBase{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}
+\newcommand\pbDMahalanobis{\left\|\Lambda^{-\frac12}V^{\mathrm T}(X-\mu)\right\|}
+\newcommand\pbDEqStar{（$*$）}
+\newcommand\pbDFRatio{\frac{(X_1-X_2)^2}{(X_1+X_2)^2}}
+\newcommand\pbDArrowStyle{\tikzset{probink/.style={draw=pbblue,text=pbblue,line width=.47bp},
+ probarr/.style={probink,-{Straight Barb[length=3.5bp,width=3.5bp]}},
+ probtxt/.style={font=\kaishu\pbsize{8}{10.45},text=pbblue,align=left,inner sep=0pt,outer sep=0pt}}}
+\pbDArrowStyle
+\newcommand\pbDZero[1]{\makebox[0pt][l]{\raisebox{0pt}[0pt][0pt]{#1}}}
+\newcommand\pbDMapTag[1]{\refstepcounter{pbDPanel}\label{#1}（\thepbDPanel）}
+
+\newcommand\pbDMargin[2]{\pbDZero{\hspace*{\linewidth}\llap{\raisebox{#1bp}{\input{pages/figures/#2.tex}\unskip}}}}
+\newcommand\pbDHalfEq[1]{\par\noindent\makebox[.65\linewidth][c]{$\displaystyle#1$}\par}
+\newcommand\pbDCases[1]{\BookMapDrawCases{1}{@{}>{\displaystyle}l@{}}{#1}}
+\newcommand\pbDShort{\pbsize{8.72}{15.15}\lineskiplimit=.95bp\lineskip=2.25bp\relax}
+\newcommand\pbDFrameX{\begin{bmatrix}x\\ y\end{bmatrix}}
+\newcommand\pbDFrameM{\begin{bmatrix}\mu_1\\\mu_2\end{bmatrix}}
+\newcommand\pbDPoint{\begin{bmatrix}x-\mu_1\\y-\mu_2\end{bmatrix}}
+\newcommand\pbDRhoCue{\begin{tikzpicture}[baseline=(n.base),x=1bp,y=1bp]
+ \node(n)[inner sep=0pt,outer sep=0pt]{$(X,Y)\sim \pbDNormalSymbol$};
+ \begin{scope}[overlay]
+ \draw[probink]([yshift=-2bp]n.south west)--([yshift=-2bp]n.south east);
+ \draw[probarr]([xshift=-13bp,yshift=-2bp]n.south east)to[bend right=14]([xshift=14bp,yshift=1bp]n.south east);
+ \node[probtxt,anchor=west]at([xshift=17bp]n.south east){注意参数位置顺序．};
+ \end{scope}
+\end{tikzpicture}}
+
+\newcounter{pbDCondition}
+\newcommand\pbDCondition[2]{\par\indent\refstepcounter{pbDCondition}\label{#1}%
+ \pbmark{3}{（\arabic{pbDCondition}）#2}（\arabic{pbDCondition}）}
+\newcommand\pbDGXY{\sqrt{\frac2{3\pi}}\mathrm e^{-\frac23\left(x-\frac y2\right)^2}}
+\newcommand\pbDGYX{\sqrt{\frac2{3\pi}}\mathrm e^{-\frac23\left(y-\frac x2\right)^2}}
+\newcommand\pbDGJoint{\frac1{\sqrt3\pi}\mathrm e^{-\frac23(x^2-xy+y^2)}}
+\newcommand\pbDGI[1]{\mathrm e^{-\frac{#1^2}2}}

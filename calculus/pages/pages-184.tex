@@ -1,0 +1,49 @@
+% 2025 source physical 201, printed 184.
+\BookMapSubsection[边际收益][app7-map-revenue]%
+  [\hypertarget{app7-body-revenue}{}\label{app7-label-revenue}]{边际收益}{}
+\begin{booktext}
+设收益函数为 $R(q)$，边际收益 $R'(q)$ 表示销量为 $q$ 个单位时，再销售 $1$ 个单位商品所得的收益，即表示销售第 $q+1$ 个单位商品的收益。
+\end{booktext}
+\BookMapSubsection[边际利润][app7-map-profit]%
+  [\hypertarget{app7-body-profit}{}\label{app7-label-profit}]{边际利润}{}
+\begin{booktext}
+设利润函数为 $L(q)$，边际利润 $L'(q)$ 表示产量或销量为 $q$ 个单位时，再生产或销售 $1$ 个单位商品所得的利润，即表示生产或销售第 $q+1$ 个单位商品的利润。
+\end{booktext}
+
+\BookMapSection[弹性函数及其经济意义][app7-map-elastic]%
+  [\hypertarget{app7-body-elastic}{}\label{app7-label-elastic}]%
+  {弹性函数及其经济意义}{}
+\begin{booktext}
+当函数 $y=f(x)$ 在区间 $(a,b)$ 内可导时，$\dfrac{Ey}{Ex}=\dfrac{x}{f(x)}f'(x)$ 叫作 $y=f(x)$ 在区间 $(a,b)$ 内的弹性函数。
+
+由 $\displaystyle\lim_{\Delta x\to0}\dfrac{\Delta y}{y_0}\Big/\dfrac{\Delta x}{x_0}
+=\left.\dfrac{Ey}{Ex}\right|_{x=x_0}$，得
+\[
+ \frac{\Delta y}{y_0}\Big/\frac{\Delta x}{x_0}
+ =\left.\frac{Ey}{Ex}\right|_{x=x_0}+\alpha,
+\]
+其中 $\displaystyle\lim_{\Delta x\to0}\alpha=0$，整理得
+\[
+ \frac{\Delta y}{y_0}=\left.\frac{Ey}{Ex}\right|_{x=x_0}\cdot\frac{\Delta x}{x_0}
+ +\alpha\cdot\frac{\Delta x}{x_0},
+\]
+所以当 $|\Delta x|$ 很小时，有
+\booknavigationanchor{sem-c07-elasticity-small-increment}$\dfrac{\Delta y}{y_0}\approx\left.\dfrac{Ey}{Ex}\right|_{x=x_0}\cdot\dfrac{\Delta x}{x_0}$。
+
+\booknavigationlink{sem-c07-elasticity-small-increment}{上式}表示当 $x$ 从 $x_0$ 改变 $1\%$ 时，$f(x)$ 从 $f(x_0)$ 近似地改变 $\left.\dfrac{Ey}{Ex}\right|_{x=x_0}\%$。实际问题中解释弹性意义时，略去“近似地”。
+\end{booktext}
+\BookMapSubsection[需求弹性][app7-map-demand]%
+  [\hypertarget{app7-body-demand}{}\label{app7-label-demand}]{需求弹性}{}
+\begin{booktext}
+设需求函数 $Q=f(p)$，则需求弹性为
+\[
+ \eta(p)\big|_{p=p_0}=\eta(p_0)=\frac{p_0}{f(p_0)}f'(p_0).
+\]
+一般而言，需求量 $Q$ 随价格 $p$ 的增加而减少，因此 $\eta(p_0)$ 一般为负值。
+
+由
+\[
+ \frac{\Delta Q}{Q_0}\approx\eta(p_0)\cdot\frac{\Delta p}{p_0},
+\]
+可知当价格 $p$ 从 $p_0$ 上涨（或下跌）$1\%$ 时，需求量 $Q$ 从 $Q(p_0)$ 减少（或增加）$|\eta(p_0)|\%$。
+\end{booktext}

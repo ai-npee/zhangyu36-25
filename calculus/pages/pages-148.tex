@@ -1,0 +1,48 @@
+% Source page: pages-148
+所以 $f(x)<f(X_0)+\frac A2(x-X_0)$。故 $\lim_{x\to-\infty}f(x)=-\infty$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-20]
+已知函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=f(1)=0$，证明：存在 $\xi\in(0,1)$，使得 $|f'(\xi)|\ge2M$，其中 $M=\max_{0\le x\le1}\{|f(x)|\}$。
+\bookrole{证}不妨假设 $f(x)$ 不恒为零，并设 $M=|f(c)|=\max_{0\le x\le1}\{|f(x)|\}$。
+
+当 $c\in\left(0,\frac12\right]$ 时，由于
+$|f(c)-f(0)|=|f'(\xi_1)|c\le\frac12|f'(\xi_1)|\left(0<\xi_1\le\frac12\right)$，所以 $|f'(\xi_1)|\ge2M$。
+
+当 $c\in\left(\frac12,1\right)$ 时，由于
+$|f(c)-f(1)|=|f'(\xi_2)|(1-c)\le\frac12|f'(\xi_2)|\left(\frac12<\xi_2<1\right)$，所以 $|f'(\xi_2)|\ge2M$。
+
+综上，存在 $\xi\in(0,1)$，使得 $|f'(\xi)|\ge2M$。
+\end{bookexample}
+
+\booknumberedheading{写成 $\frac{f(b)-f(a)}{b-a}=f'(\xi)$。}
+常用于出现“曲线在一点的切线斜率”。
+
+\booknumberedheading{写成 $f(x)-f(a)=f'[a+\theta(x-a)](x-a)$ 或 $f(x)-f(0)=f'(\theta x)x$，$0<\theta<1$。}
+常用于求中值点的极限位置。
+
+\begin{bookexample}[example-6-21]
+已知 $\int_0^x f(t)\,\mathrm dt=xf(\theta x)$，$x>0$，$f(x)=e^x$，则 $\lim_{x\to0^+}\theta=\bookblank$。
+\bookrole{解}应填 $\frac12$。
+
+依题意，有 $e^x-1=xe^{\theta x}$，则 $\theta=\frac1x\ln\frac{e^x-1}x$，
+\[
+\begin{aligned}
+\lim_{x\to0^+}\theta&=\lim_{x\to0^+}\frac1x\ln\frac{e^x-1}x
+=\lim_{x\to0^+}\frac1x\cdot\left(\frac{e^x-1}x-1\right)\\
+&=\lim_{x\to0^+}\frac{e^x-x-1}{x^2}=\frac12.
+\end{aligned}
+\]
+\end{bookexample}
+
+\booknumberedheading{写成 $\int_a^x f(t)\,\mathrm dt-\int_a^a f(t)\,\mathrm dt=f(\xi)(x-a)$（$\xi$ 介于 $a$，$x$ 之间）。}
+这就是推广的积分中值定理。
+\end{booknumberedheadings}
+
+\BookMapSubsection[用柯西中值定理][mvt-map-cauchy][\hypertarget{mvt-body-cauchy}{}\label{mvt-body-cauchy}]{用柯西中值定理}{}
+欲证等式可变形为 $\frac{f(b)-f(a)}{g(b)-g(a)}$ 或 $\frac{f'(\xi)}{g'(\xi)}$，考虑柯西中值定理。
+\begin{booknumberedheadings}
+\booknumberedheading{在 $f$ 或 $g$ 中，有一个函数常为具体函数，故要用好}
+\[
+f(\xi)=\left.\left[\int_a^x f(t)\,\mathrm dt\right]'\right|_{x=\xi},
+\]

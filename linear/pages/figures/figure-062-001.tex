@@ -1,0 +1,33 @@
+\LArow[5]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt,x=1bp,y=1bp]
+\node (a) at (75,0){$\LASolvA$};
+\node[anchor=east] at ([xshift=-68bp]a.west){$\LAA={}$};
+\node at (122,0){$\to$};
+\node (b) at (170,0){$\LAcol{1&2&a\\0&1&-a\\0&3&-3a}$};
+\node at (257,0){$\to$};
+\node (c) at (315,0){$\LAcol{1&0&3a\\0&1&-a\\0&0&0}$，};
+\LASolvFoldL{a}{12}{0}{\rotatebox{13}{（$-1$）倍加至}}
+\LASolvFoldL{a}{12}{-12}{}
+\node[lanote,anchor=east] at ([xshift=-7bp,yshift=-19bp]a.west){（$-2$）倍加至};
+\LASolvFold{b}{0}{12}{}
+\node[lanote,anchor=west] at ([xshift=8bp,yshift=18bp]b.east){\rotatebox{16}{（$-2$）倍加至}};
+\LASolvFold{b}{0}{-12}{}
+\node[lanote,anchor=west] at ([xshift=8bp,yshift=-16bp]b.east){\rotatebox{-13}{（$-3$）倍加至}};
+\end{tikzpicture}}}
+\LArow[7]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt,x=1bp,y=1bp]
+\node (a) at (45,0){$\LASolvB$};
+\node[anchor=east] at ([xshift=-13bp]a.west){$\LAB={}$};
+\node at (82,0){$\to$};
+\node (b) at (121,0){$\LAcol{1&a&2\\0&1&1\\0&a+1&3}$};
+\node at (190,0){$\to$};
+\node (c) at (237,0){$\LAcol{1&0&2-a\\0&1&1\\0&0&2-a}$};
+\node at (278,0){$\to$};
+\node (d) at (368,0){$\LAcol{1&0&0\\0&1&1\\0&0&2-a}$．};
+\LASolvFoldL{a}{12}{-12}{}
+\node[lanote,anchor=east] at ([xshift=-6bp,yshift=-13bp]a.west){1倍加至};
+\LASolvFold{b}{0}{12}{}
+\node[lanote,anchor=west] at ([xshift=7bp,yshift=16bp]b.east){\rotatebox{15}{（$-a$）倍加至}};
+\LASolvFold{b}{0}{-12}{}
+\node[lanote,anchor=west] at ([xshift=7bp,yshift=-16bp]b.east){\rotatebox{-14}{（$-a-1$）倍加至}};
+\LASolvFold{c}{-12}{12}{}
+\node[lanote,anchor=west] at ([xshift=22bp,yshift=7bp]c.east){（$-1$）倍加至};
+\end{tikzpicture}}}

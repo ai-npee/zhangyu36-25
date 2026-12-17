@@ -1,0 +1,26 @@
+% 双叶双曲面的原印线图，纯 TikZ；虚线区分后部，不嵌入扫描。
+\phantomsection\label{quad_geometry_figure}%
+\noindent\resizebox{.95\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,scale=.86,line width=.53bp,line cap=round,>=Stealth,
+ every node/.style={inner sep=1.2bp,font=\LAsize{8.1}{10}}]
+ \draw(-29,0)--(-26,0) (-8,0)--(8,0);
+ \draw[->](25,0)--(30,0) node[below] {$x'$};
+ \draw[->](0,-15)--(0,19) node[right] {$z'$};
+ \draw[->](-10,-10)--(14,13) node[right] {$y'$};
+ \node[below right]at(0,0){$O$};
+ \draw(-8,0) .. controls (-10,6) and (-15,10) .. (-20,11)
+       .. controls (-24,10) and (-26,5) .. (-26,0)
+       .. controls (-26,-5) and (-24,-10) .. (-20,-11)
+       .. controls (-15,-10) and (-10,-6) .. (-8,0);
+ \draw(-8,0) .. controls (-12,-3.5) and (-20,-6.5) .. (-25.5,-3.7);
+ \draw[densely dashed](-8,0) .. controls (-11,3) and (-19,7) .. (-25.5,-3.7);
+ \draw[densely dashed](-20,-11) .. controls (-15,-6) and (-15,6) .. (-20,11);
+ \draw[densely dashed](-20,-11)--(-20,11) (-27,0)--(-8,0);
+ \draw(8,0) .. controls (10,6) and (15,10) .. (20,11)
+       .. controls (23,10) and (25,5) .. (25,0)
+       .. controls (25,-5) and (23,-10) .. (20,-11)
+       .. controls (15,-10) and (10,-6) .. (8,0);
+ \draw(20,11) .. controls (15.5,6.5) and (15.5,-6.5) .. (20,-11)
+       (20,-11)--(20,11)
+       (8,0) .. controls (12,-6.5) and (20,-5.5) .. (25,3.5);
+ \draw[densely dashed](8,0) .. controls(11,2.8) and (19,7) .. (25,3.5) (8,0)--(26,0);
+\end{tikzpicture}}\par

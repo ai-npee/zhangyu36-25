@@ -1,0 +1,37 @@
+% 全页真实命题、表、转置比较与归零两准则。
+\begin{lamap}{180}{1840}{195}
+\node[laroot](root)at(636,216){\LEmap{values}{2}{利用特征值命题}};
+\node[lanote](cue)at(843,197){细节处理};
+\draw[latip](cue.south east)--(cue.south west)--(root.east);
+\node[laleaf,anchor=north west,text width=27mm](iff)at(204,289){\LEtag{eigen_is}{$\lambda_0$ 是 $\LAA$ 的特征值}\par
+ $\iff |\LEi0|=0$；\par $\lambda_0$ 不是 $\LAA$ 的特征值\par $\iff|\LEi0|\ne0$};
+\node[laleaf,anchor=north west,text width=43mm](dt)at(446,289){\LEtag{eigen_det}{$\lambda_1,\lambda_2,\cdots,\lambda_n$ 是 $\LAA$ 的 $n$ 个特征值，则}\par
+ $\begin{cases}|\LAA|=\lambda_1\lambda_2\cdots\lambda_n,\\
+ \operatorname{tr}(\LAA)=\lambda_1+\lambda_2+\cdots+\lambda_n.\end{cases}$};
+\node[laleaf,anchor=north west,text width=114mm](tab)at(204,480){\LEtag{la_eigen_poly}{记住表格}\par\smallskip\centering\resizebox{111mm}{!}{\LEeigtable}};
+\LErail{root}{265}{307}{1228}
+\draw[laedge](307,265)--(307,289) (618,265)--(618,289) (856,265)--(856,480);
+\node[lacard,fill=LAcyan!8](th)at(768,859){\LEtag{eigen_transpose}{$\LAA$ 与 $\LAA\LAT$ 的 $\lambda$ 与 $\LExi$ 的异同}};
+\node[laleaf,anchor=north,text width=87mm](tb)at(771,929){\LAdigit1 $|\LEl|=0$\par \hspace{1em}$\Downarrow$\par
+ $|\lambda\LAE-\LAA\LAT|=0$，故 $\LAA$ 与 $\LAA\LAT$ 的特征值相同．\par
+ \LAdigit2 $(\LEl)\LEx=\LAZ$ 与 $(\lambda\LAE-\LAA\LAT)\LEx=\LAZ$ 不同解，故 $\LAA$ 与 $\LAA\LAT$ 的特征向量不同．\par
+ \LAdigit3 $\LAA\LAT\LExi_1=\lambda_1\LExi_1,\ \LAA\LExi_2=\lambda_2\LExi_2,\ 
+ \lambda_1\ne\lambda_2\Longrightarrow(\LExi_1,\LExi_2)=0$．};
+\coordinate (midT) at (1140,785);
+\draw[laedge](1140,265)--(midT)-|(th.north);
+\draw[laedge](th.south)--(th.south|-tb.north);
+\node[lanote](note)at(1005,1178){\bookcrossref{eigen_transpose_note}{“二、3.（2）”中“注”}};
+\draw[latip](tb.south east) to[bend right=14] (note.north);
+\node[lacard,fill=LAcyan!8](zh)at(720,1263){\LEtag{eigen_zero}{归零准则}};
+\node[laleaf,anchor=north,text width=48mm](za)at(498,1355){\LEtag{eigen_zero_one}{归零准则一}：设 $f(x)$ 为多项式，若矩阵 $\LAA$ 满足 $f(\LAA)=\LAO$，$\lambda$ 是 $\LAA$ 的任一特征值，则 $\lambda$ 满足 $f(\lambda)=0$．};
+\node[laleaf,anchor=north,text width=58mm](zb)at(968,1355){\LEtag{eigen_zero_two}{归零准则二}：设 $n$ 阶方阵 $\LAA$ 的特征多项式为\par
+ $f(\lambda)=|\LEl|=\lambda^n+a_{n-1}\lambda^{n-1}+\cdots+a_1\lambda+a_0$，\par
+ 则 $\LAA$ 的多项式 $f(\LAA)$ 为零矩阵，即\par
+ $f(\LAA)=\LAA^n+a_{n-1}\LAA^{n-1}+\cdots+a_1\LAA+a_0\LAE=\LAO$．\par
+ 如 $\LAA=\begin{bmatrix}3&0&1\\0&4&0\\1&0&3\end{bmatrix}$，则\par
+ \centering $f(\lambda)=|\LEl|=(\lambda-2)(\lambda-4)^2$，\par
+ $f(\LAA)=(\LAA-2\LAE)(\LAA-4\LAE)^2=\LAO$．};
+\coordinate (midZ) at (1228,1212);
+\draw[laedge](1228,265)--(midZ)-|(zh.north);
+\LErail{zh}{1320}{498}{968}\LEdrop{za}{1320}\LEdrop{zb}{1320}
+\end{lamap}

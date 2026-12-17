@@ -1,0 +1,10 @@
+% source-page: pages-056. Highlight the two conditional densities together.
+\begin{tikzpicture}[inner sep=0pt,outer sep=0pt,baseline=(n.base),x=1bp,y=1bp]
+ \node(n){$\displaystyle f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}\ ,\quad f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}$};
+ \begin{scope}[overlay]
+  \draw[probink,rounded corners=10bp]([xshift=-4bp,yshift=3bp]n.north west)rectangle([xshift=4bp,yshift=-3bp]n.south east);
+  \draw[probarr]([xshift=-15bp,yshift=3bp]n.north east)to[bend left=18]([xshift=12bp,yshift=14bp]n.north east);
+  \node[probtxt,anchor=west]at([xshift=16bp,yshift=14bp]n.north east){联立得 $\displaystyle\frac{f_{X\mid Y}(x\mid y)}{f_{Y\mid X}(y\mid x)}=\frac{f_X(x)}{f_Y(y)}$，};
+  \node[probtxt,anchor=west]at([xshift=16bp]n.east){可记住此公式．};
+ \end{scope}
+\end{tikzpicture}

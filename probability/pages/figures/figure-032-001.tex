@@ -1,0 +1,18 @@
+% Density and distribution of an exponential random variable.
+\par\noindent\makebox[\linewidth][c]{%
+\setcounter{pbBplot}{0}%
+\begin{tikzpicture}[pbBgrid,x=1.34mm,y=1.18mm]
+\pbBFigAxes{8}{f(x)}
+\draw[pbBfn](-8,0)--(0,0);
+\draw[pbBfn]plot[domain=0:30,samples=50] (\x,{12*exp(-.135*\x)});
+\node[left=.65mm]at(0,12){$\lambda$};
+\node at(11,-6.4){图\,\pbBPlot{pbBExpoD}};
+\end{tikzpicture}\hspace{17mm}%
+\begin{tikzpicture}[pbBgrid,x=1.34mm,y=1.18mm]
+\pbBFigAxes{8}{F(x)}
+\draw[pbBdash] (0,12)--(30,12);
+\draw[pbBfn](-8,0)--(0,0);
+\draw[pbBfn]plot[domain=0:30,samples=50] (\x,{12*(1-exp(-.135*\x))});
+\node[left=.65mm]at(0,12){$1$};
+\node at(11,-6.4){图\,\pbBPlot{pbBExpoF}};
+\end{tikzpicture}}\par

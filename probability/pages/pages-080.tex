@@ -1,0 +1,51 @@
+% source-page: pages-080; physical 96; folio visually checked.
+\pbturn
+\pbBTopic{pbFVarAbs}{绝对值函数\texorpdfstring{$|aX+bY+c|$}{|aX+bY+c|}}
+\begin{booktext}
+若$U=aX+bY+c$，则$\pbFMabs{,}$\par
+\noindent 其中$E(|U|)=\pbBSystem{\displaystyle\pbFMint |u|\,f(u)\mathrm du\text{（连续型）},\\\displaystyle\sum_i |u_i|p_i\text{(离散型)}.}$
+\end{booktext}
+\pbgap{4}
+\pbBTopic{pbFVarSplit}{分解}
+\begin{booktext}
+若$X=X_1+X_2+\cdots+X_n$，则$\displaystyle DX=\pbFMVs+\pbFMcovsum$．\par
+当$X_1$，$X_2$，$\cdots$，$X_n$相互独立时，有$DX=\pbFMVs$．
+\end{booktext}
+\pbgap{5}
+\pbBTopic{pbFVarProp}{性质}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbFVarPositive}$\,\pbFMpos$．
+\end{booktext}
+\begin{bookexample}[probexFAF]
+设$x$，$y$，$z$均大于$0$，且$x+y+z=1$．证明
+\pbgap{5}
+\pbeq{\frac4x+\frac1y+\frac1z\geqslant16.}
+\begin{bookproof}
+\pbBSolAnchor{probexFAF}设随机变量$X$的分布为
+\pbgap{5}
+\pbeq{P\left\{X=\frac2x\right\}=x,P\left\{X=\frac1y\right\}=y,P\left\{X=\frac1z\right\}=z.}
+\noindent 则有
+\pbeq{EX=x\cdot\frac2x+y\cdot\frac1y+z\cdot\frac1z=4,}
+\pbgap{5}
+\pbeq{E(X^2)=x\cdot\frac4{x^2}+y\cdot\frac1{y^2}+z\cdot\frac1{z^2}=\frac4x+\frac1y+\frac1z\ .}
+\pbgap{5}
+\pbSo{由于}{DX=E(X^2)-(EX)^2\geqslant0\ ,}
+\pbgap{4}
+\pbSo{因此}{\frac4x+\frac1y+\frac1z\geqslant16,}
+\noindent 得证．
+\end{bookproof}
+\begin{booknote}[before skip=9bp,after skip=6bp,top=5bp,bottom=5bp]
+你是否想到用$E(X^2)\geqslant(EX)^2$来证代数不等式？此题可赏之，妙哉，妙哉．
+\end{booknote}
+\end{bookexample}
+\begin{booktext}
+\pbRule{pbFVarConstant}$\,Dc=0$（$c$ 为常数）．\par
+$\pbFMconst$．
+\pbRule{pbFVarLinear}$\,D(aX+b)=a^2DX$．
+\pbRule{pbFVarSum}$\,\pbFMplus\ ,\quad\pbFMvar$．
+\pbRule{pbFVarInd}如果$X$与$Y$相互独立，则
+\pbeq{D(aX+bY)=a^2DX+b^2DY\ ,}
+\pbeq{D(XY)=\pbFMprod\ .}
+\end{booktext}
+% No open environment. Printed 081 starts the proof-note for property 5 and resumes with 6.

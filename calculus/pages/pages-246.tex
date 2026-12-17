@@ -1,0 +1,49 @@
+% Printed p246 = physical PDF p263. Example 10.10 continues from p245.
+面积及渐近线。
+\begin{center}\IntGeomTenFolium\end{center}
+\bookrole{解}\bookcircled{1} 令 $x=r\cos\theta$，$y=r\sin\theta$，则
+$r=\dfrac{3a\sin\theta\cos\theta}{\sin^3\theta+\cos^3\theta}$，
+$\theta\in\left[0,\dfrac\pi2\right]$，则所求面积为
+\[
+\begin{aligned}
+S&=\int_0^{\frac\pi2}\frac12r^2\,\mathrm d\theta
+=\frac92a^2\int_0^{\frac\pi2}
+ \frac{\sin^2\theta\cdot\cos^2\theta}{(\sin^3\theta+\cos^3\theta)^2}\,\mathrm d\theta\\
+&=\frac92a^2\int_0^{\frac\pi2}\frac{\tan^2\theta}{(1+\tan^3\theta)^2}\,\mathrm d(\tan\theta)
+=\frac32a^2.
+\end{aligned}
+\]
+\par\noindent\hspace*{\BookRoleIndent}%
+$\bookprintedmathcue[direction=below,flow=toward-note,annotation-layout=overlay,width=29mm,gap=2mm]
+  {\text{\bookcircled{2}}}{此过程要熟练掌握}$由于 $x=\dfrac{3at}{1+t^3}$，$y=\dfrac{3at^2}{1+t^3}$，则
+\[
+k=\lim_{x\to\infty}\frac yx
+=\lim_{t\to-1}\frac{\dfrac{3at^2}{1+t^3}}{\dfrac{3at}{1+t^3}}=-1,
+\]
+\[
+\begin{aligned}
+b=\lim_{x\to\infty}(y+x)
+ &=\lim_{t\to-1}\frac{3at+3at^2}{1+t^3}
+ =\lim_{t\to-1}\frac{3at(1+t)}{(1+t)(t^2-t+1)}\\
+ &=\lim_{t\to-1}\frac{3at}{t^2-t+1}=-a,
+\end{aligned}
+\]
+故渐近线方程为 $y=-x-a$，即 $x+y+a=0$。
+\end{bookexample}
+
+\BookMapSection[各种函数表达形式的几何量计算]{\hypertarget{intgeom-body-functionals}{}\label{intgeom-label-functionals}\IntGeomTenReturn{各种函数表达形式的几何量计算}}{}
+\booksubsection{求幂函数表达式的几何量}{}
+\begin{bookexample}[example-10-11]
+\textbf{（仅数学一、数学二）}若 $y=kx$（$0\leq x\leq1$）（$k>0$）绕 $x$ 轴旋转一周所形成的旋转体的侧面积为 $\sqrt6\pi$，则 $k=\bookblank[4em]$。
+\bookrole{解}应填 $\sqrt2$。
+\[
+A=\int_0^1 2\pi kx\cdot\sqrt{1+k^2}\,\mathrm dx
+=\pi k\sqrt{1+k^2}=\sqrt6\pi,\quad \text{故 }k=\sqrt2.
+\]
+\end{bookexample}
+\begin{booknote}
+$y=kx$（$0\leq x\leq1$）（$k>0$）绕 $y$ 轴旋转一周所形成的旋转体的侧面积为
+\[
+A=\int_0^1 2\pi x\cdot\sqrt{1+k^2}\,\mathrm dx=\pi\sqrt{1+k^2}.
+\]
+\end{booknote}

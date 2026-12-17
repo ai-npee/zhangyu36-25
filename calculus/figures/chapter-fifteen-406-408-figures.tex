@@ -1,0 +1,42 @@
+% Chapter 15 only: actual diagrams in Examples 15.27 and 15.28.
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\OdeTrackAxes}[4]{%
+ \draw[odaxis] (#1,0)--(#2,0) node[below] {$x$};
+ \draw[odaxis] (0,#3)--(0,#4) node[left] {$y$};
+ \node[below left] at (0,0) {$O$};}
+\newcommand{\OdeTractrixFigure}{%
+ \booknavigationanchor{ode15-fig-tractrix}\label{ode15-label-fig-tractrix}%
+ \begin{tikzpicture}[x=26mm,y=17mm,line join=round,line cap=round,
+ odaxis/.style={line width=.45bp,-{Stealth[length=1.75mm]}},every node/.style={font=\scriptsize,inner sep=1.2pt}]
+ \OdeTrackAxes{-.14}{1.24}{-.20}{2.13}
+ \draw[line width=.68bp] plot[domain=0:2.10,samples=71]
+    ({2/(exp(\x)+exp(-\x))},{\x-(exp(\x)-exp(-\x))/(exp(\x)+exp(-\x))});
+ \foreach \tau in {1.66,.91}{
+  \coordinate (pt) at (0,\tau);
+  \coordinate (qt) at ({2/(exp(\tau)+exp(-\tau))},{\tau-(exp(\tau)-exp(-\tau))/(exp(\tau)+exp(-\tau))});
+  \draw[line width=.52bp,densely dashed] (pt)--(qt);
+  \node[left] at (pt) {$P$};
+  \node[right] at (qt) {$Q$};
+ }
+ \node[below] at (1,0) {$1$};
+ \end{tikzpicture}}
+\newcommand{\OdeChaseFigure}{%
+ \booknavigationanchor{ode15-fig-chase}\label{ode15-label-fig-chase}%
+ \begin{tikzpicture}[x=29mm,y=30mm,line join=round,line cap=round,
+ odaxis/.style={line width=.45bp,-{Stealth[length=1.75mm]}},every node/.style={font=\scriptsize,inner sep=1.2pt}]
+ \OdeTrackAxes{-.12}{1.57}{-.15}{.86}
+ % One admissible k=2 path, with a true tangent meeting the vertical target track.
+ \def\xx{.65}
+ \pgfmathsetmacro{\yy}{(1-\xx)^1.5/3-sqrt(1-\xx)+2/3}
+ \pgfmathsetmacro{\slope}{(1/sqrt(1-\xx)-sqrt(1-\xx))/2}
+ \pgfmathsetmacro{\bheight}{\yy+(1-\xx)*\slope}
+ \coordinate (A) at (1,0); \coordinate (P) at (\xx,\yy); \coordinate (B) at (1,\bheight);
+ \draw[line width=.68bp] plot[domain=0:1,samples=82] (\x,{(1-\x)^1.5/3-sqrt(1-\x)+2/3});
+ \draw[line width=.45bp,densely dashed] (A)--(1,.74);
+ \draw[line width=.59bp,-{Stealth[length=1.65mm]}] (P)--(B);
+ \fill (P) circle (.72bp) (B) circle (.72bp);
+ \node[below] at (A) {$A(1,0)$};
+ \node[right] at (B) {$B(1,v_0t)$};
+ \node[above left=1pt] at (P) {$P(x,y)$};
+ \node[above left] at (.94,.43) {$y=y(x)$};
+ \end{tikzpicture}}

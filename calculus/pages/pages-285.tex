@@ -1,0 +1,60 @@
+% Print 285 / physical 302. Third part of Chapter 11. Only booknote remains open.
+\providecommand{\BookResearchMapCard}[2]{}
+\bookpartheading{黎曼思想}
+\bookmethod[16mm]{三向解题法}
+\begin{bookguidedmap}[bookblue!80!blue]{74}
+ \node[guidehead,guidefilled,minimum width=33mm] (goal) at (79,0) {黎曼思想};
+\BookResearchMapCard{c11-riemann-idea}{goal}
+ \bookmapgoalprompt{goal}
+ \node[guideprimary,minimum width=15mm] (divide) at (21,23)
+  {\IntEqPartTap{riemann-divide}{分割}};
+ \node[guideprimary,minimum width=15mm] (approx) at (59,30)
+  {\IntEqPartTap{riemann-approx}{近似}};
+ \node[guideprimary,minimum width=15mm] (sum) at (92,23)
+  {\IntEqPartTap{riemann-sum}{求和}};
+ \node[guideprimary,minimum width=22mm] (lim) at (126,33)
+  {\IntEqPartTap{riemann-limit}{取极限}};
+ \coordinate (bus) at ($(goal.south)!.5!(goal.south |- divide.north)$);
+ \draw[guideedge] (goal.south)--(bus) (divide.north |- bus)--(lim.north |- bus);
+ \foreach\boxname in {divide,approx,sum,lim}{
+   \draw[guideedge] (\boxname.north |- bus)--(\boxname.north);
+   \draw[guideink,line width=.55bp,-{Stealth[length=2.65mm,width=1.65mm]}]
+     ([xshift=14mm]\boxname.east)--(\boxname.east)
+     node[midway,above=.85mm,guidehint,font=\zhangyuHand\fontsize{8bp}{9bp}\selectfont]{\shortstack{细节\\处理}};
+ }
+ \node[guidedetail,minimum width=24mm] (fit) at (25,56)
+  {\IntEqPartTap{riemann-fit}{用拟合法}};
+ \node[guidedetail,minimum width=32mm] (mvt) at (59,56)
+  {\IntEqPartTap{riemann-mvt}{用中值定理法}};
+ \node[guidedetail,minimum width=34mm] (taylor) at (96,56)
+  {\IntEqPartTap{riemann-taylor}{用泰勒展开式法}};
+ \coordinate (minorbus) at ($(approx.south)!.5!(approx.south |- mvt.north)$);
+ \draw[guideedge] (approx.south)--(minorbus) (fit.north |- minorbus)--(taylor.north |- minorbus);
+ \foreach\boxname in {fit,mvt,taylor}{\draw[guideedge] (\boxname.north |- minorbus)--(\boxname.north);}
+\end{bookguidedmap}
+
+对于积分等式与积分不等式，总结来说，有一个核心的处理思想，我把它称为\textbf{黎曼思想}：“分割、近似、求和、取极限”。
+
+如证明 $\displaystyle\lim\int_a^b f(x)=A$。
+
+\textbf{\IntEqPartReturn{riemann-divide}{分割}}：将积分区间分割成若干子区间，这是黎曼思想的出发点，
+不要试图在整段区间上作近似，而要根据问题分割成若干段，分段作近似。
+
+\textbf{\IntEqPartReturn{riemann-approx}{近似}}：在各个子区间上，构造 $f(x)$ 的近似（拟合）对象 $g(x)$，
+只要 $g(x)$ 的积分极限也为 $A$，则任务就转化成了证明 $f(x)-g(x)$ 的积分极限为 $0$。
+
+\textbf{\IntEqPartReturn{riemann-sum}{求和}}：再将若干积分加回去。
+
+\textbf{\IntEqPartReturn{riemann-limit}{取极限}}：取极限即可得证。
+
+\begin{booknote}
+在近似环节，一般考虑如下方法：
+
+\IntEqPartReturn{riemann-fit}{（1）用拟合法}：$g(x)$ 是 $f(x)$ 的替身或近似对象，则 $f(x)-g(x)$ 的放缩就在掌握之中了，目标明确，放缩两边都是趋于 $0$ 即可。
+
+如果题设未告知结果 $A$，或者是不等关系，那就利用题设条件，采取以下办法解决问题。
+
+\IntEqPartReturn{riemann-mvt}{（2）用中值定理法}。
+
+\bookprinciple{注例}设 $f(x)$ 在 $[0,1]$ 上可导，任意 $x\in(0,1)$，$|f'(x)|\leq M$。证明：对于任意的正整数 $n$，都有
+% Do not close booknote: p286 begins with the inequality and continues this same note.

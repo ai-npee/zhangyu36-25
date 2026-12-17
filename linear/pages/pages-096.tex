@@ -1,0 +1,41 @@
+% pages-096. The definition continues from 095. The numbered note below continues onto 097.
+\LAeq[0]{\LVck=\LAZ,}
+\LArow[0]{则称向量组$\LVal m$线性相关．}
+\end{booktext}
+\begin{booknote}
+含有零向量或含有成比例的向量的向量组必线性相关．
+\end{booknote}
+\LAmethod{vec_independent}{线性无关}
+\begin{booktext}
+\begingroup\thinmuskip=1mu \medmuskip=2mu \thickmuskip=2mu 若不存在不全为零的数$\LVlist k m$，使得$\LVck=\LAZ$成立，则称$\LVal m$线性无关；亦即只有当$\LVkk m$时，才有$\LVck=\LAZ$成立，则称$\LAal_1,\allowbreak\,\LAal_2,\,\cdots,\,\LAal_m$线性无关．\par\endgroup
+\end{booktext}
+\begin{booknote}
+单个非零向量，两个不成比例的向量均线性无关．
+\end{booknote}
+\LAtopic{vec_theorems}{判别线性相关性的八大定理}
+\begin{booktext}
+\LVth1 向量组$\LVal n$（$n\geqslant 2$）线性相关的充要条件是向量组中至少有一个向量可由其余的$n-1$个向量线性表示．
+
+其等价命题：向量组$\LVal n$（$n\geqslant 2$）线性无关的充要条件是$\LVal n$中任一向量都不能由其余的$n-1$个向量线性表示．
+
+\LVth2 若向量组$\LVal n$线性无关，而$\LAbe,\,\LVal n$线性相关，则$\LAbe$可由$\LVal n$线性表示，且表示方法唯一．
+
+\LVth3 如果向量组$\LVbt$可由向量组$\LVal s$线性表示，且$t>s$，则$\LVbt$线性相关．（此定理可简单表述为以少表多，多的相关．）
+
+其等价命题：如果向量组$\LVbt$可由向量组$\LVal s$线性表示，且$\LVbt$线性无关，则$t\leqslant s$．
+
+\LVth4 设向量组$\LVbt$能由向量组$\LVal s$线性表示，则$r\,(\LVbt)\leqslant{}$
+\LArow[0]{$r\,(\LVal s)$．（此定理可简单表述为两向量组中被表示的向量组的秩不大．）}
+
+\LVth5 设$m$个$n$维向量$\LVal m$，其中
+\LAeq[3]{\LVvcol1,}
+\LAeq[3]{\LVvcol2,}
+\LAeq[1]{\cdots\cdots}
+\LAeq[1]{\LVvcol m.}
+向量组$\LVal m$线性相关$\Leftrightarrow$齐次线性方程组
+\LVstareq{thm}{\LVmat m\LVx=\LAZ}
+\LArow[1]{有非零解$\Leftrightarrow r\,(\LVal m)<m$．}
+其等价命题：向量组$\LVal m$线性无关的充分必要条件是齐次线性方程组\LVstar{thm}只有零解．
+\end{booktext}
+\begin{booknote}
+\setcounter{laSmall}{0}\LAparen{vec_thm_fewer}如果$n<m$，即方程个数小于未知数个数，则齐次线性方程组\LVstar{thm}求解时必有自由未知量，即必有非零解．因此，任何$n+1$个$n$维向量都是线性相关的．所以在$n$维空间中，任何一个线性无关的向量组最多只能含$n$个向量．

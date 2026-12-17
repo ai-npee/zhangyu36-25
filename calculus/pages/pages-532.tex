@@ -1,0 +1,53 @@
+% Printed 532 / physical 549.
+则
+\[
+\begin{aligned}
+ I&=\iint_\Sigma |xy|z^2\,\mathrm dx\,\mathrm dy
+ \mathrel{\overset{\text{高斯}}{\underset{\text{公式}}{=}}}
+ \iiint_\Omega |xy|\cdot 2z\,\mathrm dv=\iiint_\Omega2|xy|z\,\mathrm dv\\
+ &=8\iiint_{\substack{\Omega\\x,y\ge0}} xyz\,\mathrm dv
+   =8\iint_{\substack{x^2+y^2\le1\\x,y\ge0}}\mathrm d\sigma\int_{x^2+y^2}^1 xyz\,\mathrm dz\\
+ &=4\iint_{\substack{x^2+y^2\le1\\x,y\ge0}}xy[1-(x^2+y^2)^2]\,\mathrm d\sigma\\
+ &=4\int_0^{\pi/2}\mathrm d\theta\int_0^1 r^2\cos\theta\sin\theta(1-r^4)r\,\mathrm dr=\frac14.
+\end{aligned}
+\]
+\end{bookexample}
+\SecondSurfaceMethod{project}{基本方法——一投二代三计算（化为二重积分）。}
+\begin{bookcircleditems}
+ \item 拆成三个积分（如果有的话），一个一个做：
+ \[
+\begin{aligned}
+ &\iint_\Sigma P(x,y,z)\,\mathrm dy\,\mathrm dz+Q(x,y,z)\,\mathrm dz\,\mathrm dx+R(x,y,z)\,\mathrm dx\,\mathrm dy\\
+ &\quad=\iint_\Sigma P(x,y,z)\,\mathrm dy\,\mathrm dz+\iint_\Sigma Q(x,y,z)\,\mathrm dz\,\mathrm dx
+     +\iint_\Sigma R(x,y,z)\,\mathrm dx\,\mathrm dy.
+\end{aligned}
+ \]
+ \item 分别投影到相应的坐标面上。
+
+ 例如对于 $\displaystyle\iint_\Sigma R(x,y,z)\,\mathrm dx\,\mathrm dy$，将曲面 $\Sigma$ 投影到 $xOy$ 平面上去。
+ \begin{enumerate}[label=\alph*.,leftmargin=2.2em]
+  \item 若 $\Sigma$ 在 $xOy$ 平面上的投影为一条线，即 $\Sigma$ 垂直于 $xOy$ 平面，则此积分为零。
+  \item 若不是“a”的情形，且 $\Sigma$ 上存在两点，它们在 $xOy$ 平面上的投影点重合，
+  则应将 $\Sigma$ 剖分成若干个曲面片，使对于每一曲面片上的点投影到 $xOy$ 平面上的投影点不重合。
+  \item 假设已如此剖分好了，不妨将剖分之后的曲面片仍记为 $\Sigma$。
+  此时将 $\Sigma$ 的方程写成 $z(x,y)$ 的形式（只有投影到 $xOy$ 平面上投影点不重合时，
+  $\Sigma$ 的方程才能写成 $z=z(x,y)$）。
+ \end{enumerate}
+ \item 一投二代三计算。
+ \begin{enumerate}[label=\alph*.,leftmargin=2.2em]
+  \item 一投：确定出 $\Sigma$ 在 $xOy$ 平面上的投影域 $D_{xy}$。
+  \item 二代：将 $z=z(x,y)$ 代入 $R(x,y,z)$。
+  \item 三计算：将 $\mathrm dx\,\mathrm dy$ 写成 $\pm\mathrm dx\,\mathrm dy$。其中“$\pm$”号是这样选取的：
+
+  当 $\cos\gamma>0$，即 $\Sigma$ 的法向量与 $z$ 轴夹角为锐角，亦即当 $\Sigma$ 的指定侧为上侧时，取“$+$”；
+
+  当 $\cos\gamma<0$，即 $\Sigma$ 的法向量与 $z$ 轴夹角为钝角，亦即当 $\Sigma$ 的指定侧为下侧时，取“$-$”。
+ \end{enumerate}
+
+ 于是便得
+ \[
+ \iint_\Sigma R(x,y,z)\,\mathrm dx\,\mathrm dy
+ =\pm\iint_{D_{xy}}R[x,y,z(x,y)]\,\mathrm dx\,\mathrm dy.
+ \]
+\end{bookcircleditems}
+% All environments close here. Genuine p533 prints a full blue note, then circle ④.

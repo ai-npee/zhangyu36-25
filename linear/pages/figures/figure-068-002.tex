@@ -1,0 +1,15 @@
+\LArow[3]{\textbf{证}\enspace\begin{tikzpicture}[baseline=(a.base),inner sep=0pt,outer sep=0pt]
+\node(a){$\LAm{\LAA\LAB\LAC}\LAO\LAO\LAB$};
+\node[anchor=base west] (b) at ([xshift=25bp]a.base east){$\to\LAm{\LAA\LAB\LAC}{\LAA\LAB}\LAO\LAB$};
+\node[anchor=base west] (c) at (b.base east){$\to\LAm\LAO{\LAA\LAB}{-\LAB\LAC}\LAB$};
+\node[anchor=base west] (d) at (c.base east){$\to\LAm{\LAA\LAB}\LAO\LAB{-\LAB\LAC}$};
+\node[anchor=base west] (e) at (d.base east){$\to\LAm{\LAA\LAB}\LAO\LAB{\LAB\LAC}$，};
+\LASolvFold{a}{-8}{8}{\raisebox{13bp}[13bp][0bp]{$\LAA$倍加至}}
+\draw[latip] ([xshift=-8bp]b.north east) to[bend right=24] node[lanote,above]{（$-\LAC$）倍加至}([xshift=23bp]b.north west);
+\draw[laedge,rounded corners=2bp] ([xshift=11bp]c.south west) rectangle ([xshift=-20bp]c.north east)
+ ([xshift=-16bp]c.south east) rectangle ([xshift=-3bp]c.north east);
+\draw[LAcyan,line width=.33bp,{Straight Barb[length=3bp]}-{Straight Barb[length=3bp]}]
+ ([xshift=-6bp]c.north) to[bend left=20] ([xshift=-11bp]c.north east);
+\node[lanote] (tip) at ([xshift=4bp,yshift=11bp]d.north){$\times(-\LAE)$};
+\draw[latip](tip.south)--([xshift=4bp]d.north);
+\end{tikzpicture}}

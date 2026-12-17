@@ -1,0 +1,65 @@
+% 2025 source physical 292, printed 275.
+\[
+ \mathord{\text{\booknavigationanchor{inteq-example-11-14-semicircle}}}%
+ \booklongequal{\scriptstyle (*)}2\cdot\frac{\pi\cdot2^2}{2}=4\pi .
+\]
+\begin{booknote}
+\begin{bookquestions}
+\item 见到从 0 到 4 的积分，便可想到写 $x-2$，这便有了对称的“机会”。
+\item \booknavigationlink{inteq-example-11-14-semicircle}{（$*$）}处来自
+ $\displaystyle\int_{-R}^R\sqrt{R^2-x^2}\,\mathrm dx=\frac{\pi R^2}{2}$，
+其几何意义为圆心在 $(0,0)$，半径为 $R$ 的上半圆面积。
+\end{bookquestions}
+\end{booknote}
+
+\par\indent\bookanswerstep 原式
+\[
+\begin{aligned}
+ &=\int_0^2[2(x-1)+3]\sqrt{1-(x-1)^2}\,\mathrm dx\\
+ &\booklongequal{\scriptstyle\text{令 }x-1=t}\int_{-1}^1(2t+3)\sqrt{1-t^2}\,\mathrm dt
+   =2\int_{-1}^1 t\sqrt{1-t^2}\,\mathrm dt+3\int_{-1}^1\sqrt{1-t^2}\,\mathrm dt\\
+ &=0+3\cdot\frac{\pi\cdot1^2}{2}=\frac32\pi .
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{booknote}
+这一小节中讲清了一元函数积分学中平移变换使得对称性标准化的手法，考生需重视。
+\end{booknote}
+
+\booknumberedheading{用于判别定积分的正负。}
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-11-15]
+设函数 $F(x)=\displaystyle\int_x^{x+2\pi}f(t)\,\mathrm dt$，
+其中 $f(t)=e^{\sin^2t}(1+\sin^2t)\cos2t$，则 $F(x)$\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{为正常数}{为负常数}{恒为零}{不是常数}
+
+\bookrole{解}应选（B）。
+
+由于被积函数连续且以 $\pi$ 为周期（$2\pi$ 也是周期），故
+$F(x)=F(0)=\displaystyle\int_0^{2\pi}f(t)\,\mathrm dt
+=2\int_0^\pi f(t)\,\mathrm dt$，即 $F(x)$ 为常数。由于被积函数是变号的，为确定积分值的符号，可通过分部积分法转化为被积函数定号的情形，即
+\[
+\begin{aligned}
+ F(x)&=2\int_0^\pi f(t)\,\mathrm dt
+      =\int_0^\pi e^{\sin^2t}(1+\sin^2t)\,\mathrm d(\sin 2t)\\
+ &=\left.e^{\sin^2t}(1+\sin^2t)\sin2t\right|_0^\pi
+    -\int_0^\pi \sin2t\,\mathrm d[e^{\sin^2t}(1+\sin^2t)]\\
+ &=-\int_0^\pi\sin^22t\cdot e^{\sin^2t}(2+\sin^2t)\,\mathrm dt<0,
+\end{aligned}
+\]
+故 $F(x)$ 为负常数。
+\end{bookexample}
+
+\begin{bookexample}[example-11-16]
+已知 $f(x)=\displaystyle\int_0^{2\pi}\frac{\sin x}{x}\,\mathrm dx$，则 $f(x)$\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{大于零}{小于零}{恒为零}{非常数}
+
+\bookrole{解}应选（A）。
+\[
+ \int_0^{2\pi}\frac{\sin x}{x}\,\mathrm dx
+ =\int_0^\pi\frac{\sin x}{x}\,\mathrm dx
+   +\int_\pi^{2\pi}\frac{\sin x}{x}\,\mathrm dx
+\]
+% p276 continues the same example from x-pi=t. Only bookexample remains open.

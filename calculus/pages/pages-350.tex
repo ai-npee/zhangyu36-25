@@ -1,0 +1,30 @@
+% Native physical 367 / printed 350. Example 14.1 and first four linear-boundary regions.
+\begin{bookexample}[example-14-1]
+$\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\sum_{j=1}^n\frac{i}{(n+i)(n^2+j^2)}=$\bookblank[4em]。
+\bookrole{解}应填 $(1-\ln 2)\cdot\dfrac\pi4$。
+\[
+\begin{aligned}
+ \lim_{n\to\infty}\sum_{i=1}^n\sum_{j=1}^n\frac{i}{(n+i)(n^2+j^2)}
+ &=\lim_{n\to\infty}\sum_{i=1}^n\sum_{j=1}^n
+ \frac{\frac in}{\left(1+\frac in\right)\left[1+\left(\frac jn\right)^2\right]}\cdot\frac1{n^2}\\
+ &=\iint_D\frac{x}{(1+x)(1+y^2)}\,\mathrm dx\,\mathrm dy\\
+ &=\int_0^1\frac{x\,\mathrm dx}{1+x}\cdot\int_0^1\frac{\mathrm dy}{1+y^2}
+ =\int_0^1\left(1-\frac1{1+x}\right)\,\mathrm dx\cdot\int_0^1\frac{\mathrm dy}{1+y^2}\\
+ &=\left[x-\ln(1+x)\right]_0^1\cdot\left.\arctan y\right|_0^1
+ =(1-\ln 2)\cdot\frac\pi4,
+\end{aligned}
+\]
+其中 $D=\{(x,y)\mid 0\le x\le1,0\le y\le1\}$。
+\end{bookexample}
+
+\DoubleFourteenSection{regions}{平面区域\texorpdfstring{$D$}{D}大观}
+\DoubleFourteenSubsection{regions-linear}{直角坐标系下直线边界型}
+\begin{booktext}
+考生应能熟练画出平面区域 $D$。
+\end{booktext}
+\DoubleFourteenRegionPair
+{（1）\nobreak$D=\{(x,y)\mid0\le x\le1,\allowbreak0\le y\le1\}$。}{l01}
+{（2）\nobreak$D=\{(x,y)\mid x+y\le1,\allowbreak x\ge0,\allowbreak y\ge0\}$。}{l02}
+\DoubleFourteenRegionPair
+{（3）\nobreak$D=\{(x,y)\mid0\le x\le1,\allowbreak0\le y\le x\}$。}{l03}
+{（4）\nobreak$D=\{(x,y)\mid0\le x\le2,\allowbreak x\le y\le\sqrt3x\}$。}{l04}

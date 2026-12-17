@@ -1,0 +1,32 @@
+% source-page: pages-059
+\pbturn
+\pbsec{pbDUse}{用分布}
+\pbgap{7}
+\begin{booktext}
+用分布求概率及反问题．
+\setcounter{pbring}{0}
+\pbgap{7}
+\pbRule{pbDUseP}$(X,Y)\sim p_{ij}$，则$\displaystyle P\{(X,Y)\in D\}=\sum_{(x_i,y_j)\in D}p_{ij}$．
+\pbgap{6}
+\pbRule{pbDUseF}$(X,Y)\sim f(x,y)$，则$\displaystyle P\{(X,Y)\in D\}=\iint\limits_D f(x,y)\mathrm dx\mathrm dy$．
+\pbgap{6}
+\pbRule{pbDUseMixed}$(X,Y)$为混合型，则用全概率公式．
+\pbRule{pbDUseInverse}反问题：已知概率反求参数．
+\end{booktext}
+\renewcommand\BookOutlineExample{\pbmark{2}{例\space\thebookexample}}
+\begin{bookexample}[probexDAG]
+设随机变量$X$，$Y$相互独立，$X$有分布函数$F(x)$和概率密度$f(x)=F'(x)$．如果$\mathord{P\{Y>x\}}=(P\{X>x\})^k$，$k$是正常数，且$P\{X\geqslant Y\}=\dfrac34$，求$k$的值．
+\begin{booksolution}
+\pbBSolAnchor{probexDAG}\hspace*{8.3em}$\begin{pbAligned}[t]
+ P\{X\geqslant Y\}&=\pbDFullInt\!\int_{-\infty}^x f_X(x)f_Y(y)\mathrm dy\mathrm dx\\[5bp]
+ &=\pbDFullInt f_X(x)F_Y(x)\mathrm dx\\[5bp]
+ &=\pbDFullInt f_X(x)(1-P\{Y>x\})\mathrm dx\\[5bp]
+ &=\pbDFullInt f_X(x)[1-(P\{X>x\})^k]\mathrm dx\\[5bp]
+ &=\pbDFullInt\{1-[1-F_X(x)]^k\}\mathrm d[F_X(x)]\\[5bp]
+ &=\frac k{1+k}\\[5bp]
+ &=\frac34.
+\end{pbAligned}$
+\pbgap{6}
+\noindent 故$k=3$．
+\end{booksolution}
+\end{bookexample}

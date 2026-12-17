@@ -1,0 +1,21 @@
+% Source page: pages-028
+\begin{bookfiguregrid}[2]
+\bookfigureitem{\bookcircled{28}\hspace{.5em}摆线}{\BookFunctionPlot{28}}{%
+  $\begin{cases}x=a(\theta-\sin\theta),\\y=a(1-\cos\theta),\end{cases}\quad(a>0)$}
+\bookfigureitem{\bookcircled{29}\hspace{.5em}心形线（外摆线的一种）}{\BookFunctionPlot{29}}{%
+  $x^2+y^2+ax=a\sqrt{x^2+y^2}\quad(a>0)$\par 或 $r=a(1-\cos\theta)\quad(a>0)$}
+\bookfigureitem{\bookcircled{30}\hspace{.5em}阿基米德螺线}{\pgfplotsset{chapteronecompactaxis/.append style={
+    extra description/.append code={
+      \draw[black,line width=.49pt,-{Stealth[length=1.30mm,width=1.06mm]}] (axis cs:5.750080,3.741147) -- (axis cs:5.334248,4.509548);
+    }}}\BookFunctionPlot{30}}{$r=a\theta\quad(a>0,\ \theta\ge0)$}
+\bookfigureitem{\bookcircled{31}\hspace{.5em}对数螺线}{\BookFunctionPlot{31}}{$r=e^{a\theta}\quad(a>0)$}
+\bookfigureitem{\bookcircled{32}\hspace{.5em}双曲螺线}{\pgfplotsset{chapteronecompactaxis/.append style={
+    extra description/.append code={
+      \draw[black,line width=.49pt,-{Stealth[length=1.30mm,width=1.06mm]}] (axis cs:1.312707,0.937153) -- (axis cs:0.890943,0.899181);
+    }}}\BookFunctionPlot{32}}{$r\theta=a\quad(a>0)$}
+\bookfigureitem{\bookcircled{33}\hspace{.5em}伯努利双纽线}{\BookFunctionPlot{33}}{%
+  $(x^2+y^2)^2=2a^2xy\quad(a>0)$\par 或 $r^2=a^2\sin2\theta\quad(a>0)$}
+\bookfigureitem{\bookcircled{34}\hspace{.5em}伯努利双纽线}{\BookFunctionPlot{34}}{%
+  $(x^2+y^2)^2=a^2(x^2-y^2)\quad(a>0)$\par 或 $r^2=a^2\cos2\theta\quad(a>0)$}
+\bookfigureitem{\bookcircled{35}\hspace{.5em}圆}{\BookFunctionPlot{35}}{$r=a\cos\theta\quad(a>0)$}
+\end{bookfiguregrid}

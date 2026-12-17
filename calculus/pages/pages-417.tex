@@ -1,0 +1,66 @@
+% Original physical 434 / printed 417. Ends mid-example 16.16 (after the general solution).
+\begin{bookexample}[example-16-15]
+设 $x_n$（$n=1,2,\ldots$）是方程 $\tan x=x$ 的正根，且从小到大排列。
+\begin{bookquestions}[label=（\arabic*）]
+ \item 求 $\displaystyle\lim_{n\to\infty}(x_n-n\pi)$；
+ \item 证明 $\displaystyle\sum_{n=1}^\infty\frac1{x_n^2}$ 收敛。
+\end{bookquestions}
+\bookanswersteprole{解}$y=\tan x$ 的图像\SeriesSixteenBatchFigLink{tangent}{如图所示}，令 $f(x)=\tan x-x$，由
+\par\noindent
+\begin{minipage}[t]{.665\linewidth}\vspace{0pt}
+\[
+ \lim\limits_{x\to(n\pi+\frac\pi2)^-}f(x)=+\infty,\quad
+ \lim\limits_{x\to(n\pi-\frac\pi2)^+}f(x)=-\infty,
+\]
+故 $f(x)=0$ 在 $\left(n\pi-\dfrac\pi2,n\pi+\dfrac\pi2\right)$ 内有实根，$n=1,2,\ldots$。
+\end{minipage}\hfill
+\begin{minipage}[t]{.309\linewidth}\vspace{0pt}
+\centering\SeriesSixteenTangentFigure
+\end{minipage}\par
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为 $\tan x_n=x_n$，又 $x_n>n\pi-\dfrac\pi2$，
+$\displaystyle\lim_{n\to\infty}x_n=+\infty$，故
+\[
+ \lim_{n\to\infty}x_n=\lim_{n\to\infty}\tan x_n
+ =\lim_{n\to\infty}\tan(x_n-n\pi)=+\infty,
+\]
+又 $-\dfrac\pi2<x_n-n\pi<\dfrac\pi2$，于是 $\displaystyle\lim_{n\to\infty}(x_n-n\pi)=\dfrac\pi2$。
+\end{bookcjkbody}
+\bookanswersteprole{证}由于 $x_n>n\pi-\dfrac\pi2$，则 $\dfrac1{x_n^2}<\dfrac1{\left(n\pi-\frac\pi2\right)^2}$，
+由正项级数的比较判别法，知 $\displaystyle\sum_{n=1}^\infty\dfrac1{x_n^2}$ 收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-16-16]
+设 $a_n(x)$ 满足
+\[
+ a_n'(x)-\frac{n}{(1+x)\ln(1+x)}a_n(x)+\ln^n(1+x)=0,\quad
+ x>0,\quad n=1,2,\ldots,\quad a_n(1)=0.
+\]
+\begin{bookquestions}[label=（\arabic*）]
+ \item 求 $a_n(x)$ 的表达式；
+ \item 判别 $\displaystyle\sum_{n=1}^\infty\int_0^1a_n(x)\,\mathrm dx$ 的敛散性。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep 所给方程为
+\[
+ a_n'(x)-\frac n{(1+x)\ln(1+x)}a_n(x)=-\ln^n(1+x),
+\]
+令 $p_n(x)=-\dfrac n{(1+x)\ln(1+x)}$，则
+\[
+\begin{aligned}
+ \mathrm e^{-\int p_n(x)\mathrm dx}
+ &=\mathrm e^{n\int\frac{\mathrm dx}{(1+x)\ln(1+x)}}
+ =\mathrm e^{n\int\frac{\mathrm d[\ln(1+x)]}{\ln(1+x)}}\\
+ &=\mathrm e^{n\ln[\ln(1+x)]}=\ln^n(1+x).
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 同理 $\mathrm e^{\int p_n(x)\mathrm dx}=\dfrac1{\ln^n(1+x)}$，
+由一阶线性微分方程的通解公式，有
+\[
+\begin{aligned}
+ a_n(x)&=\ln^n(1+x)\left\{\int\frac1{\ln^n(1+x)}
+ \cdot[-\ln^n(1+x)]\,\mathrm dx+C\right\}\\
+ &=\ln^n(1+x)\cdot(-x+C),
+\end{aligned}
+\]
+\end{bookcjkbody}

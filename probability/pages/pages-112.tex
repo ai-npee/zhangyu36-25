@@ -1,0 +1,63 @@
+% source-page: pages-112
+\pbturn
+\pbeq{\qquad\quad =-n\ln2+\pbLateIk x_{(i)}-\pbLateIr x_{(i)}+(n-2k)\theta,}
+\noindent 令$\displaystyle\pbLateILd=n-2k=0$，得
+\pbgap{3}
+\pbeq{\pbLateIth=\pbBCase{
+ X_{\left(\frac{n+1}2\right)},&n\text{为奇数},\\[4bp]
+ X_{\left(\frac n2\right)}+\alpha\left(X_{\left(\frac n2+1\right)}-X_{\left(\frac n2\right)}\right),0<\alpha<1,&n\text{为偶数}.}}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexIAG]
+\pbECompact
+设$X_1$，$X_2$，$\cdots$，$X_n$为来自均值为$\theta$的\pbLateIRef{pbBExponential}{指数分布}总体的简单随机样本，$Y_1$，$Y_2$，$\cdots$，$Y_m$为来自均值为$2\theta$的指数分布总体的简单随机样本，且两样本相互独立，其中$\theta(\theta>0)$是未知参数，利用样本$X_1,X_2,\cdots,X_n$，$Y_1,Y_2,\cdots,Y_m$，求$\theta$的最大似然估计量$\pbLateIth$，并求$D(\pbLateIth)$．
+\begin{booksolution}
+\pbESol{probexIAG}设$x_1$，$x_2$，$\cdots$，$x_n$，$y_1$，$y_2$，$\cdots$，$y_m$，为样本值，则似然函数为
+\pbgap{4}
+\pbeq{L(\theta)=\frac1{2^m\theta^{n+m}}\mathrm e^{-\frac1\theta\sum\limits_{i=1}^n x_i-\frac1{2\theta}\sum\limits_{j=1}^m y_j}\ .}
+\pbgap{5}
+\pbELead{\hspace*{2em}从而}{\pbLateILog=-m\ln2-(n+m)\ln\theta-\frac1\theta\pbGsum x_i-\frac1{2\theta}\pbLateIJ y_j\ ,}
+\pbgap{4}
+\pbeq{\pbLateILd=-\frac{n+m}\theta+\frac1{\theta^2}\pbGsum x_i+\frac1{2\theta^2}\pbLateIJ y_j.}
+\pbgap{4}
+令$\displaystyle\pbLateILd=0$，解得$\theta=\dfrac1{n+m}\left(\pbGsum x_i+\dfrac12\pbLateIJ y_j\right)$．
+\pbgap{4}
+因此$\theta$的最大似然估计量为$\pbLateIth=\pbLateIH$，其中$\pbHmean$，$\pbLateIy=\dfrac1m\pbLateIJ Y_j$．
+\pbgap{4}
+% The stray equals sign preceding (Y bar) is present in the printed source.
+由于$D(\pbHX)=\dfrac{\theta^2}n$，$D=(\pbLateIy)=\dfrac{4\theta^2}m$，所以
+\pbgap{4}
+\pbeq{D(\pbLateIth)=D\left[\pbLateIH\right]=\frac{4n^2D(\pbHX)+m^2D(\pbLateIy)}{4(n+m)^2}=\frac{\theta^2}{n+m}.}
+\end{booksolution}
+\end{bookexample}
+\pbBTopic{pbIEval}{估计量的评价（仅数学一）}
+\pbBHeading{pbIUnbiased}{无偏性}
+\begin{booktext}
+\pbECompact
+对于估计量$\pbLateIth$，若$E\pbLateIth=\theta$，则称$\pbLateIth$为$\theta$的无偏估计量．
+\end{booktext}
+\pbBHeading{pbIEfficient}{有效性}
+\begin{booktext}
+\pbECompact
+若$E\pbLateIth_1=\theta$，$E\pbLateIth_2=\theta$，即$\pbLateIth_1$，$\pbLateIth_2$均是$\theta$的无偏估计量，当$D\pbLateIth_1<D\pbLateIth_2$时，称$\pbLateIth_1$比$\pbLateIth_2$有效．
+\end{booktext}
+\pbBHeading{pbIConsistent}{一致性（相合性）（只针对大样本\texorpdfstring{$n\to\infty$}{n→∞}）}
+\begin{booktext}
+\pbECompact
+\setcounter{pbDCue}{0}
+\indent\pbGnote{73}{6}{
+ \draw[probarr](0,0)to[out=-19,in=143](11,-7);
+ \draw[probink,decorate,decoration={brace,amplitude=.9mm}](13,-11)--(13,-3.6);
+ \pbGCue{13.7,.2}{一般用以下两种方法：}
+ \pbGCue{13.7,-4.55}{\pbDCue\mbox{\bookcrossref{pbFCheb}{切比雪夫不等式}}$P\{|X-EX|\geqslant\varepsilon\}\leqslant\dfrac{DX}{\varepsilon^2}$}
+ \pbGCue{13.7,-10.4}{\pbDCue\bookcrossref{pbGKhintchine}{辛钦大数定律}（独立同分布、$EX$存在）}
+ \pbGCue{13.7,-14.8}{$\Rightarrow\pbHX\pbGp EX$}}%
+若$\pbLateIth$为$\theta$的估计量，对任意$\varepsilon>0$，有
+\pbeq{\pbLateICons{\geqslant}=0\ ,}
+\noindent 或
+\pbeq{\pbLateICons{<}=1\ ,}
+\noindent 即当$\pbLateIth\pbGp\theta$时，称$\pbLateIth$为$\theta$的一致（或相合）估计．
+\end{booktext}
+\begin{booknote}[top=4bp,bottom=4bp]
+\pbFNoteTight 常用\pbLateIRef{pbFCheb}{切比雪夫不等式}、\pbLateIRef{pbGKhintchine}{辛钦大数定律}判一致性．
+\end{booknote}

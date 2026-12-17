@@ -1,0 +1,62 @@
+% Physical 357 / print 340. Extremum arguments; Example 13.58 continues.
+\begin{bookexample}[example-13-56]
+设 $D\subset\mathbf R^2$ 是有界闭区域，函数 $f(x,y)$ 在 $D$ 上连续，在 $D$ 内可微，且满足方程
+\[
+ f'_x(x,y)+f'_y(x,y)=k f(x,y)\quad(k\ne0).
+\]
+若在 $D$ 的边界上 $f(x,y)=0$，证明 $f(x,y)$ 在 $D$ 上恒为零。
+\bookrole{证} 反证法。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 假设 $f(x,y)$ 在 $D$ 上不恒为零。
+因为 $D\subset\mathbf R^2$ 是有界闭区域，且 $f(x,y)$ 在 $D$ 上连续，
+所以 $f(x,y)$ 在 $D$ 上存在最大值 $M$ 和最小值 $m$，且 $M$ 和 $m$ 不全为零。
+
+\bookproseparagraph 若 $m\ne0$，因为在 $D$ 的边界上 $f(x,y)=0$，所以最小值在 $D$ 的内部点 $(x_0,y_0)$ 处取得，即
+\[
+ f(x_0,y_0)=m.
+\]
+\bookproseparagraph 因为 $f(x,y)$ 在 $D$ 内可微，所以
+\[
+ f'_x(x_0,y_0)=f'_y(x_0,y_0)=0.
+\]
+\bookproseparagraph 这与 $f'_x(x_0,y_0)+f'_y(x_0,y_0)=kf(x_0,y_0)=km\ne0$ 矛盾。
+
+\bookproseparagraph 若 $M\ne0$，同样得到矛盾。
+
+\bookproseparagraph 综上可知，函数 $f(x,y)$ 在 $D$ 上恒为零。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-57]
+设函数 $f(x,y)$ 在 $D=\{(x,y)\mid x^2+y^2\leq1\}$ 上连续，在 $D$ 内具有二阶连续偏导数，且在 $D$ 的内部满足
+\[
+ \frac{\partial^2 f(x,y)}{\partial x^2}
+ +\frac{\partial^2 f(x,y)}{\partial y^2}=f(x,y).
+\]
+若在 $D$ 的边界上 $f(x,y)>0$，证明：$f(x,y)\geq0$，$(x,y)\in D$。
+\bookrole{证} 反证法。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 假设在区域 $D$ 的内部有函数值小于 $0$，则 $f(x,y)$ 在 $D$ 上的最小值只能在 $D$ 的内部某点
+$(x_0,y_0)$ 处取得，则 $(x_0,y_0)$ 是 $f(x,y)$ 的极小值点，且 $f(x_0,y_0)<0$。
+
+\bookproseparagraph 由于该点为极小值点，故必然有
+$\left.\dfrac{\partial^2f}{\partial x^2}\right|_{(x_0,y_0)}\geq0$，
+$\left.\dfrac{\partial^2f}{\partial y^2}\right|_{(x_0,y_0)}\geq0$，
+由 $\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}=f(x,y)$，
+得 $f(x_0,y_0)\geq0$，故假设不成立，命题得证。
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookneedspace{36mm}
+\begin{bookexample}[example-13-58]
+设 $f(x)$ 为二阶可导函数，且 $x=0$ 是 $f(x)$ 的驻点，则二元函数 $z=f(x)f(y)$ 在点 $(0,0)$
+处取得极大值的一个充分条件是\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+ {$f(0)<0,f''(0)>0$}{$f(0)<0,f''(0)<0$}
+ {$f(0)>0,f''(0)>0$}{$f(0)=0,f''(0)\ne0$}
+\bookrole{解} 应选(A)。
+\[
+ \frac{\partial z}{\partial x}=f'(x)f(y),\quad
+ \frac{\partial z}{\partial y}=f(x)f'(y),
+\]
+% The genuine second derivatives begin p341; this one example is open.

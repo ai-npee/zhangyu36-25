@@ -1,0 +1,29 @@
+% Source page: pages-049. One native 1.4 heading, as in the scan.
+\begin{bookguidedmap}[bookblue!80!blue]{181}
+  \node[guidebox] (calc) at (76,0) {\hyperref[bookmap_body_limit_14]{1.4 无穷小记号的运算}};
+  \node[guidepanel,text width=36mm,inner sep=1.4mm] (zero) at (30,18)
+    {若 $\lim_{x\to x_0}f(x)=0$，则称 $f(x)$ 是 $x\to x_0$ 时的无穷小量，记为 $o(1)$，即 $f(x)=o(1)$，$x\to x_0$。};
+  \node[guidepanel,text width=45mm,inner sep=1.4mm] (compare) at (47,55)
+    {当 $x\to x_0$ 时，$\alpha(x)\sim\beta(x)\Leftrightarrow$\\
+    $\alpha(x)-\beta(x)=o(\beta(x))$。};
+  \node[guidepanel,text width=72mm,inner sep=1.8mm] (deriv) at (118,18)
+    {设 $f(x)=1+x^2+o(x^2)$，$x\to0$，且 $f(0)=1$，则 $f(x)$ 在 $x=0$ 处连续；\\
+    $\displaystyle f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{x^2+o(x^2)}{x}=0$；\\
+    $f'(x)\ne2x+o(x)$。};
+  \node[guidepanel,text width=103mm,inner sep=1.8mm,font=\zhangyuSong\fontsize{9.0bp}{13.5bp}\selectfont]
+    (generals) at (94,77)
+    {当 $x\to x_0$ 时，设 $\alpha(x)\sim\beta(x)$，则有如下极限运算结果：\\[.4em]
+    $\displaystyle\ChapterOneEquivalentCalculations*$};
+  \draw[guideedge] (calc.south)--(76,13) (30,13)--(118,13)
+    (zero.north)--(30,13) ([xshift=6.3mm]compare.north)--(53.3,13) (deriv.north)--(118,13)
+    (79,13)--(79,77);
+  \node[guidebox] (growth) at (87,145) {\hyperref[bookmap_body_limit_15]{1.5 常用的无穷大量阶的比较}};
+  \node[guidepanel,align=left,font=\zhangyuSong\fontsize{9.1bp}{14bp}\selectfont]
+    (bound) at (87,158)
+    {由于 $\begin{cases}
+        \text{当 $x\to+\infty$ 时，}&\ChapterOneContinuousGrowth,\\
+        \text{当 $n\to\infty$ 时，}&\ChapterOneDiscreteGrowth
+      \end{cases}$（$p,q>0$，$a>1$），则\\[.5em]
+    $\displaystyle\ChapterOneGrowthLimits$。};
+  \draw[guideedge] (growth.south)--(bound.north);
+\end{bookguidedmap}

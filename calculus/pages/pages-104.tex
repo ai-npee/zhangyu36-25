@@ -1,0 +1,51 @@
+% Source page: pages-104 (2025 edition)
+\bookproseparagraph 从而
+\[
+f^{(n)}(0)=(-2)^{n-1}n!.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-4-2]
+（1）设 $y=\dfrac1{x(1-x)}$，求 $\dfrac{\mathrm d^n y}{\mathrm dx^n}$；
+
+（2）设 $z=\dfrac{y^2}{x(1-x)}$，求 $\dfrac{\partial^n z}{\partial x^n}$。
+
+\bookrole{解}（1）由于 $y=\dfrac1x+\dfrac1{1-x}$，因此
+\[
+\begin{aligned}
+\dfrac{\mathrm d^n y}{\mathrm dx^n}
+&=(-1)^n\dfrac{n!}{x^{n+1}}+(-1)^{n+n}\dfrac{n!}{(1-x)^{n+1}}\\
+&=\left[(-1)^n\dfrac1{x^{n+1}}+\dfrac1{(1-x)^{n+1}}\right]n!.
+\end{aligned}
+\]
+
+（2）由于 $z=y^2\left(\dfrac1x+\dfrac1{1-x}\right)$，因此
+$\dfrac{\partial^n z}{\partial x^n}
+=y^2\left[(-1)^n\dfrac1{x^{n+1}}+\dfrac1{(1-x)^{n+1}}\right]n!$。
+\end{bookexample}
+
+\BookMapSection[莱布尼茨公式法]{\hypertarget{calc-body-2}{}\label{calc-label-2}\hyperlink{calc-map-2}{莱布尼茨公式法}}{}
+\begin{booktext}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 若是（或可恒等变形为）$f(x)\cdot(ax^2+bx+c)$，$\mathrm e^x(1+x^2)$，$(x^3-1)^n=(x-1)^n(x^2+x+1)^n$，则用莱布尼茨乘积求导公式，因为 $(ax^2+bx+c)'''=0$，莱布尼茨求导后只剩三项。
+
+\bookproseparagraph 常用 $n$ 阶导数公式（$n$ 为正整数）：
+\[
+\begin{gathered}
+(a^x)^{(n)}=a^x\ln^n a;\\[1mm]
+\left(\dfrac1{1+x}\right)^{(n)}=\dfrac{(-1)^n n!}{(1+x)^{n+1}};\\[1mm]
+[\ln(1+x)]^{(n)}=\dfrac{(-1)^{n-1}(n-1)!}{(1+x)^n};\\[1mm]
+(\sin x)^{(n)}=\sin\left(x+n\dfrac\pi2\right);\\[1mm]
+(\cos x)^{(n)}=\cos\left(x+n\dfrac\pi2\right).
+\end{gathered}
+\]
+\end{bookcjkbody}
+\end{booktext}
+
+\begin{bookexample}[example-4-3]
+设 $f(x)=(x+1)^n\mathrm e^{-x^2}$，则 $f^{(n)}(-1)=\bookblank[5em]$。
+\bookrole{解}应填 $\dfrac{n!}{\mathrm e}$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由莱布尼茨公式，得

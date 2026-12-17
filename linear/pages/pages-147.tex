@@ -1,0 +1,32 @@
+% 原印147，物理163。例9.8闭；9.9法二第一矩阵步承148。
+\begin{booksolution}
+应选（C）．
+
+由题设互换 $\LAA$ 的 $1,2$ 行得到矩阵 $\LAB$，则有 $\LSimP\LAA=\LAB$，其中 $\LSimP=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$．再互换 $\LAB$ 的 $1,2$ 列得到矩阵 $\LSBC$，则有 $\LAB\LSimP=\LSBC$，从而 $\LSimP\LAA\LSimP=\LSBC$．由于初等矩阵 $\LSimP=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$ 满足 $\LSimP\LAT=\LSimP$、$\LSimP^{-1}=\LSimP$，所以 $\LSimP^{-1}\LAA\LSimP=\LSBC$、$\LSimP\LAT\LAA\LSimP=\LSBC$，即矩阵 $\LAA$ 与矩阵 $\LSBC$ 合同且相似，故正确选项为（C）．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_quad_9]
+已知 $\LAA=\begin{bmatrix}3&2&1\\2&2&1\\1&1&1\end{bmatrix}$，$\LQL=\begin{bmatrix}2&0&0\\0&3&0\\0&0&1\end{bmatrix}$，求可逆矩阵 $\LSBC$，使得 $\LSBC\LAT\LAA\LSBC=\LQL$．
+\begin{booksolution}
+\phantomsection\label{quad_ex9_method1}\LAmark{4}{法一：配方法}\textbf{法一}
+\phantomsection\label{quad_ex9_star}
+\LAeq[2]{\begin{aligned}
+ f&=\LQx\LAT\LAA\LQx=3x_1^2+2x_2^2+x_3^2+4x_1x_2+2x_1x_3+2x_2x_3\\
+ &\booklongequal{\text{（$*$）}}(x_1^2+2x_1x_2+x_2^2+2x_1x_3+2x_2x_3+x_3^2)+(x_1^2+2x_1x_2+x_2^2)+x_1^2\\
+ &=x_1^2+(x_1+x_2)^2+(x_1+x_2+x_3)^2\\
+ &=2\left(\frac{x_1}{\sqrt2}\right)^2+3\left(\frac{x_1+x_2}{\sqrt3}\right)^2+(x_1+x_2+x_3)^2.
+\end{aligned}}
+令 $\begin{cases}y_1=\dfrac{x_1}{\sqrt2},\\y_2=\dfrac{x_1+x_2}{\sqrt3},\\y_3=x_1+x_2+x_3,\end{cases}$ 即
+$\begin{cases}x_1=\sqrt2\,y_1,\\x_2=-\sqrt2\,y_1+\sqrt3\,y_2,\\x_3=-\sqrt3\,y_2+y_3,\end{cases}$ 于是有
+\LAeq[2]{\LAcol{x_1\\x_2\\x_3}=\begin{bmatrix}\sqrt2&0&0\\-\sqrt2&\sqrt3&0\\0&-\sqrt3&1\end{bmatrix}\LAcol{y_1\\y_2\\y_3},}
+记 $\LQx=\LSBC\LQy$，其中 $\LSBC=\begin{bmatrix}\sqrt2&0&0\\-\sqrt2&\sqrt3&0\\0&-\sqrt3&1\end{bmatrix}$，则
+\LAeq[2]{f=\LQx\LAT\LAA\LQx=(\LSBC\LQy)\LAT\LAA(\LSBC\LQy)=\LQy\LAT\LSBC\LAT\LAA\LSBC\LQy=\LQy\LAT\LQL\LQy,}
+即可使 $\LSBC\LAT\LAA\LSBC=\LQL$．
+\begin{booknote}
+\bookcrossref{quad_ex9_star}{（$*$）} 处用的是先配 $x_3$，再配 $x_2$，最后配 $x_1$ 的顺序，只要一次配齐一个 $x_i$，$i=1,2,3$，先配谁，后配谁，是没有限制的，以利于解题为原则即可．
+\end{booknote}
+\par\indent\phantomsection\label{quad_ex9_method2}\LAmark{4}{法二：成对初等变换}\textbf{法二}\quad 成对初等变换法．
+\LAeq[2]{[\LAA\;\vdots\;\LAE]
+ =\LSBaug{3&2&1&1&0&0\\2&2&1&0&1&0\\1&1&1&0&0&1}
+ \xrightarrow[\color{LAcyan}R_1\to R_2]{\color{LAcyan}(-\frac23)\text{倍加至}}
+ \LSBaug{3&2&1&1&0&0\\0&\frac23&\frac13&-\frac23&1&0\\1&1&1&0&0&1}}

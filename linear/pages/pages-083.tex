@@ -1,0 +1,34 @@
+\LAfig{083-001}
+则可取$[a,b,c]\LAT=[0,1,1]\LAT$，满足条件，故有$\LAC=\LAcol{0&0&0\\1&1&1\\1&1&1}$，$r(\LAC)=1$，满足$\LAA\LAC=\LAO$．
+
+\noindent\hspace*{2em}\bookcrossref{ex_sys_rank_ac_2}{\bookanswerstep}\bookitemrole{证}设存在3阶矩阵$\LAC$，且$r(\LAC)=2$，满足$\LAA\LAC=\LAO$，则$r(\LAA)+r(\LAC)\le3$，得$r(\LAA)\le1$，与$r(\LAA)=2$，矛盾．于是不存在秩为2的3阶矩阵$\LAC$，使得$\LAA\LAC$为零矩阵．
+\end{bookexample}
+\begin{bookexample}[ex_sys_distinct_eigen]
+设3阶矩阵$\LAA=[\LAal_1,\;\LAal_2,\;\LAal_3]$有3个不同的特征值，且$\LAal_3=\LAal_1+2\LAal_2$．
+\begin{bookquestions}
+\item\label{ex_sys_distinct_eigen_1} 证明：$r(\LAA)=2$；
+\item\label{ex_sys_distinct_eigen_2} 若$\LAbe=\LAal_1+\LAal_2+\LAal_3$，求方程组$\LSBAj$的通解．
+\end{bookquestions}
+\noindent\hspace*{2em}\bookcrossref{ex_sys_distinct_eigen_1}{\bookanswerstep}\bookitemrole{证}由$\LAal_3=\LAal_1+2\LAal_2$，知$\LAal_1$，$\LAal_2$，$\LAal_3$线性相关，故$r(\LAA)\le2$．
+
+又因为$\LAA$有3个不同的特征值，故$\LAA$必可相似对角化，于是$\LAA$至少有2个不为零的特征值，从而
+\LArow[2]{\begin{tikzpicture}[baseline=(x.base),inner sep=0pt,outer sep=0pt]
+\node(x){$r(\LAA)\ge2$，故$r(\LAA)=2$．};
+\node[lanote,anchor=west](n) at ([xshift=14bp,yshift=-9bp]x.south east)
+ {由\bookcrossref{la_rank_formula_19}{第4讲的“二、19.”的“公式19.”}可知};
+\draw[latip] ([xshift=14bp,yshift=-1bp]x.south west) to[bend right=22](n.west);
+\end{tikzpicture}}
+\noindent\hspace*{2em}\bookcrossref{ex_sys_distinct_eigen_2}{\bookanswerstep}\bookitemrole{解}由$\LAal_1+2\LAal_2-\LAal_3=\LAZ$，知$\LAA\LSBBas=\LAZ$，故$\LSBBas$为方程组$\LSzero$的一个解．
+
+又$r(\LAA)=2$，所以$\LSBBas$为$\LSzero$的一个基础解系．
+
+因为$\LAbe=\LAal_1+\LAal_2+\LAal_3=\LAA\LABones$，所以$\LABones$为方程组$\LSBAj$的一个特解．故$\LSBAj$的通解为
+\LAeq[4]{\LSx=\LABones+k\LSBBas,}
+其中$k$为任意常数．
+\end{bookexample}
+\LSsection{common}{公共解与同解问题}
+\LStopic{shared}{公共解}{公共解}
+\LSBmethod{shared_hom}{齐次方程组非零公共解}\textbf{齐次方程组非零公共解．}
+\LAcycle
+\LSBLine{shared_hom_stack}{$\LSsm$和$\LSsn$有非零公共解的充要条件是$\LSstack\LSx=\LAZ$有非零解，也即$\LReport<n$．}
+\noindent\hspace*{2em}\LSBCirc{shared_hom_basis}{设$\LSsm$和$\LSsn$有非零公共解，求出$\LSsm$的通解$\LSspan{m_1}$，代入}

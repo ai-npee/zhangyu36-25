@@ -1,0 +1,82 @@
+% Original printed 450 / physical 467. Finishes (11)–(13); starts factorial denominator table.
+\begin{SeriesSixteenFormula}{series16_power_nn1}
+\begin{aligned}[t]
+ &=\begin{cases}
+ -x\ln(1-x)+\ln(1-x)+x,&-1\le x<1,\\
+ 1,&x=1
+ \end{cases}\\
+ &=\begin{cases}
+ (1-x)\ln(1-x)+x,&-1\le x<1,\\
+ 1,&x=1 .
+ \end{cases}
+\end{aligned}
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_nn1alt}
+ \sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^{n+1}}{n(n+1)}
+ =\begin{cases}
+ (1+x)\ln(1+x)-x,&-1<x\le1,\\
+ 1,&x=-1 .
+ \end{cases}
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_nn2}
+\begin{aligned}
+ \sum_{n=1}^{\infty}\frac{x^{n+1}}{n(n+2)}
+ &=\sum_{n=1}^{\infty}\frac12\left(\frac1n-\frac1{n+2}\right)x^{n+1}\\
+ &=\begin{cases}
+ -\frac12x\ln(1-x)+\frac1{2x}\ln(1-x)+\frac12+\frac x4,&-1\le x<1,\\
+ \frac34,&x=1.
+ \end{cases}
+\end{aligned}
+\end{SeriesSixteenFormula}
+\end{bookcircleditems}
+综合“五、1、2”，可解决形如 $\sum_{n=0}^{\infty}\frac{an^3+bn^2+cn+d}{en^2+fn+g}x^n$ 的问题。
+
+\SeriesSixteenFormulaTopic{power-formula-rational}{\texorpdfstring{$\sum_{n=0}^{\infty}\frac{cn^2+dn+e}{(an+b)!}x^n$}{∑(cn²+dn+e)xⁿ/(an+b)!}的和函数}
+因为以下简单事实：已知
+\begin{bookcircleditems}
+\item \begin{SeriesSixteenTableBody}
+\[
+ \sum_{n=0}^{\infty}\frac{x^n}{n!}=\mathrm e^x,
+\]
+\end{SeriesSixteenTableBody}
+有
+\item
+\begin{SeriesSixteenFormula}{series16_power_n_exp}
+ \sum_{n=0}^{\infty}\frac n{n!}x^n=\sum_{n=1}^{\infty}\frac1{(n-1)!}x^n
+ =x\sum_{n=0}^{\infty}\frac{x^n}{n!}=x\mathrm e^x,
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_np_exp}
+ \sum_{n=0}^{\infty}\frac{n+1}{n!}x^n=(1+x)\mathrm e^x,
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_fold_exp}
+ \sum_{n=0}^{\infty}\frac{n}{(n+1)!}x^{n+1}
+ =x\sum_{n=0}^{\infty}\frac1{n!}x^n-\sum_{n=0}^{\infty}\frac1{(n+1)!}x^{n+1}
+ =(x-1)\mathrm e^x+1,
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_nsq_exp}
+ \sum_{n=0}^{\infty}\frac{n^2}{n!}x^n=x(x+1)\mathrm e^x,
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_cosh}
+ \sum_{n=0}^{\infty}\frac1{(2n)!}x^{2n}=\frac12(\mathrm e^x+\mathrm e^{-x}),
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_sinh}
+ \sum_{n=1}^{\infty}\frac n{(2n)!}x^{2n}
+ =\frac12\sum_{n=1}^{\infty}\frac{2n}{(2n)!}x^{2n}
+ =\frac12\sum_{n=1}^{\infty}\frac1{(2n-1)!}x^{2n}
+ =\frac{x(\mathrm e^x-\mathrm e^{-x})}{4},
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_cos}
+ \sum_{n=0}^{\infty}(-1)^n\frac1{(2n)!}x^{2n}=\cos x,
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_sin}
+ \sum_{n=0}^{\infty}(-1)^n\frac1{(2n+1)!}x^{2n+1}=\sin x,
+\end{SeriesSixteenFormula}

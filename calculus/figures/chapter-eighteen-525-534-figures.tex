@@ -1,0 +1,88 @@
+% Native editable geometry from paper 526/528/531/533; no scan assets.
+\newcommand{\SurfaceSecondLoopFigure}{%
+ \begin{tikzpicture}[x=11mm,y=11mm,>=Latex,font=\scriptsize,line width=.46bp]
+  \coordinate (A) at (.13,.74);\coordinate (B) at (1.31,.21);
+  \coordinate (M) at (1.10,1.46);\coordinate (N) at (.49,.37);\coordinate (P) at (-.14,-.72);
+  \draw[->] (-.62,0)--(2.03,0) node[right] {$x$};
+  \draw[->] (0,-.86)--(0,1.43) node[above] {$y$};
+  \draw (A)..controls (.24,1.25) and (.72,1.78)..(M)
+           ..controls (1.81,1.33) and (1.77,.71)..(B)
+           ..controls (1.01,.10) and (.66,.12)..(N)
+           ..controls (.23,.53) and (.14,.54)..(A);
+  \draw[dashed] (A)..controls (-.60,.41) and (-.69,-.46)..(P)
+           ..controls (.58,-1.02) and (1.31,-.44)..(B);
+  \foreach \s/\loc in {A/below left,B/below right,M/above right,N/above right,P/below left}{%
+   \fill (\s) circle (.85bp) node[\loc,inner sep=1.1pt] {$\s$};}
+  \node[below left,inner sep=1pt] at (0,0) {$O$};
+  \node[above,inner sep=1pt] at (.38,1.35) {$L$};
+ \end{tikzpicture}%
+}
+\newcommand{\SurfaceSecondStokesFigure}{%
+ \begin{tikzpicture}[x=9.5mm,y=9.5mm,>=Latex,font=\scriptsize,line width=.46bp]
+  \coordinate (al) at (-1.06,-.15);\coordinate (ar) at (.90,-.15);
+  \draw (al).. controls (-.53,-.71) and (.31,-.65)..(ar);
+  \draw[dashed] (al).. controls (-.48,.23) and (.28,.19)..(ar);
+  \draw (al).. controls (-.64,.27) and (.21,1.04)..(.86,1.30)
+      .. controls (1.43,1.63) and (1.11,.52)..(ar);
+  \draw (al).. controls (-1.00,1.85) and (-.39,1.61)..(ar);
+  \draw[->] (-.48,.96)--(-.37,1.74) node[above] {$\symbfit{n}_1$};
+  \draw[->] (.87,1.26)--(1.20,1.82) node[above] {$\symbfit{n}_2$};
+  \node[left,inner sep=1pt] at (-.90,.40) {$\Sigma_1$};
+  \node[right,inner sep=1pt] at (1.03,.45) {$\Sigma_2$};
+  \node[below,inner sep=1pt] at (.05,-.43) {$\Gamma$};
+ \end{tikzpicture}%
+}
+\newcommand{\SurfaceSecondCylinderFigure}{%
+ \begin{tikzpicture}[x=9mm,y=9mm,>=Latex,font=\scriptsize,line width=.43bp]
+  \draw[->] (-1.25,0)--(1.93,0) node[right] {$y$};
+  \draw[->] (.12,.11)--(-1.47,-.87) node[below] {$x$};
+  \draw[->] (0,-1.40)--(0,2.25) node[above] {$z$};
+  \draw (0,1.34) ellipse (.91 and .31);
+  \draw (-.91,-1.07)--(-.91,1.34) (.91,-1.07)--(.91,1.34);
+  \draw (.91,-1.07) arc [start angle=0,end angle=-180,x radius=.91,y radius=.31];
+  \draw[dashed] (.91,-1.07) arc [start angle=0,end angle=180,x radius=.91,y radius=.31];
+  \draw[dashed] (0,0) ellipse (.91 and .31);
+  \node[above right,inner sep=1pt] at (0,1.34) {$R$};
+  \node[below right,inner sep=1pt] at (0,-1.07) {$-R$};
+  \node[below right,inner sep=1pt] at (.02,0) {$O$};
+  \node[below left,inner sep=1pt] at (-.59,-.21) {$R$};
+  \node[above,inner sep=1pt] at (.65,1.57) {$\Sigma_1$};
+  \node[below right,inner sep=1pt] at (.69,-1.20) {$\Sigma_2$};
+  \node[right,inner sep=1pt] at (.92,-.39) {$\Sigma_3$};
+ \end{tikzpicture}%
+}
+\newcommand{\SurfaceSecondParaboloidFigure}{%
+ \begin{tikzpicture}[x=9.3mm,y=9.3mm,>=Latex,font=\scriptsize,line width=.47bp]
+  \draw[->] (-1.1,0)--(1.55,0) node[right] {$y$};
+  \draw[->] (.08,.07)--(-1.29,-.77) node[below left] {$x$};
+  \draw[->] (0,-.29)--(0,1.88) node[above] {$z$};
+  % Pi(x,y,z)=(-.56x+y,-.32x+z). The generating meridian
+  % (x,y,z)=(0,t,t^2) intersects the exact z=1 rim at both ends.
+  \draw plot[domain=0:360,samples=64] ({-.56*cos(\x)+sin(\x)},{1-.32*cos(\x)});
+  \draw plot[domain=-1:1,samples=42] (\x,{\x*\x});
+  \draw[dashed] (0,0)--(0,1) (.32,.84)--(.32,.1024);
+  \node[above right,inner sep=1pt] at (0,1) {$1$};
+  \node[below right,inner sep=1pt] at (0,0) {$O$};
+  \draw[bookblue,->] (-.62,.3844)--(-1.06,.10) node[left,inner sep=1pt] {$\mathrm dy\,\mathrm dz$};
+  \draw[bookblue,->] (.61,1.31)--(.99,1.61) node[above right,inner sep=1pt] {$-\mathrm dy\,\mathrm dz$};
+ \end{tikzpicture}%
+}
+\newcommand{\SurfaceSecondFrustumFigure}{%
+ \begin{tikzpicture}[x=9.7mm,y=9.7mm,>=Latex,font=\scriptsize,line width=.45bp]
+  \draw[->] (0,0)--(-.88,-.92) node[below] {$x$};
+  \draw[->] (-.18,0)--(1.95,0) node[right] {$y$};
+  \draw[->] (0,-.13)--(0,2.61) node[above] {$z$};
+  \draw[fill=black!9] (0,1.79) ellipse (1.18 and .25);
+  \draw[dotted] (-.91,1.76)--(.87,1.76) (-.72,1.85)--(.79,1.85);
+  \draw (-1.18,1.79)--(0,0)--(1.18,1.79);
+  \draw (.55,.82) arc [start angle=0,end angle=-180,x radius=.55,y radius=.14];
+  \draw[dashed] (.55,.82) arc [start angle=0,end angle=180,x radius=.55,y radius=.14];
+  \node[below right,inner sep=1pt] at (0,0) {$O$};
+  \node[right,inner sep=1pt] at (0,2.22) {$2$};
+  \node[right,inner sep=1pt] at (0,1.12) {$1$};
+  \draw[->] (-.08,.72)--(-.08,.26);
+  \node[left,inner sep=1pt] at (-1.18,1.85) {$\Sigma_2$};
+  \node[left,inner sep=1pt] at (-.46,.58) {$\Sigma_1$};
+  \node[left,inner sep=1pt] at (-.78,1.03) {$\Sigma_3$};
+ \end{tikzpicture}%
+}

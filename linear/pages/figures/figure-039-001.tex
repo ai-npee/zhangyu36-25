@@ -1,0 +1,15 @@
+% The original has four dotted sub-blocks, not a dashed matrix enclosure.
+\LArow[9]{\hspace*{2em}记$n$阶矩阵$\LAPowN_n={}$\begin{tikzpicture}[baseline=(mat.base),inner sep=0pt,outer sep=0pt]
+\node(mat){$\LAcol{0&1&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&1\\0&0&\cdots&0}$};
+\coordinate(lt) at ([xshift=3.5bp,yshift=-.8bp]mat.north west);
+\coordinate(rb) at ([xshift=-3.5bp,yshift=.8bp]mat.south east);
+\coordinate(split) at ($(lt)!.21!(rb)$);
+\coordinate(lower) at ($(lt)!.76!(rb)$);
+\coordinate(mid) at (split |- lower);
+\begin{scope}[draw=LAcyan,dash pattern=on .85bp off 1.05bp,line width=.28bp,rounded corners=2bp]
+\draw(lt) rectangle ([xshift=-1.5bp,yshift=1.4bp]mid);
+\draw([xshift=1.5bp]mid |- lt) rectangle ([yshift=1.4bp]rb |- mid);
+\draw([yshift=-1.4bp]lt |- mid) rectangle ([xshift=-1.5bp]mid |- rb);
+\draw([xshift=1.5bp,yshift=-1.4bp]mid) rectangle (rb);
+\end{scope}
+\end{tikzpicture}，则$\LAPowN_n^2=\LAm\LAO{\LAE_{n-2}}\LAO\LAO$，$\cdots$，$\LAPowN_n^{n-1}=\LAm{\LAZ}{\LAE_1}\LAO{\LAZ}$，$\LAPowN_n^n=\LAO$，$\LAPowN_n^{n+1}=\LAO$，$\cdots$．}

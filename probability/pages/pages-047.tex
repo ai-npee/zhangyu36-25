@@ -1,0 +1,42 @@
+% source-page: pages-047; physical 63; folio visually checked.
+\pbturn
+\begin{probmap}{110}{158}{1668}
+\begin{scope}[x=.156mm,y=-.156mm]
+\pbRail{128}{138}{1540}
+\draw[pbwire](374,216)--(374,242) (774,180)--(774,203);
+\pbCDHead{374}{175}{249}{82}{pbDPdf}{$f(x,y)$是联合概率\\[5bp]密度的充要条件}
+\pbCDHead{774}{158}{140}{44}{pbDInv}{反问题}
+\pbBCard{374}{303}{284}{149}{\ProbLink{pbDPdf}{$f(x,y)\geqslant0$ 且}\\[5bp]\ProbLink{pbDPdf}{$\displaystyle\pbCDAll=1$}}
+\path[pbframe](586,203)rectangle(989,377);
+\node[pbcard]at(602,218){\ProbLink{pbDInv}{\pbDot$\ F(-\infty,y)=0,F(x,-\infty)=0$}\\[2bp]
+ \ProbLink{pbDInv}{\pbDot$\ F(-\infty,-\infty)=0,F(+\infty,+\infty)=1$}\\[6bp]
+ \ProbLink{pbDInv}{\pbDot$\displaystyle\ \pbCDSum=1,\pbCDAll=1$}};
+\draw[pbwire](578,504)--(578,536) (251,571)--(251,536)--(957,536)--(957,571)
+ (484,536)--(484,571) (727,536)--(727,571);
+\pbMenu{578}{470}{185}{pbDFind}{求分布}{\pbTip{779}{657}{465}}
+\pbLeaf{251}{592}{220}{52}{map:pbDJoint}{求联合分布}
+\pbLeaf{484}{592}{220}{52}{map:pbDMarginal}{求边缘分布}
+\pbLeaf{727}{592}{271}{52}{map:pbDConditional}{求条件分布}
+\pbLeaf{957}{592}{176}{52}{map:pbDIndependence}{判独立}
+\setcounter{pbminor}{0}
+\pbCDHead{607}{699}{185}{44}{pbDJoint}{求联合分布}
+\draw[pbwire](607,721)--(607,749) (385,785)--(385,749)--(809,749)--(809,785) (587,749)--(587,785)
+ (385,856)--(385,886) (264,919)--(264,886)--(468,886)--(468,919)
+ (809,856)--(809,886) (725,919)--(725,886)--(888,886)--(888,919)
+ (264,989)--(264,1020) (468,989)--(468,1020) (725,989)--(725,1020) (888,989)--(888,1218);
+\pbBLabel{385}{820}{170}{86}{pbDJointF}{求$F(x,y)$}
+\pbBLabel{587}{832}{186}{115}{pbDJointP}{求$p_{ij}$（常与\\[6bp]求$P(A)$结合）}
+\pbBLabel{809}{820}{171}{86}{pbDJointFxy}{求$f(x,y)$}
+\pbBLabel{264}{954}{168}{86}{pbDJointFDiscrete}{$(X,Y)\sim p_{ij}$}
+\pbBLabel{468}{954}{205}{86}{pbDJointFContinuous}{$(X,Y)\sim f(x,y)$}
+\pbBLabel{725}{954}{168}{86}{pbDUniform}{二维均匀\\[3bp]分布}
+\pbBLabel{888}{954}{168}{86}{pbDNormal}{二维正态\\[3bp]分布}
+\path[pbframe](158,1020)rectangle(346,1169) (353,1020)rectangle(591,1169)
+ (599,1020)rectangle(871,1189) (162,1218)rectangle(1031,1364);
+\node[pbcard,font=\pbsize{8.75}{14.8}]at(171,1042){$\quad F(x,y)$\\$=\pbCDJoint$\\[4bp]$\displaystyle =\pbCDJointSum$};
+\node[pbcard,font=\pbsize{8.75}{14.8}]at(362,1042){$\quad F(x,y)$\\$=\pbCDJoint$\\[4bp]$\displaystyle =\pbCDJointInt$};
+\node[pbcard]at(613,1041){$f(x,y)=\pbBCase{\dfrac 1{S_D},&(x,y)\in D,\\0,&\text{其他},}$\\[4bp]$S_D$为区域$D$的面积};
+\node[pbcard,font=\pbsize{8.65}{15}]at(182,1236){$\displaystyle\pbCDGauss,$\\[7bp]
+ $\mu_1\in\mathbf R,\mu_2\in\mathbf R,\sigma_1>0,\sigma_2>0,-1<\rho<1$};
+\end{scope}
+\end{probmap}

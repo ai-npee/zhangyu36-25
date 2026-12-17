@@ -1,0 +1,30 @@
+% Precision reciprocal task destinations, without replacing source content or bookmark text.
+\NewCommandCopy\ProbNativeTopic\pbBTopic
+\NewCommandCopy\ProbNativeSec\pbsec
+\newcommand\ProbTaskReturn[2]{\texorpdfstring{\ProbLink{proboverview#1}{#2}}{#2}}
+\def\ProbPointBridge#1\texorpdfstring#2#3#4\ProbBridgeEnd{%
+ \texorpdfstring{\ProbLink{proboverviewR}{#1}#2\ProbLink{proboverviewS}{#4}}{#1#3#4}}
+\renewcommand\pbBTopic[2]{%
+ \IfStrEqCase{#1}{%
+   {pbIMoments}{\ProbNativeTopic{#1}{\ProbTaskReturn{S}{#2}}}%
+   {pbIInterval}{\ProbNativeTopic{#1}{\ProbTaskReturn{T}{#2}}}%
+   {pbIHypothesis}{\ProbNativeTopic{#1}{\ProbTaskReturn{U}{#2}}}%
+   {pbIErrors}{\ProbNativeTopic{#1}{\ProbTaskReturn{V}{#2}}}%
+ }[\ProbNativeTopic{#1}{#2}]}
+\renewcommand\pbsec[2]{%
+ \IfStrEqCase{#1}{%
+   {pbIPoint}{\ProbNativeSec{#1}{\ProbPointBridge#2\ProbBridgeEnd}}%
+   {pbJudgeDistribution}{\ProbNativeSec{#1}{\ProbTaskReturn{B}{#2}}}%
+   {pbFindDistribution}{\ProbNativeSec{#1}{\ProbTaskReturn{C}{#2}}}%
+   {pbUseDistribution}{\ProbNativeSec{#1}{\ProbTaskReturn{D}{#2}}}%
+   {pbDJudge}{\ProbNativeSec{#1}{\ProbTaskReturn{F}{#2}}}%
+   {pbDFind}{\ProbNativeSec{#1}{\ProbTaskReturn{G}{#2}}}%
+   {pbDUse}{\ProbNativeSec{#1}{\ProbTaskReturn{H}{#2}}}%
+   {pbFInd}{\ProbNativeSec{#1}{\ProbTaskReturn{K}{#2}}}%
+   {pbFCheb}{\ProbNativeSec{#1}{\ProbTaskReturn{L}{#2}}}%
+   {pbGconv}{\ProbNativeSec{#1}{\ProbTaskReturn{M}{#2}}}%
+   {pbGllnSec}{\ProbNativeSec{#1}{\ProbTaskReturn{N}{#2}}}%
+   {pbGclt}{\ProbNativeSec{#1}{\ProbTaskReturn{O}{#2}}}%
+   {pbHSampling}{\ProbNativeSec{#1}{\ProbTaskReturn{P}{#2}}}%
+   {pbHUse}{\ProbNativeSec{#1}{\ProbTaskReturn{Q}{#2}}}%
+ }[\ProbNativeSec{#1}{#2}]}

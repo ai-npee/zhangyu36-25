@@ -1,0 +1,41 @@
+% source-page: pages-024
+\par\noindent 且其分布函数为$F(x)=\displaystyle\sum_{x_i\leqslant x}p_i$，分布函数与分布律互相唯一确定．
+\pbBType 连续型随机变量及其概率密度．\par
+\noindent 如果随机变量$X$的分布函数可以表示为
+\pbeq{F(x)=\int_{-\infty}^x f(t)\,\mathrm dt(x\in\mathbf R)\ ,}
+\noindent 其中$f(x)$是非负可积函数，则称$X$为\pbterm{连续型随机变量}，称$f(x)$为$X$的\pbterm{概率密度函数}，简称\pbterm{概率密度}，记为$X\sim f(x)$．
+\begin{bookcircleditems}[topsep=0pt,itemsep=1bp]
+\item $f(x)$可唯一确定$F(x)$，但$F(x)$不可唯一确定$f(x)$（改变$f(x)$在有限个点的值，不影响$F(x)$）．
+\item $f(x)$为分段函数，如
+\end{bookcircleditems}
+\setcounter{pbalpha}{0}
+\pbgap{4}
+\noindent\pbLetter\ $f(x)=\pbBCase{g(x),&a\leqslant x<b,\\0,&\text{其他},}$
+则$F(x)=\pbBCase{0,&x<a,\\\displaystyle\int_a^x g(t)\,\mathrm dt,&a\leqslant x<b,\\1,&x\geqslant b.}$\par
+\pbgap{4}
+\noindent\pbLetter\ $f(x)=\pbBCase{g_1(x),&a\leqslant x<b,\\g_2(x),&b\leqslant x<c,\\0,&\text{其他},}$
+则$F(x)=\pbBCase{0,&x<a,\\\displaystyle\int_a^xg_1(t)\,\mathrm dt,&a\leqslant x<b,\\
+\displaystyle\int_a^b g_1(t)\,\mathrm dt+\int_b^x g_2(t)\,\mathrm dt,&b\leqslant x<c,\\1,&x\geqslant c.}$
+\pbBType 混合型随机变量．\par
+\noindent 存在既非离散也非连续的随机变量，称为混合型随机变量，且其分布函数$F(x)=P\{X\leqslant x\}$．
+\end{booknote}
+\pbBTopic{pbJudgeKind}{判分布}
+\pbBHeading{pbBFunction}{判分布函数}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbBCDFTest}充要条件．\par
+$F(x)$是分布函数$\Leftrightarrow F(x)$是$x$的单调不减、右连续函数，且$F(-\infty)=0$，$F(+\infty)=1$．
+\pbRule{pbBCDFForms}分布函数形式大观．
+\setcounter{pbalpha}{0}
+\pbgap{5}
+\pbBDetail{pbBCDFMixture}\ 设$F_i(x)$是分布函数，$\lambda_i>0$，$\displaystyle\sum_{i=1}^n\lambda_i=1$，则$\displaystyle\sum_{i=1}^n\lambda_i F_i(x)$是分布函数．特别地，算术平均值$\dfrac{F_1(x)+F_2(x)}2$是分布函数．\par
+\pbgap{4}
+\pbBDetail{pbBCDFAverage}\ 设$F(x)$是分布函数，则$F(x)$在$[x,x+T]$（$T>0$）上的均值$\displaystyle\pbBMean F$是分布函数．\par
+可见，线性组合$\displaystyle\sum_{i=1}^n\lambda_iF_i(x)$及其连续形式均仍是分布函数．\par
+\pbBDetail{pbBCDFRMS}\ 均方根$\sqrt{F_1(x)F_2(x)}$是分布函数．\par
+\pbBDetail{pbBCDFPower}\ $[F(x)]^n$，$1-[1-F(x)]^n$是分布函数．
+\end{booktext}
+\pbBHeading{pbBLaw}{判分布律充要条件}
+\begin{booktext}
+$\{p_i\}$是概率分布$\Leftrightarrow p_i\geqslant0$，且$\displaystyle\sum_i p_i=1$．
+\end{booktext}

@@ -1,0 +1,28 @@
+% Original printed 408. Continues and ends Example 15.28; Chapter 15 is entirely closed.
+\begin{equation}
+ p+\sqrt{1+p^2}=(1-x)^{-\frac1k},\tag*{\bookcircled{3}}\label{ode15_chase_third}
+\end{equation}
+取倒数，$\frac1{p+\sqrt{1+p^2}}=(1-x)^{\frac1k}$，即
+\begin{equation}
+ \sqrt{1+p^2}-p=(1-x)^{\frac1k},\tag*{\bookcircled{4}}\label{ode15_chase_fourth}
+\end{equation}
+\hyperref[ode15_chase_third]{\bookcircled{3}} $-$ \hyperref[ode15_chase_fourth]{\bookcircled{4}}，有
+$2p=(1-x)^{-\frac1k}-(1-x)^{\frac1k}$，故
+\[
+ 2y'=(1-x)^{-\frac1k}-(1-x)^{\frac1k},\qquad y(0)=0.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $k=1$ 时，$y(x)=-\frac12\ln(1-x)+\frac{(1-x)^2}{4}-\frac14$，
+此时 $\lim_{x\to1^-}y(x)=+\infty$，甲追不上乙。
+
+\bookproseparagraph 当 $k\ne1$ 时，
+\[
+ y(x)=\frac k2\left[\frac1{k+1}(1-x)^{\frac{k+1}{k}}
+   -\frac1{k-1}(1-x)^{\frac{k-1}{k}}\right]+\frac{k}{k^2-1}.
+\]
+\bookproseparagraph 若 $0<k<1$，$\lim_{x\to1^-}y(x)=+\infty$；
+若 $k>1$，$\lim_{x\to1^-}y(x)=\frac{k}{k^2-1}$。
+
+\bookproseparagraph 故当 $k>1$ 时，甲将在点 $\left(1,\frac{k}{k^2-1}\right)$ 处追上乙。
+\end{bookcjkbody}
+\end{bookexample}

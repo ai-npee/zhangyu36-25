@@ -1,0 +1,42 @@
+% source-page: pages-026
+\pbturn
+\begin{booksolution}
+应选（C）．
+
+由“\pbBRef{pbJudgeDistribution}{pbJudgeKind}{pbBDensity}”知$g_1(x)$，$g_2(x)$，$g_3(x)$均可作为概率密度，但$g_4(x)=\sqrt{f_1(x)f_2(x)}$不一定是概率密度，理由如下．
+
+由于$\sqrt{f_1(x)f_2(x)}\leqslant\dfrac{f_1(x)+f_2(x)}{2}$，且只有当$f_1(x)=f_2(x)$时，等号成立，故由积分保号性，得$\displaystyle\int_{-\infty}^{+\infty}\sqrt{f_1(x)f_2(x)}\mathrm dx<\int_{-\infty}^{+\infty}\frac{f_1(x)+f_2(x)}2\mathrm dx=1$，如
+\pbeq{f_1(x)=\pbBCase{2x,&0<x<1,\\0,&\text{其他},}\quad
+ f_2(x)=\pbBCase{4x^3,&0<x<1,\\0,&\text{其他}}}
+\noindent 都是概率密度，但$\sqrt{f_1(x)f_2(x)}=\pbBCase{2\sqrt2 x^2,&0<x<1,\\0,&\text{其他}}$不是概率密度，因为
+\pbgap{4}
+\pbeq{\int_{-\infty}^{+\infty}\sqrt{f_1(x)f_2(x)}\mathrm dx=\int_0^1 2\sqrt2 x^2\mathrm dx=\frac{2\sqrt2}3<1\ .}
+综上所述，$g_1(x)$，$g_2(x)$，$g_3(x)$，$g_4(x)$这$4$个函数中一定能作为概率密度的共有$3$个．
+
+应选（C）．
+\end{booksolution}
+\begin{booknote}[before skip=7bp,after skip=7bp]
+可思考为何$\sqrt{f_1(x)f_2(x)}$不能作为概率密度，而$\sqrt{F_1(x)F_2(x)}$可作为分布函数．\par
+\noindent 答：因为$\sqrt{F_1(x)F_2(x)}$只计算$x\to+\infty$时的极限．
+\end{booknote}
+\end{bookexample}
+\pbBHeading{pbBInverse}{反问题}
+\begin{booktext}
+用$\pbBSystem{F(-\infty)=0,\\F(+\infty)=1,\\\displaystyle\sum_i p_i=1,\\\displaystyle\int_{-\infty}^{+\infty} f(x)\,\mathrm dx=1}$建方程，求参数．
+\end{booktext}
+\pbgap{14}
+\pbsec{pbFindDistribution}{求分布}
+\pbgap{8}
+\pbBTopic{pbDiscrete}{离散型分布大观}
+\pbBHeading{pbBBernoulli}{0—1 分布}
+\begin{booktext}
+$X\sim B(1,p)$，$X$（伯努利计数变量）$\sim\begin{pmatrix}1&0\\p&1-p\end{pmatrix}$．
+
+$EX=p$，$DX=p(1-p)$．
+\end{booktext}
+\pbBHeading{pbBBinomial}{二项分布}
+\begin{booktext}
+$X\sim B(n,p)\pbBSystem{n\text{次试验相互独立};\\P(A)=p;\\\text{只有}A,\bar A\text{两种结果}.}$
+
+记$X$为$A$发生的次数，则
+\pbeq{P\{X=k\}=\pbC_n^k p^k(1-p)^{n-k}\ ,\quad k=0,\ 1,\ 2,\ \cdots,\ n,}

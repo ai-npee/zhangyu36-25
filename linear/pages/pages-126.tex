@@ -1,0 +1,36 @@
+% 原印126，物理142，三、1从（1）至（4）及长注。
+\LSBcaption{results_5}{分块对角矩阵}$\LAA\sim\LSBC,\ \LAB\sim\LAma D\Rightarrow
+\begin{bmatrix}\LAA&\LAO\\\LAO&\LAB\end{bmatrix}\sim
+\begin{bmatrix}\LSBC&\LAO\\\LAO&\LAma D\end{bmatrix}$．
+\LSBcaption{results_6}{幂零矩阵的多项式}设 $\LAA^k=\LAO$，$k$ 为大于 $1$ 的正整数，则 $\LAE+\LAA$ 与 $\LAE+\LAA+\LAA^2+\cdots+\LAA^{k-1}$ 相似．
+\begin{booknote}
+不证，直接用．如 $\LAA^3=\LAO$，则 $\LAE+\LAA$ 与 $\LAE+\LAA+\LAA^2$ 相似．
+\end{booknote}
+\LSimPart{symmetric}{实对称矩阵与正交矩阵}{实对称矩阵与正交矩阵}
+\LAtopic{sim_real}{实对称矩阵的重要结论}
+若 $\LAA$ 为实对称矩阵，则
+\LSBcaption{real_1}{实特征值与实特征向量}特征值均为实数，特征向量均为实向量．
+\LSBcaption{real_2}{不同特征值对应的特征向量正交}不同特征值对应的特征向量正交．
+\LArow[1]{\hspace*{2em}（即 $\lambda_1\ne\lambda_2\Rightarrow\LSimXi_1\perp\LSimXi_2\Rightarrow(\LSimXi_1,\LSimXi_2)=0$，建方程）}
+\LSBcaption{real_3}{正交相似对角化}可用正交矩阵相似对角化．
+\LArow[1]{\hspace*{2em}（即存在正交矩阵 $\LSimQ$，使 $\LSimQ^{-1}\LAA\LSimQ=\LSimQ\LAT\LAA\LSimQ=\LSimL$）}
+\begin{booknote}
+这里的正交矩阵 $\LSimQ$ 是由 $\LAA$ 的单位正交化的特征向量组成的，$\LSimL$ 是由 $\LAA$ 的特征值组成的，注意 $\LSimQ$ 的每一列与 $\LSimL$ 的每一个主对角线元素要对应．
+\end{booknote}
+\LSBcaption{real_4}{n个正交的特征向量}$\LAA$ 为 $n$ 阶实对称矩阵 $\Leftrightarrow\LAA$ 有 $n$ 个正交的特征向量．
+\begin{booknote}
+（1）\textbf{证}\quad 充分性是考生很熟悉的结论，但其必要性却鲜有人知．
+
+（必要性）设 $\LAbe_1,\LAbe_2,\ldots,\LAbe_n$ 是 $n$ 阶矩阵 $\LAA$ 的 $n$ 个相互正交的特征向量（\textbf{注意：} $n$ 个相互正交的特征向量必是 $n$ 个线性无关的特征向量），则该 $n$ 阶矩阵 $\LAA$ 必可相似对角化，将相互正交的特征向量 $\LAbe_1,\LAbe_2,\ldots,\LAbe_n$ 单位化处理成 $\LAma\gamma_1,\LAma\gamma_2,\ldots,\LAma\gamma_n$，则 $\LAma\gamma_1,\LAma\gamma_2,\ldots,\LAma\gamma_n$ 仍是该 $n$ 阶矩阵 $\LAA$ 的特征向量．令 $\LSimQ=[\LAma\gamma_1,\,\LAma\gamma_2,\,\cdots,\,\LAma\gamma_n]$，则 $\LSimQ^{-1}\LAA\LSimQ=\LSimL$，从而 $\LAA=\LSimQ\LSimL\LSimQ^{-1}$，进而
+\LAeq[2]{\LAA\LAT=(\LSimQ\LSimL\LSimQ^{-1})\LAT=(\LSimQ^{-1})\LAT\LSimL\LAT\LSimQ\LAT
+=(\LSimQ\LAT)\LAT\LSimL\LSimQ^{-1}=\LSimQ\LSimL\LSimQ^{-1}=\LAA,}
+于是 $\LAA$ 是实对称矩阵．
+
+（2）由此，我们也可以回答为什么非实对称矩阵一定不能用正交矩阵进行相似对角化了．
+
+可通过一个实例来看一下：设 $\LAA=\begin{bmatrix}1&1\\0&2\end{bmatrix}$，求出 $\lambda_1=1,\lambda_2=2$，及其对应的特征向量 $\LSimXi_1=\LAcol{1\\0}$、$\LSimXi_2=\LAcol{1\\1}$，若令 $\LSimP=[\LSimXi_1,\,\LSimXi_2]$，则 $\LSimP^{-1}\LAA\LSimP=\begin{bmatrix}1&0\\0&2\end{bmatrix}$．若进一步地，令
+\LAeq[1]{\LAbe_1=\LSimXi_1=\LAcol{1\\0},\qquad
+ \LAbe_2=\LSimXi_2-\dfrac{(\LSimXi_2,\LAbe_1)}{(\LAbe_1,\LAbe_1)}\LAbe_1=\LAcol{0\\1},}
+\LSBcue{$\longrightarrow$ 注意，这里 $\LAbe_2$ 已不是 $\LAA$ 的特征向量了！}
+令 $\LSimQ=\begin{bmatrix}1&0\\0&1\end{bmatrix}$，则 $\LSimQ^{-1}\LAA\LSimQ=\LAE\LAA\LAE=\LAA\ne\LSimL$．
+\end{booknote}

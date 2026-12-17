@@ -1,0 +1,74 @@
+% Source page: pages-033
+\begin{bookinlinealphaitems}
+\bookinlinealphaitem 裂项为 $a_{n+1}-a_n$；\bookinlinealphaitem 创造 $a_{n+1}-a_n=f(n)$，然后得 $a_{n+1}=a_{n+1}-a_n+a_n-a_{n-1}+\cdots+a_2-a_1+a_1$，本质上是通分的逆运算，形式上作同形分解。
+\end{bookinlinealphaitems}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如
+\[
+\begin{aligned}
+\frac1{n(n+k)}&=\frac1k\left(\frac1n-\frac1{n+k}\right),\\
+\frac1{(2n+1)(2n-1)}&=\frac12\left(\frac1{2n-1}-\frac1{2n+1}\right),\\
+\frac1{n(n+1)(n+2)}&=\frac12\left[\frac1{n(n+1)}-\frac1{(n+1)(n+2)}\right],\\
+\frac{e^{-n}(e-1)}{(1-e^{-n})(e-e^{-n})}
+&=\frac{e^n(e-1)}{(e^n-1)(e^{n+1}-1)}
+=\frac1{e^n-1}-\frac1{e^{n+1}-1},\\[-1mm]
+&\qquad\cdots
+\end{aligned}
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}在思想上，还可与共轭法和对数运算性质结合在一起思考。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如 $\frac1{\sqrt{n+1}+\sqrt n}=\sqrt{n+1}-\sqrt n$；
+$\ln\left(1+\frac1n\right)=\ln(n+1)-\ln n$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}关键就是有同形分解的意识和办法。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如
+\[
+\frac{2^{-n}}{(1-2^{-n})(2-2^{-n})}
+=\frac{2^n}{(2^n-1)(2^{n+1}-1)}
+=\frac1{2^n-1}-\frac1{2^{n+1}-1}.
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}又如 $\frac{a_{n+1}}n=\frac{a_n}{(n+1)(na_n+1)}$，$a_1=\frac12$，则
+\[
+(n+1)a_{n+1}=\frac{na_n}{na_n+1}
+\quad\Longrightarrow\quad
+\frac1{(n+1)a_{n+1}}=1+\frac1{na_n}
+\]
+\[
+\Longrightarrow\quad
+\frac1{(n+1)a_{n+1}}-\frac1{na_n}=1,
+\]
+\booklistcontinuation 故
+\[
+\begin{aligned}
+\frac1{na_n}
+&=\left(\frac1{na_n}-\frac1{(n-1)a_{n-1}}\right)
++\left(\frac1{(n-1)a_{n-1}}-\frac1{(n-2)a_{n-2}}\right)+\cdots\\
+&\quad+\left(\frac1{2a_2}-\frac1{a_1}\right)+\frac1{a_1}
+=(n-1)+2=n+1\quad\Longrightarrow\quad a_n=\frac1{n(n+1)}.
+\end{aligned}
+\]
+
+\item 乘除相消法。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}创造 $\dfrac{a_n}{a_{n-1}}=f(n)$，然后得
+$a_n=\frac{a_n}{a_{n-1}}\cdot\frac{a_{n-1}}{a_{n-2}}\cdots\frac{a_2}{a_1}\,a_1$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如 $a_n=(n-1)a_{n-1}+\cdots+3a_3+2a_2+a_1$，$a_1=1$，$n\ge2$，则
+$a_{n+1}-a_n=na_n$，$\frac{a_{n+1}}{a_n}=n+1$。
+\booklistcontinuation\hspace*{\BookCJKProseIndent}故
+\[
+a_n=\frac{a_n}{a_{n-1}}\cdot\frac{a_{n-1}}{a_{n-2}}\cdots\frac{a_3}{a_2}\,a_2
+=n(n-1)\cdots3\,a_2,
+\]
+\booklistcontinuation 且 $a_2=a_1=1$，得 $a_n=\dfrac{n!}{2}$。
+
+\end{bookcjkbody}
+\item 错位相消法。
+\begin{gather}
+S_n=a+aq+aq^2+\cdots+aq^{n-1},\tag*{\bookcircled{1}}\label{eq:offset-cancel-sum}\\
+qS_n=aq+aq^2+\cdots+aq^n,\tag*{\bookcircled{2}}\label{eq:offset-cancel-scaled-sum}
+\end{gather}

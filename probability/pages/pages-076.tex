@@ -1,0 +1,48 @@
+% source-page: pages-076; physical 92; folio visually checked.
+\pbturn
+\begin{probmap}{126}{155}{356}
+\begin{scope}[x=.156mm,y=-.156mm]
+\pbRail{153}{132}{417}
+\pbMenu{586}{167}{328}{pbFCheb}{切比雪夫不等式}{\pbTip{836}{725}{162}}
+\draw[pbwire](586,201)--(586,243);
+\pbBCard{592}{325}{326}{198}{
+ $\displaystyle P\{|X-EX|\geqslant\varepsilon\}\leqslant\frac{DX}{\varepsilon^2}$\\[6bp]
+ $\displaystyle P\{|X-EX|<\varepsilon\}\geqslant1-\frac{DX}{\varepsilon^2}$}
+\end{scope}
+\end{probmap}
+\pbgap{23}
+\pbsec{pbFMean}{数学期望}
+\pbgap{1}
+\begin{booktext}
+数学期望就是随机变量的取值与取值概率乘积的和．
+\end{booktext}
+\pbBTopic{pbFMeanX}{\texorpdfstring{$X$}{X}}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbFMeanDiscrete}$\displaystyle\,X\sim p_i\Rightarrow EX=\sum_i x_i p_i\pbBSystem{\text{有限项相加},\\\text{无穷项相加(无穷级数)}.}$
+\pbgap{1}
+\pbRule{pbFMeanContinuous}$\displaystyle\,X\sim f(x)\Rightarrow EX=\pbFMint xf(x)\mathrm dx\pbBSystem{\text{有限区间积分(定积分)},\\\text{无穷区间积分(反常积分)}.}$
+\end{booktext}
+\begin{bookexample}[probexFAA]
+设随机变量$X$的概率分布为$P\{X=k\}=\dfrac1{2^k},k=1,2,3,\cdots$．$Y$表示$X$被$3$除的余数，则$Y$的方差为\bookblank[4em]．
+\begin{booksolution}
+\pbBSolAnchor{probexFAA}应填$\dfrac{20}{49}$．\par
+由\pbFMex{probexCAA}{3.1}可知，$Y$的概率分布为$Y\sim\pbCDRemainder$，所以
+\pbgap{1}
+\pbeq{EY=0\times\frac17+1\times\frac47+2\times\frac27=\frac87\ ,}
+\pbgap{1}
+\pbeq{E(Y^2)=0\times\frac17+1^2\times\frac47+2^2\times\frac27=\frac{12}7\ ,}
+\pbgap{1}
+\pbeq{DY=E(Y^2)-(EY)^2=\frac{12}7-\left(\frac87\right)^2=\frac{20}{49}\ .}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexFAB]
+设随机变量$X$的概率密度为$f(x)=\pbBCase{a^{-x}\ln a,&x>0,\\0,&\text{其他}}$（$a>0$）．对$X$进行独立重复观测，直到第$2$个大于$3$的观测值出现时停止，记$Y$为观测次数，$P\{X>3\}=\dfrac18$．
+\setcounter{pbq}{0}
+\pbQuestion{pbFSecondA}求$a$的值；
+\pbQuestion{pbFSecondEY}求$EY$．
+\begin{booksolution}
+\pbBSolAnchor{probexFAB}\pbQ{pbFSecondA}当$x>0$时，$f(x)=a^{-x}\ln a=\ln a\cdot\mathrm e^{-\ln a\,\cdot\, x}$，故$X$服从参数$\lambda=\ln a$的指数分布，故\par
+$P\{X>3\}=1-F(3)=1-(1-\mathrm e^{-3\ln a})=\mathrm e^{-3\ln a}=\dfrac18$，解得$a=2$．
+\pbAnswer{pbFSecondEY}依题意知$Y$为离散型随机变量，而且取值为$2$，$3$，$\cdots$，则$Y$的概率分布为
+% Both example and solution continue on folio 077.

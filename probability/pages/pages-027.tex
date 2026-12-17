@@ -1,0 +1,39 @@
+% source-page: pages-027
+\pbturn
+\pbeq{EX=np,\quad DX=np(1-p).}
+二项分布$X\sim B(n,p)$还具有如下性质：
+\setcounter{pbring}{0}
+\pbRule{pbBBinomialDual}$\,Y=n-X$服从二项分布$B(n,q)$，其中$q=1-p$．
+\end{booktext}
+\begin{booknote}[before skip=7bp,after skip=7bp,top=4bp,bottom=4bp]
+设$X$为$A$发生的次数，$Y$为$\bar A$发生的次数，即$Y=n-X$，则
+\pbeq{\begin{pbAligned}P\{X=k\}&=P\{X=k,\quad Y=n-k\}\\
+ &=\pbC_n^k p^k\pbC_{n-k}^{n-k}(1-p)^{n-k}\\
+ &=P\{Y=n-k\},\end{pbAligned}}
+\noindent 故$Y\sim B(n,q)$．
+\end{booknote}
+\begin{booktext}
+\pbRule{pbBBinomialPeak}对固定的$n$和$p$，随着$k$的增大，$P\{X=k\}$先上升到最大值而后下降，如\pbF{pbBBinomialA}和\pbF{pbBBinomialB}所示．
+\pbgap{5}
+\noindent\makebox[\linewidth][c]{\input{pages/figures/figure-027-001.tex}}\par
+\setcounter{pbalpha}{0}
+\pbLetter\ 当$(n+1)p$为整数时，$P\{X=(n+1)p\}=P\{X=(n+1)p-1\}$最大．\par
+\pbLetter\ 当$(n+1)p$不为整数时，$P\{X=[(n+1)p]\}$最大．
+\end{booktext}
+\begin{bookexample}[probexBAB]
+如果某篮球运动员每次投篮投中的概率是$0.8$，每次投篮的结果相互独立，则该运动员在$10$次投篮中，最有可能投中的次数为\bookblank[4em]．
+\begin{booksolution}
+应填$8$．
+
+此题为客观题，则可按照“\pbBRef{pbFindDistribution}{pbDiscrete}{pbBBinomial}”的结论，将$n=10$，$p=0.8$代入，直接求出
+\pbeq{(n+1)p=11\times0.8=8.8\ ,\quad k=[8.8]=8\ .}
+\end{booksolution}
+\end{bookexample}
+\pbBHeading{pbBMultinomial}{多项式分布}
+\begin{booktext}
+\phantomsection\label{pbBLead}\pbterm{引例}\quad 随机试验$E$有三种两两不相容的结果$A_1,A_2,A_3$，且每次试验三种结果发生的概率分别为$\dfrac12$，$\dfrac13$，$\dfrac16$．将试验$E$独立重复做$2$次，$X$表示$2$次试验中结果$A_1$发生的次数，$Y$表示$2$次试验中结果$A_2$发生的次数，则$X$与$Y$的相关系数为（\quad\quad）．
+\bookchoices[mode=four,label=cnparen]{$-\dfrac12$}{$-\dfrac{\sqrt2}2$}{$\dfrac12$}{$\dfrac{\sqrt2}2$}
+以上试题表明，命题考查考生深刻掌握伯努利试验的含义．现设试验结果为三个：$A$，$B$，$C$（正如这个世界并不是非白即黑一样，还存在非白非黑），其中$P(A)=p_1$，$P(B)=p_2$，$P(C)=p_3$，$p_1+p_2+p_3=1$，且记$X_1$，$X_2$，$X_3$分别为$n$次独立重复试验中$A$，$B$，$C$出现的次数．请问$X_1$的概率规律是什么？
+\setcounter{pbring}{0}
+\pbRule{pbBMarginal}边缘分布律．\par
+此题是希望考生能够想到：将三个事件$A$，$B$，$C$依然看作两个事件——$A$与$\bar A=B\cup C$．于是由二项分%

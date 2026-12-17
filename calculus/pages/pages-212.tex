@@ -1,0 +1,42 @@
+% Source page: pages-212 (printed).
+\bookneedspace{32mm}
+\IntCalcSection{1}{恒等变形法}{恒等变形法}
+\begin{booktext}
+通过简单的代数变形（可参考第1讲“第一部分的三、1”，比如三角公式、加项减项、乘项除项、裂项等）将被积函数化成基本积分公式中的被积函数，从而获得原函数。
+\end{booktext}
+
+\IntCalcSection{2}{第一类换元法（凑微分法）}{第一类换元法（凑微分法）}
+\begin{booktext}
+\[
+\int f[g(x)]g'(x)\,\mathrm dx=\int f[g(x)]\,\mathrm d[g(x)]=\int f(\text{狗})\,\mathrm d(\text{狗}),
+\]
+即如果被积函数是 $g(x)$ 的函数与 $g(x)$ 的导函数的乘积，则凑微分后，获得原函数。
+\end{booktext}
+
+\begin{bookexample}[example-9-1]
+求下列不定积分。
+
+（1）$\displaystyle\int\frac{x}{x^2+2x+2}\,\mathrm dx$；（2）$\displaystyle\int\frac{x}{x^2+2x-3}\,\mathrm dx$。
+
+\bookrole{解}（1）$\displaystyle\begin{aligned}[t]
+\int\frac{x}{x^2+2x+2}\,\mathrm dx
+ &=\frac12\int\frac{2x+2}{x^2+2x+2}\,\mathrm dx-\int\frac1{x^2+2x+2}\,\mathrm dx\\
+ &=\frac12\ln(x^2+2x+2)-\int\frac1{1+(x+1)^2}\,\mathrm dx\\
+ &=\frac12\ln(x^2+2x+2)-\arctan(x+1)+C.
+\end{aligned}$
+
+（2）$\displaystyle\begin{aligned}[t]
+\int\frac{x}{x^2+2x-3}\,\mathrm dx
+ &=\frac12\int\frac{2x+2}{x^2+2x-3}\,\mathrm dx-\int\frac1{x^2+2x-3}\,\mathrm dx\\
+ &=\frac12\ln|x^2+2x-3|-\frac14\int\left(\frac1{x-1}-\frac1{x+3}\right)\,\mathrm dx\\
+ &=\frac12\ln|x^2+2x-3|+\frac14\ln\left|\frac{3+x}{1-x}\right|+C.
+\end{aligned}$
+\end{bookexample}
+
+\IntCalcSection{3}{第二类换元法}{第二类换元法}
+\begin{booktext}
+\[
+\int f(x)\,\mathrm dx\booklongequal{x=g(u)}\int f[g(u)]\,\mathrm d[g(u)]=\int f[g(u)]g'(u)\,\mathrm du,
+\]
+即如果被积函数复杂，令 $x=g(u)$，引入新的自变量 $u$，使 $f(x)=f[g(u)]=h(u)$，若 $h(u)$ 简单，则换元成功，从而易获得原函数。显然，除了“去根号”和“将分母中的几项变成一项”这些简单的方法外，$h(u)$ 的命制，就是为了消除 $f$ 的复杂，故最为直接的方法是令 $f$ 复杂的部分等于 $u$，比如令 $\sqrt[n]{\dfrac{ax+b}{cx+d}}=u$，所以这里事实上解决了简单无理函数的积分问题。
+\end{booktext}

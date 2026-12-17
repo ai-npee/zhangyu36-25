@@ -1,0 +1,48 @@
+% source-page: pages-077; physical 93; folio visually checked.
+\pbturn
+\pbeq{P\{Y=k\}=\pbC_{k-1}^1p(1-p)^{k-2}\cdot p=\pbC_{k-1}^1p^2(1-p)^{k-2}=(k-1)\left(\frac18\right)^2\left(\frac78\right)^{k-2},\quad k=2,\ 3,\ \cdots.}
+\pbgap{2}
+\pbeq{\begin{pbAligned}
+ EY&=\sum_{k=2}^{\infty}k\cdot(k-1)\left(\frac18\right)^2\left(\frac78\right)^{k-2}=\frac1{64}\sum_{k=2}^{\infty}k(k-1)\left(\frac78\right)^{k-2}\\[5bp]
+ &=\frac1{64}\pbFat{\sum_{k=2}^\infty(x^k)''}
+ =\frac1{64}\pbFat{\left(\sum_{k=2}^\infty x^k\right)''}
+ =\frac1{64}\cdot\pbFat{\left(\frac{x^2}{1-x}\right)''}\\[4bp]
+ &=\frac1{64}\cdot\pbFat{\frac2{(1-x)^3}}=16\ .
+\end{pbAligned}}
+\end{booksolution}
+\end{bookexample}
+\pbBTopic{pbFMeanG}{\texorpdfstring{$g(X)$}{g(X)}}
+\begin{booktext}
+$g$为连续函数（或分段连续函数）．
+\setcounter{pbring}{0}
+\pbRule{pbFMeanGDisc}$\displaystyle\,X\sim p_i,\quad Y=g(X)\Rightarrow EY=\sum_i g(x_i)p_i$．
+\pbRule{pbFMeanGCont}$\displaystyle\,X\sim f(x),\quad Y=g(X)\Rightarrow EY=\pbFMint g(x)f(x)\mathrm dx$．
+\end{booktext}
+\pbBTopic{pbFMeanPair}{\texorpdfstring{$g(X,Y)$}{g(X,Y)}}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbFMeanPairDisc}$\displaystyle (X,Y)\sim p_{ij},\quad Z=g(X,Y)\Rightarrow EZ=\sum_i\sum_j g(x_i,y_j)p_{ij}$．
+\pbRule{pbFMeanPairCont}$\displaystyle (X,Y)\sim f(x,y),\quad Z=g(X,Y)\Rightarrow EZ=\pbFMpair g(x,y)f(x,y)\mathrm dx\mathrm dy$．
+\end{booktext}
+\pbBTopic{pbFMeanExtreme}{最值}
+\begin{booktext}
+\setcounter{pbring}{0}
+\begingroup\xeCJKsetup{CJKecglue={}}\pbRule{pbFExtFirst}若$X_i(i=1,2,\cdots,n;\ n\geqslant2)$独立同分布，其分布函数为$F(x)$，概率密度为$f(x)$，记$\pbFMmin$，$\pbFMmax$，则\par\endgroup
+\setcounter{pbalpha}{0}
+\par\pbLetter\ $F_Y(y)=1-[1-F(y)]^n$，$\displaystyle\pbFMfy\Rightarrow EY=\pbFMint yf_Y(y)\mathrm dy$；
+\par\pbLetter\ $F_Z(z)=[F(z)]^n$，$\displaystyle\pbFMfz\Rightarrow EZ=\pbFMint zf_Z(z)\mathrm dz$．
+\pbRule{pbFExtSecond}用好\par
+\noindent\hspace*{2em}$\displaystyle\pbFMmx=\frac{X+Y+|X-Y|}{2};\pbFMmn=\frac{X+Y-|X-Y|}{2};\pbFMmx+\pbFMmn=X+Y;$\par
+\noindent\hspace*{2em}$\pbFMmx-\pbFMmn=|X-Y|;\pbFMmx\cdot\pbFMmn=XY.$
+\pbRule{pbFExtThird}用好降维法，令$Z=X-Y$．
+\pbRule{pbFExtFourth}用好标准化，令$U=\dfrac{X-\mu}{\sigma}$．
+\pbRule{pbFExtFifth}用好贝塔分布的数字特征，若$X\sim Be(a,b)$，则
+\pbeq{EX=\frac a{a+b}, E(X^2)=\frac{a(a+1)}{(a+b)(a+b+1)},DX=\frac{ab}{(a+b)^2(a+b+1)}.}
+\end{booktext}
+\begin{bookexample}[probexFAC]
+设$X$，$Y$独立同分布于$N(0,1)$，求$E(\pbFMmx)$和$E(\pbFMmn)$．
+\begin{booksolution}
+\pbBSolAnchor{probexFAC}由题设，$X-Y\sim N(0,2)$，且$\pbFMmx=\dfrac{X+Y+|X-Y|}{2}$，故
+\pbgap{4}
+\pbeq{E(\pbFMmx)=\frac{E(X)+E(Y)+E(|X-Y|)}2=\frac{E(|X-Y|)}2}
+% 078 continues the calculation before closing the solution and example.

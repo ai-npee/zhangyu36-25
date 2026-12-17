@@ -1,0 +1,38 @@
+% 原印142，物理158。末例9.4保留给143的句末。
+于是
+\LAeq[2]{f=\LQx\LAT\LAA\LQx\booklongequal{\LQx=\LQQ\LQy}
+ (\LQQ\LQy)\LAT\LAA(\LQQ\LQy)=\LQy\LAT\LQQ\LAT\LAA\LQQ\LQy=\LQy\LAT\LQL\LQy.}
+\begin{bookexample}[ex_quad_4]
+设二次型 $f(x_1,x_2)=x_1^2-4x_1x_2+4x_2^2$ 经正交变换
+$\LAcol{x_1\\x_2}=\LQQ\LAcol{y_1\\y_2}$\newline 化为二次型 $g(y_1,y_2)=$\allowbreak
+$ay_1^2+4y_1y_2+by_2^2$，其中 $a\ge b$．
+\begin{bookquestions}
+\item\label{quad_ex4_ab} 求 $a,b$ 的值；
+\item\label{quad_ex4_q} 求正交矩阵 $\LQQ$．
+\end{bookquestions}
+\begin{booksolution}
+\bookcrossref{quad_ex4_ab}{\bookanswerstep} 由题意知，二次型 $f(x_1,x_2)$ 与 $g(y_1,y_2)$ 的矩阵分别为
+\LAeq[2]{\LAA=\begin{bmatrix}1&-2\\-2&4\end{bmatrix},\qquad
+ \LAB=\begin{bmatrix}a&2\\2&b\end{bmatrix}.}
+由于 $\LQQ$ 为正交矩阵，且 $\LQQ\LAT\LAA\LQQ=\LAB$，于是 $\LAA$ 与 $\LAB$ 相似，因此 $\operatorname{tr}(\LAA)=\operatorname{tr}(\LAB)$、$|\LAA|=|\LAB|$，即
+\LAeq[2]{\begin{cases}a+b=5,\\ab-4=0.\end{cases}}
+又 $a\ge b$，解得 $a=4,\ b=1$．
+
+\indent\bookcrossref{quad_ex4_q}{\bookanswerstep} 由于 $|\lambda\LAE-\LAA|=|\lambda\LAE-\LAB|=\lambda(\lambda-5)$，因此矩阵 $\LAA$、$\LAB$ 的特征值均为 $\lambda_1=0,\lambda_2=5$．
+
+矩阵 $\LAA$ 的属于特征值 $\lambda_1=0$ 的单位特征向量为 $\LAal_1=\dfrac1{\sqrt5}\LAcol{2\\1}$；
+
+矩阵 $\LAA$ 的属于特征值 $\lambda_2=5$ 的单位特征向量为 $\LAal_2=\dfrac1{\sqrt5}\LAcol{1\\-2}$．
+
+令 $\LQQ_1=[\LAal_1,\,\LAal_2]=\dfrac1{\sqrt5}\begin{bmatrix}2&1\\1&-2\end{bmatrix}$，则 $\LQQ_1$ 为正交矩阵，且 $\LQQ_1\LAT\LAA\LQQ_1=\begin{bmatrix}0&0\\0&5\end{bmatrix}$．
+
+由 \bookcrossref{quad_ex4_ab}{（1）} 知 $\LAB=\begin{bmatrix}4&2\\2&1\end{bmatrix}$．
+
+矩阵 $\LAB$ 的属于特征值 $\lambda_1=0$ 的单位特征向量为 $\LAbe_1=\dfrac1{\sqrt5}\LAcol{1\\-2}$；
+
+矩阵 $\LAB$ 的属于特征值 $\lambda_2=5$ 的单位特征向量为 $\LAbe_2=\dfrac1{\sqrt5}\LAcol{2\\1}$．
+
+令 $\LQQ_2=[\LAbe_1,\,\LAbe_2]=\dfrac1{\sqrt5}\begin{bmatrix}1&2\\-2&1\end{bmatrix}$，则 $\LQQ_2$ 为正交矩阵，且 $\LQQ_2\LAT\LAB\LQQ_2=\begin{bmatrix}0&0\\0&5\end{bmatrix}$．
+
+由于 $\LQQ_1\LAT\LAA\LQQ_1=\LQQ_2\LAT\LAB\LQQ_2=\begin{bmatrix}0&0\\0&5\end{bmatrix}$，所以 $(\LQQ_1\LQQ_2\LAT)\LAT\LAA(\LQQ_1\LQQ_2\LAT)=\LAB$，故
+\LAeq[2]{\LQQ=\LQQ_1\LQQ_2\LAT=\frac15\begin{bmatrix}4&-3\\-3&-4\end{bmatrix}}

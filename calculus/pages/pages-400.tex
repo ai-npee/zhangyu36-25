@@ -1,0 +1,57 @@
+% Physical 417 / print 400. Third detail map closes; body of actual section one.
+\begin{bookguidedmap}[bookblue!80!blue]{46.5}
+ \node[ode15 local group,text width=40mm] (mod-rate) at (96,0)
+   {\OdeModelMapAnchor{rate}\OdeModelTap{rate}{3.用变化率建方程}};
+ \bookmapdetailprompt{mod-rate}
+ \node[ode15 local card,text width=77mm] (mod-proportion) at (49,20)
+   {\OdeModelMapAnchor{rate-proportion}%
+    \OdeModelTap{rate-proportion}{信息点 $A$ 的变化率与 $B$ 成比例}，
+    令 $\dfrac{\mathrm dA}{\mathrm dt}=\pm kB$。数学一、数学二的物理背景：位移、速度、加速度，
+    $F=ma$；数学三的经济背景：边际 $\dfrac{\mathrm dy}{\mathrm dx}$，弹性
+    $\dfrac{\mathrm dy}{\mathrm dx}\cdot\dfrac xy$。以上注意微分（增量）表达};
+ \node[ode15 local card,text width=52mm] (mod-direction) at (124,20)
+   {\OdeModelMapAnchor{rate-direction}%
+    \OdeModelTap{rate-direction}{见到“$P$ 点的运动方向始终指向 $Q$ 点”}，立即寻找
+    \bookmapcircled{1}信息点 $A$：$P$ 点处的切线斜率；\\
+    \bookmapcircled{2}信息点 $B$：$PQ$ 连线与水平线夹角的正切值。\\
+    令\bookmapcircled{1}$=$\bookmapcircled{2}（注意正负）};
+ \coordinate (mod-rbus) at (96,15);
+ \draw[guideedge] (mod-rate.south)--(mod-rbus)
+  (mod-proportion.north |- mod-rbus)--(mod-direction.north |- mod-rbus)
+  (mod-proportion.north |- mod-rbus)--(mod-proportion.north)
+  (mod-direction.north |- mod-rbus)--(mod-direction.north);
+\end{bookguidedmap}
+
+\OdeModelSection{analysis}{用极限、导数、积分表达式建方程}
+\OdeModelNumbered{analysis-equality}{信息点 $A,B$ 为极限、导数、积分表达式且为等量关系时，令 $A=B$，建立方程。}
+\OdeModelNumbered{analysis-system}{信息点为 $f(x),g(x)$ 及 $f'(x),g'(x)$ 的等量关系组，用求导、消元建方程。如：}
+\[
+ \OdeModelAnalysisSystem\Rightarrow \OdeModelAnalysisDerivative\Rightarrow
+ \OdeModelAnalysisIntegral.
+\]
+\OdeModelNumbered{analysis-identity}{信息点为关于 $x,y$ 的恒等式，如 $f(xy)=yf(x)+xf(y)$，代入特殊点，并写 $f'(x)$ 定义。}
+
+\begin{bookexample}[example-15-21]
+设 $f(x)$ 在 $(-1,+\infty)$ 上具有连续的一阶导数，且满足 $f(0)=1$ 及
+\[
+ f'(x)+f(x)-\frac{1}{x+1}\int_0^x f(t)\,\mathrm dt=0.
+\]
+求 $f'(x)$，并证明：当 $x>0$ 时，有 $\mathrm e^{-x}<f(x)<1$。
+\bookrole{解}\bookcircled{1}由题设可知 $f'(0)+f(0)=0$，即 $f'(0)=-f(0)=-1$，且
+\[
+ (x+1)[f'(x)+f(x)]=\int_0^x f(t)\,\mathrm dt\quad(x>-1).
+\]
+\begin{booktext}
+将上式两端对 $x$ 求导并整理，得
+\[
+ (x+1)f''(x)+(x+2)f'(x)=0,
+\]
+对 $f'(x)$ 而言，上述方程是可分离变量的方程，故解得其通解为
+\[
+ f'(x)=\frac{C\mathrm e^{-x}}{1+x},
+\]
+代入初始条件 $f'(0)=-1$，得 $C=-1$。所以 $f'(x)=-\dfrac{\mathrm e^{-x}}{1+x}$（$x>-1$）。
+
+\bookcircled{2}当 $x>0$ 时，对 $f(x)$ 在区间 $[0,x]$ 上应用拉格朗日中值定理，得
+\end{booktext}
+% Only the actual Example 15.21 continues onto p401.

@@ -1,0 +1,141 @@
+% Editable vector figures for chapter 6, printed 169--175. No source pixels.
+\newcounter{chsixrootfig}
+\newcounter{chsixshiftfig}
+\newcommand{\ChapterSixRootOverview}{%
+  \setcounter{chsixrootfig}{0}\refstepcounter{chsixrootfig}\label{chsix_root_a}%
+  \begin{tikzpicture}[x=5.4mm,y=3.1mm,>=stealth,font=\fontsize{7.4bp}{9bp}\selectfont]
+    \draw[densely dashed] (0,-1.55)--(0,8.65);
+    \begin{scope}
+      \clip (-3.2,-1.55) rectangle (4.5,8.65);
+      \draw[thick,domain=-3.2:-.08,samples=110,variable=\z]
+        plot (\z,{(\z+2)*exp(1/\z)});
+      \draw[thick,domain=.42:4.5,samples=110,variable=\z]
+        plot (\z,{(\z+2)*exp(1/\z)});
+    \end{scope}
+    \fill (-1,.367879) circle (1.05pt);
+    \fill (2,6.594885) circle (1.05pt);
+    \draw[fill=white] (0,0) circle (1.05pt);
+    \node[above left,inner sep=1.2pt] at (-1,.367879) {$f(-1)=\dfrac1e-k$};
+    \node[below right,inner sep=1.2pt] at (1.05,6.56) {$f(2)=4\sqrt e-k$};
+    \node[below right,inner sep=2pt] at (0,0) {$\lim\limits_{x\to0^-}f(x)=-k$};
+    \node[below] at (.35,-2.25) {\booknavigationlink{chsix_root_return_a}{(\alph{chsixrootfig})}};
+  \end{tikzpicture}%
+}
+% For the requested k case, plot the two domains of (x+2)e^(1/x)-k separately.
+% Each panel has its own units/vertical limits so the relevant intercepts show.
+\newcommand{\ChapterSixRootPanel}[5]{%
+  \refstepcounter{chsixrootfig}\label{chsix_root_#5}%
+  \begin{tikzpicture}[x=4.0mm,y=2.8mm,>=stealth,font=\fontsize{7.4bp}{8.7bp}\selectfont]
+    \def\ybot{#2}\def\ytop{#3}
+    \draw[->] (-3.35,0)--(5.1,0) node[below,inner sep=.6pt] {$x$};
+    \draw[->] (0,\ybot)--(0,\ytop) node[above right,inner sep=.6pt] {$y$};
+    \node[below right,inner sep=1pt] at (0,0) {$O$};
+    \begin{scope}
+      \clip (-3.35,\ybot) rectangle (4.96,\ytop);
+      \draw[thick,domain=-3.35:-.07,samples=130,variable=\z]
+        plot (\z,{(\z+2)*exp(1/\z)-(#1)});
+      \draw[thick,domain=.42:4.96,samples=130,variable=\z]
+        plot (\z,{(\z+2)*exp(1/\z)-(#1)});
+      \draw[fill=white] (0,{-(#1)}) circle (1.05pt);
+    \end{scope}
+    #4
+    \node[below,inner sep=1.1pt] at (.85,\ybot) {\booknavigationlink{chsix_root_return_#5}{(\alph{chsixrootfig})}};
+  \end{tikzpicture}%
+}
+\newcommand{\ChapterSixRootPanels}{%
+  \par\smallskip\noindent\makebox[\linewidth][c]{%
+    \ChapterSixRootPanel{1}{-1.8}{7.9}{}{b}\hfill
+    \ChapterSixRootPanel{-.23}{-1.7}{8.9}{}{c}\hfill
+    \ChapterSixRootPanel{0}{-1.7}{8.7}{\node[below,inner sep=1pt] at (-2,0) {$-2$};}{d}\hfill
+    \ChapterSixRootPanel{.367879441}{-1.6}{8.3}{\fill (-1,0) circle (1.05pt);\node[below,inner sep=1pt] at (-1.2,0) {$-1$};}{e}}%
+  \par\smallskip\noindent\makebox[\linewidth][c]{%
+    \ChapterSixRootPanel{6.59488508}{-7.8}{2.8}{\fill (2,0) circle (1.05pt);\node[below,inner sep=1pt] at (2,0) {$2$};}{f}\hspace{5mm}%
+    \ChapterSixRootPanel{.17}{-1.7}{8.5}{}{g}\hspace{5mm}%
+    \ChapterSixRootPanel{7.3}{-8.5}{2.2}{}{h}}%
+  \par
+}
+% Exact parametric curve x=t^3/3+t+1/3, y=t^3/3-t+1/3+k.
+% Representative shifts +0.70 and -1.35 satisfy the two printed strict cases.
+\newcommand{\ChapterSixShiftPlot}[2]{%
+  \refstepcounter{chsixshiftfig}\label{chsix_shift_#2}%
+  \begin{tikzpicture}[x=4.64mm,y=7.3mm,>=stealth,font=\fontsize{8bp}{10bp}\selectfont]
+    \ifstrequal{#2}{a}{\def\haxis{x}\def\vaxis{y}}{\def\haxis{u}\def\vaxis{v}}
+    \coordinate (A) at (-1,{1+(#1)});
+    \coordinate (B) at ({5/3},{-1/3+(#1)});
+    \draw[->] (-6,0)--(6.55,0) node[below,inner sep=.75pt] {$\haxis$};
+    \draw[->] (0,-1.8)--(0,1.95) node[above left,inner sep=.65pt] {$\vaxis$};
+    \node[below left,inner sep=1pt] at (0,0) {$O$};
+    \draw[densely dashed] (A)--(-1,0) (B)--({5/3},0);
+    \ifstrequal{#2}{a}{%
+      \node[above left,inner sep=1pt] at (A) {$A(-1,1)$};
+      \node[below right,inner sep=1pt] at (B) {$B\left(\dfrac53,-\dfrac13\right)$};%
+    }{%
+      \ifstrequal{#2}{b}{\node[above left,inner sep=1pt] at (A) {$A'(-1,1+k)$};}
+       {\node[below left,inner sep=1pt] at (-1.2,-.66) {$A'(-1,1+k)$};}
+      \ifstrequal{#2}{b}
+       {\node[below right,inner sep=1pt] at ({5/3},-.22) {$B'\left(\dfrac53,-\dfrac13+k\right)$};}
+       {\node[below right,inner sep=1pt] at (B) {$B'\left(\dfrac53,-\dfrac13+k\right)$};}%
+    }
+    \begin{scope}
+      \clip (-6.0,-1.8) rectangle (6.25,1.93);
+      \draw[thick,domain=-2.75:2.65,samples=180,variable=\z]
+        plot ({(\z*\z*\z)/3+\z+1/3},{(\z*\z*\z)/3-\z+1/3+(#1)});
+    \end{scope}
+    \node[below,inner sep=1.2pt] at (.6,-2.05) {\booknavigationlink{chsix_shift_return_#2}{(\alph{chsixshiftfig})}};
+  \end{tikzpicture}%
+}
+% Symbolic diagrams: polynomial representative, secant, interpolation nodes and
+% tangent illustrating the original relationships; no numerical data attributed to the book.
+\newcommand{\ChapterSixInterpDiagram}[1]{%
+\phantomsection\label{chsix_interpolation_#1}%
+\begin{tikzpicture}[x=8.0mm,y=7.6mm,>=stealth,font=\fontsize{8bp}{10bp}\selectfont]
+  \draw[->] (-.48,0)--(4.48,0) node[below right,inner sep=.5pt] {$x$};
+  \draw[->] (0,-.25)--(0,2.8) node[left,inner sep=1pt] {$y$};
+  \node[below left,inner sep=.8pt] at (0,0) {$O$};
+  \tikzset{sixpoly/.style={samples=85,variable=\z}}
+  % In the integral case the odd cubic difference has zero signed integral
+  % over the symmetric interval [0.55,3.75]; the two dark dots coincide.
+  \ifstrequal{#1}{integral}{%
+    \draw[sixpoly,domain=.55:3.75]
+      plot (\z,{1.42+.10*(\z-2.15)+.23*(\z-1.05)*(\z-3.25)});
+    \draw[thick,sixpoly,domain=.55:3.75]
+      plot (\z,{1.42+.10*(\z-2.15)+.23*(\z-1.05)*(\z-3.25)+.21*(\z-1.05)*(\z-2.15)*(\z-3.25)});
+    \draw[densely dashed] (.55,0)--(.55,1.58) (3.75,0)--(3.75,2.44);
+    \node[below] at (.55,0) {\booknavigationlink{chsix_interpolation_return_integral}{$a_0$}};
+    \node[below] at (3.75,0) {\booknavigationlink{chsix_interpolation_return_integral}{$b_0$}};
+    \fill (1.05,1.31) circle (1.15pt) (3.25,1.53) circle (1.15pt);
+  }{%
+    \draw[domain=.48:3.95,samples=24,variable=\z] plot (\z,{.9+.27*\z});
+    \ifstrequal{#1}{points}{%
+      % Q is the labelled quadratic; F differs by a cubic vanishing at the
+      % same three sample abscissae. These illustrative units are not source data.
+      \draw[sixpoly,domain=.45:3.67]
+        plot (\z,{.9+.27*\z+.33*(\z-1)*(\z-3.1)});
+      \draw[thick,sixpoly,domain=.48:3.70]
+        plot (\z,{.9+.27*\z+.33*(\z-1)*(\z-3.1)-.16*(\z-1)*(\z-2.17)*(\z-3.1)});
+      \node[right,inner sep=1.2pt] at (3.56,2.44) {\booknavigationlink{chsix_interpolation_return_points}{$y_{(2)}$}};
+      \node[right,inner sep=1.2pt] at (3.87,1.96) {\booknavigationlink{chsix_interpolation_return_points}{$y_{(1)}$}};
+      \node[below right,inner sep=.85pt] at (2.19,.84) {\booknavigationlink{chsix_interpolation_return_points}{$f(x)$}};
+      \fill (1,1.17) circle (1.15pt) (2.17,{.9+.27*2.17+.33*(2.17-1)*(2.17-3.1)}) circle (1.15pt) (3.1,1.737) circle (1.15pt);
+    }{%
+      \ifstrequal{#1}{slope}{%
+        \draw[thick,sixpoly,domain=.48:3.82]
+          plot (\z,{.9+.27*\z+.33*(\z-1)*(\z-3.1)+.098*(\z-1)*(\z-2.17)*(\z-3.1)});
+        \node[right,inner sep=1.2pt] at (3.72,2.55) {\booknavigationlink{chsix_interpolation_return_slope}{$y_{(3)}$}};
+        \node[right,inner sep=1.2pt] at (3.84,1.96) {\booknavigationlink{chsix_interpolation_return_slope}{$y_{(1)}$}};
+        \draw[domain=1.64:2.71,variable=\z]
+          plot (\z,{.9+.27*2.17+.33*(2.17-1)*(2.17-3.1)
+            +(.27+.33*(2*2.17-1-3.1)+.098*(2.17-1)*(2.17-3.1))*(\z-2.17)});
+        \fill (1,1.17) circle (1.15pt) (2.17,{.9+.27*2.17+.33*(2.17-1)*(2.17-3.1)}) circle (1.15pt) (3.1,1.737) circle (1.15pt);
+      }{%
+        \draw[thick,sixpoly,domain=.48:3.82]
+          plot (\z,{.9+.27*\z+.33*(\z-1)*(\z-3.1)});
+        \node[above right,inner sep=1pt] at (3.15,2.47) {\booknavigationlink{chsix_interpolation_return_straight}{$y_1=f(x)$}};
+        \node[right,inner sep=1pt] at (3.86,1.94) {\booknavigationlink{chsix_interpolation_return_straight}{$y_2$}};
+        \node[below,inner sep=3pt] at (1,1.17) {$(a,f(a))$};
+        \node[below right,inner sep=1pt] at (2.95,1.7) {$(b,f(b))$};
+      }%
+    }%
+  }%
+\end{tikzpicture}%
+}

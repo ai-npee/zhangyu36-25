@@ -1,0 +1,50 @@
+% Original physical 395 / printed 378. Ex.14.20 stays open to p379.
+\begin{bookexample}[example-14-19]
+\DoubleFourteenCloseFigLink{ex14-19-wedge}{如图所示}，平面区域 $D$ 由直线 $x+y=1$，$x+y=2$，$y=x$ 和 $y=2x$ 围成，计算二重积分
+$\displaystyle\iint\limits_D (x+y)\,\mathrm dx\,\mathrm dy$。
+\[
+ \DoubleFourteenCloseFigAnchor{ex14-19-wedge}\DoubleFourteenWedgeChangeFigure
+\]
+\bookrole{解}令 $\bookpiecewise{u=x+y,&\\v=\dfrac yx,&}$ 则
+$\bookpiecewise{x=\dfrac{u}{1+v},&\\y=\dfrac{uv}{1+v}.&}$
+此变量代换的雅可比行列式为
+\[
+ \begin{vmatrix}
+ \dfrac1{1+v}&-\dfrac{u}{(1+v)^2}\\[.45em]
+ \dfrac{v}{1+v}&\dfrac{u}{(1+v)^2}
+ \end{vmatrix}=\frac{u}{(1+v)^2},
+\]
+所以
+$\displaystyle\iint\limits_D (x+y)\,\mathrm dx\,\mathrm dy=\int_1^2 \mathrm du\,u\cdot
+ \int_1^2 \frac{u}{(1+v)^2}\,\mathrm dv=\dfrac73\cdot\dfrac16=\dfrac7{18}$。
+\end{bookexample}
+
+\begin{bookexample}[example-14-20]
+设 $D=\{(x,y)\mid(x-1)^2+(y-1)^2\le2,y\ge x\}$，计算二重积分
+$\displaystyle\iint\limits_D(x-y)\,\mathrm dx\,\mathrm dy$。
+\bookrole{解}\textbf{法一}\quad 由 $(x-1)^2+(y-1)^2\le2$ 得 $r\le2(\sin\theta+\cos\theta)$，所以
+\[
+\begin{aligned}
+ \iint\limits_D (x-y)\,\mathrm dx\,\mathrm dy
+ &=\int_{\frac\pi4}^{\frac{3\pi}4}\mathrm d\theta
+ \int_0^{2(\sin\theta+\cos\theta)}
+ (r\cos\theta-r\sin\theta)\cdot r\,\mathrm dr\\
+ &=\int_{\frac\pi4}^{\frac{3\pi}4}
+ \left[\frac13(\cos\theta-\sin\theta)\cdot
+ \left.r^3\right|_0^{2(\sin\theta+\cos\theta)}\right]\,\mathrm d\theta\\
+ &=\int_{\frac\pi4}^{\frac{3\pi}4}\frac83(\cos\theta-\sin\theta)
+ \cdot(\sin\theta+\cos\theta)^3\,\mathrm d\theta\\
+ &=\frac83\times\left.\frac14(\sin\theta+\cos\theta)^4\right|_{\frac\pi4}^{\frac{3\pi}4}
+ =-\frac83.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \textbf{法二}\quad 作变量代换（平移）$\bookpiecewise{u=x-1,&\\v=y-1,&}$ 则
+\[
+ D=\{(u,v)\mid u^2+v^2\le2,v\ge u\}\text{（\DoubleFourteenCloseFigLink{ex14-20-shifted-semidisk}{见图}）},
+\]
+\[
+ \frac{\partial(x,y)}{\partial(u,v)}=1,
+\]
+所以
+\end{bookcjkbody}

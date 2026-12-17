@@ -1,0 +1,65 @@
+% source-page: pages-075; physical 91; folio visually checked.
+\pbturn
+\begin{probmap}{108}{154}{1684}
+\begin{scope}[x=.156mm,y=-.154mm]
+\pbRail{132}{148}{1539}
+\pbFMhdr{349}{161}{183}{pbFRhoDef}{$\pbFMrho$ 定义}
+\pbFMhdr{800}{161}{141}{pbFCovProp}{性质}
+\draw[pbwire](349,191)--(349,213) (800,191)--(800,213);
+\pbBCard{363}{264}{454}{123}{$\pbFMrho=\dfrac{\pbFMcov}{\sqrt{DX}\sqrt{DY}}\pbBSystem{=0\Leftrightarrow X,Y\text{不相关}\\\ne0\Leftrightarrow X,Y\text{相关}}$}
+\path[pbframe](568,213)rectangle(1038,698);
+\node[pbcard,font=\pbsize{8.75}{16.15}]at(582,235){
+ \pbFMdot{pbFCovSym}$\,\pbFMcov=\pbBCov(Y,X)$\\
+ \pbFMdot{pbFCovLinear}$\,\pbBCov(aX,bY)=ab\pbFMcov$\\
+ \pbFMdot{pbFCovSum}$\,\pbBCov(X_1+X_2,Y)=\pbBCov(X_1,Y)+\pbBCov(X_2,Y)$\\
+ \pbFMdot{pbFRhoBound}$\,|\pbFMrho|\leqslant1$\\
+ \pbFMdot{pbFRhoFull}$\,\pbFMrho=1\Leftrightarrow P\{Y=aX+b\}=1(a>0)$\\
+ $\quad\pbFMrho=-1\Leftrightarrow P\{Y=aX+b\}=1(a<0)$\\
+ \pbFMdot{pbFRhoZero}$\,\pbFMrho=0\Leftrightarrow\pbFMcov=0\Leftrightarrow E(XY)=EXEY$\\
+ $\quad\Leftrightarrow D(X+Y)=DX+DY$\\
+ $\quad\Leftrightarrow D(X-Y)=DX+DY$\\
+ \pbFMdot{pbFRhoInd}$X$，$Y$ 独立$\Rightarrow\pbFMrho=0$\\
+ \pbFMdot{pbFRhoNormal}若 $(X,Y)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\pbFMrho)$，则 $X$，$Y$ 独\\
+ \hspace*{1em}立$\Leftrightarrow X$，$Y$ 不相关$(\pbFMrho=0)$};
+\pbMenu{591}{749}{453}{pbFInd}{独立性与不相关性的判定}{\pbTip{901}{789}{745}}
+\draw[pbwire](587,784)--(587,813) (269,847)--(269,813)--(960,813)--(960,847)
+ (541,813)--(541,847) (783,813)--(783,847);
+\pbLeaf{269}{875}{239}{66}{map:pbFIndDist}{用分布判独立}
+\pbLeaf{541}{875}{338}{66}{map:pbFIndMom}{用数字特征判不相关}
+\pbLeaf{783}{875}{143}{66}{map:pbFIndSteps}{步骤}
+\pbLeaf{960}{875}{190}{66}{map:pbFIndSummary}{重要结论}
+\setcounter{pbminor}{0}
+\pbCDHead{430}{956}{201}{54}{pbFIndDist}{用分布判独立}
+\pbCDHead{865}{956}{284}{54}{pbFIndMom}{用数字特征判不相关}
+\draw[pbwire](430,983)--(430,1007) (865,983)--(865,1007);
+\path[pbframe](165,1007)rectangle(687,1190) (711,1007)rectangle(1040,1132);
+\node[pbcard,font=\pbsize{8.8}{15.7}]at(182,1033){
+ \pbDot 若$(X,Y)$是连续型的，则$X$与$Y$相互独立的充要条\\
+ \hspace*{1em}件是 $f(x,y)=f_X(x)\cdot f_Y(y)$\\
+ \pbDot 若$(X,Y)$是离散型的，则$X$与$Y$相互独立的充要条\\
+ \hspace*{1em}件是 $\pbCDXY=P\{X=x_i\}\cdot P\{Y=y_j\}$};
+\node[pbsmall,font=\pbsize{8.9}{15}]at(875,1069){$\begin{pbAligned}
+ \pbFMrho=0&\Leftrightarrow\pbFMcov=0\\[3bp]
+ &\Leftrightarrow E(XY)=EXEY\\[3bp]
+ &\Leftrightarrow D(X\pm Y)=DX+DY
+ \end{pbAligned}$};
+\pbCDHead{397}{1233}{123}{54}{pbFIndSteps}{步骤}
+\pbCDHead{826}{1233}{155}{54}{pbFIndSummary}{重要结论}
+\draw[pbwire](397,1260)--(397,1284) (826,1260)--(826,1284);
+\path[pbframe](175,1284)rectangle(602,1552) (625,1284)rectangle(1040,1518);
+\node[pbcard,font=\pbsize{8.55}{13.8}]at(191,1296){
+ 先计算 $\pbFMcov$，而后按下列步骤进行判\\断或再计算：\\[2bp]
+ $\pbFMcov=E(XY)-EXEY$\\[5bp]
+ $\pbBSystem{\ne0\Leftrightarrow X\text{ 与 }Y\text{ 相关}\Rightarrow X\text{ 与 }Y\text{ 不独立}\\[2bp]
+ =0\Leftrightarrow X\text{ 与 }Y\text{ 不相关，通过分布推断}\\[2bp]
+ \quad\pbBSystem{X,\ \ Y\text{ 独立}\\X,\ \ Y\text{ 不独立}}}$};
+\node[pbcard,font=\pbsize{8.5}{13.25}]at(643,1303){
+ \pbDot 如果 $X$ 与 $Y$ 独立，则 $X$ 与 $Y$ 不相关，\\
+ \hspace*{1em}反之不然\\
+ \pbDot 如果 $X$ 与 $Y$ 相关，则 $X$，$Y$ 不独立\\
+ \pbDot 如果 $(X,Y)$ 服从二维正态分布，则 $X$，\\
+ \hspace*{1em}$Y$ 独立 $\Leftrightarrow X$ ，$Y$ 不相关\\
+ \pbDot 如果 $X$ 与 $Y$ 均服从 $0$—$1$ 分布，则 $X$，$Y$\\
+ \hspace*{1em}独立 $\Leftrightarrow X$ ，$Y$ 不相关};
+\end{scope}
+\end{probmap}

@@ -1,0 +1,53 @@
+% Source page: pages-204
+\item $\displaystyle\ImproperEightSinPower0{+\infty}\,
+ \ImproperEightOutcome{\text{发散，}&p\le0,\\
+ \text{条件收敛，}&0<p\le1,\\
+ \text{绝对收敛，}&1<p<2,\\
+ \text{发散，}&p\ge2}$。
+\item $\displaystyle\int_1^{+\infty}\frac{|\sin x|}{x^p}\,\mathrm dx\,\ImproperEightInfinity p$。
+\item $\displaystyle\int_1^{+\infty}\sin x^p\,\mathrm dx\,
+ \ImproperEightOutcome{\text{条件收敛，}&p>1,\\
+ \text{发散，}&0\le p\le1,\\
+ \text{绝对收敛，}&p<0}$。
+\end{bookcircleditems}
+\item
+\begin{bookcircleditems}
+\item $\displaystyle\ImproperEightAtanPower01\,
+ \ImproperEightOutcome{\text{收敛，}&0<p<2,\\\text{发散，}&p\ge2}$。
+\item $\displaystyle\ImproperEightAtanPower1{+\infty}\,\ImproperEightInfinity p$。
+\item $\displaystyle\ImproperEightAtanPower0{+\infty}\,
+ \ImproperEightOutcome{\text{收敛，}&1<p<2,\\\text{发散，}&\text{其他}}$。
+\end{bookcircleditems}
+\end{bookquestions}
+\end{booknote}
+\end{booktext}
+
+\bookneedspace{130mm}
+\bookpartheading{\ImproperEightAbstractTitle}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod[13mm]{三向解题法}
+\begin{bookguidedmap}{88}
+  \node[guidehead,guidefilled,minimum width=87mm,minimum height=13mm] (goal) at (87,0) {\BookResearchCounterpart{c08-abstract-improper}{\ImproperEightAbstractTitle}};
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,guidefilled,minimum width=44mm,minimum height=13mm] (lim) at (31,23)
+    {\booknavigationanchor{improper8_limit_map}\booknavigationlink{improper8_limit_body}{\ImproperEightLimitTitle}};
+  \node[guideprimary,guidefilled,minimum width=41mm,minimum height=13mm] (integ) at (141,23)
+    {\booknavigationanchor{improper8_function_map}\booknavigationlink{improper8_function_body}{\ImproperEightFunctionTitle}};
+  \draw[guideedge] (goal.south)--(87,18) (31,18)--(141,18) (31,18)--(lim.north) (141,18)--(integ.north);
+  \node[guidepanel,guidefilled] (limdetail) at (31,42) {\parbox{36mm}{\centering 写出极限定义并\\考虑保号性表达}};
+  \draw[guideink,line width=.48bp,-{Stealth[length=3.0mm,width=1.65mm]}] ([xshift=11mm]limdetail.east)--(limdetail.east) node[guidehint,midway,above=.68mm,font=\zhangyuHand\fontsize{7.85bp}{8.7bp}\selectfont]{\shortstack{细节\\处理}};
+  \node[guidepanel,guidefilled] (define) at (108,47)
+    {\booknavigationanchor{improper8_define_map}\booknavigationlink{improper8_define_body}{令 $\displaystyle\ImproperEightDefineF$}};
+  \draw[guideink,line width=.48bp,-{Stealth[length=3.0mm,width=1.65mm]}] ([xshift=11mm]define.east)--(define.east) node[guidehint,midway,above=.68mm,font=\zhangyuHand\fontsize{7.85bp}{8.7bp}\selectfont]{\shortstack{细节\\处理}};
+  \node[guidepanel,guidefilled] (split) at (64,65) {\parbox{57mm}{\centering
+    \booknavigationanchor{improper8_split_map}\booknavigationlink{improper8_split_body}{用可拆性}\\[.32em]
+    $\displaystyle\ImproperEightVariableSplit$}};
+  \draw[guideink,line width=.48bp,-{Stealth[length=3.0mm,width=1.65mm]}] ([xshift=11mm]split.east)--(split.east) node[guidehint,midway,above=.68mm,font=\zhangyuHand\fontsize{7.85bp}{8.7bp}\selectfont]{\shortstack{细节\\处理}};
+  \node[guidepanel,guidefilled] (parts) at (137,65) {\parbox{55mm}{\centering
+    \booknavigationanchor{improper8_ibp_map}\ImproperEightNextMapTitle{improper8_ibp_body}{用分部积分法}\\[.32em]
+    $\displaystyle\ImproperEightByParts$}};
+  \bookmapdetailprompt{parts}
+  \draw[guideedge] (lim.south)--(limdetail.north)
+    (integ.south)--(141,42) (64,42)--(141,42)
+    (64,42)--(split.north) (108,42)--(define.north) (137,42)--(parts.north);
+\end{bookguidedmap}

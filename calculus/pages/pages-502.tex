@@ -1,0 +1,39 @@
+% Printed 502 / physical 519. First-type curve integral real sections one–five.
+\CurveFirstSection{definition}{定义}
+\begin{booktext}
+第一型曲线积分的被积函数 $f(x,y)\ge0$（或 $f(x,y,z)\ge0$）定义在平面曲线 $L$（或空间曲线 $\Gamma$）上，
+其物理背景是以 $f(x,y)$（或 $f(x,y,z)$）为线密度的平面（或空间）物质曲杆的质量。
+与前面类似，我们仍然可以用“分割、近似、求和、取极限”的方法与步骤写出第一型曲线积分
+\[
+ \int_L f(x,y)\,\mathrm ds\quad(\text{或 }\int_\Gamma f(x,y,z)\,\mathrm ds).
+\]
+但事实上，如果仅理解到此，还是不够的，不妨把定积分和第一型曲线积分放在一起做个对比，加深我们对概念的理解。
+定积分定义在“直线段”上，而第一型曲线积分定义在“曲线段”上，
+如\TripleLocalFigureRef{line-definition-a}{图(a)}、\TripleLocalFigureRef{line-definition-b}{图(b)}所示。
+\end{booktext}
+\CurveDefinitionFigurePair
+
+\CurveFirstSection{substitute}{代入曲线方程}
+\begin{booktext}
+$f(x,y)$ 定义在曲线 $L:y=y(x)$ 上，故一定要将 $L$ 的表达式代入 $f(x,y)$ 中，以化简运算。
+\end{booktext}
+
+\CurveFirstSection{geometry}{使用几何意义}
+\begin{booktext}
+对数字1在某段曲线上的第一型曲线积分就是该段曲线的长度。
+\end{booktext}
+
+\CurveFirstSection{centroid}{使用形心公式}
+\begin{booktext}
+由形心公式 $\bar x=\dfrac{\int_L x\,\mathrm ds}{\int_L\mathrm ds}$，得
+$\displaystyle\int_L x\,\mathrm ds=\bar x\int_L\mathrm ds$。
+\end{booktext}
+
+\CurveFirstSection{symmetry}{使用对称性质}
+\setcounter{booknumberedheading}{0}
+\CurveFirstNumbered{symmetry-plane}{普通对称性。}
+\begin{booktext}
+设 $\Gamma$ 关于 $xOz$ 面对称，则
+\end{booktext}
+\TripleLocalFigure{line-plane-symmetry}{\CurvePlaneSymmetryFigure}
+% Printed 503 starts the symmetry cases. No environment left open at 502.

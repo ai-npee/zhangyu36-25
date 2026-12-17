@@ -1,0 +1,44 @@
+% source-page: pages-084
+\pbturn
+\begin{booknote}[before skip=0pt,after skip=6bp,top=6bp,bottom=6bp,fontupper=\pbFNoteDense]
+\setcounter{pbring}{0}
+\pbFProof\hspace*{1.7em}\pbFProofRing{25em}{E[D(X\mid Y)]=E[E(X^2\mid Y)]-E\{[\pbFExY]^2\}=E(X^2)-E\{[\pbFExY]^2\}\ ,}{pbFEveOne}
+\par\noindent\hspace*{7.8em}\pbFProofRing{25em}{D[\pbFExY]=E\{[\pbFExY]^2\}-\{E[\pbFExY]\}^2=E\{[\pbFExY]^2\}-(EX)^2\ ,}{pbFEveTwo}
+\par\noindent\pbR{pbFEveOne}$\,+\,$\pbR{pbFEveTwo}得证．
+\end{booknote}
+\begin{bookexample}[probexFAG]
+设随机变量$X$在区间$(0,1)$上服从均匀分布，当$X$取到$x(0<x<1)$时，随机变量$Y$等可能地在$(x,1)$上取值，则$\pbFAbs=$\bookblank[3.8em]．
+\begin{booksolution}
+\pbBSolAnchor{probexFAG}应填$\dfrac14$．
+\pbgap{6}
+\noindent 由于$\pbFEyx=\dfrac{x+1}2$，因此有$\pbFEyX=\dfrac{X+1}2$．所以
+\pbgap{6}
+\pbeq{EY=E[\pbFEyX]=E\left(\frac{X+1}2\right)=\frac12 EX+\frac12=\frac34\ ,}
+\pbgap{6}
+\pbSo{因此}{\pbFAbs=E(Y-X)=EY-EX=\frac34-\frac12=\frac14.}
+\end{booksolution}
+\begin{booknote}[before skip=8bp,after skip=5bp,top=8bp,bottom=6bp,fontupper=\pbFNoteDense]
+此题的一般方法为：$X\sim f_X(x)=\pbBCase{1,&0<x<1,\\0,&\text{其他}.}$ 随机变量$Y$在$X=x$的条件下，在$(x,1)$上服从均匀分布，所以$Y$的条件概率密度为$\pbFFyx=\pbFUnitD$
+\pbgap{4}
+\pbSo{故}{f(x,y)=f_X(x)\pbFFyx=\pbFUnitD}
+\pbgap{7}
+\noindent 因此有\hspace*{11.6em}$\begin{pbAligned}[t]
+ \pbFAbs&=\pbFMpair|x-y|f(x,y)\mathrm dx\mathrm dy\\[5bp]
+ &=\iint\limits_{x<y}(y-x)f(x,y)\mathrm dx\mathrm dy\\[5bp]
+ &=\int_0^1\mathrm dx\int_x^1\frac{y-x}{1-x}\mathrm dy=\int_0^1\frac{\mathrm dx}{1-x}\int_x^1(y-x)\mathrm dy\\[5bp]
+ &=\int_0^1\frac{1-x}2\mathrm dx=\frac14\ .
+\end{pbAligned}$
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[probexFAH]
+设$X\sim N(0,1)$，在$X=x$的条件下，$Y$服从$N(x,1)$，则$\pbFMrho=$\bookblank[4.7em]．
+\begin{booksolution}
+\pbBSolAnchor{probexFAH}应填$\dfrac{\sqrt2}2$．\par
+由题设知，$EX=0$，$DX=1$．
+\pbSo{\hspace*{2em}又}{\pbFEyx=x,D(Y\mid X=x)=1.}
+\pbSo{故}{EY=E[\pbFEyX]=EX=0,}
+\pbeq{DY=E[D(Y\mid X)]+D[\pbFEyX]=1+DX=2,}
+\pbeq{E(XY)=E[E(X\cdot Y\mid X)]=E[X\cdot\pbFEyX]=E(X^2)=DX+(EX)^2=1,}
+\pbgap{4}
+\pbSo{因此}{\pbFMrho=\frac{1-0\cdot0}{\sqrt1\cdot\sqrt2}=\frac{\sqrt2}2.}
+\end{booksolution}

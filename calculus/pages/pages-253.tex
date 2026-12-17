@@ -1,0 +1,53 @@
+% Printed p253 = physical PDF p270.
+\bookproseparagraph 综上所述，$f(x)$ 在 $\left(0,\dfrac{3\pi}{2}\right)$ 内存在唯一的零点。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+上面讨论的后一部分也可这样做：
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 证明
+\[
+\IntGeomTenEndpointCue
+\]
+而 $f\left(\dfrac\pi2\right)<0$，并注意到 $f(x)$ 在 $\left(\dfrac\pi2,\dfrac{3\pi}{2}\right)$ 内单调增加，
+所以 $f(x)$ 在 $\left(\dfrac\pi2,\dfrac{3\pi}{2}\right)$ 内有唯一零点。
+\end{bookcjkbody}
+\end{booknote}
+
+\begin{bookexample}[example-10-28]
+\textbf{（仅数学一、数学二）}求曲线 $y=\displaystyle\int_0^x\sqrt{\cos t}\,\mathrm dt$ 的全长。
+\bookrole{解}因为 $y(0)=0$，故 $x=0$ 对应的点 $(0,0)$ 在曲线上，且要求 $\cos t\geq0$，曲线 $y$ 在
+$-\dfrac\pi2\leq x\leq\dfrac\pi2$ 上存在，则有 $y'=\sqrt{\cos x}$，
+$\mathrm ds=\sqrt{1+(y')^2}\,\mathrm dx=\sqrt{1+\cos x}\,\mathrm dx$，故
+\[
+s=\int_{-\frac\pi2}^{\frac\pi2}\sqrt{1+\cos x}\,\mathrm dx
+=2\sqrt2\int_0^{\frac\pi2}\cos\frac x2\,\mathrm dx=4.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-10-29]
+求下列曲线围成的区域绕 $x$ 轴旋转一周所生成的旋转体的体积。
+\begin{bookquestions}
+\item $y=\mathrm e^{-\frac12x}\sqrt{\sin x}$ 在 $[0,2\pi]$ 部分与 $x$ 轴围成的平面区域；
+\item $y=\mathrm e^{-x}\sqrt{\dfrac{\sin x}{n(n+1)}}$（$x\geq0$，$n=1,2,\ldots$）与 $x$ 轴中间部分区域；
+\item $y=\sqrt{1-x^2}$（$0\leq x\leq1$）与
+$\begin{cases}x=\cos^3t,\\y=\sin^3t\end{cases}\left(0\leq t\leq\dfrac\pi2\right)$ 围成的平面区域。
+\end{bookquestions}
+\bookrole{解}（1）$y=\mathrm e^{-\frac12x}\sqrt{\sin x}$ 在 $[0,\pi]$ 上存在，在 $(\pi,2\pi)$ 内不存在，故
+\[
+V=\int_0^\pi \pi y^2(x)\,\mathrm dx
+=\int_0^\pi\pi\mathrm e^{-x}\sin x\,\mathrm dx
+\booklongequal{\text{\booknavigationlink{sem-c10-ex29-sin-integral-note}{见注}}}\frac12\pi(1+\mathrm e^{-\pi}).
+\]
+\begin{booknote}
+\booknavigationanchor{sem-c10-ex29-sin-integral-note}$\displaystyle\int_0^\pi\pi\mathrm e^{-x}\sin x\,\mathrm dx
+=\left.\frac\pi2\begin{vmatrix}(\mathrm e^{-x})'&(\sin x)'\\\mathrm e^{-x}&\sin x\end{vmatrix}\right|_0^\pi
+=-\left.\frac\pi2(\cos x+\sin x)\mathrm e^{-x}\right|_0^\pi
+=\frac\pi2(\mathrm e^{-\pi}+1)$。
+\end{booknote}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph （2）$y=\mathrm e^{-x}\sqrt{\dfrac{\sin x}{n(n+1)}}$ 在 $[2k\pi,(2k+1)\pi]$，$k=0,1,2,\ldots$ 上存在，故
+\[
+V_n=\sum_{k=0}^\infty\pi\int_{2k\pi}^{(2k+1)\pi}\mathrm e^{-2x}\,\frac{\sin x}{n(n+1)}\,\mathrm dx
+=\frac{\pi}{n(n+1)}\sum_{k=0}^\infty\int_{2k\pi}^{(2k+1)\pi}\mathrm e^{-2x}\sin x\,\mathrm dx
+\]

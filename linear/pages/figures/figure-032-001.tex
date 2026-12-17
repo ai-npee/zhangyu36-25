@@ -1,0 +1,49 @@
+% Properties, the row/column theorem and elementary transformations.
+\begin{lamap}{186}{1844}{190}
+\node[lacard](p) at (664,217){\LAmatDesc{elementary_two}{性质}};\LAmatHint{p}
+\draw[laedge](p.south)--(664,263) (304,282)--(304,263)--(1039,263)--(1039,451) (564,263)--(564,282) (862,263)--(862,282);
+\LAbox{218}{282}{401}{406}{}\LAbox{449}{282}{671}{423}{}\LAbox{715}{282}{958}{438}{}\LAbox{768}{451}{1198}{614}{}
+\LAcycle
+\LAmatrows{227}{344}{13.2}{\LAMitem{el_det}{$|\LAE_{ij}|=-1$，}\\$|\LAE_{ij}(k)|=1$，\\$|\LAE_i(k)|=k$}
+\LAmatrows{461}{350}{14.7}{\LAMitem{el_tr}{$\LAE_{ij}\LAT=\LAE_{ij}$，}\\$\LAE_{ij}\LAT(k)=\LAE_{ji}(k)$，\\$\LAE_i\LAT(k)=\LAE_i(k)$}
+\LAmatrows{730}{359}{14.2}{\LAMitem{el_inverse}{$\LAE_{ij}^{-1}=\LAE_{ij}$，}\\$\LAE_{ij}^{-1}(k)=\LAE_{ij}(-k)$，\\$\LAE_i^{-1}(k)=\LAE_i\left(\dfrac1k\right)$}
+\LAmatrows{779}{532}{14.2}{\LAMitem{el_adj}{$\LAE_{ij}^*=|\LAE_{ij}|\,\LAE_{ij}^{-1}=-\LAE_{ij}$，}\\$\LAE_{ij}^*(k)=|\LAE_{ij}(k)|\,\LAE_{ij}^{-1}(k)=\LAE_{ij}(-k)$，\\$\LAE_i^*(k)=|\LAE_i(k)|\,\LAE_i^{-1}(k)=k\LAE_i\left(\dfrac1k\right)$}
+\node[lacard](t) at (381,662){\LAmatDesc{elementary_three}{左行右列定理}};\LAmatHint{t}
+\node[lacard](a) at (914,662){\LAmatDesc{elementary_four}{应用}};\LAmatHint{a}
+\draw[laedge](t.south)--(381,727) (a.south)--(914,706) (760,726)--(760,706)--(1099,706)--(1099,726);
+\LAbox{212}{727}{541}{946}{}\LAbox{562}{726}{985}{899}{}\LAbox{994}{726}{1230}{777}{}
+\LAmatrows{226}{836}{12.8}{在矩阵$\LAA$的左边乘初等矩阵$\LAP$，\\得$\LAP\LAA$，相当于对$\LAA$作了一次\\与$\LAP$完全相同的初等行变换；\\在矩阵$\LAA$的右边乘初等矩阵$\LAP$，\\得$\LAA\LAP$，相当于对$\LAA$作了一次\\与$\LAP$完全相同的初等列变换}
+\LAcycle
+\LAmatrows{577}{750}{12.4}{\LAMitem{el_getinv}{求$\LAA^{-1}$：}}
+\LAmatform{577}{793}{356}{$\LAMaug\LAA\LAE\LAMarrow{\quad 初等行变换\quad}\LAMaug\LAE{\LAA^{-1}}$，}
+\LAmatform{587}{854}{264}{$\LAMxy\LAA\LAE\LAMarrow{\quad 初等列变换\quad}\LAMxy\LAE{\LAA^{-1}}$}
+\LAmatrows{1004}{750}{12.4}{\LAMitem{el_power}{研究$\LAP_1^m\LAA\LAP_2^n=\LAB$}}
+\node[lacard](u) at (714,986){\LAmatDesc{elementary_five}{初等变换使用大观}};\LAmatHint{u}
+\draw[laedge](u.south)--(714,1031);
+\LAbox{199}{1031}{1242}{1831}{}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{12.5}}]
+\LAcycle
+\LAMtext{212}{1058}{\LAMitem{use_det}{用于联系初等变换前、后行列式的关系．}}
+\LAMtext{212}{1095}{若$\LAE_{ij}\LAA=\LAB$，则$-|\LAA|=|\LAB|$；若$\LAE_i(k)\LAA=\LAB$，则$k|\LAA|=|\LAB|$；若$\LAE_{ij}(k)\LAA=\LAB$，则$|\LAA|=|\LAB|$．}
+\LAMtext{212}{1136}{\LAMitem{use_inv}{用于求逆矩阵．}}
+\LAMtext{212}{1180}{若$\LAA$可逆，则$\LAMaug\LAA\LAE\LAMarrow{行}\LAMaug\LAE{\LAA^{-1}}$或$\LAMxy\LAA\LAE\LAMarrow{列}\LAMxy\LAE{\LAA^{-1}}$．}
+\LAMtext{212}{1235}{\LAMitem{use_rank}{用于求矩阵的秩（可行可列）．}}
+\LAMtext{212}{1270}{\LAMitem{use_linear}{用于解线性方程组．}}
+\LAMtext{212}{1306}{若$\LAA\LAxm=\LAbe$，则$\LAMaug\LAA\LAbe\LAMarrow{行}\LAMaug{\LAP\LAA}{\LAP\LAbe}$．}
+\LAMtext{212}{1346}{\LAMitem{use_matrix}{用于解矩阵方程．}}
+\LAmatform{212}{1380}{985}{若$\LAA\LAX=\LAB$，且$\LAA$可逆，则$\LAX=\LAA^{-1}\LAB$，于是$\LAMaug\LAA\LAB\LAMarrow{行}\LAMaug\LAE{\LAA^{-1}\LAB}$或若$\LAX\LAA=\LAB$，且$\LAA$可逆，则$\LAX=\LAB\LAA^{-1}$，}
+\LAMtext{212}{1435}{于是$\LAMxy\LAA\LAB\LAMarrow{列}\LAMxy\LAE{\LAB\LAA^{-1}}$．}
+\LAMtext{212}{1497}{在求解$\LAP^{-1}\LAA\LAP=\LAB$中的$\LAA$时，可写成$\LAA\LAP=\LAP\LAB$，于是$\LAMxy\LAP{\LAP\LAB}\LAMarrow{列}\LAMxy\LAE{\LAP\LAB\LAP^{-1}}=\LAMxy\LAE\LAA$．}
+\LAMtext{212}{1550}{\LAMitem{use_basis}{用于求极大线性无关组．}}
+\LAMtext{212}{1585}{根据初等行变换不改变列向量组的相关性，}
+\LAalphaStart
+\LAMtext{212}{1619}{\phantomsection\label{mat_step_echelon}\LAmark{5}{a. 化为行阶梯形}\LAalpha 作初等行变换，化$\LAA$为行阶梯形．}
+\LAMtext{627}{1660}{$\LAA\to$}
+\draw[line width=.38bp](684,1634)--(676,1634)--(676,1690)--(684,1690) (791,1634)--(799,1634)--(799,1690)--(791,1690)
+(690,1634)--(723,1634)--(723,1662)--(752,1662)--(752,1690)--(781,1690);
+\LAMtext{802}{1684}{．}
+\LAMtext{212}{1717}{\phantomsection\label{mat_step_basis}\LAmark{5}{b. 按列找极大无关组}\LAalpha 若台阶数为$r$，按列找出$r$个线性无关的列向量，即为极大线性无关组．}
+\LAMtext{212}{1752}{\LAMitem{use_normal}{用于求矩阵$\LAA$的等价标准形及分解方法．}}
+\LAMtext{212}{1787}{设$\LAA_{m\times n}$，$r(\LAA)=r$，则存在$\LAP_{m\times m}$可逆，$\LAQm_{n\times n}$可逆，使得}
+\end{scope}
+\end{lamap}

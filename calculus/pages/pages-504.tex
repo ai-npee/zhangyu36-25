@@ -1,0 +1,69 @@
+% Printed 504 / physical 521. Only Example 18.19 remains open at the end.
+\TripleSideFigure{\raggedright\bookrole{解}\TripleLocalFigureRef{diamond-line}{如图所示}，曲线 $L$ 的长度为
+$\bookprintedmathcue[direction=below-left,flow=toward-note,mark=none,annotation-layout=overlay,
+ width=15mm,gap=.9mm,side-gap=2.1mm]{2\sqrt5}{几何意义}$，
+且当 $(x,y)\in L$ 时，\mbox{$|x|+2|y|=1$}，\par\vspace{5mm}}
+{diamond-line}{\CurveDiamondFigure}
+所以
+\[
+ I=\oint_L\frac1{|x|+2|y|+2}\,\mathrm ds
+  =\oint_L\frac13\,\mathrm ds=\frac{2\sqrt5}{3}.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-18-17]
+设 $L$ 为椭圆 $\dfrac{x^2}{4}+\dfrac{y^2}{3}=1$，其周长为 $a$，则
+$\displaystyle\oint_L(2xy+3x^2+4y^2)\,\mathrm ds=$\bookblank[5em]。
+\bookrole{解}应填 $12a$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 以 $L$ 的方程 $3x^2+4y^2=12$ 代入，得
+\[
+ \oint_L(2xy+3x^2+4y^2)\,\mathrm ds
+ =\oint_L(2xy+12)\,\mathrm ds=2\oint_Lxy\,\mathrm ds+12\oint_L\mathrm ds,
+\]
+其中，第一部分由 $L$ 的普通对称性以及函数 $xy$ 是 $x$ 的奇函数，得
+$2\displaystyle\oint_Lxy\,\mathrm ds=0$；第二部分 $\displaystyle\oint_L\mathrm ds=a$，故
+\[
+ \oint_L(2xy+3x^2+4y^2)\,\mathrm ds=12a.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-18-18]
+设 $\Gamma$ 是空间圆周 $\begin{cases}x^2+y^2+z^2=1,\\x+y+z=0,\end{cases}$ 则
+$\displaystyle\oint_\Gamma(x^2+y^2)\,\mathrm ds=$\bookblank[4.5em]。
+\bookrole{解}应填 $\dfrac43\pi$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由轮换对称性知
+$\displaystyle\oint_\Gamma x^2\,\mathrm ds=\oint_\Gamma y^2\,\mathrm ds=\oint_\Gamma z^2\,\mathrm ds$，于是
+\[
+\begin{aligned}
+ \oint_\Gamma(x^2+y^2)\,\mathrm ds
+ &=\oint_\Gamma x^2\,\mathrm ds+\oint_\Gamma y^2\,\mathrm ds\\
+ &=2\oint_\Gamma x^2\,\mathrm ds
+ =\frac23\left(\oint_\Gamma x^2\,\mathrm ds+\oint_\Gamma y^2\,\mathrm ds+\oint_\Gamma z^2\,\mathrm ds\right)\\
+ &=\frac23\oint_\Gamma(x^2+y^2+z^2)\,\mathrm ds
+   \TripleBoundaryStar\frac23\oint_\Gamma1\,\mathrm ds=\frac23\times 2\pi\times1=\frac43\pi.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+\TripleBoundaryStarRef{}处来自边界方程 $x^2+y^2+z^2=1$，可直接代入被积函数，从而化简计算。
+\end{booknote}
+
+\begin{bookexample}[example-18-19]
+\TripleLocalFigureRef{folded-rod}{如图所示}，光滑曲杆 $L$ 从 $A$ 到 $B$ 再到 $C$，其密度 $\rho$ 为常数，求 $L$ 的形心。
+\TripleSideFigure{\bookrole{解}因为
+\[
+ \int_L\rho\,\mathrm ds=2\rho,
+\]
+\[
+\begin{aligned}
+ \int_L\rho x\,\mathrm ds
+ &=\int_{L_1}\rho x\,\mathrm ds+\int_{L_2}\rho x\,\mathrm ds\\
+ &=\int_0^1\rho x\,\mathrm dx+\int_0^1\rho\,\mathrm dy=\frac32\rho,
+\end{aligned}
+\]}
+{folded-rod}{\CurveFoldedRodFigure}
+% Original p505 begins with the y first moment and then closes Example 18.19. No other open environment.

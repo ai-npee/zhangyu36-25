@@ -1,0 +1,49 @@
+% Source page: pages-013
+\[
+y=e^{-\int\frac1x\,\mathrm dx}\left(\int\frac1{x^2}\cdot e^{\int\frac1x\,\mathrm dx}\,\mathrm dx+C\right)
+=\frac{\ln x+C}{x}.
+\]
+
+\bookcircled{3} $y=x(\ln x+C)$ 可由微分方程 $(x+y)\,\mathrm dx=x\,\mathrm dy$（$x>0$）获得。
+
+\bookprinciple{解}由 $(x+y)\,\mathrm dx=x\,\mathrm dy$ 整理得 $y'-\dfrac1x y=1$，利用一阶线性微分方程通解公式，得
+\[
+y=e^{\int\frac1x\,\mathrm dx}\left(\int 1\cdot e^{-\int\frac1x\,\mathrm dx}\,\mathrm dx+C\right)=x(\ln x+C).
+\]
+
+\bookcircled{4} $y=\dfrac{e^x}{x}+C$ 可由微分方程 $e^x(x-1)\,\mathrm dx=x^2\,\mathrm dy$ 获得。
+
+\bookprinciple{解}由 $e^x(x-1)\,\mathrm dx=x^2\,\mathrm dy$ 整理得 $y'=\dfrac{(x-1)e^x}{x^2}$，两端同时积分，得
+\[
+y=\int\frac{(x-1)e^x}{x^2}\,\mathrm dx
+=\int(x-1)e^x\,\mathrm d\left(-\frac1x\right)
+=-\frac{x-1}{x}e^x+\int\frac1x\cdot xe^x\,\mathrm dx
+=\frac{e^x}{x}+C.
+\]
+
+\bookcircled{5} $y=xe^x+C$ 可由微分方程 $e^x(x+1)\,\mathrm dx=\mathrm dy$ 获得。
+
+\bookprinciple{解}由 $e^x(x+1)\,\mathrm dx=\mathrm dy$ 得 $y'=(x+1)e^x$，两端同时积分，得
+\[
+y=\int(x+1)e^x\,\mathrm dx=(x+1)e^x-\int e^x\,\mathrm d(x+1)=(x+1)e^x-e^x+C=xe^x+C.
+\]
+
+\bookcircled{6} $f(x,y)=xye^{x-y}$ 由偏微分方程 $\dfrac{\partial f}{\partial x}=y(1+x)e^{x-y}$，$f(1,y)=ye^{1-y}$ 所获得。
+
+\bookprinciple{解}由 $\dfrac{\partial f}{\partial x}=y(1+x)e^{x-y}=ye^{-y}(1+x)e^x$，将 $y$ 看作常数，两端同时对 $x$ 积分，有
+\[
+f=ye^{-y}\int(1+x)e^x\,\mathrm dx=ye^{-y}(xe^x+C),
+\]
+又由 $f(1,y)=ye^{-y}(e+C)=ye^{1-y}$，知 $C=0$，故 $f(x,y)=xye^{x-y}$。
+
+\bookcircled{7} $y=\ln x+\dfrac1{\ln x}$ 由微分方程 $y'+\dfrac1{x\ln x}y=\dfrac2x$，$y(e)=2$（$x>1$）所获得。
+
+\bookprinciple{解}对 $y'+\dfrac1{x\ln x}y=\dfrac2x$ 应用一阶线性微分方程通解公式，得
+\[
+y=e^{-\int\frac1{x\ln x}\,\mathrm dx}\left(\int\frac2x\cdot e^{\int\frac1{x\ln x}\,\mathrm dx}\,\mathrm dx+C\right)
+=\frac1{\ln x}(\ln^2x+C),
+\]
+又由 $y(e)=2$，代入得 $C=1$，故 $y=\ln x+\dfrac1{\ln x}$。
+\end{booknote}
+
+\begin{bookexample}若 $f(x)$，$g(x)$ 满足下列条件：$f'(x)=g(x)$，且 $g'(x)=f(x)$，又 $f(0)=0$，$g(x)\ne0$。求曲线 $y=\dfrac{f(x)}{g(x)}$ 与 $y=1$，$x=0$，$x=1$ 所围平面图形的面积。

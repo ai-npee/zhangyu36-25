@@ -1,0 +1,36 @@
+% Chapter 14 order-of-integration diagrams belonging to worked Ex. 14.6.
+\newcounter{DoubleLateOrderFigureNo}
+\renewcommand{\theDoubleLateOrderFigureNo}{\alph{DoubleLateOrderFigureNo}}
+\newcommand{\DoubleLateOrderFigRef}[1]{\hyperref[double14-fig-order-#1]{图（\ref*{double14-fig-order-#1}）}}
+\newcommand{\DoubleLateOrderFigure}[1]{%
+ \par\addvspace{.6em}\noindent
+ \refstepcounter{DoubleLateOrderFigureNo}\label{double14-fig-order-#1}%
+ {\centering\csname DoubleLateOrderSketch#1\endcsname\par\nobreak\vspace{.4em}
+   {\small（\theDoubleLateOrderFigureNo）}\par}\addvspace{.55em}}
+\expandafter\def\csname DoubleLateOrderSketcha\endcsname{\begin{DoubleLateSketch}{x=19mm,y=18mm}
+ \DoubleLateAxes{-1.03}{2.04}{-1.24}{1.76}
+ \draw[f] plot[domain=0:1,samples=40] (\x,{\x*\x}) node[above] {$(1,1)$}
+   (1,1)--(1,-1) node[below] {$(1,-1)$}--(0,0);
+ \end{DoubleLateSketch}}
+\expandafter\def\csname DoubleLateOrderSketchb\endcsname{\begin{DoubleLateSketch}{x=19mm,y=18mm}
+ \fill[black!14] (0,0)--plot[domain=180:90,samples=37] ({1+cos(\x)},{sin(\x)})--(1,0)--cycle;
+ \DoubleLateAxes{-.38}{2.55}{-.26}{1.63}
+ \draw[f] plot[domain=180:90,samples=37] ({1+cos(\x)},{sin(\x)});
+ \draw[f] (1,1)--(2,0) (1,1)--(1,0);
+ \node[above] at (.77,1.08) {$y=\sqrt{2x-x^2}$};
+ \node[above right] at (1.72,.32) {$x+y=2$};
+ \node at (.68,.39) {$D_1$}; \node at (1.39,.27) {$D_2$};
+ \DoubleLateXMark{1}{1}\DoubleLateXMark{2}{2}
+ \end{DoubleLateSketch}}
+\expandafter\def\csname DoubleLateOrderSketchc\endcsname{\begin{DoubleLateSketch}{x=27mm,y=27mm}
+ \DoubleLateAxes{-.26}{1.45}{-.28}{1.17}
+ \draw[f] (0,0)--(.5,{sqrt(3)/2}) arc[start angle=60,end angle=0,radius=1];
+ \node at (.55,.34) {$D$};
+ \DoubleLateXMark{1}{1}
+ \end{DoubleLateSketch}}
+\expandafter\def\csname DoubleLateOrderSketchd\endcsname{\begin{DoubleLateSketch}{x=18mm,y=18mm}
+ \draw[f] (1,0) circle (1);
+ \DoubleLateAxes{-.37}{2.6}{-1.19}{1.34}
+ \node at (1,.21) {$D$};
+ \DoubleLateXMark{2}{2}
+ \end{DoubleLateSketch}}

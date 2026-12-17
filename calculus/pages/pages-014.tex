@@ -1,0 +1,53 @@
+% Source page: pages-014
+\bookrole{解}由题设有 $f''(x)=[f'(x)]'=[g(x)]'=f(x)$，故 $f(x)=C_1e^x+C_2e^{-x}$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $f(0)=0$ 得 $C_2=-C_1$，从而 $f(x)=C_1(e^x-e^{-x})$，且 $g(x)=C_1(e^x+e^{-x})$。显然
+$y=\frac{f(x)}{g(x)}=\frac{e^x-e^{-x}}{e^x+e^{-x}}<1$，
+故所求面积为
+\[
+S=1\times1-\int_0^1\frac{e^x-e^{-x}}{e^x+e^{-x}}\,\mathrm dx
+=1-\left.\ln(e^x+e^{-x})\right|_0^1
+=1-\ln(e+e^{-1})+\ln2.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}设函数 $f(x)$ 在 $\left[0,\dfrac\pi4\right]$ 上单调、可导，且满足
+$\int_0^{f(x)}f^{-1}(t)\,\mathrm dt
+=\int_0^x t\frac{\cos t-\sin t}{\sin t+\cos t}\,\mathrm dt$，
+其中 $f^{-1}(x)$ 是 $f(x)$ 的反函数，求 $f(x)$ 的表达式。
+\bookrole{解}对题设等式两边求导，有
+\[
+f^{-1}[f(x)]f'(x)=x\frac{\cos x-\sin x}{\sin x+\cos x},
+\]
+又由 $f^{-1}[f(x)]=x$，可得
+\[
+f'(x)=\frac{\cos x-\sin x}{\sin x+\cos x},
+\]
+两边积分，有
+\[
+\int f'(x)\,\mathrm dx
+=\int\frac{\cos x-\sin x}{\sin x+\cos x}\,\mathrm dx,
+\]
+即
+\[
+f(x)=\int\frac{\mathrm d(\sin x+\cos x)}{\sin x+\cos x}
+=\ln|\sin x+\cos x|+C,
+\]
+又当 $x=0$ 时，$\displaystyle\int_0^{f(0)}f^{-1}(t)\,\mathrm dt=0$，且 $f(x)$ 在 $\left[0,\dfrac\pi4\right]$ 上单调、可导，故 $0\le f^{-1}(x)\le\dfrac\pi4$，即 $f(0)=0$。故 $C=0$，于是
+\[
+f(x)=\ln(\sin x+\cos x),\qquad x\in\left[0,\frac\pi4\right].
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-1-24]设 $f(x)$ 为连续函数，且满足 $f(x)-af(ax)=x^2$，$0<a<1$，求 $f(x)$ 的表达式。
+\bookrole{解}由题设可知，\hfill
+$\begin{cases}
+f(x)=af(ax)+x^2,\\
+f(ax)=af(a^2x)+(ax)^2,\\
+f(a^2x)=af(a^3x)+(a^2x)^2,\\
+\hphantom{f(ax)=af(}\ldots\ldots\\
+f(a^nx)=af(a^{n+1}x)+(a^nx)^2,
+\end{cases}$\hfill\mbox{}
+\par\noindent 联立消元得，

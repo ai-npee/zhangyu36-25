@@ -1,0 +1,67 @@
+% 2025 source physical 202, printed 185.
+\BookMapSubsection[用需求弹性分析总收益变化][app7-map-total]%
+  [\hypertarget{app7-body-total}{}\label{app7-label-total}]{用需求弹性分析总收益变化}{}
+\begin{booktext}
+总收益 $R$ 是商品价格 $p$ 与销售量 $Q$ 的乘积，即 $R(p)=pQ(p)$，所以
+\[
+ R'(p)=Q(p)+pQ'(p)
+ =Q(p)\left[1+\frac{p}{Q(p)}Q'(p)\right]=Q(p)(1+\eta).
+\]
+\end{booktext}
+\begin{bookcircleditems}
+\item 若 $|\eta|<1$，即低弹性，则 $R'(p)>0$，即 $R(p)$ 单调增加。价格上涨，总收益增加；价格下跌，总收益减少。
+\item 若 $|\eta|>1$，即高弹性，则 $R'(p)<0$，即 $R(p)$ 单调减少。价格上涨，总收益减少；价格下跌，总收益增加。
+\item 若 $|\eta|=1$，即单位弹性，则 $R'(p)=0$。此时价格的改变对总收益的影响不大。
+\end{bookcircleditems}
+\BookMapSubsection[供给弹性][app7-map-supply]%
+  [\hypertarget{app7-body-supply}{}\label{app7-label-supply}]{供给弹性}{}
+\begin{booktext}
+设供给函数 $Q=g(p)$，供给弹性为
+\[
+ \varepsilon(p)\big|_{p=p_0}=\varepsilon(p_0)=\frac{p_0}{g(p_0)}g'(p_0).
+\]
+一般而言，供应量 $Q$ 是价格 $p$ 的增函数，因此 $\varepsilon(p_0)$ 一般为正值。
+\end{booktext}
+
+\begin{bookexample}[example-7-4]
+设某商品的需求函数 $Q=\mathrm e^{-\frac p5}$，分别求 $p=3$、$p=5$ 和 $p=6$ 时的需求弹性。
+
+\bookrole{解} 因为
+\[
+\begin{aligned}
+ \eta(p)&=\frac{EQ}{Ep}=\frac{p}{f(p)}f'(p)
+ =\frac{p}{\mathrm e^{-\frac p5}}\left(\mathrm e^{-\frac p5}\right)'
+ =\frac{p}{\mathrm e^{-\frac p5}}\left(-\frac15\mathrm e^{-\frac p5}\right)
+ =-\frac p5,
+\end{aligned}
+\]
+所以
+\[
+ \eta(3)=-\frac35,\qquad \eta(5)=-1,\qquad \eta(6)=-\frac65.
+\]
+\end{bookexample}
+
+\begin{booknote}
+对该例题中的需求函数来说：
+
+当 $p=3$ 时，价格 $p$ 从 $3$ 上涨（或下跌）$1\%$，需求量 $Q$ 相应减少（或增加）$0.6\%$；
+
+当 $p=5$ 时，价格 $p$ 从 $5$ 上涨（或下跌）$1\%$，需求量 $Q$ 相应减少（或增加）$1\%$；
+
+当 $p=6$ 时，价格 $p$ 从 $6$ 上涨（或下跌）$1\%$，需求量 $Q$ 相应减少（或增加）$1.2\%$。
+
+若 $|\eta(p_0)|<1$，表示需求变动幅度小于价格变动幅度，此时称低弹性；
+
+若 $|\eta(p_0)|=1$，表示需求变动幅度与价格变动幅度相同，此时称单位弹性；
+
+若 $|\eta(p_0)|>1$，表示需求变动幅度大于价格变动幅度，此时称高弹性。
+\end{booknote}
+
+\begin{bookexample}[example-7-5]
+设生产 $x$ 件产品的成本为 $C=25\,000+200x+\dfrac{x^2}{40}$（元）。当平均成本最小时，应生产产品的件数为\bookblank[3.8em]。
+
+\bookrole{解} 应填 $1\,000$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由已知，平均成本为
+% Continues in physical 203 (printed 186) within bookexample[example-7-5].

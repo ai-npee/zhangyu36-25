@@ -1,0 +1,72 @@
+% Printed p247 = physical PDF p264. Example 10.15 remains open into p248.
+\begin{bookexample}[example-10-12]
+\textbf{（仅数学一、数学二）}抛物面 $z=x^2+y^2$（$0\leq z\leq1$）的面积为\bookblank[4em]。
+\bookrole{解}应填 $\dfrac\pi6(5\sqrt5-1)$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 将此旋转抛物面看作是曲线 $y=\sqrt z$（$0\leq z\leq1$）绕 $z$ 轴旋转而成，则
+\[
+S=\int_0^1 2\pi\sqrt z\,\sqrt{1+\left(\frac1{2\sqrt z}\right)^2}\,\mathrm dz
+=\pi\int_0^1\sqrt{4z+1}\,\mathrm dz
+=\frac\pi6(5\sqrt5-1).
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-13]
+求曲线 $y=\sqrt{x(1-x)^9}$ 在 $[0,1]$ 上与 $x$ 轴所围图形绕 $x$ 轴旋转一周所得的旋转体的体积。
+\bookrole{解}所求旋转体体积为
+\[
+\begin{aligned}
+V_x&=\int_0^1\pi y^2(x)\,\mathrm dx
+=\int_0^1\pi\left[\sqrt{x(1-x)^9}\right]^2\,\mathrm dx\\
+&=\pi\int_0^1 x(1-x)^9\,\mathrm dx
+\booklongequal{\text{令 }1-x=t}\pi\int_0^1(1-t)t^9\,\mathrm dt
+=\pi\left(\frac1{10}-\frac1{11}\right)=\frac{\pi}{110}.
+\end{aligned}
+\]
+\end{bookexample}
+\begin{booknote}
+若条件改为 $y=\sqrt{x(1-x)^n}$，又当如何？看我写来：
+\[
+\begin{aligned}
+V_n&=\int_0^1\pi\left[\sqrt{x(1-x)^n}\right]^2\,\mathrm dx
+=\pi\int_0^1 x(1-x)^n\,\mathrm dx\\
+&\booklongequal{\text{令 }1-x=t}\pi\int_0^1(1-t)t^n\,\mathrm dt
+=\pi\left(\frac1{n+1}-\frac1{n+2}\right)\\
+&=\frac{\pi}{(n+1)(n+2)}.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 故还可以求：
+\[
+\begin{aligned}
+\lim_{n\to\infty}\sum_{k=1}^{n}V_k
+ &=\lim_{n\to\infty}\sum_{k=1}^{n}\frac{\pi}{(k+1)(k+2)}\\
+ &=\pi\cdot\lim_{n\to\infty}\left(\frac12-\frac13+\frac13-\frac14+\cdots+
+   \frac1{n+1}-\frac1{n+2}\right)=\frac{\pi}{2};
+\end{aligned}
+\]
+\[
+\lim_{n\to\infty}\left(\sum_{k=1}^{n}\frac2\pi V_k\right)^n
+=\lim_{n\to\infty}\left(1-\frac2{n+2}\right)^n=\mathrm e^{-2}.
+\]
+\end{bookcjkbody}
+\end{booknote}
+
+\begin{bookexample}[example-10-14]
+设 $D$ 是由曲线 $y=x^{\frac13}$，直线 $x=a$（$a>0$）及 $x$ 轴所围成的平面图形，
+$V_x$，$V_y$ 分别是 $D$ 绕 $x$ 轴、$y$ 轴旋转一周所得的旋转体的体积。若 $V_y=10V_x$，求 $a$ 的值。
+\bookrole{解}\(\displaystyle\begin{aligned}[t]
+V_x&=\pi\int_0^a x^{\frac23}\,\mathrm dx=\frac{3\pi a^{\frac53}}5,\\
+V_y&=\pi a^{\frac73}-\pi\int_0^{\sqrt[3]a}y^6\,\mathrm dy
+=\pi a^{\frac73}-\frac{\pi a^{\frac73}}7=\frac{6\pi a^{\frac73}}7,\\
+&\text{或 }V_y=2\pi\int_0^a x\cdot x^{\frac13}\,\mathrm dx
+=\frac{6\pi a^{\frac73}}7.
+\end{aligned}\)
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $V_y=10V_x$，即 $\dfrac{6\pi a^{\frac73}}7=10\cdot\dfrac{3\pi a^{\frac53}}5$，解得 $a=7\sqrt7$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-15]
+设 $f_n(x)=\dfrac{(nx)^2+1}{n}$，$n=1,2,\ldots$，记 $S_n$ 为 $f_n(x)$ 与 $f_{n+1}(x)$ 所围图形面积，证明 $S_n\leq\dfrac43\cdot\dfrac1{n^3}$。

@@ -1,0 +1,57 @@
+% Source page: pages-055
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 如：当 $x\to0^+$ 时，$
+\int_0^x\ln(1+\sqrt{t^3})\,\mathrm dt
+\sim\int_0^xt^{\frac32}\,\mathrm dt
+=\left.\frac25t^{\frac52}\right|_0^x=\frac25x^{\frac52}$。
+\end{bookcjkbody}
+\end{booknote}
+\end{booktext}
+\begin{booktext}
+\bookcircled{2}变上限积分二型（$f\not\to0$）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 若 $\displaystyle\lim_{x\to0}f(x)=A\ne0$，$\displaystyle\lim_{x\to0}h(x)=0$，且在 $x\to0$ 时，$h(x)\ne0$，则当 $x\to0$ 时，
+\[
+\ChapterOneIntegralNonzero.
+\]
+\end{bookcjkbody}
+\begin{booknote}
+\textbf{证} 先看一个引理。若 $\displaystyle\lim_{x\to0}\frac{f(x)}{g(x)}=1$，$\displaystyle\lim_{x\to0}h(x)=0$，且在 $x\to0$ 时，$h(x)\ne0$，则
+\[
+\lim_{x\to0}\frac{\int_0^{h(x)}f(t)\,\mathrm dt}{\int_0^{h(x)}g(t)\,\mathrm dt}=1.
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 证引理：记 $h(x)=u$，则 $\lim_{x\to0}u=0$，当 $x\to0$ 时，$u\ne0$。
+\[
+\lim_{x\to0}\frac{\int_0^{h(x)}f(t)\,\mathrm dt}{\int_0^{h(x)}g(t)\,\mathrm dt}
+=\lim_{u\to0}\frac{\int_0^u f(t)\,\mathrm dt}{\int_0^u g(t)\,\mathrm dt}
+\booklongequal{\text{洛必达法则}}\lim_{u\to0}\frac{f(u)}{g(u)}=1.
+\]
+
+\bookproseparagraph 引理证毕。
+
+\bookproseparagraph 于是，当 $g(x)=A\ne0$，$\lim_{x\to0}f(x)=A\ne0$ 时，有
+$\displaystyle\lim_{x\to0}\frac{\int_0^{h(x)}f(t)\,\mathrm dt}{\int_0^{h(x)}A\,\mathrm dt}=1$，
+即当 $x\to0$ 时，$\int_0^{h(x)}f(t)\,\mathrm dt\sim Ah(x)$，证毕。
+
+\bookproseparagraph 如：$F(x)=\int_0^{5x}\frac{\sin t}{t}\,\mathrm dt$，
+$G(x)=\int_0^{\sin x}(1+t)^{\frac1t}\,\mathrm dt$。则当 $x\to0$ 时，
+\[
+F(x)\sim\int_0^{5x}1\,\mathrm dt=5x,\qquad
+G(x)\sim\int_0^{\sin x}e\,\mathrm dt=e\sin x\sim ex,
+\]
+\noindent 它们是同阶非等价无穷小。
+\end{bookcjkbody}
+\end{booknote}
+
+\booksmalltypeheading{limit_small_5}{复合函数与变上限积分型。}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\to0$ 时，若 $f(x)\sim ax^m$，$g(x)\sim bx^n$，$ab\ne0$，$m,n$ 为正整数，则 $\ChapterOneComposedIntegralCore$。
+\end{bookcjkbody}
+\begin{booknote}
+\begin{bookcircleditems}
+\item \textbf{证} 令 $F(x)=\int_0^x f(t)\,\mathrm dt$，由\booksmalltyperef{limit_small_4}\bookcircled{1}知，当 $x\to0$ 时，
+$F(x)\sim\int_0^xat^m\,\mathrm dt=\frac{a}{m+1}x^{m+1}$。

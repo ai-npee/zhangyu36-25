@@ -1,0 +1,64 @@
+% Print 280 / source physical 297. Completes Example 11.24; begins first-part §12.
+故
+\[
+ \int_0^1x(3-x)f'(x)\,\mathrm dx=2\int_0^1xf(x)\,\mathrm dx=-1.
+\]
+\bookproseparagraph 因为
+\[
+ \frac{7m}6=m\int_0^1x(3-x)\,\mathrm dx\leq\int_0^1x(3-x)f'(x)\,\mathrm dx
+ \leq M\int_0^1x(3-x)\,\mathrm dx=\frac{7M}6,
+\]
+所以 $m\leq-\dfrac67\leq M$。对 $f'(x)$ 利用介值定理，知存在 $\eta\in[0,1]$，使得 $f'(\eta)=-\dfrac67$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\IntEqLocalBodySection{12}{牛顿－莱布尼茨公式}
+设函数 $f(x)$ 在区间 $[a,b]$ 上连续（事实上可积即可），$F(x)$ 是 $f(x)$ 在区间 $[a,b]$ 上的一个原函数，则
+\[
+ \int_a^b f(x)\,\mathrm dx=F(b)-F(a).
+\]
+\begin{booknote}
+常考形式为 $\displaystyle\int_a^b f'(x)\,\mathrm dx=f(b)-f(a)$，
+$\displaystyle\int_{x_0}^x f'(t)\,\mathrm dt=f(x)-f(x_0)$。要善于制造函数差值形式并用好
+$f(x)-f(a)=\displaystyle\int_a^x f'(t)\,\mathrm dt$。
+
+比如：\bookcircled{1}$\displaystyle
+ \ln\left(1+\frac1x\right)=\ln\frac{1+x}x=\ln(1+x)-\ln x
+  =\int_x^{x+1}\frac1t\,\mathrm dt>\int_x^{x+1}\frac1{1+x}\,\mathrm dt=\frac1{1+x}$。
+
+\bookcircled{2}$f'(x)=\dfrac1{x^2+1}$，$x\geq1$，$f(1)=1$，则
+\[
+ f(x)=f(1)+\int_1^x f'(t)\,\mathrm dt=f(1)+\int_1^x\frac{\mathrm dt}{1+t^2}
+ <1+\int_1^{+\infty}\frac{\mathrm dt}{1+t^2}=1+\frac\pi4.
+\]
+\bookcircled{3}
+\[
+\begin{aligned}
+ \ln(1+n)&=\int_1^{n+1}\frac1x\,\mathrm dx
+  =\int_1^2\frac1x\,\mathrm dx+\int_2^3\frac1x\,\mathrm dx
+    +\cdots+\int_n^{n+1}\frac1x\,\mathrm dx\\
+ &<\int_1^2\frac11\,\mathrm dx+\int_2^3\frac12\,\mathrm dx+\cdots+\int_n^{n+1}\frac1n\,\mathrm dx\\
+ &=1+\frac12+\cdots+\frac1n.
+\end{aligned}
+\]
+\bookcircled{4}
+\[
+ \ln n=\int_1^n\frac1x\,\mathrm dx
+ =\int_1^2\frac1x\,\mathrm dx+\cdots+\int_{n-1}^n\frac1x\,\mathrm dx
+ >\int_1^2\frac12\,\mathrm dx+\cdots+\int_{n-1}^n\frac1n\,\mathrm dx
+ =\frac12+\cdots+\frac1n.
+\]
+\end{booknote}
+
+\begin{bookexample}[example-11-25]
+已知 $f'(\ln x)=\begin{cases}
+ 1,&x\in(0,1),\\
+ x,&x\in(1,+\infty),
+ \end{cases}$，$f(0)=0$，则 $f(1)={}$\bookblank[3.8em]。
+\bookrole{解}应填 $\mathrm e-1$。
+\[
+ f(1)-f(0)=\int_0^1 f'(t)\,\mathrm dt
+  \booklongequal{t=\ln x}\int_1^{\mathrm e}f'(\ln x)\,\frac{\mathrm dx}{x}
+  =\int_1^{\mathrm e}\mathrm dx=\mathrm e-1.
+\]
+\end{bookexample}

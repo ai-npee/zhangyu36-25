@@ -1,0 +1,153 @@
+% Pure content adapters: all counters, roles, layout and fonts are owned upstream.
+\newcommand\pbCDRemainder{\left(\begin{array}{@{}c@{\quad}c@{\quad}c@{}}0&1&2\\[2bp]\dfrac17&\dfrac47&\dfrac27\end{array}\right)}
+% All three cues use original baselines and do not alter the width of the target.
+\newcommand\pbCDCdfCue{\hbox{\begin{tikzpicture}[baseline=(ineq.base),x=1bp,y=1bp]
+ \node[inner sep=0pt,outer sep=0pt](ineq){$g(X)\leqslant y$};
+ \begin{scope}[overlay]
+ \draw[pbblue,line width=.4bp](ineq.south west)--(ineq.south east);
+ \draw[pbblue,line width=.43bp,-{Stealth[length=3.4bp]}](0,12)..controls(-6,29)and(1,38)..(9,39);
+ \node[anchor=north west,inner sep=0pt,align=left,font=\pbsize{8.1}{11.5}]at(12,43)
+  {\bookblueannotation[size=8.1bp,leading=10bp,color=pbblue]{此不等式的几何意义是：曲线$Y=g(X)$在直线$Y=y$}\\[-1bp]
+   \bookblueannotation[size=8.1bp,leading=10bp,color=pbblue]{下方．由此可通过作图得出$X$的取值范围．在}\\[-1bp]
+   \bookblueannotation[size=8.1bp,leading=10bp,color=pbblue]{$Y=g(X)$是非单调函数时，一般比解析法方便．}};
+ \end{scope}
+\end{tikzpicture}}}
+\newcommand\pbCDRangeCue{\hbox{\begin{tikzpicture}[baseline=(interval.base),x=1bp,y=1bp]
+ \node[inner sep=0pt,outer sep=0pt](interval){$\alpha<y<\beta$};
+ \begin{scope}[overlay,draw=pbblue,text=pbblue,line width=.42bp]
+ \draw (interval.center)ellipse(21bp and 7bp);
+ \draw[-{Stealth[length=3.4bp]}](21,0)to[bend right=5](69,-4);
+ \draw[-{Stealth[length=3.4bp]}](54,-26)--(150,-26);
+ \draw[dashed](77,6)--(77,-26)node[below]{$a$} (127,6)--(127,-26)node[below]{$b$};
+ \draw(77,-12)..controls(97,-13)and(117,-10)..(127,5)
+ (77,3)..controls(88,-7)and(111,-13)..(127,-12);
+ \end{scope}
+\end{tikzpicture}}}
+\newcommand\pbCDGeomCue{\hbox{\begin{tikzpicture}[overlay,x=1bp,y=1bp]
+ \draw[pbblue,line width=.4bp,-{Stealth[length=3.8bp]}](40,-2)to[bend left=7](-24,-2);
+ \node[anchor=north west,inner sep=0pt,align=left,font=\pbsize{8.1}{12}]at(44,3){
+ \bookblueannotation[size=8.1bp,color=pbblue]{这是参数为$p=1-\mathrm e^{-\lambda}$的几何分布}\\[3bp]
+ \bookblueannotation[size=8.1bp,color=pbblue]{$P\{X=k\}=(1-p)^{k-1}p$}};
+\end{tikzpicture}}}
+\newcommand\pbCDCdfGraph{\begin{tikzpicture}[x=11bp,y=14bp,draw=pbblue,text=pbblue,line width=.48bp,font=\pbsize{8.35}{9}]
+ \draw[-{Stealth[length=3bp]}](-2.6,0)--(5.1,0)node[below]{$x$};
+ \draw[-{Stealth[length=3bp]}](0,-1.45)--(0,1.82)node[right]{$F(x)$};
+ \node[below left]at(0,0){$O$};
+ \draw[dashed](0,1)node[left]{$1$}--(2,1)--(2,0)node[below]{$2$};
+ \draw[line width=.85bp](-2.5,0)--(0,0)..controls(0.6667,0)and(1.3333,.3333)..(2,1)--(4.3,1);
+\end{tikzpicture}}
+% The diagrams retain the measured coordinate grid of the 1140px reading copies.
+% Widths/heights passed into shared pbLeaf and pbBCard are still 192-dpi units.
+\newcommand\pbCDHead[6]{\stepcounter{pbminor}
+ \node[pbsmall,pbframe,densely dashed,minimum width=#3*.156mm,minimum height=#4*.156mm] at(#1,#2)
+ {\phantomsection\label{map:#5}\ProbLink{#5}{\shortstack[c]{\arabic{pbmajor}.\arabic{pbminor}\enspace #6}}};
+ \setcounter{pbmapring}{0}}
+\newcommand\pbCDx{\left(\frac{x-\mu_1}{\sigma_1}\right)}
+\newcommand\pbCDy{\left(\frac{y-\mu_2}{\sigma_2}\right)}
+\newcommand\pbCDGauss{f(x,y)=\frac1{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}
+ \exp\left\{-\frac1{2(1-\rho^2)}\left[\pbCDx^2-2\rho\,\pbCDx\pbCDy+\pbCDy^2\right]\right\}}
+\newcommand\pbCDAll{\int_{-\infty}^{+\infty}\!\!\int_{-\infty}^{+\infty}f(x,y)\,\mathrm dx\mathrm dy}
+\newcommand\pbCDSum{\sum_j\sum_i p_{ij}}
+\newcommand\pbCDRect{P\{x_1<X\leqslant x_2,y_1<Y\leqslant y_2\}}
+\newcommand\pbCDJoint{P\{X\leqslant x,Y\leqslant y\}}
+\newcommand\pbCDJointSum{\sum_{x_i\leqslant x}\sum_{y_j\leqslant y}p_{ij}}
+\newcommand\pbCDJointInt{\int_{-\infty}^x\mathrm du\int_{-\infty}^y f(u,v)\,\mathrm dv}
+\newcommand\pbCDLimitX{\lim_{x\to x_0^+}F(x,y)=F(x_0+0,y)=F(x_0,y)}
+\newcommand\pbCDLimitY{\lim_{y\to y_0^+}F(x,y)=F(x,y_0+0)=F(x,y_0)}
+\newcommand\pbCDXY{P\{X=x_i,Y=y_j\}}
+\newcommand\pbCDYgivenX{P\{Y=y_j\mid X=x_i\}}
+\newcommand\pbCDXgivenY{P\{X=x_i\mid Y=y_j\}}
+% Blue marginal geometry. All dimensions and labels are native TikZ/TeX.
+\newcommand\pbCDDerivativeCue{\rlap{\begin{tikzpicture}[x=1bp,y=1bp,overlay]
+ \draw[pbblue,line width=.4bp,-{Stealth[length=3.8bp]}](3,6)to[bend left=29](19,25);
+ \node[anchor=north west,inner sep=0pt,align=left,font=\pbsize{8}{10.3}]at(21,29)
+ {\bookblueannotation[size=8bp,color=pbblue]{类似“偏”导数处，固定一个字母，看另一个字母的}\\
+  \bookblueannotation[size=8bp,color=pbblue]{变化}};
+\end{tikzpicture}}}
+\newcommand\pbCDPlane{\begin{tikzpicture}[x=1bp,y=1bp,draw=pbblue,text=pbblue,line width=.42bp,font=\pbsize{8.2}{9.1}]
+ \draw[-{Stealth[length=3bp]}](-14,0)--(77,0)node[below]{$x$};
+ \draw[-{Stealth[length=3bp]}](0,-12)--(0,65)node[left]{$y$};
+ \fill[pbblue!20](34,30)rectangle(55,49);
+ \fill[pattern=north east lines,pattern color=pbblue!55](34,30)rectangle(55,49);
+ \draw(34,-9)--(34,49) (55,-9)--(55,49)
+ (-5,30)node[below left]{$y_1$}--(55,30) (-5,49)node[below left]{$y_2$}--(55,49);
+ \node[below right,inner sep=1bp]at(34,0){$x_1$};
+ \node[below right,inner sep=1bp]at(55,0){$x_2$};
+ \node[fill=pbblue!12,inner sep=.4bp]at(44.5,39.5){$D_0$};
+\end{tikzpicture}}
+\newcommand\pbCDRectCue{\hbox{\begin{tikzpicture}[x=1bp,y=1bp,baseline=(rect.base)]
+ \node[inner sep=0pt,outer sep=0pt](rect){$\pbCDRect$};
+ \begin{scope}[overlay]
+ \draw[pbblue,line width=.5bp,-{Stealth[length=3.3bp]}](rect.south west)--(rect.south east)to[bend right=17]++(28,-10)
+ node[right,inner sep=2bp]{\bookblueannotation[size=8.15bp,color=pbblue]{实质上是$(x,y)\in D_0$的概率$\geqslant0$}};
+ \end{scope}
+\end{tikzpicture}}}
+\newcommand\pbCDJointTable{\par\noindent\begin{tikzpicture}[x=.01\linewidth,y=-1bp,font=\pbsize{8.8}{10},inner sep=0pt]
+ \draw[line width=.72bp](.1,0)rectangle(99.9,94);
+ \draw[line width=.39bp](16,0)--(16,94) (81.4,0)--(81.4,94)
+ (.1,26)--(99.9,26) (.1,78)--(99.9,78) (.1,0)--(16,26);
+ \node at(13.6,6.8){$Y$};\node at(3,19.3){$X$};
+ \foreach \X/\A/\B/\C/\D in {24.2/y_1/p_{11}/p_{i1}/p_{\cdot1},56.6/y_j/p_{1j}/p_{ij}/p_{\cdot j},90.5/{P\{X=x_i\}}/p_{1\cdot}/p_{i\cdot}/1}{
+   \node at(\X,13){$\A$};\node at(\X,34){$\B$};\node at(\X,60){$\C$};\node at(\X,86){$\D$};}
+ \node at(8,34){$x_1$};\node at(8,60){$x_i$};\node at(8,86){$P\{Y=y_j\}$};
+ \foreach \X in {8,24.2,56.6,90.5}{\foreach \Y in {47,71}\node at(\X,\Y){$\vdots$};}
+ \foreach \X in {40.4,72.9}{\foreach \Y in {13,34,60,86}\node at(\X,\Y){$\cdots$};}
+\end{tikzpicture}\par}
+% Two genuine slices in the support t>s>0, not screen captures. Their circles
+% and the sector diagram link to the numbered derivations immediately below.
+\newcommand\pbCDSlices{\par\noindent
+ \begin{tikzpicture}[x=1bp,y=.91bp,font=\pbsize{8.1}{9.8},inner sep=1.15bp]
+ \path[use as bounding box](0,0)rectangle(419,98);
+ \begin{scope}[overlay,draw=pbblue,text=pbblue,line width=.43bp]
+ \foreach \X in {70,212}{
+  \begin{scope}[shift={(\X,34)}]
+   \draw[-{Stealth[length=3.2bp]}](-18,0)--(79,0)node[below]{$s$};
+   \draw[-{Stealth[length=3.2bp]}](0,-15)--(0,62)node[right]{$t$};
+   \draw(-5,-5)node[below left]{$O$}--(56,56)node[right]{$s=t$};
+  \end{scope}}
+ \begin{scope}[shift={(70,34)}]
+  \path[fill=pbblue!16](0,0)--(26,26)--(0,26)--cycle;
+  \path[pattern=north east lines,pattern color=pbblue!55](0,0)--(26,26)--(0,26)--cycle;
+  \draw(-17,26)--(49,26)node[above right]{$(x,y)$}--(49,-13);
+  \node[above left]at(0,26){$y$};
+  \draw[dashed](26,26)--(26,0)node[below]{$y$};
+  \draw[-{Stealth[length=3bp]}](-17,14)--(23,14);
+  \node[draw=pbblue,circle,inner sep=.55bp]at(84,37){\ProbLink{pbDCdfB}{\scriptsize\ref*{pbDCdfB}}};
+ \end{scope}
+ \begin{scope}[shift={(212,34)}]
+  \path[fill=pbblue!16](0,0)--(18,18)--(18,46)--(0,46)--cycle;
+  \path[pattern=north east lines,pattern color=pbblue!55](0,0)--(18,18)--(18,46)--(0,46)--cycle;
+  \draw(-10,46)node[above]{$y$}--(18,46)node[right]{$(x,y)$}--(18,-13);
+  \node[below right]at(18,0){$x$};
+  \draw[-{Stealth[length=3bp]}](8,4)--(8,52);
+  \node[draw=pbblue,circle,inner sep=.55bp]at(31,60){\ProbLink{pbDCdfC}{\scriptsize\ref*{pbDCdfC}}};
+ \end{scope}
+ \node at(107,7){$\displaystyle F(x,y)=\int_0^y\mathrm dt\int_0^t f(s,t)\mathrm ds$};
+ \node at(236,7){$\displaystyle F(x,y)=\int_0^x\mathrm ds\int_s^y f(s,t)\mathrm dt$};
+ \end{scope}
+ \end{tikzpicture}\par}
+\newcommand\pbCDSectors{\begin{tikzpicture}[overlay,x=1bp,y=1bp,font=\pbsize{8.1}{10},line width=.45bp,inner sep=1bp]
+ \begin{scope}[shift={(318,0)}]
+  \node[anchor=north west,align=left,inner sep=0pt]at(15,44){
+   \bookblueannotation[size=8.05bp,color=pbblue]{对于连续型，用交点和}\\
+   \bookblueannotation[size=8.05bp,color=pbblue]{坐标系划分出区域．}\\
+   \bookblueannotation[size=8.05bp,color=pbblue]{划分方式：以所有的点}\\
+   \bookblueannotation[size=8.05bp,color=pbblue]{为起点，向上向右划分}\\
+   \bookblueannotation[size=8.05bp,color=pbblue]{区域．}};
+  \draw[pbblue,-{Stealth[length=3.3bp]}](11,-12)..controls(-4,9)and(-8,40)..(11,41);
+  \begin{scope}[shift={(27,-70)}]
+   \draw[-{Stealth[length=3.3bp]}](-19,0)--(75,0)node[below]{$s$};
+   \draw[-{Stealth[length=3.3bp]}](0,-14)--(0,57)node[right]{$t$};
+   \draw(-5,-5)node[below left]{$O$}--(52,52)node[right]{$s=t$};
+   \node at(-18,-16){\pbR{pbDCdfA}};
+   \node at(42,16){\pbR{pbDCdfB}};
+   \node at(25,50){\pbR{pbDCdfC}};
+  \end{scope}
+ \end{scope}
+\end{tikzpicture}}
+\newcommand\pbCDLeftArrow{\hbox{\begin{tikzpicture}[overlay,x=1bp,y=1bp]
+ \draw[pbblue,line width=.42bp,-{Stealth[length=3.8bp]}](-5,3)..controls(-47,21)and(-47,53)..(8,68);
+\end{tikzpicture}}}
+\newcommand\pbCDRightArrow{\hbox{\begin{tikzpicture}[overlay,x=1bp,y=1bp]
+ \draw[pbblue,line width=.42bp,-{Stealth[length=3.8bp]}](12,1)..controls(45,4)and(77,28)..(77,53)..controls(77,75)and(43,81)..(34,100);
+\end{tikzpicture}}}

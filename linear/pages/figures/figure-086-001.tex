@@ -1,0 +1,13 @@
+\LArow[5]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node(d){$\LAcol{1&2&3\\2&3&5\\1&1&2\\1&b&2\\2&b^2&3}$};
+\node[anchor=east] at ([xshift=-30bp]d.west){$\LSstack={}$};
+\draw[latip] ([yshift=23bp]d.west) to[bend right=20] ([yshift=1bp]d.west);
+\draw[latip] ([yshift=23bp]d.west) to[bend right=57] ([yshift=-13bp]d.west);
+\draw[latip] ([yshift=23bp]d.east) to[bend left=21] ([yshift=13bp]d.east);
+\draw[latip] ([yshift=23bp]d.east) to[bend left=56] ([yshift=-24bp]d.east);
+\node[lanote,anchor=east] at ([xshift=-12bp,yshift=13bp]d.west){（$-1$）倍加至};
+\node[lanote,anchor=east] at ([xshift=-1bp,yshift=-22bp]d.west){（$-1$）倍加至};
+\node[lanote,anchor=west] at ([xshift=5bp,yshift=15bp]d.east){（$-2$）倍\\加至};
+\node[lanote,anchor=west] at ([xshift=8bp,yshift=-32bp]d.east){（$-2$）倍加至};
+\end{tikzpicture}}}
+\LAeq[5]{\hspace*{3em}\to\LAcol{1&2&3\\0&-1&-1\\0&-1&-1\\0&b-2&-1\\0&b^2-4&-3},}

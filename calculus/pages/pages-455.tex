@@ -1,0 +1,46 @@
+% Original printed 455 / physical 472. Starts Part Three; only its circled log list remains open.
+\bookneedspace{162mm}
+\bookpartheading{函数展开成幂级数}
+\bookmethod{三向解题法}
+\begin{bookguidedmap}[bookblue!79!cyan]{124}
+ \tikzset{exphead/.style={guideprimary,inner sep=1.15mm,font=\BookSectionHeadingFont\fontsize{11.5bp}{15bp}\selectfont},
+ exptext/.style={guidebox,text width=#1,align=left,inner sep=1.05mm,
+    font=\zhangyuSong\fontsize{9.4bp}{14bp}\selectfont}}
+ \node[guidehead,minimum width=61mm] (root) at (89,2) {函数展开成幂级数};
+ \bookmapgoalprompt{root}
+ \node[guideprimary] (identity) at (89,22) {恒等变形};
+ \draw[guideedge] (root.south)--(identity.north);
+ \node[exphead] (log) at (41,42) {\SeriesSixteenMark{expand-log}\SeriesSixteenGoBody{expand-log}{见到 $\ln u$}};
+ \node[exphead] (trig) at (130,42) {\SeriesSixteenMark{expand-trig}\SeriesSixteenGoBody{expand-trig}{见到 $\sin^2x,\cos^2x$}};
+ \node[exphead] (recip) at (89,88) {\SeriesSixteenMark{expand-inverse}\SeriesSixteenGoBody{expand-inverse}{见到 $\frac1u$}};
+ \coordinate (expbus) at ($(identity.south)!.5!(identity.south |- log.north)$);
+ \draw[guideedge] (identity.south)--(expbus) (log.north |- expbus)--(trig.north |- expbus);
+ \foreach \et in {log,recip,trig}{\draw[guideedge] (\et.north |- expbus)--(\et.north);}
+ \bookmapdetailprompt{log}\bookmapdetailprompt{trig}\bookmapdetailprompt{recip}
+
+ \node[exptext=35mm] (log1) at (26,61) {$\ln(a+bx)$\\
+  $=\ln a+\ln\left(1+\frac bax\right)$，\\
+  $a\ne0$};
+ \node[exptext=39mm] (log2) at (66,61) {$\ln(1+ax+bx^2)$\\
+  $=\ln(1+cx)+\ln(1+dx)$，\\
+  其中 $a=c+d,\ b=cd$};
+ \node[exptext=44mm] (trig1) at (130,61) {$\sin^2x=\frac{1-\cos 2x}{2}$，\\
+  $\cos^2x=\frac{1+\cos 2x}{2}$};
+ \SeriesSixteenFork{log}{log1}{log2}
+ \draw[guideedge] (trig.south)--(trig1.north);
+
+ \node[exptext=45mm] (r1) at (57,111) {$\SeriesSixteenReciprocalAffine$，$a\ne0$};
+ \node[exptext=73mm] (r2) at (124,111) {$\SeriesSixteenReciprocalFactors$};
+ \SeriesSixteenFork{recip}{r1}{r2}
+\end{bookguidedmap}
+
+展开成幂级数，从逻辑上讲，就是幂级数求和函数的逆向问题。熟悉以下几种变形方式，可快速找到展开的路子。
+
+常用恒等变形公式。
+\SeriesSixteenExpansionType{expand-log}{见到 ln u}{见到 $\ln u$}
+\begin{bookcircleditems}
+ \item $\ln(a+bx)$：
+ \[
+  \SeriesSixteenLnAffine,\quad a\ne0 .
+ \]
+ \item $\ln(1+ax+bx^2)$：

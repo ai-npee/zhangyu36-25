@@ -1,0 +1,35 @@
+% Source page: pages-159. Chapter Six, part II.
+\Needspace{199mm}
+\bookpartheading[讨论 f(x)=0 的根的个数]{讨论 $f(x)=0$ 的根的个数}
+\bookmethod{三向解题法}
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{132}
+  \node[guidehead,guidefilled,text width=62mm] (goal) at (83,0) {\BookResearchCounterpart{c06-equation-roots}{讨论 $f(x)=0$ 的根的个数}};
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,text width=23mm] (one) at (30,43) {\booknavigationanchor{mvt-zeros-theorem-map}\hyperref[mvt-zeros-theorem]{零点定理及其推广}};
+  \node[guideprimary,text width=21mm] (two) at (60,23) {\booknavigationanchor{mvt-zeros-contradiction-map}\hyperref[mvt-zeros-contradiction]{反证思想}};
+  \node[guideprimary,text width=24mm] (three) at (87,43) {\booknavigationanchor{mvt-zeros-monotonicity-map}\hyperref[mvt-zeros-monotonicity]{用导数工具研究函数性态（单调性为主）}};
+  \node[guideprimary,text width=33mm] (four) at (110,23) {\booknavigationanchor{mvt-zeros-rolle-map}\hyperref[mvt-zeros-rolle]{罗尔定理的推论}};
+  \node[guideprimary,text width=32mm] (five) at (138,43) {\booknavigationanchor{mvt-zeros-odd-poly-map}\hyperref[mvt-zeros-odd-poly]{实系数奇次方程}\\
+    {\fontsize{8.5bp}{10.5bp}\selectfont\hyperref[mvt-zeros-odd-poly]{$\begin{gathered}\MvtOddEquation[\\]\end{gathered}$}}\\\hyperref[mvt-zeros-odd-poly]{至少有一个实根}};
+  \node[guideprimary,text width=20mm] (six) at (150,23) {\booknavigationanchor{mvt-zeros-asymptotic-map}\hyperref[mvt-zeros-asymptotic]{渐近性态}};
+  \draw[guideedge] (goal.south)--(goal.south |- 0,17) (30,17)--(150,17);
+  \foreach \nd in {one,two,three,four,five,six}
+    \draw[guideedge] (\nd.north)--(\nd.north |- 0,17);
+  \node[guidepanel,text width=34mm] (a) at (30,85) {\MvtZeroTheorem};
+  \node[guidepanel,text width=34mm] (b) at (71,85) {\MvtZeroContradictionFirst\MvtZeroContradictionLast};
+  \node[guidepanel,text width=34mm] (c) at (111,85) {\MvtRolleCount};
+  \draw[guideedge] (one.south)--(a.north) (four.south)--(c.north)
+    (two.south)--(60,41)--(50,41)--(50,79)--(71,79)--(b.north);
+\end{bookguidedmap}
+\begin{bookquestions}
+\item\label{mvt-zeros-theorem}\booknavigationlink{mvt-zeros-theorem-map}{\textbf{零点定理及其推广。}}
+\par\MvtZeroTheorem。
+\Needspace{24mm}
+\begin{booknote}
+推广的零点定理：若 $f(x)$ 在 $(a,b)$ 内连续，
+$\displaystyle\lim_{x\to a^+}f(x)=\alpha$，$\displaystyle\lim_{x\to b^-}f(x)=\beta$，且 $\alpha\cdot\beta<0$，则 $f(x)=0$ 在 $(a,b)$ 内至少有一个根，这里 $a,b,\alpha,\beta$ 可以是有限数，也可以是无穷大。
+\end{booknote}
+\item\label{mvt-zeros-contradiction}\booknavigationlink{mvt-zeros-contradiction-map}{\textbf{反证思想。}}
+\par\MvtZeroContradictionFirst
+% The second item's unfinished sentence continues at the top of p160.

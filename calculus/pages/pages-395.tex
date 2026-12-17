@@ -1,0 +1,58 @@
+% Original printed 395. Closes Example 15.15 and the constant-coefficient list; leaves only 15.17 open.
+联立\hyperref[ode15_inv_second]{\bookcircled{2}}式、\hyperref[ode15_inv_third]{\bookcircled{3}}式，得
+\[
+ u'(x)=-1,\quad v'(x)=x\mathrm e^{-x},
+\]
+所以 $u(x)=-x+C_1,\ v(x)=-(x+1)\mathrm e^{-x}+C_2$，故该方程的通解为
+\begin{align*}
+ y&=(-x+C_1)x+\bigl[C_2-(x+1)\mathrm e^{-x}\bigr]\mathrm e^x\\
+  &=C_1x+C_2\mathrm e^x-(x^2+x+1).
+\end{align*}
+\end{bookexample}
+\end{bookcircleditems}
+\end{bookquestions}
+
+\ODEFifteenSection{substitute}{用换元法求解微分方程}
+\begin{bookquestions}
+\item {\zhangyuHei 微分方程中出现以下表达式：}
+\begin{bookcircleditems}
+ \item $f(x\pm y)$，令 $x\pm y=t$；
+ \item $f(xy)$，令 $xy=t$；
+ \item $f\left(\frac yx\right)$，令 $\frac yx=t$；
+ \item $f(x^2\pm y^2)$，令 $x^2\pm y^2=t$。
+\end{bookcircleditems}
+\item {\zhangyuHei 求导公式逆用来换元。}
+\[
+ \begin{cases}
+ \text{见到 }f'[g(x)]\cdot g'(x)\text{，想到 }[f[g(x)]]'\text{，令 }u=f[g(x)]\text{；}\\
+ \text{见到 }f'(x)g(x)+f(x)g'(x)\text{，想到 }[f(x)g(x)]'\text{，令 }u=f(x)\cdot g(x).
+ \end{cases}
+\]
+\item {\zhangyuHei 用自变量、因变量或 $x,y$ 地位互换来换元。}
+\end{bookquestions}
+
+\begin{bookexample}[example-15-16]
+求微分方程 $y'+\tan y=\frac x{\cos y}$ 的通解。
+\bookrole{解}由题可得，$y'+\frac{\sin y}{\cos y}=\frac{x}{\cos y}$，即 $\cos y\cdot y'=x-\sin y$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $u=\sin y$，则原微分方程化为
+\[
+ u'+u=x,
+\]
+故
+\begin{align*}
+ u&=\mathrm e^{-\int\mathrm dx}\left(\int\mathrm e^{\int\mathrm dx}\cdot x\,\mathrm dx+C\right)
+   =\mathrm e^{-x}\left(\int\mathrm e^x\cdot x\,\mathrm dx+C\right)\\
+  &=\mathrm e^{-x}\left[\int x\,\mathrm d(\mathrm e^x)+C\right]
+   =C\mathrm e^{-x}+x-1,
+\end{align*}
+即微分方程的通解为 $\sin y=C\mathrm e^{-x}+x-1$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-15-17]
+求下列各微分方程的通解。
+\begin{bookquestions}
+ \item $y+xy'=y(\ln x+\ln y)$；
+ \item $y'+1=\mathrm e^{-y}\sin x$。
+\end{bookquestions}

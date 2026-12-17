@@ -1,0 +1,44 @@
+% source-page: pages-090
+\noindent 结论得证．
+\pbBType 若$X$与$Y$均服从一般的两点分布，即$X\sim\pbFTwo{p_1},Y\sim\pbFTwo{p_2}$，可令$\xi=\dfrac{X-a}{b-a}$，$\eta=\dfrac{Y-a}{b-a}$，此时$\xi$与$\eta$均服从\pbFOneZero\ 分布，根据上述结论\pbR{pbFIndBern}，知$\xi$与$\eta$独立$\Leftrightarrow\xi$与$\eta$不相关．
+\par\noindent 而$\displaystyle\pbFXi$与$\displaystyle\pbFEta$独立$\Leftrightarrow X$与$Y$独立，且
+\pbgap{4}
+\pbeq{\pbBCov\left(\pbFXi,\pbFEta\right)=\frac1{(b-a)^2}\pbBCov(X-a,Y-a)=\frac1{(b-a)^2}\pbFMcov,}
+\pbgap{4}
+\noindent 这表明$\displaystyle\pbFXi$与$\displaystyle\pbFEta$不相关$\Leftrightarrow X$与$Y$不相关．
+\par\noindent 综上，$\pbFXYSame$．
+\end{booknote}
+\begin{bookexample}[probexFAK]
+\pbBDense
+设二维随机变量$(X,Y)\sim N(0,0;1,1;\rho)$．
+\begin{bookquestions}[topsep=.15em,itemsep=.12em]
+\item\label{pbFAKqA}求$E(\pbFMmx)$和$E(\pbFMmn)$；
+\item\label{pbFAKqB}证明$X-Y$与$XY$不相关．
+\end{bookquestions}
+\pbFStepKey{pbFAKq}
+\pbBSolAnchor{probexFAK}\bookanswersteprole{解}$E(\pbFMmx)=E\left[\dfrac12(X+Y+|X-Y|)\right]=\dfrac12\pbFAbs$．令$Z=X-Y\sim N(0,2(1-\rho))$，则
+\pbgap{6}
+\pbeq{\begin{pbAligned}
+ E(\pbFMmx)&=\frac12\cdot\pbFStdC\pbFMint|z|\pbFStdQ\mathrm dz\\[5bp]
+ &=\pbFStdC\int_0^{+\infty}z\pbFStdQ\mathrm dz\\[5bp]
+ &=-\pbFStdC\times\frac{4(1-\rho)}2\left.\pbFStdQ\right|_0^{+\infty}\\[5bp]
+ &=\sqrt{\frac{1-\rho}\pi},
+\end{pbAligned}}
+\pbgap{6}
+\pbeq{E(\pbFMmn)=E\left[\frac12(X+Y-|X-Y|)\right]=-\frac12\pbFAbs=-\sqrt{\frac{1-\rho}\pi}\ .}
+\bookanswersteprole{证}$\begin{pbAligned}[t]
+ \pbFDiffCov&=\pbBCov(X,XY)-\pbBCov(Y,XY)\\[4bp]
+ &=E(X^2Y)-EXE(XY)-E(Y^2X)+EYE(XY).
+\end{pbAligned}$\par
+因为$EX=EY=0$，所以
+\pbeq{\pbFDiffCov=E(X^2Y)-E(XY^2)}
+显然，由$X$，$Y$的（完全）对称性，知$E(X^2Y)=E(XY^2)$，故$\pbFDiffCov=0$，即$X-Y$与$XY$不相关．
+\end{bookexample}
+\pbgap{12}
+\pbsec{pbFCheb}{切比雪夫不等式}
+\pbgap{6}
+\begin{booktext}
+设随机变量$X$的数学期望与方差均存在，则对任意$\varepsilon>0$，
+\pbgap{5}
+\pbeq{P\{|X-EX|\geqslant\varepsilon\}\leqslant\frac{DX}{\varepsilon^2}\text{ 或 } P\{|X-EX|<\varepsilon\}\geqslant1-\frac{DX}{\varepsilon^2}\ .}
+\end{booktext}

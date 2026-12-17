@@ -1,0 +1,180 @@
+% Four editable guide maps. Native physical 363–366 (printed 346–349).
+% Exact topical labels guarded by their actual LaTeX labels; no external actions.
+\usetikzlibrary{arrows.meta,calc}
+\tikzset{
+ double14 bus/.style={draw=guideink!70!cyan,line width=.48bp},
+ double14 short/.style={guideprimary,font=\BookSectionHeadingFont\fontsize{10.7bp}{13.3bp}\selectfont,inner sep=1.02mm},
+ double14 pale/.style={guideleaf,draw=bookmapborder!70!cyan,minimum height=7.1mm,
+   font=\zhangyuSong\fontsize{9.7bp}{12.4bp}\selectfont,inner sep=1.65mm},
+ double14 panel/.style={double14 pale,align=left,font=\zhangyuSong\fontsize{9.37bp}{13.4bp}\selectfont},
+ double14 dashed/.style={double14 panel,densely dashed},
+ double14 calculation/.style={double14 pale,inner xsep=1.38mm,
+    font=\zhangyuSong\fontsize{8.65bp}{11.2bp}\selectfont},
+}
+\newcommand{\DoubleFourteenReadRange}[3]{%
+ \DoubleFourteenMapToBody{#1}{考生应能熟练画}\\\DoubleFourteenMapToBody{#1}{出平面区域 $D$。}\\[.5em]
+ \DoubleFourteenMapToBody{#1}{#2，见}\\[.17em]\DoubleFourteenMapToBody{#1}{#3}}
+\newcommand{\DoubleFourteenOpeningMap}{%
+\begin{bookguidedmap}[bookblue!80!blue]{157}
+ \node[guidehead,minimum width=38mm] (goal) at (82,0) {计算二重积分};
+ \bookmapgoalprompt{goal}
+ \node[double14 short,minimum width=25mm] (sum) at (21,20) {%
+  \DoubleFourteenMapPreview{sum}{1.和式极限}};
+ \node[double14 short,minimum width=20mm] (regions) at (41,38) {%
+  \DoubleFourteenMapPreview{regions}{2.平面区}\\\DoubleFourteenMapPreview{regions}{域$D$大观}};
+ \node[double14 short,minimum width=25.5mm] (ord) at (60,20) {%
+  \DoubleFourteenMapPreview{order}{3.交换积分}\\\DoubleFourteenMapPreview{order}{次序问题}};
+ \node[double14 short,minimum width=25mm] (sign) at (82,38) {%
+  \DoubleFourteenMapPreview{sign}{4.积分保号}\\\DoubleFourteenMapPreview{sign}{性的使用}};
+ \node[double14 short,minimum width=24mm] (sym) at (103,20) {%
+  \DoubleFourteenMapPreview{symmetry}{5.对称性}\\\DoubleFourteenMapPreview{symmetry}{的使用}};
+ \node[double14 short,minimum width=26mm] (con) at (122,38) {%
+  \DoubleFourteenMapPreview{conclusions}{6.二重积分}\\\DoubleFourteenMapPreview{conclusions}{常用结论}};
+ \node[double14 short,minimum width=25.5mm] (cal) at (143.3,20) {%
+  \DoubleFourteenMapPreview{methods}{7.二重积分}\\\DoubleFourteenMapPreview{methods}{的计算法}};
+ \draw[double14 bus] (goal.south)--(82,15) (21,15)--(143.3,15);
+ \foreach \id in {sum,regions,ord,sign,sym,con,cal} \draw[double14 bus] (\id.north)--(\id.north |- 82,15);
+
+ \node[guideprimary,minimum width=27mm] (sdetail) at (80,55) {%
+  \DoubleFourteenMapAnchor{sum}\DoubleFourteenMapToBody{sum}{1.和式极限}};
+ \bookmapdetailprompt{sdetail}
+ \node[double14 panel,text width=103mm] (sformula) at (80,69) {%
+  $\displaystyle\DoubleFourteenRiemannTitle,$\\[.8em]
+  其中 $D=\{(x,y)\mid a\le x\le b,c\le y\le d\}$};
+ \draw[double14 bus] (sdetail.south)--(sformula.north);
+
+ \node[guideprimary,minimum width=39mm] (rmap) at (86,98) {%
+  \DoubleFourteenMapAnchor{regions}\DoubleFourteenMapToBody{regions}{2.平面区域$D$大观}};
+ \bookmapdetailprompt{rmap}
+ \node[double14 pale,minimum width=30mm] (lin) at (29,118) {%
+  \DoubleFourteenMapAnchor{regions-linear}\DoubleFourteenMapToBody{regions-linear}{直角坐标系下}\\\DoubleFourteenMapToBody{regions-linear}{直线边界型}};
+ \node[double14 pale,minimum width=30mm] (cur) at (66,118) {%
+  \DoubleFourteenMapAnchor{regions-curved}\DoubleFourteenMapToBody{regions-curved}{直角坐标系下}\\\DoubleFourteenMapToBody{regions-curved}{曲线边界型}};
+ \node[double14 pale,minimum width=27mm] (pol) at (103,118) {%
+  \DoubleFourteenMapAnchor{regions-polar}\DoubleFourteenMapToBody{regions-polar}{极坐标方程型}};
+ \node[double14 pale,minimum width=24mm] (par) at (140,118) {%
+  \DoubleFourteenMapAnchor{regions-parametric}\DoubleFourteenMapToBody{regions-parametric}{参数方程型}};
+ \draw[double14 bus] (rmap.south)--(86,113) (29,113)--(140,113);
+ \foreach \id in {lin,cur,pol,par} \draw[double14 bus] (\id.north)--(\id.north |- 86,113);
+ \node[double14 pale,minimum width=31mm] (tlin) at (29,135) {%
+  \DoubleFourteenReadRange{regions-linear}{（1）—（18）}{P350–352}};
+ \node[double14 pale,minimum width=31mm] (tcur) at (66,135) {%
+  \DoubleFourteenReadRange{regions-curved}{（1）—（44）}{P353–358}};
+ \node[double14 pale,minimum width=31mm] (tpol) at (103,130) {%
+  \DoubleFourteenReadRange{regions-polar}{（1）—（15）}{P358–360}};
+ \node[double14 pale,minimum width=31mm] (tpar) at (140,130) {%
+  \DoubleFourteenReadRange{regions-parametric}{（1）—（9）}{P360–361}};
+ \foreach \id in {lin,cur,pol,par} \draw[double14 bus] (\id.south)--(t\id.north);
+\end{bookguidedmap}%
+}
+\newcommand{\DoubleFourteenMethodsMap}{%
+\begin{bookguidedmap}[bookblue!80!blue]{207}
+ \node[guideprimary,minimum width=45mm] (order) at (86,0) {%
+  \DoubleFourteenMapAnchor{order}\DoubleFourteenMapToBody{order}{3.交换积分次序问题}};
+ \node[double14 panel,text width=141mm] (ordernote) at (86,15) {%
+  若累次积分的第一个积分是（1）可积不可求积型；（2）计算困难型，则需要交换积分次序。\\[.56em]
+  可积不可求积型的一般形式：
+  $\displaystyle\int\frac{\sin x}{x}\,\mathrm dx,\ \int\frac{\cos x}{x}\,\mathrm dx,\
+  \int\frac{\ln(1+x)}{x}\,\mathrm dx,\ \int\frac1{\ln x}\,\mathrm dx,\ \int\sin x^2\,\mathrm dx,$\\[.44em]
+  $\displaystyle\int\cos x^2\,\mathrm dx,\ \int\sin\frac1x\,\mathrm dx,\ \int\cos\frac1x\,\mathrm dx,\
+  \int\frac{\tan x}{x}\,\mathrm dx,\ \int\frac{\mathrm e^x}{x}\,\mathrm dx,\
+  \int\tan x^2\,\mathrm dx,\ \int\mathrm e^{ax^2+bx+c}\,\mathrm dx\ (a\ne0)$};
+ \draw[double14 bus] (order.south)--(ordernote.north);
+
+ \node[guideprimary,minimum width=45mm] (psign) at (86,71) {%
+  \DoubleFourteenMapAnchor{sign}\DoubleFourteenMapToBody{sign}{4.积分保号性的使用}};
+ \node[double14 panel,text width=143mm] (signnote) at (86,86) {%
+  \bookcircled{1}若连续函数 $f(x,y)\ge0$ 且不恒为零，则 $\displaystyle\iint_D f(x,y)\,\mathrm d\sigma>0$。\\[.55em]
+  \bookcircled{2}若连续函数 $f(x,y)$ 满足 $\displaystyle\iint_D f(x,y)\,\mathrm d\sigma=0$，
+  且 $D$ 是任意有界闭区域，则 $f(x,y)=0$，$(x,y)\in D$};
+ \draw[double14 bus] (psign.south)--(signnote.north);
+
+ \node[guideprimary,minimum width=36mm] (sym) at (79,133) {%
+  \DoubleFourteenMapAnchor{symmetry}\DoubleFourteenMapToBody{symmetry}{5.对称性的使用}};
+ \node[double14 pale,minimum width=29mm] (normal) at (50,154) {%
+  \DoubleFourteenMapPreview{symmetry-ordinary}{5.1普通对称性}};
+ \node[double14 pale,minimum width=29mm] (swap) at (109,154) {%
+  \DoubleFourteenMapAnchor{symmetry-swap}\DoubleFourteenMapToBody{symmetry-swap}{5.2轮换对称性}};
+ \node[double14 panel,text width=53mm] (swapnote) at (109,168) {%
+  在直角坐标系下，若把 $x$ 与 $y$ 对调后，区域 $D$ 不变（或区域 $D$ 关于 $y=x$ 对称），则\\[.4em]
+  $\displaystyle \iint_D f(x,y)\,\mathrm d\sigma=\iint_D f(y,x)\,\mathrm d\sigma,$\\[.5em]
+  这就是轮换对称性};
+ \draw[double14 bus] (sym.south)--(79,149) (50,149)--(109,149) (normal.north)--(50,149) (swap.north)--(109,149) (swap.south)--(swapnote.north);
+\end{bookguidedmap}%
+}
+\newcommand{\DoubleFourteenSymMapText}[3]{%
+ #1，$\displaystyle\DoubleFourteenSymmetryCases{#2}{#3}$\par}
+\newcommand{\DoubleFourteenSymmetryMap}{%
+\begin{bookguidedmap}[bookblue!80!blue]{216}
+ \node[double14 pale,minimum width=29mm] (normal) at (85,0) {%
+  \DoubleFourteenMapAnchor{symmetry-ordinary}\DoubleFourteenMapToBody{symmetry-ordinary}{5.1普通对称性}};
+ \node[double14 panel,text width=144mm,inner ysep=2.4mm] (symbody) at (85,13.5) {%
+  \begin{minipage}{142mm}\raggedright
+  \DoubleFourteenSymMapText{（1）若 $D$ 关于 $y$ 轴对称，则}{-x}{y}
+  其中 $D_1$ 是 $D$ 在 $y$ 轴右侧的部分。\par\smallskip
+  \DoubleFourteenSymMapText{若 $D$ 关于 $x=a$（$a\ne0$）对称，则}{2a-x}{y}
+  其中 $D_1$ 是 $D$ 在 $x=a$ 右侧的部分。\par\smallskip
+  \DoubleFourteenSymMapText{（2）若 $D$ 关于 $x$ 轴对称，则}{x}{-y}
+  其中 $D_1$ 是 $D$ 在 $x$ 轴上侧的部分。\par\smallskip
+  \DoubleFourteenSymMapText{若 $D$ 关于 $y=a$（$a\ne0$）对称，则}{x}{2a-y}
+  其中 $D_1$ 是 $D$ 在 $y=a$ 上侧的部分。\par\smallskip
+  \DoubleFourteenSymMapText{（3）若 $D$ 关于原点对称，则}{-x}{-y}
+  其中 $D_1$ 是 $D$ 关于原点对称的半个部分。\par\smallskip
+  \DoubleFourteenSymMapText{（4）若 $D$ 关于 $y=x$ 对称，则}{y}{x}
+  其中 $D_1$ 是 $D$ 关于 $y=x$ 对称的半个部分
+  \end{minipage}};
+ \draw[double14 bus] (normal.south)--(symbody.north);
+
+ \node[guideprimary,minimum width=45mm] (std) at (78,157) {%
+  \DoubleFourteenMapAnchor{conclusions}\DoubleFourteenMapToBody{conclusions}{6.二重积分常用结论}};
+ \node[double14 calculation] (a) at (26,177) {$\displaystyle\DoubleFourteenCircleIntegral{(x^2+y^2)}=\frac\pi2$};
+ \node[double14 calculation] (b) at (46.63,197) {$\displaystyle\DoubleFourteenCircleIntegral{\sqrt{x^2+y^2}}=\frac{2\pi}3$};
+ \node[double14 calculation] (c) at (72.2,177) {$\displaystyle\DoubleFourteenCircleIntegral{\sqrt{1-(x^2+y^2)}}=\frac{2\pi}3$};
+ \node[double14 calculation] (d) at (98.28,197) {$\displaystyle\DoubleFourteenCircleIntegral{(1-\sqrt{x^2+y^2})}=\frac\pi3$};
+ \node[double14 calculation] (e) at (129.3,177) {$\displaystyle\DoubleFourteenCircleIntegral{\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}\right)}
+ =\frac\pi4\left(\frac1{a^2}+\frac1{b^2}\right)$};
+ \draw[double14 bus] (std.south)--(78,171.5) (26,171.5)--(129.3,171.5);
+ \foreach \id in {a,b,c,d,e} \draw[double14 bus] (\id.north)--(\id.north |- 78,171.5);
+\end{bookguidedmap}%
+}
+\newcommand{\DoubleFourteenCoordinatesMap}{%
+\begin{bookguidedmap}[bookblue!80!blue]{183}
+ \node[guideprimary,minimum width=46mm] (cycle) at (87,0) {%
+  \DoubleFourteenMapAnchor{methods}\DoubleFourteenMapToBody{methods}{7.二重积分的计算法}};
+ \node[double14 pale,minimum width=31mm] (rect) at (40,18) {%
+  \DoubleFourteenMapAnchor{methods-rect}\DoubleFourteenMapToBody{methods-rect}{二重积分的直角}\\\DoubleFourteenMapToBody{methods-rect}{坐标系积分法}};
+ \node[double14 pale,minimum width=29mm] (polar) at (107.4,18) {%
+  \DoubleFourteenMapAnchor{methods-polar}\DoubleFourteenMapToBody{methods-polar}{二重积分的极}\\\DoubleFourteenMapToBody{methods-polar}{坐标系积分法}};
+ \node[double14 pale,minimum width=34mm] (change) at (141,18) {%
+  \DoubleFourteenMapAnchor{methods-change}\DoubleFourteenMapToBody{methods-change}{二重积分的换元法}};
+ \draw[double14 bus] (cycle.south)--(87,13.5) (40,13.5)--(141,13.5);
+ \foreach \id in {rect,polar,change} \draw[double14 bus] (\id.north)--(\id.north |- 87,13.5);
+ \node[double14 panel,text width=59mm] (rformula) at (40,36.5) {%
+  $\displaystyle\DoubleFourteenRecX,$\\[.4em]
+  $\varphi_1(x)\le y\le\varphi_2(x),a\le x\le b$。\\[.45em]
+  $\displaystyle\DoubleFourteenRecY,$\\[.42em]
+  $\psi_1(y)\le x\le\psi_2(y),c\le y\le d$};
+ \node[double14 panel,text width=75.5mm] (pformula) at (112,36.5) {%
+  $\displaystyle\DoubleFourteenPolar{\alpha}{\beta}{r_1(\theta)}{r_2(\theta)}$\\[.3em]
+  （极点 $O$ 在区域 $D$ 外部）。\\[.4em]
+  $\displaystyle\DoubleFourteenPolar{\alpha}{\beta}{0}{r(\theta)}$\\[.3em]
+  （极点 $O$ 在区域 $D$ 边界上）。\\[.4em]
+  $\displaystyle\DoubleFourteenPolar{0}{2\pi}{0}{r(\theta)}$\\[.3em]
+  （极点 $O$ 在区域 $D$ 内部）};
+ \draw[double14 bus] (rect.south)--(rformula.north) (polar.south)--(pformula.north);
+ \node[double14 panel] (ucompare) at (42,106) {$\text{对比：}\displaystyle\DoubleFourteenCompareChange$};
+ \node[double14 dashed] (ucompareitems) at (33,126) {%
+  \bookcircled{1}$f(x)\to f[\varphi(t)]$。\\[.5em]
+  \bookcircled{2}$\displaystyle\int_a^b\to\int_\alpha^\beta$。\\[.5em]
+  \bookcircled{3}$\mathrm dx\to\varphi'(t)\,\mathrm dt$};
+ \node[double14 panel] (cformula) at (108,126) {$\displaystyle\DoubleFourteenChange$};
+ \node[double14 dashed] (citems) at (108,150) {%
+  \bookcircled{1}$f(x,y)\to f[x(u,v),y(u,v)]$。\\[.5em]
+  \bookcircled{2}$\displaystyle\iint_{D_{xy}}\to\iint_{D_{uv}}$。\\[.5em]
+  \bookcircled{3}$\mathrm dx\,\mathrm dy\to
+  \displaystyle\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\,\mathrm du\,\mathrm dv$};
+ \draw[double14 bus] ([xshift=9.8mm]change.south)--(150.8,101) (42,101)--(153,101)
+  (42,101)--(ucompare.north) (153,101)--(cformula.north -| 153,101)
+  ([xshift=-9mm]ucompare.south)--(ucompareitems.north) (cformula.south)--(citems.north);
+\end{bookguidedmap}%
+}

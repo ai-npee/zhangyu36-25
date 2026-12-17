@@ -1,0 +1,55 @@
+% Original printed 406. Continues only Example 15.26; opens tractrix Example 15.27.
+即 $\frac{\mathrm dy}{\mathrm dt}+\frac1{40}y=\frac{50}{3}$，也即
+$y'+\frac1{40}y=\frac{50}{3}$，此为一阶线性微分方程，用公式法求得
+\[
+ y(t)=\mathrm e^{-\int\frac1{40}\,\mathrm dt}
+ \left(\int\frac{50}{3}\mathrm e^{\int\frac1{40}\,\mathrm dt}\,\mathrm dt+C\right)
+ =C\mathrm e^{-\frac t{40}}+\frac{2\,000}{3}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又 $y(0)=0$，得 $C=-\frac{2\,000}{3}$，于是
+$y(t)=\frac{2\,000}{3}(1-\mathrm e^{-\frac t{40}})$。
+\end{bookcjkbody}
+
+\bookanswerstep{}从池中流出的污染物的质量浓度为
+\[
+ \frac{y(t)}{10\,000}=\frac{1-\mathrm e^{-\frac t{40}}}{15}\,(\mathrm{kg}/\mathrm{m}^3),
+\]
+令 $\frac{1-\mathrm e^{-\frac t{40}}}{15}=\frac1{30}$，解得 $t=40\ln2\ \mathrm{min}$，
+故经过 $40\ln2\ \mathrm{min}$，从池中流出的污染物的质量浓度为 $\frac1{30}\ \mathrm{kg}/\mathrm{m}^3$。
+\end{bookexample}
+
+\OdeModelNumbered{rate-direction}{见到“$P$ 点的运动方向始终指向 $Q$ 点”，立即寻找\bookcircled{1}信息点 $A$：$P$ 点处的切线斜率；\bookcircled{2}信息点 $B$：$PQ$ 连线与水平线夹角的正切值。令\bookcircled{1} $=$ \bookcircled{2}（注意正负）。}
+\begin{bookexample}[example-15-27]
+在 $xOy$ 平面上，设 $|PQ|=1$，初始时刻 $P$ 在原点，$Q$ 在 $(1,0)$ 点，若
+$P$ 点沿着 $y$ 轴的正方向移动，且 $Q$ 点的运动方向始终指向 $P$ 点，求 $Q$ 点的运动轨迹。
+\bookrole{解}\booknavigationlink{ode15-fig-tractrix}{如图所示}，当 $P$ 点沿着 $y$ 轴向上移动时，记 $Q$ 点的轨迹形成曲线 $y=y(x)$。
+并设曲线上 $Q$ 点的坐标为 $(x,y)$，$P$ 点坐标为 $(0,Y)$，由 $|PQ|=1$，所以
+\par\noindent
+\begin{minipage}[c]{.68\linewidth}
+\[
+ x^2+(y-Y)^2=1,\quad \text{即}\quad y-Y=-\sqrt{1-x^2}.
+\]
+由题意，$QP$ 的方向就是曲线 $y=y(x)$ 在 $(x,y)$ 点的切线方向，故
+\[
+ \frac{\mathrm dy}{\mathrm dx}=\frac{y-Y}{x}=-\frac{\sqrt{1-x^2}}x.
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.30\linewidth}
+\centering\OdeTractrixFigure
+\end{minipage}\par
+积分得
+\[
+ y=-\int\frac{\sqrt{1-x^2}}x\,\mathrm dx.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $x=\cos t$，则 $\mathrm dx=-\sin t\,\mathrm dt$，
+\begin{align*}
+ y&=-\int\frac{\sqrt{1-x^2}}x\,\mathrm dx=\int\frac{\sin^2 t}{\cos t}\,\mathrm dt\\
+  &=\int\left(\frac1{\cos t}-\cos t\right)\,\mathrm dt
+   =\ln\left|\frac{1+\sin t}{\cos t}\right|-\sin t+C.
+\end{align*}
+\bookproseparagraph 将 $\cos t=x,\ \sin t=\sqrt{1-x^2}$ 代入，得
+\[
+ y=\ln\frac{1+\sqrt{1-x^2}}{x}-\sqrt{1-x^2}+C.
+\]

@@ -1,0 +1,61 @@
+% Local syntax/figure support, using the shared Higher Math appendix counters and labels.
+\providecommand\LATAppendixAssetDir{./assets/}
+\newcommand\LATM[1]{\symbfit{#1}}
+\newcommand\LATUpper[1]{\symbf{#1}}
+\newcommand\LATt{^{\mathrm T}}
+\newcommand\LATRank{\operatorname{r}}
+\newcommand\LATSpan{\operatorname{span}}
+\newcommand\LATMat[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand\LATDet[1]{\begin{vmatrix}#1\end{vmatrix}}
+\newcommand\LATEq[1]{\par\noindent\makebox[\linewidth][c]{$\displaystyle#1$}\par}
+\newcommand\LATNewPage{\par\clearpage}
+\newcommand\LATPart[2]{\par\noindent\hspace*{\BookParagraphIndent}\phantomsection\label{#1}#2\ignorespaces}
+\newcommand\LATPick{\AppendixChoiceBlank}
+\newcommand\LATFill{\rule[-.3bp]{14mm}{.43bp}}
+\newcommand\LATC[1]{\bookcircled{#1}}
+\newcommand\LATFour[4]{\bookchoices[mode=four,label=cnparen]{#1}{#2}{#3}{#4}}
+\newcommand\LATTwo[4]{\bookchoices[mode=two,label=cnparen]{#1}{#2}{#3}{#4}}
+\newcommand\LATVert[4]{\bookchoices[mode=vertical,label=cnparen]{#1}{#2}{#3}{#4}}
+\newcommand\LATOnlyOne{{\BookSectionHeadingFont（仅数学一）}}
+\newcommand\LATRectOpts[1]{\par\noindent
+  {\hspace*{\dimexpr\BookParagraphIndent+.45em\relax}\begin{minipage}{.65\linewidth}#1\end{minipage}}%
+  \hfill\input{pages/figures/figure-161-001.tex}\par}
+\newcommand\LATChoice[1]{{（#1）}}
+% Source proof/solution wording and title. The top of physical 180 has the tail of 51.
+% Use the same glyph capsule as the common package, patching only title and pagebreak.
+\makeatletter
+\newcommand{\LATAnswerHeadSource}{%
+ \par\nointerlineskip\vspace*{4mm}%
+ \phantomsection\label{la_appendix_answers}\bookmark[level=1,dest=\@currentHref]{解答}%
+ \noindent\makebox[\linewidth][c]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+   \colorlet{appendixbadgeink}{cyan!77!blue}
+   \path[draw=appendixbadgeink,line width=.55bp,fill=appendixbadgeink!92]
+     (-6.5,-3)--(-8.2,3.5) to[out=22,in=158] (8.2,3.5)--(6.5,-3)
+     to[out=158,in=22](-6.5,-3)--cycle;
+   \draw[appendixbadgeink!65!white,line width=.38bp]
+     (-6.05,-2.45)--(-7.44,3.22) to[out=20,in=160] (7.44,3.22)--(6.05,-2.45);
+   \path[draw=appendixbadgeink,line width=.33bp,fill=appendixbadgeink!86]
+     (-8.7,3.66) to[out=140,in=115](-9.87,2.85)--(-7.8,-3.34)
+     to[out=-60,in=-35](-6.94,-3.18)--cycle;
+   \path[draw=appendixbadgeink,line width=.33bp,fill=appendixbadgeink!86]
+     (8.7,3.66) to[out=40,in=65](9.87,2.85)--(7.8,-3.34)
+     to[out=-120,in=-145](6.94,-3.18)--cycle;
+   \node[text=white,font=\zhangyuSong\fontsize{13bp}{15bp}\selectfont]
+     at (0,.52) {解答};
+  \end{tikzpicture}}%
+ \par\nobreak\addvspace{5.7mm}}
+\makeatother
+\newcommand\LATAnswerHead{%
+  \LATAnswerHeadSource
+  % Leave the genuine paper breathing room. The promotion code/instructions were not rebuilt.
+  \par\vspace*{2.2mm}}
+\NewCommandCopy\LATRole\bookrolelabel
+\newcommand\LATAnswerCompound[1]{\begingroup
+ \renewcommand\bookrolelabel[2][]{}
+ \AppendixAnswer[\relax]{#1}\endgroup}
+\newcommand\LATNextPart[1]{\par\noindent\hspace*{\BookParagraphIndent}\AppendixAnswerPart{#1}}
+\newcommand\LATAnswerAt[1]{\phantomsection\label{#1}}
+\newcommand\LATPa[1]{\par\noindent\hspace*{\BookParagraphIndent}#1}
+\newcommand\LATAnswerMeasure{\fontsize{10.0bp}{16.25bp}\selectfont\lineskiplimit=1.05bp\lineskip=1.65bp}
+\newcommand\LATCompactMatrix{\setlength\arraycolsep{4.2bp}\renewcommand\arraystretch{1.06}}

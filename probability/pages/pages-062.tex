@@ -1,0 +1,49 @@
+% source-page: pages-062
+\pbturn
+\begin{booktext}
+\indent\pbBInline\phantomsection\label{pbEDDindependent}$X\sim p_k$，$Y\sim q_k$，$X$，$Y$独立且取值在某一集合，可考$Z=X+Y$，$XY$，$\max\{X,Y\}$，$\min\{X,Y\}$等，这是重点，比如：
+\setcounter{pbring}{0}
+\pbEp{pbEDDSum}$\,Z=X+Y$，且$X$，$Y$独立并取非负整数，则
+\pbeq{\begin{pbAligned}
+ P\{Z=k\}&=P\{X+Y=k\}\\[2bp]
+ &=P\{X=0\}P\{Y=k\}+P\{X=1\}P\{Y=k-1\}+\cdots+P\{X=k\}P\{Y=0\}\\[2bp]
+ &=p_0q_k+p_1q_{k-1}+\cdots+p_kq_0\ ,\quad k=0\ ,\ 1\ ,\ 2\ ,\ \cdots.
+\end{pbAligned}}
+\pbgap{4}
+\pbEp{pbEDDMax}$\,Z=\max\{X,Y\}$，且$X$，$Y$独立并取非负整数，则
+\pbeq{\begin{pbAligned}
+ P\{Z=k\}&=P\{\max\{X,Y\}=k\}\\[2bp]
+ &=P\{X=k,Y=k\}+P\{X=k,Y=k-1\}+\cdots+P\{X=k,Y=0\}+{}\\[2bp]
+ &\quad P\{X=k-1,Y=k\}+P\{X=k-2,Y=k\}+\cdots+P\{X=0,Y=k\}\\[2bp]
+ &=p_kq_k+p_kq_{k-1}+\cdots+p_kq_0+p_{k-1}q_k+p_{k-2}q_k+\cdots+p_0q_k\ ,\quad k=0\ ,\ 1\ ,\ 2\ ,\ \cdots.
+\end{pbAligned}}
+\pbgap{4}
+\pbEp{pbEDDMin}$\,Z=\min\{X,Y\}$，且$X$，$Y$独立，$0\leqslant X$，$Y\leqslant l$，$l$为正整数，$X$，$Y$取整数时，
+\pbeq{\begin{pbAligned}
+ P\{Z=k\}&=P\{\min\{X,Y\}=k\}\\[2bp]
+ &=P\{X=k,Y=k\}+P\{X=k,Y=k+1\}+\cdots+P\{X=k,Y=l\}+{}\\[2bp]
+ &\quad P\{X=k+1,Y=k\}+P\{X=k+2,Y=k\}+\cdots+P\{X=l,Y=k\}\\[2bp]
+ &=p_kq_k+p_kq_{k+1}+\cdots+p_kq_l+p_{k+1}q_k+p_{k+2}q_k+\cdots+p_lq_k\ ,\quad k=0\ ,\ 1\ ,\ 2\ ,\ \cdots,\ l.
+\end{pbAligned}}
+\end{booktext}
+\pbEThin
+\begin{bookexample}[probexEAA]
+设随机变量$X$与$Y$相互独立，且$X$服从参数为$\lambda$的\bookcrossref{pbBPoisson}{泊松分布}，
+\pbeq{Y\sim \pbEPair{-1}{1}{\dfrac14}{\dfrac34},}
+\noindent 求$Z=XY$的概率分布．
+\begin{booksolution}
+\pbESol{probexEAA}已知$P\{X=k\}=\dfrac{\lambda^k}{k!}\mathrm e^{-\lambda}(k=0,1,\cdots)$，$Y$可能取值为$-1$，$1$，$X$与$Y$相互独立，故$Z=XY$可能取值为$0$，$\pm1$，$\pm2$，$\cdots$，$\pm k$，$\cdots$，其概率分布为
+\pbeq{P\{Z=XY=0\}=P\{X=0\}=\mathrm e^{-\lambda}\ ,}
+\pbeq{P\{Z=XY=k\}=P\{X=k,Y=1\}=P\{X=k\}P\{Y=1\}=\frac34\frac{\lambda^k}{k!}\mathrm e^{-\lambda}\ ,\quad k=1\ ,\ 2\ ,\ 3\ ,\ \cdots,}
+\pbgap{4}
+\pbeq{P\{Z=XY=-k\}=P\{X=k\}P\{Y=-1\}=\frac14\frac{\lambda^k}{k!}\mathrm e^{-\lambda}\ ,\quad k=1\ ,\ 2\ ,\ 3\ ,\ \cdots.}
+\end{booksolution}
+\end{bookexample}
+\pbgap{10}
+\pbBTopic{pbECC}{\texorpdfstring{（连续型，连续型）$\to$连续型}{（连续型，连续型）→连续型}}
+\pbBHeading{pbECDF}{分布函数法}
+\begin{booktext}
+设$(X,Y)\sim f(x,y)$，$Z=g(X,Y)$，则
+\pbeq{F_Z(z)=P\{g(X,Y)\leqslant z\}=\iint\limits_{g(x,y)\leqslant z}f(x,y)\mathrm dx\mathrm dy\ ,}
+\pbeq{f_Z(z)=F_Z'(z)\ .}
+\end{booktext}

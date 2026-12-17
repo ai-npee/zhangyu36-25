@@ -1,0 +1,52 @@
+% Source page: pages-149
+\textbf{写出 $\int_a^x f(t)\,\mathrm dt$。}
+
+\booknumberedheading{在 $f$ 或 $g$ 中，有一个函数值常为 $0$ 或 $1$，故要用好}
+\[
+f(a)=0,\quad \int_a^a f(x)\,\mathrm dx=0,\quad e^0=1,
+\]
+\textbf{凑成}
+\[
+\begin{gathered}
+f(b)=f(b)-f(a),\\
+\int_a^b f(x)\,\mathrm dx=\int_a^b f(x)\,\mathrm dx-\int_a^a f(x)\,\mathrm dx,\\
+e-1=e^1-e^0.
+\end{gathered}
+\]
+
+\begin{bookexample}[example-6-22]
+设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(x)>0$，$a>0$，证明存在 $\xi\in(a,b)$，使得
+\[
+\text{\SixCauchyPrintedCue}.
+\]
+\bookrole{证}令 $h(x)=x^2$，$g(x)=\int_a^x f(t)\,\mathrm dt$，在 $[a,b]$ 上应用柯西中值定理，存在 $\xi\in(a,b)$，使得
+\[
+\frac{h(b)-h(a)}{g(b)-g(a)}
+=\frac{b^2-a^2}{\int_a^b f(x)\,\mathrm dx}
+=\frac{h'(\xi)}{g'(\xi)}
+=\frac{2\xi}{f(\xi)}.
+\]
+即得证。
+\end{bookexample}
+
+\booknumberedheading{若再增加难度，令 $f(a)=0$（或通过 $\lim_{x\to a}\frac{f(x)}{x-a}=1$ 及 $f(x)$ 在 $x=a$ 处连续得到 $f(a)=0$）。}
+\[
+f(\xi)=f(\xi)-f(a)\booklongequal{\text{拉格朗日中值定理}}f'(\eta)(\xi-a),
+\]
+其中 $\eta\in(a,\xi)$，代入
+\[
+\frac{b^2-a^2}{\int_a^b f(x)\,\mathrm dx}=\frac{2\xi}{f(\xi)},
+\]
+则
+\[
+f'(\eta)(b^2-a^2)=\frac{2\xi}{\xi-a}\int_a^b f(x)\,\mathrm dx.
+\]
+这种考题曾在考研中出现过，不过稍有些过于“堆积”知识，反而失了精彩，不如点到为止。
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-6-23]
+设函数 $f(x)=\int_1^x e^{t^2}\,\mathrm dt$。证明：
+\begin{bookquestions}
+ \item 存在 $\xi\in(1,2)$，使得 $f(\xi)=(2-\xi)e^{\xi^2}$；
+ \item 存在 $\eta\in(1,2)$，使得 $f(2)=\ln2\cdot\eta e^{\eta^2}$。
+\end{bookquestions}

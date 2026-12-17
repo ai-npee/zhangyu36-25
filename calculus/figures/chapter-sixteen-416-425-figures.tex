@@ -1,0 +1,110 @@
+% Original print 417, 418, 423, 425. One genuine tangent figure and print-blue cues.
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\tikzset{
+ s16 local node/.style={inner sep=0pt,outer sep=0pt},
+ s16 axis/.style={draw=bookblack,line width=.44bp,-{Stealth[length=1.65mm,width=1.16mm]}},
+ s16 solid/.style={draw=bookblack,line width=.51bp,line cap=round,line join=round},
+ s16 asymptote/.style={draw=bookblack,line width=.42bp,dash pattern=on 2.1bp off 1.75bp},
+ s16 label/.style={font=\fontsize{8.3bp}{9.45bp}\selectfont,inner sep=.38mm,outer sep=0pt},
+ s16 cue line/.style={draw=bookblue,line width=.51bp},
+ s16 cue arrow/.style={s16 cue line,-{Stealth[length=1.5mm,width=1.0mm]}},
+ s16 cue note/.style={text=bookblue,inner sep=0pt,outer sep=0pt,font=\zhangyuHand\fontsize{9bp}{10.8bp}\selectfont},
+}
+\newcommand{\SeriesSixteenBatchFigLink}[2]{%
+ \IfRefUndefinedExpandable{series16-label-fig-#1}{#2}{\booknavigationlink{series16-fig-#1}{#2}}}
+\newcommand{\SeriesSixteenTangentFigure}{%
+ \begin{tikzpicture}[x=3.72mm,y=5.25mm,every node/.append style={s16 label}]
+  \node[s16 local node] at (-1.59,2.83) {\booknavigationanchor{series16-fig-tangent}\label{series16-label-fig-tangent}};
+  \draw[s16 axis] (-2.03,0)--(9.50,0) node[right] {$x$};
+  \draw[s16 axis] (0,-2.25)--(0,2.65) node[above left] {$y$};
+  \node[below right] at (0,0) {$O$};
+  \foreach \n in {0,1,2}{
+   \draw[s16 asymptote] ({(\n+.5)*pi},-2.05)--({(\n+.5)*pi},2.12);
+   % x=k*pi+arctan(y) is a one-pass, exactly separated branch of y=tan(x).
+   \draw[s16 solid] plot[smooth,variable=\v,domain=-2:1.91,samples=53]
+      ({\n*pi+atan(\v)*pi/180},{\v});
+  }
+  \node[below right,inner xsep=.23mm] at ({pi/2},0) {$\frac\pi2$};
+  \node[below right,inner xsep=.18mm] at ({pi},0) {$\pi$};
+  \node[below right,inner xsep=.23mm] at ({3*pi/2},0) {$\frac{3\pi}2$};
+  \node[below right,inner xsep=.18mm] at ({2*pi},0) {$2\pi$};
+  \node[below right,inner xsep=.23mm] at ({5*pi/2},0) {$\frac{5\pi}2$};
+ \end{tikzpicture}%
+}
+% Underline only the term offset marked in print, not the following root/minus.
+\newcommand{\SeriesSixteenUnderSumLeft}[1]{%
+ \mathord{\hbox{\tikz[baseline=(local.base)]{
+  \node[s16 local node] (local) {$\displaystyle#1$};
+  \begin{scope}[overlay]
+   \draw[s16 cue line] ([yshift=-.45mm]local.south west)--([yshift=-.45mm]local.south east);
+   \node[s16 cue note,anchor=north west] (note) at ([yshift=-4.9mm]local.south west) {条件收敛};
+   \draw[s16 cue arrow] ([xshift=2.3mm,yshift=-.46mm]local.south west)
+    to[out=-70,in=171] ([xshift=4.8mm,yshift=.3mm]note.north west);
+  \end{scope}
+ }}}}
+\newcommand{\SeriesSixteenUnderSumRight}[1]{%
+ \mathord{\hbox{\tikz[baseline=(local.base)]{
+  \node[s16 local node] (local) {$\displaystyle#1$};
+  \begin{scope}[overlay]
+   \draw[s16 cue line] ([yshift=-.45mm]local.south west)--([yshift=-.45mm]local.south east);
+   \node[s16 cue note,anchor=west] (note) at ([xshift=3.2mm,yshift=-3.15mm]local.south east) {发散};
+   \draw[s16 cue arrow] ([xshift=1.5mm,yshift=-.47mm]local.south west)
+    to[out=-38,in=176] ([xshift=-.7mm]note.west);
+  \end{scope}
+ }}}}
+\newsavebox{\SeriesSixteenLeftFraction}
+\newsavebox{\SeriesSixteenComparisonRightRadicand}
+\newsavebox{\SeriesSixteenDifferentialSuffix}
+% The sum-pair is built from contiguous natural math boxes. Overlays only
+% measure subformulas and exclude the root sign, outer sum and punctuation.
+\newcommand{\SeriesSixteenCompareCue}{%
+ \begingroup
+ \sbox{\SeriesSixteenLeftFraction}{$\displaystyle\frac{x}{1-x}$}%
+ \sbox{\SeriesSixteenComparisonRightRadicand}{$\displaystyle 2x$}%
+ \sbox{\SeriesSixteenDifferentialSuffix}{$\displaystyle\,\mathrm dx$}%
+ \mathord{\hbox{\tikz[baseline=(lhs.base)]{
+  \node[s16 local node,anchor=base west] (lhs) at (0,0)
+   {$\displaystyle\sum_{n=2}^\infty\int_0^{1/n}\sqrt{\frac{x}{1-x}}\,\mathrm dx$};
+  \node[s16 local node,anchor=base west] (lt) at ([xshift=3.2pt]lhs.base east) {$<$};
+  \node[s16 local node,anchor=base west] (sum) at ([xshift=3.2pt]lt.base east) {$\displaystyle\sum_{n=2}^\infty$};
+  \node[s16 local node,anchor=base west] (bound) at ([xshift=.8pt]sum.base east)
+   {$\displaystyle\int_0^{1/n}\sqrt{2x}\,\mathrm dx$};
+  \node[s16 local node,anchor=base west] (eq) at ([xshift=3.2pt]bound.base east) {$=$};
+  \node[s16 local node,anchor=base west] (rhs) at ([xshift=3.2pt]eq.base east)
+   {$\displaystyle\frac{2\sqrt2}{3}\sum_{n=2}^\infty\frac1{n^{3/2}},$};
+  \begin{scope}[overlay]
+   \coordinate (lrad) at ([xshift=-\dimexpr\wd\SeriesSixteenDifferentialSuffix+\wd\SeriesSixteenLeftFraction/2+.35pt\relax,
+      yshift=\dimexpr(\ht\SeriesSixteenLeftFraction-\dp\SeriesSixteenLeftFraction)/2\relax]lhs.base east);
+   \coordinate (rrad) at ([xshift=-\dimexpr\wd\SeriesSixteenDifferentialSuffix+\wd\SeriesSixteenComparisonRightRadicand/2+.22pt\relax,
+      yshift=\dimexpr(\ht\SeriesSixteenComparisonRightRadicand-\dp\SeriesSixteenComparisonRightRadicand)/2\relax]bound.base east);
+   \draw[s16 cue line] (lrad) ellipse
+     [x radius=\dimexpr\wd\SeriesSixteenLeftFraction/2+1.6pt\relax,
+      y radius=\dimexpr(\ht\SeriesSixteenLeftFraction+\dp\SeriesSixteenLeftFraction)/2+1.7pt\relax];
+   \draw[s16 cue line] (rrad) ellipse
+     [x radius=\dimexpr\wd\SeriesSixteenComparisonRightRadicand/2+1.0pt\relax,
+      y radius=\dimexpr(\ht\SeriesSixteenComparisonRightRadicand+\dp\SeriesSixteenComparisonRightRadicand)/2+1.55pt\relax];
+   \draw[s16 cue line] ([xshift=-1.1pt,yshift=-1.45pt]bound.south west)
+      rectangle ([xshift=1.1pt,yshift=1.25pt]bound.north east);
+   \draw[s16 cue arrow] ([xshift=3.18mm,yshift=-3.1mm]lrad)
+      to[out=-28,in=-105] ([yshift=-2.7mm]rrad);
+   \node[s16 cue note,anchor=north west] (answer) at ([xshift=-4.9mm,yshift=-3.3mm]bound.south east)
+      {$\displaystyle\frac{2\sqrt2}{3}\cdot\frac1{n^{3/2}}$};
+   \draw[s16 cue line] ([xshift=-1.95mm,yshift=-1.1pt]bound.south east)--++(1.08mm,-1.63mm)
+    ([xshift=-2.42mm,yshift=-1.1pt]bound.south east)--++(1.08mm,-1.63mm);
+  \end{scope}
+ }}}\endgroup}
+\newcommand{\SeriesSixteenSeparateSequenceCue}[1]{%
+ \mathord{\hbox{\tikz[baseline=(body.base)]{
+  \node[s16 local node] (body) {$\displaystyle#1$};
+  \begin{scope}[overlay]
+   \draw[s16 cue line,decorate,decoration={snake,segment length=3.45mm,amplitude=.38mm}]
+       ([yshift=-1.45pt]body.south west)--([yshift=-1.45pt]body.south east);
+   \node[s16 cue note,anchor=north] (note)
+       at ([yshift=-6.6mm]body.south) {分离 $a_n$、$a_{n+1}$ 至不等号两边};
+   \draw[s16 cue arrow] ([xshift=-2.5mm,yshift=-1.15mm]body.south)
+       to[out=-63,in=117] ([yshift=.40mm]note.north);
+  \end{scope}
+ }}}}
+
+\newcommand{\SeriesSixteenBoxSlot}{%
+ \mathord{\vcenter{\hbox{\begingroup\fboxsep=0pt\fbox{\rule{.58em}{0pt}\rule{0pt}{.58em}}\endgroup}}}}

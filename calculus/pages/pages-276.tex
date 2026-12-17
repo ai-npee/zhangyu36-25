@@ -1,0 +1,100 @@
+% Print 276 / source physical 293. Continuation of Example 11.16, left printed cue has one known target.
+\par\noindent
+\begin{tikzpicture}[x=1mm,y=-1mm]
+ \node[inteq printed equation] (sub) at (55,0) {\IntEqCueMath{\booklongequal{\text{令 }x-\pi=t}}};
+ \node[inteq printed equation] (sinc) at ([xshift=.8mm]sub.base east)
+  {\IntEqCueMath{\int_0^\pi\frac{\sin x}{x}\,\mathrm dx}};
+ \node[inteq printed equation] at (sinc.base east)
+  {\IntEqCueMath{{}+\int_0^\pi\frac{\sin(t+\pi)}{t+\pi}\,\mathrm d(t+\pi)}};
+ \node[inteq printed note,align=left] (extend) at (0,7)
+   {并不是反常积分．因 $\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$，\\[1.9mm]所以是正常积分};
+ \draw[inteq printed arrow] (sinc.south) to[out=203,in=0] ([xshift=3mm]extend.east);
+ \node[inteq printed equation] at (55,15)
+  {\IntEqCueMath{=\int_0^\pi\frac{\sin x}{x}\,\mathrm dx-\int_0^\pi\frac{\sin x}{x+\pi}\,\mathrm dx}};
+ \node[inteq printed equation] (mean) at (46,29)
+  {\IntEqCueMath{\booklongequal{\text{第一积分中值定理}}
+        \frac1{\xi_1}\int_0^\pi\sin x\,\mathrm dx
+        -\frac1{\xi_2+\pi}\int_0^\pi\sin x\,\mathrm dx}};
+ \node[inteq printed equation,font=\fontsize{8.45bp}{11bp}\selectfont]
+   at ([xshift=.6mm]mean.base east) {（$\xi_1,\xi_2$ 介于 $0$ 与 $\pi$ 之间）};
+ \node[inteq printed equation] at (55,44)
+   {\IntEqCueMath{=2\left(\frac1{\xi_1}-\frac1{\xi_2+\pi}\right)>0,}};
+\end{tikzpicture}\par
+从而 $\displaystyle\int_0^{2\pi}\frac{\sin x}{x}\,\mathrm dx>0$。
+\end{bookexample}
+
+\begin{booknote}
+由本题可知，若求 $f(x)=\displaystyle\int_0^x\frac{\sin t}{t}\,\mathrm dt$ 在 $[0,2\pi]$ 的零点个数，则只需再求
+$f'(x)=\dfrac{\sin x}{x}$，分 $(0,\pi)$ 与 $(\pi,2\pi)$ 讨论即可。
+\end{booknote}
+
+\begin{bookexample}[example-11-17]
+设 $I=\displaystyle\int_0^{\frac32\pi}\frac{\cos x}{2x-3\pi}\,\mathrm dx$，则 $I$\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{恒正}{恒负}{存在零点}{发散}
+\bookrole{解}应选(A)。
+
+% Original one proof scene; each annotation attaches to its respective operand.
+\noindent
+\begin{tikzpicture}[x=1mm,y=-1mm]
+ \path (0,0) (159,0);
+ \node[inteq printed equation] (change) at (30,0)
+  {\IntEqCueMath{\int_0^{\frac32\pi}\frac{\cos x}{2x-3\pi}\,\mathrm dx
+   \booklongequal{\text{令 }t=\frac32\pi-x}\frac12\int_0^{\frac32\pi}\frac{\sin t}{t}\,\mathrm dt}};
+ \node[inteq printed note] (read) at (102,0) {区间再现换元，被积函数简单易看};
+ \draw[inteq printed arrow] ([xshift=-7mm]change.north east) to[out=26,in=145]
+   ([xshift=14mm,yshift=1mm]read.north west);
+
+ \node[inteq printed equation] (split) at (30,18)
+  {\IntEqCueMath{=\frac12\int_0^{\frac\pi2}\frac{\sin t}{t}\,\mathrm dt+
+     \frac12\int_{\frac\pi2}^\pi\frac{\sin t}{t}\,\mathrm dt}};
+ \node[inteq printed equation] (last) at ([xshift=.1mm]split.base east)
+  {\IntEqCueMath{{}+\frac12\int_\pi^{\frac32\pi}\frac{\sin t}{t}\,\mathrm dt}};
+ \node[inteq printed note] (step) at (125,18) {积分可换，$u+\pi=t$};
+ \draw[inteq printed arrow] ([xshift=1mm]last.east)--([xshift=-1.3mm]step.west);
+
+ \node[inteq printed equation] (keep) at (30,36)
+  {\IntEqCueMath{=\frac12\int_0^{\frac\pi2}\frac{\sin t}{t}\,\mathrm dt+
+     \frac12\int_{\frac\pi2}^\pi\frac{\sin t}{t}\,\mathrm dt}};
+ \node[inteq printed equation] (replace) at ([xshift=.1mm]keep.base east)
+  {\IntEqCueMath{{}-\frac12\int_0^{\frac\pi2}\frac{\sin u}{\pi+u}\,\mathrm du}};
+ \node[inteq printed note] (same) at (134,36) {换到同一区间};
+ \draw[inteq printed arrow] ([xshift=.8mm]replace.east)--([xshift=-1.2mm]same.west);
+ \node[inteq printed note] at ([xshift=1mm,yshift=5mm]replace.north west) {$\parallel\;u+\pi=t$};
+ \draw[inteq printed relation] (42,44) to[out=-18,in=198] ([xshift=5mm,yshift=-2.5mm]replace.south west);
+
+ \node[inteq printed equation] (combine) at (30,56) {\IntEqCueMath{=\frac12\int_0^{\frac\pi2}}};
+ \node[inteq printed equation] (positive-one) at (combine.base east)
+  {\IntEqCueMath{\left(\frac1t-\frac1{\pi+t}\right)}};
+ \node[inteq printed equation] (positive-two) at (positive-one.base east)
+  {\IntEqCueMath{\sin t\,\mathrm dt}};
+ \node[inteq printed equation] (positive-three) at (positive-two.base east)
+  {\IntEqCueMath{{}+\frac12\int_{\frac\pi2}^\pi\frac{\sin t}{t}\,\mathrm dt}};
+ \foreach \name/\d in {positive-one/2.7,positive-two/2.7,positive-three/2.5}{
+   \node[inteq printed note] (subcue-\name) at ([xshift=\d mm,yshift=-8.0mm]\name.south) {$>0$};
+   \draw[inteq printed arrow] ([yshift=-.65mm]\name.south) to[out=-72,in=173]
+    ([xshift=-1mm,yshift=.2mm]subcue-\name.west);
+ }
+ \node[inteq printed equation] (positive-final) at (30,70) {\IntEqCueMath{{}>0,}};
+ \node[inteq printed note] (sign) at (39,77) {保号性};
+ \draw[inteq printed arrow] ([xshift=1mm,yshift=-.5mm]positive-final.south west)
+    to[out=-74,in=160] ([xshift=-1mm]sign.west);
+\end{tikzpicture}\par
+故选(A)。
+\end{bookexample}
+
+\bookneedspace{32mm}
+\begin{bookexample}[example-11-18]
+证明：$F(x)=\displaystyle\int_x^{x+2\pi}\mathrm e^{\sin t}\sin t\,\mathrm dt>0$。
+\bookrole{证}
+\par\noindent\hfil
+\begin{tikzpicture}[x=1mm,y=-1mm]
+ \node[inteq printed equation] (period) at (0,0)
+  {\IntEqCueMath{F(x)=\int_x^{x+2\pi}\mathrm e^{\sin t}\sin t\,\mathrm dt}};
+ \node[inteq printed equation] at (period.base east)
+  {\IntEqCueMath{{}=\int_0^{2\pi}\mathrm e^{\sin t}\sin t\,\mathrm dt
+   =\int_0^\pi\mathrm e^{\sin t}\sin t\,\mathrm dt+\int_\pi^{2\pi}\mathrm e^{\sin t}\sin t\,\mathrm dt}};
+ \node[inteq printed note] (note) at (48,-10) {周期为 $2\pi$ 的周期函数};
+ \draw[inteq printed arrow] ([xshift=-8mm]period.north east) to[out=57,in=188]
+    ([xshift=-1mm,yshift=1.1mm]note.west);
+\end{tikzpicture}\hfil\par
+% Example 11.18 continues on print 277.

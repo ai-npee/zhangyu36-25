@@ -1,0 +1,144 @@
+% Source page: pages-041
+
+% Printed, source-bound graph: points, circles and labels have no PDF links.
+% The independent labels are placed after the owning line(s); redrawing the
+% shared label as one callout per target would duplicate real printed content.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\newcommand{\ChOneIneqCueAnchor}[1]{%
+  \tikz[remember picture,overlay,baseline=0pt]\coordinate (#1);%
+}
+\newcommand{\ChOneIneqCueTarget}[3]{%
+  \tikz[remember picture,baseline=(#1.base)]{%
+    \node[inner sep=0pt,outer sep=0pt] (#1) {$\displaystyle #3$};
+    \begin{scope}[overlay]
+      \ifcase#2\relax
+        \draw[bookblue,line width=.44bp,line cap=round]
+          ([yshift=-.8bp]#1.south west)--([yshift=-.8bp]#1.south east);
+      \or
+        \draw[bookblue,line width=.44bp,line join=round]
+          ([yshift=1.25bp]#1.north) to[out=0,in=90] ([xshift=1.1bp]#1.east)
+          to[out=-90,in=0] ([yshift=-1.2bp]#1.south)
+          to[out=180,in=-90] ([xshift=-1.1bp]#1.west)
+          to[out=90,in=180] ([yshift=1.25bp]#1.north);
+      \or
+        \draw[bookblue,line width=.44bp,rounded corners=2.25bp]
+          ([xshift=-1.3bp,yshift=-1.35bp]#1.south west) rectangle
+          ([xshift=1.3bp,yshift=1.35bp]#1.north east);
+      \fi
+    \end{scope}%
+  }%
+}
+\newcommand{\ChOneIneqCuePath}[1]{%
+  \begin{tikzpicture}[remember picture,overlay,baseline=0pt,
+      ink/.style={bookblue,line cap=round,line width=.48bp,-{Stealth[length=3.1bp,width=3.45bp]}},%
+      label ink/.style={font=\zhangyuHand\scriptsize,text=bookblue,inner sep=.9bp,anchor=west,align=left}]%
+    #1
+  \end{tikzpicture}%
+}
+
+\item $|a-b|=|a-c+c-b|\le |a-c|+|c-b|$。\ChOneIneqCueAnchor{chonecueAend}\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=26bp,yshift=1bp]chonecueAend);
+  \draw[ink] ([xshift=4bp]chonecueAend) to[out=-9,in=190] (dest);
+  \node[label ink] at ([xshift=2bp]dest) {三个量的关系};
+}
+
+\item $\dfrac{2}{\frac1a+\frac1b}\le\ChOneIneqCueTarget{chonecueBfirst}{1}{\sqrt{ab}}\le\dfrac{a+b}{2}\le\sqrt{\dfrac{a^2+b^2}{2}}\quad(a,b>0)$。\ChOneIneqCueAnchor{chonecueBend}
+
+\par\nopagebreak[4]\addvspace{5bp}
+\item $|\ChOneIneqCueTarget{chonecueBsecond}{1}{ab}|\le\dfrac{a^2+b^2}{2}$。\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=18bp,yshift=-17bp]chonecueBend);
+  \draw[ink] ([xshift=1bp]chonecueBfirst.south east)
+    .. controls ([xshift=51bp,yshift=-21bp]chonecueBfirst.south east)
+      and ([xshift=-53bp,yshift=1bp]dest) .. (dest);
+  \draw[ink] ([xshift=1bp,yshift=.9bp]chonecueBsecond.north east)
+    .. controls ([xshift=12bp,yshift=22bp]chonecueBsecond.north east)
+      and ([xshift=-52bp,yshift=-4.1bp]dest) .. ([yshift=-6.0bp]dest);
+  \node[label ink,anchor=north west] at ([xshift=2bp,yshift=5bp]dest)
+    {以 “$ab$” 为\\目标放缩};
+}
+
+\item $\ChOneIneqCueTarget{chonecueC}{1}{a^2+b^2}\ge2ab$。\ChOneIneqCueAnchor{chonecueCend}\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=86bp]chonecueCend);
+  \draw[ink] ([xshift=.8bp,yshift=.7bp]chonecueC.south east)
+    .. controls ([xshift=34bp,yshift=-2.8bp]chonecueC.south east)
+      and ([xshift=-22bp,yshift=-1.25bp]dest) .. (dest);
+  \node[label ink] at ([xshift=1.6bp]dest) {以 “$a^2+b^2$” 为目标放缩};
+}
+
+\item $4ab\le\ChOneIneqCueTarget{chonecueD}{0}{(a+b)^2}\le2(a^2+b^2)$。\ChOneIneqCueAnchor{chonecueDend}\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=68bp,yshift=12bp]chonecueDend);
+  \draw[ink] ([xshift=-2bp,yshift=2.1bp]chonecueD.north east)
+    to[out=9,in=186,looseness=.69] (dest);
+  \node[label ink,anchor=north west] at ([xshift=1.6bp,yshift=6.0bp]dest)
+    {以 “$a+b$” 或 “$(a+b)^2$” 为\\目标放缩};
+}
+
+\item $\ChOneIneqCueTarget{chonecueEfirst}{1}{\dfrac1a+\dfrac1b}\ge\dfrac2{\sqrt{ab}}\quad(a,b>0)$。\ChOneIneqCueAnchor{chonecueEend}
+
+\par\nopagebreak[4]\addvspace{5bp}
+\item $\ChOneIneqCueTarget{chonecueEsecond}{1}{\dfrac1a+\dfrac1b}\ge\dfrac4{a+b}\quad(a,b>0)$。\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=38bp,yshift=-14.8bp]chonecueEend);
+  \draw[ink] ([xshift=1.2bp,yshift=-.65bp]chonecueEfirst.south east)
+    .. controls ([xshift=33bp,yshift=-6bp]chonecueEfirst.south east)
+      and ([xshift=-38bp,yshift=1bp]dest) .. (dest);
+  \draw[ink] ([xshift=1.3bp]chonecueEsecond.north east)
+    .. controls ([xshift=29bp,yshift=5.0bp]chonecueEsecond.north east)
+      and ([xshift=-34bp,yshift=-4bp]dest) .. ([yshift=-4.3bp]dest);
+  \node[label ink] at ([xshift=1.6bp]dest) {以 “$\frac1a+\frac1b$” 为目标放缩};
+}
+
+\item $\ChOneIneqCueTarget{chonecueF}{2}{(a+b)\left(\dfrac1a+\dfrac1b\right)}\ge4\quad(a,b>0)$。\ChOneIneqCueAnchor{chonecueFend}\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=26bp,yshift=3.5bp]chonecueFend);
+  \draw[ink] ([xshift=1bp]chonecueF.north east) to[out=12,in=151,looseness=.72] (dest);
+  \node[label ink] at ([xshift=1.6bp]dest) {以 “$a+b$” 与 “$\frac1a+\frac1b$” 为目标放缩};
+}
+
+\item $\ChOneIneqCueTarget{chonecueG}{1}{\dfrac{a^2}{c}+\dfrac{b^2}{d}}\ge\dfrac{(a+b)^2}{c+d}\quad(a,b,c,d>0)$。\ChOneIneqCueAnchor{chonecueGend}\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=19bp,yshift=-1bp]chonecueGend);
+  \draw[ink] ([xshift=1.3bp,yshift=-1.3bp]chonecueG.south east)
+    .. controls ([xshift=37bp,yshift=-6.0bp]chonecueG.south east)
+      and ([xshift=-56bp,yshift=-5.0bp]dest) .. (dest);
+  \node[label ink] at ([xshift=1.6bp,yshift=2bp]dest) {以 “$k_1a^2+k_2b^2$” 为目标放缩};
+}
+
+\item $\dfrac{a+b+c}{3}\ge\sqrt[3]{abc}\quad(a,b,c>0)$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如 $a>0$ 时，$\dfrac{2a^3+1}{3a^2}=\dfrac13\left(a+a+\dfrac1{a^2}\right)\ge\sqrt[3]{a\cdot a\cdot\dfrac1{a^2}}=1$。
+
+\item $a+\dfrac1a\ge2\quad(a>0)$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如 $a>1$，$\dfrac{(a-1)^2+1}{a-1}=a-1+\dfrac1{a-1}\ge2\sqrt{(a-1)\cdot\dfrac1{a-1}}=2$。
+
+\item $\dfrac{(b-a)^2}{2}\le\ChOneIneqCueTarget{chonecueH}{2}{(x-a)^2+(b-x)^2}\le(b-a)^2$，$x\in[a,b]$。\ChOneIneqCueAnchor{chonecueHend}\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=7bp,yshift=12.2bp]chonecueHend);
+  \draw[ink] ([xshift=1.4bp,yshift=1bp]chonecueH.north east)
+    to[out=9,in=188,looseness=.8] (dest);
+  \node[label ink] at ([xshift=1.4bp]dest) {以 “$(x-a)^2+(b-x)^2$” 为目标放缩};
+}
+
+\item $\dfrac{(b-a)^3}{4}\le\ChOneIneqCueTarget{chonecueI}{2}{(x-a)^3+(b-x)^3}\le(b-a)^3$，$x\in[a,b]$。\ChOneIneqCueAnchor{chonecueIend}\ChOneIneqCuePath{%
+
+  \coordinate (dest) at ([xshift=18bp,yshift=-6bp]chonecueIend);
+  \draw[ink] ([xshift=1.4bp,yshift=-1.1bp]chonecueI.south east)
+    to[out=-18,in=200,looseness=.9] (dest);
+  \node[label ink] at ([xshift=-10.8bp,yshift=15.8bp]dest) {以 “$(x-a)^3+(b-x)^3$” 为目标放缩};
+}
+
+\item $\left|\int_a^b f(x)\,\mathrm dx\right|\le\int_a^b|f(x)|\,\mathrm dx\quad(a<b)$。
+
+\item $\left|\int_a^b f(x)\,\mathrm dx\right|=\left|\int_a^c f(x)\,\mathrm dx+\int_c^b f(x)\,\mathrm dx\right|\le\int_a^c|f(x)|\,\mathrm dx+\int_c^b|f(x)|\,\mathrm dx$。
+
+\item $(a_1b_1+a_2b_2)^2\le(a_1^2+a_2^2)(b_1^2+b_2^2)$（柯西不等式）。
+\end{bookcjkbody}
+\end{bookcircleditems}
+
+\begin{booknote}
+设 $\bookvector{\alpha}=(a_1,a_2)$，$\bookvector{\beta}=(b_1,b_2)$，则 $\bookvector{\alpha}\cdot\bookvector{\beta}=\|\bookvector{\alpha}\|\|\bookvector{\beta}\|\cos\theta$，即 $a_1b_1+a_2b_2=\sqrt{a_1^2+a_2^2}\cdot\sqrt{b_1^2+b_2^2}\cdot\cos\theta$。

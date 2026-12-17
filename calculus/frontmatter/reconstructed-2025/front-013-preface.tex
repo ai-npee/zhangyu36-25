@@ -1,0 +1,58 @@
+% Physical PDF p013; prefatory folio 7.
+由命题\bookcircled{2}得，因为矩阵 $\symbf{A}$ 可逆，所以任给 $n$ 维实列向量 $\symbfit{\beta}$，均有 $\symbf{Ax}=\symbfit{\beta}$ 有唯一解，实矩阵 $\symbf{C}$ 中有 $m$ 个 $n$ 维列向量，故 $\symbf{AX}=\symbf{C}$ 有解且解唯一，命题\bookcircled{3}、\bookcircled{4}正确。
+\end{booknote}
+可见，掌握三向解题法，可以准确快速解决问题，避免了在考试时复杂的推导过程。
+\end{FMPrefExample}
+
+\begin{FMPrefExample}
+\textbf{（仅数学一、数学三）}设连续型随机变量 $X_1$、$X_2$ 的概率密度分别为 $f_1(x)$、$f_2(x)$，其分布函数分别为 $F_1(x)$、$F_2(x)$，记 $g_1(x)=f_1(x)F_2(x)+f_2(x)F_1(x)$，$g_2(x)=f_1(x)F_1(x)+f_2(x)F_2(x)$，$g_3(x)=\dfrac12[f_1(x)+f_2(x)]$，$g_4(x)=\sqrt{f_1(x)f_2(x)}$，则 $g_1(x)$、$g_2(x)$、$g_3(x)$、$g_4(x)$ 这 4 个函数中一定能作为概率密度的共有\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{1 个}{2 个}{3 个}{4 个}
+\bookrole{解} 应选(C)。
+
+用三向解题法。首先，盯住目标，这是《张宇概率论与数理统计9讲》中第2讲 \FMPrefGoal{判分布}，接下来检索思路。
+\begin{bookguidedmap}[FMdeep]{90}
+  \node[guidehead,minimum width=59mm] (root) at (57,0) {一维随机变量及其分布};
+  \bookmapgoalprompt{root}
+  \node[guideprimary] (judge) at (57,13) {判分布};
+  \node[guideleaf] (density) at (57,25) {判概率密度};
+  \bookmapdetailprompt{density}
+  \node[guideleaf] (condition) at (26,37) {充要条件};
+  \node[guideleaf] (examples) at (92,37) {形式大观};
+  \draw[guideedge] (root.south)--(judge.north) (judge.south)--(density.north)
+    (density.south)--(57,34.5);
+  \draw[guideedge,rounded corners=1bp] (condition.north)|-(57,34.5)-|(examples.north);
+  \node[guidedetail,font=\zhangyuSong\fontsize{8.35bp}{10.5bp}\selectfont] (required) at (26,48)
+    {\(\begin{gathered} f(x)\ge0,\ \text{且}\\\displaystyle\int_{-\infty}^{+\infty}f(x)\,\mathrm dx=1\end{gathered}\)};
+  \node[guidedetail,inner ysep=.75mm,font=\zhangyuSong\fontsize{8.0bp}{10.0bp}\selectfont] (mix) at (53.8,48)
+    {\(\begin{gathered}\displaystyle\sum_{i=1}^n\lambda_i f_i(x),\ \lambda_i>0\\
+       \text{且}\ \displaystyle\sum_{i=1}^n\lambda_i=1\end{gathered}\)};
+  \node[guidedetail,font=\zhangyuSong\fontsize{8.35bp}{10.5bp}\selectfont] (d2) at (81,48) {$\displaystyle\frac2n\sum_{i=1}^n F_i(x)f_i(x)$};
+  \node[guidedetail,inner xsep=1mm] (max) at (111,48) {$n[F(x)]^{n-1}f(x)$};
+  \node[guidedetail,inner xsep=1mm] (min) at (144,48) {$n[1-F(x)]^{n-1}f(x)$};
+  % The two long branches use the visible gutters between actual rounded cards.
+  \coordinate (fmAverageGutter) at ($(mix.east)!.5!(d2.west)$);
+  \coordinate (fmProductGutter) at ($(d2.east)!.5!(max.west)$);
+  \node[guidedetail] (average) at (fmAverageGutter |- 0,74) {$\displaystyle\frac1T\int_x^{x+T}f(t)\,\mathrm dt$};
+  \node[guidedetail,align=left] (prod) at (116.55,74)
+    {$f_1(x)F_2(x)\cdots F_n(x)+F_1(x)f_2(x)\cdots F_n(x)+\cdots+$\\[.5mm]
+     $F_1(x)F_2(x)\cdots f_n(x)$};
+  \coordinate (fmFormsBus) at ($(examples.south)!.5!(mix.north)$);
+  \draw[guideedge] (condition.south)--(required.north)
+    (examples.south)--(examples.south |- fmFormsBus);
+  % One shared bus, with no overdraw or tail beyond the first/last branch.
+  \draw[guideedge,rounded corners=1bp] (mix.north)|-(fmFormsBus)-|(min.north);
+  \foreach \branch in {d2,max}
+    \draw[guideedge] (\branch.north)--(\branch.north |- fmFormsBus);
+  \draw[guideedge] (fmAverageGutter |- fmFormsBus)--(average.north)
+    (fmProductGutter |- fmFormsBus)--(fmProductGutter |- prod.north);
+\end{bookguidedmap}
+即可解题，显然 $g_1(x)$、$g_2(x)$、$g_3(x)$ 满足，又 $\sqrt{f_1(x)f_2(x)}\le\dfrac{f_1(x)+f_2(x)}2$，且只有当 $f_1(x)=f_2(x)$ 时，等号成立，故由积分保号性，得
+\[
+\int_{-\infty}^{+\infty}\sqrt{f_1(x)f_2(x)}\,\mathrm dx
+  <\int_{-\infty}^{+\infty}\frac{f_1(x)+f_2(x)}2\,\mathrm dx=1,
+\]
+故 $g_4(x)$ 不是概率密度，应选(C)。
+\end{FMPrefExample}
+
+\FMPrefSection{本书特点}
+本书是讲如何解题的书，是实战化训练的书，这与《张宇考研数学基础30讲》有根本区别。

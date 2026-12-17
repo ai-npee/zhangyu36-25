@@ -1,0 +1,47 @@
+% Print 284 / physical 301. Ends Example 11.29 and completes second part.
+\[
+ f''(\xi)=\frac{24}{(b-a)^3}\int_a^b f(x)\,\mathrm dx.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+此题不能错误地利用积分中值定理。
+\end{booknote}
+
+\IntPhysSection{absolute}{绝对值不等式}
+\[
+ \IntPhysAbsoluteFull.
+\]
+\begin{booknote}
+设 $f(x)$ 在 $[a,b]$ 上连续且 $\displaystyle\left|\int_a^b f(x)\,\mathrm dx\right|<\int_a^b |f(x)|\,\mathrm dx$，
+则 $f(x)$ 在 $[a,b]$ 上必有正有负。
+
+如若不然，$f(x)>0$，则 $\displaystyle\left|\int_a^b f(x)\,\mathrm dx\right|=\int_a^b |f(x)|\,\mathrm dx$；
+$f(x)<0$，则 $\displaystyle-\int_a^b f(x)\,\mathrm dx=\int_a^b[-f(x)]\,\mathrm dx$。
+
+矛盾。故 $f(x)$ 在 $[a,b]$ 上必有正有负。由零点定理知存在 $c\in[a,b]$，使得 $f(c)=0$。
+\end{booknote}
+
+\begin{bookexample}[example-11-30]
+证明 $\displaystyle\lim_{n\to\infty}\int_0^{\frac\pi4}\sin(nx)\sin^n x\,\mathrm dx=0$。
+\bookrole{证}当 $0\leq x\leq\dfrac\pi4$ 时，$0\leq\sin x\leq\dfrac{\sqrt2}2<1$，所以
+\[
+\begin{aligned}
+ 0&\leq\left|\int_0^{\frac\pi4}\sin(nx)\sin^n x\,\mathrm dx\right|
+ \leq\int_0^{\frac\pi4}\left|\sin(nx)\sin^n x\right|\,\mathrm dx\\
+ &\leq\int_0^{\frac\pi4}\left(\frac{\sqrt2}2\right)^n\,\mathrm dx
+ =\frac\pi4\left(\frac{\sqrt2}2\right)^n.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $\displaystyle\lim_{n\to\infty}\dfrac\pi4\left(\dfrac{\sqrt2}2\right)^n=0$ 及夹逼定理，可知
+\[
+ \lim_{n\to\infty}\left|\int_0^{\frac\pi4}\sin(nx)\sin^n x\,\mathrm dx\right|=0,
+\]
+从而
+\[
+ \lim_{n\to\infty}\int_0^{\frac\pi4}\sin(nx)\sin^n x\,\mathrm dx=0.
+\]
+\end{bookcjkbody}
+\end{bookexample}

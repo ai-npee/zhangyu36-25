@@ -1,0 +1,41 @@
+% 印111，物理127。承第7讲二、1；转置结论、证明与归零准则。
+\input{pages/figures/eigentail.tex}
+\begin{booknote}
+这里常见的命题方法：若$|a\LAA+b\LAE|=0$（或$a\LAA+b\LAE$不可逆），$a\ne0$，则$-\dfrac ba$是$\LAA$的特征值．
+\end{booknote}
+\LEpoint{det}{若$\lambda_1,\,\lambda_2,\,\cdots,\,\lambda_n$是$\LAA$的$n$个特征值，则\hfill
+\smash{\LETsmall{\tikz[baseline=(a.base)]{\node[inner sep=0pt](a){$\bigl|b\LAE-(-a\LAA)\bigr|=(-a)^n\Bigl|\LETcircle{-\dfrac ba}\color{LAcyan}\LAE-\LAA\Bigr|=0$\color{LAcyan}，则$\lambda_0=-\dfrac ba$};\draw[latip,overlay]([xshift=-14mm,yshift=7mm]a.west)to[bend right=11]([xshift=-1bp]a.west);}}}}
+\LAeq[2]{\begin{cases}|\LAA|=\lambda_1\lambda_2\cdots\lambda_n,\\
+\LETtr(\LAA)=\lambda_1+\lambda_2+\cdots+\lambda_n.\end{cases}}
+\LEpoint{results}{重要结论．}
+\LETmethod{la_eigen_poly}{记住下表}记住下表．
+\LAfig{111-001}
+\noindent 表中$\lambda$在分母上的，设$\lambda\ne0$．
+
+\begin{booknote}
+（1）若$\LAal$是$\LAA$的属于特征值$\lambda$的特征向量，则$\LAA^n\LAal=\lambda^n\LAal$，见到求$\LAA^n\LAal$，可想到此式；
+
+（2）进一步地，当$\lambda\ne0$时，$af(\LAA)\pm b\LAA^{-1}\pm c\LAA^*$的特征值为$af(\lambda)\pm b\dfrac1\lambda\pm c\dfrac{|\LAA|}\lambda$，特征向量仍为$\LExi$．但$f(\LAA)$，$\LAA^{-1}$，$\LAA^*$与$\LAA\LAT$，$\LAB$的线性组合因特征向量不同，无上述规律．
+\end{booknote}
+\LETmethod{eigen_transpose}{转置矩阵的特征值与特征向量}虽然$\LAA\LAT$的特征值与$\LAA$相同，但特征向量不再是$\LExi$，要单独计算才能得出．
+\LArow[0]{\hfill\begin{tikzpicture}
+\node[lanote,draw=LAcyan,line width=.32bp,rounded corners=11bp,inner xsep=10bp,inner ysep=3bp](n){%
+\LAdigit1 $|\LEl|=|(\LEl)\LAT|=|\lambda\LAE-\LAA\LAT|$，\\故特征值相同；\\
+\LAdigit2 但$(\LEl)\LEx=\LAZ$与$(\lambda\LAE-\LAA\LAT)\LEx=\LAZ$\\不是同解方程组，故特征向量不同};
+\draw[latip]([xshift=-12mm,yshift=7mm]n.west)to[bend right=15](n.west);
+\end{tikzpicture}}
+\begin{booknote}
+\phantomsection\label{eigen_transpose_note}$\LAA\LAT$和$\LAA$属于不同特征值的特征向量正交．
+\LETproof 设$\LAA$有特征值$\lambda_1$，对应的特征向量为$\LAal$；$\LAA\LAT$有特征值$\lambda_2$，对应的特征向量为$\LAbe$，且$\lambda_1\ne\lambda_2$，则
+\LAeq[1]{\LAA\LAal=\lambda_1\LAal,\quad\LAA\LAT\LAbe=\lambda_2\LAbe,}
+\LAeq[0]{\lambda_1\lambda_2\LAal\LAT\LAbe=\lambda_1\LAal\LAT\LETpair{\lambda_2\LAbe}{=\lambda_1\LAal\LAT}{\LAA\LAT\LAbe}=
+\lambda_1(\LETpair{\LAA\LAal}{)\LAT\LAbe=\lambda_1(}{\lambda_1\LAal})\LAT\LAbe=\lambda_1^2\LAal\LAT\LAbe,}
+\noindent 即$\lambda_1(\lambda_2-\lambda_1)\LAal\LAT\LAbe=0$．
+
+同理可得$\lambda_2(\lambda_1-\lambda_2)\LAbe\LAT\LAal=0$，其中$\LAbe\LAT\LAal=\LAal\LAT\LAbe$．两式相加得
+\LAeq[0]{(\lambda_1-\lambda_2)^2\LAal\LAT\LAbe=0,}
+\noindent 由于$\lambda_1\ne\lambda_2$，故$\LAal\LAT\LAbe=0$，即$\LAal$，$\LAbe$正交．
+\end{booknote}
+\LETmethod{eigen_zero}{归零准则}归零准则．
+\LAcycle
+\par\noindent\hspace*{2em}\LAstep{laCircle}{eigen_zero_one}\bookcrossref{map_eigen_zero_one}{\LAdigit{\value{laCircle}}归零准则一}：设$f(x)$为多项式，若矩阵$\LAA$满足$f(\LAA)=\LAO$，$\lambda$是$\LAA$的任一特征值，则$\lambda$满足$f(\lambda)=0$．

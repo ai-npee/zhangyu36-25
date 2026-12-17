@@ -1,0 +1,43 @@
+% Source page: pages-140 (printed)
+\bookrole{证}
+\[
+(\xi+1)f(\xi)+\xi f'(\xi)=0\Leftrightarrow f'(\xi)+\left(1+\frac1\xi\right)f(\xi)=0.
+\]
+令 $F(x)=f(x)\cdot e^x\cdot x$，则 $F(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $F(0)=F(1)=0$，所以存在 $\xi\in(0,1)$，使得 $F'(\xi)=0$，即
+\[
+e^\xi[\xi f'(\xi)+\xi f(\xi)+f(\xi)]=0.
+\]
+即 $(\xi+1)f(\xi)+\xi f'(\xi)=0$。
+\end{bookexample}
+\item \textbf{令 $F(x)=\displaystyle\int_a^x f(t)\,\mathrm dt$ 或 $\displaystyle\int_x^b f(t)\,\mathrm dt$。}
+
+\begin{bookexample}[example-6-5]设正值函数 $f(x),g(x)$ 在 $[a,b]$ 上连续，证明存在 $\xi\in(a,b)$，使得
+\[
+\frac{f(\xi)}{g(\xi)}=\frac{\displaystyle\int_a^\xi f(x)\,\mathrm dx}{\displaystyle\int_\xi^b g(x)\,\mathrm dx}.
+\]
+
+\bookrole{证}令 $F(x)=\displaystyle\int_a^x f(t)\,\mathrm dt\displaystyle\int_x^b g(t)\,\mathrm dt$，则 $F(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $F(a)=F(b)=0$，所以存在 $\xi\in(a,b)$，使得 $F'(\xi)=0$，即
+\[
+f(\xi)\int_\xi^b g(t)\,\mathrm dt-g(\xi)\int_a^\xi f(t)\,\mathrm dt=0.
+\]
+即 $\dfrac{f(\xi)}{g(\xi)}=\dfrac{\displaystyle\int_a^\xi f(x)\,\mathrm dx}{\displaystyle\int_\xi^b g(x)\,\mathrm dx}$。
+\end{bookexample}
+\item \textbf{用推广的积分中值定理。}
+\[
+\int_a^b f(x)\,\mathrm dx=f(\xi)(b-a),\quad \xi\in(a,b),
+\]
+这里要求 $f(x)$ 在 $[a,b]$ 上连续。
+
+\begin{bookexample}[example-6-6]证明：若 $f(x)$ 连续且满足 $\displaystyle\int_0^{\frac\pi2}f(x)\cos x\,\mathrm dx=0$，则存在 $\xi\in\left(0,\dfrac\pi2\right)$，使得 $f(\xi)=0$。
+
+\bookrole{证}由推广的积分中值定理，得
+$\displaystyle\int_0^{\frac\pi2}f(x)\cos x\,\mathrm dx=f(\xi)\cos\xi\cdot\left(\dfrac\pi2-0\right)=0$，
+$\xi\in\left(0,\dfrac\pi2\right)$，则 $f(\xi)\cos\xi=0$。
+
+由于 $\xi\in\left(0,\dfrac\pi2\right)$，故 $\cos\xi\ne0$，因此 $f(\xi)=0$。
+\end{bookexample}
+\item \textbf{用分部积分法。}
+\[
+\int_a^b u\,\mathrm dv=\left.uv\right|_a^b-\int_a^b v\,\mathrm du.
+\]
+\begin{bookexample}[example-6-7]设函数 $f(x)$ 在 $[0,\pi]$ 上连续，且 $\displaystyle\int_0^\pi f(x)\,\mathrm dx=0$，$\displaystyle\int_0^\pi f(x)\cos x\,\mathrm dx=0$。证明：在 $(0,\pi)$ 内至少

@@ -1,0 +1,17 @@
+% Four separate blue enclosures designate A, alpha, beta^T and b.
+\LArow[11]{\makebox[\linewidth][c]{\begin{tikzpicture}[baseline=(m.base),inner sep=0pt,outer sep=0pt]
+\node(m){$\begin{vmatrix}
+a&-1&0&\cdots&0&0\\0&a&-1&\cdots&0&0\\0&0&a&\cdots&&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\0&0&0&\cdots&a&-1\\
+a_n&a_{n-1}&a_{n-2}&\cdots&a_2&a+a_1\end{vmatrix}$};
+\coordinate (a) at ($(m.north west)!.73!(m.north east)$);
+\coordinate (b) at ($(m.north west)!.834!(m.south west)$);
+\draw[laedge,rounded corners=2bp] ([xshift=2bp]m.north west) rectangle ([xshift=-2bp,yshift=1bp]a|-b)
+ ([xshift=2bp]a) rectangle ([xshift=-2bp,yshift=1bp]m.east|-b)
+ ([xshift=2bp,yshift=-2bp]b) rectangle ([xshift=-2bp]a|-m.south)
+ ([xshift=2bp,yshift=-2bp]a|-b) rectangle ([xshift=-2bp]m.south east);
+\node[anchor=west](r) at ([xshift=1bp]m.east){$=\LAd{\LAA}{\LAal}{\LAbe\LAT}{b}=|\LAA|(a+a_1-\LAbe\LAT\LAA^{-1}\LAal)$};
+\node[anchor=north west](s) at ([xshift=1bp,yshift=-9bp]m.south east)
+ {$=a^{n-1}[a+a_1+a_na^{-(n-1)}+a_{n-1}a^{-(n-2)}+\cdots+a_2a^{-1}]$};
+\node[anchor=north west] at ([yshift=-10bp]s.south west){$=a^n+a_1a^{n-1}+a_2a^{n-2}+\cdots+a_n.$};
+\end{tikzpicture}}}

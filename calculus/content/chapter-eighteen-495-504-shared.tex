@@ -1,0 +1,165 @@
+% Printed 495–504: applications, first-type curve integral map. Chapter-local only.
+\RequirePackage{book-map-cases}
+\newcommand{\TripleSphericalBody}{f(r\sin\varphi\cos\theta,r\sin\varphi\sin\theta,r\cos\varphi)}
+\newcommand{\TripleGravityGeneral}[1]{%
+ \iiint_\Omega G\frac{\rho(x,y,z)}{(x-x_0)^2+(y-y_0)^2+(z-z_0)^2}
+ \cdot\frac{#1}{\sqrt{(x-x_0)^2+(y-y_0)^2+(z-z_0)^2}}\,\mathrm dx\,\mathrm dy\,\mathrm dz}
+\newcommand{\TripleChangeEqual}[1]{\mathrel{\overset{#1}{=}}}
+\newcommand{\TripleApplicationHeading}[2]{%
+ \IfRefUndefinedExpandable{triple18-label-map-#1}
+  {\booknumberedheading[][triple18-body-#1][\label{triple18-label-#1}]{#2}}
+  {\booknumberedheading[triple18-map-#1][triple18-body-#1][\label{triple18-label-#1}]{#2}}}
+\newcommand{\TripleLocalAnchor}[1]{\booknavigationanchor{triple18-fig-#1}\label{triple18-label-fig-#1}}
+\newcommand{\TripleLocalFigure}[2]{%
+ \par{\centering\TripleLocalAnchor{#1}#2\par}
+}
+\newcommand{\TripleSideFigure}[3]{%
+ \par\noindent
+ \begin{minipage}[c]{.74\linewidth}#1\end{minipage}\hfill
+ \begin{minipage}[c]{.23\linewidth}\centering\TripleLocalAnchor{#2}\resizebox{.94\linewidth}{!}{#3}\end{minipage}\par
+}
+\newcommand{\TripleLocalFigureRef}[2]{%
+ \IfRefUndefinedExpandable{triple18-label-fig-#1}{#2}{\booknavigationlink{triple18-fig-#1}{#2}}}
+\newcommand{\TripleBoundaryStar}{%
+ \mathrel{\overset{\booknavigationanchor{triple18-line-boundary-star}\label{triple18-label-line-star}(\star)}{=}}}
+\newcommand{\TripleBoundaryStarRef}{%
+ \IfRefUndefinedExpandable{triple18-label-line-star}{\((\star)\)}
+  {\booknavigationlink{triple18-line-boundary-star}{\((\star)\)}}}
+\newcommand{\TripleCueDiamondHeight}{\par\addvspace{7mm}}
+\newcommand{\TripleDiamondCueStart}[1]{%
+ \tikz[remember picture,baseline=(curve18shortcutfrom.base)]%
+  \node[inner sep=0pt,outer sep=0pt](curve18shortcutfrom){#1};}
+\newcommand{\TripleDiamondCueEnd}[1]{%
+ \tikz[remember picture,baseline=(curve18shortcutto.base)]%
+  \node[inner sep=0pt,outer sep=0pt](curve18shortcutto){#1};}
+\newcommand{\TripleDiamondArrow}{%
+ \tikz[remember picture,overlay]{%
+  \draw[bookblue,line width=.52bp,-{Latex[length=2mm,width=1.25mm]}]
+   ([xshift=-2.5mm,yshift=.7mm]curve18shortcutfrom.north east)
+   .. controls ([xshift=10mm,yshift=9mm]curve18shortcutfrom.north east)
+            and ([xshift=-9mm,yshift=7.5mm]curve18shortcutto.north west)
+   .. node[pos=.57,above=1.2mm,font=\zhangyuHand\fontsize{8.6bp}{10bp}\selectfont,text=bookblue]{代入化简}
+   ([xshift=4.5mm,yshift=.8mm]curve18shortcutto.north west);
+ }%
+}
+\newcommand{\CurveFirstMapMark}[1]{\booknavigationanchor{curve18-first-map-#1}\label{curve18-first-label-map-#1}}
+\newcommand{\CurveFirstBodyMark}[1]{\booknavigationanchor{curve18-first-body-#1}\label{curve18-first-label-#1}}
+\newcommand{\CurveFirstGo}[2]{%
+ \IfRefUndefinedExpandable{curve18-first-label-#1}{#2}{\booknavigationlink{curve18-first-body-#1}{#2}}}
+\newcommand{\CurveFirstSection}[2]{%
+ \IfRefUndefinedExpandable{curve18-first-label-map-#1}
+  {\BookMapSection[#2][][\CurveFirstBodyMark{#1}]{#2}{}}
+  {\BookMapSection[#2][curve18-first-map-#1][\CurveFirstBodyMark{#1}]{#2}{}}}
+\newcommand{\CurveFirstNumbered}[2]{%
+ \IfRefUndefinedExpandable{curve18-first-label-map-#1}
+  {\booknumberedheading[][curve18-first-body-#1][\label{curve18-first-label-#1}]{#2}}
+  {\booknumberedheading[curve18-first-map-#1][curve18-first-body-#1][\label{curve18-first-label-#1}]{#2}}}
+\newcommand{\CurveFirstCenterX}{\bar x=\frac{\int_L x\rho(x,y,z)\,\mathrm ds}{\int_L\rho(x,y,z)\,\mathrm ds}}
+\newcommand{\CurveFirstCenterY}{\bar y=\frac{\int_L y\rho(x,y,z)\,\mathrm ds}{\int_L\rho(x,y,z)\,\mathrm ds}}
+\newcommand{\CurveFirstCenterZ}{\bar z=\frac{\int_L z\rho(x,y,z)\,\mathrm ds}{\int_L\rho(x,y,z)\,\mathrm ds}}
+\newcommand{\CurveFirstInertiaX}{I_x=\int_L(y^2+z^2)\rho(x,y,z)\,\mathrm ds}
+\newcommand{\CurveFirstInertiaY}{I_y=\int_L(z^2+x^2)\rho(x,y,z)\,\mathrm ds}
+\newcommand{\CurveFirstInertiaZ}{I_z=\int_L(x^2+y^2)\rho(x,y,z)\,\mathrm ds}
+\newcommand{\CurveFirstInertiaO}{I_O=\int_L(x^2+y^2+z^2)\rho(x,y,z)\,\mathrm ds}
+\newcommand{\CurveFirstSymmetricAverage}{\int_L f(x,y)\,\mathrm ds=\frac12\int_L[f(x,y)+f(y,x)]\,\mathrm ds}
+\tikzset{
+ c18 heading/.style={guideprimary,inner xsep=1.1mm,inner ysep=1.2mm,minimum height=8.5mm,
+    font=\BookSectionHeadingFont\fontsize{10.3bp}{13.05bp}\selectfont},
+ c18 root/.style={guidehead,minimum width=57mm,minimum height=10mm,
+    font=\BookSectionHeadingFont\fontsize{13bp}{15.6bp}\selectfont},
+ c18 tiny/.style={guidebox,draw=bookmapborder!78!cyan,fill=bookmapfill!24!white,
+    font=\zhangyuSong\fontsize{9.4bp}{12bp}\selectfont,minimum height=7.4mm},
+ c18 panel/.style={guidepanel,fill=bookmapfill!20!white,inner sep=1.1mm,inner ysep=1.4mm,
+    font=\zhangyuSong\fontsize{8.7bp}{11.6bp}\selectfont},
+ c18 side/.style={guidehint,font=\zhangyuHand\fontsize{8.1bp}{9bp}\selectfont},
+}
+\newcommand{\CurveFirstFork}[3]{%
+ \coordinate (#1c18bus) at ($(#1.south)!.49!(#1.south |- #2.north)$);
+ \draw[guideedge] (#1.south)--(#1c18bus) (#2.north |- #1c18bus)--(#3.north |- #1c18bus)
+  (#2.north |- #1c18bus)--(#2.north) (#3.north |- #1c18bus)--(#3.north);
+}
+\newcommand{\CurveFirstSmallDetail}[1]{%
+ \draw[guideink,line width=.46bp,-{Latex[length=1.65mm,width=1.26mm]}]
+  ([xshift=6.6mm]#1.east)--(#1.east) node[c18 side,midway,above=.6mm]{\shortstack{细节\\处理}};
+}
+\newcommand{\CurveFirstOverview}{%
+ \begin{bookguidedmap}[bookblue!84!cyan]{60}
+  \node[c18 root] (cmain) at (88,1) {计算第一型曲线积分};
+  \bookmapgoalprompt{cmain}
+  \node[c18 heading] (c1) at (20,20) {\CurveFirstGo{definition}{1. 定义}};
+  \node[c18 heading] (c2) at (41,34) {\CurveFirstGo{substitute}{2. 代入曲}\\\CurveFirstGo{substitute}{线方程}};
+  \node[c18 heading] (c3) at (68,20) {\CurveFirstGo{geometry}{3. 使用几何}\\\CurveFirstGo{geometry}{意义}};
+  \node[c18 heading] (c4) at (96,42) {\CurveFirstGo{centroid}{4. 使用形心}\\\CurveFirstGo{centroid}{公式}};
+  \node[c18 heading] (c5) at (123,20) {\CurveFirstGo{symmetry}{5. 使用对称}\\\CurveFirstGo{symmetry}{性质}};
+  \node[c18 heading] (c6) at (153,42) {\CurveFirstGo{physics}{6. 物理应用}};
+  \coordinate (straightbus) at (88,15);
+  \draw[guideedge] (cmain.south)--(straightbus)
+      (c1.north |- straightbus)--(c6.north |- straightbus);
+  \foreach \n in {c1,c2,c3,c4,c5,c6}
+   \draw[guideedge] (\n.north |- straightbus)--(\n.north);
+ \end{bookguidedmap}%
+}
+\newcommand{\CurveFirstDetails}{%
+ \begin{bookguidedmap}[bookblue!84!cyan]{217}
+  \node[c18 heading] (t1) at (26,1) {\CurveFirstMapMark{definition}\CurveFirstGo{definition}{1. 定义}};
+  \node[c18 heading] (t2) at (65,1) {\CurveFirstMapMark{substitute}\CurveFirstGo{substitute}{2. 代入曲}\\\CurveFirstGo{substitute}{线方程}};
+  \node[c18 heading] (t3) at (105,1) {\CurveFirstMapMark{geometry}\CurveFirstGo{geometry}{3. 使用几何}\\\CurveFirstGo{geometry}{意义}};
+  \node[c18 heading] (t4) at (147,1) {\CurveFirstMapMark{centroid}\CurveFirstGo{centroid}{4. 使用形心}\\\CurveFirstGo{centroid}{公式}};
+  \CurveFirstSmallDetail{t2}\CurveFirstSmallDetail{t3}\CurveFirstSmallDetail{t4}
+  \node[c18 panel,minimum width=30mm] (r1) at (26,21)
+   {$\displaystyle\int_L f(x,y)\,\mathrm ds$\\[.67em]
+    $\displaystyle\left(\text{或 }\int_\Gamma f(x,y,z)\,\mathrm ds\right)$};
+  \node[c18 panel,text width=31mm] (r2) at (65,25)
+   {$f(x,y)$ 定义在曲线 $L:y=y(x)$ 上，故一定要将 $L$ 的表达式代入 $f(x,y)$ 中，以化简运算};
+  \node[c18 panel,text width=30mm] (r3) at (105,25)
+   {对数字1在某段曲线上的第一型曲线积分就是该段曲线的长度};
+  \node[c18 panel,minimum width=35mm] (r4) at (147,25)
+   {由形心公式 $\displaystyle\bar x=\frac{\int_Lx\,\mathrm ds}{\int_L\mathrm ds}$，\\[.67em]
+    得 $\displaystyle\int_Lx\,\mathrm ds=\bar x\int_L\mathrm ds$};
+  \foreach \i in {1,2,3,4}{\draw[guideedge] (t\i.south)--(r\i.north);}
+
+  \node[c18 heading,minimum width=35mm] (sym) at (96,63)
+   {\CurveFirstMapMark{symmetry}\CurveFirstGo{symmetry}{5. 使用对称性质}};
+  \bookmapdetailprompt{sym}
+  \node[c18 tiny] (s1) at (52,80) {\CurveFirstMapMark{symmetry-plane}\CurveFirstGo{symmetry-plane}{普通对称性}};
+  \node[c18 tiny] (s2) at (130,80) {\CurveFirstMapMark{symmetry-swap}\CurveFirstGo{symmetry-swap}{轮换对称性}};
+  \CurveFirstFork{sym}{s1}{s2}
+  \node[c18 panel,minimum width=78mm] (sy1) at (52,94)
+   {设 $\Gamma$ 关于 $xOz$ 面对称，则\\[.4em]
+    $\displaystyle\int_\Gamma f(x,y,z)\,\mathrm ds=
+      \begin{bookmapcases}[.3em][1.29]
+       2\int_{\Gamma_1}f(x,y,z)\,\mathrm ds,& f(x,y,z)=f(x,-y,z),\\
+       0,& f(x,y,z)=-f(x,-y,z)
+      \end{bookmapcases},$\\[.35em]
+    其中 $\Gamma_1$ 是 $\Gamma$ 在 $xOz$ 面右边的部分};
+  \node[c18 panel,text width=57mm] (sy2) at (133,94)
+   {若把 $x$ 与 $y$ 对调后，$\Gamma$ 不变，则\par
+    $\displaystyle\int_\Gamma f(x,y,z)\,\mathrm ds=\int_\Gamma f(y,x,z)\,\mathrm ds$，\par
+    这就是轮换对称性。\par
+    关于其他情况与此类似，且对平面曲线也有类似的结果。\par
+    若曲线 $L$ 关于直线 $y=x$ 对称，则\par
+    $\displaystyle\int_L f(x,y)\,\mathrm ds=\int_L f(y,x)\,\mathrm ds$，故\par
+    $\displaystyle\begin{aligned}
+      \int_L f(x,y)\,\mathrm ds&\\[-.21em]
+      &=\tfrac12\int_L[f(x,y)+f(y,x)]\,\mathrm ds.
+     \end{aligned}$};
+  \draw[guideedge] (s1.south)--(s1.south |- sy1.north) (s2.south)--(s2.south |- sy2.north);
+
+  \node[c18 heading,minimum width=30mm] (phys) at (47,135)
+   {\CurveFirstMapMark{physics}\CurveFirstGo{physics}{6. 物理应用}};
+  \bookmapdetailprompt{phys}
+  \node[c18 tiny] (ph1) at (29,153) {\CurveFirstMapMark{mass-center}\CurveFirstGo{mass-center}{重心（质心）或形心}};
+  \node[c18 tiny] (ph2) at (73,153) {\CurveFirstMapMark{inertia}\CurveFirstGo{inertia}{转动惯量}};
+  \CurveFirstFork{phys}{ph1}{ph2}
+  \node[c18 panel,minimum width=32mm] (ph3) at (29,166)
+   {$\displaystyle\CurveFirstCenterX,$\\[.62em]
+    $\displaystyle\CurveFirstCenterY,$\\[.62em]
+    $\displaystyle\CurveFirstCenterZ.$};
+  \node[c18 panel,minimum width=40mm] (ph4) at (74,166)
+   {$\displaystyle\CurveFirstInertiaX,$\\[.55em]
+    $\displaystyle\CurveFirstInertiaY,$\\[.55em]
+    $\displaystyle\CurveFirstInertiaZ,$\\[.55em]
+    $\displaystyle\CurveFirstInertiaO.$};
+  \draw[guideedge] (ph1.south)--(ph1.south |- ph3.north) (ph2.south)--(ph2.south |- ph4.north);
+ \end{bookguidedmap}%
+}

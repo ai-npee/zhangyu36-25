@@ -1,0 +1,74 @@
+% Printed p248 = physical PDF p265.
+\bookrole{证}令 $f_n(x)=f_{n+1}(x)$，即
+$\dfrac{(nx)^2+1}{n}=\dfrac{[(n+1)x]^2+1}{n+1}$，得 $x_n=\pm\dfrac1{\sqrt{n(n+1)}}$。故
+\[
+S_n=2\int_0^{\frac1{\sqrt{n(n+1)}}}
+ \left[nx^2+\frac1n-(n+1)x^2-\frac1{n+1}\right]\,\mathrm dx
+=\frac43\cdot\frac1{[n(n+1)]^{\frac32}}\leq\frac43\cdot\frac1{n^3}.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-10-16]
+设 $y=\displaystyle\lim_{n\to\infty}\dfrac{1+x}{1+nx^{2n}}$，则曲线 $y=y(x)$ 与 $x$ 轴及 $x=1$ 所围图形面积为\bookblank[4em]。
+\bookrole{解}应填 $2$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由\bookcrossref{example-1-9}{例1.9}知，
+\[
+y=\bookpiecewise{0,&|x|\geq1,\\1+x,&|x|<1,}
+\]
+故曲线 $y=y(x)$ 与 $x$ 轴及 $x=1$ 所围图形的面积为
+\[
+\int_{-1}^{1}(1+x)\,\mathrm dx
+=\left.\left(x+\frac{x^2}2\right)\right|_{-1}^{1}=2.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-17]
+\textbf{（仅数学一、数学二）}设曲线 $y=ax$（$a>0$）与 $y=\sqrt{x-1}$ 在第一象限交于一点 $(x_0,ax_0)$，
+其中 $y=\sqrt{x-1}$（$1\leq x\leq x_0$）在第一象限绕 $x$ 轴旋转所得的旋转体表面积为
+$\dfrac\pi6(5\sqrt5-1)$，则 $a=\bookblank[4em]$。
+\bookrole{解}应填 $\dfrac12$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题意知 $ax=\sqrt{x-1}$，得 $a=\sqrt{\dfrac{x_0-1}{x_0^2}}$，
+又 $y=\sqrt{x-1}$（$1\leq x\leq x_0$）绕 $x$ 轴旋转所得的旋转体的表面积为
+\[
+\begin{aligned}
+S&=\int_1^{x_0}2\pi y\sqrt{1+y'^2}\,\mathrm dx
+=\pi\int_1^{x_0}\sqrt{4x-3}\,\mathrm dx
+=\left.\frac\pi4\cdot\frac23(4x-3)^{\frac32}\right|_1^{x_0}\\
+&=\frac\pi6\left[(4x_0-3)^{\frac32}-1\right]=\frac\pi6(5\sqrt5-1),
+\end{aligned}
+\]
+故 $x_0=2$，$a=\dfrac12$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-18]
+\textbf{（仅数学一、数学二）}求曲线 $(x-2)^2+y^2=1$ 绕 $y$ 轴旋转一周所得旋转体表面积。
+\bookrole{解}由于曲线 $(x-2)^2+y^2=1$ 的参数方程为
+$x=2+\cos t$，$y=\sin t$（$0\leq t\leq2\pi$）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 故旋转体的表面积为
+\[
+\begin{aligned}
+S&=2\pi\int_0^{2\pi}x(t)\sqrt{[x'(t)]^2+[y'(t)]^2}\,\mathrm dt\\
+&=2\pi\int_0^{2\pi}(2+\cos t)\sqrt{\sin^2t+\cos^2t}\,\mathrm dt
+=2\pi\int_0^{2\pi}(2+\cos t)\,\mathrm dt=8\pi^2.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-19]
+已知 $y=\sqrt{x}\,a^{-\frac{x}{2a}}$（$a>1$，$0\leq x<+\infty$）与 $x$ 轴中间部分区域绕 $x$ 轴旋转一周生成的旋转体的体积为 $\pi\mathrm e^2$，则 $a=\bookblank[4em]$。
+\bookrole{解}应填 $\mathrm e$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 所对应的旋转体的体积为
+\[
+\begin{aligned}
+V(a)&=\pi\int_0^{+\infty} y^2(x)\,\mathrm dx
+=\pi\int_0^{+\infty}x a^{-\frac{x}{a}}\,\mathrm dx
+=-\frac{a\pi}{\ln a}\int_0^{+\infty}x\,\mathrm d\left(a^{-\frac{x}{a}}\right)
+\end{aligned}
+\]

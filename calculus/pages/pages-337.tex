@@ -1,0 +1,55 @@
+% Physical 354 / print 337: continue Example 13.50, then Example 13.51 and its actual plot.
+\[
+ \left\{\begin{aligned}
+ \frac{\partial f}{\partial x}&=4x^3-4x+4y=0,\\
+ \frac{\partial f}{\partial y}&=4y^3-4y+4x=0,
+ \end{aligned}\right.
+\]
+得到 $f(x,y)$ 的 $3$ 个驻点
+\[
+ (x_1,y_1)=(0,0),\quad (x_2,y_2)=(\sqrt2,-\sqrt2),\quad
+ (x_3,y_3)=(-\sqrt2,\sqrt2).
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 求二阶偏导数得
+\[
+ A=f''_{xx}(x,y)=12x^2-4,\quad B=f''_{xy}(x,y)=4,\quad C=f''_{yy}(x,y)=12y^2-4.
+\]
+\bookproseparagraph 在点 $(x_1,y_1)=(0,0)$ 处，由于 $A=-4$，$B=4$，$C=-4$，
+因此 $AC-B^2=0$，故无法用充分条件判断点 $(0,0)$ 是不是 $f(x,y)$ 的极值点。
+由于沿 $y=x$ 时，$f(x,x)=2x^4$ 在 $x=0$ 处取极小值，沿 $y=-x$ 时，
+$f(x,-x)=2x^4-8x^2$ 在 $x=0$ 处取极大值，所以点 $(0,0)$ 不是函数 $f(x,y)$ 的极值点。
+
+\bookproseparagraph 在点 $(x_2,y_2)=(\sqrt2,-\sqrt2)$ 处，由于 $A=20>0$，$B=4$，$C=20$，
+因此 $AC-B^2=384>0$，故 $(\sqrt2,-\sqrt2)$ 是函数 $f(x,y)$ 的极小值点，
+极小值为 $f(\sqrt2,-\sqrt2)=-8$。
+
+% Original last wording repeats the previous coordinate, but evaluates the third point.
+\bookproseparagraph 在点 $(x_3,y_3)=(-\sqrt2,\sqrt2)$ 处，由于 $A=20>0$，$B=4$，$C=20$，
+因此 $AC-B^2=384>0$，故 $(\sqrt2,-\sqrt2)$ 也是函数 $f(x,y)$ 的极小值点，
+极小值为 $f(-\sqrt2,\sqrt2)=-8$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-51]
+设 $f(x,y)=(y-x^2)(y-2x^2)$，$k$ 为任意常数，则\bookchoiceblank。
+\bookchoices[mode=vertical,label=paren]
+ {$f(x,kx)$ 在 $x=0$ 处取极小值，点 $(0,0)$ 是 $f(x,y)$ 的极小值点}
+ {$f(x,kx)$ 在 $x=0$ 处取极小值，点 $(0,0)$ 不是 $f(x,y)$ 的极小值点}
+ {$f(x,kx)$ 在 $x=0$ 处不取极小值，点 $(0,0)$ 是 $f(x,y)$ 的极小值点}
+ {$f(x,kx)$ 在 $x=0$ 处不取极小值，点 $(0,0)$ 不是 $f(x,y)$ 的极小值点}
+\bookrole{解} 应选(B)。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $y=kx$ 时，$f(x,kx)=(kx-x^2)(kx-2x^2)=k^2x^2-3kx^3+2x^4$。
+
+\bookproseparagraph 当 $x\to0$ 时，显然 $f$ 的正负取决于 $k^2x^2$，而当 $k\ne0$ 时，$k^2x^2>0$；
+当 $k=0$ 时，$f=2x^4>0$。故 $x=0$ 是 $f(x,kx)$ 的极小值点。
+
+\bookneedspace{35mm}
+\bookproseparagraph \booknavigationlink{sem_c13_example_13_51_parabolas}{如图所示}，在任何以 $(0,0)$ 为原点，$\delta>0$ 为半径的圆内，
+均有：在 $D_1$ 内，$f(x,y)>0$；在 $D_2$ 内，$f(x,y)<0$。故点 $(0,0)$ 不是 $f(x,y)$ 的极小值点。
+\end{bookcjkbody}
+\begin{center}
+\MultiThirteenExtremumParabolas
+\end{center}
+\end{bookexample}

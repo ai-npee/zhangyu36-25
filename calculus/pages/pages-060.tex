@@ -1,0 +1,71 @@
+% Source page: pages-060
+\[
+\sqrt[n]{a}-\sqrt[n+1]{a}=a^\xi\cdot\ln a\cdot\left(\frac1n-\frac1{n+1}\right),
+\quad\xi\in\left(\frac1{n+1},\frac1n\right).
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 故
+\[
+I=\lim_{n\to\infty}\left(a^\xi\cdot\ln a\cdot\frac n{n+1}\right)
+=\ln a\cdot\lim_{\xi\to0^+}a^\xi=\ln a.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+\end{booktext}
+\begin{booktext}
+\begin{booknote}
+遇到类型相同的差函数，如 $\arctan(x+1)-\arctan x$、
+$\sin\sqrt{x+1}-\sin\sqrt{x}$、$\cos(\sin x)-\cos(\tan x)$，均可考虑用拉格朗日中值定理处理。
+\end{booknote}
+
+\begin{bookcircleditems}
+\setcounter{bookcircleditemsi}{2}
+\item \textbf{在 $\lim$ 局部中，见到幂指函数的差 $[f_1(x)]^{g(x)}-[f_2(x)]^{g(x)}$ 或指数函数的差 $a^{f_1(x)}-a^{f_2(x)}$，考虑如下解法：}
+\begin{bookalphaitems}[bookflat]
+\item $\displaystyle\ChapterOnePowerDifferenceA*$。
+\item $\displaystyle\ChapterOnePowerDifferenceB$。
+\end{bookalphaitems}
+\end{bookcircleditems}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 如
+\[
+(3+x)^{\tan x}-3^{\tan x}
+=3^{\tan x}\left[\left(1+\frac{x}{3}\right)^{\tan x}-1\right]\text{；}
+\]
+\[
+e^{\sin x}-e^{\tan x}=e^{\tan x}(e^{\sin x-\tan x}-1)\text{；}
+\]
+\[
+e-\left(1+\frac1x\right)^x
+=e-e^{x\ln(1+\frac1x)}
+=e\left[1-e^{x\ln(1+\frac1x)-1}\right].
+\]
+\end{bookcjkbody}
+\begin{bookexample}[example-1-55]
+求 $\displaystyle\lim_{x\to+\infty}x^2\left(3^{\frac1x}-3^{\frac1{x+1}}\right)$。
+
+\bookrole{解}
+\[
+\begin{aligned}
+&\lim_{x\to+\infty}x^2\left(3^{\frac1x}-3^{\frac1{x+1}}\right)\\
+&=\lim_{x\to+\infty}x^2\cdot3^{\frac1{x+1}}
+\left(3^{\frac1x-\frac1{x+1}}-1\right)\\
+&=\lim_{x\to+\infty}x^2\cdot3^{\frac1{x+1}}
+\left[e^{\frac{1}{x(x+1)}\ln3}-1\right]\\
+&=\lim_{x\to+\infty}x^2\cdot3^{\frac1{x+1}}\cdot\frac1{x(x+1)}\ln3=\ln3.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookcircleditems}
+\setcounter{bookcircleditemsi}{3}
+\item \textbf{见到计算 $\lim_{x\to\infty}[f(x)-ax]$，多是将 $f(x)$ 与 $ax$ 通过恒等变形“合在一起”，成为乘除的形式。}
+\end{bookcircleditems}
+\begin{bookexample}[example-1-56]
+求 $\displaystyle\lim_{x\to\infty}\left[x\ln\left(e+\frac1{x-1}\right)-x\right]$。
+
+\bookrole{解}
+\[
+\lim_{x\to\infty}\left[x\ln\left(e+\frac1{x-1}\right)-x\right]
+\]

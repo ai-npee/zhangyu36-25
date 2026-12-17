@@ -1,0 +1,27 @@
+% pages-010
+\begin{bookexample}[ex_factorial]
+计算$\begin{vmatrix}3&1&1&\cdots&1\\1&4&1&\cdots&1\\1&1&5&\cdots&1\\\vdots&\vdots&\vdots&&\vdots\\1&1&1&\cdots&n+1\end{vmatrix}_{n-1}$．
+\begin{booksolution}
+其矩阵可表示为$\LAcol{1\\1\\1\\\vdots\\1}[1,\,1,\,\cdots,\,1]+\begin{bmatrix}2&&&\\&3&&\\&&\ddots&\\&&&n\end{bmatrix}=\LAal\LAal\LAT+\LAA$．
+
+故$\displaystyle|\LAal\LAal\LAT+\LAA|=|\LAA|+\sum_{i=1}^{n-1}\sum_{j=1}^{n-1}A_{ij}=n!\left(1+\sum_{i=2}^n\frac1i\right)$．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_definite]
+若$\LAA=\begin{bmatrix}
+a+3&2&2&\cdots&2&2\\2&a&1&\cdots&1&1\\2&1&a&\cdots&1&1\\\vdots&\vdots&\vdots&&\vdots&\vdots\\2&1&1&\cdots&a&1\\2&1&1&\cdots&1&a
+\end{bmatrix}_{n\times n}$正定，则$a$的取值范围为\bookblank[4em]．
+\begin{booksolution}
+应填$a>1$．
+
+$\LAA=(a-1)\LAE+\LAcol{2\\1\\\vdots\\1}[2,\,1,\,\cdots,\,1]$，则
+\LAeq[10]{\begin{aligned}
+|\LAA_k|&=\left|(a-1)\LAE_k+\LAal_k\LAal_k\LAT\right|\\[6bp]
+&=(a-1)^k\left|\LAE_k+\dfrac{1}{a-1}\LAal_k\LAal_k\LAT\right|\\[6bp]
+&=(a-1)^k|\LAE_k|\left(1+\dfrac{1}{a-1}\LAal_k\LAT\LAE_k^{-1}\LAal_k\right)\\[6bp]
+&=(a-1)^k\left(|\LAE_k|+\dfrac{1}{a-1}\LAal_k\LAT\LAal_k\right)\\[6bp]
+&=(a-1)^k\left(1+\dfrac{4+k-1}{a-1}\right)\\[6bp]
+&=(a-1)^{k-1}(a+k+2),\end{aligned}}
+\LArow[10]{故$a>1$且$a>-k-2$，$k=1,\,2,\,\cdots,\,n$．综上$a>1$．}
+\end{booksolution}
+\end{bookexample}

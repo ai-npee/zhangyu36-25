@@ -1,0 +1,61 @@
+% 三向解题法，第2张。图中有6+6、5+4项结论；末格为原书分段等式。
+\begin{lamap}{186}{1850}{194}
+\node[laleaf](pr)at(696,217){\LSItem{properties}{六个性质}};
+\LSTip{pr}{14}
+\begin{scope}[every node/.append style={font=\LAsize{8.2}{11.75}}]
+\node[laleaf,anchor=north](p1)at(281,289){\LSSym{properties}1 $|\LAA|=|\LAB|$};
+\node[laleaf,anchor=north](p2)at(460,289){\LSSym{properties}2 $r(\LAA)=r(\LAB)$};
+\node[laleaf,anchor=north](p3)at(662,289){\LSSym{properties}3 $\operatorname{tr}(\LAA)=\operatorname{tr}(\LAB)$};
+\node[laleaf,anchor=north,text width=24.5mm](p4)at(872,289){\LSSym{properties}4 $\lambda_{\LAA}=\lambda_{\LAB}$（或$|\lambda\LAE-{}$\\$\LAA|=|\lambda\LAE-\LAB|$）};
+\node[laleaf,anchor=north,text width=18.3mm](p5)at(1064,289){\LSSym{properties}5 属于$\lambda_{\LAA}$的线性无关的特征向量的个数等于属于$\lambda_{\LAB}$的线性无关的特征向量的个数};
+\node[laleaf,anchor=north,text width=11.1mm](p6)at(1208,289){\LSSym{properties}6 $\LAA$，$\LAB$的各阶主子式之和分别相等};
+\LSRail{pr}{267}{p1,p2,p3,p4,p5,p6}
+\end{scope}
+\node[laleaf](res)at(675,572){\LSItem{results}{重要结论}};
+\LSTip{res}{14}
+\begin{scope}[every node/.append style={font=\LAsize{8.2}{11.75}}]
+\node[laleaf,anchor=north,align=center](r1)at(282,643){\LSSym{results}1 $\LSimB\Rightarrow$\\$\LAA\LAT\sim\LAB\LAT$，\\$\LAA^*\sim\LAB^*$，\\$\LAA^{-1}\sim\LAB^{-1}$\\（$\LAA$可逆）};
+\node[laleaf,anchor=north,font=\LAsize{7.75}{11}](r2)at(452,643){\LSSym{results}2 $\LSimB\Rightarrow\LAA^m\sim\LAB^m$，\\$f(\LAA)\sim f(\LAB)$};
+\node[laleaf,anchor=north,align=center](r3)at(612,643){\LSSym{results}3 $\LSimB$，\\$\LAB\sim\LSimL$\\$\Rightarrow\LSimA$};
+\node[laleaf,anchor=north,align=center](r4)at(733,643){\LSSym{results}4 $\LSimA$，\\$\LAB\sim\LSimL$\\$\Rightarrow\LSimB$};
+\node[laleaf,anchor=north](r5)at(888,643){\LSSym{results}5 $\LAA\sim\LAC$，$\LAB\sim\LAD\Rightarrow$\\
+$\LAcompact{\LAm\LAA\LAO\LAO\LAB\sim\LAm\LAC\LAO\LAO\LAD}$};
+\node[laleaf,anchor=north,text width=32mm](r6)at(1123,643){\LSSym{results}6 设$\LAA^k=\LAO$，$k$为大于$1$的正整数，则$\LAE+\LAA$与$\LAE+\LAA+\LAA^2+\cdots+\LAA^{k-1}$相似};
+\LSRail{res}{620}{r1,r2,r3,r4,r5,r6}
+\end{scope}
+\setcounter{laMapMain}{3}\setcounter{laMapSub}{0}
+\node[laroot](sym)at(748,887){\LSHeading{symmetric}{实对称矩阵与正交矩阵}{实对称矩阵与正交矩阵}};
+\node[laleaf](real)at(542,998){\LSIndex{real}{实对称矩阵的重要结论}};
+\node[laleaf](orth)at(954,998){\LSIndex{orthogonal}{正交矩阵的重要结论}};
+\LSRail{sym}{951}{real,orth}
+\node[laleaf](rd)at(752,1118){\LSItem{real}{实对称矩阵的重要结论}};
+\LSTip{rd}{14}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{11.55}}]
+\node[laleaf,anchor=north,text width=14.1mm](s1)at(298,1190){\LSSym{real}1 特征值均为实数，特征向量均为实向量};
+\node[laleaf,anchor=north,text width=28mm](s2)at(490,1190){\LSSym{real}2 不同特征值对应的特征向量正交（即$\lambda_1\ne\lambda_2\Rightarrow\LSimXi_1\perp\LSimXi_2\Rightarrow$\\$(\LSimXi_1,\LSimXi_2)=0$，建方程）};
+\node[laleaf,anchor=north,text width=33mm](s3)at(754,1190){\LSSym{real}3 可用正交矩阵相似对角化（即存在正交矩阵$\LSimQ$，使$\LSimQ^{-1}\LAA\LSimQ=\LSimQ\LAT\LAA\LSimQ=\LSimL$）};
+\node[laleaf,anchor=north,text width=19mm](s4)at(984,1190){\LSSym{real}4 $\LAA$为$n$阶实对称矩阵$\iff\LAA$有$n$个正交的特征向量};
+\node[laleaf,anchor=north,text width=20mm](s5)at(1163,1190){\LSSym{real}5 $\LAA$为$n$阶实对称矩阵，$\LAA^2=\LAO\Rightarrow\LAA=\LAO$};
+\LSRail{rd}{1168}{s1,s2,s3,s4,s5}
+\end{scope}
+\node[laleaf](od)at(726,1435){\LSItem{orthogonal}{正交矩阵的重要结论}};
+\LSTip{od}{14}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{11.55}}]
+\node[laleaf,anchor=north](o1)at(417,1506){\LSSym{orthogonal}1 若$\LAA$为正交矩阵，则\\
+$\LAA\LAT\LAA=\LAE\Leftrightarrow\LAA^{-1}=\LAA\LAT$\\[3bp]
+$\phantom{\LAA\LAT\LAA=\LAE}\Leftrightarrow\LAA$由规范正交基组成\\[3bp]
+$\phantom{\LAA\LAT\LAA=\LAE}\Leftrightarrow\LAA\LAT$是正交矩阵\\[3bp]
+$\phantom{\LAA\LAT\LAA=\LAE}\Leftrightarrow\LAA^{-1}$是正交矩阵\\[3bp]
+$\phantom{\LAA\LAT\LAA=\LAE}\Leftrightarrow\LAA^*$是正交矩阵\\[3bp]
+$\phantom{\LAA\LAT\LAA=\LAE}\Leftrightarrow-\LAA$是正交矩阵};
+\node[laleaf,anchor=north,text width=25.5mm](o2)at(719,1506){\LSSym{orthogonal}2 若$\LAA$，$\LAB$为同阶正交矩阵，则$\LAA\LAB$为正交矩阵，$\LAA+\LAB$不一定为正交矩阵};
+\node[laleaf,anchor=north,text width=26.5mm](o3)at(954,1506){\LSSym{orthogonal}3 若$\LAA$为正交矩阵，则其实特征值的取值范围为$\{-1,\,1\}$};
+\node[laleaf,anchor=north](o4)at(1027,1685){\LSSym{orthogonal}4 若$\LAA$为$n$阶非零矩阵，\\
+$\left\{\begin{aligned}
+&\text{若}a_{ij}=A_{ij},\,\text{则}\LAA\LAT=\LAA^*,\ \LAA\LAA\LAT=\LAE,\ \text{且}|\LAA|=1;\\
+&\text{若}a_{ij}=-A_{ij},\,\text{则}\LAA\LAT=-\LAA^*,\ \LAA\LAA\LAT=\LAE,\ \text{且}|\LAA|=-1
+\end{aligned}\right.$};
+\LSRail{od}{1485}{o1,o2,o3}
+\draw[laedge](o3.north|-0,1485)--(1085,1485)--(1085,1662)-|(o4.north);
+\end{scope}
+\end{lamap}

@@ -1,0 +1,162 @@
+% Editable diagrams for Chapter 12, physical 308–312. No traced raster.
+\newcommand{\IntApplyWorkDiagram}{%
+ \begin{tikzpicture}[x=7.1mm,y=6.2mm,>=Stealth,line width=.51bp,
+    font=\fontsize{8.1bp}{9.7bp}\selectfont]
+  \draw[->] (-.38,0)--(3.56,0) node[right,inner sep=.55pt] {$x$};
+  \draw[->] (0,-.38)--(0,2.87) node[above left,inner sep=.55pt] {$y$};
+  \draw (.53,0)--(.53,.87) .. controls (1.13,1.57) and (2.39,1.02) .. (2.89,2.49)--(2.89,0);
+  \node[below left,inner sep=.55pt] at (0,0) {$O$};
+  \node[below,inner sep=.55pt] at (.53,0) {$a$};
+  \node[below,inner sep=.55pt] at (2.89,0) {$b$};
+  \node[above,inner sep=.7pt] at (1.45,1.79) {\IntApplyBack{variable-work}{$y=F(x)$}};
+  \node at (1.72,.60) {$W=\displaystyle\int_a^b F(x)\,\mathrm dx$};
+ \end{tikzpicture}}
+\newcommand{\IntApplyWellDiagram}{%
+ \begin{tikzpicture}[x=7.5mm,y=6.8mm,>=Stealth,line width=.52bp,
+    font=\fontsize{8.2bp}{10bp}\selectfont]
+   \draw (.30,3.34)--(1.18,3.34) (1.18,0)--(2.16,0)--(2.16,3.06)--(3,3.06);
+   \draw (1.18,0)--(1.18,2.97)--(.42,2.97)--(1.18,3.27);
+   \draw (1.28,3.31) circle (.082);
+   \draw (1.37,3.30)--(1.37,.87);
+   \draw (1.25,.87) rectangle (1.49,.52);
+   \draw[<->] (1.05,.04)--(1.05,.68) node[midway,left,inner sep=.35pt] {\IntApplyBack{well}{$x$}};
+   \draw (.98,0)--(1.23,0) (.98,.68)--(1.23,.68);
+ \end{tikzpicture}}
+\newcommand{\IntApplyTankDiagram}{%
+ \begin{tikzpicture}[x=7.8mm,y=6.15mm,>=Stealth,line width=.48bp,
+    font=\fontsize{8.0bp}{9.6bp}\selectfont]
+  \draw[->] (0,0)--(3.0,0) node[right,inner sep=.7pt] {$y$};
+  \draw[->] (0,0)--(0,-3.62) node[below,inner sep=.7pt] {$x$};
+  \node[above left,inner sep=.65pt] at (0,0) {$O$};
+  \draw (1.5,0) ellipse[x radius=.55,y radius=.16];
+  \draw (.95,0) .. controls (1.22,-.68) and (.94,-.73) .. (.57,-1.58)
+      .. controls (.26,-2.24) and (.48,-2.97) .. (.97,-3.16);
+  \draw (2.05,0) .. controls (1.78,-.68) and (2.06,-.73) .. (2.43,-1.58)
+      .. controls (2.74,-2.24) and (2.52,-2.97) .. (2.03,-3.16);
+  \draw (2.03,-3.16) .. controls (1.78,-3.40) and (1.21,-3.40) .. (.97,-3.16);
+  \draw[densely dashed] (2.03,-3.16) .. controls (1.78,-2.95) and (1.21,-2.95) .. (.97,-3.16);
+  \draw (.97,-.72) .. controls (1.27,-.96) and (1.78,-.96) .. (2.03,-.72);
+  \draw[densely dashed] (.97,-.72) .. controls (1.27,-.53) and (1.78,-.53) .. (2.03,-.72);
+  \draw (.57,-1.58) .. controls (1.11,-1.87) and (1.88,-1.87) .. (2.43,-1.58);
+  \draw[densely dashed] (.57,-1.58) .. controls (1.11,-1.37) and (1.88,-1.37) .. (2.43,-1.58);
+  \draw (.48,-1.86) .. controls (1.01,-2.13) and (1.94,-2.13) .. (2.52,-1.86);
+  \draw (0,-.72)--(.97,-.72) (0,-1.58)--(.57,-1.58) (0,-1.86)--(.48,-1.86) (0,-3.16)--(.97,-3.16);
+  \node[left,inner sep=.7pt] at (0,-.72) {$a$};
+  \node[left,inner sep=.7pt] at (0,-1.58) {$x$};
+  \node[left,inner sep=.7pt] at (0,-1.86) {$x+\mathrm dx$};
+  \node[left,inner sep=.7pt] at (0,-3.16) {$b$};
+  \node[right,inner sep=.75pt] at (2.11,-.72) {水面};
+  \node[right,inner sep=.75pt] at (2.5,-1.70) {\IntApplyBack{tank}{$A(x)$}};
+ \end{tikzpicture}}
+\newcommand{\IntApplyHemiDiagram}{%
+ \begin{tikzpicture}[x=8.6mm,y=7.5mm,>=Stealth,line width=.49bp,
+    font=\fontsize{8.0bp}{9.6bp}\selectfont]
+   \draw[->] (-2,0)--(2.15,0);
+   \draw (-1.64,0) arc[start angle=180,end angle=360,radius=1.64];
+   \draw (-1.46,-.74)--(1.46,-.74) (-1.29,-1.01)--(1.29,-1.01);
+   \draw (-1.46,-.74)--(0,0)--(0,-.74);
+   \draw[densely dashed] (1.46,-.74)--(2.12,-.74) (1.29,-1.01)--(2.12,-1.01);
+   \draw[<->] (.92,-.06)--(.92,-.69) node[midway,right,inner sep=.65pt] {$h$};
+   \draw[<-] (1.96,-.73)--(1.96,-.34);
+   \draw[<-] (1.96,-1.02)--(1.96,-1.42);
+   \node[right,inner sep=.4pt] at (1.96,-.88) {\IntApplyBack{hemisphere}{$\mathrm dh$}};
+   \node[above,inner sep=.5pt] at (0,0) {$O$};
+   \node at (-1.06,-.37) {$a$};
+   \node[above,inner sep=.20pt] at (-.66,-.73) {$\sqrt{a^2-h^2}$};
+ \end{tikzpicture}}
+\newcommand{\IntApplyPlateDiagram}{%
+ \begin{tikzpicture}[x=10.4mm,y=8.4mm,>=Stealth,line width=.52bp,
+    font=\fontsize{8.9bp}{10.6bp}\selectfont]
+   \draw[->] (0,0)--(5.0,0) node[right,inner sep=1pt] {$y$};
+   \draw[->] (0,0)--(0,-4.12) node[below,inner sep=.8pt] {$x$};
+   \node[above left,inner sep=.7pt] at (0,0) {$O$};
+   \node[above,inner sep=.8pt] at (2.18,0) {水面};
+   \draw (0,-.91)--(4.22,-.91)
+       .. controls (3.92,-1.88) and (4.13,-2.32) .. (4.35,-3.22)
+       --(0,-3.22);
+   \draw (1.37,-.91) .. controls (1.62,-1.82) and (.94,-2.55) .. (1.30,-3.22);
+   \draw[densely dashed] (0,-1.84)--(1.36,-1.84) (0,-2.14)--(1.24,-2.14);
+   \draw (1.36,-1.84)--(4.08,-1.84) (1.24,-2.14)--(4.10,-2.14);
+   \node[left,inner sep=.6pt] at (0,-.91) {$a$};
+   \node[left,inner sep=.6pt] at (0,-3.22) {$b$};
+   \node[left,inner sep=.6pt] at (0,-1.84) {$x$};
+   \node[left,inner sep=.6pt] at (0,-2.14) {$x+\mathrm dx$};
+   \node[above,inner sep=.65pt] at (1.37,-.91) {$A$};
+   \node[above,inner sep=.65pt] at (4.22,-.91) {$D$};
+   \node[below,inner sep=.65pt] at (1.30,-3.22) {$B$};
+   \node[below,inner sep=.65pt] at (4.35,-3.22) {$C$};
+   \node[right,inner sep=.55pt] at (4.12,-1.99) {$\mathrm dx$};
+   \node[right,inner sep=.55pt] at (4.17,-2.72) {$y=f(x)$};
+   \node[left,inner sep=.55pt] at (1.22,-2.59) {$y=h(x)$};
+   \node[above,inner sep=1pt] at (2.73,-1.84) {\IntApplyBack{hydroplate}{$f(x)-h(x)$}};
+ \end{tikzpicture}}
+\newcommand{\IntApplyGateDiagram}{%
+ \begin{tikzpicture}[x=10.5mm,y=7.3mm,>=Stealth,line width=.50bp,
+    font=\fontsize{8.9bp}{10.7bp}\selectfont]
+   \draw[->] (-2.2,0)--(3.12,0) node[right,inner sep=.64pt] {$x$};
+   \draw[->] (0,-.25)--(0,4.1) node[above,inner sep=.64pt] {$y$};
+   \draw (-2.37,2.83)--(2.50,2.83);
+   \draw (-1,2.83)--(-1,1) (1,2.83)--(1,1);
+   \draw (-1,1)--(1,1);
+   \draw[domain=-1:1,variable=\x,samples=42,smooth] plot(\x,{\x*\x});
+   \draw[<->] (-1,3.08)--(1,3.08) node[midway,above,inner sep=.6pt] {\IntApplyBack{gate}{$2$}};
+   \draw (-1,2.83)--(-1,3.29) (1,2.83)--(1,3.29);
+   \draw[<->] (-1.60,1)--(-1.60,2.83) node[midway,left,inner sep=.6pt] {$H$};
+   \draw (-1.78,1)--(-1,1);
+   \node[below left,inner sep=.65pt] at (0,0) {$O$};
+   \node[below right,inner sep=.7pt] at (1,1) {$(1,1)$};
+ \end{tikzpicture}}
+\newcommand{\IntApplyGravityRod}{%
+ \begin{tikzpicture}[x=10.2mm,y=6.5mm,>=Stealth,line width=.50bp,
+    font=\fontsize{9bp}{10.8bp}\selectfont]
+   \draw[->] (-3.2,0)--(3.5,0) node[right,inner sep=.75pt] {$x$};
+   \draw[line width=1.22bp] (-2.78,0)--(0,0);
+   \draw[<->] (-2.78,.43)--(0,.43) node[midway,above,inner sep=.6pt] {\IntApplyBack{gravityrod}{$l$}};
+   \draw[<->] (0,.43)--(1.65,.43) node[midway,above,inner sep=.6pt] {$a$};
+   \draw (-2.78,0)--(-2.78,.78) (0,0)--(0,.78) (1.65,0)--(1.65,.78);
+   \fill (0,0) circle (1.52pt) (1.65,0) circle (1.52pt);
+   \node[below,inner sep=.7pt] at (0,0) {$O$};
+   \node[below,inner sep=.7pt] at (1.65,0) {$M$};
+ \end{tikzpicture}}
+\newcommand{\IntApplyGravityProjection}{%
+ \begin{tikzpicture}[x=12.0mm,y=9.1mm,>=Stealth,line width=.50bp,
+    font=\fontsize{8.5bp}{10.4bp}\selectfont]
+   \draw[->] (-.34,0)--(2.05,0) node[right,inner sep=.65pt] {$x$};
+   \draw[->] (0,-.46)--(0,2.53) node[above,inner sep=.65pt] {$y$};
+   \draw (0,0) rectangle (.13,1.76);
+   \draw (-.07,.70)--(.20,.70) (-.07,1.10)--(.20,1.10);
+   \fill (1.31,0) circle (1.18pt);
+   \draw[->] (1.31,0)--(.16,1.055);
+   \node[below,inner sep=.7pt] at (1.31,0) {$1$};
+   \node[left,inner sep=.65pt] at (0,1.76) {$1$};
+   \node[left,inner sep=.65pt] at (0,.70) {$y$};
+   \node[left,inner sep=.65pt] at (0,1.10) {$y+\mathrm dy$};
+   \node[below left,inner sep=.65pt] at (0,0) {$O$};
+   \node[right,inner sep=.7pt] at (.38,1.12) {\IntApplyBack{rodprojection}{$F$}};
+   \node[right,inner sep=.75pt] at (.71,.62) {$\sqrt{1+y^2}$};
+ \end{tikzpicture}}
+\newcommand{\IntApplyDitchDiagram}[1]{%
+ \begin{tikzpicture}[x=9.5mm,y=7.3mm,>=Stealth,line width=.50bp,
+    font=\fontsize{8.9bp}{10.7bp}\selectfont]
+  \draw (-2,{sqrt(3)})--(-1,0)--(1,0)--(2,{sqrt(3)});
+  \draw[densely dashed] (-2,{sqrt(3)})--(2,{sqrt(3)});
+  \node[left,inner sep=.65pt] at (-2,{sqrt(3)}) {$A$};
+  \node[right,inner sep=.65pt] at (2,{sqrt(3)}) {$D$};
+  \node[below left,inner sep=.65pt] at (-1,0) {$B$};
+  \node[below right,inner sep=.65pt] at (1,0) {$C$};
+  \node[left,inner sep=.65pt] at (-1.46,.79) {$2$};
+  \node[right,inner sep=.65pt] at (1.46,.79) {$2$};
+  \ifstrequal{#1}{trap}{%
+   \draw[densely dashed] (-1,0)--(-1,{sqrt(3)}) (1,0)--(1,{sqrt(3)}) (-1.8,0)--(-1,0) (1,0)--(1.8,0);
+   \draw[<->] (-.98,-.22)--(.98,-.22) node[midway,below,inner sep=.4pt] {$2$};
+   \draw (-1.25,0) arc (180:122:.25);
+   \draw (1.25,0) arc (0:58:.25);
+  }{%
+   \draw[->] (-1.88,0)--(2.46,0) node[right,inner sep=.65pt] {$x$};
+   \draw[->] (0,-.48)--(0,2.86) node[above,inner sep=.65pt] {$y$};
+   \draw[domain=-2:2,samples=62,smooth,variable=\t] plot (\t,{sqrt(3)*\t*\t/4});
+   \node[below left,inner sep=.6pt] at (0,0) {$O$};
+   \node[below,inner sep=.6pt] at (-.57,0) {$1$};
+   \node[below,inner sep=.6pt] at (.56,0) {$1$};
+  }%
+ \end{tikzpicture}}

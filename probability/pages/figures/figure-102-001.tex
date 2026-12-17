@@ -1,0 +1,17 @@
+% source-page: pages-102. The same t curve with and without the upper-alpha area.
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.44bp]\pbHFigStyle
+ \foreach \k in {0,1}{
+  \begin{scope}[shift={(\k*56,0)}]
+  \ifnum\k=0
+   \path[pbHtail](6.5,0)--(6.5,2.1)..controls(8.5,1.46)and(10.3,1.24)..(12.9,.96)--(12.9,0)--cycle;
+   \draw(11.2,3.8)node[above=.45mm]{$\alpha$}--(9,1.37);
+   \node[below=.9mm]at(7,0){$t_\alpha(n)$};
+  \fi
+  \draw[pbHaxis](-15.4,0)--(17.8,0)node[below=.65mm]{$x$};
+  \draw[pbHaxis](0,-8.1)--(0,12.6)node[right=3.3mm,yshift=-1.1mm]{$f(x)$};
+  \foreach \s in {-1,1}{\draw[xscale=\s](0,9.4)..controls(3.6,9.4)and(3.3,3.14)..(6.5,2.1)..controls(8.5,1.46)and(10.3,1.24)..(12.9,.96);}
+  \node[below left=.55mm]at(0,0){$O$};
+  \ifnum\k=0 \node at(-2.2,-10.8){\phantomsection\label{pbHtPlotA}（a）};\else
+    \node at(0,-10.8){\phantomsection\label{pbHtPlotB}（b）};\fi
+  \end{scope}}
+\end{tikzpicture}

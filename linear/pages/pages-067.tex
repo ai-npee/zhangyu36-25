@@ -1,0 +1,38 @@
+\begin{booknote}
+$\LAR{\LAA-\LAB}\le\LAR\LAA+\LAR\LAB$，$\LAR{\LAA-\LAB}\ge|\LAR\LAA-\LAR\LAB|$．
+\end{booknote}
+\begin{bookexample}[ex_rank_product]
+设$\LAA$，$\LAB$分别为$m\times n$与$n\times m$矩阵，$\LAC$为$n$阶可逆矩阵，且$\LAR\LAA=r<n$，$\LAA(\LAC+\LAB\LAA)=\LAO$，则$\LAR{\LAC+\LAB\LAA}=$\bookblank[4em]．
+\begin{booksolution}
+应填$n-r$．
+
+因$\LAA(\LAC+\LAB\LAA)=\LAO$，故$\LAR\LAA+\LAR{\LAC+\LAB\LAA}\le n$．又$\LAR\LAA=r$，于是
+\LAeq[4]{\LAR{\LAC+\LAB\LAA}\le n-r,}
+\LArow[4]{且}
+\LAeq[4]{\LAR{\LAC+\LAB\LAA}\ge\LAR\LAC-\LAR{\LAB\LAA}\ge\LAR\LAC-\LAR\LAA=n-r,}
+故$\LAR{\LAC+\LAB\LAA}=n-r$．
+\end{booksolution}
+\end{bookexample}
+\LARFormula7{AB 与 BA 的秩关系}设$\LAA$，$\LAB$为$n$阶矩阵，则$\LARswap$．
+\begin{booknote}
+\LAfig{067-001}
+\LArow[4]{故$\LAR{\LAE-\LAA\LAB}+n=\LAR{\LAE-\LAB\LAA}+n$，得$\LARswap$．}
+\end{booknote}
+\LARFormula8{单位矩阵减 Gram 矩阵}设$\LAA$为$n\times m$矩阵，则$\LARdiff$．
+
+\LARFormula9{带参数的行列式和秩}设$\LAA$，$\LAB$分别为$n\times m$与$m\times n$矩阵，则对于非零实数$\lambda$，有
+\begin{bookquestions}
+\item\label{la_rank_lambda_det} $\LARlambdaDet$；
+\item\label{la_rank_lambda_rank} $\LARlambdaRank$．
+\end{bookquestions}
+\begin{booknote}
+\textbf{证}\quad\bookcrossref{la_rank_lambda_det}{（1）}由于
+\LAeq[4]{\LAcompact{\LAm{\LAE_n}\LAO{-\LAB}{\lambda\LAE_m}
+\LAm{\LAE_n}\LAA\LAO{\LAE_m}
+\LAm{\lambda\LAE_n-\LAA\LAB}\LAO\LAO{\LAE_m}
+\LAm{\LAE_n}\LAO\LAB{\LAE_m}
+\LAm{\LAE_n}{-\dfrac{\LAA}{\lambda}}\LAO{\LAE_m}}}
+\LArow[5]{\hspace*{9em}$=\LAm{\LAE_n}\LAO{-\LAB}{\lambda\LAE_m}
+\LAm{\lambda\LAE_n}\LAA\LAB{\LAE_m}
+\LAm{\LAE_n}{-\dfrac{\LAA}{\lambda}}\LAO{\LAE_m}$}
+\LArow[5]{\hspace*{9em}$=\LAm{\lambda\LAE_n}\LAO\LAO{\lambda\LAE_m-\LAB\LAA}$，}

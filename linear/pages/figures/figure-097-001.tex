@@ -1,0 +1,16 @@
+% In the original this is a printed blue mnemonic beside Theorem 8, not a margin-width overlay.
+\LArow[2]{%
+\begin{minipage}[c]{.676\linewidth}
+\setlength{\parindent}{2em}
+\LVth8 如果$n$维向量组$\LVal s$线性无关，那么把这些向量对应相同位置各任意添加$m$个分量所得到的新向量（$n+m$维）组$\LVstarred$也线性无关；如果$\LVal s$线性相关，那么它们各去掉相同位置的若干个分量所得到的新向量组也线性相关．
+\end{minipage}\hfill
+\begin{tikzpicture}[x=.129mm,y=-.129mm,baseline=(current bounding box.center),line width=.32bp,draw=LAcyan]
+\draw[LAcyan] (44,16).. controls(145,-5)and(263,-6)..(316,34)..controls(357,67)and(351,140)..(308,158)..controls(266,178)and(213,178)..(170,170);
+\draw[LAcyan] (131,1)..controls(56,-2)and(1,30)..(0,90)..controls(0,138)and(37,158)..(95,168)..controls(146,177)and(215,174)..(264,163);
+\node[lanote,font=\LAnoteface\LAsize{7.7}{10.4}](note)at(172,87){
+\bookcrossref{vec_thm_7}{定理7}和\bookcrossref{vec_thm_8}{定理8}可简单记为\\
+部分相关，整体相关；\\整体无关，部分无关；\\原来无关，延长无关；\\原来相关，缩短相关};
+\fill[LAcyan] (300,162).. controls(308,143)and(325,120)..(337,112)..controls(326,133)and(326,157)..(308,161)..controls(303,157)and(303,165)..(300,162);
+\draw[white,line width=.34bp](300,164)--(334,116);
+\draw[LAcyan,line width=.46bp](296,169)--(302,161);
+\end{tikzpicture}}

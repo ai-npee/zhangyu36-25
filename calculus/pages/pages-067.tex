@@ -1,0 +1,39 @@
+% Source page: pages-067
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{199}
+  \node[guideprimary,minimum width=69mm] (rate) at (89,0)
+    {\SeqToBody{1}{1. $\{x_n\}$ 收敛于 $a$ 的速度问题}};
+  \bookmapdetailprompt{rate}
+  \node[guidepanel] (speed) at (89,14) {\parbox{153mm}{\raggedright
+    \SeqSpeedStatement}};
+  \draw[guideedge] (rate.south)--(speed.north);
+  \node[guideprimary,minimum width=115mm,below=8mm of speed] (eq)
+    {\SeqToBody{2}{2. 见到 $f(x_n,x_{n+1})$，且其是含 $x_n$、$x_{n+1}$ 的等式关系}};
+  \bookmapdetailprompt{eq}
+  \node[guidepanel,text width=41mm] (diff) at ([xshift=-55mm,yshift=-12mm]eq.south)
+    {若 $x_{n+1}=f(x_n)$，$f(x)$ 易于求导，且求导得 $f'(x)$ 满足 $|f'(x)|\le k<1$，则由压缩映射原理，可知数列 $\{x_n\}$ 收敛};
+  \node[guidepanel,text width=38mm] (contr) at ([yshift=-12mm]eq.south)
+    {建立压缩映射关系：\\$|x_{n+1}-a|\le k^n|x_1-a|$，\\$0\le k<1$};
+  \node[guidepanel,text width=51mm] (hard) at ([xshift=53mm,yshift=-12mm]eq.south)
+    {若 $x_{n+1}=f(x_n)$，$f(x)$ 不易求导或 $f'(x)$ 不满足 $|f'(x)|\le k<1$};
+  \draw[guideedge] (eq.south)--([yshift=-7mm]eq.south)
+    ([yshift=5mm]diff.north)--([yshift=5mm]hard.north)
+    (diff.north)--([yshift=5mm]diff.north) (contr.north)--([yshift=5mm]contr.north)
+    (hard.north)--([yshift=5mm]hard.north);
+  \node[guidebox,below=4mm of diff,densely dashed] (diffmark) {压缩映射};
+  \node[guidepanel,minimum height=23mm,text width=78mm,anchor=north west] (bound) at ([yshift=-4mm]diffmark.south -| diff.west)
+    {若 $x_{n+1}=f(x_n)$，$a=f(a)$，$|f'(x)|\le k<1$，考虑\\
+      $|x_{n+1}-a|=|f(x_n)-f(a)|$\\
+      $=|f'(\xi)|\,|x_n-a|\le k|x_n-a|$，亦可有 $\lim_{n\to\infty}x_n=a$};
+  \node[guidebox,below=4mm of bound,densely dashed] (boundmark) {压缩映射};
+  \node[guidepanel,text width=54mm,below=4mm of hard] (steps)
+    {\bookmapcircled{1} 直接比较 $x_{n+1}$ 与 $x_n$ 大小，定单调。\\
+     \bookmapcircled{2} 作差 $x_{n+1}-x_n$，根据正负定单调。\\
+     \bookmapcircled{3} 作商 $\frac{x_{n+1}}{x_n}$（$x_{n+1}$ 与 $x_n$ 同号），根据与 $1$ 的大小关系定单调。\\
+     \bookmapcircled{4} 根据题设提示（往往是第（1）问），判有界或单调。\\
+     \bookmapcircled{5} 建立递推关系后再判敛散性};
+  \draw[guideedge] (diff.south)--(diffmark.north) (hard.south)--(steps.north)
+     (bound.south)--(boundmark.north)
+     ([xshift=-27mm,yshift=-7mm]eq.south)--([xshift=-27mm]eq.south |- bound.north);
+\end{bookguidedmap}
+\end{booktext}

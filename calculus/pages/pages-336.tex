@@ -1,0 +1,58 @@
+% Physical 353 / print 336: (4) carries an actual blue note; only the outer question list is open.
+\begin{booknote}
+一元函数的结论：\bookcircled{1}唯一极值必为最值；\par
+\noindent\hspace*{\BookNoteIndent}\bookcircled{2}若两个极值点，必一极大值点一极小值点。
+\end{booknote}
+\item {\zhangyuHei\MultiExtInline{parameter}{有时含参讨论。}}
+\end{bookquestions}
+
+\begin{bookexample}[example-13-48]
+设 $f(x,y)=xy$，则点 $(0,0)$ \bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+ {是驻点，也是极值点}{是驻点，不是极值点}
+ {不是驻点，是极值点}{不是驻点，也不是极值点}
+\bookrole{解} 应选(B)。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令
+$\left\{\begin{aligned} f'_x(x,y)&=y=0,\\ f'_y(x,y)&=x=0,\end{aligned}\right.$
+得 $(0,0)$ 为驻点。在 $y=x$ 上，$f(x,y)=x^2\geq f(0,0)$；
+在 $y=-x$ 上，$f(x,y)=-x^2\leq f(0,0)$。故点 $(0,0)$ 不是极值点。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-49]
+求函数 $f(x,y)=x^2-3x^2y+y^3$ 的驻点，并判断是否是极值点。
+\bookrole{解} 因为 $f(x,y)=x^2-3x^2y+y^3$，所以
+\[
+ \frac{\partial f}{\partial x}=2x-6xy,\quad
+ \frac{\partial f}{\partial y}=-3x^2+3y^2.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令
+$\left\{\begin{aligned}\frac{\partial f}{\partial x}&=0,\\
+                       \frac{\partial f}{\partial y}&=0,\end{aligned}\right.$
+解得驻点 $(0,0)$，$\left(\dfrac13,\dfrac13\right)$，$\left(-\dfrac13,\dfrac13\right)$。
+\[
+ A=f''_{xx}(x,y)=2-6y,\quad B=f''_{xy}(x,y)=-6x,\quad C=f''_{yy}(x,y)=6y.
+\]
+\bookproseparagraph 在点 $(0,0)$ 处，$A=2$，$B=0$，$C=0$，故 $AC-B^2=0$。
+但由于 $y=0$ 不是一元函数 $f(0,y)=y^3$ 的极值点，因此驻点 $(0,0)$ 不是二元函数 $f(x,y)$ 的极值点。
+
+\bookproseparagraph 在点 $\left(\dfrac13,\dfrac13\right)$ 处，$A=0$，$B=-2$，$C=2$，
+故 $AC-B^2=-4<0$，所以驻点 $\left(\dfrac13,\dfrac13\right)$ 不是函数 $f(x,y)$ 的极值点。
+
+\bookproseparagraph 在点 $\left(-\dfrac13,\dfrac13\right)$ 处，$A=0$，$B=2$，$C=2$，
+故 $AC-B^2=-4<0$，所以驻点 $\left(-\dfrac13,\dfrac13\right)$ 不是函数 $f(x,y)$ 的极值点。
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookneedspace{23mm}
+\begin{bookexample}[example-13-50]
+求函数 $f(x,y)=x^4+y^4-2x^2-2y^2+4xy$ 的极值和极值点。
+\bookrole{解} 求偏导数，得
+\[
+ \frac{\partial f}{\partial x}=4x^3-4x+4y,\quad
+ \frac{\partial f}{\partial y}=4y^3-4y+4x.
+\]
+令
+% Exactly this unfinished example continues at the next native displayed system.

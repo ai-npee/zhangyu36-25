@@ -1,0 +1,52 @@
+% source-page: pages-023
+\pbturn
+\begin{probmap}{108}{160}{758}
+\pbRail{155}{169}{911}
+\draw[pbwire](767,244)--(767,282) (353,326)--(353,282)--(1142,282)--(1142,325)
+ (668,282)--(668,326) (882,282)--(882,325)
+ (354,389)--(354,420) (670,388)--(670,419) (903,387)--(903,418) (1141,387)--(1141,418);
+\pbMenu{771}{202}{203}{pbUseDistribution}{用分布}{\pbTip{1018}{873}{191}}
+\pbLeaf{357}{357}{216}{63}{pbBUseF}{$X\sim F(x)$}
+\pbLeaf{669}{357}{177}{63}{pbBUseP}{$X\sim p_i$}
+\pbLeaf{901}{356}{200}{63}{pbBUseD}{$X\sim f(x)$}
+\pbLeaf{1135}{356}{178}{63}{pbBUseInv}{反问题}
+\setcounter{pbmapring}{0}
+\path[pbframe](186,420)rectangle(528,918);
+\node[pbcard,font=\pbsize{9.25}{15.5}]at(210,443){%
+ \pbDot$\,P\{X\leqslant a\}=F(a)$\\
+ \pbDot$\,P\{X<a\}=F(a-0)$\\
+ \pbDot$\quad P\{X=a\}$\\
+ $\quad=P\{X\leqslant a\}-P\{X<a\}$\\
+ $\quad=F(a)-F(a-0)$\\
+ \pbDot$\quad P\{a<X<b\}$\\
+ $\quad=P\{X<b\}-P\{X\leqslant a\}$\\
+ $\quad=F(b-0)-F(a)$\\
+ \pbDot$\quad P\{a\leqslant X\leqslant b\}$\\
+ $\quad=P\{X\leqslant b\}-P\{X<a\}$\\
+ $\quad=F(b)-F(a-0)$};
+\pbBCard{670}{489}{210}{141}{$P\{X\in I\}$\\[2bp]$\displaystyle=\sum_{x_i\in I}P\{X=x_i\}$}
+\pbBCard{903}{485}{191}{134}{$P\{X\in I\}$\\[2bp]$\displaystyle=\int_I f(x)\,\mathrm dx$}
+\pbBCard{1135}{471}{144}{106}{已知概率\\反求参数}
+\end{probmap}
+\pbgap{33}
+\pbsec{pbJudgeDistribution}{判分布}
+\pbgap{11}
+\pbBTopic{pbDefineRV}{随机变量及其分布函数的定义}
+\pbBHeading{pbDefineRVVar}{随机变量}
+\begin{booktext}
+设随机试验$E$的样本空间为$\Omega=\{\omega\}$，如果对每一个$\omega\in\Omega$，都有唯一的实数$X(\omega)$与之对应，并且对任意实数$x$，$\{\omega\mid X(\omega)\leqslant x,\omega\in\Omega\}$是随机事件，则称定义在$\Omega$上的实值单值函数$X(\omega)$为\pbterm{随机变量}，简记为随机变量$X$．
+\end{booktext}
+\pbBHeading{pbDefineRVFun}{分布函数}
+\begin{booktext}
+设$X$是随机变量，$x$是任意实数，称函数$F(x)=P\{X\leqslant x\}(x\in\mathbf R)$为随机变量$X$的分布函数，或称$X$服从$F(x)$分布，记为$X\sim F(x)$．
+\end{booktext}
+\begin{booknote}[before skip=6bp,after skip=4bp,top=5bp,bottom=5bp,fontupper=\pbsize{9.05}{15.3}]
+随机变量类型．
+\setcounter{pbBtype}{0}
+\pbBType 离散型随机变量及其概率分布．\par
+\noindent 如果随机变量$X$只可能取有限个或可列个值$x_1$，$x_2$，$\cdots$，则称$X$为离散型随机变量，称
+\pbeq{p_i=P\{X=x_i\}\ ,\quad i=1,\ 2,\ \cdots}
+\noindent 为$X$的\pbterm{分布列}、\pbterm{分布律}或\pbterm{概率分布}，记为$X\sim p_i$，概率分布常常用表格形式或矩阵形式表示，即
+\pbgap{7}
+\pbeq{\begin{array}{|c|c|c|c|}\hline\quad X\quad&\quad x_1\quad&\quad x_2\quad&\quad\cdots\quad\\\hline
+ P&p_1&p_2&\cdots\\\hline\end{array}\quad\text{或}\ X\sim\begin{pmatrix}x_1&x_2&\cdots\\p_1&p_2&\cdots\end{pmatrix},}

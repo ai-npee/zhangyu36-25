@@ -1,0 +1,38 @@
+% Original printed 364. Exact continuation of the solution and diagram set of Example 14.6.
+\bookproseparagraph 令 $D_1:\begin{cases}\sqrt y\le x\le1,\\0\le y\le1,\end{cases}\quad
+ D_2:\begin{cases}-y\le x\le1,\\-1\le y\le0,\end{cases}$
+则 $D=D_1\cup D_2$，所以
+\[
+ \int_0^1\!\mathrm dx\int_{-x}^{x^2}f(x,y)\,\mathrm dy
+ =\int_0^1\!\mathrm dy\int_{\sqrt y}^1f(x,y)\,\mathrm dx
+ +\int_{-1}^0\!\mathrm dy\int_{-y}^1f(x,y)\,\mathrm dx.
+\]
+\bookproseparagraph （B）选项，如\DoubleLateOrderFigRef{b}所示，
+$\int_0^1\!\mathrm dx\int_0^{\sqrt{2x-x^2}}f(x,y)\,\mathrm dy$ 对应的积分区域为 $D_1$，
+$\int_1^2\!\mathrm dx\int_0^{2-x}f(x,y)\,\mathrm dy$ 对应的积分区域为 $D_2$。
+记 $D=D_1\cup D_2$，则 $D=\{(x,y)\mid1-\sqrt{1-y^2}\le x\le2-y,\ 0\le y\le1\}$，所以
+\[
+ \int_0^1\!\mathrm dx\int_0^{\sqrt{2x-x^2}}f(x,y)\,\mathrm dy
+ +\int_1^2\!\mathrm dx\int_0^{2-x}f(x,y)\,\mathrm dy
+ =\int_0^1\!\mathrm dy\int_{1-\sqrt{1-y^2}}^{2-y}f(x,y)\,\mathrm dx.
+\]
+\DoubleLateOrderFigure{b}
+
+\bookproseparagraph （C）选项，$\int_0^{\frac\pi3}\!\mathrm d\theta\int_0^1f(r\cos\theta,r\sin\theta)r\,\mathrm dr$
+对应的积分区域为 $D$\mbox{［见\DoubleLateOrderFigRef{c}］}，所以
+\[
+ \int_0^{\frac\pi3}\!\mathrm d\theta\int_0^1 f(r\cos\theta,r\sin\theta)r\,\mathrm dr
+ =\int_0^1r\,\mathrm dr\int_0^{\frac\pi3}f(r\cos\theta,r\sin\theta)\,\mathrm d\theta.
+\]
+\DoubleLateOrderFigure{c}
+
+\bookproseparagraph （D）选项，
+$\int_{-\frac\pi2}^{\frac\pi2}\!\mathrm d\theta\int_0^{2\cos\theta}f(r\cos\theta,r\sin\theta)r\,\mathrm dr$
+对应的积分区域 $D$ 是一个圆心为 $(1,0)$，半径为1的圆\mbox{［见\DoubleLateOrderFigRef{d}］}，所以
+\[
+ \int_{-\frac\pi2}^{\frac\pi2}\!\mathrm d\theta\int_0^{2\cos\theta}f(r\cos\theta,r\sin\theta)r\,\mathrm dr
+ =\int_0^2r\,\mathrm dr\int_{-\arccos\frac r2}^{\arccos\frac r2} f(r\cos\theta,r\sin\theta)\,\mathrm d\theta.
+\]
+\DoubleLateOrderFigure{d}
+\end{bookcjkbody}
+\end{bookexample}

@@ -1,0 +1,38 @@
+% Source page: pages-134. Fourth Taylor card with the actual printed side rail.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{197}
+  \node[guideleaf,minimum width=28mm] (fourthtitle) at (94,0)
+    {\booknavigationlink{mvt-taylor-group4-body}{4.1.4 第四组}};
+  \node[guidepanel,densely dashed,text width=148mm,font=\zhangyuSong\fontsize{9.15bp}{13.7bp}\selectfont,
+    below=4.5mm of fourthtitle] (fourthbody){%
+  \let\bookcircled\bookmapcircled
+\begin{bookcircleditems}
+\item $\ln(1+x)=x-\dfrac12x^2+\dfrac13x^3-\dfrac14x^4+\cdots=\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}\dfrac{x^n}{n}$，$-1<x\le1$；
+\item $\ln(1-x)=-\displaystyle\sum_{n=1}^{\infty}\dfrac{x^n}{n}$，$-1\le x<1$；
+\item $\ln x=\ln(x-1+1)=(x-1)-\dfrac12(x-1)^2+\cdots=\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}\dfrac{(x-1)^n}{n}$，$0<x\le2$；
+\item $\begin{aligned}
+\ln x&=2\left[\dfrac{x-1}{x+1}+\dfrac13\left(\dfrac{x-1}{x+1}\right)^3
++\dfrac15\left(\dfrac{x-1}{x+1}\right)^5+\cdots\right]\\
+ &=2\sum_{n=1}^{\infty}\dfrac{1}{2n-1}\left(\dfrac{x-1}{x+1}\right)^{2n-1},\qquad x>0;
+\end{aligned}$
+\item $\ln(n+1)=\ln(n-1)+\dfrac2n+\dfrac23\cdot\dfrac1{n^3}+\cdots$；
+\item $\begin{aligned}
+\ln(a+x)&=\ln\left[a\left(1+\dfrac xa\right)\right]=\ln a+\ln\left(1+\dfrac xa\right)\\
+ &=\ln a+\dfrac xa-\dfrac1{2a^2}x^2+\cdots,\qquad a>0,\quad x+a>0;
+\end{aligned}$
+\item $\begin{aligned}
+\ln\dfrac{1+x}{1-x}&=\ln(1+x)-\ln(1-x)=2\left(x+\dfrac13x^3+\dfrac15x^5+\cdots\right)\\
+ &=2\sum_{n=0}^{\infty}\dfrac{x^{2n+1}}{2n+1},\qquad |x|<1;
+\end{aligned}$
+\item $\ln\dfrac{x+1}{x-1}=\ln\dfrac{1+\frac1x}{1-\frac1x}=2\displaystyle\sum_{n=0}^{\infty}\dfrac1{(2n+1)x^{2n+1}}$，$|x|>1$；
+\item $\ln(\sin x)=\ln x-\dfrac16x^2-\dfrac{x^4}{180}+\cdots$，$x\to0^+$；
+\item $\ln(\cos x)=-\dfrac12x^2-\dfrac1{12}x^4+\cdots$，$x\to0^+$；
+\item $\ln(\tan x)=\ln x+\dfrac13x^2+\dfrac7{90}x^4+\cdots$，$x\to0^+$；
+\item $\ln(x+\sqrt{x^2+1})=x-\dfrac16x^3+\dfrac3{40}x^5+\cdots$，$|x|<1$；
+\item $\ln\left(\dfrac1x+\sqrt{\dfrac1{x^2}-1}\right)=\ln\dfrac2x-\dfrac14x^2-\dfrac3{32}x^4+\cdots$，$0<x<1$；
+\item $\ln\left(\dfrac1x+\sqrt{\dfrac1{x^2}+1}\right)=\ln\dfrac2x+\dfrac14x^2-\dfrac3{32}x^4+\cdots$，$0<x<1$。
+\end{bookcircleditems}
+  };
+  \draw[guideedge] (fourthtitle.south)--(fourthbody.north);
+\end{bookguidedmap}
+\end{booktext}

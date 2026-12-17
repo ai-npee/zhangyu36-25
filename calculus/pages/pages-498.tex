@@ -1,0 +1,55 @@
+% Printed 498 / physical 515.
+\[
+\begin{aligned}
+ \iiint_\Omega z\,\mathrm dx\,\mathrm dy\,\mathrm dz
+ &=\iint_D\mathrm dx\,\mathrm dy\int_{x^2+y^2}^{1}z\,\mathrm dz\\
+ &=\frac12\iint_D[1-(x^2+y^2)^2]\,\mathrm dx\,\mathrm dy
+  =\frac12\int_0^{2\pi}\mathrm d\theta\int_0^1(1-r^4)r\,\mathrm dr=\frac{\pi}{3}.
+\end{aligned}
+\]
+所以 $\bar z=\dfrac{\iiint_\Omega z\,\mathrm dx\,\mathrm dy\,\mathrm dz}{\iiint_\Omega \mathrm dx\,\mathrm dy\,\mathrm dz}
+ =\dfrac23$，故 $\Omega$ 的形心为 $\left(0,0,\dfrac23\right)$。
+\end{bookexample}
+\begin{bookexample}[example-18-13]
+\TripleSideFigure{设 $\Omega$ 由柱面 $x^2+y^2=a^2$（$a>0$）与平面 $z=0$ 和 $z=2$ 围成
+（\TripleLocalFigureRef{cylinder-mass}{见图}），密度函数是 $\rho(x,y,z)=z$，求 $\Omega$ 的质心。}
+{cylinder-mass}{\TripleColumnMassFigure}
+\bookrole{解}根据对称性可知 $\bar x=0,\ \bar y=0$。
+\[
+\begin{aligned}
+ \iiint_\Omega\rho(x,y,z)\,\mathrm dx\,\mathrm dy\,\mathrm dz
+ &=\iiint_\Omega z\,\mathrm dx\,\mathrm dy\,\mathrm dz
+   =\int_0^{2\pi}\mathrm d\theta\int_0^a\mathrm dr\int_0^2zr\,\mathrm dz=2\pi a^2,\\
+ \iiint_\Omega z\rho(x,y,z)\,\mathrm dx\,\mathrm dy\,\mathrm dz
+ &=\iiint_\Omega z^2\,\mathrm dx\,\mathrm dy\,\mathrm dz
+   =\int_0^{2\pi}\mathrm d\theta\int_0^a\mathrm dr\int_0^2z^2r\,\mathrm dz=\frac83\pi a^2,
+\end{aligned}
+\]
+则 $\bar z=\dfrac{\iiint_\Omega z\rho(x,y,z)\,\mathrm dx\,\mathrm dy\,\mathrm dz}
+                   {\iiint_\Omega\rho(x,y,z)\,\mathrm dx\,\mathrm dy\,\mathrm dz}
+ =\dfrac43$，故 $\Omega$ 的质心为 $\left(0,0,\dfrac43\right)$。
+\end{bookexample}
+
+\TripleApplicationHeading{gravity}{求引力。}
+\begin{booktext}
+质量分别为 $m$ 和 $M$，距离为 $r$ 的两个质点间的引力大小为
+$F=G\dfrac{mM}{r^2}$，根据此公式，利用重积分的概念，就可以处理物体对质点的引力问题。
+
+当平面薄板 $D$ 的面密度为 $\rho(x,y)$ 时，该薄板对位于薄板外一点 $(x_0,y_0)$ 处的单位质点的引力为
+\[
+\begin{aligned}
+ F_x&=\iint_D G\frac{\rho(x,y)}{(x-x_0)^2+(y-y_0)^2}
+ \cdot\frac{x-x_0}{\sqrt{(x-x_0)^2+(y-y_0)^2}}\,\mathrm dx\,\mathrm dy,\\
+ F_y&=\iint_D G\frac{\rho(x,y)}{(x-x_0)^2+(y-y_0)^2}
+ \cdot\frac{y-y_0}{\sqrt{(x-x_0)^2+(y-y_0)^2}}\,\mathrm dx\,\mathrm dy.
+\end{aligned}
+\]
+类似地，当空间物体 $\Omega$ 的体密度为 $\rho(x,y,z)$ 时，其对位于物体外一点 $(x_0,y_0,z_0)$ 处的单位质点的引力为
+\[
+\begin{aligned}
+ F_x&=\TripleGravityGeneral{x-x_0},\\
+ F_y&=\TripleGravityGeneral{y-y_0},\\
+ F_z&=\TripleGravityGeneral{z-z_0}.
+\end{aligned}
+\]
+\end{booktext}

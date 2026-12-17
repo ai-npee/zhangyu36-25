@@ -1,0 +1,14 @@
+% source-page: pages-030. Natural formula width; the ball-and-separator note occupies the open lower right area.
+\begin{tikzpicture}[baseline=(co.base),inner sep=0pt,outer sep=0pt,x=1bp,y=1bp]
+\node(co) at(0,0){$\pbC_{k-1}^{r-1}$};
+\begin{scope}[overlay,draw=pbblue,text=pbblue,line width=.48bp,font=\kaishu\pbsize{8.2}{10.6}]
+ \draw (0,0) ellipse[x radius=10.1bp,y radius=8.1bp];
+ \draw[-{Straight Barb[length=3bp,width=4bp]}](4,-7)..controls (20,-14) and (38,-23)..(51,-24.5);
+ \draw (65,-24.5)--(177,-24.5);
+ \foreach \x in {70,85,155,170}{\draw(\x,-15.5)circle(5.9bp);}
+ \foreach \x in {77,146,162}{\draw(\x,-23.5)--(\x,-7);}
+ \node at (117,-15.5){$\cdots\ \cdots$};
+ \node at (117,-33.2){$k$ 个球放入 $r$ 个盒子中，盒子不空．};
+ \node[align=left,anchor=west]at(191,-23){$k{-}1$ 个位置\\上任意放\\$r{-}1$ 个隔板．};
+\end{scope}
+\end{tikzpicture}

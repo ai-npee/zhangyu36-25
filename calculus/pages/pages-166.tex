@@ -1,0 +1,47 @@
+% Source page: pages-166
+% Continuation of p165: example 6.41, second proof item. Do not reopen either owner.
+\[
+f(1)=\frac1{\ln2}-1,\qquad
+f'(x)=\frac{(1+x)\ln^2(1+x)-x^2}{x^2(1+x)\ln^2(1+x)}.
+\]
+由\ref{chsix_ex41_q1}知，当 $x\in(0,1)$ 时，$f'(x)<0$，则 $f(x)$ 单调减少，从而
+\[
+f(x)>f(1)=\frac1{\ln2}-1\quad(x\in(0,1)).
+\]
+因为
+\[
+\begin{aligned}
+\lim_{x\to0^+}f(x)
+ &=\lim_{x\to0^+}\frac{x-\ln(1+x)}{x\ln(1+x)}
+ =\lim_{x\to0^+}\frac{x-\ln(1+x)}{x^2}\\
+ &=\lim_{x\to0^+}\frac{x}{2x(1+x)}=\frac12,
+\end{aligned}
+\]
+又 $f(x)$ 单调减少，则 $f(x)<f(0^+)=\dfrac12$（$x\in(0,1)$），所以
+\[
+\frac1{\ln2}-1<\frac1{\ln(1+x)}-\frac1x<\frac12\qquad(x\in(0,1)).
+\]
+\end{bookquestions}
+\end{bookexample}
+
+\begin{booknote}
+\begin{bookquestions}
+\item\label{chsix_range_note_one} 求 $\dfrac1{f(x)}-\dfrac1{g(x)}$ 在 $x\in I$ 上的取值范围是一个常用的不等式的考查方式。如本题中
+\[
+\frac1{\ln2}-1<\frac1{\ln(1+x)}-\frac1x<\frac12,\qquad x\in(0,1),
+\]
+这在考研中出现过不止一次了。
+
+事实上，还有如下的一些式子，供参考，并可动手一试。
+\begin{gather*}
+\frac1{\ln^2(1+x)}-\frac1{x^2}>\frac1{\ln^2 2}-1,\quad x\in(0,1),\\
+\frac1{x^2}-\frac1{(e^x-1)^2}>1-\frac1{(e-1)^2},\quad x\in(0,1),\\
+0<\frac1x-\frac1{e^x-1}<\frac12,\quad x\in(0,+\infty),\\
+\frac1{\sin^2x}-\frac1{x^2}<1-\frac4{\pi^2},\quad x\in\left(0,\frac\pi2\right),\\
+\frac2\pi-1<\frac1{\sin x}-\frac1x<1-\frac2\pi,\quad |x|\in\left(0,\frac\pi2\right),\\
+\frac13<\frac1{x^2}-\frac1{(\arcsin x)^2}<1-\frac4{\pi^2},\quad x\in(0,1),\\
+\frac2\pi-1<\frac1x-\frac1{\arcsin x}<1-\frac2\pi,\quad |x|\in(0,1),\\
+\frac4{\pi^2}<\frac1{x^2}-\frac1{\tan^2x}<\frac23,\quad x\in\left(0,\frac\pi2\right),\\
+-\frac2\pi<\frac1x-\frac1{\tan x}<\frac2\pi,\quad |x|\in\left(0,\frac\pi2\right),
+\end{gather*}
+% Blue note and first item continue on p167.

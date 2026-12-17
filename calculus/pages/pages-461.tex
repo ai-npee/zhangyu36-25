@@ -1,0 +1,58 @@
+% Printed 461 / physical 478. Continues the first half-range list from p460.
+设 $f(x)$ 定义在 $[0,l]$ 上，令
+\[
+ F(x)=\begin{cases}
+  f(x), &0<x\le l,\\
+  \SeriesFourierPrintedOddNegative, &-l\le x<0,\\
+  0, &x=0,
+ \end{cases}
+\]
+再令 $F(x)$ 为以 $2l$ 为周期的周期函数。
+\item 正弦级数展开。
+\[
+ f(x)\sim\SeriesFourierSine,\quad x\in[0,l],
+\]
+\[
+ \SeriesFourierBHalf.
+\]
+\end{bookcircleditems}
+\SeriesFourierNumbered{half-cosine}{周期偶延拓与余弦级数展开。}
+\begin{bookcircleditems}
+ \item 周期偶延拓。
+
+设 $f(x)$ 定义在 $[0,l]$ 上，令
+\[
+ F(x)=\begin{cases}
+  f(x), &0\le x\le l,\\
+  f(-x), &-l\le x<0,
+ \end{cases}
+\]
+再令 $F(x)$ 为以 $2l$ 为周期的周期函数。
+\item 余弦级数展开。
+\[
+ f(x)\sim\SeriesFourierCosine,\quad x\in[0,l],
+\]
+\[
+ \SeriesFourierAHalf.
+\]
+\end{bookcircleditems}
+\begin{bookexample}[example-16-75]
+设
+\[
+ f(x)=\left|x-\frac12\right|,\qquad b_n=2\int_0^1 f(x)\sin n\pi x\,\mathrm dx
+  \quad(n=1,2,\cdots).
+\]
+令 $S(x)=\displaystyle\sum_{n=1}^{\infty}b_n\sin n\pi x$，则
+$S(-\dfrac94)=$（\qquad）。
+\bookchoices[mode=four,label=paren]{\(\displaystyle\frac34\)}{\(\displaystyle\frac14\)}
+ {\(\displaystyle-\frac14\)}{\(\displaystyle-\frac34\)}
+\bookrole{解}应选(C)。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题意知 $S(x)$ 是 $f(x)$ 的周期为2的正弦级数展开式，根据狄利克雷收敛定理，得
+\[
+ S\left(-\frac94\right)=S\left(-\frac14\right)=-S\left(\frac14\right)
+ =-f\left(\frac14\right)=-\frac14.
+\]
+选(C)。
+\end{bookcjkbody}
+\end{bookexample}

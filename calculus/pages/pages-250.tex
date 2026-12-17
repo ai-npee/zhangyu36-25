@@ -1,0 +1,46 @@
+% Printed p250 = physical PDF p267. Example 10.24 continues to p251.
+\begin{bookexample}[example-10-23]
+\textbf{（仅数学一、数学二）}曲面 $z=13-x^2-y^2$ 将球面 $x^2+y^2+z^2=25$ 分成三部分，则三部分曲面积之比为\bookblank[4em]。
+\bookrole{解}应填 $1:7:2$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $\begin{cases}x^2+y^2+z^2=25,\\z=13-x^2-y^2,\end{cases}$ 有
+$\begin{cases}x^2+y^2=9,\\z=4\end{cases}$ 或
+$\begin{cases}x^2+y^2=16,\\z=-3.\end{cases}$
+\begin{center}\IntGeomNavFigure{sem-c10-ex23-own-figure}{\IntGeomTenSpherePanels}\end{center}
+\bookproseparagraph \booknavigationlink{sem-c10-ex23-own-figure}{如图所示}，于是，$\overparen{AB}$ 绕 $Oz$ 轴旋转所成的曲面面积为
+\[
+S_1=\int_{\overparen{AB}}2\pi y\,\mathrm ds
+=\int_{z_1}^{z_2}2\pi\sqrt{25-z^2}\cdot \frac5{\sqrt{25-z^2}}\,\mathrm dz
+=10\pi\int_4^5\,\mathrm dz=10\pi.
+\]
+\bookproseparagraph $\overparen{BC}$ 绕 $Oz$ 轴旋转所成的曲面面积为
+\[
+S_2=\int_{\overparen{BC}}2\pi y\,\mathrm ds
+=\int_{-3}^{4}2\pi\sqrt{25-z^2}\cdot\frac5{\sqrt{25-z^2}}\,\mathrm dz=70\pi.
+\]
+\bookproseparagraph $\overparen{CD}$ 绕 $Oz$ 轴旋转所成的曲面面积为
+\[
+S_3=\int_{\overparen{CD}}2\pi y\,\mathrm ds=10\pi\int_{-5}^{-3}\,\mathrm dz=20\pi.
+\]
+\bookproseparagraph 故三部分曲面面积之比 $S_1:S_2:S_3=10\pi:70\pi:20\pi=1:7:2$。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+本题貌似数学一的考题，实质上是考查旋转曲面的侧面积，对数学二考生提出了要求。
+\end{booknote}
+
+\booksubsection{求三角函数表达式的几何量}{}
+\begin{bookexample}[example-10-24]
+设 $P(x,y)$ 为曲线 $L:\begin{cases}x=\cos t,\\y=2\sin^2t\end{cases}
+\left(0\leq t\leq\dfrac\pi2\right)$ 上一点，作过原点 $O(0,0)$ 和点 $P$ 的直线 $OP$，
+将曲线 $L$、直线 $OP$ 以及 $x$ 轴所围成的平面图形记为 $A$。
+\begin{bookquestions}
+\item 求平面图形 $A$ 的面积 $S(x)$ 的表达式；
+\item 将平面图形 $A$ 的面积 $S(x)$ 表示为 $t$ 的函数 $S=S_1(t)$，并求 $\dfrac{\mathrm dS_1}{\mathrm dt}$ 取得最大值时点 $P$ 的坐标。
+\end{bookquestions}
+\bookrole{解}\booknavigationanchor{sem-c10-ex24-solution-one}（1）消去 $t$，得 $y=2(1-x^2)$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设曲线上的点 $P$ 的坐标为 $(x,2(1-x^2))$，则直线 $OP$ 的方程为
+\[
+Y=\frac yxX=\frac{2(1-x^2)}{x}X,
+\]

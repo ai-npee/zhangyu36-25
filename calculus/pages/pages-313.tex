@@ -1,0 +1,52 @@
+% 2025 scan physical p330, printed p313. Continues 13.25; open 13.27 at terminus.
+\par\noindent\hspace*{\BookRoleIndent}
+\bookanswerstep 当 $x=5$，$y=10$ 时的边际成本，并说明它们的经济意义。
+\bookrole{解}（1）成本 $C(x,y)$ 对甲、乙两种产品的边际成本分别为
+\[
+\frac{\partial C}{\partial x}=3x^2+y,\qquad
+\frac{\partial C}{\partial y}=x+\frac23y.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph （2）当 $x=5$，$y=10$ 时，$C(x,y)$ 对甲、乙两种产品的边际成本分别为
+\[
+\left.\frac{\partial C}{\partial x}\right|_{(5,10)}=3\times5^2+10=85,
+\]
+\[
+\left.\frac{\partial C}{\partial y}\right|_{(5,10)}=5+\frac23\times10=\frac{35}{3}.
+\]
+\bookproseparagraph 经济意义为：当乙产品的产量保持在 10 个单位水平时，甲产品产量从 5 个单位增加到 6 个单位时总成本增加约 85 个单位；
+而当甲产品的产量保持在 5 个单位水平时，乙产品产量从 10 个单位增加到 11 个单位时总成本增加约 $\dfrac{35}{3}$ 个单位。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-26]
+\textbf{（仅数学三）}设两种商品的价格分别为 $p_1$ 和 $p_2$，这两种相关商品的需求函数分别为
+\[
+Q_1=\mathrm e^{p_2-2p_1},\quad Q_2=\mathrm e^{p_1-2p_2},
+\]
+当 $\dfrac{\partial Q_1}{\partial p_2}>0$，$\dfrac{\partial Q_2}{\partial p_1}>0$ 时，两商品互相替代，
+当 $\dfrac{\partial Q_1}{\partial p_2}<0$，$\dfrac{\partial Q_2}{\partial p_1}<0$ 时，两商品互相补充。
+\begin{bookquestions}
+\item 求边际需求函数；
+\item 此两商品是互相补充还是互相替代？
+\end{bookquestions}
+\bookrole{解}（1）边际需求函数为
+\[
+\frac{\partial Q_1}{\partial p_1}=-2\mathrm e^{p_2-2p_1},\quad
+\frac{\partial Q_1}{\partial p_2}=\mathrm e^{p_2-2p_1};\quad
+\frac{\partial Q_2}{\partial p_2}=-2\mathrm e^{p_1-2p_2},\quad
+\frac{\partial Q_2}{\partial p_1}=\mathrm e^{p_1-2p_2}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph （2）因为 $\dfrac{\partial Q_1}{\partial p_2}>0$，$\dfrac{\partial Q_2}{\partial p_1}>0$，
+所以这两种商品可以互相替代。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-27]
+如果函数 $f(x,y)$ 在点 $(0,0)$ 处连续，那么下列命题正确的是\bookchoiceblank。
+\bookchoices[mode=vertical,label=paren]
+{若极限 $\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)}{|x|+|y|}$ 存在，则 $f(x,y)$ 在点 $(0,0)$ 处可微}
+{若极限 $\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)}{x^2+y^2}$ 存在，则 $f(x,y)$ 在点 $(0,0)$ 处可微}
+{若 $f(x,y)$ 在点 $(0,0)$ 处可微，则极限 $\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)}{|x|+|y|}$ 存在}
+{若 $f(x,y)$ 在点 $(0,0)$ 处可微，则极限 $\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)}{x^2+y^2}$ 存在}

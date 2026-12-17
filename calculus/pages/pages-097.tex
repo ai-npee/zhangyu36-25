@@ -1,0 +1,47 @@
+% Source page: pages-097 (2025 edition)
+\booknumberedheading{$f'(x)$ 是指 $f(x)$ 用求导法则求出的导函数，也就是求导法则成立时的导函数表达式。}
+\booknumberedheading{当 $f'(x)$ 这个表达式在 $x_0$ 处无定义时，也就是求导法则在 $x_0$ 处不成立，并不是说 $f(x)$ 在 $x_0$ 处不可导，也即 $f'(x_0)$ 不一定不存在，要用定义求 $f'(x_0)$。}
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-3-7]
+设 $f(x)=x^{\frac23}\sin x$，求 $f'(x)$。
+\bookrole{解}当 $x\ne0$ 时，$f'(x)=\dfrac2{3\sqrt[3]x}\sin x+\sqrt[3]{x^2}\cos x$，又
+\[
+f'(0)=\lim_{x\to0}\dfrac{f(x)-f(0)}{x-0}
+=\lim_{x\to0}\sqrt[3]{x^2}\cdot\dfrac{\sin x}{x}=0,
+\]
+所以 $f'(x)=\begin{cases}\dfrac2{3\sqrt[3]x}\sin x+\sqrt[3]{x^2}\cos x,&x\ne0,\\0,&x=0.\end{cases}$
+\end{bookexample}
+
+\begin{booknote}
+若由 $f'(x)=(\sqrt[3]{x^2}\sin x)'=\dfrac2{3\sqrt[3]x}\sin x+\sqrt[3]{x^2}\cos x$，且该式在 $x=0$ 处无定义，得出 $f'(0)$ 不存在，这无疑是错误的。道理在上面已经讲了。此处还有一个“赠品”：若 $F(x)=f(x)\cdot g(x)$，$f(x)$ 在 $x=x_0$ 处不可导，但 $F(x)$ 在 $x=x_0$ 处可能是可导的。
+\end{booknote}
+
+\DiffSubheading{5-absolute}{\DiffAbsoluteTitle}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\begin{booknumberedheadings}
+\booknumberedheading{设 $F(x)=f(x)g(x)$，$f(x)$ 在 $x_0$ 处连续不可导，$g(x)$ 在 $x_0$ 处可导，则 $F(x)$ 在 $x_0$ 处可导 $\Leftrightarrow g(x_0)=0$。}
+
+\bookproseparagraph 特别地，若 $F(x)=|x-x_0|g(x)$，则 $F(x)$ 在 $x_0$ 处可导 $\Leftrightarrow g(x_0)=0$。
+
+\booknumberedheading{$|f(x)|=\sqrt{f^2(x)}$，且}
+\[
+[|f(x)|]'=\left[\sqrt{f^2(x)}\right]'=\dfrac1{2\sqrt{f^2(x)}}\cdot2f(x)f'(x)
+=\dfrac{f(x)f'(x)}{|f(x)|}.
+\]
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-3-8]
+设函数 $f(x)$ 处处可导，$f(0)=-1$，$f'(0)=1$，令 $g(x)=|f(x-1)|$，则 $g'(1)=\bookblank[4em]$。
+\bookrole{解}应填 $-1$。
+
+\bookproseparagraph \textbf{法一}\quad 因为 $f(x)$ 处处可导，$f(0)=-1<0$，所以存在 $x=1$ 的某个邻域，在此邻域内 $f(x-1)<0$，即 $g(x)=-f(x-1)$，从而 $g'(x)=-f'(x-1)$，从而 $g'(1)=-f'(0)=-1$。
+
+\bookproseparagraph \textbf{法二}
+\[
+\begin{aligned}
+g'(x)&=[|f(x-1)|]'=\left[\sqrt{f^2(x-1)}\right]'
+=\dfrac1{2\sqrt{f^2(x-1)}}\cdot2f(x-1)f'(x-1)\\
+&=\dfrac{f(x-1)f'(x-1)}{|f(x-1)|},
+\end{aligned}
+\]

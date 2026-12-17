@@ -1,0 +1,53 @@
+% 原印 444：续例16.59；例16.60的两个后续小问在445。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\in(0,1]$ 时，$\SeriesSliceSum\mathrm e^{-nx}=\dfrac{\mathrm e^{-x}}{1-\mathrm e^{-x}}=\dfrac1{\mathrm e^x-1}$。
+
+\bookproseparagraph 记 $S(x)=\SeriesSliceSum\dfrac{x^{n+1}}{n(n+1)}$，当 $x\in(0,1)$ 时，
+\[
+S'(x)=\SeriesSliceSum\frac{x^n}{n}=-\ln(1-x),
+\]
+于是
+\[
+\begin{aligned}
+S(x)&=\int_0^xS'(t)\,\mathrm dt+S(0)=-\int_0^x\ln(1-t)\,\mathrm dt\\
+&=\left.-t\ln(1-t)\right|_0^x+\int_0^x t\cdot\frac{-1}{1-t}\,\mathrm dt\\
+&=-x\ln(1-x)+\int_0^x\frac{1-t-1}{1-t}\,\mathrm dt
+=-x\ln(1-x)+\int_0^x\left(1-\frac1{1-t}\right)\mathrm dt\\
+&=-x\ln(1-x)+x+\ln(1-x)=(1-x)\ln(1-x)+x,\quad x\in(0,1).
+\end{aligned}
+\]
+
+\bookproseparagraph 当 $x=1$ 时，$S(1)=\left.\SeriesSliceSum\dfrac{x^{n+1}}{n(n+1)}\right|_{x=1}=\SeriesSliceSum\dfrac1{n(n+1)}=1$。
+
+\bookproseparagraph 综上可知，级数 $\SeriesSliceSum u_n(x)$ 的和函数
+\[
+T(x)=
+\begin{cases}
+\dfrac1{\mathrm e^x-1}+x+(1-x)\ln(1-x),&x\in(0,1),\\[.45em]
+\dfrac{\mathrm e}{\mathrm e-1},&x=1.
+\end{cases}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+还可以根据和函数 $S(x)$ 的连续性来求 $S(1)$，即
+\[
+\begin{aligned}
+S(1)&=\lim_{x\to1^-}S(x)=\lim_{x\to1^-}[(1-x)\ln(1-x)+x]\\
+&=\lim_{x\to1^-}(1-x)\ln(1-x)+1=\lim_{t\to0^+}t\ln t+1=1.
+\end{aligned}
+\]
+\end{booknote}
+
+\SeriesSixteenSection{power-ode-given}{用所给微分方程求和函数}{用所给微分方程求和函数}
+\setcounter{bookanswerstep}{0}%
+步骤：\bookanswerstep 求所给级数满足的微分方程的通解（有时命制为验证级数满足某微分方程，再求其通解，事实上均是给出了微分方程）；
+
+\bookanswerstep 一般要根据初始条件定 $C_1,C_2$，或求 $x=x_0$ 时的数项级数的和（比如 $x=\dfrac12$，$1$ 等）。
+
+\begin{bookexample}[example-16-60]
+已知幂级数 $\SeriesSliceSum a_{2n}x^{2n}$ 的收敛域为 $[-1,1]$，其和函数 $S(x)$ 满足方程 $xS'(x)-S(x)=\dfrac{x^2}{1+x^2}$，求：
+\begin{bookquestions}
+\item $S(x)$ 的解析式；
+

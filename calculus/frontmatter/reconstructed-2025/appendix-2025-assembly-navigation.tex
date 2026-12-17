@@ -1,0 +1,58 @@
+% Source-native appendix assembly; its contents target exists only after
+% the actual original appendix opener has been read from admitted source.
+\ExplSyntaxOn
+\bool_new:N \g_gaoshu_appendix_native_opener_started_bool
+\bool_new:N \g_gaoshu_appendix_registering_bool
+\msg_new:nnn { gaoshu-2025 } { invalid-appendix-range }
+  { The~original~appendix~must~be~the~verified~printed~541--574~after~Lecture~18. }
+\msg_new:nnn { gaoshu-2025 } { invalid-appendix-opener }
+  { The~registered~original~appendix~needs~exactly~one~native~heading~on~its~first~source~leaf. }
+\cs_new_eq:NN \gaoshu_contents_before_native_appendix:nnn \BookFrontPublishedContents
+\RenewDocumentCommand{\BookFrontPublishedContents}{m m m}
+  {
+    \str_if_eq:nnTF {#1}{app}
+      {
+        \IfRefUndefinedExpandable {book2025-label-appendix-source-541}
+          {#3}
+          {\hyperlink{book2025-appendix-source-541}{#3}}
+      }
+      {\gaoshu_contents_before_native_appendix:nnn{#1}{#2}{#3}}
+  }
+\NewDocumentCommand{\BookAppendixHeading}{m}
+  {
+    \bool_if:NF \g_gaoshu_appendix_registering_bool
+      { \msg_fatal:nn {gaoshu-2025}{invalid-appendix-opener} }
+    \bool_if:NT \g_gaoshu_appendix_native_opener_started_bool
+      { \msg_fatal:nn {gaoshu-2025}{invalid-appendix-opener} }
+    \int_compare:nNnF {\g_gaoshu_research_true_source_int} = {541}
+      { \msg_fatal:nn {gaoshu-2025}{invalid-appendix-opener} }
+    \bool_gset_true:N \g_gaoshu_appendix_native_opener_started_bool
+    \thispagestyle{textbook-opening}
+    \pdfbookmark[0]{#1}{appendix-proof-root}
+    \BookFrontHeading
+      {
+        \raisebox{20bp}[0pt][0pt]{%
+          \BookFrontExactNavigationAnchor{book2025-appendix-source-541}{book2025-label-appendix-source-541}}%
+        \gaoshu_caption_toc_return:n{#1}
+      }
+  }
+\NewDocumentCommand{\BookReconstructedAppendix}{m m}
+  {
+    \int_compare:nNnF {\value{chapter}} = {18}
+      { \msg_fatal:nn {gaoshu-2025}{invalid-appendix-range} }
+    \int_compare:nNnF {\g_gaoshu_last_source_int} = {540}
+      { \msg_fatal:nn {gaoshu-2025}{invalid-appendix-range} }
+    \int_compare:nNnF {#1} = {541}
+      { \msg_fatal:nn {gaoshu-2025}{invalid-appendix-range} }
+    \int_compare:nNnF {#2} = {574}
+      { \msg_fatal:nn {gaoshu-2025}{invalid-appendix-range} }
+    \clearpage
+    \BookSetRunningMarks{附录}{张宇高等数学18讲}
+    \bool_gset_true:N \g_gaoshu_appendix_registering_bool
+    \int_step_inline:nnn {#1}{#2}{\gaoshu_input_source:n{##1}}
+    \bool_gset_false:N \g_gaoshu_appendix_registering_bool
+    \bool_if:NF \g_gaoshu_appendix_native_opener_started_bool
+      { \msg_fatal:nn {gaoshu-2025}{invalid-appendix-opener} }
+    \int_gset:Nn \g_gaoshu_last_source_int {574}
+  }
+\ExplSyntaxOff

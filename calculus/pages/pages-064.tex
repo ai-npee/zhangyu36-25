@@ -1,0 +1,71 @@
+% Source page: pages-064
+\[
+f(x)=\lim_{t\to+\infty}f(x)\ge\lim_{t\to+\infty}f(x+t)=\lim_{u\to+\infty}f(u)=0.
+\]
+\end{bookexample}
+\begin{booknote}
+同理，设 $\{x_n\}$ 单调减少，$\lim_{n\to\infty}x_n=0$，则 $x_n\ge0$。
+
+\noindent\hspace*{\BookNoteIndent}\bookrolelabel[plain]{证}\quad 由 $\{x_n\}$ 单调减少，知对任意整数 $m>0$，有 $x_n\ge x_{n+m}$，则
+\[
+x_n=\lim_{m\to\infty}x_n\ge\lim_{m\to\infty}x_{n+m}=\lim_{k\to\infty}x_k=0.
+\]
+\end{booknote}
+
+\BookMapSubsection[\ChapterOneMicroSqueezeTitle]{\hypertarget{micro-body-squeeze}{}\hyperlink{micro-map-squeeze}{\ChapterOneMicroSqueezeTitle}}{}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \ChapterOneMicroSqueezeCore{}。
+
+\end{bookcjkbody}
+\begin{bookexample}[example-1-65]
+设 $x\ge0$，记 $x$ 到 $2k$ 的最小距离为 $f(x)$，$k=0,1,2,\ldots$。
+\begin{bookquestions}
+\item 证明 $f(x)$ 以 $2$ 为周期，并写出其在 $[0,2]$ 上的表达式；
+\item 求 $\displaystyle\lim_{x\to+\infty}\frac{\displaystyle\int_0^x f(t)\,\mathrm dt}{x}$。
+\end{bookquestions}
+
+\bookanswersteprole{证}首先要理解题意，$f(x)=\min\{|x-2k|\}\,(k=0,1,2,\ldots)$，这是指 $f(x)$ 是 $x\,(\ge0)$ 到 $0,2,4,\ldots$ 这些数的最小距离，比如在区间 $[0,2]$ 上，若 $0\le x<1$，则 $x$ 距离 $0$ 更近，$f(x)=x$；若 $1\le x\le2$，则 $x$ 距离 $2$ 更近，$f(x)=2-x$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x\ge0$ 时，
+\[
+f(x+2)=\min\{|(x+2)-2k|\}=\min\{|x-2(k-1)|\}=f(x)\ (k=1,2,\ldots),
+\]
+\end{bookcjkbody}
+\noindent\begin{minipage}[c]{.734\linewidth}
+故 $f(x)$ 是以 $2$ 为周期的函数。其在 $[0,2]$ 上的表达式为
+\[
+f(x)=\min\{|x-2k|\}=
+\begin{cases}
+x,&0\le x<1\ (k=0),\\
+2-x,&1\le x\le2\ (k=1).
+\end{cases}
+\]
+\hspace*{\BookParagraphIndent}故 $f(x)$ 的图像如图所示。
+\end{minipage}\hfill
+\begin{minipage}[c]{.258\linewidth}\centering
+\begin{tikzpicture}[x=6.35mm,y=4.25mm,>=stealth]
+  \draw[->] (-.8,0)--(4.8,0) node[below left,inner sep=1pt] {$x$};
+  \draw[->] (0,-1.2)--(0,4) node[left] {$f(x)$};
+  \draw[thick] (0,0)--(1,1)--(2,0)--(3,1)--(4,0);
+  \foreach \x in {1,...,4}{\draw (\x,.18)--(\x,0) node[below=1pt] {$\x$};}
+  \node[below left,inner sep=1pt] at (0,0) {$O$};
+  \node at (4.45,.78) {$\cdots$};
+\end{tikzpicture}
+\end{minipage}
+
+\bookanswersteprole{解}当 $2n\le x<2n+2$ 时，
+\[
+n=\int_0^{2n}f(t)\,\mathrm dt\le\int_0^x f(t)\,\mathrm dt
+<\int_0^{2n+2}f(t)\,\mathrm dt=n+1,
+\]
+故\hfill$\displaystyle
+% The printed denominators are meaningful here for n>=1; x->+infty makes this eventual.
+\frac{n}{2n+2}=\frac1{2n+2}\int_0^{2n}f(t)\,\mathrm dt
+<\frac1x\int_0^x f(t)\,\mathrm dt
+<\frac1{2n}\int_0^{2n+2}f(t)\,\mathrm dt
+=\frac{n+1}{2n},$\hfill\mbox{}\par
+\noindent 当 $x\to+\infty$ 时，$n\to\infty$，由夹逼准则，有 $\displaystyle\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm dt=\frac12$。
+\end{bookexample}
+\end{booktext}

@@ -1,0 +1,43 @@
+% Source page: pages-133. Two editable printed cards on one common review rail.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{180}
+\begin{scope}[scale=.94,transform shape]
+  \node[guideleaf,minimum width=28mm] (secondtitle) at (95,0)
+    {\booknavigationlink{mvt-taylor-group2-body}{4.1.2 第二组}};
+  \node[guidepanel,densely dashed,text width=137mm,font=\zhangyuSong\fontsize{9.1bp}{13bp}\selectfont,
+    below=4.4mm of secondtitle] (secondbody){%
+\setcounter{SixFormulaIndex}{0}
+\noindent\begin{SixFormulaPairs}
+\SixFormula{$e^x=\displaystyle\sum_{n=0}^{\infty}\dfrac{x^n}{n!}$；} & \SixFormula{$e^{-x}=\displaystyle\sum_{n=0}^{\infty}(-1)^n\cdot\dfrac{x^n}{n!}$；}\\[.32em]
+\SixFormula{$a^x=e^{x\ln a}=\displaystyle\sum_{n=0}^{\infty}(\ln a)^n\cdot\dfrac{x^n}{n!}$；} & \SixFormula{$e^{-x^2}=\displaystyle\sum_{n=0}^{\infty}(-1)^n\cdot\dfrac{x^{2n}}{n!}$；}\\[.32em]
+\SixFormula{$e^{e^x}=e+ex+ex^2+\cdots$；} & \SixFormula{$e^{\sin x}=1+x+\dfrac{x^2}{2}-\dfrac18x^4+\cdots$；}\\[.32em]
+\SixFormula{$e^{\cos x}=e-\dfrac e2 x^2+\dfrac e6x^4+\cdots$；} & \SixFormula{$e^{\tan x}=1+x+\dfrac{x^2}{2}+\dfrac12x^3+\cdots$；}\\[.32em]
+\SixFormula{$e^{\arcsin x}=1+x+\dfrac{x^2}{2}+\dfrac13x^3+\cdots$；} & \SixFormula{$e^{\arctan x}=1+x+\dfrac{x^2}{2}-\dfrac16x^3+\cdots$；}\\[.32em]
+\SixFormula{$\dfrac{e^x-e^{-x}}2=\displaystyle\sum_{n=0}^{\infty}\dfrac{x^{2n+1}}{(2n+1)!}$；} & \SixFormula{$\dfrac{e^x+e^{-x}}2=\displaystyle\sum_{n=0}^{\infty}\dfrac{x^{2n}}{(2n)!}$；}
+\end{SixFormulaPairs}\par
+\noindent \SixFormula{$\dfrac{e^x-e^{-x}}{e^x+e^{-x}}=x-\dfrac13x^3+\dfrac{2}{15}x^5+\cdots$，$|x|<\dfrac{\pi}{2}$；}\par\smallskip
+\noindent \SixFormula{$\dfrac{e^x+e^{-x}}{e^x-e^{-x}}=\dfrac1x+\dfrac13x-\dfrac1{45}x^3+\cdots$，$0<|x|<\pi$；}\par\smallskip
+\noindent \SixFormula{$\dfrac2{e^x+e^{-x}}=1-\dfrac12x^2+\dfrac5{24}x^4+\cdots$，$|x|<\dfrac{\pi}{2}$；}\par\smallskip
+\noindent \SixFormula{$\dfrac2{e^x-e^{-x}}=\dfrac1x-\dfrac16x+\dfrac7{360}x^3+\cdots$，$0<|x|<\pi$。}\par\smallskip
+
+  };
+  \node[guideleaf,minimum width=28mm,below=3.0mm of secondbody] (thirdtitle)
+    {\booknavigationlink{mvt-taylor-group3-body}{4.1.3 第三组}};
+  \node[guidepanel,densely dashed,text width=137mm,font=\zhangyuSong\fontsize{9.1bp}{13bp}\selectfont,
+    below=4.4mm of thirdtitle] (thirdbody){%
+\setcounter{SixFormulaIndex}{0}
+\noindent \SixFormula{$\sin x=x-\dfrac16x^3+\cdots=\displaystyle\sum_{n=0}^{\infty}(-1)^n\dfrac{x^{2n+1}}{(2n+1)!}$；}\par\smallskip
+\noindent \SixFormula{$\cos x=1-\dfrac12x^2+\dfrac1{24}x^4+\cdots=\displaystyle\sum_{n=0}^{\infty}(-1)^n\dfrac{x^{2n}}{(2n)!}$；}\par\smallskip
+\noindent\begin{SixFormulaPairs}
+\SixFormula{$\tan x=x+\dfrac13x^3+\dfrac2{15}x^5+\cdots$；} & \SixFormula{$\cot x=\dfrac1x-\dfrac13x-\dfrac1{45}x^3+\cdots$；}\\[.32em]
+\SixFormula{$\sec x=1+\dfrac12x^2+\dfrac5{24}x^4+\cdots$；} & \SixFormula{$\csc x=\dfrac1x+\dfrac16x+\dfrac7{360}x^3+\cdots$；}\\[.32em]
+\SixFormula{$\arcsin x=x+\dfrac16x^3+\dfrac3{40}x^5+\cdots$；} & \SixFormula{$\arccos x=\dfrac{\pi}{2}-x-\dfrac16x^3+\cdots$；}
+\end{SixFormulaPairs}\par
+\noindent \SixFormula{$\arctan x=x-\dfrac13x^3+\dfrac15x^5+\cdots=\displaystyle\sum_{n=0}^{\infty}(-1)^n\dfrac{x^{2n+1}}{2n+1}$，$|x|\le1$；}\par\smallskip
+\noindent \SixFormula{$\mathrm{arccot}\,x=\dfrac{\pi}{2}-x+\dfrac13x^3+\cdots$。}\par\smallskip
+
+  };
+  \draw[guideedge] (secondtitle.south)--(secondbody.north) (thirdtitle.south)--(thirdbody.north);
+\end{scope}
+\end{bookguidedmap}
+\end{booktext}

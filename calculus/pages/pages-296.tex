@@ -1,0 +1,47 @@
+% Physical 313, printed 296. Chapter 12 second part; p295 closed 12.7.
+\bookpartheading{求解经济应用题（仅数学三）}
+\bookmethod[15mm]{三向解题法}
+\begin{bookguidedmap}[bookblue!80!blue]{76}
+ \node[guidehead,text width=83mm,
+   font=\BookSectionHeadingFont\fontsize{13bp}{15.8bp}\selectfont]
+   (econ-goal) at (77,0) {求解经济应用题（仅数学三）};
+ \bookmapgoalprompt{econ-goal}
+ \node[guidepanel,draw=bookmapborder,fill=white,text=guideink,text width=65mm,
+   font=\zhangyuSong\fontsize{10bp}{13.5bp}\selectfont,inner sep=2.5mm]
+   (econ-panel) at (77,17) {%
+   \IntApplyEconMap{cost}\IntApplyEconTap{cost}{{\BookSectionHeadingFont 总成本函数：}}\\[1.5mm]
+   \IntApplyEconTap{cost}{\(\displaystyle\IntApplyEconCost;\)}\\[1.6mm]
+   \IntApplyEconMap{revenue}\IntApplyEconTap{revenue}{{\BookSectionHeadingFont 总收益函数：}}\\[1.5mm]
+   \IntApplyEconTap{revenue}{\(\displaystyle\IntApplyEconRevenue;\)}\\[1.6mm]
+   \IntApplyEconMap{profit}\IntApplyEconTap{profit}{{\BookSectionHeadingFont 总利润函数：}}\\[1.1mm]
+   \IntApplyEconTap{profit}{\(\IntApplyEconProfitA\)}\\[1mm]
+   \IntApplyEconTap{profit}{\(\displaystyle\phantom{L(Q)}=\IntApplyEconProfitB\)}};
+ \draw[guideedge] (econ-goal.south)--(econ-panel.north);
+ \IntApplyShortPrompt{econ-panel}
+\end{bookguidedmap}
+\begin{booktext}
+已知一个总函数（如总成本函数、总收益函数等），利用微分或求导运算就可以求出其边际函数（边际成本、边际收益等）。
+反过来，如果已知边际函数，要确定其总函数就要利用积分运算。
+
+当固定成本为 $C_0$，边际成本为 $C'(Q)$，边际收益为 $R'(Q)$，且产销平衡，即产量、需求量与销量均为 $Q$ 时：
+\end{booktext}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\IntApplyEconHeading{cost}{总成本函数}
+\[
+ \IntApplyEconCost\text{；}
+\]
+\IntApplyEconHeading{revenue}{总收益函数}
+\[
+ \IntApplyEconRevenue\text{；}
+\]
+\IntApplyEconHeading{profit}{总利润函数}
+\[
+ \IntApplyEconProfitA=\IntApplyEconProfitB.
+\]
+\end{bookcjkbody}
+\bookneedspace{15mm}
+\begin{bookexample}[example-12-8]
+若某厂产品的边际收益为 $R'(x)=20-2x$，求：
+\begin{bookquestions}
+\item 总收益函数 $R(x)$；
+% p297 continues the open real question list and example.

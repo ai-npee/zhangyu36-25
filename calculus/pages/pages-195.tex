@@ -1,0 +1,35 @@
+% Source page: pages-195; scan physical page 212. End of Chapter 8 part one.
+\item \EightChoiceLink{midpoint}{取中点}：$\displaystyle\EightMidpoint$。
+\item \EightChoiceLink{convex}{取凸组合}：$\displaystyle\EightConvex$，$\lambda_1+\lambda_2=1$，$\lambda_1,\lambda_2\ge0$。
+\begin{bookexample}[example-8-7]
+设函数 $f(x)$ 在区间 $[0,1]$ 上连续，则 $\displaystyle\int_0^1f(x)\,\mathrm dx={}$\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$\displaystyle\lim_{n\to\infty}\sum_{k=1}^n f\left(\frac{2k-1}{2n}\right)\frac1n$}
+  {$\displaystyle\lim_{n\to\infty}\sum_{k=1}^n f\left(\frac{2k-1}{2n}\right)\frac1{2n}$}
+  {$\displaystyle\lim_{n\to\infty}\sum_{k=1}^{2n}f\left(\frac{k-1}{2n}\right)\frac1n$}
+  {$\displaystyle\lim_{n\to\infty}\sum_{k=1}^{2n}f\left(\frac{k}{2n}\right)\frac2n$}
+\bookrole{解} 应选(A)。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 将区间 $[0,1]$ $n$ 等分，在每个小区间 $\left[\dfrac{k-1}n,\dfrac kn\right]$（$k=1,2,\ldots,n$）上取区间中点的函数值\\*
+$f\left(\dfrac{\frac kn+\frac{k-1}n}{2}\right)$，小区间长度为 $\dfrac1n$，故选(A)。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-8-8]
+求极限 $\displaystyle\lim_{n\to\infty}\frac{1^2+3^2+\cdots+(2n-1)^2}{n^3}$。
+\bookrole{解} $\displaystyle
+\frac{1^2+3^2+\cdots+(2n-1)^2}{n^3}
+=\frac12\left[\left(\frac1n\right)^2+\left(\frac3n\right)^2+\cdots+\left(\frac{2n-1}n\right)^2\right]\frac2n$，
+
+这是将区间 $[0,2]$ $n$ 等分，取每个子区间的中点时得到的函数 $f(x)=\dfrac12x^2$ 的积分和，所以
+\[
+\lim_{n\to\infty}\frac{1^2+3^2+\cdots+(2n-1)^2}{n^3}
+=\int_0^2\frac12 x^2\,\mathrm dx=\frac43.
+\]
+\end{bookexample}
+\bookneedspace{36mm}
+\item \EightChoiceLink{geometric}{取几何均值}：$\displaystyle\EightGeometric$。
+\item \EightChoiceLink{quadratic}{取均方根}：$\displaystyle\EightQuadratic$。
+\item \EightChoiceLink{harmonic}{取调和均值}：$\displaystyle\EightHarmonic$。
+\end{bookquestions}

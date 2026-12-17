@@ -1,0 +1,35 @@
+% 2025 source physical 312, printed 295. Actual end of Chapter 12 part I.
+\par\indent\bookanswerstep 依题设，建立\IntApplyRef{ditch-parabola}{如图（b）所示}的坐标系，
+易知抛物线方程为 $y=\dfrac{\sqrt3}{4}x^2$。故
+\[
+\begin{aligned}
+ \bar S&=2\int_0^2\left(\sqrt3-\frac{\sqrt3}{4}x^2\right)\mathrm dx\\
+ &=2\sqrt3\int_0^2\left(1-\frac14x^2\right)\mathrm dx
+ =\left.2\sqrt3\left(x-\frac1{12}x^3\right)\right|_0^2\\
+ &=2\sqrt3\left(2-\frac23\right)=\frac83\sqrt3 .
+\end{aligned}
+\]
+所以 $\dfrac{S}{\bar S}=\dfrac{3\sqrt3}{\dfrac83\sqrt3}=\dfrac98$。
+
+{\centering
+ \IntApplyFigureMark{ditch-parabola}\IntApplyDitchDiagram{parabola}\par
+ \IntApplyBack{ditch-parabola}{(b)}\par}
+
+\par\indent\bookanswerstep 由题意，结合（2），易知原排水沟一侧的方程为
+$x=\dfrac{y}{\sqrt3}+1$，抛物线的方程为 $x=\sqrt{\dfrac{4y}{\sqrt3}}$，因此在高度为
+$[y,y+\mathrm dx]$ 的功的微元为
+\[
+ \mathrm dW=(\sqrt3-y)\left[\frac{y}{\sqrt3}+1-\sqrt{\frac{4y}{\sqrt3}}\right]
+           \cdot1\cdot\rho\,\mathrm dy ,
+\]
+故将淤泥运出排水沟，至少做功为
+\[
+\begin{aligned}
+ W&=2\int_0^{\sqrt3}(\sqrt3-y)
+       \left(\frac{y}{\sqrt3}+1-\sqrt{\frac{4y}{\sqrt3}}\right)
+       \cdot1\cdot\rho\,\mathrm dy\\
+ &=2\cdot\rho\cdot\frac25=\frac45\rho\;(\mathrm J).
+\end{aligned}
+\]
+\end{bookexample}
+% No open environment. Paper 296 starts the true second part on economic applications.

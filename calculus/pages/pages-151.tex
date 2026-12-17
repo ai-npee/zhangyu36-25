@@ -1,0 +1,36 @@
+% Source page: pages-151
+ \item $\frac1{(1-x)^3}=\sum_{n=0}^\infty\frac{(n+2)(n+1)}2x^n$，$|x|<1$；
+ \item $\frac1{(1+x)^3}=\sum_{n=0}^\infty(-1)^n\frac{(n+2)(n+1)}2x^n$，$|x|<1$。
+\end{bookcircleditems}
+
+\begin{bookexample}[example-6-24]
+求极限 $\lim_{x\to0}\frac{(1+x)^{\frac32}-(1-x)^{-\frac32}}{\tan x^2}$。
+\bookrole{解}原式
+\[
+\begin{aligned}
+&=\lim_{x\to0}\frac{\left[1+\frac32x+\frac38x^2+o(x^2)\right]
+-\left[1+\frac32x+\frac{15}8x^2+o(x^2)\right]}{x^2}\\
+&=\lim_{x\to0}\frac{-\frac32x^2+o(x^2)}{x^2}=-\frac32.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-6-25]
+已知 $\lim_{x\to0}\frac{(1+x)^{-\frac13}-(ax+b)}{\sin^2x}=c\ne0$，则 $(a,b,c)=\bookblank$。
+\bookrole{解}应填 $\left(-\frac13,1,\frac29\right)$。
+
+由 $(1+x)^{-\frac13}-1+\frac13x=\frac29x^2+o(x^2)\ (x\to0)$，易知 $a=-\frac13$，$b=1$，$c=\frac29$。
+\end{bookexample}
+
+\booknumberedheading[mvt-taylor-group2-map][mvt-taylor-group2-body][\BookDetailBookmark{c06-taylor-group-2}{第二组：指数与双曲函数}]{第二组。}
+\begin{bookcircleditems}
+ \item $e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$；
+ \item $e^{-x}=\sum_{n=0}^\infty(-1)^n\cdot\frac{x^n}{n!}$；
+ \item $a^x=e^{x\ln a}=\sum_{n=0}^\infty(\ln a)^n\cdot\frac{x^n}{n!}$；
+ \item $e^{-x^2}=\sum_{n=0}^\infty(-1)^n\cdot\frac{x^{2n}}{n!}$；
+ \item $e^{e^x}=e+ex+ex^2+\cdots$；
+ \item $e^{\sin x}=1+x+\frac{x^2}2-\frac18x^4+\cdots$；
+ \item $e^{\cos x}=e-\frac e2x^2+\frac e6x^4+\cdots$；
+ \item $e^{\tan x}=1+x+\frac{x^2}2+\frac12x^3+\cdots$；
+ \item $e^{\arcsin x}=1+x+\frac{x^2}2+\frac13x^3+\cdots$；
+ \item $e^{\arctan x}=1+x+\frac{x^2}2-\frac16x^3+\cdots$；

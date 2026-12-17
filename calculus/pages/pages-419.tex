@@ -1,0 +1,43 @@
+% Original physical 436 / printed 419. Topic (二) and the beginning of (三).
+\begin{bookexample}[example-16-18]
+判别级数 $\displaystyle\sum_{n=1}^\infty\dfrac{(\sqrt2+\cos n\pi)^n}{3^n}$ 的敛散性。
+\bookrole{解}由 $\cos n\pi=(-1)^n\le1$，得
+\[
+ 0<\frac{[\sqrt2+(-1)^n]^n}{3^n}\le\frac{(\sqrt2+1)^n}{3^n}
+ =\left(\frac{\sqrt2+1}{3}\right)^n,
+\]
+由于 $\displaystyle\sum_{n=1}^\infty\left(\dfrac{\sqrt2+1}{3}\right)^n$ 收敛，故级数
+$\displaystyle\sum_{n=1}^\infty\dfrac{(\sqrt2+\cos n\pi)^n}{3^n}$ 收敛。
+\end{bookexample}
+
+\SeriesSixteenTopic{f-derivative}{f(n), f′(n)}{$f(n),f'(n)$}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 见到 $f(n)$ 与 $f'(n)$ 的关系，考虑
+\begin{bookcircleditems}
+ \item 拉格朗日中值定理；
+ \item $\displaystyle\sum_{k=1}^n[f(k+1)-f(k)]=f(n+1)-f(1)$。
+\end{bookcircleditems}
+\end{bookcjkbody}
+
+\begin{bookexample}[example-16-19]
+已知函数 $f(x)$ 二阶可导，且 $f'(x)>0$，$f''(x)<0$，$\displaystyle\lim_{x\to+\infty}f(x)=a$，
+证明级数 $\displaystyle\sum_{n=1}^\infty f'(n)$ 收敛。
+\bookrole{证}由题设，有
+\[
+ 0<f'(n+1)<f'(\xi)=f(n+1)-f(n),\quad\xi\in(n,n+1).
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 级数 $\displaystyle\sum_{n=1}^\infty[f(n+1)-f(n)]$ 的前 $n$ 项和为
+\[
+ S_n=\sum_{k=1}^n[f(k+1)-f(k)]=f(n+1)-f(1).
+\]
+\bookproseparagraph 因为 $\displaystyle\lim_{n\to+\infty}S_n=a-f(1)$，所以级数
+$\displaystyle\sum_{n=1}^\infty[f(n+1)-f(n)]$ 收敛，故由正项级数的比较判别法，
+知级数 $\displaystyle\sum_{n=1}^\infty f'(n)$ 收敛。
+\end{bookcjkbody}
+\end{bookexample}
+
+\SeriesSixteenTopic{difference}{f(n)−f(n−1)}{$f(n)-f(n-1)$}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 见到 $f(n)-f(n-1)$，考虑\bookcircled{1}有理化（重点在分子）；\bookcircled{2}通分（重点在分母）。
+\end{bookcjkbody}

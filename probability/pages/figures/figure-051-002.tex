@@ -1,0 +1,13 @@
+% source-page: pages-051. Measured joint table and both marginals.
+\begin{tikzpicture}[x=.1305mm,y=-.121mm,inner sep=0pt,outer sep=0pt]
+ \draw[line width=.62bp](0,0)rectangle(1132,422);
+ \draw[line width=.46bp](0,0)--(237,97)(237,0)--(237,422)(947,0)--(947,422)
+ (0,97)--(1132,97)(0,343)--(1132,343);
+ \node at(80,67){$X_1$};\node at(157,25){$X_2$};
+ \foreach \x/\y/\i in {355/138/1,592/220/2,829/302/3}{
+  \node at(\x,49){$\i$};\node at(118,\y){$\i$};}
+ \node at(1040,49){$p_{i\cdot}$};\node at(118,383){$p_{\cdot j}$};
+ \foreach \x/\y/\a in {355/138/6,592/138/6,829/138/6,355/220/6,829/220/12,355/302/6,592/302/12,1040/138/2,1040/220/4,1040/302/4,355/383/2,592/383/4,829/383/4}{
+  \node at (\x,\y){$\dfrac1{\a}$};}
+ \node at (592,220){$0$};\node at (829,302){$0$};\node at (1040,383){$1$};
+\end{tikzpicture}

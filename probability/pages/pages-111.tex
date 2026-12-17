@@ -1,0 +1,42 @@
+% source-page: pages-111
+\pbturn
+\pbEThin
+\begin{bookexample}[probexIAE]
+\pbECompact
+设某种电器元件的寿命$X$（单位：$\mathrm h$）服从双指数分布，概率密度为
+\pbgap{3}
+\pbeq{f(x)=\pbBCase{\dfrac1\theta\mathrm e^{-\frac{x-c}\theta},&x\geqslant c,\theta>0,\\[3bp]0,&\text{其他},}}
+\noindent 其中$\theta$，$c$为未知参数，从中抽取$n$件测其寿命，得它们的有效使用时间依次为$x_1\leqslant x_2\leqslant\cdots\leqslant x_n$．求$\theta$与$c$的最大似然估计值．
+\begin{booksolution}
+\pbESol{probexIAE}样本似然函数为
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+ \pbLateIL&=\pbBCase{\displaystyle\prod_{i=1}^n\frac1\theta\mathrm e^{-\frac{x_i-c}\theta},&x_1,x_2,\cdots,x_n\geqslant c,\\[3bp]0,&\text{其他}}\\[6bp]
+ &=\pbBCase{\dfrac1{\theta^n}\mathrm e^{-\frac1\theta\left(\sum\limits_{i=1}^n x_i-nc\right)},&x_1,x_2,\cdots,x_n\geqslant c,\\[3bp]0,&\text{其他},}
+ \end{pbAligned}}
+\noindent 取对数得
+\pbgap{4}
+\pbeq{\ln \pbLateIL=-n\ln\theta-\frac1\theta\pbLateIC\ ,}
+\noindent 有
+\pbgap{3}
+\pbeq{\pbBSystem{\displaystyle \frac{\partial(\ln L)}{\partial\theta}=-\frac n\theta+\frac1{\theta^2}\pbLateIC,\\[5bp]
+ \dfrac{\partial(\ln L)}{\partial c}=\dfrac n\theta,}}
+\pbgap{4}
+\noindent 令$\dfrac{\partial(\ln L)}{\partial\theta}=0$得到$\theta=\dfrac1n\pbLateIC=\pbLateIx-c$，其中$\pbLateIx=\dfrac1n\pbGsum x_i$．第二个方程中$\dfrac n\theta$恒大于零，说明\\$\ln\pbLateIL$是$c$的单调增函数，要使似然函数达到最大值，必须使$c$取到最大值，而$c$又必须满足$c\leqslant x_i(i=1,2,\cdots,n)$，即$c=\min\{x_1,x_2,\cdots,x_n\}=x_1$，故
+\pbgap{3}
+\pbeq{\hat c=x_1=\min\{x_1,x_2,\cdots,x_n\}=x_{(1)}\ ,\quad\pbLateIth=\pbLateIx-c=\pbLateIx-x_1=\pbLateIx-x_{(1)}\ .}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexIAF]
+\pbECompact
+已知总体$X$的概率密度为
+\pbeq{f(x)=\frac12\mathrm e^{-|x-\theta|},-\infty<x<+\infty,}
+\noindent $X_1,\cdots,X_n$是来自该总体的简单随机样本，试求$\theta$的最大似然估计．
+\begin{booksolution}
+\pbESol{probexIAF}似然函数为
+\pbeq{L(\theta)=\prod_{i=1}^n\left(\frac12\mathrm e^{-|x_i-\theta|}\right)=\frac1{2^n}\mathrm e^{-\sum\limits_{i=1}^n|x_i-\theta|}\ ,}
+\noindent 取对数为
+\pbeq{\pbLateILog=-n\ln2-\pbGsum|x_i-\theta|\ .}
+记样本观察值$x_1,x_2,\cdots,x_n$中不大于$\theta$的有$k$个，即有
+\pbeq{x_{(1)}\leqslant x_{(2)}\leqslant\cdots\leqslant x_{(k)}\leqslant\theta<x_{(k+1)}\leqslant x_{(k+2)}\leqslant\cdots\leqslant x_{(n)},}
+\pbELead{故}{\ln[L(\theta)]=-n\ln2-\left[\pbLateIk(\theta-x_{(i)})+\pbLateIr(x_{(i)}-\theta)\right]}

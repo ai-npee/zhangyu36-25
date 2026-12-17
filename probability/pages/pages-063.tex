@@ -1,0 +1,45 @@
+% source-page: pages-063
+\pbturn
+\pbBHeading{pbEChange}{换元法}
+\begin{booktext}
+\pbBDense
+\pbgap{6}
+设$(X,Y)\sim f(x,y)$，若$\bookprintedmathcue[annotation-layout=overlay,direction=above-right,flow=toward-note,mark=rectangle,mark-padding=.6mm,gap=2.8mm,side-gap=5mm]{\pbBSystem{u=u(x,y),\\v=v(x,y)}}{变换手段}$具有一阶连续偏导数，且存在唯一的反函数$\pbBSystem{x=x(u,v),\\y=y(u,v),}$又
+\pbgap{9}
+\pbeq{J=\pbEJac=
+ \pbEDet{\dfrac{\partial x}{\partial u}}{\dfrac{\partial x}{\partial v}}{\dfrac{\partial y}{\partial u}}{\dfrac{\partial y}{\partial v}}
+ =\left(\frac{\partial(u,v)}{\partial(x,y)}\right)^{-1}
+ =\pbEDet{\dfrac{\partial u}{\partial x}}{\dfrac{\partial u}{\partial y}}{\dfrac{\partial v}{\partial x}}{\dfrac{\partial v}{\partial y}}^{-1}\ne0\ ,}
+\pbgap{9}
+\noindent 则$(X,Y)$的函数$\pbEU{U(X,Y)}{V(X,Y)}$的联合概率密度为$f(u,v)=f[x(u,v),y(u,v)]\cdot|J|$．\par
+$U$的概率密度为$f(u)=\pbEall f(u,v)\mathrm dv$，$V$的概率密度为$f(v)=\pbEall f(u,v)\mathrm du$．
+\end{booktext}
+\begin{booknote}[top=6bp,bottom=6bp]
+\pbBDense
+\setcounter{pbBtype}{0}\pbBInline\bookrolelabel[plain]{证}\quad $(U,V)$的联合分布函数为
+\pbeq{\begin{pbAligned}
+ F(u,v)&=P\{U\leqslant u,V\leqslant v\}=P\{U(X,Y)\leqslant u,V(X,Y)\leqslant v\}\\[3bp]
+ &=\iint\limits_{\substack{U(x,y)\leqslant u\\ V(x,y)\leqslant v}}f(x,y)\mathrm dx\mathrm dy
+ \overset{\pbEU{U(X,Y)}{V(X,Y)}\Rightarrow\pbBSystem{X=X(U,V),\\Y=Y(U,V)}}{\mathrel{\scalebox{17.8}[1]{$=$}}}
+ \iint\limits_{\substack{U\leqslant u\\ V\leqslant v}}f[x(u,v),y(u,v)]\cdot|J|\ \mathrm du\mathrm dv,
+\end{pbAligned}}
+\noindent 故$f(u,v)=\dfrac{\partial^2 F}{\partial u\partial v}=f[x(u,v),y(u,v)]\cdot|J|$．
+\pbBType 在高等数学中，我们已经熟练掌握了二重积分的换元积分法，故在此给出换元法求$f(u,v)$，这是比卷积公式更为有用且极为简便的方法．
+\end{booknote}
+\pbgap{6}
+\pbEThick
+\begin{bookexample}[probexEAB]
+设$X$，$Y$相互独立，$X\sim f_X(x)$，$Y\sim f_Y(y)$．求$Z=XY$的概率密度$f_Z(z)$．
+\begin{booksolution}
+\pbESol{probexEAB}命$\pbBSystem{u=xy,\\v=y,}$则有\hspace{12mm}%
+$\pbBSystem{x=\dfrac uv,\\y=v,}\ J=\pbEDet{\dfrac1v}{-\dfrac u{v^2}}01=\dfrac1v\ne0$．\par
+故$f(u,v)=f_X\left(\dfrac uv\right)\cdot f_Y(v)\cdot\dfrac1{|v|}$，于是
+\pbeq{\begin{pbAligned}
+ f(u)&=\pbEall f(u,v)\mathrm dv=\pbEall f_X\left(\frac uv\right)\cdot f_Y(v)\cdot\frac1{|v|}\mathrm dv,\\[4bp]
+ f_Z(z)&=f(z)=\pbEall f_X\left(\frac zv\right)\cdot f_Y(v)\cdot\frac1{|v|}\mathrm dv.
+\end{pbAligned}}
+\end{booksolution}
+\begin{booknote}[top=6bp,bottom=6bp]
+\pbBDense
+\setcounter{pbBtype}{0}\pbBInline 由此题可知，卷积公式均可由换元法经简单的计算得出，无须再记卷积公式，也省去了使用卷积公式后关于变量和区域的复杂讨论．如$X\sim f_X(x)$，$Y\sim f_Y(y)$，$X$，$Y$相互独立．$Z=aX+bY(ab\ne0)$．\par
+\noindent 令$\pbBSystem{u=ax+by,\\v=y,}$则有$\pbBSystem{x=\dfrac{u-bv}a,\\y=v.}\ J=\pbEDet{\dfrac1a}{-\dfrac ba}01=\dfrac1a$．

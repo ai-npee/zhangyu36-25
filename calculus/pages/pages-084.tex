@@ -1,0 +1,49 @@
+% Source page: pages-084
+\item $y=\sqrt[n]{\ln x}$ 与 $x+y=\dfrac\pi2$。
+\item $y=1-e^{-x}$ 与 $y=(1-x)^n$。
+\item $y=\ln x$ 与 $y=\sin^n x$。
+\item $y=\dfrac2\pi\arctan x$ 与 $y=(1-x)^n$。
+\end{bookcircleditems}
+\end{booknote}
+
+\SeqMappedSection{7}{复合函数的极限}{复合函数的极限}
+\SeqMappedSubsection{comp-d}{定理一（因变量极限定理）}
+设 $y=f[g(x)]$，$u=g(x)$，$y=f(u)$。若
+$\displaystyle\begin{cases}
+\text{\bookcircled{1}}\lim\limits_{x\to x_0}g(x)=u_0,\\
+\text{\bookcircled{2}}\lim\limits_{u\to u_0}f(u)=a,\\
+\text{\bookcircled{3}当 }\bookprintedmathcue[direction=right,flow=toward-note,mark=capsule,mark-padding=.9bp,
+  annotation-layout=overlay,width=38mm,side-gap=6.7mm,size=8.25bp,leading=10bp,
+  arrow-width=.43bp,arrow-head=1.3mm]{x\ne x_0\text{ 时，}g(x)\ne u_0}{%
+   \parbox{35mm}{\raggedright \mbox{注意此条件，但 $f(u)$ 在 $u$}\\处连续时，不需要\bookcircled{3}}},
+\end{cases}$ 则 $\displaystyle\lim_{x\to x_0}f[g(x)]=a$。
+
+\begin{bookexample}[example-2-28]设
+\[
+u=g(x)=\bookpiecewise{x,&x\text{ 是有理数},\\0,&x\text{ 是无理数},}
+\qquad
+y=f(u)=\bookpiecewise{1,&u\ne0,\\0,&u=0,}
+\]
+则 $\displaystyle\lim_{x\to0}f[g(x)]\bookblank[5em]$。
+
+\bookrole{解}应填不存在。
+
+由题设有，$\displaystyle\lim_{x\to0}g(x)=0$，$\displaystyle\lim_{u\to0}f(u)=1$，但由于
+$y=f[g(x)]=\bookpiecewise{1,&x\text{ 是有理数且 }x\ne0,\\0,&x\text{ 是无理数或 }x=0,}$，
+于是 $\displaystyle\lim_{x\to0}f[g(x)]$ 不存在。
+\end{bookexample}
+
+\begin{booknote}
+关键是当 $x\ne0$ 时，$g(x)$ 也有可能为 $0$，故复合函数的极限定理一的运算不一定成立。
+\end{booknote}
+
+\SeqMappedSubsection{comp-i}{定理二（中间变量极限定理）}
+设 $u_n\in I$，若 $f(x)$ 在 $I$ 上{\setlength{\fboxsep}{.5bp}\textcolor{bookcyan}{\fbox{\color{bookblack}严格单调}}}，且 $\displaystyle\lim_{n\to\infty}f(u_n)$ 存在，则 $\displaystyle\lim_{n\to\infty}u_n$ 存在。
+
+\begin{bookexample}[example-2-29]关于实数数列 $\{a_n\}$，给出以下 4 个命题：
+\begin{bookcircleditems}
+\item 若 $\displaystyle\lim_{n\to\infty}a_n=A$，则 $\displaystyle\lim_{n\to\infty}\sin a_n=\sin A$；
+\item 若 $\displaystyle\lim_{n\to\infty}\sin a_n=\sin A$，则 $\displaystyle\lim_{n\to\infty}a_n=A$；
+\item 若 $\displaystyle\lim_{n\to\infty}a_n=A$，则 $\displaystyle\lim_{n\to\infty}e^{a_n}=e^A$；
+\item 若 $\displaystyle\lim_{n\to\infty}e^{a_n}=e^A$，则 $\displaystyle\lim_{n\to\infty}a_n=A$。
+\end{bookcircleditems}

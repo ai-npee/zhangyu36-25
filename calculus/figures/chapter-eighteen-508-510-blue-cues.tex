@@ -1,0 +1,75 @@
+% Local source-evidenced direction/target marks for 508–510. Overlay does not alter black widths.
+\newcommand{\SurfaceEighteenInkFont}{\zhangyuHand\fontsize{8.6bp}{10.8bp}\selectfont}
+\newcommand{\SurfaceEighteenWave}[1]{%
+ \draw[bookblue,line width=.46bp,decorate,decoration={snake,amplitude=.31mm,segment length=1.85mm}]
+ ([yshift=-.6mm]#1.south west)--([yshift=-.6mm]#1.south east);}
+\newcommand{\SurfaceEighteenSwapCue}{%
+ \SurfaceEighteenI{\Sigma}f(x,y,z)\SurfaceEighteenDS
+ =\frac13\SurfaceEighteenI{\Sigma}
+ \mathord{\text{\tikz[baseline=(s18sum.base)]{%
+ \node[inner sep=0,outer sep=0] (s18sum) {$[f(x,y,z)+f(z,x,y)+f(y,z,x)]$};
+ \begin{scope}[overlay]
+ \SurfaceEighteenWave{s18sum}
+ \node[anchor=south west,inner sep=0,bookblue,font=\SurfaceEighteenInkFont]
+   (s18sy) at ([xshift=6.6mm,yshift=-.45mm]s18sum.south east){完全对称（也是轮换对称）};
+ \draw[bookblue,line width=.46bp,-{Stealth[length=1.45mm]}]
+   ([yshift=-.7mm]s18sum.south) to[out=-16,in=-151] (s18sy.south west);
+ \end{scope}}}}\SurfaceEighteenDS.
+}
+\newcommand{\SurfaceEighteenSphereTarget}{%
+ \tikz[remember picture,baseline=(s18sph.base)]{
+   \node[inner sep=0,outer sep=0] (s18sph) {$x^2+y^2+z^2=a^2$};
+   \begin{scope}[overlay]\draw[bookblue,line width=.46bp]
+    ([shift={(-.55mm,-.65mm)}]s18sph.south west) rectangle
+    ([shift={(.55mm,.55mm)}]s18sph.north east);\end{scope}}}
+\newcommand{\SurfaceEighteenSymmetryTarget}{%
+ \tikz[remember picture,baseline=(s18rot.base)]{%
+  \node[inner sep=0,outer sep=0] (s18rot) {轮换对称性};
+  \begin{scope}[overlay]
+   \SurfaceEighteenWave{s18rot}
+   \draw[bookblue,line width=.46bp,-{Stealth[length=1.45mm]}]
+      ([yshift=-.6mm]s18sph.south) .. controls +(2mm,-12mm) and +(10mm,1.25mm) .. (s18rot.north);
+  \end{scope}}}
+\newcommand{\SurfaceEighteenSphereSolution}{%
+ \begin{aligned}
+ I&=\frac{13}{12}\SurfaceEighteenClosed x^2\SurfaceEighteenDS
+ =\frac{13}{36}\SurfaceEighteenClosed
+ \bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+  arrow-head=1.45mm,gap=3mm]{(x^2+y^2+z^2)}{创造出 $\Sigma$ 的方程}\SurfaceEighteenDS\\[.45em]
+ &=\bookprintedmathcue[direction=below-right,flow=toward-note,annotation-layout=overlay,
+    arrow-head=1.45mm,gap=2.2mm,side-gap=1.0mm]{\frac{13a^2}{36}\SurfaceEighteenClosed\SurfaceEighteenDS}{代入化简}
+ =\bookprintedmathcue[direction=below-right,flow=toward-note,annotation-layout=overlay,
+    arrow-head=1.45mm,gap=2.2mm,side-gap=1.0mm]{\frac{13a^2}{36}\cdot4\pi a^2}{几何意义}
+ =\frac{13}{9}\pi a^4.
+ \end{aligned}}
+\newcommand{\SurfaceEighteenTranslationCue}{%
+ \mathord{\vcenter{\hbox{%
+  \begin{tikzpicture}[baseline=(s18moveformula.base)]
+   \node[inner sep=0,outer sep=0,anchor=base west] (s18moveformula) at (0,0)
+    {$\displaystyle\SurfaceEighteenClosed (x+y+z)\SurfaceEighteenDS
+      =\SurfaceEighteenClosed[(x-a)+(y-b)+(z-c)]\SurfaceEighteenDS
+      +\SurfaceEighteenClosed(a+b+c)\SurfaceEighteenDS,$};
+   \begin{scope}[overlay]
+    \coordinate (s18from) at ([xshift=24mm]s18moveformula.north west);
+    \coordinate (s18dest) at ([xshift=68mm]s18moveformula.north west);
+    \draw[bookblue,line width=.46bp,-{Stealth[length=1.45mm]}]
+     (s18from) to[out=23,in=153] (s18dest);
+    \node[bookblue,anchor=south,inner sep=0,font=\SurfaceEighteenInkFont]
+     at ($(s18from)!.5!(s18dest)+(0,6.8mm)$) {平移恒等变形，创造对称性};
+   \end{scope}
+  \end{tikzpicture}%
+ }}}}
+\newcommand{\SurfaceEighteenGeomCue}{%
+ I=\SurfaceEighteenClosed (a+b+c)\SurfaceEighteenDS
+ \bookprintedmathcue[direction=below-right,flow=toward-note,annotation-layout=overlay,
+   arrow-head=1.45mm,gap=2.9mm]{=4\pi R^2(a+b+c)}{几何意义}.
+}
+\newcommand{\SurfaceEighteenShiftCue}{%
+ \begin{aligned}
+ I&=\SurfaceEighteenClosed
+   \bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+     arrow-head=1.45mm,gap=2.9mm]{(x+y)}{平移，创造对称性}\SurfaceEighteenDS
+   =\SurfaceEighteenClosed[(x+2)+(y+1)-3]\SurfaceEighteenDS\\[.7em]
+  &=\SurfaceEighteenClosed(-3)\SurfaceEighteenDS=-192\pi.
+ \end{aligned}}
+

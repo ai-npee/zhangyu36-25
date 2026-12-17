@@ -1,0 +1,58 @@
+% Source page: pages-083
+\SeqMappedSection{6}{数列方程的解的极限问题}{数列方程 $f_n(x)=0$ 的解 $\{x_n\}$ 的极限问题}
+步骤：
+\begin{bookquestions}
+\item \SeqBodyMark{root-mono}\textbf{\hyperlink{seq-map-root-mono}{判 $\{x_n\}$ 单调有界}；}
+\item \SeqBodyMark{root-exist}\textbf{\hyperlink{seq-map-root-exist}{证 $\displaystyle\lim_{n\to\infty}x_n$ 存在}；}
+\item \SeqBodyMark{root-limit}\textbf{\hyperlink{seq-map-root-limit}{求极限}。}
+\end{bookquestions}
+
+\begin{bookexample}[example-2-27]
+\begin{bookquestions}
+\item 证明曲线 $y=\sqrt[n]{\sin x}$ 与直线 $x+y=1$ 在 $x\in(0,1)$ 内有唯一交点 $x_n$；
+\item 证明（1）中的 $\{x_n\}$ 收敛，并求 $\displaystyle\lim_{n\to\infty}x_n$；
+\item 计算 $\displaystyle\lim_{n\to\infty}x_n^{\ln\sqrt[n]{\sin x_n}}$。
+\end{bookquestions}
+\begin{bookquestions}
+\item \bookrolelabel{证}\quad 令 $f_n(x)=(1-x)^n-\sin x$，则
+\[
+f_n(0)=1-\sin0=1>0,\quad f_n(1)=-\sin1<0.
+\]
+\par 又 $f'_n(x)=-n(1-x)^{n-1}-\cos x<0$，故 $f_n(x)$ 单调减少，于是存在 $x_n\in(0,1)$，使得 $f_n(x_n)=0$，即存在唯一交点 $x_n$。
+\item \bookrolelabel{解}\quad 由（1）知，$x_n\in(0,1)$，故 $\{x_n\}$ 有界。又
+\[
+\begin{aligned}
+f_n(x_n)&=(1-x_n)^n-\sin x_n=0,\\
+f_{n+1}(x_{n+1})&=(1-x_{n+1})^{n+1}-\sin x_{n+1}=0,
+\end{aligned}
+\]
+故
+\[
+\begin{aligned}
+f_n(x_{n+1})&=(1-x_{n+1})^n-\sin x_{n+1}\\
+&=(1-x_{n+1})^n-(1-x_{n+1})^{n+1}
+=(1-x_{n+1})^n(1-1+x_{n+1})>0,
+\end{aligned}
+\]
+\par\booklistcontinuation 即 $f_n(x_{n+1})>f_n(x_n)$，又 $f_n(x)$ 单调减少，所以 $x_{n+1}<x_n$，故 $\{x_n\}$ 单调减少。
+
+由单调有界准则，有 $\displaystyle\lim_{n\to\infty}x_n\booklongequal[\text{记为}]{\text{存在}}a\geq0$，若 $a>0$，由 $(1-x_n)^n=\sin x_n$，有
+\[
+n\ln(1-x_n)=\ln\sin x_n,
+\]
+\par\booklistcontinuation 当 $n\to\infty$ 时，上式两边取极限，有
+\[
+\lim_{n\to\infty}\ln(1-x_n)=\lim_{n\to\infty}\frac1n\ln\sin x_n,
+\]
+\par\booklistcontinuation 等式左边为 $\ln(1-a)\ne0$，等式右边为 $0$，矛盾，故 $a=0$。
+\item \bookrolelabel{解}\quad
+$\displaystyle\lim_{n\to\infty}x_n^{\ln\sqrt[n]{\sin x_n}}
+=e^{\lim\limits_{n\to\infty}\ln\sqrt[n]{\sin x_n}\cdot\ln x_n}
+=e^{\lim\limits_{n\to\infty}\ln(1-x_n)\cdot\ln x_n}=e^0=1$。
+\end{bookquestions}
+\end{bookexample}
+
+\begin{booknote}
+事实上，还可以作如下命题，它们的思路和方法与本题完全一致。
+\begin{bookcircleditems}
+\item $y=\sqrt[n]{\cos x}$ 与 $y=x$。

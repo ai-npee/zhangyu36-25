@@ -1,0 +1,67 @@
+% Source page: pages-129. Distinct printed two-way/six-way/three-way chart.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{210}
+\begin{scope}[shift={(6,0)},scale=.90,transform shape]
+  \node[guideleaf,minimum width=39mm] (equal) at (84,0)
+    {\booknavigationanchor{mvt-trick-equivalent-map}\hyperref[mvt-trick-equivalent-body]{1.5.4 恒等变形}};
+  \SixColumnPrompt{equal}
+  \node[guidepanel,densely dashed,text width=31mm,align=center] (move) at (46,18) {移项（最常见）};
+  \node[guidepanel,densely dashed,text width=31mm,align=center] (div) at (123,18) {作乘除运算};
+  \node[font=\zhangyuSong\fontsize{9.55bp}{12.6bp}\selectfont,inner sep=0pt,anchor=north,text width=72mm,align=left] (movetext) at (46,31)
+    {欲证 $\left.[f'(x)-x]'\right|_{x=\xi}=0$，即\\
+    \hspace*{3mm}$f''(\xi)-1=0\Rightarrow f''(\xi)=1$。\\[.4em]
+    欲证 $\left.\left[f(x)\cdot x^{-2}\right]'\right|_{x=\xi}=0$，即\\
+    \hspace*{3mm}$[f'(\xi)\cdot\xi-2f(\xi)]\xi^{-3}=0$\\
+    \hspace*{3mm}$\Rightarrow f'(\xi)\cdot\xi=2f(\xi)$。\\[.4em]
+    方法是反移项，使等式右端为 $0$ 即可。};
+  \node[font=\zhangyuSong\fontsize{9.55bp}{12.6bp}\selectfont,inner sep=0pt,anchor=north,text width=69mm,align=left] (divtext) at (123,31)
+    {欲证 $\left.[f'(x)g(x)-f(x)g'(x)]\right|_{x=\xi}=0$，\\
+    即 $f'(\xi)g(\xi)-f(\xi)g'(\xi)=0\Rightarrow$\\[.3em]
+    \hspace*{3mm}$\dfrac{f'(\xi)}{g'(\xi)}=\dfrac{f(\xi)}{g(\xi)}$。\\[.5em]
+    方法是作乘除逆运算，使式子回归到 $(\mdlgwhtsquare)'=0$。};
+  \draw[guideedge] (equal.south)--(equal.south |- 0,13) (46,13)--(123,13)
+    (46,13)--(move.north) (123,13)--(div.north)
+    (move.south)--(movetext.north) (div.south)--(divtext.north);
+  \node[guideleaf,text width=73mm] (integral) at (82,85) {%
+    \booknavigationanchor{mvt-trick-integral-map}\hyperref[mvt-trick-integral-body]{1.5.5 题设或结论中出现}\\
+    \hyperref[mvt-trick-integral-body]{$\displaystyle\int_a^b f(x)\,\mathrm dx=c,\quad\int_a^\xi f(x)\,\mathrm dx,\quad\int_\xi^b f(x)\,\mathrm dx$}};
+  \SixColumnPrompt{integral}
+  \node[guidepanel,densely dashed,text width=28mm] (i1) at (24,119)
+    {最简单且实用的是直接令被积函数为辅助函数。};
+  \node[guidepanel,densely dashed,text width=46mm] (i2) at (46,148)
+    {通过寻找原函数或解一阶齐次线性微分方程，写出 $F(x)=C$，令辅助函数为 $F(x)$。};
+  \node[guidepanel,densely dashed,text width=43mm] (i3) at (74,119)
+    {令 $F(x)=\displaystyle\int_a^x f(t)\,\mathrm dt$ 或 $\displaystyle\int_x^b f(t)\,\mathrm dt$。};
+  \node[guidepanel,densely dashed,text width=41mm] (i4) at (99,148)
+    {用推广的积分中值定理\\
+    $\displaystyle\int_a^b f(x)\,\mathrm dx=f(\xi)(b-a)$，\\$\xi\in(a,b)$。};
+  \node[guidepanel,densely dashed,text width=37mm] (i5) at (124,119)
+    {用分部积分法\\
+    $\displaystyle\int_a^b u\,\mathrm dv=uv\big|_a^b-\int_a^b v\,\mathrm du$。};
+  \node[guidepanel,densely dashed,text width=30mm] (i6) at (151,148)
+    {将 $f(x)$ 泰勒展开，再作积分。};
+  \draw[guideedge] (integral.south)--(integral.south |- 0,113) (24,113)--(151,113);
+  \foreach\n in {i1,i2,i3,i4,i5,i6}{\draw[guideedge] (\n.north |- 0,113)--(\n.north);}
+  \node[font=\zhangyuSong\fontsize{9.55bp}{12.6bp}\selectfont,inner sep=0pt,anchor=north west,align=left,inner sep=0pt] at (4,175)
+    {\textbf{【注】}若以上三向解题法仍不能解决问题，拒绝作答，立即把卷子给它撕了。};
+  \node[guideprimary,minimum width=44mm] (proof) at (84,190)
+    {\hyperref[mvt-body-zero-derivative]{2. 证明 $f'(\xi)=0$}};
+  \SixColumnPrompt{proof}
+  \node[guideleaf,text width=31mm] (left) at (34,210)
+    {\booknavigationanchor{mvt-stationary-extremum-map}\hyperref[mvt-stationary-extremum-body]{区间内部最值点}};
+  \node[guideleaf,text width=31mm] (middle) at (82,210)
+    {\booknavigationanchor{mvt-stationary-endpoint-map}\hyperref[mvt-stationary-endpoint-body]{区间端点值相等}};
+  \node[guideleaf,text width=42mm] (right) at (131,210)
+    {\booknavigationanchor{mvt-stationary-derivative-map}\hyperref[mvt-stationary-derivative-body]{区间端点导数值异号}};
+  \node[guideleaf,text width=25mm] (lrule) at (34,224)
+    {\hyperref[mvt-stationary-extremum-body]{费马定理}};
+  \node[guideleaf,text width=25mm] (mrule) at (82,224)
+    {\hyperref[mvt-stationary-endpoint-body]{罗尔定理}};
+  \node[guideleaf,text width=33mm] (rrule) at (131,224)
+    {\hyperref[mvt-stationary-derivative-body]{导数介值定理}};
+  \draw[guideedge] (proof.south)--(proof.south |- 0,205) (34,205)--(131,205)
+    (34,205)--(left.north) (82,205)--(middle.north) (131,205)--(right.north)
+    (left.south)--(lrule.north) (middle.south)--(mrule.north) (right.south)--(rrule.north);
+\end{scope}
+\end{bookguidedmap}
+\end{booktext}

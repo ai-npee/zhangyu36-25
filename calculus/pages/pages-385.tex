@@ -1,0 +1,53 @@
+% Original physical 402 / printed 385. Ex.15.2 deliberately left open to 386.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \bookcircled{3}能写成 $y'=f\left(\dfrac{ax+by+c}{a_1x+b_1y+c_1}\right)$。
+
+\bookproseparagraph a.~当 $c^2+c_1^2=0$ 时，令
+$y'=f\left(\dfrac{ax+by}{a_1x+b_1y}\right)=g\left(\dfrac yx\right)$；
+
+\bookproseparagraph b.~当 $c^2+c_1^2\ne0$，$\dfrac a{a_1}=\dfrac b{b_1}$ 时，令
+$y'=f\left(\dfrac{ax+by+c}{a_1x+b_1y+c_1}\right)=g(ax+by)$；
+
+\bookproseparagraph c.~当 $c^2+c_1^2\ne0$，$\dfrac a{a_1}\ne\dfrac b{b_1}$ 时，由
+$\bookpiecewise{ax+by+c=0,&\\a_1x+b_1y+c_1=0,&}$ 解得 $x_0,y_0$，令
+$\bookpiecewise{x=X+x_0,&\\y=Y+y_0,&}$ 则
+\[
+ y'=f\left(\frac{ax+by+c}{a_1x+b_1y+c_1}\right)
+ =f\left(\frac{aX+bY}{a_1X+b_1Y}\right),
+\]
+可继续化为 $\dfrac{\mathrm dY}{\mathrm dX}=g\left(\dfrac YX\right)$ 求解。
+\end{bookcjkbody}
+
+\begin{bookexample}[example-15-1]
+微分方程 $x+yy'=y-xy'$ 的通解为\bookblank[4em]。
+\bookrole{解}应填 $\arctan\dfrac yx+\dfrac12\ln(x^2+y^2)=C$，其中 $C$ 为任意常数。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题中所给的微分方程，可得
+\[
+ y'=\frac{y-x}{y+x}=\frac{\dfrac yx-1}{\dfrac yx+1},
+\]
+令 $\dfrac yx=u$，则 $\dfrac{\mathrm dy}{\mathrm dx}=u+x\dfrac{\mathrm du}{\mathrm dx}$，
+代入上述方程并分离变量得
+\[
+ \frac{1+u}{1+u^2}\,\mathrm du=-\frac1x\,\mathrm dx,
+\]
+两边积分得
+\[
+ \arctan u+\frac12\ln(1+u^2)=-\ln|x|+C,
+\]
+则微分方程的通解为 $\arctan\dfrac yx+\dfrac12\ln(x^2+y^2)=C$，其中 $C$ 为任意常数。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-15-2]
+微分方程 $\dfrac{\mathrm dy}{\mathrm dx}=\dfrac{2x-5y+3}{2x+4y-6}$ 满足 $y(0)=2$ 的特解为\bookblank[4em]。
+\bookrole{解}应填 $(y+2x-3)^2(4y-x-3)=5$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $\bookpiecewise{2x-5y+3=0,&\\2x+4y-6=0,&}$ 解得 $x_0=1$，$y_0=1$。
+令 $\bookpiecewise{x=X+1,&\\y=Y+1,&}$ 则原方程
+$\dfrac{\mathrm dy}{\mathrm dx}=\dfrac{2x-5y+3}{2x+4y-6}$ 化为
+\[
+ \frac{\mathrm dY}{\mathrm dX}
+ =\frac{2X-5Y}{2X+4Y}=\frac{2-5\dfrac YX}{2+4\dfrac YX}.
+\]
+\end{bookcjkbody}

@@ -1,0 +1,13 @@
+% F(a) is right continuous: closed upper endpoint, open lower endpoint.
+\begin{tikzpicture}[pbBgrid,draw=pbblue,text=pbblue]
+\draw[pbBa] (-5,0)--(26.5,0)node[below=.8mm]{$x$};
+\draw[pbBa] (0,-5.8)--(0,17.3)node[right=.8mm]{$F(x)$};
+\node[below left=.45mm] at(0,0){$O$};
+\draw (9.8,.8)--(9.8,0)node[below=1mm]{$a$};
+\draw[pbBdash](9.8,5.6)--(9.8,10.1);
+\draw (1.9,3)..controls(6.8,3.5)and(8.1,4.2)..(9.8,5.6);
+\draw (9.8,10.1)..controls(12.5,14)and(16.6,15.2)..(19.2,15.2);
+\draw[fill=white](9.8,5.6)circle(.57mm);
+\fill[pbblue](9.8,10.1)circle(.57mm);
+\node at (10.5,-9){$F(a)=\lim_{x\to a^+}F(x)$};
+\end{tikzpicture}

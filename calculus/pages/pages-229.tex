@@ -1,0 +1,67 @@
+% 2025 source physical 246, printed 229.
+令 $\displaystyle\lim_{x\to0^+}F(x)=\lim_{x\to0^-}F(x)$，可得 $1+C_1=C_2$，
+故取 $C_1=0$，$C_2=1$，可得 $f(x)$ 的一个原函数
+\[
+ F(x)=\begin{cases}
+ \ln(\sqrt{1+x^2}+x)+1,&x\le0,\\
+ (x+1)\sin x+\cos x,&x>0.
+ \end{cases}
+\]
+故选（D）。
+\end{bookexample}
+
+\begin{bookexample}[example-9-30]
+设 $f(x)=\begin{cases}e^{-x},&x\ge0,\\1+x^2,&x<0,\end{cases}$
+则 $\displaystyle\int_{-2}^{2}f(x-1)\,\mathrm dx=\bookblank$。
+
+\bookrole{解}应填 $13-e^{-1}$。
+
+在积分中作变量代换，令 $x-1=t$，则
+\[
+\begin{aligned}
+\int_{-2}^2 f(x-1)\,\mathrm dx
+ &=\int_{-3}^1 f(t)\,\mathrm dt
+  =\int_{-3}^0 f(t)\,\mathrm dt+\int_{0}^{1}f(t)\,\mathrm dt\\
+ &=\int_{-3}^0(1+t^2)\,\mathrm dt+\int_0^1 e^{-t}\,\mathrm dt\\
+ &=\left.\left(t+\frac{t^3}3\right)\right|_{-3}^0
+    -\left.e^{-t}\right|_0^1=13-e^{-1}.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-9-31]
+设 $f(x)=\begin{cases}
+2x+\dfrac32x^2,&-1\le x<0,\\[.4em]
+\dfrac{xe^x}{(e^x+1)^2},&0\le x\le1,
+\end{cases}$
+求函数 $F(x)=\displaystyle\int_{-1}^x f(t)\,\mathrm dt$ 的表达式。
+
+\bookrole{解}当 $x\in[-1,0)$ 时，
+\[
+ F(x)=\int_{-1}^x f(t)\,\mathrm dt
+  =\int_{-1}^x\left(2t+\frac32t^2\right)\,\mathrm dt
+  =\left.\left(t^2+\frac12t^3\right)\right|_{-1}^x
+  =\frac12x^3+x^2-\frac12;
+\]
+当 $x\in[0,1]$ 时，
+\[
+\begin{aligned}
+F(x)&=\int_{-1}^x f(t)\,\mathrm dt
+ =\int_{-1}^0 f(t)\,\mathrm dt+\int_0^x f(t)\,\mathrm dt
+ =\left.\left(t^2+\frac12t^3\right)\right|_{-1}^0+\int_0^x\frac{te^t}{(e^t+1)^2}\,\mathrm dt\\
+ &=-\frac12+\int_0^x(-t)\,\mathrm d\left(\frac1{e^t+1}\right)
+ =-\frac12-\left.\frac{t}{e^t+1}\right|_0^x+\int_0^x\frac{\mathrm dt}{e^t+1}\\
+ &=-\frac12-\frac{x}{e^x+1}+\int_0^x\frac{\mathrm d(e^t)}{e^t(e^t+1)}
+ =-\frac12-\frac{x}{e^x+1}+\int_0^x\left(\frac1{e^t}-\frac1{e^t+1}\right)\mathrm d(e^t)\\
+ &=-\frac12-\frac{x}{e^x+1}+\left.\ln\frac{e^t}{e^t+1}\right|_0^x
+ =-\frac12-\frac{x}{e^x+1}+\ln\frac{e^x}{e^x+1}-\ln\frac12.
+\end{aligned}
+\]
+所以
+\[
+ F(x)=\begin{cases}
+ \dfrac{x^3}2+x^2-\dfrac12,&-1\le x<0,\\[.4em]
+ \ln\dfrac{e^x}{e^x+1}-\dfrac{x}{e^x+1}+\ln2-\dfrac12,&0\le x\le1.
+ \end{cases}
+\]
+\end{bookexample}

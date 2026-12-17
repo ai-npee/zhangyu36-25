@@ -1,0 +1,48 @@
+% Source page: pages-138 (printed)
+\[
+F(x)=\left[f(x)-\int_0^x f(t)\,\mathrm dt\right]e^x.
+\]
+
+\BookMapSubsection[\SixTrickTitle][mvt-map-trick][\label{mvt-body-trick}]{\SixTrickTitle}{}
+\begin{bookquestions}
+\item\label{mvt-trick-simple-body} \booknavigationlink{mvt-trick-simple-map}{\textbf{简单化。}}
+
+见到如下简单式子：$2\xi-1\to x^2-x$，$f'(\xi)f(\xi)\to\dfrac12f^2(x)$，$\dfrac{f'(\xi)}{f(\xi)}\to\ln f(x)$，$\dfrac1\xi\to\ln x$，不要想复杂了。
+\item\label{mvt-trick-level-body} \booknavigationlink{mvt-trick-level-map}{\textbf{升辈降辈。}}
+
+将 $f(x)$ 写成 $f'(x)$（降辈），如 $[f'(x)e^x]'=e^x[f''(x)+f'(x)]$。
+
+将 $f(x)$ 写成 $\displaystyle\int_0^x f(t)\,\mathrm dt$（升辈），如
+$\left[\displaystyle\int_0^x f(t)\,\mathrm dt\cdot e^x\right]'=e^x\left[f(x)+\displaystyle\int_0^x f(t)\,\mathrm dt\right]$。
+\item\label{mvt-trick-shift-body} \booknavigationlink{mvt-trick-shift-map}{\textbf{平移。}}
+\begin{bookcircleditems}
+\item $\left[f(x)\cdot(x+1)^2\right]'=f'(x)(x+1)^2+f(x)\cdot2(x+1)=(x+1)[f'(x)(x+1)+2f(x)]$。
+\item $\left[f(x)\cdot e^{(x-1)^2}\right]'=f'(x)e^{(x-1)^2}+f(x)\cdot e^{(x-1)^2}\cdot2(x-1)
+=e^{(x-1)^2}[f'(x)+2(x-1)f(x)]$。
+\end{bookcircleditems}
+\item\label{mvt-trick-equivalent-body} \booknavigationlink{mvt-trick-equivalent-map}{\textbf{恒等变形。}}
+\begin{bookcircleditems}
+\item 移项（最常见）。
+
+欲证 $\left.[f'(x)-x]'\right|_{x=\xi}=0$，即 $f''(\xi)-1=0\Rightarrow f''(\xi)=1$。
+
+欲证 $\left.[f(x)\cdot x^{-2}]'\right|_{x=\xi}=0$，即
+$[f'(\xi)\cdot\xi-2f(\xi)]\xi^{-3}=0\Rightarrow f'(\xi)\cdot\xi=2f(\xi)$。
+
+方法是反移项，使等式右端为 $0$ 即可。
+\item 作乘除运算。
+
+欲证 $\left.[f'(x)g(x)-f(x)g'(x)]\right|_{x=\xi}=0$，即
+$f'(\xi)g(\xi)-f(\xi)g'(\xi)=0\Rightarrow\dfrac{f'(\xi)}{g'(\xi)}=\dfrac{f(\xi)}{g(\xi)}$。
+
+方法是作乘除逆运算，使式子回归到 $(\mdlgwhtsquare)'=0$。
+\end{bookcircleditems}
+
+\begin{bookexample}[example-6-2]已知函数 $f(x)$ 和 $g(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $g'(x)\ne0$，证明：存在 $\xi\in(a,b)$，使得
+\[
+\frac{f(\xi)-f(a)}{g(b)-g(\xi)}=\frac{f'(\xi)}{g'(\xi)}.
+\]
+\bookrole{证}$\dfrac{f(\xi)-f(a)}{g(b)-g(\xi)}=\dfrac{f'(\xi)}{g'(\xi)}
+\Leftrightarrow[g(b)-g(\xi)]f'(\xi)-[f(\xi)-f(a)]g'(\xi)=0$。
+
+令 $F(x)=[f(x)-f(a)][g(b)-g(x)]$，则 $F(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $F(a)=F(b)=0$，所%

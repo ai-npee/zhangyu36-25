@@ -1,0 +1,58 @@
+% 2025 source physical 287, printed 270. Continue the solution to example 11.11.
+\bookrole{解}
+\[
+ a_n=\int_0^{+\infty}\frac{\mathrm dx}{(1+x^2)^n}
+ \booklongequal{\scriptstyle\text{令 }x=\tan t}
+ \int_0^{\pi/2}\frac{\sec^2t}{(\sec^2t)^n}\,\mathrm dt
+ =\int_0^{\pi/2}\cos^{2n-2}t\,\mathrm dt.
+\]
+\[
+ \frac{a_{n+1}}{a_n}
+ =\frac{\displaystyle\int_0^{\pi/2}\cos^{2n}t\,\mathrm dt}
+        {\displaystyle\int_0^{\pi/2}\cos^{2n-2}t\,\mathrm dt}
+ =\frac{(2n-1)!!}{(2n)!!}\cdot\frac\pi2
+   \cdot\frac{(2n-2)!!}{(2n-3)!!}\cdot\frac2\pi
+ =\frac{2n-1}{2n},
+\]
+于是
+\[
+\begin{aligned}
+ \lim_{n\to+\infty}\left(\frac{a_{n+1}}{a_n}\right)^{\ln(1+e^{2n})}
+ &=\lim_{n\to+\infty}\left(1-\frac1{2n}\right)^{\ln(1+e^{2n})}
+  =e^{\lim\limits_{n\to+\infty}\ln(1+e^{2n})\cdot(-\frac1{2n})}\\
+ &=e^{\lim\limits_{n\to+\infty}\frac{\ln(1+e^{2n})}{\ln e^{2n}}\cdot\ln e^{2n}\cdot(-\frac1{2n})}
+  =e^{\lim\limits_{n\to+\infty}2n\cdot(-\frac1{2n})}=e^{-1}.
+\end{aligned}
+\]
+\end{bookexample}
+
+\IntEqLocalBodySection{09}{积分中值定理}
+\begin{booktext}
+若函数 $f(x)$ 在 $[a,b]$ 上连续，则存在 $\xi\in[a,b]$，使得
+$\displaystyle\int_a^b f(x)\,\mathrm dx=f(\xi)(b-a)$。
+\end{booktext}
+
+\begin{booknote}
+\begin{bookquestions}
+\item 需要把积分值表示成函数值的时候，你应该想到它。反过来，某些特殊的函数值，我们也可以用定积分表示出来。这也是一种重要的等价转化，读到这里，可将其填补到\bookcrossref{sem-c01-equality-equivalence}{第 1 讲函数的等价变形处}。
+\item 当函数 $f(x)$ 连续非负时，曲边梯形的面积 $\displaystyle\int_a^b f(x)\,\mathrm dx$ 恰好等于一个矩形的面积，此矩形的底为 $b-a$，高为 $f(\xi)$。
+\item $\displaystyle\frac{\int_a^b f(x)\,\mathrm dx}{b-a}$ 是函数 $f(x)$ 在 $[a,b]$ 上的平均值，对连续函数来说，其平均值一定是某一点的函数值。
+\item （第一积分中值定理）若函数 $f(x)$ 在 $[a,b]$ 上连续，$g(x)$ 在 $[a,b]$ 上可积且不变号，则存在
+$\xi\in(a,b)$，使得
+\[
+\IntEqMeanValueCue .
+\]
+这个定理是积分中值定理的推广，甚为有用。
+\end{bookquestions}
+\end{booknote}
+
+\begin{bookexample}[example-11-12]
+已知函数 $f(x)$ 在 $\left[0,\dfrac\pi2\right]$ 上可导，
+且 $\displaystyle\int_0^{\pi/2}f(x)\cos x\,\mathrm dx=0$，
+证明存在 $\xi\in\left(0,\dfrac\pi2\right)$，使得 $f'(\xi)=f(\xi)\tan\xi$。
+
+\bookrole{证}记 $F(x)=f(x)\cos x$，根据推广的积分中值定理，存在 $\eta\in\left(0,\dfrac\pi2\right)$，使得
+\[
+ \frac\pi2 F(\eta)=\int_0^{\pi/2}f(x)\cos x\,\mathrm dx=0,
+\]
+% p271 closes this same example after applying Rolle's theorem.

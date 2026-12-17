@@ -1,0 +1,58 @@
+% Source page: pages-007
+\[
+f(x)=\lim_{t\to x}\left(\frac{\sin t}{\sin x}\right)^{\frac{x}{\sin t-\sin x}}
+=e^{\lim_{t\to x}\frac{x}{\sin t-\sin x}\cdot\left(\frac{\sin t}{\sin x}-1\right)}
+=e^{\frac{x}{\sin x}}\quad (x\ne k\pi,\ k\in\mathbb{Z}).
+\]
+\end{bookexample}
+
+\Needspace{5\baselineskip}
+\begin{bookexample}已知 $f(x)=\lim_{t\to+\infty}\dfrac{x(1-e^{xt})}{1+e^{xt}}$，则 $f(x)=\bookblank[4em]$。
+\bookrole{解}应填 $\bookpiecewise{-x, & x>0,\\ 0, & x=0,\\ x, & x<0.}$
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x>0$，$t\to+\infty$ 时，$e^{-xt}\to0$，
+$\dfrac{1-e^{xt}}{1+e^{xt}}=\dfrac{e^{-xt}-1}{e^{-xt}+1}\to-1$；当 $x<0$，$t\to+\infty$ 时，$e^{xt}\to0$，$\dfrac{1-e^{xt}}{1+e^{xt}}\to1$，故
+\[
+f(x)=\lim_{t\to+\infty}\frac{x(1-e^{xt})}{1+e^{xt}}
+=\bookpiecewise{-x, & x>0,\\ 0, & x=0,\\ x, & x<0.}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}已知 $f(x)=\lim_{t\to+\infty}\left(\dfrac{t+x}{t+2x}\right)^t$，则 $f(x)=\bookblank[4em]$。
+\bookrole{解}应填 $e^{-x}$。
+\[
+f(x)=\lim_{t\to+\infty}\left(\frac{t+x}{t+2x}\right)^t
+=e^{\lim_{t\to+\infty}t\cdot\left(\frac{t+x}{t+2x}-1\right)}
+=e^{\lim_{t\to+\infty}\frac{t}{t+2x}\cdot(-x)}
+=e^{-x}.
+\]
+\end{bookexample}
+
+\begin{bookexample}已知 $f(x)=\lim_{t\to+\infty}\left(\dfrac{xt+1}{xt+2}\right)^{x^3t}$，则 $f(x)=\bookblank[4em]$。
+\bookrole{解}应填 $e^{-x^2}$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $\displaystyle\lim_{t\to+\infty}x^3t\cdot\left(\dfrac{xt+1}{xt+2}-1\right)=\lim_{t\to+\infty}x^3t\cdot\dfrac{-1}{xt+2}=-x^2$，故
+\[
+f(x)=\lim_{t\to+\infty}\left(\frac{xt+1}{xt+2}\right)^{x^3t}
+=e^{\lim_{t\to+\infty}x^3t\cdot\left(\frac{xt+1}{xt+2}-1\right)}
+=e^{-x^2}.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}已知 $f(x)=\lim_{n\to\infty}\dfrac{1+x}{1+nx^{2n}}$，则 $f(x)=\bookblank[4em]$。
+\bookrole{解}应填 $\bookpiecewise{1+x, & -1<x<1,\\ 0, & x\le -1\text{或}x\ge 1.}$
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $|x|<1$，$n\to\infty$ 时，$x^{2n}\to0$，$\dfrac{1+x}{1+nx^{2n}}\to1+x$；
+
+\bookproseparagraph 当 $|x|\ge1$，$n\to\infty$ 时，$nx^{2n}\to+\infty$，$\dfrac{1+x}{1+nx^{2n}}\to0$，故
+\[
+f(x)=\lim_{n\to\infty}\frac{1+x}{1+nx^{2n}}
+=\bookpiecewise{1+x, & -1<x<1,\\ 0, & x\le -1\text{或}x\ge 1.}
+\]
+\end{bookcjkbody}
+\end{bookexample}

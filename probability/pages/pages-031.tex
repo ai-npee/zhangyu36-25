@@ -1,0 +1,36 @@
+% source-page: pages-031
+\pbturn\pbprose
+\pbeq{\begin{pbAligned}
+ P(A)&=1-P(\bar A)\\[3bp]
+ &=1-\sum_{i=0}^1\pbC_{100}^i\left(\frac1{500}\right)^i\left(1-\frac1{500}\right)^{100-i}\\[3bp]
+ &=1-\left(1-\frac1{500}\right)^{100}-100\times\frac1{500}\times\left(1-\frac1{500}\right)^{99},
+\end{pbAligned}}
+\noindent 由\bookcrossref{pbBPoissonTheorem}{泊松定理}得$P(A)\approx 1-\mathrm e^{-\frac15}-\dfrac15\mathrm e^{-\frac15}=1-\dfrac65\mathrm e^{-\frac15}$．\par
+所以选（D）．
+\end{booksolution}
+\end{bookexample}
+\pbgap{13}
+\pbBTopic{pbContinuous}{连续型分布大观}
+\pbBHeading{pbBUniform}{均匀分布\texorpdfstring{$U(a,b)$}{U(a,b)}}
+\begin{booktext}
+如果随机变量$X$的概率密度和分布函数分别为
+\pbeq{f(x)=\pbBCase{\dfrac1{b-a},&a<x<b,\\[3bp]0,&\text{其他},}\qquad
+ F(x)=\pbBCase{0,&x<a,\\[3bp]\dfrac{x-a}{b-a},&a\leqslant x<b,\\[3bp]1,&x\geqslant b,}}
+\noindent 则称$X$在区间$(a,b)$上服从\pbterm{均匀分布}，记为$X\sim U(a,b)$（见\pbF{pbBUniformD}，\pbF{pbBUniformF}）．
+\input{pages/figures/figure-031-001}
+\end{booktext}
+\begin{booknote}
+\setcounter{pbBtype}{0}\pbBInline 区间$(a,b)$可以是$[a,b]$．
+\pbBType 几何概型是均匀分布的实际背景，于是有另一种表示形式“$X$在$I$上的任一子区间取值的概率与该子区间长度成正比”，即$X\sim U(I)$．
+\pbBType $X\sim U(0,1)$，则$Y=1-X\sim U(0,1)$．由此亦可知，$X$，$Y$服从相同的分布，但$P\{X=Y\}=0$，$X$与$Y$不是相同的随机变量．
+\pbBType $X\sim U(0,1)$，则$Y=-2\ln X\sim E\left(\dfrac12\right)$，$Y=-2\ln X\sim\chi^2(2)$．
+\end{booknote}
+\begin{bookexample}[probexBAE]
+设随机变量$X$的概率分布为$P\{X=1\}=P\{X=2\}=\dfrac12$．在给定$X=i$的条件下，随机变量$Y$服从均匀分布$U(0,i)(i=1,2)$．求$Y$的分布函数$F_Y(y)$和概率密度$f_Y(y)$．
+\begin{booksolution}
+\pbBSolAnchor{probexBAE}$\begin{pbAligned}[t]
+ F_Y(y)&=P\{Y\leqslant y\}=P\{X=1\}P\{Y\leqslant y\mid X=1\}+P\{X=2\}P\{Y\leqslant y\mid X=2\}\\[3bp]
+ &=\frac12P\{Y\leqslant y\mid X=1\}+\frac12 P\{Y\leqslant y\mid X=2\}\ .
+\end{pbAligned}$\par
+当$y<0$时，$F_Y(y)=0$；\par
+当$0\leqslant y<1$时，$F_Y(y)=\dfrac{3y}4$；

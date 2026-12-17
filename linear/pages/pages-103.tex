@@ -1,0 +1,48 @@
+% 原印103，物理119；承例6.7，末开启例6.8。
+\begin{booksolution}
+$\LAal_1,\,\LAal_2,\,\LAal_3$ 能由 $\LAbe_1,\,\LAbe_2,\,\LAbe_3$ 线性表示，则 $r(\LAal_1,\,\LAal_2,\,\LAal_3)\le r(\LAbe_1,\,\LAbe_2,\,\LAbe_3)$．又 $\LAbe_1,\,\LAbe_2,\,\LAbe_3$ 不能由 $\LAal_1,\,\LAal_2,\,\LAal_3$ 线性表示，故 $r(\LAal_1,\,\LAal_2,\,\LAal_3)<r(\LAbe_1,\,\LAbe_2,\,\LAbe_3)$．而 $r(\LAbe_1,\,\LAbe_2,\,\LAbe_3)\le 3$，于是 $r(\LAal_1,\,\LAal_2,\,\LAal_3)<3$，从而 $|\LAal_1,\,\LAal_2,\,\LAal_3|=0$，解得 $a=1$ 或 $a=-2$．
+\LVEcue{否则由上述\bookcrossref{vec_equiv_single}{“四、等价命题1”}知，$\LAal_1,\LAal_2,\LAal_3$ 与 $\LAbe_1,\LAbe_2,\LAbe_3$ 等价．}
+
+当 $a=1$ 时，$\LAal_1=\LAal_2=\LAal_3=\LAbe_1=[1,\,1,\,1]\LAT$，于是 $\LAal_1,\,\LAal_2,\,\LAal_3$ 可由 $\LAbe_1,\,\LAbe_2,\,\LAbe_3$ 线性表示；而 $\LAbe_2=[-2,\,1,\,4]\LAT$ 不能由 $\LAal_1,\,\LAal_2,\,\LAal_3$ 线性表示，满足题意．
+
+当 $a=-2$ 时，
+\begingroup\setlength\arraycolsep{2.5bp}
+\LAeq[2]{\begin{aligned}
+{}[\LAbe_1,\,\LAbe_2,\,\LAbe_3,\,\LAal_1,\,\LAal_2,\,\LAal_3]
+&=\LVEaug{1&-2&-2&1&1&-2\\1&-2&-2&1&-2&1\\-2&4&-2&-2&1&1}\\[-1bp]
+&\xrightarrow{\color{LAcyan}\substack{(-1)\\2}}\LVEaug{1&-2&-2&1&1&-2\\0&0&0&0&-3&3\\0&0&-6&0&3&-3}
+ \xrightarrow{\color{LAcyan}\text{互换}}\LVEaug{1&-2&-2&1&1&-2\\0&0&-6&0&3&-3\\0&0&0&0&-3&3}.
+\end{aligned}}
+\endgroup
+此时 $r(\LAbe_1,\,\LAbe_2,\,\LAbe_3)=2$，而 $r(\LAbe_1,\,\LAbe_2,\,\LAbe_3,\,\LAal_2)=3$，故 $\LAal_2$ 不能由 $\LAbe_1,\,\LAbe_2,\,\LAbe_3$ 线性表示，不合题意．综上，$a=1$．
+\end{booksolution}
+\end{bookexample}
+\LVsection{space}{向量空间（仅数学一）}
+\LAtopic{vec_concept}{概念}
+设 $V$ 是向量空间，如果 $V$ 中有 $r$ 个向量 $\LVal r$，满足
+\LArow[1]{\hspace*{2em}（1）$\LVal r$ 线性无关；}
+\LArow[1]{\hspace*{2em}（2）$V$ 中任一向量都可由 $\LVal r$ 线性表示，}
+则称向量组 $\LVal r$ 为向量空间 $V$ 的一个\phantomsection\label{vec_basis}\textbf{基}，称 $r$ 为向量空间 $V$ 的\phantomsection\label{vec_dimension}\textbf{维数}，并称 $V$ 为 $r$ 维\textbf{向量空间}．
+
+若 $\LVal r$ 是 $r$ 维向量空间 $V$ 的一个基，则 $V$ 中任一向量 $\LVEu$ 都可由这个基唯一地线性表示：
+\LAeq[1]{\LVEu=x_1\LAal_1+x_2\LAal_2+\cdots+x_r\LAal_r,}
+称有序数组 $x_1,x_2,\cdots,x_r$ 为向量 $\LVEu$ 在基 $\LVal r$ 下的\phantomsection\label{vec_coord}\textbf{坐标}．从而 $V$ 可表示为
+\LAeq[1]{V=\{\LVEu=x_1\LAal_1+x_2\LAal_2+\cdots+x_r\LAal_r\mid x_1,x_2,\cdots,x_r\in\mathbb R\}.}
+
+\LAtopic{vec_transition}{过渡矩阵}
+设 $V$ 的两个基 $\LVEv_1,\,\LVEv_2,\,\cdots,\,\LVEv_n$；$\LVEu_1,\,\LVEu_2,\,\cdots,\,\LVEu_n$，若
+\LAeq[1]{[\LVEv_1,\,\LVEv_2,\,\cdots,\,\LVEv_n]=[\LVEu_1,\,\LVEu_2,\,\cdots,\,\LVEu_n]\,\LAma C,}
+则称 $\LAma C$ 为由基 $\LVEu_1,\,\LVEu_2,\,\cdots,\,\LVEu_n$ 到基 $\LVEv_1,\,\LVEv_2,\,\cdots,\,\LVEv_n$ 的\textbf{过渡矩阵}（注意 $\LAma C$ 的位置）．
+
+\LAtopic{vec_coordinate}{坐标变换}
+\LArow[1]{{\centering\begin{tikzpicture}[baseline=(c.base)]
+\node[inner sep=0pt](c){$\displaystyle
+ \LAal=[\LVEu_1,\,\LVEu_2,\,\cdots,\,\LVEu_n]\LVx
+ =[\LVEv_1,\,\LVEv_2,\,\cdots,\,\LVEv_n]\LVy
+ =[\LVEu_1,\,\LVEu_2,\,\cdots,\,\LVEu_n]\LAma C\LVy,$};
+\draw[latip]([xshift=-23bp,yshift=12bp]c.north east)
+ to[bend right=36]([xshift=32bp,yshift=1.5bp]c.north);
+\end{tikzpicture}\par}}
+其中 $\LVx=\LAma C\LVy$ 称为\textbf{坐标变换公式}．
+\begin{bookexample}[ex_vec_transition]
+设 $\LAal_1,\,\LAal_2,\,\LAal_3$ 是 $3$ 维向量空间 $\mathbb R^3$ 的一个基，则由基 $\LAal_1$，\allowbreak $\tfrac12\LAal_2$，\allowbreak $\tfrac13\LAal_3$ 到基 $\LAal_1+\LAal_2$，\allowbreak $\LAal_2+\LAal_3$，\allowbreak $\LAal_3+\LAal_1$ 的过渡矩阵为\bookblank[5em]．\par

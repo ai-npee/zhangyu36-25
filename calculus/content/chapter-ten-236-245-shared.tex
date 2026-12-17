@@ -1,0 +1,186 @@
+% Chapter 10, p236–245: editable calculation tables and analytic diagram components.
+\newlength{\IntGeomTableSpan}
+\newenvironment{IntGeomTable}[1]{%
+  \par\begingroup
+  \fontsize{9.25bp}{14bp}\selectfont
+  \setlength{\tabcolsep}{2.3pt}%
+  \setlength{\arrayrulewidth}{.44bp}%
+  \setlength{\IntGeomTableSpan}{\dimexpr\linewidth-6\arrayrulewidth\relax}%
+  \renewcommand{\arraystretch}{1.32}%
+  \ifnum#1=1\relax\noindent\hfill 续表\par\nopagebreak[4]\fi
+  \noindent\begin{tabular}{%
+    |>{\centering\arraybackslash}m{\dimexpr.33\IntGeomTableSpan-2\tabcolsep\relax}%
+    |>{\centering\arraybackslash}m{\dimexpr.168\IntGeomTableSpan-2\tabcolsep\relax}%
+    |>{\centering\arraybackslash}m{\dimexpr.115\IntGeomTableSpan-2\tabcolsep\relax}%
+    |>{\centering\arraybackslash}m{\dimexpr.227\IntGeomTableSpan-2\tabcolsep\relax}%
+    |>{\centering\arraybackslash}m{\dimexpr.160\IntGeomTableSpan-2\tabcolsep\relax}|}%
+  \hline
+  \textbf{图形}&\textbf{表达式}&\textbf{所围面积}&\textbf{绕轴体积}&
+    \textbf{\shortstack{弧长（仅数学一、\\数学二）}}\rule[-2.8mm]{0pt}{10.3mm}\\\hline
+}{\end{tabular}\par\endgroup}
+\newcommand{\IntGeomDatum}[1]{%
+ \raisebox{-9pt}[\height][\depth]{\ignorespaces#1\unskip}}% optical interior clearance, preserve array row height
+\newcommand{\IntGeomRowHeight}[1]{\rule[\dimexpr-#1/2\relax]{0pt}{#1}}
+\newsavebox{\IntGeomCellMeasure}
+\newcommand{\IntGeomFit}[1]{%
+ \sbox{\IntGeomCellMeasure}{#1}%
+ \ifdim\wd\IntGeomCellMeasure>\linewidth
+   \resizebox{\linewidth}{!}{\usebox{\IntGeomCellMeasure}}%
+ \else
+   \usebox{\IntGeomCellMeasure}%
+ \fi}
+\newcommand{\IntGeomCell}[2]{\IntGeomFit{\shortstack[c]{$\displaystyle #1$\\[3.4mm]#2}}}
+\newcommand{\IntGeomAngular}[1]{\IntGeomCell{#1}{{\fontsize{8.35bp}{12bp}\selectfont$(0\leq\theta\leq2\pi)$}}}
+\newcommand{\IntGeomParametric}[1]{\IntGeomCell{#1}{{\fontsize{8.35bp}{12bp}\selectfont$(0\leq t\leq2\pi)$}}}
+\newcommand{\IntGeomAssumeA}[1]{\IntGeomCell{#1}{$(a>0)$}}
+\newcommand{\IntGeomAxisVol}[2]{\IntGeomCell{#1}{（#2）}}
+\newcommand{\IntGeomNoMeasure}{/}% literal source dash-like slash; not a mathematical quotient 
+\newcommand{\IntGeomCurveAnchor}[2]{%
+  \booknavigationanchor{intgeom-shape-#1}\label{intgeom-label-shape-#1}%
+  \IfRefUndefinedExpandable{intgeom-label-map-shape-#1}{#2}{\booknavigationlink{intgeom-map-shape-#1}{#2}}}
+\newcommand{\IntGeomAxisTip}{-{Stealth[length=2.05mm,width=1.38mm]}}
+\tikzset{intgeom axis/.style={\IntGeomAxisTip,line width=.45bp},intgeom curve/.style={line width=.52bp},
+ intgeom guide/.style={densely dashed,line width=.44bp}}
+% Polar cardioid presets attach the source origin label to the appropriate cusp side.
+\newcommand{\IntGeomCard}[2][8.5mm]{%
+ \begin{tikzpicture}[x=#1,y=#1,font=\fontsize{8.6bp}{10bp}\selectfont,baseline=(current bounding box.center)]
+  \ifcase#2\relax
+  \or
+   \path[use as bounding box] (-2.35,-1.65) rectangle (2.35,1.65);
+   \draw[intgeom curve,smooth,samples=201,domain=0:360,variable=\t] plot ({(1-cos(\t))*cos(\t)},{(1-cos(\t))*sin(\t)});
+   \draw[intgeom axis] (0,0)--(.91,0) node[below left=-.15mm] {$x$};
+   \node[left=-.18mm] at (0,0) {$O$};
+  \or
+   \path[use as bounding box] (-2.35,-1.65) rectangle (2.35,1.65);
+   \draw[intgeom curve,smooth,samples=201,domain=0:360,variable=\t] plot ({(1+cos(\t))*cos(\t)},{(1+cos(\t))*sin(\t)});
+   \draw[intgeom axis] (0,0)--(2.44,0) node[below left=-.15mm] {$x$};
+   \node[left=-.18mm] at (0,0) {$O$};
+  \or
+   \path[use as bounding box] (-2,-2.09) rectangle (2.2,.49);
+   \draw[intgeom curve,smooth,samples=201,domain=0:360,variable=\t] plot ({(1-sin(\t))*cos(\t)},{(1-sin(\t))*sin(\t)});
+   \draw[intgeom axis] (0,0)--(2.0,0) node[below left=-.15mm] {$x$};
+   \node[above=-.18mm] at (0,0) {$O$};
+  \or
+   \path[use as bounding box] (-2,-.49) rectangle (2.2,2.09);
+   \draw[intgeom curve,smooth,samples=201,domain=0:360,variable=\t] plot ({(1+sin(\t))*cos(\t)},{(1+sin(\t))*sin(\t)});
+   \draw[intgeom axis] (0,0)--(2.0,0) node[below left=-.15mm] {$x$};
+   \node[below=-.18mm] at (0,0) {$O$};
+  \fi
+ \end{tikzpicture}}
+\newcommand{\IntGeomLemniscate}[2][11.2mm]{%
+ \begin{tikzpicture}[x=#1,y=#1,font=\fontsize{8.6bp}{10bp}\selectfont,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-1.53,-1.02) rectangle (1.6,1.02);
+  \ifnum#2=1\relax
+   \draw[intgeom guide] (-1.07,0)--(0,0) (0,-.48)--(0,.50);
+   \draw[intgeom curve,smooth,domain=-45:45,samples=111,variable=\t]
+    plot ({sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)});
+   \draw[intgeom curve,smooth,domain=135:225,samples=111,variable=\t]
+    plot ({sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)});
+   \draw[intgeom axis] (0,0)--(1.49,0) node[below left=-.12mm] {$x$};
+   \node[above right=-.13mm] at (1,0) {$(a,0)$};
+   \node[below left=-.1mm] at (0,0) {$O$};
+  \else
+   \draw[intgeom guide] (-.96,-.96)--(.92,.92);
+   \draw[intgeom curve,smooth,domain=0:90,samples=111,variable=\t]
+    plot ({sqrt(max(0,sin(2*\t)))*cos(\t)},{sqrt(max(0,sin(2*\t)))*sin(\t)});
+   \draw[intgeom curve,smooth,domain=180:270,samples=111,variable=\t]
+    plot ({sqrt(max(0,sin(2*\t)))*cos(\t)},{sqrt(max(0,sin(2*\t)))*sin(\t)});
+   \draw[intgeom axis] (0,0)--(1.24,0) node[below left=-.12mm] {$x$};
+   \node[above right=-.2mm] at (.707,.707) {$\left(a,\frac{\pi}{4}\right)$};
+   \node[below right=-.15mm] at (0,0) {$O$};
+  \fi
+ \end{tikzpicture}}
+\newcommand{\IntGeomSpiral}[1]{%
+ \begin{tikzpicture}[x=13.5mm,y=13.5mm,font=\fontsize{8.6bp}{10bp}\selectfont,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-1.12,-.92) rectangle (1.57,1.04);
+  \ifcase#1\relax
+  \or
+   \draw[intgeom curve,smooth,domain=0:413,samples=220,variable=\t]
+     plot ({\t/360*cos(\t)},{\t/360*sin(\t)});
+   \draw[intgeom axis] (0,0)--(1.37,0) node[below left=-.12mm] {$x$};
+   \node[below left=-.10mm] at (0,0) {$O$};
+  \or
+   \draw[intgeom curve,smooth,domain=-392:407,samples=270,variable=\t]
+     plot ({exp(\t/292)/4.7*cos(\t)},{exp(\t/292)/4.7*sin(\t)});
+   \draw[intgeom axis] (-.78,0)--(1.35,0) node[below left=-.12mm] {$x$};
+   \draw[intgeom axis] (0,-.72)--(0,1.05) node[left] {$y$};
+   \node[below right=-.10mm] at (0,0) {$O$};
+  \or
+   \draw[line width=.43bp] (-.40,.93)--(1.53,.93);% source rule is solid
+   \draw[line width=.37bp] (0,-.56)--(0,.93);
+   \draw[intgeom curve,smooth,domain=28:955,samples=330,variable=\t]
+     plot ({.93*cos(\t)/rad(\t)},{.93*sin(\t)/rad(\t)});
+   \draw[intgeom curve,-{Stealth[length=1.75mm]}]
+     ({.93*cos(38)/rad(38)},{.93*sin(38)/rad(38)})--
+     ({.93*cos(48)/rad(48)},{.93*sin(48)/rad(48)});
+   \draw[intgeom axis] (-.7,0)--(1.54,0) node[below left=-.12mm] {$x$};
+   \node[above left=-.1mm] at (0,0) {$O$};
+  \fi
+ \end{tikzpicture}}
+\newcommand{\IntGeomRose}[2]{%
+ \begin{tikzpicture}[x=14.5mm,y=14.5mm,font=\fontsize{8.15bp}{9.9bp}\selectfont,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-1.38,-1.23) rectangle (1.38,1.28);
+  \draw[intgeom curve,smooth,domain=0:360,samples=270,variable=\t]
+        plot ({(#1)*cos(\t)},{(#1)*sin(\t)});
+  \draw[intgeom axis] (-1.10,0)--(1.23,0) node[below left=-.12mm] {$x$};
+  \draw[intgeom axis] (0,-1.08)--(0,1.20) node[right=-.12mm] {$y$};
+  \ifnum#2>1\relax
+    \node[below right=-.13mm] at (0,0) {$O$};
+  \else
+    \node[below left=-.12mm] at (0,0) {$O$};
+  \fi
+  \ifnum#2=2\relax
+    \foreach \d in {0,120,240}{
+      \draw[line width=.37bp] (0,0)--(\d:1);
+      \node[right=-.1mm] at (\d:.54) {$a$};
+    }
+  \fi
+  \ifnum#2=1\relax
+   \foreach \d/\labeltext in {60/{\frac{\pi}{3}},120/{\frac{2\pi}{3}},240/{\frac{4\pi}{3}},300/{\frac{5\pi}{3}}}{
+    \draw[line width=.42bp] (0,0)--(\d:1.04);
+    \node at (\d:1.23) {$\labeltext$};
+   }
+  \fi
+ \end{tikzpicture}}
+\newcommand{\IntGeomCycloid}{%
+ \begin{tikzpicture}[x=5.75mm,y=6.2mm,font=\fontsize{8.6bp}{10bp}\selectfont,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-.45,-.31) rectangle (7.62,2.47);
+  \draw[intgeom curve,smooth,domain=-76:437,samples=210,variable=\t] plot ({rad(\t)-sin(\t)},{1-cos(\t)});
+  \draw[intgeom axis] (-.3,0)--(7.56,0) node[below left=-.1mm] {$x$};
+  \draw[intgeom axis] (0,-.24)--(0,2.38) node[right=-.1mm] {$y$};
+  \draw[intgeom guide] (pi,0)--(pi,2);
+  \node[above=-.16mm] at (pi,2) {$(\pi a,2a)$};
+  \node[below left=-.1mm] at (0,0) {$O$};
+ \end{tikzpicture}}
+\newcommand{\IntGeomAstroid}[2][14mm]{%
+ \begin{tikzpicture}[x=#1,y=#1,font=\fontsize{8.6bp}{10bp}\selectfont,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-1.32,-1.26) rectangle (1.40,1.30);
+  \ifnum#2=1\relax
+    \draw[intgeom guide] (0,0) circle[radius=1];
+    \draw[intgeom guide] (.75,0) circle[radius=.25];
+  \fi
+  \draw[intgeom curve,smooth,domain=0:360,samples=201,variable=\t]
+   plot ({cos(\t)^3},{sin(\t)^3});
+  \draw[intgeom axis] (-1.21,0)--(1.32,0) node[below left=-.13mm] {$x$};
+  \draw[intgeom axis] (0,-1.18)--(0,1.25) node[right=-.12mm] {$y$};
+  \node[below right=-.2mm] at (0,0) {$O$};
+  \node[above right=-.1mm] at (1,0) {$a$};
+ \end{tikzpicture}}
+\newcommand{\IntGeomFolium}{%
+ \begin{tikzpicture}[x=8.8mm,y=8.8mm,font=\fontsize{8.6bp}{10bp}\selectfont,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-2.3,-2.0) rectangle (2.24,2.13);
+  \draw[intgeom guide] (-2.26,1.26)--(1.22,-2.22);
+  \foreach \aa/\bb in {-.59/0,0/1}{
+   \draw[intgeom curve,smooth,domain=\aa:\bb,samples=110,variable=\t]
+    plot ({3*\t/(1+(\t)^3)},{3*(\t)^2/(1+(\t)^3)});
+  }
+  \foreach \aa/\bb in {-.588/0,0/1}{
+   \draw[intgeom curve,smooth,domain=\aa:\bb,samples=110,variable=\t]
+    plot ({3*(\t)^2/(1+(\t)^3)},{3*\t/(1+(\t)^3)});
+  }
+  \draw[intgeom axis] (-2.1,0)--(2.2,0) node[below left=-.13mm] {$x$};
+  \draw[intgeom axis] (0,-2.05)--(0,2.1) node[left=-.1mm] {$y$};
+  \node[below left=-.14mm] at (0,0) {$O$};
+  \node[below right=-.3mm] at (-1,0) {$a$};
+  \node[left=-.2mm] at (0,-1) {$a$};
+ \end{tikzpicture}}

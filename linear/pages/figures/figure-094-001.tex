@@ -1,0 +1,55 @@
+\begin{lamap}{161}{1826}{183}
+\setcounter{laMapSub}{1}\setcounter{vecPoint}{0}
+\node[laleaf](b)at(681,208){\LVdesc{beta}{β 与 α1，α2，…，αn}{$\LAbe$与$\LVal n$}};
+\node[laleaf](build)at(332,306){\LVpoint{build}{建立方程组}{建立方程组}};
+\node[laleaf](reduce)at(683,306){\LVpoint{reduce}{化阶梯形}{化阶梯形}};
+\node[laleaf](discuss)at(985,306){\LVpoint{discuss}{讨论}{讨论}};
+\LVfan{b}{261}{build,reduce,discuss}
+\LVdetail{build}\LVdetail{reduce}\LVdetail{discuss}
+\begin{scope}[font=\LAsize{8.1}{12}]
+\node[laleaf,anchor=north](beq)at(337,363){$\LVmat n\LVxcol n=\LAbe$};
+\node[laleaf,anchor=north](bred)at(683,363){$\LVaug=[\LVal n\;\vdots\;\LAbe]$\\[3bp]$\LVrowop\LVechelon1$};
+\draw[laedge](build.south)--(build.south |- beq.north) (reduce.south)--(bred.north);
+\LAcycle
+\node[laleaf,anchor=north](no)at(363,564){\LVpairmark{repnone}{$\LVr\ne\LVra$}\\$\Leftrightarrow$无解$\Leftrightarrow$不能表示};
+\node[laleaf,anchor=north](one)at(682,564){\LVpairmark{repone}{$\LVr=\LVra=n$}\\$\Leftrightarrow$唯一解$\Leftrightarrow$唯一一种表示法};
+\node[laleaf,anchor=north](many)at(1056,564){\LVpairmark{repmany}{$\LVr=\LVra<n$}\\$\Leftrightarrow$无穷多解$\Leftrightarrow$无穷多种表示法};
+\LVfan{discuss}{539}{no,one,many}
+\end{scope}
+\setcounter{laMapSub}{2}\setcounter{vecPoint}{0}
+\node[laleaf](a)at(703,773){\LVdesc{alpha}{向量组的线性相关性}{$\LVal n$}};
+\LVdetail{a}
+\node[laleaf](more)at(354,872){\LVpoint{more}{向量个数大于维数}{向量个数大于维数}};
+\node[laleaf](equal)at(703,872){\LVpoint{equal}{向量个数等于维数}{向量个数等于维数}};
+\node[laleaf](less)at(1051,872){\LVpoint{less}{向量个数小于维数}{向量个数小于维数}};
+\LVfan{a}{827}{more,equal,less}
+\begin{scope}[font=\LAsize{8.05}{12}]
+\node[laleaf](mb)at(354,947){必线性相关};
+\draw[laedge](more.south)--(mb.north);
+\node[laleaf,anchor=north](ed)at(558,948){\phantomsection\label{map_vec_detdep}\bookcrossref{vec_detdep}{$\LVdet=0$}\\$\Leftrightarrow$线性相关};
+\node[laleaf,anchor=north](ei)at(838,948){\phantomsection\label{map_vec_detind}\bookcrossref{vec_detind}{$\LVdet\ne0$}\\$\Leftrightarrow$线性无关};
+\LVfan{equal}{928}{ed,ei}
+\LAcycle
+\node[laleaf,anchor=north](ld)at(676,1083){\LVpairmark{rankdep}{$\LVr<n$}\\$\Leftrightarrow$线性相关};
+\node[laleaf,anchor=north](li)at(863,1083){\LVpairmark{rankind}{$\LVr=n$}\\$\Leftrightarrow$线性无关};
+\node[laleaf,anchor=north](lr)at(1103,1083){\LVpairmark{rankrel}{若线性相关，问$\LAal_s$与}\\$\LAal_1$，$\cdots$，$\LAal_{s-1}$，$\LAal_{s+1}$，$\cdots$，\\$\LAal_n$的表示关系，回到“\bookcrossref{map_vec_beta}{\ref*{toc_vec_beta}}”\\即可};
+\LVfan{less}{1060}{ld,li,lr}
+\end{scope}
+\setcounter{laMapSub}{3}\setcounter{vecPoint}{0}
+\node[laleaf](maxi)at(584,1314){\LVdesc{maximal}{求极大线性无关组}{求极大线性无关组}};
+\node[laleaf](def)at(435,1414){\LVpoint{maxdef}{定义}{定义}};
+\node[laleaf](how)at(997,1414){\LVpoint{maxhow}{求法}{求法}};
+\LVfan{maxi}{1371}{def,how}
+\LVdetail{def}\LVdetail{how}
+\begin{scope}[font=\LAsize{8.1}{12}]
+\LAcycle
+\node[laleaf,anchor=north](ind)at(286,1485){\LVpairmark{maxind}{线性无关}};
+\node[laleaf,anchor=north](span)at(582,1485){\LVpairmark{maxspan}{向量组中任一向量均可由它线性表示}};
+\LVfan{def}{1467}{ind,span}
+\LAcycle
+\node[laleaf,anchor=north](cons)at(457,1595){\LVpairmark{maxbuild}{构造$\LAA=\LVmat n$}};
+\node[laleaf,anchor=north](trans)at(813,1595){\LVpairmark{maxred}{$\LAA\LVrowop\LAB$（阶梯形）}};
+\node[laleaf,anchor=north](pick)at(1131,1595){\LVpairmark{maxpick}{算出台阶数$r$，}\\按列找出一个秩\\为$r$的子矩阵即可};
+\LVfan{how}{1573}{cons,trans,pick}
+\end{scope}
+\end{lamap}

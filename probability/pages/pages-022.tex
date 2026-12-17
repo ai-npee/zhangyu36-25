@@ -1,0 +1,57 @@
+% source-page: pages-022
+\pbturn
+\begin{probmap}{138}{161}{1683}
+\pbRail{182}{166}{1826}
+\draw[pbwire](735,244)--(735,286) (502,336)--(502,286)--(958,286)--(958,338);
+\pbMenu{735}{203}{193}{pbFindDistribution}{求分布}{\pbTip{983}{837}{200}}
+\pbLeaf{504}{371}{272}{70}{pbMapBDiscrete}{离散型分布大观}
+\pbLeaf{966}{373}{270}{70}{pbMapBContinuous}{连续型分布大观}
+\setcounter{pbminor}{0}
+\pbMapHeader{727}{491}{272}{pbMapBDiscrete}{pbDiscrete}{离散型分布大观}
+\draw[pbwire](728,520)--(728,560) (288,601)--(288,560)--(1151,560)--(1151,602)
+ (406,560)--(406,601) (525,560)--(525,601) (683,560)--(683,601) (869,560)--(869,601) (1028,560)--(1028,602)
+ (288,723)--(288,763) (396,724)--(396,1067) (528,726)--(528,762)
+ (716,748)--(716,1069) (871,748)--(871,766) (1028,724)--(1028,953) (1157,724)--(1157,762);
+\pbBLabel{288}{662}{110}{122}{pbBBernoulli}{$0$—$1$\\[5bp]分布}
+\pbBLabel{404}{662}{104}{122}{pbBBinomial}{二项\\[5bp]分布}
+\pbBLabel{526}{662}{125}{122}{pbBMultinomial}{多项式\\[5bp]分布}
+\pbBLabel{686}{675}{176}{146}{pbBGeometric}{离散型首次\\[4bp]冲击分布\\[4bp]（几何分布）}
+\pbBLabel{870}{675}{178}{146}{pbBPascal}{离散型第$r$\\[4bp]次冲击分布\\[4bp]（帕斯卡分布）}
+\pbBLabel{1030}{663}{118}{122}{pbBHypergeometric}{超几何\\[5bp]分布}
+\pbBLabel{1152}{663}{102}{122}{pbBPoisson}{泊松\\[5bp]分布}
+\pbBCard{290}{816}{185}{106}{\bookcrossref{pbBBernoulli}{$X\sim\left(\begin{smallmatrix}1&0\\p&1-p\end{smallmatrix}\right)$}}
+\pbBCard{397}{1118}{324}{100}{\bookcrossref{pbBBinomial}{$P\{X=k\}=\pbC_n^k p^k(1-p)^{n-k},$}\\\bookcrossref{pbBBinomial}{$k=0,1,2,\cdots,n$}}
+\begin{scope}[every node/.append style={execute at begin node=\pbsize{7.95}{11.7}}]
+\pbBCard{545}{907}{271}{280}{\bookcrossref{pbBMultinomial}{$P\{X_1=k_1,X_2=k_2,\cdots,$}\\
+ \bookcrossref{pbBMultinomial}{$\displaystyle X_m=k_m\}=n!\prod_{i=1}^m\frac{p_i^{k_i}}{(k_i)!},$}\\
+ \bookcrossref{pbBMultinomial}{$\displaystyle\sum_{i=1}^m k_i=n,0\leqslant k_i\leqslant n$}\\
+ \bookcrossref{pbBMultinomial}{$\displaystyle\sum_{i=1}^m p_i=1$}}
+\end{scope}
+\pbBCard{732}{1115}{277}{92}{\bookcrossref{pbBGeometric}{$P\{X=k\}=p(1-p)^{k-1},$}\\\bookcrossref{pbBGeometric}{$k=1,2,\cdots$}}
+\pbBCard{879}{835}{269}{146}{\bookcrossref{pbBPascal}{$P\{X=k\}=$}\\
+ \bookcrossref{pbBPascal}{$\pbC_{k-1}^{r-1}\cdot p^{r-1}\cdot p\cdot(1-p)^{k-r},$}\\\bookcrossref{pbBPascal}{$k=r,\quad r+1,\cdots$}}
+\pbBCard{1040}{1049}{257}{193}{\bookcrossref{pbBHypergeometric}{$P\{X=k\}=\dfrac{\pbC_M^k\pbC_{N-M}^{n-k}}{\pbC_N^n},$}\\[5bp]
+ \bookcrossref{pbBHypergeometric}{$\max\{0,n-N+M\}$}\\\bookcrossref{pbBHypergeometric}{$\leqslant k\leqslant\min\{n,M\}$}}
+\pbBCard{1157}{826}{232}{128}{\bookcrossref{pbBPoisson}{$P\{X=k\}=\dfrac{\lambda^k}{k!}\mathrm e^{-\lambda}$}\\[3bp]\bookcrossref{pbBPoisson}{$(k=0,1,\cdots;\lambda>0)$}}
+\pbMapHeader{726}{1232}{270}{pbMapBContinuous}{pbContinuous}{连续型分布大观}
+\draw[pbwire](727,1261)--(727,1304) (313,1345)--(313,1304)--(1143,1304)--(1143,1345)
+ (451,1304)--(451,1345) (625,1304)--(625,1345) (818,1304)--(818,1345) (991,1304)--(991,1345)
+ (307,1461)--(307,1522) (451,1507)--(451,1728) (628,1510)--(628,1546)
+ (821,1460)--(821,1678) (989,1460)--(989,1485) (1144,1461)--(1144,1661);
+\pbBLabel{309}{1403}{101}{116}{pbBUniform}{均匀\\[4bp]分布}
+\pbBLabel{450}{1426}{166}{162}{pbBExponential}{连续型首次\\[4bp]冲击分布\\[4bp]（指数分布）}
+\pbBLabel{629}{1427}{174}{165}{pbBGamma}{连续型第$r$\\[4bp]次冲击分布\\[4bp]（$\Gamma$分布）}
+\pbBLabel{817}{1402}{158}{116}{pbBBeta}{概率的概率\\[4bp]（贝塔分布）}
+\pbBLabel{991}{1402}{125}{116}{pbBCauchy}{标准柯\\[4bp]西分布}
+\pbBLabel{1139}{1403}{100}{116}{pbBNormal}{正态\\[4bp]分布}
+\begin{scope}[every node/.append style={execute at begin node=\pbsize{8.15}{13.6}}]
+\pbBCard{308}{1612}{225}{180}{$f(x)=$\\[3bp]
+ $\pbBCase{\dfrac1{b-a},&a<x<b,\\[3bp]0,&\text{其他}}$}
+\pbBCard{445}{1781}{340}{106}{$f(x)=\pbBCase{\lambda\mathrm e^{-\lambda x},&x\geqslant0,\\0,&\text{其他}}(\lambda>0)$}
+\pbBCard{631}{1607}{347}{122}{$f_T(x)=\pbBCase{\dfrac{\lambda^n}{\Gamma(n)}x^{n-1}\mathrm e^{-\lambda x},&x\geqslant0,\\[3bp]0,&\text{其他}}$}
+\pbBCard{820}{1760}{393}{164}{$X\sim f(x)=$\\[2bp]
+ $\pbBCase{\dfrac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}x^{a-1}(1-x)^{b-1},&0<x<1,\\[3bp]0,&\text{其他}}$}
+\pbBCard{989}{1546}{267}{121}{$X\sim f(x)=\dfrac1{\pi(1+x^2)},$\\[2bp]$-\infty<x<+\infty$}
+\pbBCard{1146}{1734}{245}{146}{$f(x)=\dfrac1{\sqrt{2\pi}\sigma}\mathrm e^{-\frac{(x-\mu)^2}{2\sigma^2}},$\\[3bp]$-\infty<x,\mu<+\infty,\sigma>0$}
+\end{scope}
+\end{probmap}

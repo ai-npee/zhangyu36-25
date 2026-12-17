@@ -1,0 +1,24 @@
+% 印138，物理154：三向解题法第6分支、二次型正文及例9.1题干。
+\LAfig{138-001}
+\end{lamindmap}
+\LQPart{intro}{二次型及其标准形、规范形}
+\LAtopic{quad_matrix}{二次型的矩阵表示及其秩}
+\begin{booktext}
+含有$n$个变量$x_1$，$x_2$，$\cdots$，$x_n$的二次齐次函数
+\LAeq[3]{\LQfun=a_{11}x_1^2+a_{22}x_2^2+\cdots+a_{nn}x_n^2+2a_{12}x_1x_2+2a_{13}x_1x_3+\cdots+2a_{n-1,n}\,x_{n-1}x_n}
+\LArow[2]{称为二次型．}
+当$j>i$时，取$a_{ji}=a_{ij}$，则$2a_{ij}x_ix_j=a_{ij}x_ix_j+a_{ji}x_jx_i$，故上式可写成
+\LAeq[6]{\LQfun=\LQsum a_{ij}x_ix_j.}
+\par\addvspace{4bp}当$a_{ij}$为实数时，$f$称为实二次型．
+
+\medskip 对于二次型$\displaystyle\LQfun=\LQsum a_{ij}x_ix_j$，其中$a_{ij}=a_{ji}$，记
+\LAeq[8]{\LAA=\LQnmat a,\quad\LQx=\LQvec x,}
+\LArow[5]{则二次型$f$可表示为}
+\LAeq[1]{f=\LQf,}
+\LArow[1]{其中$\LAA$为$n$阶实对称矩阵，即$\LAA\LAT=\LAA$，$\LAA$称为二次型$f$的矩阵，$\LAA$的秩称为二次型$f$的秩．}
+另一种表达法为$f=(\LAA\LQx,\,\LQx)=\LQf$．注意这种写法．
+\end{booktext}
+\begin{bookexample}[ex_quad_1]
+设$\LAA$为$n$阶实对称矩阵，$r(\LAA)=n$，$A_{ij}$是$\LAA=(a_{ij})_{n\times n}$中元素$a_{ij}$的代数余子式（$i,\,j=1,\,2,\,\cdots,\,n$），二次型
+\LAeq[7]{\LQfun=\LQsum\frac{A_{ij}}{|\LAA|}x_i x_j.}
+\LArow[6]{记$\LQx=\LQxr\LAT$，把$\LQfun$写成矩阵形式，并证明二次型$f(\LQx)$的矩阵为$\LAA^{-1}$．}

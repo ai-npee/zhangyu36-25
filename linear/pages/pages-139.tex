@@ -1,0 +1,29 @@
+% 印139，物理155，接例9.1，至线性变换（*）矩阵形式。
+\Needspace{74mm}
+\begin{booksolution}
+因$r(\LAA)=n$，故$\LAA$可逆，且$\LAA^{-1}=\dfrac1{|\LAA|}\LAA^*$，又$(\LAA^{-1})\LAT=(\LAA\LAT)^{-1}=\LAA^{-1}$，故$\LAA^{-1}$是实对称矩阵，因而$\LAA^*$是实对称矩阵，则二次型$\LQfun$的矩阵形式为
+\LAeq[8]{\begin{aligned}
+f(\LQx)&=\LQxr\,\frac1{|\LAA|}\LQnmat A\LQvec x\\[11bp]
+&=\LQxr\,\frac1{|\LAA|}\begin{bmatrix}A_{11}&A_{21}&\cdots&A_{n1}\\A_{12}&A_{22}&\cdots&A_{n2}\\\vdots&\vdots&&\vdots\\A_{1n}&A_{2n}&\cdots&A_{nn}\end{bmatrix}\LQvec x.
+\end{aligned}}
+\par\addvspace{6bp}因此二次型$f(\LQx)$的矩阵为$\LAA^{-1}$．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_quad_2]
+已知二次型$\LQthree=(1-a)\,x_1^2+(1-a)\,x_2^2+2x_3^2+2\,(1+a)\,x_1x_2$的秩为$2$，则$\LQthree=0$的通解为\bookblank[4em]．
+\begin{booksolution}
+应填$\LQx=[\,k,\,-k,\,0\,]\LAT$，$k$是任意常数．
+
+\medskip 二次型$f$的矩阵为$\LAA=\begin{bmatrix}1-a&1+a&0\\1+a&1-a&0\\0&0&2\end{bmatrix}$．
+
+\medskip 由题可知，矩阵$\LAA$的秩为$2$，从而$|\LAA|=2\LAd{1-a}{1+a}{1+a}{1-a}=-8a=0$，解得$a=0$，则
+\LAeq[7]{\LQthree=x_1^2+x_2^2+2x_3^2+2x_1x_2=(x_1+x_2)^2+2x_3^2.}
+\par\addvspace{6bp}由$\LQthree=0$得$\left\{\begin{array}{@{}l@{}}x_1+x_2=0,\\x_3=0,\end{array}\right.$解得$\LQx=[\,k,\,-k,\,0\,]\LAT$，$k$是任意常数．
+\end{booksolution}
+\end{bookexample}
+\LAtopic{quad_linear}{线性变换}
+\begin{booktext}
+对于$n$元二次型$\LQfun$，若令
+\LArow[6]{\hfill$\displaystyle\LQlinear$\hfill\llap{\phantomsection\label{quad_star}\bookcrossref{map_quad_star}{（$*$）}}}
+\LArow[8]{记$\LQx=\LQvec x,\;\LAC=\LQcmat,\;\LQy=\LQvec y$，则\bookcrossref{quad_star}{（$*$）}式可写为}
+\LAeq[5]{\LQx=\LAC\LQy,}

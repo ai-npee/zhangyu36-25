@@ -1,0 +1,343 @@
+% Chapter 6 shared source. Load exactly once before pages 126–179.
+
+% Batch printed-126-135 | chapter-six-batch-shared.tex
+% Shared Chapter Six data for printed pages 126–135.
+\newcommand{\SixFirstTitle}{寻找原函数}
+\newcommand{\SixProductTitle}{一阶乘积求导公式的逆用}
+\newcommand{\SixProductSecondTitle}{二阶乘积求导公式的逆用}
+\newcommand{\SixQuotientTitle}{一阶商的求导公式的逆用}
+\newcommand{\SixAncestorTitle}{祖孙三代传承法}
+\newcommand{\SixTrickTitle}{小伎俩们（障眼法）}
+\newcommand{\SixLookFor}{找到“是谁”求导，得到欲证结论，也即 $[F(x)]'=0$，从而使用罗尔定理}
+\newcommand{\SixProductRule}{(uv)'=u'v+uv'}
+\newcommand{\SixProductSecondRule}{(uv)''=u''v+2u'v'+uv''}
+\newcommand{\SixQuotientRule}{\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}}
+\newcommand{\SixProductFifthExponent}{\int_0^x[f(t)]^{n-1}\,\mathrm dt}
+\newcommand{\SixProductFifthLhs}{\left\{f(x)\cdot e^{\SixProductFifthExponent}\right\}'}
+\newcommand{\SixProductFifthRhs}{e^{\SixProductFifthExponent}\left\{f'(x)+[f(x)]^n\right\}}
+\NewDocumentCommand{\SixFirstProducts}{s}{%
+\item $\left[f(x)\cdot x^n\right]'=x^{n-1}\left[xf'(x)+nf(x)\right]$。
+\item $\left[f(x)\cdot e^{nx}\right]'=e^{nx}\left[f'(x)+nf(x)\right]$。
+\item $\left[f(x)\cdot e^{x^n}\right]'=e^{x^n}\left[f'(x)+nx^{n-1}f(x)\right]$。
+\item $\left[f(x)\cdot e^{\varphi(x)}\right]'=e^{\varphi(x)}\left[f'(x)+f(x)\varphi'(x)\right]$。
+\item \IfBooleanTF{#1}{%
+  $\displaystyle\begin{aligned}\SixProductFifthLhs\\
+  {}=\SixProductFifthRhs\end{aligned}$%
+}{%
+  $\displaystyle\SixProductFifthLhs=\SixProductFifthRhs$%
+}。
+\item $\left[f(x)\cdot f'(x)\right]'=[f'(x)]^2+f(x)\cdot f''(x)$。}
+\NewDocumentCommand{\SixMapHeading}{m +m}{\begingroup\long\def\SixCardContents{#2}\let\bookcircled\bookmapcircled\bookmapdetail[subtopic]{#1}{\SixCardContents}\endgroup}
+% Existing guide print role, used for side notes that require a description
+% when independent cards no longer share the original precise arrow target.
+\newcommand{\SixPrintHint}[1]{\textcolor{bookblue}{\zhangyuHand #1}}
+
+\newcommand{\SixProductLastLhs}{\left[f(x)\cdot\sin x\right]'}
+\newcommand{\SixProductLastExpanded}{f'(x)\sin x+f(x)\cos x}
+\newcommand{\SixProductLastFactored}{[f'(x)\tan x+f(x)]\cos x}
+\NewDocumentCommand{\SixLastProducts}{s}{%
+\item $\left[f(x)\cdot g(x)\right]'=f'(x)g(x)+f(x)g'(x)$。
+\item $\left[f(x)\cdot\arctan x\right]'=f'(x)\arctan x+\dfrac{f(x)}{1+x^2}$。
+\item \IfBooleanTF{#1}{%
+  $\begin{aligned}\SixProductLastLhs\\
+  {}=\SixProductLastExpanded\\
+  {}=\SixProductLastFactored.
+  \end{aligned}$%
+}{%
+  $\begin{aligned}
+  \SixProductLastLhs&=\SixProductLastExpanded\\
+  &=\SixProductLastFactored.
+  \end{aligned}$%
+}}
+
+\newcounter{SixFormulaIndex}
+\newcommand{\SixFormula}[1]{\stepcounter{SixFormulaIndex}\makebox[1.65em][l]{\bookmapcircled{\arabic{SixFormulaIndex}}}#1}
+\newenvironment{SixFormulaPairs}{%
+  \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.17}%
+  \begin{tabular}{@{}p{.47\linewidth}@{\hspace{.025\linewidth}}p{.47\linewidth}@{}}%
+}{\end{tabular}}
+
+
+% Batch content | chapter-six-146-155-shared.tex
+% Chapter 6 source-printed calls, kept editable and local to pp. 146–155.
+\newcommand{\SixInlineArrow}[1]{%
+  {\color{bookblue}\zhangyuHand\fontsize{9bp}{11.5bp}\selectfont
+  $\longrightarrow$\,#1}}
+\newcommand{\SixTaylorHint}{\SixInlineArrow{事实上这里包括了复合函数的展开式}}
+\newcommand{\SixBlueBoxText}[1]{%
+  \begingroup\colorlet{sixSavedInk}{.}\setlength{\fboxsep}{.21mm}%
+  \fcolorbox{bookblue}{white}{\color{sixSavedInk}#1}\endgroup}
+\newcommand{\SixOval}[1]{%
+  \tikz[baseline=(sixmark.base)]{
+    \node[draw=bookblue,line width=.45bp,rounded corners=2mm,
+      inner xsep=1mm,inner ysep=.65mm] (sixmark) {#1};}}
+
+
+% Batch printed-156-165 | chapter-six-proofnotes.tex
+% Note role for the visible blue marginal print in printed pages 156–165.
+\newcommand{\MvtBlue}[1]{\textcolor{bookblue}{\zhangyuHand #1}}
+\newcommand{\MvtSumDiffNote}{\MvtBlue{\bookmapcircled{1}+\bookmapcircled{2}，可消去 $f'(x)$ 项；\\
+\bookmapcircled{1}$-$\bookmapcircled{2}，可消去 $f(x)$ 项。}}
+
+
+% Reused by the printed map and nearby prose.
+\NewDocumentCommand{\MvtOddEquation}{O{}}{x^{2n+1}+a_1x^{2n}+\cdots+#1a_{2n}x+a_{2n+1}=0}
+\newcommand{\MvtZeroTheorem}{设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(a)f(b)<0$，则 $f(x)=0$ 在 $(a,b)$ 内至少有一个根}
+\newcommand{\MvtZeroContradictionFirst}{若证 $f(x)$ 存在零点，可设 $f(x)$ 无零点，按条件推证出矛盾；若证 $f(x)$ 无零点，可设 $f(x)$}
+\newcommand{\MvtZeroContradictionLast}{存在零点，按条件推证出矛盾}
+\newcommand{\MvtRolleCount}{若 $f^{(n)}(x)=0$ 至多有 $k$ 个根，则 $f(x)=0$ 至多有 $k+n$ 个根}
+\newcommand{\MvtMonoLeft}{若 $\displaystyle\lim_{x\to a^+}F(x)\ge0$，且当 $x\in(a,b)$ 时 $F'(x)\ge0$，则在 $(a,b)$ 内 $F(x)\ge0$}
+\newcommand{\MvtMonoRight}{若 $\displaystyle\lim_{x\to b^-}F(x)\ge0$，且当 $x\in(a,b)$ 时 $F'(x)\le0$，则在 $(a,b)$ 内 $F(x)\ge0$}
+\newcommand{\MvtExtrema}{如果在 $(a,b)$ 内 $F(x)$ 有最小值 $m$，则在 $(a,b)$ 内 $F(x)\ge m$，且除这些最小值点外，均有 $F(x)>m$。对于最大值 $M$，有类似的结论}
+\newcommand{\MvtConvexMid}{\frac{F(x_1)+F(x_2)}2\ge F\left(\frac{x_1+x_2}2\right)}
+\newcommand{\MvtConvexWeight}{\lambda_1F(x_1)+\lambda_2F(x_2)\ge F(\lambda_1x_1+\lambda_2x_2)}
+\newcommand{\MvtConvexTangent}{F(x)>F(x_0)+F'(x_0)(x-x_0)}
+\newcommand{\MvtLagrangeGiven}{如果所给题中的 $F(x)$ 在区间 $[a,b]$ 上满足拉格朗日中值定理的条件，并设当 $x\in(a,b)$ 时 $F'(x)\ge A$（或 $\le A$）}
+\NewDocumentCommand{\MvtLagrangeConclude}{O{\quad}}{F(b)-F(a)\ge A(b-a)#1\text{（或 $F(b)-F(a)\le A(b-a)$）}}
+\newcommand{\MvtCauchyGiven}{如果所给题中的 $F(x)$ 与 $G(x)$ 在区间 $[a,b]$ 上满足柯西中值定理的条件，并设当 $x\in(a,b)$ 时 $\dfrac{F'(x)}{G'(x)}\ge A$（或 $\le A$）}
+\newcommand{\MvtCauchyConclude}{\frac{F(b)-F(a)}{G(b)-G(a)}\ge A\quad\text{（或 $\le A$）}}
+\newcommand{\MvtTaylorGiven}{如果所给条件为（或能推出）$F''(x)$ 存在且大于 $0$（或小于 $0$），那么常想到使用带有拉格朗日余项的泰勒公式来证明，将 $F(x)$ 在适当的 $x=x_0$ 处展开}
+\newcommand{\MvtTaylorExpansion}{F(x)=F(x_0)+F'(x_0)(x-x_0)+\frac12F''(\xi)(x-x_0)^2}
+\newcommand{\MvtTaylorConclude}{F(x)\ge\text{（或 $\le$）}F(x_0)+F'(x_0)(x-x_0)}
+
+
+
+% Batch printed-166-175 | chapter-six-166-175-shared.tex
+% Shared content and editable-geometry interfaces local to printed 166--175.
+\NewDocumentCommand{\ChapterSixUnparamCase}{O{}}{\booknavigationlink{#1}{导数中不含参数}，即辅助函数 $f'(x)$ 中不含参数，于是研究函数性态的过程中不讨论参数，结果中讨论参数，即根据参数的取值不同，研究曲线与 $x$ 轴的位置关系。}
+\NewDocumentCommand{\ChapterSixParamCase}{O{}}{\booknavigationlink{#1}{导数中含参数}，即辅助函数 $f'(x)$ 中含参数，于是研究函数性态的过程中讨论参数，即根据参数的取值不同，研究曲线不同的性态，从而确定其与 $x$ 轴的交点个数。}
+\newcounter{chsixparametertype}
+\NewDocumentCommand{\ChapterSixParameterType}{O{} O{} m}{\par\smallskip\noindent\hspace*{\BookParagraphIndent}\refstepcounter{chsixparametertype}\booknavigationanchor{#1}\booknavigationlink{#2}{\bookcircled{\arabic{chsixparametertype}}#3}\par}
+\providecommand{\ChapterSixNewtonTitle}{牛顿插值辅助法}
+\providecommand{\ChapterSixStraightTitle}{直线近似法}
+\providecommand{\ChapterSixTrapezoidTitle}{梯形近似法}
+\providecommand{\ChapterSixRectTitle}{矩形近似法}
+\providecommand{\ChapterSixStraightFormula}{\frac{f(b)-f(a)}{b-a}(x-a)+f(a)+\frac{f''(\xi)}2(x-a)(x-b)}
+\providecommand{\ChapterSixTrapezoidFormula}{\frac{f(a)+f(b)}2(b-a)-\frac{f''(\xi)}{12}(b-a)^3}
+\providecommand{\ChapterSixRectFormula}{f\left(\frac{a+b}2\right)(b-a)+\frac{f''(\xi)}{24}(b-a)^3}
+% Future chapter-body anchors are not emitted into this standalone partial proof.
+\providecommand{\ChapterSixNextMapTitle}[2]{#2}
+
+\renewcommand{\ChapterSixNextMapTitle}[2]{\booknavigationlink{#1}{#2}}
+
+\newcommand{\SixColumnPrompt}[1]{%
+  \draw[guideink,line width=.5bp,-{Stealth[length=2.8mm,width=1.7mm]}]
+  ([xshift=12mm]#1.east)--(#1.east)
+  node[guidehint,midway,above=.6mm]{细节处理};%
+}
+
+% Two-line original "细节处理" in narrow gutters; not the global arrow API.
+\newcommand{\SixTwoLinePrompt}[1]{%
+  \draw[guideink,line width=.56bp,-{Stealth[length=2.6mm,width=1.55mm]}]
+    ([xshift=11.6mm]#1.east)--(#1.east)
+    node[guidehint,align=center,font=\zhangyuHand\fontsize{8.5bp}{9.6bp}\selectfont,midway,above=.7mm]{细节\\处理};%
+}
+
+% Chapter-six print marks whose arrows leave the formula, not a generic
+% margin annotation pointing toward a target. All marks remain vector text.
+\newcommand{\SixPairedUnderCue}[1]{\mathord{\text{%
+  \tikz[baseline=(sixcue.base)]{%
+    \node[draw=bookblue,line width=.42bp,inner xsep=.8bp,inner ysep=.55bp]
+      (sixcue) {$\displaystyle #1$};
+    \coordinate (sixleft) at ($(sixcue.south west)!.21!(sixcue.south east)$);
+    \coordinate (sixright) at ($(sixcue.south west)!.79!(sixcue.south east)$);
+    \draw[bookblue,line width=.46bp] ([yshift=.70bp]sixleft)
+      to[out=-28,in=208] ([yshift=.70bp]sixright);
+    \node[anchor=north,inner sep=0pt] at ([yshift=-3.5bp]sixcue.south)
+      {\bookblueannotation[size=7.6bp]{不差辈}};
+  }}}}
+\NewDocumentCommand{\SixTermToPrintedNote}{O{35mm} m m}{%
+  \tikz[baseline=(sixtarget.base)]{%
+    \node[draw=bookblue,line width=.48bp,inner xsep=.8bp,inner ysep=.55bp]
+      (sixtarget) {#2};
+    \node[anchor=west,text width=#1,align=left,inner sep=0pt]
+      (sixnote) at ([xshift=7.0mm,yshift=2.0mm]sixtarget.east)
+      {\bookblueannotation[size=8.0bp]{#3}};
+    \draw[bookblue,line width=.50bp,-{Stealth[length=1.45mm]}]
+      (sixtarget.east) to[out=25,in=188] (sixnote.west);
+  }}
+\newcommand{\SixInverseProductPreview}{%
+  \tikz[baseline=(sixone.base),
+    sixtoken/.style={anchor=base west,inner sep=0pt,outer sep=0pt},
+    sixcirc/.style={sixtoken,ellipse,draw=bookblue,line width=.47bp,inner sep=1.0pt},
+    sixsquared/.style={sixtoken,rounded corners=1.7pt,draw=bookblue,line width=.47bp,inner sep=1.0pt},
+    sixnote/.style={inner sep=0pt,outer sep=0pt,anchor=west}]{%
+    \node[sixcirc] (sixone) {$1$};
+    \node[sixtoken,right=.1mm of sixone.base east,anchor=base west] (sixdot) {$\cdot$};
+    \node[sixcirc] (sixderivative) at ([xshift=.7mm]sixdot.base east) {$f'(x)$};
+    \node[sixtoken] (sixplus) at ([xshift=.6mm]sixderivative.base east) {$+$};
+    \node[sixsquared] (sixfactor) at ([xshift=.65mm]sixplus.base east) {$\displaystyle\left(\frac1x-1\right)$};
+    \node[sixcirc] (sixfunc) at ([xshift=.6mm]sixfactor.base east) {$f(x)$};
+    \node[sixtoken] at ([xshift=.6mm]sixfunc.base east) {$=0$};
+    \node[sixnote,anchor=east] (vnote) at ([xshift=-4mm,yshift=2.8mm]sixone.west) {\bookblueannotation[size=8bp]{$v$?}};
+    \node[sixnote] (unote) at ([xshift=1.9mm,yshift=4.4mm]sixderivative.north) {\bookblueannotation[size=8bp]{$u'$}};
+    \node[sixnote] (dvnote) at ([xshift=2.1mm,yshift=3.5mm]sixfactor.north) {\bookblueannotation[size=8bp]{$v'$?}};
+    \node[sixnote] (funote) at ([xshift=2.5mm,yshift=3.0mm]sixfunc.north) {\bookblueannotation[size=8bp]{$u$}};
+    \draw[bookblue,line width=.47bp,-{Stealth[length=1.22mm]}] (sixone.north west) to[out=153,in=-16] (vnote.east);
+    \draw[bookblue,line width=.47bp,-{Stealth[length=1.22mm]}] (sixderivative.north) to[out=58,in=192] (unote.west);
+    \draw[bookblue,line width=.47bp,-{Stealth[length=1.22mm]}] (sixfactor.north east) to[out=70,in=201] (dvnote.west);
+    \draw[bookblue,line width=.47bp,-{Stealth[length=1.22mm]}] (sixfunc.north) to[out=48,in=191] (funote.west);
+  }}
+
+\usetikzlibrary{shapes.geometric,decorations.pathmorphing}
+\newcommand{\SixCauchyPrintedCue}{%
+  \tikz[baseline=(sixrhs.base)]{%
+    \node[anchor=base west,inner sep=0pt] (sixlhs) {$\displaystyle\frac{b^2-a^2}{\int_a^b f(x)\,\mathrm dx}=$};
+    \node[anchor=base west,inner sep=0pt] (sixrhs) at ([xshift=.3em]sixlhs.base east)
+      {$\displaystyle\frac{2\xi}{f(\xi)}$};
+    \coordinate (sixnum) at ($(sixrhs.north east)!.30!(sixrhs.south east)$);
+    \coordinate (sixden) at ($(sixrhs.north east)!.76!(sixrhs.south east)$);
+    \node[anchor=west,inner sep=0pt] (sixnumcue) at ([xshift=7.0mm,yshift=2.8mm]sixnum)
+      {\bookblueannotation[size=8bp]{$=\left.(x^2)'\right|_{x=\xi}$}};
+    \node[anchor=west,inner sep=0pt] (sixdencue) at ([xshift=7.0mm,yshift=-3.1mm]sixden)
+      {\bookblueannotation[size=8bp]{$=\left.\left[\int_a^x f(t)\,\mathrm dt\right]'\right|_{x=\xi}$}};
+    \draw[bookblue,line width=.5bp,-{Stealth[length=1.4mm]}] (sixnum) to[out=48,in=198] (sixnumcue.west);
+    \draw[bookblue,line width=.5bp,-{Stealth[length=1.4mm]}] (sixden) to[out=-48,in=165] (sixdencue.west);
+  }}
+\NewDocumentCommand{\SixOvalPrinted}{O{below} m m}{%
+  \tikz[baseline=(sixstem.base)]{%
+    \node[ellipse,draw=bookblue,line width=.48bp,inner xsep=1.15pt,inner ysep=.66pt] (sixstem) {#2};
+    \IfStrEq{#1}{right}{%
+      \node[anchor=west,inner sep=0pt] (sixcomment) at ([xshift=7mm]sixstem.east)
+        {\bookblueannotation[size=8bp]{#3}};
+      \draw[bookblue,line width=.52bp,-{Stealth[length=1.35mm]}]
+        (sixstem.east) to[out=-20,in=195] (sixcomment.west);%
+    }{%
+      \begin{scope}[overlay]
+      \node[anchor=west,inner sep=0pt] (sixcomment) at ([xshift=5.5mm,yshift=-4.1mm]sixstem.south east)
+        {\bookblueannotation[size=8bp]{#3}};
+      \draw[bookblue,line width=.52bp,-{Stealth[length=1.35mm]}]
+        (sixstem.south east) to[out=-55,in=164] (sixcomment.west);
+      \end{scope}%
+    }}}
+\NewDocumentCommand{\SixWavePrinted}{o m}{%
+  \tikz[baseline=(sixwave.base)]{%
+    \node[inner sep=0pt,outer sep=0pt] (sixwave) {#2};
+    \draw[bookblue,line width=.40bp,decorate,decoration={snake,amplitude=.43bp,segment length=3.0bp}]
+      ([yshift=-.65bp]sixwave.south west)--([yshift=-.65bp]sixwave.south east);
+    \IfValueT{#1}{%
+      \begin{scope}[overlay]
+      \node[anchor=west,inner sep=0pt] (sixwavecue) at ([xshift=5.8mm,yshift=-3.5mm]sixwave.south east)
+        {\bookblueannotation[size=8bp]{#1}};
+      \draw[bookblue,line width=.49bp,-{Stealth[length=1.4mm]}]
+        ([xshift=-.4mm]sixwave.south east) to[out=-56,in=170] (sixwavecue.west);
+      \end{scope}%
+    }}}
+\NewDocumentCommand{\SixBoxPrinted}{O{below} m m}{%
+  \tikz[baseline=(sixbox.base)]{%
+    \node[draw=bookblue,line width=.45bp,inner xsep=.75bp,inner ysep=.4bp] (sixbox) {#2};
+    \begin{scope}[overlay]
+    \IfStrEq{#1}{above}{%
+      \node[anchor=west,inner sep=0pt] (sixboxcue) at ([xshift=1.6mm,yshift=3.6mm]sixbox.north)
+        {\bookblueannotation[size=8bp]{#3}};
+      \draw[bookblue,line width=.48bp,-{Stealth[length=1.4mm]}] (sixbox.north) to[out=57,in=190] (sixboxcue.west);%
+    }{%
+      \node[anchor=north west,inner sep=0pt] (sixboxcue) at ([xshift=2.7mm,yshift=-2.4mm]sixbox.south)
+        {\bookblueannotation[size=8bp,leading=9.5bp]{#3}};
+      \draw[bookblue,line width=.48bp,-{Stealth[length=1.4mm]}] (sixbox.south east) to[out=-35,in=170] (sixboxcue.north west);%
+    }
+    \end{scope}
+  }}
+
+% Chapter-six subject-specific cues. Half-length pointers leave the printed target.
+\tikzset{sixcuearrow/.style={bookblue,line width=.47bp,-{Stealth[length=1.35mm]}}}
+\newcommand{\SixOvalRightPrinted}[2]{%
+  \tikz[baseline=(sixoval.base)]{%
+    \node[ellipse,draw=bookblue,line width=.48bp,inner xsep=1.15pt,inner ysep=.66pt] (sixoval) {#1};
+    \begin{scope}[overlay]
+      \node[anchor=west,inner sep=0pt] (sixnote) at ([xshift=6mm]sixoval.east)
+        {\bookblueannotation[size=8bp,leading=9bp]{#2}};
+      \draw[sixcuearrow] (sixoval.east) to[out=-24,in=203] (sixnote.west);
+    \end{scope}
+  }}
+\newcommand{\SixContinuityProofCue}[1]{%
+  \tikz[baseline=(sixstem.base)]{%
+    \node[inner sep=0pt] (sixstem) {#1};
+    \draw[bookblue,line width=.4bp,decorate,decoration={snake,amplitude=.40bp,segment length=3.2bp}]
+      ([yshift=-.65bp]sixstem.south west)--([yshift=-.65bp]sixstem.south east);
+    \begin{scope}[overlay]
+      \node[anchor=west,inner sep=0pt] (sixmain) at ([xshift=8.5mm,yshift=-3.5mm]sixstem.south east)
+        {\bookblueannotation[size=8bp]{必有最值}};
+      \node[anchor=west,inner sep=0pt] (sixproof) at ([xshift=2mm,yshift=-7.2mm]sixstem.south)
+        {\bookblueannotation[size=8bp]{$f(x)$ 连续，必有 $|f(x)|$ 连续}};
+      \draw[sixcuearrow] (sixstem.south east) to[out=-46,in=170] (sixmain.west);
+      \draw[sixcuearrow,double=white,double distance=.42bp]
+        ([xshift=-.3mm]sixstem.south east) -- ++(0,-18.9mm)
+        to[out=-90,in=48] ++(-6.0mm,-2.2mm);
+    \end{scope}
+  }}
+\newcommand{\SixSquareLowerBoundCue}{%
+  \vcenter{\hbox{\tikz{%
+    \node[inner sep=0pt,anchor=base east] (sixlhs)
+      {$\displaystyle |f(x_0)|\ge\frac12$};
+    \node[anchor=south west,draw=bookblue,line width=.46bp,rounded corners=1.6bp,inner xsep=.85bp,inner ysep=.45bp]
+      (sixnum) at ([xshift=1.4mm,yshift=1.25mm]sixlhs.base east) {$(x_0-a)^2+(x_0-b)^2$};
+    \draw[line width=.38bp] ([yshift=-.9bp]sixnum.south west)--([yshift=-.9bp]sixnum.south east);
+    \node[inner sep=0pt,anchor=north] at ([yshift=-1.65bp]sixnum.south) {$2$};
+    \node[inner sep=0pt,anchor=base west] at ([xshift=1.4mm]sixnum.east |- sixlhs.base)
+      {$\displaystyle \ge\frac12\frac{(b-a)^2}{4}=\frac{(b-a)^2}{8}.$};
+    \node[inner sep=0pt,anchor=south west] (sixnote) at ([xshift=7.2mm,yshift=2.8mm]sixnum.north west)
+      {\bookblueannotation[size=8bp,leading=10bp]{\shortstack[l]{由第 1 讲第一部分的“三、2.(1)\bookmapcircled{14}”知，\\
+         $(x-a)^2+(x-b)^2\ge\dfrac{(b-a)^2}{2}$，$x\in[a,b]$。}}};
+    \draw[sixcuearrow] ([xshift=2mm]sixnum.north west) to[out=69,in=193] ([yshift=4.2mm]sixnote.south west);
+  }}}}
+\newcounter{SixPairedProofLine}
+\renewcommand{\theSixPairedProofLine}{\protect\bookmapcircled{\arabic{SixPairedProofLine}}}
+\providecommand{\theHSixPairedProofLine}{\thechapter.\arabic{SixPairedProofLine}}
+\newcommand{\SixProofCircledLabel}[1]{\refstepcounter{SixPairedProofLine}\label{#1}\bookmapcircled{\arabic{SixPairedProofLine}}}
+\newcommand{\SixPairedTaylorRows}{%
+  \setcounter{SixPairedProofLine}{0}%
+  \vcenter{\hbox{\tikz{%
+    \node[inner sep=0pt] (sixequations)
+      {$\displaystyle\begin{aligned}
+        f(x+h)&=f(x)+f'(x)h+\frac{f''(\xi_1)}{2}h^2,\\[1.2mm]
+        f(x-h)&=f(x)-f'(x)h+\frac{f''(\xi_2)}{2}h^2,
+        \end{aligned}$};
+    \draw[bookblue,line width=.45bp,decorate,decoration={brace,amplitude=1.65bp}]
+      ([xshift=1.8mm]sixequations.north east)--([xshift=1.8mm]sixequations.south east);
+    \node[inner sep=0pt,anchor=west] (sixnote) at ([xshift=4mm]sixequations.east)
+      {\bookblueannotation[size=8bp,leading=10bp]{\shortstack[l]{\bookmapcircled{1} $+$ \bookmapcircled{2}，可消去 $f'(x)$ 项；\\
+        \bookmapcircled{1} $-$ \bookmapcircled{2}，可消去 $f(x)$ 项。}}};
+    \node[anchor=north west,inner sep=0pt] at ([xshift=6.5mm,yshift=-.8mm]sixnote.east |- sixequations.north)
+      {\SixProofCircledLabel{mvt-eq-taylor-plus}};
+    \node[anchor=south west,inner sep=0pt] at ([xshift=6.5mm,yshift=.8mm]sixnote.east |- sixequations.south)
+      {\SixProofCircledLabel{mvt-eq-taylor-minus}};
+  }}}}
+\newcommand{\SixSymmetricArgumentCue}{%
+  \tikz[baseline=(sixleftarg.base)]{%
+    \node[ellipse,draw=bookblue,line width=.45bp,inner xsep=1.0bp,inner ysep=.68bp] (sixleftarg) {$f(x+1)$};
+    \node[inner sep=0pt,anchor=base west] (sixand) at ([xshift=.7mm]sixleftarg.base east) {与};
+    \node[ellipse,draw=bookblue,line width=.45bp,inner xsep=1.0bp,inner ysep=.68bp,anchor=base west]
+       (sixrightarg) at ([xshift=.7mm]sixand.base east) {$f(x-1)$};
+    \node[inner sep=0pt,anchor=south west] (sixnote) at ([xshift=4.8mm,yshift=3.3mm]sixrightarg.north)
+      {\bookblueannotation[size=8bp]{用对称点 $x+h$、$x-h$ 与 $x$。}};
+    \draw[sixcuearrow] (sixleftarg.north east) to[out=34,in=174] ([yshift=.5mm]sixnote.west);
+    \draw[sixcuearrow] (sixrightarg.north east) to[out=45,in=239] ([xshift=.7mm]sixnote.south west);
+  }}
+\newcommand{\SixRecurrenceCue}{%
+  \vcenter{\hbox{\tikz{%
+    \node[inner sep=0pt] (sixrec) {$\displaystyle x_n=x_{n-1}-\frac{f(x_{n-1})}{f'(x_{n-1})},\quad n=1,2,3,\ldots,$};
+    \node[inner sep=0pt,anchor=north west] (sixnote) at ([xshift=-2mm,yshift=-5mm]sixrec.south)
+      {\bookblueannotation[size=8bp]{见到递推公式，考虑 $x=x_{n+1}$，$x_0=x_n$，}};
+    \draw[sixcuearrow] ([xshift=-3mm]sixrec.south) to[out=-67,in=164] (sixnote.west);
+  }}}}
+\newcommand{\SixNewtonExpansionCue}{%
+  \mathord{\vcenter{\hbox{\tikz{%
+    \node[draw=bookblue,line width=.46bp,rounded corners=5.0bp,inner xsep=1.5bp,inner ysep=.65bp] (sixnewt)
+      {$\displaystyle =-\frac{f(x_{n-2})+f'(x_{n-2})(x_{n-1}-x_{n-2})+\frac12 f''(\xi_{n-2})(x_{n-1}-x_{n-2})^2}{f'(x_{n-1})},$};
+    \node[inner sep=0pt,anchor=south west] (sixnote) at ([xshift=15mm,yshift=3.8mm]sixnewt.north west)
+      {\bookblueannotation[size=8bp]{即 $f(x_{n+1})=f(x_n)+f'(x_n)(x_{n+1}-x_n)+\dfrac{f''(\xi_n)}2(x_{n+1}-x_n)^2$。}};
+    \draw[sixcuearrow] ([xshift=13mm]sixnewt.north west) to[out=72,in=187] (sixnote.west);
+  }}}}}
+
+\newcommand{\SixMidpointResidualCue}[1]{%
+  \mathord{\text{\tikz[baseline=(sixres.base)]{%
+    \node[inner sep=0pt] (sixres) {$\displaystyle #1$};
+    % The annotation projects into the adjacent row gap and margin, while
+    % leaving the proof alignment fixed. Its arrowhead touches only the term.
+    \begin{scope}[overlay]
+      \node[anchor=west,inner sep=0pt] (sixcue) at ([xshift=5.8mm,yshift=7.6mm]sixres.east)
+        {\bookblueannotation[size=6.7bp,leading=7.9bp]{\shortstack[l]{使用第一\\积分中值\\定理后积\\分，下同}}};
+      \draw[sixcuearrow] ([xshift=-.5mm]sixcue.south west) to[out=245,in=26] (sixres.east);
+    \end{scope}
+  }}}}

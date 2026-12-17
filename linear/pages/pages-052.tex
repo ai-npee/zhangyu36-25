@@ -1,0 +1,35 @@
+% pages-052; completes the statement immediately above.
+\LAeq[8]{\LAP\LAA\LAfiftyQ=\LAfiftyStd.}
+\begin{booknote}
+若$\LAA,\LAB$为同型矩阵，则$\LAA$与$\LAB$等价$\Leftrightarrow r\,(\LAA)=r\,(\LAB)$．
+\end{booknote}
+\LAmethod{mat_elementary_two}{性质}
+\LAfiftyCircle{matrix_elementary_det}{$|\LAE_{ij}|=-1,\ |\LAE_{ij}(k)|=1,\ |\LAE_i(k)|=k$．}
+\LAfiftyCircle{matrix_elementary_trans}{$\LAE_{ij}\LAT=\LAE_{ij},\ \LAE_{ij}\LAT(k)=\LAE_{ji}(k),\ \LAE_i\LAT(k)=\LAE_i(k)$．}
+\LAfiftyCircle{matrix_elementary_inverse}{$\LAE_{ij}^{-1}=\LAE_{ij},\ \LAE_{ij}^{-1}(k)=\LAE_{ij}(-k),\ \LAE_i^{-1}(k)=\LAE_i\left(\dfrac1k\right)$．}
+\LAfiftyCircle{matrix_elementary_adjoint}{$\LAE_{ij}^*=|\LAE_{ij}|\LAE_{ij}^{-1}=-\LAE_{ij}$，}
+\LAfiftyIndented{$\LAE_{ij}^*(k)=|\LAE_{ij}(k)|\LAE_{ij}^{-1}(k)=\LAE_{ij}(-k)$，}
+\LAfiftyIndented{$\LAE_i^*(k)=|\LAE_i(k)|\LAE_i^{-1}(k)=k\LAE_i\left(\dfrac1k\right)$．}
+\LAmethod{mat_elementary_three}{左行右列定理}
+\begin{booktext}
+在矩阵$\LAA$的左边乘初等矩阵$\LAP$，得$\LAP\LAA$，相当于对$\LAA$作了一次与$\LAP$完全相同的初等行变换；在矩阵$\LAA$的右边乘初等矩阵$\LAP$，得$\LAA\LAP$，相当于对$\LAA$作了一次与$\LAP$完全相同的初等列变换．
+\end{booktext}
+\LAmethod{mat_elementary_four}{应用}
+\LAfiftyCircle{matrix_elementary_inv_use}{求$\LAA^{-1}$．}
+\LAeq[7]{\LAfiftyAug\LAA\LAE\LAfiftyArrow{初等行变换}\LAfiftyAug\LAE{\LAA^{-1}},\quad
+ \LAfiftyCol\LAA\LAE\LAfiftyArrow{初等列变换}\LAfiftyCol\LAE{\LAA^{-1}}.}
+\LAfiftyCircle{matrix_elementary_product_use}{研究$\LAP_1^m\LAA\LAP_2^n=\LAB$．}
+\LAmethod{mat_elementary_five}{初等变换使用大观}
+\LAfiftyCircle{matrix_elementary_overview_det}{用于联系初等变换前、后行列式的关系．}
+\begin{booktext}
+若$\LAE_{ij}\LAA=\LAB$，则$-|\LAA|=|\LAB|$；若$\LAE_i(k)\LAA=\LAB$，则$k|\LAA|=|\LAB|$；若$\LAE_{ij}(k)\LAA=\LAB$，则$|\LAA|=|\LAB|$．
+\end{booktext}
+\LAfiftyCircle{matrix_elementary_overview_inv}{用于求逆矩阵．}
+\LAfiftyIndented{若$\LAA$可逆，则$\LAfiftyAug\LAA\LAE\LAfiftyArrow{行}\LAfiftyAug\LAE{\LAA^{-1}}$或$\LAfiftyCol\LAA\LAE\LAfiftyArrow{列}\LAfiftyCol\LAE{\LAA^{-1}}$．}
+\LAfiftyCircle{matrix_elementary_overview_rank}{用于求矩阵的秩（可行可列）．}
+\LAfiftyCircle{matrix_elementary_overview_system}{用于解线性方程组．}
+\LAfiftyIndented{若$\LAA\LAfiftyXvec=\LAbe$，则$\LAfiftyAug\LAA\LAbe\LAfiftyArrow{行}\LAfiftyAug{\LAP\LAA}{\LAP\LAbe}$．}
+\LAfiftyCircle{matrix_elementary_overview_eq}{用于解矩阵方程．}
+\begin{booktext}
+若$\LAA\LAX=\LAB$，且$\LAA$可逆，则$\LAX=\LAA^{-1}\LAB$，于是$\LAfiftyAug\LAA\LAB\LAfiftyArrow{行}\LAfiftyAug\LAE{\LAA^{-1}\LAB}$或者$\LAX\LAA=\LAB$，且$\LAA$可逆，则$\LAX=\LAB\LAA^{-1}$，
+\end{booktext}

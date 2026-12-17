@@ -1,0 +1,52 @@
+% source-page: pages-014
+\pbturn
+\pbeq{\begin{pbAligned}
+ 1&=P(A_1\cup A_2\cup A_3)\\
+ &=P(A_1)+P(A_2)+P(A_3)-P(A_1A_2)-P(A_1A_3)-P(A_2A_3)+P(A_1A_2A_3)\leqslant P(A_1)+P(A_2)+P(A_3)\\
+ &=3a,
+\end{pbAligned}}
+\pbgap{5}
+\noindent 故$3a\geqslant 1$，解得$a\geqslant\dfrac13$，故$a$的取值范围为$\left[\dfrac13,\dfrac23\right]$．
+\end{probsolution}
+\end{probexample}
+\pbgap{18}
+\pbtopic{pbExtreme}{用最值关系式处理}
+\begin{probknowledge}
+当遇到与$\max\{X,Y\}$，$\min\{X,Y\}$有关的事件时，下面一些关系式是经常要用到的：
+\pbRule{pbMaxLe}$\,\{\max\{X,Y\}\leqslant a\}=\{X\leqslant a\}\cap\{Y\leqslant a\}$；
+\pbRule{pbMaxGt}$\,\{\max\{X,Y\}>a\}=\{X>a\}\cup\{Y>a\}$；
+\pbRule{pbMinLe}$\,\{\min\{X,Y\}\leqslant a\}=\{X\leqslant a\}\cup\{Y\leqslant a\}$；
+\pbRule{pbMinGt}$\,\{\min\{X,Y\}>a\}=\{X>a\}\cap\{Y>a\}$；
+\pbRule{pbMaxMinLe}$\,\{\max\{X,Y\}\leqslant a\}\subseteq\{\min\{X,Y\}\leqslant a\}$；
+\pbRule{pbMinMaxGt}$\,\{\min\{X,Y\}>a\}\subseteq\{\max\{X,Y\}>a\}$；
+\pbgap{4}
+\pbRule{pbMaxAbs}$\,\max\{X,Y\}=\dfrac{X+Y+|X-Y|}2$；
+\pbgap{6}
+\pbRule{pbMinAbs}$\,\min\{X,Y\}=\dfrac{X+Y-|X-Y|}2$；
+\pbgap{3}
+\pbRule{pbMaxMinSum}$\,\max\{X,Y\}+\min\{X,Y\}=X+Y$；
+\pbRule{pbMaxMinSub}$\,\max\{X,Y\}-\min\{X,Y\}=|X-Y|$；
+\pbRule{pbMaxMinProduct}$\,\max\{X,Y\}\cdot\min\{X,Y\}=XY$．
+\end{probknowledge}
+\pbgap{6}
+\begin{probexample}{probexAAR}
+设$X$，$Y$为连续型随机变量，且$P\{X\geqslant0,Y\geqslant0\}=\dfrac37$，$P\{X\geqslant0\}=P\{Y\geqslant0\}=\dfrac47$，求下列事件的概率：\pbQitem{pbARqA}$A=\{\max\{X,Y\}\geqslant0\}$；\pbQitem{pbARqB}$B=\{\max\{X,Y\}\geqslant0,\min\{X,Y\}<0\}$．
+\pbgap{3}
+\begin{probsolution}
+\pbQ{pbARqA}由于$A=\{\max\{X,Y\}\geqslant0\}=\{X,Y\text{ 至少有一个大于等于 }0\}=\{X\geqslant0\}\cup\{Y\geqslant0\}$，故
+\pbgap{5}
+\pbeq{P(A)=P\{X\geqslant0\}+P\{Y\geqslant0\}-P\{X\geqslant0,Y\geqslant0\}=\frac47+\frac47-\frac37=\frac57\ .}
+\pbAnswer{pbARqB}用全集分解，有
+\pbgap{5}
+\pbeq{\begin{pbAligned}
+ A&=\{\max\{X,Y\}\geqslant0\}\\[1bp]
+  &=\{\max\{X,Y\}\geqslant0,\Omega\}\\[1bp]
+  &=\{\max\{X,Y\}\geqslant0\}\cap(\{\min\{X,Y\}<0\}\cup\{\min\{X,Y\}\geqslant0\})\\[1bp]
+  &=\{\max\{X,Y\}\geqslant0,\min\{X,Y\}<0\}\cup\{\max\{X,Y\}\geqslant0,\min\{X,Y\}\geqslant0\}\\[1bp]
+  &=B\cup\{\min\{X,Y\}\geqslant0\}\\[1bp]
+  &=B\cup\{X\geqslant0,Y\geqslant0\},
+\end{pbAligned}}
+\pbgap{7}
+\noindent\makebox[0pt][l]{故}\makebox[\linewidth]{$\displaystyle P(B)=P(A)-P\{X\geqslant0,Y\geqslant0\}=\frac57-\frac37=\frac27\ .$}\par
+\end{probsolution}
+\end{probexample}

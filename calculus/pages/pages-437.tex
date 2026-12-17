@@ -1,0 +1,33 @@
+% 原印 437：正负项 p–log 分型；注框跨至438。
+\SeriesSlicePlogSecond
+
+\begin{bookexample}[example-16-57]
+若级数 $\SeriesSliceSumTwo(-1)^n\cdot\dfrac1{n^p\ln^2 n}$ 条件收敛，则 $p$ 的取值范围为\underline{\hspace{12mm}}。
+
+\bookrole{解}应填 $0\le p<1$。
+
+由上述结论 \SeriesSlicePlogRef{2}{7}，当 $p<0$ 时，发散。由上述结论 \SeriesSlicePlogRef{2}{4}、\SeriesSlicePlogRef{2}{5}，$q=2$，且条件收敛，故 $0<p<1$ 与 $p=0$ 均符合要求，故 $0\le p<1$。
+\end{bookexample}
+
+\begin{booknote}
+在这个注里，给出详细的证明过程，供考生练习参考。
+
+当 $p=0$ 时，$\SeriesSliceSumTwo(-1)^n\dfrac1{\ln^2n}$ 显然条件收敛。
+
+当 $0<p<1$ 时，由于
+\[
+\lim_{n\to\infty}\frac{\dfrac1{n^p\ln^2 n}}{\dfrac1n}
+=\lim_{n\to\infty}\frac{n^{1-p}}{\ln^2n}=+\infty,
+\]
+又 $\SeriesSliceSumTwo\dfrac1n$ 发散，因此 $\SeriesSliceSumTwo\dfrac1{n^p\ln^2n}$ 发散。
+
+由于 $\displaystyle\lim_{n\to\infty}\dfrac1{n^p\ln^2n}=0$，$\dfrac1{(n+1)^p\ln^2(n+1)}\le\dfrac1{n^p\ln^2n}$，因此由莱布尼茨判别法知，级数 $\SeriesSliceSumTwo(-1)^n\dfrac1{n^p\ln^2n}$ 条件收敛。
+
+当 $p=1$ 时，令 $f(x)=\dfrac1{x\ln^2x}$，由于 $f(x)=\dfrac1{x\ln^2x}$ 在 $[2,+\infty)$ 上非负连续且单调递减，故级数 $\SeriesSliceSumTwo\dfrac1{n\ln^2n}$ 与反常积分 $\displaystyle\int_2^{+\infty}\dfrac1{x\ln^2x}\,\mathrm dx$ 敛散性相同。又因为
+\[
+\int_2^{+\infty}\frac1{x\ln^2x}\,\mathrm dx
+=-\left.\frac1{\ln x}\right|_2^{+\infty}
+=\frac1{\ln2},
+\]
+所以原级数 $\SeriesSliceSumTwo\dfrac1{n\ln^2n}$ 收敛，故 $\SeriesSliceSumTwo(-1)^n\dfrac1{n\ln^2n}$ 绝对收敛。
+

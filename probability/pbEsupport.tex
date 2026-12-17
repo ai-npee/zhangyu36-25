@@ -1,0 +1,34 @@
+
+\newcommand\pbEQRole[2]{\begingroup\renewcommand\bookanswerstep{\pbQ{#1}}\bookanswersteprole{#2}\endgroup\ignorespaces}
+\newcommand\pbEIndep{\text{\pbDZero{\begin{tikzpicture}[x=1mm,y=1mm,baseline=0mm]
+ \draw[probarr](.8,6.2)to[bend left=13](.8,1.4);
+ \node[probtxt,right=0pt]at(2.1,3.7){独立性};
+\end{tikzpicture}}}}
+\newcommand\pbEsmall[1]{{\kaishu\color{pbblue}\pbsize{8}{10.9}#1}}
+\newcommand\pbEPlot[3]{\pbDZero{\hspace*{#1mm}\raisebox{#2mm}{\input{pages/figures/figure-#3.tex}\unskip}}}
+\newcommand\pbEProbOne{\pbEArrow{P\{Y>0\}}{\node[probtxt,anchor=north east]at([yshift=-.95mm]target.south east){$=1$};}}
+% Fifth lecture: derivations and the tree cards, using the common book class and probbody.
+\newcommand\pbECard[6]{\node[pbsmall,pbframe,minimum width=#3*.1316mm,minimum height=#4*.1298mm,font=\pbsize{8.75}{13.4},inner xsep=2bp,inner ysep=2bp]at(#1,#2){\ProbLink{#5}{#6}};}
+\newcommand\pbEDash[6]{\node[pbsmall,pbframe,densely dashed,minimum width=#3*.1316mm,minimum height=#4*.1298mm,font=\pbsize{9.05}{14.8},inner xsep=2bp,inner ysep=2bp]at(#1,#2){\ProbLink{#5}{\shortstack[c]{#6}}};}
+\newcommand\pbEU[2]{\pbBSystem{U=#1,\\[2bp]V=#2}}
+\newcommand\pbEUV{\pbEU{g(X,Y)}{h(X,Y)}}
+\newcommand\pbEall{\int_{-\infty}^{+\infty}}
+\newcommand\pbEJac{\frac{\partial(x,y)}{\partial(u,v)}}
+\newcommand\pbEDet[4]{\left|\begin{array}{@{}c@{\enspace}c@{}}#1&#2\\[2bp]#3&#4\end{array}\right|}
+\newcommand\pbEPair[4]{\left(\begin{array}{@{}cc@{}}#1&#2\\[3bp]#3&#4\end{array}\right)}
+\newcommand\pbELead[2]{\par\noindent\makebox[0pt][l]{#1}\makebox[\linewidth][c]{$\displaystyle #2$}\par}
+\newcommand\pbESol[1]{\phantomsection\label{bookanswer_#1}\ignorespaces}
+\newcommand\pbEBlue[1]{{\color{pbblue}\pbsize{8.15}{10.55}（令$\pbBSystem{u=#1=z,\\[2bp]v=y.}$）}}
+\newcommand\pbECompact{\ifpbfolioalign\pbBDense\pbsize{8.65}{14.95}\fi}
+\newcommand\pbEDeriv{\ifpbfolioalign\pbBDense\pbsize{8.53}{14.1}\lineskip=1.3bp\fi}
+\newcommand\pbEArrow[2]{\hbox{\begin{tikzpicture}[baseline=(target.base),x=1mm,y=1mm]
+ \node[inner sep=0bp,outer sep=0pt](target){$\displaystyle #1$};
+ \draw[pbblue,line width=.35bp]([yshift=-.5mm]target.south west)--([yshift=-.5mm]target.south east);
+ \begin{scope}[overlay]#2\end{scope}
+ \end{tikzpicture}}}
+\newcommand\pbEThick{\renewcommand\BookOutlineExample{\pbmark{4}{例\space\thebookexample}}}
+\newcommand\pbEThin{\renewcommand\BookOutlineExample{\pbmark{3}{例\space\thebookexample}}}
+\newcommand\pbESection{\renewcommand\BookOutlineExample{\pbmark{2}{例\space\thebookexample}}}
+\newcommand\pbEp[1]{\par\noindent\hspace*{2em}\pbId{#1}}
+\newcommand\pbEConv[2]{\par\noindent\makebox[\linewidth][c]{%
+ $\displaystyle #1$\makebox[0pt][l]{\enspace\pbEBlue{#2}}}\par}

@@ -1,0 +1,54 @@
+% Mathematical forms that recur throughout the matrix proofs.
+\providecommand\LAP{\LAma P}
+\providecommand\LALambda{\LAma\Lambda}
+\providecommand\LAX{\LAma X}
+\newcommand\LARotF{\LAcol{\dfrac12&-\dfrac{\sqrt3}2\\[4bp]\dfrac{\sqrt3}2&\dfrac12}}
+\newcommand\LARotB{\LAcol{\dfrac12&\dfrac{\sqrt3}2\\[4bp]-\dfrac{\sqrt3}2&\dfrac12}}
+\newcommand\LARotT{\LAm{\cos\theta}{-\sin\theta}{\sin\theta}{\cos\theta}}
+\let\LAupperpow\LAPowTri
+\newcommand\LAcarry{\LAcol{1&1&1\\0&1&1\\0&0&1}}
+\newcommand\LAcarryinv{\LAcol{1&-1&0\\0&1&-1\\0&0&1}}
+\newcommand\LAseldiag{\LAcol{1&&\\&1&\\&&0}}
+\newcommand\LAselectpow{\LAcol{1&0&-1\\0&1&-1\\0&0&0}}
+\newcommand\LAadjn{\LAcol{A_{11}&A_{21}&\cdots&A_{n1}\\A_{12}&A_{22}&\cdots&A_{n2}\\\vdots&\vdots&&\vdots\\A_{1n}&A_{2n}&\cdots&A_{nn}}}
+\newcommand\LAproselead[3][7]{\LArow[#1]{\rlap{#2}\makebox[\linewidth][c]{$\displaystyle#3$}}}
+\newcommand\LAproofpoint[3]{\par\addvspace{#1bp}\noindent\hspace*{2em}\textbf{\LAparen{#2}}#3\par}
+\newcommand\LAproofcircle[3][4]{\par\addvspace{#1bp}\noindent\hspace*{2em}\LAcircle{#2}#3\par}
+\newcommand\LAproofsub[3]{\par\noindent\hspace*{2em}\LAstep{laAlpha}{#1}\LAmark{5}{\alph{laAlpha}. #2}\alph{laAlpha}.\,#3\par}
+\newcommand\LAparaend[1]{\par\noindent#1\par}
+\newcommand\LArefmethod[2]{\bookcrossref{#1}{#2}}
+\newcommand\LAadjorder[1]{\LAcol{#1_{11}&#1_{21}&#1_{31}\\#1_{12}&#1_{22}&#1_{32}\\#1_{13}&#1_{23}&#1_{33}}}
+\newcommand\LAadjreverse{\LAcol{-3&-2&-1\\-1&-1&-1\\-1&0&-1}}
+\newcommand\LAxvecfour{\LAcol{x_1\\x_2\\x_3\\x_4}[1,\,1,\,1,\,1]}
+\newcommand\LAxsignfour{-x_1&x_2&x_3&x_4\\x_1&-x_2&x_3&x_4\\x_1&x_2&-x_3&x_4\\x_1&x_2&x_3&-x_4}
+\newcommand\LAxsumfour{\LAcol{0&x_1+x_2&x_1+x_3&x_1+x_4\\
+x_2+x_1&0&x_2+x_3&x_2+x_4\\x_3+x_1&x_3+x_2&0&x_3+x_4\\
+x_4+x_1&x_4+x_2&x_4+x_3&0}}
+\newcommand\LAiffrow[3]{%
+  \node at (45,#1){$\Leftrightarrow$};
+  \node at (55,#1){\LAstep{laCircle}{mat_body_iff_#2}\bookcrossref{mat_iff_#2}{\LAdigit{\value{laCircle}}}};
+  \node[anchor=west] (#2) at (62,#1){#3};}
+\newcommand\LAiffbrace[4]{%
+  \draw[decorate,decoration={brace,amplitude=2.45bp},line width=.34bp]
+   (#1,#2)--(#1,#3);
+  \node[anchor=west] at (#1+5,{(#2+#3)/2}){#4};}
+\newenvironment{LAiffgroup}{%
+ \par\addvspace{6bp}\noindent\hspace*{2em}\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt}]
+ \path (0,0);
+}{\end{tikzpicture}\par}
+\newcommand\LApointinv[3]{\par\noindent\hspace*{2em}\LAcircle{#1}\LAmark{4}{#2}\bookcrossref{#3}{#2}．\par\LAalphaStart}
+\newcommand\LAequivinv{\LAstep{laMethod}{mat_inviff}\LAmark{3}{（\thelaMethod）A 可逆的充要条件大观}%
+ \textbf{\bookcrossref{map_mat_inviff}{（\thelaMethod）$\LAA_{n\times n}$可逆的充要条件大观．}}\LAcycle}
+\newcommand\LApolyInv{\LAA^2-\LAA+2\LAE}
+\newcommand\LAalprod{\LAal\LAal\LAT}
+\newcommand\LAalinv{\frac{\LAalprod}{n-1}-\LAE}
+\newcommand\LAhollowmat{\LAcol{0&1&\cdots&1\\1&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&1\\1&\cdots&1&0}_n}
+\newcommand\LAupshift[1]{\LAcol{#1&-1&0&\cdots&0&0\\0&#1&-1&\cdots&0&0\\0&0&#1&\cdots&0&0\\\vdots&\vdots&\vdots&&\vdots&\vdots\\0&0&0&\cdots&#1&-1\\0&0&0&\cdots&0&#1}_n}
+\newcommand\LAtriangularones{\LAcol{1&1&1&\cdots&1&1\\0&1&1&\cdots&1&1\\0&0&1&\cdots&1&1\\\vdots&\vdots&\vdots&&\vdots&\vdots\\0&0&0&\cdots&1&1\\0&0&0&\cdots&0&1}_n}
+\newcommand\LAinvpower[1]{\dfrac{1}{a^{#1}}}
+\newcommand\LAtriangularseries{\LAcol{\dfrac1a&\LAinvpower2&\LAinvpower3&\cdots&\LAinvpower{n-1}&\LAinvpower n\\[4bp]
+0&\dfrac1a&\LAinvpower2&\cdots&\LAinvpower{n-2}&\LAinvpower{n-1}\\[4bp]
+0&0&\dfrac1a&\cdots&\LAinvpower{n-3}&\LAinvpower{n-2}\\[2bp]
+\vdots&\vdots&\vdots&&\vdots&\vdots\\[2bp]
+0&0&0&\cdots&\dfrac1a&\LAinvpower2\\[4bp]
+0&0&0&\cdots&0&\dfrac1a}_n}

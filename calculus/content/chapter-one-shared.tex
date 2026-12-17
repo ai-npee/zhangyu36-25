@@ -1,0 +1,130 @@
+% The same property list occurs in the opening tree, its continuation and the text.
+% Optional line breaks only affect the two compact overview nodes.
+\NewDocumentCommand{\ChapterOnePropertyList}{O{} O{} O{}}{%
+  （奇偶性、单#1调性、周期#2性、有界性、#3凹凸性、对称性等）}
+% Shared mathematical facts printed in both the overview and the body.
+% Arguments use Arabic numerals, matching the source's five local limits.
+\NewDocumentCommand{\ChapterOneLocalLimit}{m}{%
+  \ifcase#1\relax
+    \PackageError{chapter-one-shared}{Unknown local limit #1}{}%
+  \or \lim_{n\to\infty}|x|^n=\begin{cases}\infty,&|x|>1,\\1,&|x|=1,\\0,&|x|<1.\end{cases}%
+  \or \lim_{x\to0^+}x^a=\begin{cases}0,&a>0,\\1,&a=0,\\+\infty,&a<0.\end{cases}%
+  \or \lim_{n\to\infty}nx^{2n}=\begin{cases}+\infty,&|x|>1,\\+\infty,&|x|=1,\\0,&|x|<1.\end{cases}%
+  \or \lim_{n\to\infty}e^{nx}=\begin{cases}+\infty,&x>0,\\1,&x=0,\\0,&x<0.\end{cases}%
+  \or \lim_{n\to\infty}n^x=\begin{cases}+\infty,&x>0,\\1,&x=0,\\0,&x<0.\end{cases}%
+  \else\PackageError{chapter-one-shared}{Unknown local limit #1}{}\fi}
+
+% The two formula collections intentionally contain no enclosing math mode,
+% labels, or links: each occurrence provides its own layout and destination.
+\NewDocumentCommand{\ChapterOneStandardEquivalents}{s}{%
+\begin{gathered}
+\sin x\sim x,\quad\tan x\sim x,\quad\arcsin x\sim x,\quad\arctan x\sim x,\\
+e^x-1\sim x,\quad\ln(1+x)\sim x,\IfBooleanTF{#1}{\\}{\quad}\ln(x+\sqrt{1+x^2})\sim x,\\
+a^x-1=e^{x\ln a}-1\sim x\ln a\quad(a>0\IfBooleanTF{#1}{\ \text{且}\ }{,\ }a\ne1),\\
+1-\cos x\sim\frac{x^2}{2},\quad1-\cos^\alpha x\sim\frac{\alpha}{2}x^2,\\
+(1+x)^\alpha-1\sim\alpha x\quad(\alpha\ne0),\\
+(1+x)^x-1=e^{x\ln(1+x)}-1\sim x^2.
+\end{gathered}}
+\newcommand{\ChapterOneDifferenceEquivalents}{%
+\begin{gathered}
+x-\sin x\sim\frac{x^3}{6},\quad x-\arcsin x\sim-\frac{x^3}{6},\\
+x-\tan x\sim-\frac{x^3}{3},\quad x-\arctan x\sim\frac{x^3}{3},\\
+x-\ln(1+x)\sim\frac{x^2}{2},\quad e^x-1-x\sim\frac{x^2}{2}.
+\end{gathered}}
+
+\newcommand{\ChapterOneCompositionEquivalent}{f[g(x)]\sim ab^m x^{mn}}
+\newcommand{\ChapterOneIntegralPowerCore}{%
+\int_0^x f(t)\,\mathrm dt\sim\int_0^x at^m\,\mathrm dt}
+\newcommand{\ChapterOneIntegralPower}{%
+\ChapterOneIntegralPowerCore=\frac{a}{m+1}x^{m+1}}
+\newcommand{\ChapterOneIntegralNonzero}{\int_0^{h(x)}f(t)\,\mathrm dt\sim Ah(x)}
+\newcommand{\ChapterOneComposedIntegralCore}{%
+\int_0^{g(x)}f(t)\,\mathrm dt\sim\int_0^{bx^n}at^m\,\mathrm dt}
+\newcommand{\ChapterOneComposedIntegral}{%
+\ChapterOneComposedIntegralCore=\frac{ab^{m+1}}{m+1}x^{n(m+1)}}
+
+\NewDocumentCommand{\ChapterOneEquivalentCalculations}{s}{%
+\begingroup
+\IfBooleanTF{#1}{%
+  \def\ChapterOneEqAlpha{\alpha(x)}\def\ChapterOneEqBeta{\beta(x)}%
+  \def\ChapterOneEqLimit{\lim_{x\to x_0}}\def\ChapterOneEqResult{=}\def\ChapterOneEqPunct{;}%
+}{%
+  \def\ChapterOneEqAlpha{\alpha}\def\ChapterOneEqBeta{\beta}%
+  \let\ChapterOneEqLimit\relax\def\ChapterOneEqResult{\to}\def\ChapterOneEqPunct{,}%
+}%
+\begin{aligned}
+&\ChapterOneEqLimit\frac{\ChapterOneEqAlpha-\ChapterOneEqBeta}{\ChapterOneEqAlpha+\ChapterOneEqBeta}\ChapterOneEqResult 0\ChapterOneEqPunct
+&&\ChapterOneEqLimit\frac{\ChapterOneEqAlpha-\sin\ChapterOneEqBeta}{\ChapterOneEqAlpha+\ChapterOneEqBeta}\ChapterOneEqResult 0\ChapterOneEqPunct\\
+&\ChapterOneEqLimit\frac{\tan\ChapterOneEqAlpha-\sin\ChapterOneEqBeta}{\ChapterOneEqAlpha+\ChapterOneEqBeta}\ChapterOneEqResult 0\ChapterOneEqPunct
+&&\ChapterOneEqLimit\frac{\ChapterOneEqAlpha-\ChapterOneEqAlpha\ChapterOneEqBeta}{\ChapterOneEqBeta+\ChapterOneEqAlpha\ChapterOneEqBeta}\ChapterOneEqResult 1\ChapterOneEqPunct\\
+&\ChapterOneEqLimit[1+\ChapterOneEqAlpha]^{\frac{1}{\ChapterOneEqBeta}}\ChapterOneEqResult  e\ChapterOneEqPunct
+&&\ChapterOneEqLimit\frac{1-\cos\ChapterOneEqAlpha}{\ChapterOneEqAlpha\ChapterOneEqBeta}\ChapterOneEqResult \frac12\ChapterOneEqPunct\\
+&\ChapterOneEqLimit\frac{\ChapterOneEqAlpha\ln\left(\frac{\ChapterOneEqAlpha}{\ChapterOneEqBeta}\right)}{\ChapterOneEqAlpha-\ChapterOneEqBeta}\ChapterOneEqResult 1\ChapterOneEqPunct
+&&\ChapterOneEqLimit[1+\ChapterOneEqAlpha\ChapterOneEqBeta]^{\frac{1}{\ChapterOneEqAlpha+\ChapterOneEqBeta}}\ChapterOneEqResult 1.
+\end{aligned}\endgroup}
+\newcommand{\ChapterOneDiscreteGrowth}{%
+\ln^p n\ll n^q\ll a^n\ll n!\ll n^n}
+
+% Short map descriptions and formulas are reused in their body sections.
+\newcommand{\ChapterOneDefinitionCore}{用 $A$ 定义 $B$，则 $B\Leftrightarrow A$，给出 $B$，回归定义 $A$}
+\newcommand{\ChapterOneInversionCore}{将题给表达式取倒数，改变表达式结构，常用于分母复杂、分子单一的情形，即将“$\triangle$”$\to$“$\triangledown$”}
+\newcommand{\ChapterOneFactorDifference}{a^2+ab+b^2=\frac{a^3-b^3}{a-b}}
+\newcommand{\ChapterOneFactorSum}{a^2-ab+b^2=\frac{a^3+b^3}{a+b}}
+
+% Undefined/split-point examples are shared by the map and the body.
+\NewDocumentCommand{\ChapterOneDiscontinuity}{O{：}m}{%
+  \ifcase#2\relax\PackageError{chapter-one-shared}{Unknown discontinuity example #2}{}%
+  \or $e^{\frac{1}{x}}$#1$x=0$ 为无定义点%
+  \or $\displaystyle\frac1{\int_1^x t|\sin t|\,\mathrm dt}$#1$x=\pm1$ 为无定义点%
+  \or $\dfrac1{\sin x}$#1$x=k\pi$（$k=0,\pm1,\ldots$）为无定义点%
+  \or $\dfrac1{\arctan x}$#1$x=0$ 为无定义点%
+  \or $\displaystyle\frac1{\tan(x-\frac\pi4)}$，$0<x<2\pi$#1$x=\frac\pi4,\frac{3\pi}{4},\frac{5\pi}{4},\frac{7\pi}{4}$ 为无定义点%
+  \or $\dfrac1{|x|(x^2-1)}$#1$x=0,1,-1$ 为无定义点%
+  \or $[x]$，$|x|\le1$#1$x=0$ 为分段点%
+  \or $[x]$#1$x=n$ 为分段点%
+  \or $\displaystyle|x|^{\frac1{(1-x)(x-2)}}$#1$x=0,1,2$ 为无定义点%
+  \else\PackageError{chapter-one-shared}{Unknown discontinuity example #2}{}\fi}
+
+\newcommand{\ChapterOneContinuousGrowth}{\ln^p x\ll x^q\ll a^x\ll x^x}
+\newcommand{\ChapterOneGrowthLimits}{%
+\lim_{n\to\infty}\frac{\ln^p n}{n^q}=0,\quad
+\lim_{n\to\infty}\frac{n^q}{a^n}=0,\quad
+\lim_{n\to\infty}\frac{a^n}{n!}=0,\quad
+\lim_{n\to\infty}\frac{n!}{n^n}=0}
+
+\NewDocumentCommand{\ChapterOnePowerDifferenceA}{s}{%
+[f_1(x)]^{g(x)}-[f_2(x)]^{g(x)}
+\IfBooleanTF{#1}{\booklongequal{\text{提公因式}}}{=}[f_2(x)]^{g(x)}\left\{\left[\frac{f_1(x)}{f_2(x)}\right]^{g(x)}-1\right\}}
+\newcommand{\ChapterOnePowerDifferenceB}{%
+[f(x)]^{g_1(x)}-[f(x)]^{g_2(x)}
+=[f(x)]^{g_2(x)}\{[f(x)]^{g_1(x)-g_2(x)}-1\}}
+
+% Source 46/51: order and types of the indeterminate forms are shared.
+\newcommand{\ChapterOneLimitOverview}{一般地，见到 $\frac{?}{0}$、$\frac0?$、$\frac\infty?$、$\frac?\infty$、$?\cdot\infty$、$\infty\cdot?$、$\infty-?$、$\infty^?$、$0^?$、$?^\infty$ 的计算题，考生易判断出其分别为
+$\frac00$、$\frac00$、$\frac\infty\infty$、$\frac\infty\infty$、
+$0\cdot\infty$、$\infty\cdot0$、$\infty-\infty$、$\infty^0$、$0^0$、$1^\infty$}
+\newcommand{\ChapterOnePowerRule}{牢记规则：$\displaystyle\lim_{x\to\bullet}f(x)=a>0$，$\displaystyle\lim_{x\to\bullet}g(x)=b\Rightarrow
+\lim_{x\to\bullet}[f(x)]^{g(x)}=a^b$}
+\newcommand{\ChapterOnePowerFirst}{\lim_{n\to\infty}\left(\frac{n+1}{n}\right)^{(-1)^n}
+=\lim_{n\to\infty}\left[\left(\frac{n+1}{n}\right)^n\right]^{\frac{(-1)^n}{n}}=e^0=1}
+\newcommand{\ChapterOnePowerNext}{\lim_{n\to\infty}\left[\ln\left(e+\frac1n\right)\right]^{(-1)^n}
+=\lim_{n\to\infty}\left\{\left[\ln\left(e+\frac1n\right)\right]^n\right\}^{\frac{(-1)^n}{n}}
+=\left(e^{\frac{1}{e}}\right)^0=1}
+
+% The right branch of the limits tree has its continuation in source 51.
+\newcommand{\ChapterOneMicroTitle}{研究 \texorpdfstring{$x\to\bullet$}{x→·} 时 \texorpdfstring{$f(x)$}{f(x)} 的微观性态}
+\newcommand{\ChapterOneMicroDefTitle}{定义法}
+\newcommand{\ChapterOneMicroDefCore}{$\lim_{x\to x_0}f(x)=A\Longleftrightarrow
+\forall\varepsilon>0$，$\exists\delta>0$，当 $0<|x-x_0|<\delta$ 时，有
+$|f(x)-A|<\varepsilon$}
+\newcommand{\ChapterOneMicroSignTitle}{局部保号性}
+\newcommand{\ChapterOneMicroSignCore}{如果 $f(x)\to A\,(x\to x_0)$ 且 $A>0$（或 $A<0$），那么存在常数 $\delta>0$，使得当 $0<|x-x_0|<\delta$ 时，有 $f(x)>0$（或 $f(x)<0$）。如果在 $x_0$ 的某去心邻域内 $f(x)\ge0$（或 $f(x)\le0$）且 $\lim_{x\to x_0}f(x)=A$，则 $A\ge0$（或 $A\le0$）}
+\newcommand{\ChapterOneMicroSqueezeTitle}{夹逼准则}
+\newcommand{\ChapterOneMicroSqueezeCore}[1][]{如果函数 $f(x)$，$g(x)$ 及 $h(x)$ 满足下列条件：
+\begin{bookquestions}[#1]
+\item $h(x)\le f(x)\le g(x)$；
+\item $\lim g(x)=A$，$\lim h(x)=A$。
+\end{bookquestions}
+\indent 则 $\lim f(x)$ 存在，且 $\lim f(x)=A$}
+\newcommand{\ChapterOneMicroMonoTitle}{单调有界准则}
+\newcommand{\ChapterOneMicroMonoCore}{如果存在正数 $\delta$，使得函数 $f(x)$ 在 $(x_0,x_0+\delta)$ 内单调有界，那么极限 $\lim_{x\to x_0^+}f(x)$ 存在；如果存在正数 $\delta$，使得函数 $f(x)$ 在 $(x_0-\delta,x_0)$ 内单调有界，那么极限 $\lim_{x\to x_0^-}f(x)$ 存在}

@@ -1,0 +1,52 @@
+% Physical 418 / print 401. Completes Ex.15.21 and transcribes Ex.15.22.
+\[
+ f(x)-f(0)=xf'(\xi)=-x\frac{\mathrm e^{-\xi}}{1+\xi}<0\quad(0<\xi<x),
+\]
+所以 $f(x)<f(0)=1$（$x>0$）。
+\begin{booktext}
+为了证明 $\mathrm e^{-x}<f(x)$，考虑辅助函数 $F(x)=f(x)-\mathrm e^{-x}$。因为
+\[
+ F'(x)=f'(x)+\mathrm e^{-x}
+ =-\frac{\mathrm e^{-x}}{1+x}+\mathrm e^{-x}
+ =\frac{x\mathrm e^{-x}}{1+x}>0\quad(x>0),
+\]
+所以函数 $F(x)$ 在区间 $[0,+\infty)$ 上单调增加。故当 $x>0$ 时，$F(x)>F(0)=0$，即
+\[
+ f(x)>\mathrm e^{-x}.
+\]
+\end{booktext}
+\end{bookexample}
+
+\begin{bookexample}[example-15-22]
+已知 $f(xy)=yf(x)+xf(y)$ 对任意正实数 $x,y$ 均成立，且 $f'(1)=\mathrm e$，求 $f(xy)$ 的极小值。
+\bookrole{解}对式子 $f(xy)=yf(x)+xf(y)$（$x,y>0$），令 $x=1$，
+则 $f(y)=yf(1)+f(y)$，即 $f(1)=0$。
+\begin{booktext}
+又当 $x>0$ 时，
+\[
+ \begin{aligned}
+ f'(x)&=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}\\
+ &=\lim_{\Delta x\to0}\frac{f\left[x\left(1+\dfrac{\Delta x}{x}\right)\right]-f(x)}{\Delta x}\\
+ &=\lim_{\Delta x\to0}
+   \frac{xf\left(1+\dfrac{\Delta x}{x}\right)+\left(1+\dfrac{\Delta x}{x}\right)f(x)-f(x)}{\Delta x}\\
+ &=\lim_{\Delta x\to0}\frac{f\left(1+\dfrac{\Delta x}{x}\right)}{\dfrac{\Delta x}{x}}+\frac{f(x)}x\\
+ &=f'(1)+\frac{f(x)}{x}=\mathrm e+\frac{f(x)}x,
+ \end{aligned}
+\]
+即 $f'(x)+\left(-\dfrac1x\right)f(x)=\mathrm e$，于是
+\[
+ f(x)=\mathrm e^{-\int\left(-\frac1x\right)\mathrm dx}
+ \left[\int\mathrm e^{\int\left(-\frac1x\right)\mathrm dx}\,\mathrm e\,\mathrm dx+C\right]
+ =x(\mathrm e\ln x+C).
+\]
+
+由 $f(1)=0$，有 $C=0$，即 $f(x)=\mathrm e x\ln x$。
+
+故 $f(xy)=\mathrm e xy\ln(xy)$，令 $xy=u$，则有
+\[
+ f(u)=\mathrm e u\ln u,\quad f'(u)=\mathrm e(\ln u+1)\overset{\text{令}}{=}0,
+\]
+解得 $u=\mathrm e^{-1}$，$f''(u)=\dfrac{\mathrm e}{u}$，$f''(\mathrm e^{-1})=\mathrm e^2>0$，
+于是 $f(u)$ 的极小值为 $f(\mathrm e^{-1})=-1$，即 $f(xy)$ 的极小值为 $-1$。
+\end{booktext}
+\end{bookexample}

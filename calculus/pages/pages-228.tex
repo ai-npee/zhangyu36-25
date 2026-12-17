@@ -1,0 +1,55 @@
+% 2025 source physical 245, printed 228. Continues the open example 9.28.
+\[
+\int_0^t\mathrm dy\int_y^t\frac{\sin^2(xy)}{x}\,\mathrm dx
+=\int_0^t\frac1x\,\mathrm dx\int_0^x\sin^2(xy)\,\mathrm dy.
+\]
+记 $\displaystyle\int_0^x\sin^2(xy)\,\mathrm dy=f(x)$，则
+\[
+\begin{aligned}
+\text{原极限}
+ &= \lim_{t\to0^+}\frac{\displaystyle\int_0^t\frac1x f(x)\,\mathrm dx}{t^5}
+  =\lim_{t\to0^+}\frac{\frac1t f(t)}{5t^4}\\
+ &=\lim_{t\to0^+}\frac{f(t)}{5t^5}
+   =\IntNineSubstitutionStep{\lim_{t\to0^+}\frac{\displaystyle\int_0^t\sin^2(ty)\,\mathrm dy}{5t^5}}
+      {\lim_{t\to0^+}\frac{\displaystyle\frac1t\int_0^{t^2}\sin^2u\,\mathrm du}{5t^5}}\\
+ &=\lim_{t\to0^+}\frac{\displaystyle\int_0^{t^2}\sin^2u\,\mathrm du}{5t^6}
+   =\lim_{t\to0^+}\frac{(\sin t^2)^2\cdot2t}{30t^5}
+   =\frac1{15}.
+\end{aligned}
+\]
+\end{bookexample}
+
+\IntCalcSection{10}{分段函数的积分}{分段函数的积分}
+\begin{booktext}
+这里有三种考法。
+\begin{bookcircleditems}
+\item 分段函数的不定积分。\par 分段求原函数，并注意分段点的连续性。
+\item 分段函数的定积分。\par 分段积分再相加。
+\item 分段函数的变限积分。\par 按变量 $x$ 的不同取值分情况讨论，注意
+$\displaystyle F(x)=\int_a^x f(t)\,\mathrm dt$ 为累加函数。
+\end{bookcircleditems}
+\end{booktext}
+
+\begin{bookexample}[example-9-29]
+函数 $f(x)=\begin{cases}
+  \dfrac1{\sqrt{1+x^2}},&x\le0,\\[.3em]
+  (x+1)\cos x,&x>0
+\end{cases}$ 的一个原函数为（\qquad）。
+\bookchoices[mode=two,label=paren]
+  {$F(x)=\begin{cases}\ln(\sqrt{1+x^2}-x),&x\le0,\\(x+1)\cos x-\sin x,&x>0\end{cases}$}
+  {$F(x)=\begin{cases}\ln(\sqrt{1+x^2}-x)+1,&x\le0,\\(x+1)\cos x-\sin x,&x>0\end{cases}$}
+  {$F(x)=\begin{cases}\ln(\sqrt{1+x^2}+x),&x\le0,\\(x+1)\sin x+\cos x,&x>0\end{cases}$}
+  {$F(x)=\begin{cases}\ln(\sqrt{1+x^2}+x)+1,&x\le0,\\(x+1)\sin x+\cos x,&x>0\end{cases}$}
+\bookrole{解}应选（D）。
+
+当 $x>0$ 时，
+\[
+ F(x)=\int(x+1)\cos x\,\mathrm dx
+ =(x+1)\sin x-\int\sin x\,\mathrm dx=(x+1)\sin x+\cos x+C_1;
+\]
+当 $x\le0$ 时，
+\[
+ F(x)=\int\frac1{\sqrt{1+x^2}}\,\mathrm dx
+ =\ln(\sqrt{1+x^2}+x)+C_2.
+\]
+% Example 9.29 remains open for its continuity argument on printed p229.

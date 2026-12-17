@@ -1,0 +1,27 @@
+% pages-054; same booknote as the last block of 053.
+\LArow[0]{\LAparen{matrix_full_row_fact}$\LAA$行满秩$\Leftrightarrow$存在可逆矩阵$\LAfiftyQ$，使得$\LAA=[\LAE_r\quad\LAO]\LAfiftyQ$．}
+\LArow[0]{\LAparen{matrix_full_rank_example}还有一个满秩分解的好方法，见\bookexampleref{ex_mat_factor_power}．}
+\end{booknote}
+\LAfiftyCircle{matrix_elementary_overview_basis}{用于求基和维数，这与\LAcircref{matrix_elementary_overview_indep}概念不同，方法都一致．}
+\begin{bookexample}[ex_mat_std_transform]
+设
+\LAeq[6]{\LAA=\LAcol{1&0&2&-4\\2&1&3&-6\\-1&-1&-1&2}.}
+\LAfiftyIndented{求3阶可逆矩阵$\LAP$与4阶可逆矩阵$\LAfiftyQ$，使得$\LAP\LAA\LAfiftyQ=\LAfiftyStd$，并写出$\LAfiftyStd$．}
+\begin{booksolution}
+由于
+\LAeq[5]{\LAm\LAA{\LAE_3}{\LAE_4}\LAO=
+\LAfiftyMatrixA{1&0&2&-4&1&0&0\\2&1&3&-6&0&1&0\\-1&-1&-1&2&0&0&1\\1&0&0&0&0&0&0\\0&1&0&0&0&0&0\\0&0&1&0&0&0&0\\0&0&0&1&0&0&0}
+\to
+\LAfiftyMatrixB{1&0&2&-4&1&0&0\\0&1&-1&2&-2&1&0\\0&-1&1&-2&1&0&1\\1&0&0&0&0&0&0\\0&1&0&0&0&0&0\\0&0&1&0&0&0&0\\0&0&0&1&0&0&0},}
+\LAeq[13]{\to
+\LAfiftyMatrixC{1&0&2&-4&1&0&0\\0&1&-1&2&-2&1&0\\0&0&0&0&-1&1&1\\1&0&0&0&0&0&0\\0&1&0&0&0&0&0\\0&0&1&0&0&0&0\\0&0&0&1&0&0&0}
+\to
+\LAfiftySplit{4}{3}{1&0&0&0&1&0&0\\0&1&0&0&-2&1&0\\0&0&0&0&-1&1&1\\1&0&-2&4&0&0&0\\0&1&1&-2&0&0&0\\0&0&1&0&0&0&0\\0&0&0&1&0&0&0}.}
+\par\vspace{15bp}
+\LAfiftyIndented{于是$\LAP=\LAcol{1&0&0\\-2&1&0\\-1&1&1}$，$\LAfiftyQ=\LAcol{1&0&-2&4\\0&1&1&-2\\0&0&1&0\\0&0&0&1}$，$\LAP\LAA\LAfiftyQ=\LAcol{1&0&0&0\\0&1&0&0\\0&0&0&0}$．}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_mat_find_adjugate]
+\setcounter{laSmall}{0}
+\LAparen{matrix_find_adjoint_calc}设$a$为任意常数，计算$\LAfiftyAdjA^*$；
+\LAfiftyIndented{\LAparen{matrix_find_adjoint_unknown}设$\LAA=\LAcol{1&1&1\\1&1&1\\1&1&1}$，求矩阵$\LAB$，使得$\LAB^*=\LAA$．}

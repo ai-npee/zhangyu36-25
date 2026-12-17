@@ -1,0 +1,63 @@
+% Printed 525 / physical 542. p524 ends “或” with no open TeX environment.
+\[
+ u(x,y)=\int_{x_0}^xP(x,y)\,\mathrm dx+\int_{y_0}^yQ(x_0,y)\,\mathrm dy.
+\]
+\begin{booktext}
+这里要求折线的路径应在 $D$ 内。
+
+以上公式得出的 $u(x,y)$ 再加任意常数 $C$ 就得到了所有原函数。
+
+\bookprinciple{法二}\quad 用凑微分法写出 $\mathrm d[u(x,y)]$（当然这需要一些技巧），在积分与路径无关条件下，有
+\[
+ \int_{L_{AB}}P\,\mathrm dx+Q\,\mathrm dy
+ =\int_{L_{AB}}\mathrm d[u(x,y)]
+ =\left.u(x,y)\right|_A^B=u(B)-u(A).
+\]
+\end{booktext}
+
+\bookneedspace{49mm}
+\begin{bookexample}[example-18-38]
+已知函数 $f(x)$ 具有一阶连续导数，且 $f(1)=1$。
+\SurfaceSecondLoopFrameA{设 $L$ 是绕原点一周的任意正向闭曲线，}\par
+\SurfaceSecondLoopFrameB{均有 $\displaystyle\oint_L\dfrac{x\,\mathrm dy-y\,\mathrm dx}{f(x)+y^2}=a$，}则 $a=$（\qquad）。
+\SurfaceSecondLoopCue
+\par\vspace{2mm}
+\bookchoices[mode=four,label=paren]{$0$}{$1$}{$\pi^2$}{$2\pi$}
+\bookrole{解}应选(D)。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $C$ 是任意一条不包含原点的封闭曲线，由题设可知
+\[
+ \oint_C\frac{x\,\mathrm dy-y\,\mathrm dx}{f(x)+y^2}=0.
+\]
+所以
+\[
+ \frac{\partial}{\partial y}\left[\frac{-y}{f(x)+y^2}\right]
+ =\frac{\partial}{\partial x}\left[\frac{x}{f(x)+y^2}\right].
+\]
+从而
+\[
+ 2f(x)-xf'(x)=0,
+\]
+故
+\[
+ \left[\frac{f(x)}{x^2}\right]'=0.
+\]
+考虑到 $f(1)=1$，得 $f(x)=x^2$。
+
+\bookproseparagraph 取 $L$ 为 $x^2+y^2=1$，正向，得
+\[
+\begin{aligned}
+ \text{原式}
+ &=\oint_L\frac{x\,\mathrm dy-y\,\mathrm dx}{f(x)+y^2}
+ =\oint_L\frac{x\,\mathrm dy-y\,\mathrm dx}{x^2+y^2}
+ =\oint_L x\,\mathrm dy-y\,\mathrm dx\\
+ &=\iint_{x^2+y^2\le1}(1+1)\,\mathrm dx\,\mathrm dy=2\pi.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+\begin{bookexample}[example-18-39]
+设函数 $f(x,y)$ 在平面 $\mathbb R^2$ 上存在连续偏导数，且只有唯一零点 $O(0,0)$，
+对任何包围 $O(0,0)$ 的光滑正向闭曲线 $C$，曲线积分
+$\displaystyle\oint_C\dfrac{x\,\mathrm dy-y\,\mathrm dx}{f(x,y)}=m$，$m$ 为常数。
+% True Example 18.39 remains open; p526 starts the two questions.

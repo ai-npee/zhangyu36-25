@@ -1,0 +1,32 @@
+% 2025 source physical 306, printed 289. Last source page of Chapter 11.
+\[
+ =\frac16-\frac1{4n^2\pi^2},
+\]
+所以 $\displaystyle\lim_{n\to+\infty}\int_0^1x^2\sin^2n\pi x\,\mathrm dx
+=\lim_{n\to+\infty}\left(\dfrac16-\dfrac1{4n^2\pi^2}\right)=\dfrac16$。
+\end{booknote}
+\end{bookexample}
+
+\Needspace{35mm}
+\begin{bookexample}[example-11-35]
+求极限 \IntEqKernelCue，其中函数 $f(x)$ 在 $[-1,1]$ 上连续。
+
+\bookrole{解}
+\[
+\begin{aligned}
+ &\lim_{h\to0^+}\int_{-1}^1\frac{h}{h^2+x^2}f(x)\,\mathrm dx\\
+ &=\lim_{h\to0^+}\int_{-1}^{-\sqrt h}\frac{h}{h^2+x^2}f(x)\,\mathrm dx
+   +\lim_{h\to0^+}\int_{-\sqrt h}^{\sqrt h}\frac{h}{h^2+x^2}f(x)\,\mathrm dx
+   +\lim_{h\to0^+}\int_{\sqrt h}^1\frac{h}{h^2+x^2}f(x)\,\mathrm dx\\
+ &=\lim_{h\to0^+}f(\xi_1)\int_{-1}^{-\sqrt h}\frac{h}{h^2+x^2}\,\mathrm dx
+   +\lim_{h\to0^+}f(\xi_2)\int_{-\sqrt h}^{\sqrt h}\frac{h}{h^2+x^2}\,\mathrm dx\\
+ &\quad+\lim_{h\to0^+}f(\xi_3)\int_{\sqrt h}^1\frac{h}{h^2+x^2}\,\mathrm dx
+    \quad(-1<\xi_1<-\sqrt h<\xi_2<\sqrt h<\xi_3<1)\\
+ &=\lim_{h\to0^+}f(\xi_1)\left.\arctan\frac{x}{h}\right|_{-1}^{-\sqrt h}
+   +\lim_{h\to0^+}f(\xi_2)\left.\arctan\frac{x}{h}\right|_{-\sqrt h}^{\sqrt h}
+   +\lim_{h\to0^+}f(\xi_3)\left.\arctan\frac{x}{h}\right|_{\sqrt h}^1\\
+ &=0+\pi f(0)+0=\pi f(0).
+\end{aligned}
+\]
+\end{bookexample}
+% The Chapter 11 source closes here. Paper 290 is not part of Chapter 11.

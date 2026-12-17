@@ -1,0 +1,55 @@
+% Source page: pages-087
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{144}
+  \node[guideprimary,minimum width=60mm] (goal) at (82,0)
+    {\DiffToBody{5}{5. 函数在一点求导的问题}};
+  \bookmapdetailprompt{goal}
+  \node[guideleaf,text width=34mm] (relation) at (26,22) {\DiffMapTitle{5-relation}{\DiffRelationTitle}};
+  \node[guideleaf,text width=35mm] (abs) at (78,22) {\DiffMapTitle{5-absolute}{\DiffAbsoluteTitle}};
+  \node[guideleaf,text width=48mm] (piece) at (137,22) {\DiffMapTitle{5-piecewise}{\DiffPiecewiseTitle{\\}}};
+  \draw[guideedge] (goal.south)--(82,16) (26,16)--(137,16)
+    (relation.north)--(26,16) (abs.north)--(78,16) (piece.north)--(137,16);
+  \node[guidepanel,text width=34mm] (rbody) at (26,38)
+    {在一个具体函数 $f(x)$ 求导时。\par
+    \begin{bookquestions}[nosep,labelindent=0pt,labelwidth=1.6em,labelsep=.16em,leftmargin=1.76em]
+    \item $f'(x_0)$ 是指 $x_0$ 点处的导数。
+    \item $f'(x)$ 是指 $f(x)$ 用求导法则求出的导函数，也就是求导法则成立时的导函数表达式。
+    \item 当 $f'(x)$ 这个表达式在 $x_0$ 处无定义时，也就是求导法则在 $x_0$ 处不成立，并不是说 $f(x)$ 在 $x_0$ 处不可导，也即 $f'(x_0)$ 不一定不存在，要用定义求 $f'(x_0)$
+    \end{bookquestions}};
+  \node[guidepanel,font=\zhangyuSong\fontsize{9.1bp}{14.7bp}\selectfont,text width=55mm] (abody) at (75,38)
+    {\begin{bookquestions}[nosep,labelindent=0pt,labelwidth=1.6em,labelsep=.16em,leftmargin=1.76em]
+    \item 设 $F(x)=f(x)g(x)$，$f(x)$ 在 $x_0$ 处连续不可导，$g(x)$ 在 $x_0$ 处可导，则 $F(x)$ 在 $x_0$ 处可导 $\Leftrightarrow g(x_0)=0$。\par
+    特别地，若 $F(x)=|x-x_0|g(x)$，则 $F(x)$ 在 $x_0$ 处可导 $\Leftrightarrow g(x_0)=0$。
+    \item $|f(x)|=\sqrt{f^2(x)}$，且\par
+    $\begin{gathered}
+    \big[|f(x)|\big]'=\big[\sqrt{f^2(x)}\big]'\\
+    =\frac{1}{2\sqrt{f^2(x)}}\cdot2f(x)f'(x)\\
+    =\frac{f(x)f'(x)}{|f(x)|}.
+    \end{gathered}$
+    \end{bookquestions}};
+  \node[guidepanel,font=\zhangyuSong\fontsize{9.15bp}{14.7bp}\selectfont,text width=55mm] (pbody) at (135,42)
+    {\DiffOscillatoryOverview};
+  \draw[guideedge] (relation.south)--(rbody.north) (abs.south)--(abs.south |- abody.north)
+    (piece.south)--(piece.south |- pbody.north);
+\end{bookguidedmap}
+
+\DiffMajorHeading{1}{微分：一阶泰勒公式}{微分——一阶泰勒公式}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $f'(x_0)$ 存在时，函数 $f(x)$ 在点 $x_0$ 的微分是
+$\left.\mathrm d[f(x)]\right|_{x=x_0}=f'(x_0)\Delta x=f'(x_0)\mathrm dx$，即
+\[
+\DiffLinearApproximation
+\]
+\bookproseparagraph 这是微分公式，也是一阶泰勒公式。
+
+\bookproseparagraph 下面的\bookcrossref{example-3-1}{例 3.1} 要字字推敲，熟练掌握。
+\end{bookcjkbody}
+
+\begin{bookexample}[example-3-1]
+证明：函数 $f(x)$ 可微的充分必要条件是 $f(x)$ 可导，且 $\mathrm d[f(x)]=f'(x)\mathrm dx$。
+\bookrole{证}充分性。对任意 $x_0$，因为 $\lim_{\Delta x\to0}\frac{f(x)-f(x_0)}{\Delta x}=f'(x_0)$，所以
+\[
+\frac{f(x)-f(x_0)}{\Delta x}=f'(x_0)+o(1)\ (\Delta x\to0),
+\]
+即 $\DiffLinearApproximation$

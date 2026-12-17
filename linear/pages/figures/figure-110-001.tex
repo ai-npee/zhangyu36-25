@@ -1,0 +1,33 @@
+% The row and column arrows are native paths outside the tinted text; the matrices are TeX.
+\LArow[1]{\centering\begin{tikzpicture}[baseline=(a.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node (a) at(0,0){\resizebox{.975\linewidth}{!}{$\displaystyle
+\LEz-\LEsd\LAE =
+\begin{bmatrix}
+ A_{11}-\LEsd&A_{21}&\cdots&A_{n1}\\
+ k_2A_{11}&k_2A_{21}-\LEsd&\cdots&k_2A_{n1}\\
+ \vdots&\vdots&&\vdots\\
+ k_nA_{11}&k_nA_{21}&\cdots&k_nA_{n1}-\LEsd
+\end{bmatrix}
+\quad\longrightarrow\quad
+\begin{bmatrix}
+ A_{11}-\LEsd&A_{21}&\cdots&A_{n1}\\
+ k_2\LEsd&-\LEsd&\cdots&0\\
+ \vdots&\vdots&&\vdots\\
+ k_n\LEsd&0&\cdots&-\LEsd
+\end{bmatrix}$}};
+\node[lanote,anchor=east](r) at([xshift=46bp,yshift=-33bp]a.north west){$(-k_2)$ 倍加至};
+\node[lanote,anchor=east](s) at([xshift=46bp,yshift=15bp]a.south west){$(-k_n)$ 倍加至};
+\draw[latip]([xshift=56bp,yshift=-10bp]a.north west) to[bend right=17]([xshift=57bp,yshift=-43bp]a.north west);
+\draw[latip]([xshift=57bp,yshift=-21bp]a.north west) to[bend right=15]([xshift=57bp,yshift=8bp]a.south west);
+\node[lanote](t) at([xshift=-77bp,yshift=11bp]a.north east){$k_2$ 倍加至};
+\node[lanote](w) at([xshift=-34bp,yshift=11bp]a.north east){$k_n$ 倍加至};
+\draw[latip](t.south east) to[bend right=14](t.south west);
+\draw[latip](w.south east) to[bend left=14]([xshift=-100bp]a.north east);
+\end{tikzpicture}\par}
+\LAeq[2]{\longrightarrow
+\begin{bmatrix}
+ A_{11}-\LEsd+k_2A_{21}+\cdots+k_nA_{n1}&A_{21}&\cdots&A_{n1}\\
+ 0&-\LEsd&\cdots&0\\
+ \vdots&\vdots&&\vdots\\
+ 0&0&\cdots&-\LEsd
+\end{bmatrix},}

@@ -1,0 +1,54 @@
+% Original physical 437 / printed 420. Example 16.22 continues to 421.
+\begin{bookexample}[example-16-20]
+设 $p$ 为常数，判别级数 $\displaystyle\sum_{n=1}^\infty
+ \dfrac{(\sqrt{n+1}-\sqrt n)^p}{n}$ 的敛散性。
+\bookrole{解}当 $n\to\infty$ 时，
+\[
+ \frac{(\sqrt{n+1}-\sqrt n)^p}{n}
+ =\frac1{n(\sqrt{n+1}+\sqrt n)^p}\sim\frac1{2^p\cdot n^{1+\frac p2}},
+\]
+因此当 $1+\dfrac p2>1$，即 $p>0$ 时，级数
+$\displaystyle\sum_{n=1}^\infty\dfrac{(\sqrt{n+1}-\sqrt n)^p}{n}$ 收敛；
+当 $1+\dfrac p2\le1$，即 $p\le0$ 时，级数
+$\displaystyle\sum_{n=1}^\infty\dfrac{(\sqrt{n+1}-\sqrt n)^p}{n}$ 发散。
+\end{bookexample}
+
+\begin{bookexample}[example-16-21]
+设 $p$ 为常数，判别级数 $\displaystyle\sum_{n=1}^\infty
+ \left[\frac1{n^p}-\frac1{(n+1)^p}\right]$ 的敛散性。
+\bookrole{解}当 $n\to\infty$ 时，
+\[
+ \frac1{n^p}-\frac1{(n+1)^p}
+ =\frac{(n+1)^p-n^p}{n^p(n+1)^p}\sim\frac{pn^{p-1}}{n^{2p}}=\frac p{n^{p+1}},
+\]
+因此当 $p+1\ge1$，即 $p\ge0$ 时，级数
+$\displaystyle\sum_{n=1}^\infty\left[\dfrac1{n^p}-\dfrac1{(n+1)^p}\right]$ 收敛；
+当 $p+1<1$，即 $p<0$ 时，级数
+$\displaystyle\sum_{n=1}^\infty\left[\dfrac1{n^p}-\dfrac1{(n+1)^p}\right]$ 发散。
+\end{bookexample}
+
+\begin{bookexample}[example-16-22]
+设 $a$ 为正数，若级数 $\displaystyle\sum_{n=1}^\infty\dfrac{a^nn!}{n^n}$ 收敛，而
+$\displaystyle\sum_{n=2}^\infty\dfrac{\sqrt{n+2}-\sqrt{n-2}}{n^a}$ 发散，则\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{$0<a\le\dfrac12$}{$\dfrac12<a<\mathrm e$}{$a>\mathrm e$}{$a=\mathrm e$}
+\bookrole{解}应选（A）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 记 $b_n=\dfrac{a^nn!}{n^n}$，由于
+$\displaystyle\lim_{n\to\infty}\dfrac{b_{n+1}}{b_n}
+=\lim_{n\to\infty}\dfrac{a}{(1+\frac1n)^n}=\dfrac{a}{\mathrm e}$，
+故当 $0<a<\mathrm e$ 时，级数收敛，当 $a>\mathrm e$ 时，级数发散。
+
+\bookproseparagraph 当 $a=\mathrm e$ 时，比值判别法失效，但是，因为
+$\dfrac{b_{n+1}}{b_n}=\dfrac{\mathrm e}{(1+\frac1n)^n}>1$，
+即数列 $\{b_n\}$ 严格单调递增，而 $b_1=\mathrm e>0$，所以当 $n\to\infty$ 时，
+级数 $\displaystyle\sum_{n=1}^\infty b_n$ 的一般项 $b_n$ 不趋于零，故 $a=\mathrm e$ 时级数发散。
+
+\bookproseparagraph 综上，当 $0<a<\mathrm e$ 时，级数 $\displaystyle\sum_{n=1}^\infty\dfrac{a^nn!}{n^n}$ 收敛，
+当 $a\ge\mathrm e$ 时，级数 $\displaystyle\sum_{n=1}^\infty\dfrac{a^nn!}{n^n}$ 发散。
+
+\bookproseparagraph 又当 $n\to\infty$ 时，
+\[
+ \frac{\sqrt{n+2}-\sqrt{n-2}}{n^a}
+ =\frac4{n^a(\sqrt{n+2}+\sqrt{n-2})}\sim\frac2{n^{a+\frac12}},
+\]
+\end{bookcjkbody}

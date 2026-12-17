@@ -1,0 +1,69 @@
+% Source page: pages-192; scan physical page 209.
+\[
+\begin{aligned}
+ &=\lim_{n\to\infty}\mathrm e^{\sum_{k=0}^{n-1}\ln(1+\frac kn)\frac1n}
+ =\mathrm e^{\int_0^1\ln(1+x)\,\mathrm dx}=\frac4{\mathrm e}.
+\end{aligned}
+\]
+\end{bookexample}
+
+\BookMapSection[放缩型（凑不成 i/n）][riemann-map-squeeze][\hypertarget{riemann-body-squeeze}{}]{\EightNameSqueeze}{}
+\begin{bookquestions}
+\item \EightChoiceLink{squeeze-rule}{夹逼准则}。\hspace{4.5mm}%
+\begin{tikzpicture}[x=1mm,y=-1mm,text=bookblue,baseline={([yshift=-.5mm]squeezeIntro.base)},
+  font=\zhangyuHand\fontsize{9bp}{12.5bp}\selectfont]
+  \draw[bookblue,line width=.4bp,-{Stealth[length=2mm]}] (0,5.9)--(13,5.9);
+  \node[anchor=north west,inner sep=0] (squeezeIntro) at (16,0)
+    {如 $\displaystyle\lim_{n\to\infty}\left(\frac n{n^2+1}+\frac n{n^2+2}+\cdots+\frac n{n^2+n}\right)
+       =\lim_{n\to\infty}\sum_{i=1}^n\frac n{n^2+i}$，};
+  \node[anchor=west,inner sep=0] (op) at (16,17) {有};
+  \node[ellipse,draw=bookblue,inner sep=.6mm,right=1.15mm of op] (lower)
+    {$\displaystyle\frac{n^2}{n^2+n}$};
+  \node[inner xsep=.7mm,right=0pt of lower] (mid)
+    {$\displaystyle <\sum_{i=1}^n\frac n{n^2+i}<$};
+  \node[ellipse,draw=bookblue,inner sep=.6mm,right=0pt of mid] (upper)
+    {$\displaystyle\frac{n^2}{n^2+1}$};
+  \node[inner sep=.8mm,right=.55mm of upper] (fin)
+    {从而 $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\frac n{n^2+i}=1$。};
+  \foreach \bound in {lower,upper}
+    \draw[bookblue,line width=.37bp,-{Stealth[length=1.6mm]}]
+    (\bound.south) to[out=-70,in=172] ([xshift=4mm,yshift=-4.5mm]\bound.south)
+    node[right,inner sep=.4mm]{极限为 1};
+\end{tikzpicture}\par
+
+如通项中含 $n^2+i$，则凑不成 $\dfrac in$，这时考虑对通项放缩，用夹逼准则。
+\item \EightChoiceLink{squeeze-sum}{放缩后再凑 $\dfrac in$}。
+
+如通项中含 $\dfrac{i^2+1}{n^2}$，虽凑不成 $\dfrac in$，但放缩为 $\left(\dfrac in\right)^2<\dfrac{i^2+1}{n^2}<\left(\dfrac{i+1}n\right)^2$，则可凑成 $\dfrac in$。
+\end{bookquestions}
+
+\begin{bookexample}[example-8-2]
+设 $f(x)=x^2$，$f[\varphi(x)]=-x^2+2x+3$ 且 $\varphi(x)\ge0$，则\par\nopagebreak[4]\noindent
+$\displaystyle\lim_{n\to\infty}\frac1{n^3}\sum_{i=1}^n i^2(n-i)\cdot\frac1{n+\varphi(x)}={}$\bookchoiceblank。
+\bookchoices[mode=four,label=paren]
+  {$\dfrac1{12}$}
+  {$\dfrac16$}
+  {$\dfrac13$}
+  {$\dfrac23$}
+\bookrole{解} 应选(A)。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题设，$f[\varphi(x)]=\varphi^2(x)=-x^2+2x+3$，且 $\varphi(x)\ge0$，则
+\[
+\varphi(x)=\sqrt{-x^2+2x+3},
+\]
+其中 $-x^2+2x+3\ge0$，即 $(x-3)(x+1)\le0$，解得 $-1\le x\le3$，此为 $\varphi(x)$ 的定义域。
+
+\bookproseparagraph 又 $(-x^2+2x+3)'=-2x+2\booklongequal{\text{令}}0$，解得 $x=1$，故当 $-1\le x<1$ 时，导数大于 0；当 $1<x\le3$ 时，导数小于 0。所以 $\varphi(1)=2$ 为最大值，$\varphi(-1)=\varphi(3)=0$ 为最小值，即 $[0,2]$ 为 $\varphi(x)$ 的值域。
+
+\bookproseparagraph 又
+\[
+\sum_{i=1}^n\left(\frac in\right)^2\left(1-\frac in\right)\frac1{n+2}
+\le\frac1{n^3}\sum_{i=1}^n i^2(n-i)\cdot\frac1{n+\varphi(x)}
+\le\sum_{i=1}^n\left(\frac in\right)^2\left(1-\frac in\right)\frac1n,
+\]
+且
+\[
+\lim_{n\to\infty}\sum_{i=1}^n\left(\frac in\right)^2\left(1-\frac in\right)\frac1n
+=\int_0^1x^2(1-x)\,\mathrm dx=\frac1{12},
+\]

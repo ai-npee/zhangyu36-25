@@ -1,0 +1,44 @@
+% Source page: pages-130. Actual shared trunks have one paint path each.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{165}
+  \node[guideprimary,minimum width=118mm,font=\BookSectionHeadingFont\fontsize{11bp}{14bp}\selectfont] (goal) at (87,0)
+    {\hyperref[mvt-body-derivative-equalities]{3. 证明含 $f^{(n)}(x)$（$n=1,2,\ldots$）的等式或不等式在 $\xi$ 点成立}};
+  \SixColumnPrompt{goal}
+  \node[guideleaf,text width=34mm] (one) at (35,23)
+    {\booknavigationanchor{mvt-map-derivative-behavior}\hyperref[mvt-body-derivative-behavior]{3.1 用极限、导数}\\
+    \hyperref[mvt-body-derivative-behavior]{研究函数性态}};
+  \node[guideleaf,text width=26mm] (two) at (77,23)
+    {\hyperref[mvt-body-lagrange]{3.2 用拉格朗}\\\hyperref[mvt-body-lagrange]{日中值定理}};
+  \node[guideleaf,text width=24mm] (three) at (114,23)
+    {\hyperref[mvt-body-cauchy]{3.3 用柯西}\\\hyperref[mvt-body-cauchy]{中值定理}};
+  \node[guideleaf,minimum width=34mm] (four) at (150,23)
+    {\hyperlink{mvt-body-taylor}{3.4 用泰勒公式}};
+  \coordinate (upperbus) at ($(goal.south)!.5!(goal.south |- one.north)$);
+  \draw[guideedge] (goal.south)--(upperbus) (one.north |- upperbus)--(four.north |- upperbus);
+  \foreach\n in {one,two,three,four}{\draw[guideedge] (\n.north |- upperbus)--(\n.north);}
+  \node[guideleaf,minimum width=17mm] (limit) at (22,49)
+    {\booknavigationanchor{mvt-behavior-limits-map}\hyperref[mvt-behavior-limits-body]{用极限}};
+  \node[guideleaf,minimum width=17mm] (derivative) at (49,49)
+    {\booknavigationanchor{mvt-behavior-derivative-map}\hyperref[mvt-behavior-derivative-body]{用导数}};
+  \coordinate (lowerbus) at ($(one.south)!.5!(one.south |- limit.north)$);
+  \draw[guideedge] (one.south)--(lowerbus) (limit.north |- lowerbus)--(derivative.north |- lowerbus)
+    (limit.north |- lowerbus)--(limit.north) (derivative.north |- lowerbus)--(derivative.north);
+  \node[guideleaf,minimum width=50mm] (lagrange) at (91,68)
+    {\booknavigationanchor{mvt-map-lagrange}\hyperref[mvt-body-lagrange]{3.2 用拉格朗日中值定理}};
+  \node[guidepanel,text width=127mm,font=\zhangyuSong\fontsize{9.4bp}{13.6bp}\selectfont] (detail) at (91,84){%
+\begin{bookquestions}
+\item 定理。设函数 $f(x)$ 满足：\bookcircled{1}在区间 $[a,b]$ 上连续；\bookcircled{2}在区间 $(a,b)$ 内可导。则存在 $\xi\in(a,b)$，使得 $\displaystyle f'(\xi)=\frac{f(b)-f(a)}{b-a}$。
+\item 设 $f(x)$ 可导，则 $f(x)=C$，$x\in(a,b)\Leftrightarrow f'(x)=0$，$x\in(a,b)$。
+\item 写成 $f(x)-f(a)=f'(\xi)(x-a)$。\\
+常用于 $\begin{cases}\text{出现“$f-f$”或“$f-0$”，}\\\text{出现 $f$ 与 $f'$ 的关系。}\end{cases}$
+\item 写成 $\displaystyle\frac{f(b)-f(a)}{b-a}=f'(\xi)$。\\
+常用于出现“曲线在一点的切线斜率”。
+\item 写成 $f(x)-f(a)=f'[a+\theta(x-a)](x-a)$ 或 $f(x)-f(0)=f'(\theta x)x$，$0<\theta<1$。\\
+常用于求中值点的极限位置。
+\item 写成 $\displaystyle\int_a^x f(t)\,\mathrm dt-\int_a^a f(t)\,\mathrm dt=f(\xi)(x-a)$（$\xi$ 介于 $a,x$ 之间）。\\
+这就是推广的积分中值定理。
+\end{bookquestions}
+  };
+  \draw[guideedge] (lagrange.south)--(detail.north);
+\end{bookguidedmap}
+\end{booktext}

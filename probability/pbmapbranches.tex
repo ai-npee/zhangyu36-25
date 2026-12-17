@@ -1,0 +1,9 @@
+% Fine subdivisions in the distribution map, continuing to printed page 21.
+\newcounter{pbbranch}[pbminor]
+\newcommand\pbBranchBox[6]{%
+ \stepcounter{pbbranch}%
+ \node[pbsmall,pbframe,densely dashed,minimum width=#3*.1316mm,minimum height=8.3mm,font=\pbsize{8.6}{11}]at(#1,#2)
+ {\phantomsection\label{#4}\ProbLink{#5}{\arabic{pbmajor}.\arabic{pbminor}.\arabic{pbbranch}\enspace #6}};}
+\newcommand\pbObjectiveArrow[4]{%
+ \draw[pbblue,line width=.54bp,-{Stealth[length=7bp,width=6bp]}](#1,#3)--(#2,#3)
+ node[midway,above=1.9bp,inner sep=0pt,text=pbblue,font=\kaishu\pbsize{8.5}{9}]{\ProbLink{#4}{盯住目标}};}

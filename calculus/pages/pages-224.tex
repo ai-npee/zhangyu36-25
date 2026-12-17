@@ -1,0 +1,63 @@
+% 2025 source physical 241, printed 224.
+\[
+ \begin{aligned}
+  &=\int\frac{t^2-1}{t^3-3t}\cdot\frac{t^4-3t^2}{(t^2-1)^2}\,\mathrm dt
+   =\int\frac t{t^2-1}\,\mathrm dt\\
+  &=\frac12\ln|t^2-1|+C=\frac12\ln|(x-y)^2-1|+C.
+ \end{aligned}
+\]
+\end{bookexample}
+
+\booknumberedheading{若 $F(x,y)=0$ 比较复杂，可考虑用公式法
+  $\dfrac{\mathrm dy}{\mathrm dx}=-\dfrac{F_x'}{F_y'}$，并变形出欲求积分。}
+\end{booknumberedheadings}
+\begin{bookexample}[example-9-23]
+设 $y=y(x)$ 由方程 $y^3+xy-1=0$ 所确定，求 $\displaystyle\int y^2\,\mathrm dx$。
+
+\bookrole{解} 令 $F(x,y)=y^3+xy-1$，则
+\[
+ \frac{\mathrm dy}{\mathrm dx}=-\frac{F_x'}{F_y'}
+ =-\frac{y}{3y^2+x}=-\frac{y^2}{3y^3+xy}=-\frac{y^2}{2y^3+1},
+\]
+即 $-(2y^3+1)\,\mathrm dy=y^2\,\mathrm dx$，故
+\[
+ \int y^2\,\mathrm dx=-\int(2y^3+1)\,\mathrm dy=-\frac24y^4-y+C=-\frac12y^4-y+C.
+\]
+\end{bookexample}
+
+\IntCalcSection{8}{求出原函数并计算积分值}{求出原函数并计算积分值}
+\begin{booktext}
+显然，用牛顿–莱布尼茨公式即可解决。
+\end{booktext}
+\subsection{定积分的牛顿–莱布尼茨公式}
+\begin{booktext}
+设函数 $F(x)$ 是连续函数 $f(x)$ 在 $[a,b]$ 上的一个原函数，则
+\[
+ \int_a^b f(x)\,\mathrm dx=\left.F(x)\right|_a^b=F(b)-F(a).
+\]
+\end{booktext}
+\subsection{反常积分收敛时的牛顿–莱布尼茨公式}
+\begin{booknumberedheadings}
+\booknumberedheading{设 $F(x)$ 是 $f(x)$ 在相应区间上的一个原函数，则}
+\[
+\begin{gathered}
+ \int_a^{+\infty}f(x)\,\mathrm dx=\lim_{x\to+\infty}F(x)-F(a),\qquad
+ \int_{-\infty}^b f(x)\,\mathrm dx=F(b)-\lim_{x\to-\infty}F(x),\\
+ \int_{-\infty}^{+\infty}f(x)\,\mathrm dx
+ =\int_{-\infty}^{x_0}f(x)\,\mathrm dx+\int_{x_0}^{+\infty}f(x)\,\mathrm dx.
+\end{gathered}
+\]
+\booknumberedheading{设 $F(x)$ 是 $f(x)$ 在相应区间上的一个原函数，$x_0$ 为 $f(x)$ 的瑕点。}
+若 $x=a$ 是唯一瑕点，则
+\[
+ \int_a^b f(x)\,\mathrm dx=F(b)-\lim_{x\to a^+}F(x);
+\]
+若 $x=b$ 是唯一瑕点，则
+\[
+ \int_a^b f(x)\,\mathrm dx=\lim_{x\to b^-}F(x)-F(a);
+\]
+若 $x=c\in(a,b)$ 是唯一瑕点，则
+\[
+ \int_a^b f(x)\,\mathrm dx=\int_a^c f(x)\,\mathrm dx+\int_c^b f(x)\,\mathrm dx.
+\]
+\end{booknumberedheadings}

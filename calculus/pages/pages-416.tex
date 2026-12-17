@@ -1,0 +1,56 @@
+% Original physical 433 / printed 416. Continues the actual answer in Example 16.11.
+\[
+ \frac1{(\ln n)^{\ln n}}
+ =\frac1{\mathrm e^{\ln n\ln(\ln n)}}
+ =\frac1{n^{\ln(\ln n)}}<\frac1{n^2},
+\]
+由于 $\displaystyle\sum_{n=4}^\infty\frac1{n^2}$ 收敛，故由比较判别法知，
+$\displaystyle\sum_{n=4}^\infty\frac1{(\ln n)^{\ln n}}$ 收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-16-12]
+判别级数 $\displaystyle\sum_{n=1}^\infty
+ \left(n^{\frac{n^2}{1+\frac1{n^2}}}-1\right)$ 的敛散性。
+\bookrole{解}由于
+\[
+ \lim_{n\to\infty}\left(n^{\frac{n^2}{1+\frac1{n^2}}}-1\right)
+ =\lim_{n\to\infty}\left(\mathrm e^{\frac{n^2\ln n}{1+\frac1{n^2}}}-1\right)
+ =\lim_{n\to\infty}\left(\mathrm e^{\frac{n^4\ln n}{1+n^2}}-1\right)\ne0,
+\]
+故级数 $\displaystyle\sum_{n=1}^\infty\left(n^{\frac{n^2}{1+\frac1{n^2}}}-1\right)$ 发散。
+\end{bookexample}
+
+\begin{bookexample}[example-16-13]
+判别级数 $\displaystyle\sum_{n=1}^\infty
+ \left(\sqrt[n]{a}-\sqrt{1+\frac1n}\right)\ (a>0)$ 的敛散性。
+\bookrole{解}由于
+\[
+\begin{aligned}
+ \sqrt[n]{a}-\sqrt{1+\frac1n}
+ &=\mathrm e^{\frac1n\ln a}-\left(1+\frac1n\right)^{\frac12}\\
+ &=\left[1+\frac1n\ln a+\frac1{2n^2}\ln^2a+o\left(\frac1{n^2}\right)\right]
+ -\left[1+\frac1{2n}-\frac1{8n^2}+o\left(\frac1{n^2}\right)\right]\\
+ &=\left(\ln a-\frac12\right)\frac1n+
+ \left(\frac{\ln^2a}{2}+\frac18\right)\frac1{n^2}+o\left(\frac1{n^2}\right)\quad(n\to\infty),
+\end{aligned}
+\]
+所以当 $a=\sqrt{\mathrm e}$ 时，级数 $\displaystyle\sum_{n=1}^\infty
+ \left(\sqrt[n]{a}-\sqrt{1+\dfrac1n}\right)$ 收敛；当 $a\ne\sqrt{\mathrm e}$ 时，
+级数 $\displaystyle\sum_{n=1}^\infty\left(\sqrt[n]{a}-\sqrt{1+\dfrac1n}\right)$ 发散。
+\end{bookexample}
+
+\begin{bookexample}[example-16-14]
+判别级数 $\displaystyle\sum_{n=1}^\infty\left[
+ \left(n+\frac12\right)\ln\left(1+\frac1n\right)-1\right]$ 的敛散性。
+\bookrole{解}由于
+\[
+\begin{aligned}
+ \left(n+\frac12\right)\ln\left(1+\frac1n\right)-1
+ &=\left(n+\frac12\right)\left[\frac1n-\frac1{2n^2}+\frac1{3n^3}
+ +o\left(\frac1{n^3}\right)\right]-1\\
+ &=\frac1{12}\cdot\frac1{n^2}+o\left(\frac1{n^2}\right)\quad(n\to\infty),
+\end{aligned}
+\]
+故级数 $\displaystyle\sum_{n=1}^\infty\left[
+ \left(n+\frac12\right)\ln\left(1+\frac1n\right)-1\right]$ 收敛。
+\end{bookexample}

@@ -1,0 +1,50 @@
+% 原印108：十条特征向量命题、七条矩阵方程命题，及原例引。
+\begin{lamap}{175}{1850}{188}
+\begin{scope}[every node/.append style={font=\LAsize{7.8}{11.6}}]
+\node[laroot](u)at(681,214){\LEmap{vectors}{3}{利用特征向量命题}};
+\draw[latip]([xshift=16mm]u.east)--(u.east);
+\node[lanote,above]at([xshift=10mm]u.east){细节处理};
+\node[laleaf,anchor=north,text width=22mm](a)at(285,290){\LEmapterm{eigen_v_1}{1}{$\LExi\ne\LAZ$ 是 $\LAA$ 的属于 $\lambda_0$ 的特征向量 $\iff$ $\LExi$ 是 $(\LEi0)\LEx=\LAZ$ 的非零解}};
+\node[laleaf,anchor=north,text width=17mm](c)at(464,290){\LEmapterm{eigen_v_3}{3}{$k$ 重特征值 $\lambda$ 至多只有 $k$ 个线性无关的特征向量（$k\ge2$）}};
+\node[laleaf,anchor=north,text width=25mm](e)at(659,290){\LEmapterm{eigen_v_5}{5}{若 $\LExi_1,\LExi_2$ 是 $\LAA$ 的属于同一特征值 $\lambda$ 的特征向量，则当 $k_1k_2\ne0$ 时，非零向量 $k_1\LExi_1+k_2\LExi_2$ 仍是属于 $\lambda$ 的特征向量}};
+\node[laleaf,anchor=north,text width=17mm](g)at(870,290){\LEmapterm{eigen_v_7}{7}{若 $\LExi$ 是 $\LAA$ 的属于 $\lambda_1$ 的特征向量，$\lambda_1\ne\lambda_2$，则 $\LExi$ 不是 $\lambda_2$ 的特征向量}};
+\node[laleaf,anchor=north,text width=26mm](i)at(1090,290){\LEmapterm{eigen_v_9}{9}{设 $n$ 阶矩阵 $\LAA,\LEa$ 满足 $\LAA\LEa=\LEa\LAA$，且 $\LAA$ 有 $n$ 个互不相同的特征值，则 $\LAA$ 的特征向量都是 $\LEa$ 的特征向量}};
+\node[laleaf,anchor=north,text width=10mm](b)at(238,558){\LEmapterm{eigen_v_2}{2}{单根恰有 $1$ 个线性无关的特征向量}};
+\node[laleaf,anchor=north,text width=15mm](d)at(353,558){\LEmapterm{eigen_v_4}{4}{若 $\LExi_1,\LExi_2$ 属于不同特征值 $\lambda_1,\lambda_2$，则 $\LExi_1,\LExi_2$ 线性无关}};
+\node[laleaf,anchor=north,text width=17mm](f)at(503,558){\LEmapterm{eigen_v_6}{6}{若 $\LExi_1,\LExi_2$ 属于不同特征值 $\lambda_1,\lambda_2$，当 $k_1,k_2$ 均非零时，$k_1\LExi_1+k_2\LExi_2$ 不是 $\LAA$ 的任何特征值的特征向量}};
+\node[laleaf,anchor=north,text width=46mm](h)at(771,558){\LEmapterm{eigen_v_8}{8}{若 $\LAA$ 只有 $1$ 个线性无关的特征向量，即 $\displaystyle\sum_{i=1}^m[n-r(\LEi i)]=1$，其中 $\lambda_i$（$i=1,2,\ldots,m$）是 $\LAA$ 的 $m$ 个不同特征值，故只能有一个 $\lambda_k$（$1\le k\le m$）使 $r(\LEi k)=n-1$，而其余为 $n$，与 $r(\LEi i)<n$ 矛盾；故只有一个 $\lambda_k$，为 $n$ 重根．}};
+\node[laleaf,anchor=north,text width=26mm](j)at(1104,558){\LEmapterm{eigen_v_10}{10}{若 $r(\LAA)+r(\LEa)<n$，则 $\LAA\LEx=\LAZ$、$\LEa\LEx=\LAZ$ 至少有一个非零公共解 $\LExi$}};
+\LErail{u}{268}{238}{1228}
+\foreach \p in {a,c,e,g,i}{\LEdrop{\p}{268}}
+\draw[laedge](382,268)|-(238,513)--(b.north) (543,268)|-(353,525)--(d.north)
+ (771,268)|-(503,536)--(f.north) (965,268)|-(771,546)--(h.north)
+ (1228,268)|-(1104,546)--(j.north);
+\node[laleaf,anchor=north west](cmp)at(214,930){\resizebox{112mm}{!}{$\LAA\left\{\begin{aligned}
+&\lambda_1\ne\lambda_2\Rightarrow\LExi_1,\LExi_2\text{线性无关}
+ \Rightarrow k_1\LExi_1+k_2\LExi_2\ (k_1,k_2\ne0)\text{不是 }\LAA\text{ 的任何特征值的 }\LExi,\\
+&\lambda_1=\lambda_2\Rightarrow
+ \left.\begin{array}{l}\LExi_1,\LExi_2\text{ 线性无关，}\\\LExi_1,\LExi_2\text{ 线性相关}\end{array}\right\}
+ \Rightarrow k_1\LExi_1+k_2\LExi_2\ (k_1,k_2\text{ 不同时为 }0)
+ \text{仍是 }\LAA\text{ 的属于 }\lambda_1\text{ 的 }\LExi
+\end{aligned}\right.$}};
+\draw[laedge](d.south)--(d.south|-cmp.north);
+\node[lanote](exam)at(492,1083){\bookcrossref{ex_eigen_5}{例7.5}，\bookcrossref{ex_eigen_6}{例7.6}};
+\draw[latip]([xshift=22mm]cmp.south west) to[bend right=13] (exam.west);
+\node[laroot](v)at(697,1130){\LEmap{equations}{4}{利用矩阵方程命题}};
+\draw[latip]([xshift=16mm]v.east)--(v.east);
+\node[lanote,above]at([xshift=10mm]v.east){细节处理};
+\node[laleaf,anchor=north,text width=31mm](m1)at(318,1203){\LEmapterm{eigen_m_1}{1}{创造或变形为 $\LAA\LEa=\LAO$，于是 $\LAA[\LAbe_1,\,\LAbe_2,\,\cdots,\LAbe_n]=[\LAZ,\,\LAZ,\,\cdots,\LAZ]$，即 $\LAA\LAbe_i=0\LAbe_i$（$i=1,2,\ldots,n$）；若 $\LAbe_i$ 为非零列向量，则它是属于 $\lambda=0$ 的特征向量}};
+\node[laleaf,anchor=north,text width=38mm](m3)at(612,1203){\LEmapterm{eigen_m_3}{3}{创造或变形为 $\LAA\LEa=\LEb$，于是 $\LAA[\LAbe_1,\,\LAbe_2,\,\cdots,\LAbe_n]=[\LAma\gamma_1,\,\LAma\gamma_2,\,\cdots,\LAma\gamma_n]$．若 $\LAma\gamma_i=\lambda_i\LAbe_i$，$\LAbe_i$ 为非零列向量，则 $\LAbe_i$ 是属于 $\lambda_i$ 的特征向量}};
+\node[laleaf,anchor=north,text width=22mm](m4)at(885,1203){\LEmapterm{eigen_m_4}{4}{创造或变形为 $\LAA\LEp=\LEp\LEa$，$\LEp$ 可逆 $\Rightarrow \LEp^{-1}\LAA\LEp=\LEa$ $\Rightarrow \LAA\sim\LEa\Rightarrow \lambda_{\LAA}=\lambda_{\LEa}$}};
+\node[laleaf,anchor=north,text width=25mm](m6)at(1100,1203){\LEmapterm{eigen_m_6}{6}{$\LAA$ 可逆且每行元素之和均为 $k$ 时，$\LAA^{-1}$ 的每行元素之和均为 $1/k$}};
+\node[laleaf,anchor=north,text width=41mm](m2)at(436,1526){\LEmapterm{eigen_m_2}{2}{若任意 $n$ 维 $\LExi\ne\LAZ$ 均为 $(\LEl)\LEx=\LAZ$ 的解，则令}\par
+ $\LAma e_1=\LAcol{1\\0\\\vdots\\0}$，$\LAma e_2=\LAcol{0\\1\\\vdots\\0}$，$\cdots$，$\LAma e_n=\LAcol{0\\\vdots\\0\\1}$，\par 
+ 且 $\LEa=[\LAma e_1,\,\LAma e_2,\,\cdots,\LAma e_n]$，于是 $(\LEl)\LEa=\LAO$；由 $\LEa$ 可逆得 $\LEl=\LAO$，即 $\LAA=\lambda\LAE$．};
+\node[laleaf,anchor=north,text width=42mm](m5)at(820,1526){\LEmapterm{eigen_m_5}{5}{若 $\LAA$ 每行元素之和均为 $k$，}\par
+ 则 $\LAA\LAcol{1\\1\\\vdots\\1}=k\LAcol{1\\1\\\vdots\\1}$，故 $k$ 是特征值，$\LAcol{1\\1\\\vdots\\1}$ 是对应的特征向量．};
+\node[laleaf,anchor=north,text width=24mm](m7)at(1115,1526){\LEmapterm{eigen_m_7}{7}{若 $\LAA$ 的每行元素之和均为 $k$，则 $\LAA^n$ 的每行元素之和均为 $k^n$}};
+\LErail{v}{1185}{318}{1228}
+\foreach \q in {m1,m3,m4,m6}{\LEdrop{\q}{1185}}
+\draw[laedge](452,1185)|-(436,1508)--(m2.north) (997,1185)|-(820,1507)--(m5.north) (1228,1185)|-(1115,1507)--(m7.north);
+\end{scope}
+\end{lamap}

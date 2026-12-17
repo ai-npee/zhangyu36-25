@@ -1,0 +1,61 @@
+% Source page: pages-110 (printed)
+\begin{bookexample}[example-4-13]设函数 $y=y(x)$ 由参数方程
+$\begin{cases}x=e^t+t+1,\\y=6(t-1)e^t+t^2\end{cases}$ 确定，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren,content=math]
+{\left.\dfrac{\mathrm dy}{\mathrm dx}\right|_{x=2}=0,\quad \left.\dfrac{\mathrm d^2y}{\mathrm dx^2}\right|_{x=2}>0}
+{\left.\dfrac{\mathrm dy}{\mathrm dx}\right|_{x=2}=0,\quad \left.\dfrac{\mathrm d^2y}{\mathrm dx^2}\right|_{x=2}<0}
+{\left.\dfrac{\mathrm dy}{\mathrm dx}\right|_{x=2}\ne0,\quad \left.\dfrac{\mathrm d^2y}{\mathrm dx^2}\right|_{x=2}>0}
+{\left.\dfrac{\mathrm dy}{\mathrm dx}\right|_{x=2}\ne0,\quad \left.\dfrac{\mathrm d^2y}{\mathrm dx^2}\right|_{x=2}<0}
+\bookrole{解}应选(A)。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为 $x=e^t+t+1$ 单调递增，且当 $t=0$ 时，$x=2$。又
+\[
+\frac{\mathrm dy}{\mathrm dx}
+=\frac{\dfrac{\mathrm dy}{\mathrm dt}}{\dfrac{\mathrm dx}{\mathrm dt}}
+=\frac{[6(t-1)e^t+t^2]'}{(e^t+t+1)'}
+=\frac{6e^t+6(t-1)e^t+2t}{e^t+1}
+=\frac{6te^t+2t}{e^t+1},
+\]
+于是有
+\[
+\left.\frac{\mathrm dy}{\mathrm dx}\right|_{x=2}
+=\left.\frac{\mathrm dy}{\mathrm dx}\right|_{t=0}=0.
+\]
+\bookproseparagraph 再求其二阶导数，得
+\[
+\begin{aligned}
+\frac{\mathrm d^2y}{\mathrm dx^2}
+&=\frac{\mathrm d}{\mathrm dx}\left(\frac{\mathrm dy}{\mathrm dx}\right)
+=\frac{\dfrac{\mathrm d}{\mathrm dt}\left(\dfrac{\mathrm dy}{\mathrm dx}\right)}{\dfrac{\mathrm dx}{\mathrm dt}}
+=\frac{\left(\dfrac{6te^t+2t}{e^t+1}\right)'}{(e^t+t+1)'}\\
+&=\frac{\dfrac{(6te^t+6e^t+2)(e^t+1)-e^t(6te^t+2t)}{(e^t+1)^2}}{e^t+1}\\
+&=\frac{(6te^t+6e^t+2)(e^t+1)-e^t(6te^t+2t)}{(e^t+1)^3},
+\end{aligned}
+\]
+故
+\[
+\left.\frac{\mathrm d^2y}{\mathrm dx^2}\right|_{x=2}
+=\left.\frac{\mathrm d^2y}{\mathrm dx^2}\right|_{t=0}
+=\frac{8\times2}{2^3}=2>0.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\BookMapSection[反函数的二阶导]{\hypertarget{calc-body-8}{}\label{calc-label-8}\hyperlink{calc-map-8}{反函数的二阶导}}{}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 在 $y=f(x)$ 单调，且二阶可导的情况下，若 $f'(x)\ne0$，则存在反函数 $x=\varphi(y)$，记 $f'(x)=y'_x$，$\varphi'(y)=x'_y$，则有
+\[
+y'_x=\frac{\mathrm dy}{\mathrm dx}=\frac1{\dfrac{\mathrm dx}{\mathrm dy}}=\frac1{x'_y},
+\]
+\[
+\begin{aligned}
+y''_{xx}&=\frac{\mathrm d^2y}{\mathrm dx^2}
+=\frac{\mathrm d\left(\dfrac{\mathrm dy}{\mathrm dx}\right)}{\mathrm dx}
+=\frac{\mathrm d\left(\dfrac1{x'_y}\right)}{\mathrm dx}
+=\frac{\mathrm d\left(\dfrac1{x'_y}\right)}{\mathrm dy}\cdot\frac1{x'_y}\\
+&=-\frac1{(x'_y)^2}\cdot(x'_y)'_y\cdot\frac1{x'_y}
+=-\frac{x''_{yy}}{(x'_y)^2}\cdot\frac1{x'_y}
+=-\frac{x''_{yy}}{(x'_y)^3}.
+\end{aligned}
+\]

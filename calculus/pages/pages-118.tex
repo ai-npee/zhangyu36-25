@@ -1,0 +1,52 @@
+% Source page: pages-118 (printed); example 5.4 continues from 117.
+是\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{$[0,1)$}{$[1,+\infty)$}{$[1,2)$}{$[2,+\infty)$}
+\bookrole{解}应选（C）。
+\[
+f'(x)=(x^2+2x+a)\mathrm e^x,
+\]
+曲线无极值点，故 $\Delta=4-4a\leq0$，即 $a\geq1$。
+\[
+f''(x)=(x^2+4x+a+2)\mathrm e^x,
+\]
+曲线有拐点，故 $\Delta=16-4(a+2)>0$，即 $a<2$。故选（C）。
+\end{bookexample}
+
+\begin{bookexample}[example-5-5]
+\textbf{（仅数学一、数学二）}已知曲线 $y=f(x)$ 在点 $(0,1)$ 处的曲率圆方程为 $(x-1)^2+y^2=2$，且当 $x\to0$ 时，二阶可导函数 $f(x)$ 与 $a+bx+cx^2$ 的差为 $o(x^2)$，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]{$a=0,\ b=1,\ c=\dfrac32$}{$a=1,\ b=0,\ c=1$}{$a=1,\ b=1,\ c=-1$}{$a=1,\ b=0,\ c=-1$}
+\bookrole{解}应选（C）。
+
+由题意可知，点 $(0,1)$ 在曲线上，故 $f(0)=1$。
+
+对曲率圆方程 $(x-1)^2+y^2=2$ 关于 $x$ 求导，得
+\[
+2(x-1)+2y\cdot y'=0,\tag{*}\label{sem-c05-ex055-diff-star}
+\]
+故可得
+\[
+y'=\frac{-(x-1)}y,
+\]
+即有 $f'(0)=\left.y'\right|_{x=0}=1$。
+
+对\bookcrossref{sem-c05-ex055-diff-star}{（*）}式两边关于 $x$ 求导，得
+\[
+2+2(y')^2+2y\cdot y''=0,
+\]
+代入 $f(0)=1$，$f'(0)=1$，可得 $f''(0)=\left.y''\right|_{x=0}=-2$。
+
+故当 $x\to0$ 时，有
+\[
+f(x)=f(0)+f'(0)x+\frac{f''(0)}2x^2+o(x^2)=1+x-x^2+o(x^2).
+\]
+故由题意知，$a=1$，$b=1$，$c=-1$。
+\end{bookexample}
+
+\begin{bookexample}[example-5-6]
+证明：若函数 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，则 $f(x)$ 在 $[a,b]$ 上严格单调递增的充分必要条件是 $f'(x)\geq0$ 且 $f'(x)$ 在 $[a,b]$ 的任意子区间上不恒为零。
+
+\bookrole{证}必要性。因为函数 $f(x)$ 在 $[a,b]$ 上严格单调递增，所以
+\[
+\frac{f(x+\Delta x)-f(x)}{\Delta x}>0.
+\]
+% Same example continues on printed page 119.

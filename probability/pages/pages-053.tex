@@ -1,0 +1,50 @@
+% source-page: pages-053
+\ifpbfolioalign\tcbbreak\fi
+\pbsize{8.93}{15.65}\noindent 如$\displaystyle f(x,y)=\frac1{2\pi}\mathrm e^{\left\{-\left(x^2+\frac{y^2}2+xy-11x-7y+\frac{65}2\right)\right\}}$，则有
+\pbgap{9.8}
+\pbeq{\begin{pbAligned}
+ &\phantom{=}x^2+\frac{y^2}2+xy-11x-7y+\frac{65}2\\[4bp]
+ &=(x+m)^2+\frac12(y+n)^2+(x+m)(y+n),
+\end{pbAligned}}
+\pbgap{7.8}
+\noindent 即$\pbBSystem{2m+n=-11,\\n+m=-7,}$解得$\pbBSystem{m=-4,\\n=-3,}$
+且有$\pbDCases{\dfrac1{2(1-\rho^2)\sigma_1^2}=1,\\[8bp]
+ \dfrac1{2(1-\rho^2)\sigma_2^2}=\dfrac12,\\[8bp]
+ \dfrac{-\rho}{(1-\rho^2)\sigma_1\sigma_2}=1,\\[8bp]
+ \dfrac1{\pbDBase}=\dfrac1{2\pi},}$
+于是$\pbBSystem{\mu_1=4,\\ \mu_2=3,\\ \sigma_1=1,\\ \sigma_2=\sqrt2,\\ \rho=-\dfrac{\sqrt2}2.}$
+\pbgap{8.8}
+\pbeq{f(x,y)=\frac1{2\pi\cdot1\cdot\sqrt2\cdot\sqrt{1-\frac12}}
+ \mathrm e^{\left\{-\frac1{2\left(1-\frac12\right)}\cdot
+ \left[(x-4)^2+2\cdot\frac{\sqrt2}2\cdot\frac{(x-4)(y-3)}{1\sqrt2}+\frac{(y-3)^2}2\right]\right\}}\ ,}
+\pbgap{8.8}
+\noindent 即$(X,Y)\sim N(4,3;1,2;-\dfrac{\sqrt2}2)$．\par
+\noindent\pbDNotePart{pbDImportant}{重要结论}重要结论．
+\setcounter{pbring}{0}
+\pbgap{7.8}
+\noindent\pbDMargin{0}{figure-053-001}\pbId{pbDMarginalNormal}\pbmark{5}{第\arabic{pbring}条}若$(X_1,X_2)\sim\pbDNormalSymbol$，则
+\pbgap{3}
+\pbeq{X_1\sim N(\mu_1,\sigma_1^2)\ ,\quad X_2\sim N(\mu_2,\sigma_2^2)\ .}
+\pbDNoteRule{pbDIndependentNormal}若$X_1\sim N(\mu_1,\sigma_1^2)$，$X_2\sim N(\mu_2,\sigma_2^2)$且$X_1$，$X_2$相互独立，则
+\pbgap{8.8}
+\pbeq{(X_1,X_2)\sim N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2;\input{pages/figures/figure-053-002.tex})\ .}
+\pbDNoteRule{pbDCombinationNormal}$(X_1,X_2)\sim N\Rightarrow k_1X_1+k_2X_2\sim N$（$k_1$，$k_2$是不全为$0$的常数）．
+\pbDNoteRule{pbDTransformNormal}$(X_1,X_2)\sim N$，$Y_1=a_1X_1+a_2X_2$，$Y_2=b_1X_1+b_2X_2$\pbDZero{\input{pages/figures/figure-053-003.tex}}，且
+\pbgap{3}
+\pbeq{\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\ne0\Rightarrow(Y_1,Y_2)\sim N\ .}
+\pbgap{7.8}
+\pbDNoteRule{pbDDifferenceNormal}设$X_1$，$X_2$独立同分布于$N(\mu,\sigma^2)$，$Y_1=aX_1+bX_2$，$Y_2=aX_1-bX_2$，则
+\pbgap{6.8}
+\pbeq{\pbBSystem{EY_1=(a+b)\mu,\\EY_2=(a-b)\mu;}\pbBSystem{DY_1=(a^2+b^2)\sigma^2,\\DY_2=(a^2+b^2)\sigma^2;}
+ \pbBCov(Y_1,Y_2)=(a^2-b^2)\sigma^2;\rho_{Y_1Y_2}=\frac{a^2-b^2}{a^2+b^2}\ .}
+\pbgap{7.8}
+\pbDNoteRule{pbDUncorrelatedNormal}$(X_1,X_2)\sim N$，则$X_1$，$X_2$相互独立$\Leftrightarrow X_1$，$X_2$不相关．
+\pbDNoteRule{pbDConditionalNormal}$(X,Y)\sim\pbDNormalSymbol$，则二维正态分布的条件分布仍是正态分布，且在$Y=y$条件下，
+\pbgap{6.8}
+\noindent$X\sim N\left(\mu_1+\rho\dfrac{\sigma_1}{\sigma_2}(y-\mu_2),\left(1-\rho^2\right)\sigma_1^2\right)$，在$X=x$条件下，$Y\sim N\left(\mu_2+\rho\dfrac{\sigma_2}{\sigma_1}(x-\mu_1),(1-\rho^2)\sigma_2^2\right)$．
+\pbgap{7.8}
+\noindent 如设$(X,Y)\sim N\left(1,2;9,16;-\dfrac13\right)$，则$\begin{pbAligned}[t]
+ E(Y\mid X=2)&=\mu_2+\rho\frac{\sigma_2}{\sigma_1}(2-\mu_1)\\[6bp]
+ &=2-\frac13\cdot\frac43(2-1)=2-\frac49=\frac{14}9.
+\end{pbAligned}$
+\end{booknote}

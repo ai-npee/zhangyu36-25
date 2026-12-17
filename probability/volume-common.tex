@@ -1,0 +1,40 @@
+\documentclass{qianghua-proof}
+\BookSetupHeadings{chapter_label=讲}
+\BookSetIntegralFont{LibertinusMath-Regular.otf}
+\BookSetupOpening{-18.5mm}{40.8mm}{7mm}
+\BookSetPartOrnaments{5.5mm}{10mm}{1.55mm}{20.5bp}
+\BookSetHierarchyIndent{false}
+\hypersetup{hidelinks}
+\title{张宇概率论与数理统计9讲}
+\BookSetupPage{width=180mm,height=261mm,inner=15mm,outer=17mm,top=22.3mm,bottom=19.5mm}
+\setCJKsansfont[AutoFakeBold=1.45]{SimHei}
+\makeatletter
+\input{probability-body-semantics.tex}
+\makeatother
+\renewcommand\ProbLink[2]{\bookcrossref{#1}{#2}}
+\renewcommand\pbgap[1]{\par\begingroup\dimen0=#1bp\relax\vskip .76\dimen0\relax\endgroup}
+\input{probextensions.tex}
+\input{pbBsupport.tex}
+\input{pbBmore.tex}
+\input{pbCDsupport.tex}
+\input{pbDEsupport.tex}
+\input{pbEsupport.tex}
+\input{pbFsupport.tex}
+\input{pbFMore.tex}
+\input{pbGHsupport.tex}
+\input{pbHIsupport.tex}
+\input{pbIAppendix.tex}
+\input{pbAppendixTail.tex}
+\AppendixEnableVerifiedPairs
+% Small compatibility layer for the first lecture, whose retained original roles are prob*.
+% Later roles already call these same high-math macros directly.
+\renewcommand\ProbLectureEntry[2]{\ifnum\value{chapter}<\value{pblecture}\stepcounter{chapter}\fi}
+\makeatletter
+\renewcommand\pbE[1]{\ProbLink{#1}{例\,\ref*{#1}}\@ifnextchar\pbQ{\kern.45bp}{}}
+\makeatother
+\renewcommand\pbblank{\bookblank[3.30em]}
+\renewenvironment{probexample}[1]{\stepcounter{pbex}\def\pbCurrExample{#1}%
+ \IfStrEqCase{#1}{{probexAAT}{\pbECompact}{probexAAU}{\pbECompact}{probexAAV}{\pbECompact}}[]%
+ \begin{bookexample}[#1]}{\end{bookexample}}
+\renewenvironment{probsolution}{\begin{booksolution}\pbBSolAnchor{\pbCurrExample}}{\end{booksolution}}
+\renewenvironment{probnote}{\begin{booknote}[before skip=0pt,after skip=0pt,top=1.5bp,bottom=1.5bp,fontupper=\pbsize{9.17}{15.8}]}{\end{booknote}}

@@ -1,0 +1,33 @@
+% Source page: pages-171
+欲使 $v=v(u)$ 与 $x$ 轴只有一个交点，即如\booknavigationanchor{chsix_shift_return_b}\hyperref[chsix_shift_b]{图（b）}或\booknavigationanchor{chsix_shift_return_c}\hyperref[chsix_shift_c]{图（c）}所示，也即 $-\dfrac13+k>0$ 或 $1+k<0$，于是有 $k>\dfrac13$ 或 $k<-1$。
+
+{\centering\ChapterSixShiftPlot{0.70}{b}\qquad\ChapterSixShiftPlot{-1.35}{c}\par}
+\end{bookexample}
+\end{booktext}
+
+\bookneedspace{134mm}
+\bookpartheading{用计算方法大观作证明}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod[12mm]{三向解题法}
+\begin{bookguidedmap}{108}
+  \node[guidehead,guidefilled,minimum width=77mm,minimum height=14mm] (goal) at (85,0) {\BookResearchCounterpart{c06-computation-proofs}{用计算方法大观作证明}};
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,minimum width=44mm] (newton) at (36,24) {\booknavigationlink{chsix_newton_body}{1. \ChapterSixNewtonTitle}};
+  \node[guideprimary,minimum width=38mm] (line) at (66,43) {\booknavigationlink{chsix_straight_body}{2. \ChapterSixStraightTitle}};
+  \node[guideprimary,minimum width=42mm] (trap) at (101,24) {\ChapterSixNextMapTitle{chsix_trapezoid_body}{3. \ChapterSixTrapezoidTitle}};
+  \node[guideprimary,minimum width=42mm] (rect) at (137,43) {\ChapterSixNextMapTitle{chsix_rect_body}{4. \ChapterSixRectTitle}};
+  \draw[guideedge] (goal.south)--(85,15) (36,15)--(137,15);
+  \foreach \k in {newton,line,trap,rect}{\draw[guideedge] (\k.north)--(\k.north |- 85,15);}
+  \node[guideprimary,minimum width=47mm] (newtondetail) at (43,64) {\booknavigationanchor{chsix_newton_map}\booknavigationlink{chsix_newton_body}{1. \ChapterSixNewtonTitle}};
+  \node[guideprimary,minimum width=43mm] (linedetail) at (126,64) {\booknavigationanchor{chsix_straight_map}\booknavigationlink{chsix_straight_body}{2. \ChapterSixStraightTitle}};
+  \bookmapdetailprompt{newtondetail}\bookmapdetailprompt{linedetail}
+  \node[guidepanel,guidefilled,anchor=north] (newtonpara) at (43,76) {\parbox{52mm}{\raggedright
+    \bookcrossref{sem-c06-newton-three-points}{\bookmapcircled{1}给出三个点}；\\
+    \bookcrossref{sem-c06-newton-derivative}{\bookmapcircled{2}给出两个点和第三点的导数值 $f'(x_3)=y_3$}；\\
+    \bookcrossref{sem-c06-newton-integral}{\bookmapcircled{3}给出两个点和一个积分值 $\displaystyle\int_{a_0}^{b_0}f(x)\,\mathrm dx=c_0$}}};
+  \node[guidepanel,guidefilled,anchor=north] (linepara) at (126,76) {\parbox{64mm}{\raggedright
+    设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内二阶可导，则存在 $\xi\in(a,b)$，使
+    \(\displaystyle f(x)=\frac{f(b)-f(a)}{b-a}(x-a)+f(a)+\)
+    \(\displaystyle \frac{f''(\xi)}2(x-a)(x-b)\)}};
+  \draw[guideedge] (newtondetail.south)--(newtonpara.north) (linedetail.south)--(linepara.north);
+\end{bookguidedmap}

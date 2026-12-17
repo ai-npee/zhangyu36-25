@@ -1,0 +1,37 @@
+% 原印125，物理141。例8.6续、8.7闭、二、2.（4）同页。
+\LAeq[2]{=\LSimP\LSBDiii555\LSimP^{-1}=5\LAE.}
+\end{booksolution}
+\end{bookexample}
+\LSBcaption{results_3}{相似的传递性}$\LSimB,\ \LAB\sim\LSimL\Rightarrow \LSimA$．
+\begin{booknote}
+$\LSimP^{-1}\LAA\LSimP=\LAB$，$\LSimQ^{-1}\LAB\LSimQ=\LSimL
+\Rightarrow\LSimQ^{-1}\LSimP^{-1}\LAA\LSimP\LSimQ=\LSimL
+\Rightarrow(\LSimP\LSimQ)^{-1}\LAA(\LSimP\LSimQ)=\LSimL$．令 $\LSimP\LSimQ=\LSBC$，则 $\LSBC^{-1}\LAA\LSBC=\LSimL$，考试中可能要求求出矩阵 $\LSBC$．
+\end{booknote}
+\begin{bookexample}[ex_sim_7]
+设 $\LAA$、$\LSimP$ 均为 $3$ 阶矩阵，$\LSimP=[\LAma\gamma_1,\,\LAma\gamma_2,\,\LAma\gamma_3]$，其中 $\LAma\gamma_1,\LAma\gamma_2,\LAma\gamma_3$ 为 $3$ 维列向量且线性无关，若
+$\LAA[\LAma\gamma_1,\,\LAma\gamma_2,\,\LAma\gamma_3]=[\LAma\gamma_3,\,\LAma\gamma_2,\,\LAma\gamma_1]$．
+\begin{bookquestions}
+\item\label{sim_ex7_diag} 证明：$\LAA$ 可相似对角化；
+\item\label{sim_ex7_find} 若 $\LSimP=\begin{bmatrix}1&-1&-1\\0&1&0\\0&3&1\end{bmatrix}$，求可逆矩阵 $\LSBC$，使得 $\LSBC^{-1}\LAA\LSBC=\LSimL$，并写出对角矩阵 $\LSimL$．
+\end{bookquestions}
+\begin{booktext}
+\LSBanswer{sim_ex7_diag}{证}由\bookcrossref{ex_eigen_5}{例7.5}，记 $\LAB=\begin{bmatrix}0&0&1\\0&1&0\\1&0&0\end{bmatrix}$，得 $\LSimB$，且 $\LAB$ 的特征值为 $\lambda_1=\lambda_2=1,\ \lambda_3=-1$，且对应的 $\LAB$ 的特征向量分别为
+\LAeq[2]{\LSimXi_1=[1,0,1]\LAT,\quad\LSimXi_2=[0,1,0]\LAT,\quad\LSimXi_3=[1,0,-1]\LAT.}
+记 $\LSimQ=\begin{bmatrix}1&0&1\\0&1&0\\1&0&-1\end{bmatrix}$，则 $\LSimQ^{-1}\LAB\LSimQ=\LSimL=\LSBDiii11{-1}$，故 $\LAB$ 可相似对角化，即 $\LAB\sim\LSimL$，由传递性知，$\LSimA$．
+\LSBanswer{sim_ex7_find}{解}因为 $\LAA\LSimP=\LSimP\LAB$，所以 $\LAB=\LSimP^{-1}\LAA\LSimP$，由 \bookcrossref{sim_ex7_diag}{（1）} 知，
+\LAeq[2]{\LSimQ^{-1}\LAB\LSimQ=\LSimQ^{-1}(\LSimP^{-1}\LAA\LSimP)\LSimQ=\LSimL,\quad
+ (\LSimP\LSimQ)^{-1}\LAA(\LSimP\LSimQ)=\LSimL=\LSBDiii11{-1}.}
+令
+\LAeq[2]{\LSBC=\LSimP\LSimQ=\begin{bmatrix}1&-1&-1\\0&1&0\\0&3&1\end{bmatrix}
+\begin{bmatrix}1&0&1\\0&1&0\\1&0&-1\end{bmatrix}=\begin{bmatrix}0&-1&2\\0&1&0\\1&3&-1\end{bmatrix},}
+即为所求．
+\end{booktext}
+\end{bookexample}
+\LSBcaption{results_4}{相似于同一对角阵}$\LSimA,\ \LAB\sim\LSimL\Rightarrow\LSimB$．
+\begin{booknote}
+$\LSimP^{-1}\LAA\LSimP=\LSimL$，$\LSimQ^{-1}\LAB\LSimQ=\LSimL
+\Rightarrow\LSimP^{-1}\LAA\LSimP=\LSimQ^{-1}\LAB\LSimQ
+\Rightarrow\LSimQ\LSimP^{-1}\LAA\LSimP\LSimQ^{-1}=\LAB$，
+故 $(\LSimP\LSimQ^{-1})^{-1}\LAA\LSimP\LSimQ^{-1}=\LAB$．令 $\LSimP\LSimQ^{-1}=\LSBC$，则 $\LSBC^{-1}\LAA\LSBC=\LAB$，考试中可能要求求出矩阵 $\LSBC$．
+\end{booknote}

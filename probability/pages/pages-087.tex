@@ -1,0 +1,49 @@
+% source-page: pages-087
+\pbturn
+\begingroup\pbFCompact
+\pbSo{于是}{EX=\sum_{i=1}^{10}EX_i=\frac{100}{19},}
+\pbSo{又}{E(X_iX_j)=P\{X_i=X_j=1\}=\frac{\pbC_{10}^1\cdot\pbC_{10}^1\cdot\pbC_9^1\cdot\pbC_9^1}{\pbC_{20}^2\cdot\pbC_{18}^2}=\frac{90}{323}(i\ne j)\ ,}
+\pbgap{4}
+\pbSo{则}{\pbBCov(X_i,X_j)=E(X_iX_j)-EX_iEX_j=\frac{10}{6\,137},}
+\pbgap{4}
+\pbSo{于是}{\begin{pbAligned}[t]
+ DX&=D\left(\sum_{i=1}^{10}X_i\right)\\[1.5bp]
+ &=\sum_{i=1}^{10}D(X_i)+\pbC_{10}^2\cdot2\cdot\pbBCov(X_i,X_j)\\[3bp]
+ &=10D(X_1)+10\times9\times\pbBCov(X_1,X_2)\\[1.5bp]
+ &=10\times\frac{90}{361}+90\times\frac{10}{6\,137}\\[1.5bp]
+ &=\frac{16\,200}{6\,137}.
+\end{pbAligned}}
+\endgroup
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexFAJ]
+\pbFCompact
+设随机变量$Z_1$，$Z_2$独立同分布于$U(0,1)$，令$X=\pbFMinZ$，$Y=\pbFMaxZ$，求：
+\begin{bookquestions}[topsep=.1em,itemsep=.1em]
+\item\label{pbFAJqA}$\pbFMrho$；
+\item\label{pbFAJqB}$\pbFExY$和$\pbFEyX$的概率密度．
+\end{bookquestions}
+\pbFStepKey{pbFAJq}
+\begin{booksolution}
+\pbFCompact
+\pbBSolAnchor{probexFAJ}\bookanswerstep$(X,Y)\sim f(x,y)=\pbBCase{2,&\pbFOrdX,\\[.55bp]0,&\text{其他}.}$
+\pbSo{\hspace*{2em}由$Z_1$，$Z_2$的概率密度}{F(z)=\pbBCase{0,&z\leqslant0,\\[.55bp]z,&0<z<1,\\[.55bp]1,&z\geqslant1,}}
+\pbSo{有}{X\sim f_X(x)=\pbBCase{2(1-x),&0<x<1,\\[.55bp]0,&\text{其他},}}
+\pbeq{Y\sim f_Y(y)=\pbBCase{2y,&0<y<1,\\[.55bp]0,&\text{其他},}}
+\noindent 于是，$X\sim Be(1,2)$，$Y\sim Be(2,1)$．\par
+则
+\pbeq{EX=\frac13,EY=\frac23,DX=DY=\frac1{18}.}
+\pbgap{4}
+\pbSo{\hspace*{2em}又}{\begin{pbAligned}[t]
+ E(XY)&=\int_0^1\!\int_x^1 2xy\mathrm dy\mathrm dx\\[1.5bp]
+ &=2\int_0^1 x\cdot\frac12(1-x^2)\mathrm dx\\[1.5bp]
+ &=\int_0^1(x-x^3)\mathrm dx\\[1.5bp]
+ &=\frac14,
+\end{pbAligned}}
+\pbgap{6}
+\pbeq{\begin{pbAligned}
+ \pbFMcov&=E(XY)-EXEY\\[1.5bp]
+ &=\frac14-\frac13\cdot\frac23=\frac1{36},
+\end{pbAligned}}
+\pbgap{6}
+\pbSo{故}{\pbFMrho=\pbFRhoFrac=\frac{1/36}{1/18}=\frac12.}

@@ -1,0 +1,43 @@
+% source-page: pages-083
+\pbgap{6}
+\noindent\makebox[\linewidth][c]{\input{pages/figures/figure-083-001.tex}\unskip}\par
+\noindent 这样便利于同学们记忆了．国内外尚无此称呼，仅为本人方便记忆而造此称呼，考生在考场上勿写“亚当”“夏娃”二词，而代以“全期望”“全方差”即可．
+\end{booknote}
+\pbBTopic{pbFCondProp}{条件数学期望的性质}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbFCondConst}$\,E(a\mid Y)=a$，$a$为常数．
+\pbRule{pbFCondLinear}$\,E[(aX_1+bX_2)\mid Y]=aE(X_1\mid Y)+bE(X_2\mid Y)$，$a$，$b$为常数．
+\pbRule{pbFCondSelf}$\,E[g(Y)\mid Y]=g(Y)$．
+\pbRule{pbFCondInd}$\,X$，$Y$独立时，$\pbFExY=EX$．
+\pbRule{pbFCondAdam}$\,\pbFAd$（\ProbLink{pbFAdam}{亚当公式}）．
+\pbRule{pbFCondPull}$\,E[g(Y)\cdot X\mid Y]=g(Y)\pbFExY$．
+\pbRule{pbFCondProd}$\,E[g(Y)\cdot X]=E[g(Y)\cdot\pbFExY]$．
+\pbRule{pbFCondMin}$\,\pbFXLoss\leqslant\pbFXG$，其中$g(y)$取遍所有函数．
+\end{booktext}
+\begin{booknote}[before skip=9bp,after skip=12bp,top=6bp,bottom=6bp,fontupper=\pbFNoteDense]
+\pbR{pbFCondSelf}的证明，以离散型为例．
+\pbSo{当$Y=y_i$时，}{h(y_i)=E[g(y_i)\mid Y=y_i]=g(y_i)\cdot E(1\mid Y=y_i)=g(y_i),i=1,2,\cdots\ ,}
+\noindent 故$h(Y)=E[g(Y)\mid Y]=g(Y)$．
+\par\noindent\pbR{pbFCondPull}的证明：$E[g(Y)\cdot X\mid Y=y]=E[g(y)\cdot X\mid Y=y]=g(y)\pbFExy$，故$E[g(Y)\cdot X\mid Y]=g(Y)\pbFExY$．
+\par\noindent 如$E(Y\cdot X\mid Y)=Y\pbFExY$．
+\par\noindent\pbR{pbFCondProd}的证明：$E[g(Y)\cdot X]=E\{E[g(Y)\cdot X\mid Y]\}\pbFAlready{pbFCondPull} E[g(Y)\cdot\pbFExY]$．
+\par\noindent 如$E(YX)=E[Y\cdot\pbFExY]$
+\par\noindent\pbR{pbFCondMin}的证明：$\pbFExY$表示在已知$Y$的条件下，对$X$作出的“最好”预测，称为$X$关于$Y$的回归．
+\pbgap{5}
+\pbeq{\begin{pbAligned}
+ \pbFXG&=E\{[X-\pbFExY]+[\pbFExY-g(Y)]\}^2\\[5.5bp]
+ &=\pbFXLoss+\pbFGGap+2E\{[X-\pbFExY][\pbFExY-g(Y)]\}\\[5.5bp]
+ &=\pbFXLoss+\pbFGGap\\[5.5bp]
+ &\geqslant\pbFXLoss.
+\end{pbAligned}}
+\end{booknote}
+\pbBTopic{pbFCondVar}{条件方差}
+\begin{booktext}
+\pbeq{D(X\mid Y)=E(X^2\mid Y)-[\pbFExY]^2.}
+\end{booktext}
+\pbgap{6}
+\pbBTopic{pbFEve}{夏娃公式}
+\begin{booktext}
+\pbeq{\pbFEv.}
+\end{booktext}

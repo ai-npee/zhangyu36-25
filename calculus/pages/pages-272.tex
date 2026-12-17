@@ -1,0 +1,57 @@
+% 2025 source physical 289, printed 272. Continuation of booknote > bookquestions > bookcircleditems.
+\item 被积函数由三角有理式 $R(\sin x,\cos x)$ 与其他函数组成。
+
+若为 $\displaystyle\int_0^{\pi/4} f(x)R(\sin x,\cos x)\,\mathrm dx$，则令 $\dfrac\pi4-x=t$；
+
+若为 $\displaystyle\int_0^{\pi/2} f(x)R(\sin x,\cos x)\,\mathrm dx$，则令 $\dfrac\pi2-x=t$；
+
+若为 $\displaystyle\int_0^\pi f(x)R(\sin x,\cos x)\,\mathrm dx$，则令 $\pi-x=t$；
+
+若为 $\displaystyle\int_0^{2\pi} f(x)R(\sin x,\cos x)\,\mathrm dx$，则令
+\[
+\begin{aligned}
+ \int_0^{2\pi}f(x)R(\sin x,\cos x)\,\mathrm dx
+ &=\int_0^\pi f(x)R(\sin x,\cos x)\,\mathrm dx\\
+ &\quad+\int_\pi^{2\pi}f(x)R(\sin x,\cos x)\,\mathrm dx .
+\end{aligned}
+\]
+如证明 $\displaystyle\int_0^{2\pi}\frac{\sin x}{x}\,\mathrm dx>0$，证明见\bookcrossref{example-11-16}{例11.16}。
+
+\item 在证明定积分等式的两边寻找“相等关系”。
+
+如证
+\[
+ \int_0^x e^{xt-t^2}\,\mathrm dt=e^{x^2/4}\int_0^x e^{-t^2/4}\,\mathrm dt,
+\]
+即证 $\displaystyle\int_0^x e^{xt-t^2}\,\mathrm dt
+=\int_0^x e^{(x^2-t^2)/4}\,\mathrm dt=\int_0^x e^{(x^2-u^2)/4}\,\mathrm du$。
+
+令 $xt-t^2=\dfrac{x^2-u^2}{4}$，则 $t=\dfrac{x+u}{2}$ 或 $t=\dfrac{x-u}{2}$。
+
+故
+\[
+ \int_0^x e^{xt-t^2}\,\mathrm dt
+ \booklongequal{\scriptstyle t=\frac{x+u}{2}}
+ \int_{-x}^x e^{(x^2-u^2)/4}\,\mathrm d\left(\frac{u}{2}\right)
+ =e^{x^2/4}\int_0^x e^{-u^2/4}\,\mathrm du .
+\]
+令 $t=\dfrac{x-u}{2}$ 亦可。
+
+注意：此换元一个显然的目的是可对 $x$ 求导，即 $f(x)=\displaystyle\int_0^x e^{xt-t^2}\,\mathrm dt$，则
+\[
+ f'(x)=e^{x^2/4}\cdot\frac x2\int_0^x e^{-t^2/4}\,\mathrm dt
+       +e^{x^2/4}\cdot e^{-x^2/4}
+       =e^{x^2/4}\cdot\frac x2\int_0^x e^{-t^2/4}\,\mathrm dt+1 .
+\]
+但亦可有
+\[
+\begin{aligned}
+ \int_0^x e^{xt-t^2}\,\mathrm dt
+ &=\int_0^x e^{-(t-\frac x2)^2+(\frac x2)^2}\,\mathrm dt\\
+ &=e^{x^2/4}\int_0^x e^{-(t-\frac x2)^2}\,\mathrm dt
+  \booklongequal{\scriptstyle t-\frac x2=u}e^{x^2/4}\int_{-x/2}^{x/2}e^{-u^2}\,\mathrm du\\
+ &=2e^{x^2/4}\int_0^{x/2} e^{-u^2}\,\mathrm du
+  \booklongequal{\scriptstyle u=\frac v2} e^{x^2/4}\int_0^x e^{-v^2/4}\,\mathrm dv .
+\end{aligned}
+\]
+% p273 has circled item ⑤, then closes the note and both lists.

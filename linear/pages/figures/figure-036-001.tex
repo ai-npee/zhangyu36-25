@@ -1,0 +1,43 @@
+% Three branches of solving a matrix equation.
+\begin{lamap}{188}{1122}{190}
+\node[lacard](def) at (274,227){\LAmatSection{solve_one}{定义}{定义}};\LAmatHint{def}
+\node[lacard](simp) at (733,227){\LAmatSection{solve_two}{化简}{化简}};\LAmatHint{simp}
+\draw[laedge](def.south)--(274,294) (simp.south)--(733,273)
+(455,294)--(455,273)--(1042,273)--(1042,294) (642,273)--(642,294) (842,273)--(842,294);
+\LAbox{201}{294}{340}{414}{}
+\LAbox{361}{294}{540}{650}{}\LAbox{554}{294}{728}{414}{}\LAbox{739}{294}{873}{519}{}\LAbox{887}{294}{1244}{663}{}
+\LAmatrows{211}{354}{12.8}{含有未知矩\\阵的方程称\\为矩阵方程}
+\LAcycle\LAalphaStart
+\LAmatrows{373}{472}{12.8}{\LAMitem{sim_cancel}{消公因式．}\\
+\phantomsection\label{mat_cancel_inv}\LAmark{4}{① a. 左乘的矩阵可逆}\LAalpha 若$\LAC\LAA=\LAC\LAB$，\\且$\LAC$可逆，则\\$\LAA=\LAB$．\\
+\phantomsection\label{mat_cancel_fullcol}\LAmark{4}{① b. 列满秩}\LAalpha 若$\LAC\LAA=\LAC\LAB$，\\$\LAC$列满秩，则\\$\LAA=\LAB$．\\
+\phantomsection\label{mat_cancel_fullrow}\LAmark{4}{① c. 行满秩}\LAalpha 若$\LAA\LAC=\LAB\LAC$，\\$\LAC$行满秩，则\\$\LAA=\LAB$．}
+\LAmatrows{564}{354}{12.8}{\LAMitem{sim_factor}{提取公因式，}\\即$\LAC\LAA+\LAC\LAB={}$\\$\LAC\,(\LAA+\LAB)$}
+\LAmatrows{749}{406}{12.8}{\LAMitem{sim_move}{移项，即}\\将已知表达\\式与未知表\\达式分别移\\至方程的两\\边}
+\LAalphaStart
+\node[anchor=west,align=left,font=\LAsize{7.20}{13.05}] at (895,478){\LAMitem{sim_id}{利用公式．}\\
+\phantomsection\label{mat_sim_adj}\LAmark{4}{④ a. 伴随矩阵}\LAalpha $\LAA\LAA^*=|\LAA|\LAE$，$\LAA$可逆时，\\
+$\LAA^*=|\LAA|\LAA^{-1}$，$(\LAA^*)^*=|\LAA|^{n-2}\LAA$（$n\ge2$）．\\
+\phantomsection\label{mat_sim_poly}\LAmark{4}{④ b. 平方差与立方和差}\LAalpha $\LAA^2-\LAE=(\LAA+\LAE)(\LAA-\LAE)=(\LAA-\LAE)$\\
+$(\LAA+\LAE)$，$\LAA^3\pm\LAE=(\LAA\pm\LAE)\,(\LAA^2\mp{}$\\
+$\LAA+\LAE)$．\\
+\phantomsection\label{mat_sim_prod}\LAmark{4}{④ c. 乘积的转置、逆和伴随}\LAalpha $\LAA\LAT\LAB\LAT=(\LAB\LAA)\LAT$，$\LAA$，$\LAB$可逆时，\\
+$\LAA^{-1}\LAB^{-1}=(\LAB\LAA)^{-1}$，$\LAA^*\LAB^*=(\LAB\LAA)^*$．\\
+\phantomsection\label{mat_sim_commute}\LAmark{4}{④ d. 逆、转置和伴随的顺序}\LAalpha $\LAA$可逆时，$(\LAA^{-1})^*=(\LAA^*)^{-1}$，\\
+$(\LAA^{-1})\LAT=(\LAA\LAT)^{-1}$，$(\LAA^*)\LAT=(\LAA\LAT)^*$};
+\node[lacard](sol) at (712,706){\LAmatSection{solve_three}{求解}{求解}};\LAmatHint{sol}
+\draw[laedge](sol.south)--(712,753) (366,774)--(366,753)--(1016,753)--(1016,774) (712,753)--(712,774);
+\LAbox{206}{774}{547}{923}{}\LAbox{573}{774}{853}{1065}{}\LAbox{881}{774}{1158}{1061}{}
+\LAcycle
+\node[anchor=west,align=left,font=\LAsize{7.24}{12.8}] at (215,848){\LAMitem{eq_inv}{若$\LAA$可逆或$\LAB$可逆，或$\LAA$，}\\
+$\LAB$均可逆，则可得方程$\LAA\LAX=\LAB$，\\
+$\LAX\LAA=\LAB$及$\LAA\LAX\LAB=\LAC$的解分别为\\
+$\LAX=\LAA^{-1}\LAB$，$\LAX=\LAB\LAA^{-1}$，$\LAX=\LAA^{-1}\LAC\LAB^{-1}$};
+\LAmatrows{584}{918}{12.8}{\LAMitem{eq_split}{若$\LAA$不可逆，如$\LAA\LAX={}$}\\
+$\LAB$，则将$\LAX$和$\LAB$按列分块，\\得$\LAA\,[\LAxim_1,\;\LAxim_2,\;\cdots,\;\LAxim_n]={}$\\
+$[\LAbe_1,\;\LAbe_2,\;\cdots,\;\LAbe_n]$，即\\
+$\LAA\LAxim_i=\LAbe_i$，$i=1,2,\cdots,n$．\\
+求解上述线性方程组，得\\解$\LAxim_i$，从而得$\LAX=[\LAxim_1,$\\$\LAxim_2,\;\cdots,\;\LAxim_n]$}
+\LAmatrows{891}{918}{12.8}{\LAMitem{eq_entries}{若无法化成\LAcircref{mat_eq_inv}、\LAcircref{mat_eq_split}中常}\\
+见几种形式，则应该设未\\知矩阵为$\LAX=(x_{ij})$，直\\接代入方程得到含未知\\量为$x_{ij}$的线性方程组，\\求得$\LAX$的元素$x_{ij}$，从而\\求得未知矩阵（即用待定\\元素法求$\LAX$）}
+\end{lamap}

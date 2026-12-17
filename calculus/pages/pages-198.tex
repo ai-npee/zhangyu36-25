@@ -1,0 +1,55 @@
+% Source page: pages-198
+懂得了以上道理后，便可有所发挥，如当 $x\to0^+$ 时，$\sin x\sim x$，这意味着 $\sin x$ 与 $x$ 趋于 $0$ 的“速度”一样，故
+$\displaystyle\int_0^1\frac1{\sin^p x}\,\mathrm dx$（有时命制成
+$\displaystyle\int_0^{\frac\pi2}\frac1{\sin^p x}\,\mathrm dx$）
+依然满足 $\ImproperEightSmall p$。
+
+事实上，凡是与 $x$ 趋于 $0$ 的“速度”一样的函数 $f(x)$ 均可如上讨论。
+
+对于\booknavigationlink{sem-c08-basic-two-a}{\bookcircled{2}a.}，盯着 $x\to+\infty$ 看，对于 $x^p$ 的次数 $p$：当 $p>1$ 时，$x^p$ 趋于 $+\infty$ 的“速度”够快，其倒数 $\dfrac1{x^p}$ 趋于 $0$ 的“速度”亦够快，积分收敛；当 $p\le1$ 时，$x^p$ 趋于 $+\infty$ 的“速度”不够快，其倒数 $\dfrac1{x^p}$ 趋于 $0$ 的“速度”亦不够快，积分发散。
+
+这里的发挥简单些，如当 $x\to+\infty$ 且 $a>0$ 时，$ax+b$ 亦趋于 $+\infty$，与 $x$ 趋于 $+\infty$ 的“速度”一样。当 $ax+b\ge k>0$ 时，$\displaystyle\int_1^{+\infty}\frac1{(ax+b)^p}\,\mathrm dx$ 依然满足 $\ImproperEightInfinity p$。
+\end{booknote}
+
+\booknavigationanchor{improper8_transform_body}对于题设含参积分，可通过
+\begin{bookcircleditems}
+\item 积分可拆性。$\displaystyle\ImproperEightSplit$。
+\item 分母设置法。如 $x^p=\dfrac1{x^{-p}}$，$\ln^q x=\dfrac1{\ln^{-q}x}$。
+\item 换元法。如 $1-x=t$，$\ln x=t$。
+\item 分部积分法。如
+\[
+\begin{gathered}
+\ImproperEightIBP,\\
+\ImproperEightAbsBound\text{，}
+\end{gathered}
+\]
+故 $\displaystyle\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx$ 绝对收敛，从而
+$\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,\mathrm dx$ 收敛。
+\item 等价代换。如当 $x\to0$ 时，$\ln(1+x)\sim x$，$\arctan x\sim x$。
+\item 加绝对值，用绝对值判敛法等，向基础结论靠近，并抹去无关因式，用基本结论作判定。
+\end{bookcircleditems}
+
+\begin{booknote}
+绝对值判敛法。
+
+\bookprinciple{定理}设函数 $f(x)$ 在 $[a,+\infty)$ 上连续，若 $\displaystyle\int_a^{+\infty}|f(x)|\,\mathrm dx$ 收敛，则 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx$ 收敛。
+
+\bookprinciple{证}因为 $0\le f(x)+|f(x)|\le2|f(x)|$，且 $\displaystyle\int_a^{+\infty}|f(x)|\,\mathrm dx$ 收敛，所以根据比较判敛法可知
+\[
+\int_a^{+\infty}\bigl[f(x)+|f(x)|\bigr]\,\mathrm dx
+\]
+\par\noindent
+收敛，从而 $\displaystyle\int_a^{+\infty}f(x)\,\mathrm dx
+=\int_a^{+\infty}\bigl\{[f(x)+|f(x)|]-|f(x)|\bigr\}\,\mathrm dx$ 收敛。%
+\tikz[remember picture,overlay,baseline]\coordinate (improperEightProofNoteFrom) at (-25pt,8pt);%
+\hfill
+\tikz[remember picture,baseline=(improperEightProofNoteText.base)]
+  \node[inner sep=0pt,outer sep=0pt] (improperEightProofNoteText)
+    {\bookannotation{这个证明方法一定要会。}};%
+\tikz[remember picture,overlay]{
+ \draw[bookblue,line width=.39bp,-{Stealth[length=1.75mm,width=1.3mm]}]
+    (improperEightProofNoteFrom)
+    to[out=16,in=160] ([xshift=-3.5pt,yshift=1pt]improperEightProofNoteText.west);
+}\par
+\end{booknote}
+\end{booktext}

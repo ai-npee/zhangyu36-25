@@ -1,0 +1,59 @@
+% Source page: pages-147
+\[
+\begin{aligned}
+F'(a)&=\int_0^a f(t)\,\mathrm dt-\left[a\int_0^a f(x)\,\mathrm dx\right]'
++\left[\int_0^a xf(x)\,\mathrm dx\right]'\\
+&=\int_0^a f(t)\,\mathrm dt-af(a)-\int_0^a f(t)\,\mathrm dt+af(a)=0,
+\end{aligned}
+\]
+且 $F(0)=0$，故 $F(a)\equiv F(0)=0$，即
+\[
+\int_0^a\left[\int_0^x f(t)\,\mathrm dt\right]\mathrm dx
+=\int_0^a f(x)(a-x)\,\mathrm dx.
+\]
+
+\bookanswerstep 类似（\ref{ex617-first}）构造函数。令
+$H(a)=\int_0^a\left[\int_0^x f(x)f(y)\,\mathrm dy\right]\mathrm dx-\frac12\left[\int_0^a f(x)\,\mathrm dx\right]^2$，则
+\[
+H'(a)=\int_0^a f(a)f(y)\,\mathrm dy-\int_0^a f(x)\,\mathrm dx\cdot f(a)=0,
+\]
+且 $H(0)=0$，则 $H(a)\equiv H(0)=0$，即
+\[
+\int_0^a\left[\int_0^x f(x)f(y)\,\mathrm dy\right]\mathrm dx
+=\frac12\left[\int_0^a f(x)\,\mathrm dx\right]^2.
+\]
+\end{bookexample}
+
+\booknumberedheading{写成 $f(x)-f(a)=f'(\xi)(x-a)$。}
+常用于 $\begin{cases}
+  \text{出现“}f-f\text{”或“}f-0\text{”，}\\
+  \text{出现 }f\text{ 与 }f'\text{ 的关系。}
+\end{cases}$
+
+\begin{bookexample}[example-6-18]
+\begin{bookquestions}
+ \item 若函数 $f(x)$ 在 $(a,+\infty)$ 上可导，且 $\lim_{x\to+\infty}f'(x)=A$，求极限 $\lim_{x\to+\infty}\frac{f(x)}x$；
+ \item 若函数 $f(x)$ 在 $(a,+\infty)$ 上可导，且 $\lim_{x\to+\infty}f'(x)=+\infty$，证明 $\lim_{x\to+\infty}f(x)=+\infty$。
+\end{bookquestions}
+\bookanswersteprole{解}由洛必达法则，得
+\[
+\lim_{x\to+\infty}\frac{f(x)}x=\lim_{x\to+\infty}\frac{f'(x)}1=A.
+\]
+
+\bookanswersteprole{证}由于 $\lim_{x\to+\infty}f'(x)=+\infty$，故存在 $M>a$，使得当 $x\ge M$ 时，$f'(x)>1$。
+
+在区间 $[M,x]$ 上应用拉格朗日中值定理，得到
+\[
+f(x)=f(M)+f'(\xi)(x-M)>f(M)+x-M.
+\]
+所以 $\lim_{x\to+\infty}f(x)=+\infty$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-19]
+已知函数 $f(x)$ 在 $(-\infty,0)$ 上可导，且 $\lim_{x\to-\infty}f'(x)=A>0$，证明 $\lim_{x\to-\infty}f(x)=-\infty$。
+\bookrole{证}因为 $\lim_{x\to-\infty}f'(x)=A>0$，所以存在 $X_0<0$，使得当 $x<X_0$ 时，$f'(x)>\frac A2>0$。
+
+对于任意 $x<X_0$，因为
+\[
+f(x)-f(X_0)=f'(\xi)(x-X_0),\quad x<\xi<X_0,
+\]

@@ -1,0 +1,80 @@
+% Physical 391 / print 374. 14.15 calculation, polar note, and 14.16.
+\[
+ \iint_{D_{11}}f(x,y)\,\mathrm dx\,\mathrm dy=\int_0^1\mathrm dx\int_0^{1-x}x^2\,\mathrm dy=\frac1{12},
+\]
+\[
+\begin{aligned}
+ \iint_{D_{12}}f(x,y)\,\mathrm dx\,\mathrm dy
+ &=\int_0^1\mathrm dx\int_{1-x}^{2-x}\frac{1}{\sqrt{x^2+y^2}}\,\mathrm dy
+   +\int_1^2\mathrm dx\int_0^{2-x}\frac{1}{\sqrt{x^2+y^2}}\,\mathrm dy\\
+ &=\sqrt2\ln(\sqrt2+1),
+\end{aligned}
+\]
+所以 $\displaystyle\iint_Df(x,y)\,\mathrm dx\,\mathrm dy=\dfrac13+4\sqrt2\ln(\sqrt2+1)$。
+\end{bookexample}
+\begin{booknote}
+利用极坐标系，得
+\[
+ \begin{aligned}
+ \iint_{D_{11}}f(x,y)\,\mathrm dx\,\mathrm dy
+ &=\frac12\int_0^{\frac{\pi}{2}}\mathrm d\theta
+      \int_0^{\frac{1}{\sin\theta+\cos\theta}}
+       (r^2\cos^2\theta+r^2\sin^2\theta)\cdot r\,\mathrm dr\\
+ &=\frac18\int_0^{\frac{\pi}{2}}\frac{1}{(\sin\theta+\cos\theta)^4}\,\mathrm d\theta
+ =\frac1{32}\int_0^{\frac{\pi}{2}}\sec^4\left(\theta-\frac\pi4\right)\mathrm d\theta\\
+ &=\frac1{32}\int_0^{\frac{\pi}{2}}
+    \left[\tan^2\left(\theta-\frac\pi4\right)+1\right]
+     \sec^2\left(\theta-\frac\pi4\right)\mathrm d\theta=\frac1{12},
+ \end{aligned}
+\]
+\[
+ \begin{aligned}
+ \iint_{D_{12}}f(x,y)\,\mathrm dx\,\mathrm dy
+ &=\int_0^{\frac{\pi}{2}}\mathrm d\theta
+   \int_{\frac{1}{\sin\theta+\cos\theta}}^{\frac{2}{\sin\theta+\cos\theta}}\frac1r\cdot r\,\mathrm dr
+   =\int_0^{\frac{\pi}{2}}\frac{1}{\sin\theta+\cos\theta}\,\mathrm d\theta\\
+ &=\left.\frac{1}{\sqrt2}\ln\left[\sec\left(\theta-\frac\pi4\right)
+           +\tan\left(\theta-\frac\pi4\right)\right]\right|_0^{\frac{\pi}{2}}
+  =\sqrt2\ln(\sqrt2+1).
+ \end{aligned}
+\]
+\end{booknote}
+
+\bookneedspace{25mm}
+\begin{bookexample}[example-14-16]
+设 $D=\left\{(r,\theta)\mid0\leq\theta\leq\dfrac\pi4,\,0\leq r\leq\sec\theta\right\}$，
+则 $\displaystyle\iint_D\sqrt{1-(x-y)^2}\,\mathrm d\sigma=\underline{\phantom{\hspace{14mm}}}$。
+\bookrole{解}应填 $\dfrac\pi4-\dfrac13$。
+\par\noindent
+\begin{minipage}[c]{.73\linewidth}
+\begin{booktext}
+化 $D$ 为直角坐标系下的表达式（\hyperref[double14-fig-unit-triangle]{见图}），即
+\[
+ D=\{(x,y)\mid 0\leq y\leq x\leq1\},
+\]
+故原式 $=\displaystyle\int_0^1\mathrm dx\int_0^x\sqrt{1-(x-y)^2}\,\mathrm dy$，其中
+\end{booktext}
+\end{minipage}\hfill
+\begin{minipage}[c]{.244\linewidth}\centering
+\phantomsection\label{double14-fig-unit-triangle}\DoubleUnitTriangle
+\end{minipage}\par
+\[
+ \int_0^x\sqrt{1-(x-y)^2}\,\mathrm dy
+ \overset{x-y=t}{=}\int_x^0\sqrt{1-t^2}\,(-\mathrm dt)=\int_0^x\sqrt{1-t^2}\,\mathrm dt.
+\]
+\begin{booktext}
+由 $\displaystyle\int\sqrt{a^2-x^2}\,\mathrm dx
+=\dfrac{a^2}{2}\arcsin\dfrac{x}{a}+\dfrac{x}{2}\sqrt{a^2-x^2}+C$，有
+\[
+ \int_0^x\sqrt{1-t^2}\,\mathrm dt=\frac12\arcsin x+\frac{x}{2}\sqrt{1-x^2},
+\]
+故
+\[
+ \begin{aligned}
+ \text{原式}&=\int_0^1\left(\frac12\arcsin x+\frac{x}{2}\sqrt{1-x^2}\right)\mathrm dx\\
+ &=\frac12\int_0^1\arcsin x\,\mathrm dx
+     +\frac12\int_0^1x\sqrt{1-x^2}\,\mathrm dx
+ \end{aligned}
+\]
+\end{booktext}
+% Same 14.16 environment remains open; p375 finishes by parts.

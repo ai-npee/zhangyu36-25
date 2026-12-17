@@ -1,0 +1,11 @@
+\LArow[2]{\textbf{证}\enspace\begin{tikzpicture}[baseline=(a.base),inner sep=0pt,outer sep=0pt]
+\node(a){$\LAm{\LAE-\LAA\LAB}\LAO\LAO\LAE$};
+\node[anchor=base west] (b) at (a.base east){$\to\LAm{\LAE-\LAA\LAB}\LAO\LAB\LAE$};
+\node[anchor=base west] (c) at ([xshift=32bp]b.base east){$\to\LAm\LAE\LAA\LAB\LAE$};
+\node[anchor=base west] (d) at ([xshift=47bp]c.base east){$\to\LAm\LAE\LAA\LAO{\LAE-\LAB\LAA}$};
+\node[anchor=base west] (e) at (d.base east){$\to\LAm\LAE\LAO\LAO{\LAE-\LAB\LAA}$，};
+\draw[latip]([xshift=-6bp]a.north east) to[bend right=21] node[lanote,above]{乘$\LAB$倍加至} ([xshift=1bp]a.north west);
+\LASolvFold{b}{-8}{9}{\raisebox{.3bp}[8bp][2bp]{\shortstack[l]{乘$\LAA$倍\\加至}}}
+\LASolvFold{c}{8}{-9}{\raisebox{.3bp}[8bp][2bp]{\shortstack[l]{乘($-\LAB$)倍\\加至}}}
+\draw[latip]([xshift=4bp]d.south west) to[bend right=22] node[lanote,below]{乘($-\LAA$)倍加至} ([xshift=-21bp]d.south east);
+\end{tikzpicture}}

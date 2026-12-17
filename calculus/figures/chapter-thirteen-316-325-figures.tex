@@ -1,0 +1,175 @@
+% Editable figures for original physical 335–341, printed 318–324. No scans or codes.
+\usetikzlibrary{arrows.meta,calc}
+\tikzset{
+ multi13p3 tier/.style={guideprimary,inner xsep=.85mm,font=\BookSectionHeadingFont\fontsize{10.55bp}{13.2bp}\selectfont},
+ multi13p3 leaf/.style={guidepanel,guideleaf,inner xsep=1.28mm,inner ysep=1.65mm,
+   draw=bookmapborder!65!cyan,font=\zhangyuSong\fontsize{9.2bp}{13bp}\selectfont},
+ multi13p3 edge/.style={draw=guideink!72!cyan,line width=.47bp},
+ multi13p3 node/.style={inner sep=.55mm,outer sep=0pt,font=\fontsize{9.65bp}{11.35bp}\selectfont},
+ multi13p3 blueedge/.style={draw=bookblue,line width=.38bp},
+ multi13p3 arrow/.style={draw=bookblue,line width=.48bp,-{Stealth[length=1.65mm,width=.96mm]}}
+}
+\newcommand{\MultiThirteenPartThreeMapA}{%
+\begin{bookguidedmap}[bookblue!80!blue]{102}
+ \node[guidehead,minimum width=55mm] (P3goal) at (94,0) {计算偏导数、全微分};
+ \bookmapgoalprompt{P3goal}
+ \node[multi13p3 tier,minimum width=25.5mm] (P3a) at (20,20)
+ {\MultiThirteenPartThreePreview{chain}{1.链式求导}\\\MultiThirteenPartThreePreview{chain}{规则}};
+ \node[multi13p3 tier,minimum width=25.5mm] (P3b) at (47.5,20)
+ {\MultiThirteenPartThreePreview{implicit}{2.隐函数求}\\\MultiThirteenPartThreePreview{implicit}{导法}};
+ \node[multi13p3 tier,minimum width=25.5mm] (P3c) at (75,20)
+ {\MultiThirteenPartThreePreview{invariance}{3.全微分形}\\\MultiThirteenPartThreePreview{invariance}{式不变性}};
+ \node[multi13p3 tier,minimum width=25.5mm] (P3d) at (102.5,20)
+ {\MultiThirteenPartThreePreview{differential-list}{4.全微分公}\\\MultiThirteenPartThreePreview{differential-list}{式大观}};
+ \node[multi13p3 tier,minimum width=33mm] (P3e) at (133,20)
+ {\MultiThirteenPartThreePreview{homogeneous}{5.$k$次齐次函数}\\\MultiThirteenPartThreePreview{homogeneous}{与欧拉碎碎念}};
+ \draw[multi13p3 edge] (P3goal.south)--(94,16) (20,16)--(133,16);
+ \foreach \nn in {P3a,P3b,P3c,P3d,P3e} \draw[multi13p3 edge] (\nn.north)--(\nn.north |- 94,16);
+ \node[guideprimary,minimum width=30mm] (P3chaindetail) at (80,42)
+ {\MultiThirteenPartThreeMapKey{chain}\MultiThirteenPartThreeTap{chain}{1.链式求导}\\\MultiThirteenPartThreeTap{chain}{规则}};
+ \bookmapdetailprompt{P3chaindetail}
+ \node[multi13p3 leaf,text width=39.7mm] (p3chain-one) at (33,68) {%
+   设 $y=f[g(x)]$，则\\[.42em]
+   $\displaystyle\begin{aligned}
+    \frac{\mathrm dy}{\mathrm dx}&=\frac{\mathrm d\{f[g(x)]\}}{\mathrm dx}\\
+    &=\frac{\mathrm d\{f[g(x)]\}}{\mathrm d[g(x)]}\cdot\frac{\mathrm d[g(x)]}{\mathrm dx}
+   \end{aligned}$};
+ \node[multi13p3 leaf,text width=41.4mm] (p3chain-two) at (80,68) {%
+  设 $z=f(u,v)$，$u=u(x,y)$，\\[-.05em]
+  $v=v(x,y)$，则\\[.34em]
+  $\displaystyle\MultiThirteenChainX$，\\[.6em]
+  $\displaystyle\MultiThirteenChainY$};
+ \node[multi13p3 leaf,text width=38.2mm] (p3chain-three) at (126.5,68) {%
+  设 $z=f(u,v)$，$u=u(t)$，\\[-.05em]
+  $v=v(t)$，则\\[.42em]
+  $\displaystyle\MultiThirteenChainT$};
+ \draw[multi13p3 edge] (P3chaindetail.south)--(80,63) (33,63)--(126.5,63);
+ \foreach \nn in {p3chain-one,p3chain-two,p3chain-three}
+   \draw[multi13p3 edge] (\nn.north)--(\nn.north |- 80,63);
+\end{bookguidedmap}%
+}
+\newcommand{\MultiThirteenPartThreeMapB}{%
+\begin{bookguidedmap}[bookblue!80!blue]{115}
+ \node[guideprimary,minimum width=30mm] (P3impl) at (50,0) {%
+  \MultiThirteenPartThreeMapKey{implicit}\MultiThirteenPartThreeTap{implicit}{2.隐函数求}\\\MultiThirteenPartThreeTap{implicit}{导法}};
+ \node[guideprimary,minimum width=30mm] (P3invariance) at (121,0) {%
+  \MultiThirteenPartThreeMapKey{invariance}\MultiThirteenPartThreeTap{invariance}{3.全微分形}\\\MultiThirteenPartThreeTap{invariance}{式不变性}};
+ \node[multi13p3 leaf,align=center,minimum width=36mm] (P3one) at (28.5,28) {%
+  \MultiThirteenPartThreeMapKey{implicit-one}\MultiThirteenPartThreeTap{implicit-one}{一个方程的情形}\\[.45em]$\displaystyle\MultiThirteenImplicitOne$};
+ \node[multi13p3 leaf,align=center,minimum width=28mm] (P3system) at (73.5,28) {%
+  \MultiThirteenPartThreeMapKey{implicit-system}\MultiThirteenPartThreeTap{implicit-system}{方程组的情形}};
+ \node[multi13p3 leaf,align=center,minimum width=31mm] (P3dz) at (121,23) {$\displaystyle\MultiThirteenInvariant$};
+ \draw[multi13p3 edge] (P3impl.south)--(50,23) (28.5,23)--(73.5,23) (P3one.north)--(28.5,23) (P3system.north)--(73.5,23);
+ \draw[multi13p3 edge] (P3invariance.south)--(P3dz.north);
+ \node[guideprimary,minimum width=27mm] (P3forms) at (29,56) {%
+  \MultiThirteenPartThreeMapKey{differential-list}\MultiThirteenPartThreeTap{differential-list}{4.全微分公}\\\MultiThirteenPartThreeTap{differential-list}{式大观}};
+ \node[guideprimary,minimum width=39mm] (P3homo) at (99,56) {%
+  \MultiThirteenPartThreeMapKey{homogeneous}\MultiThirteenPartThreeTap{homogeneous}{5.$k$次齐次函数与}\\\MultiThirteenPartThreeTap{homogeneous}{欧拉碎碎念}};
+ \node[multi13p3 leaf,align=center,minimum width=32mm] (P3source) at (29,80) {%
+  \MultiThirteenPartThreeTap{differential-list}{（1）—（16）见}\\[.28em]\MultiThirteenPartThreeTap{differential-list}{P320–321}};
+ \node[multi13p3 leaf,align=center,minimum width=29mm] (P3definition) at (65,84.5) {%
+  \MultiThirteenPartThreeMapKey{homogeneous-definition}\MultiThirteenPartThreeTap{homogeneous-definition}{$f(tx_1,\ldots,tx_n)={}$}\\[.28em]
+  \MultiThirteenPartThreeTap{homogeneous-definition}{$t^k\cdot f(x_1,\ldots,x_n)$}};
+ \node[multi13p3 leaf,align=center,minimum width=31mm] (P3form) at (100,84.5) {%
+  \MultiThirteenPartThreeMapKey{homogeneous-formula}\MultiThirteenPartThreeTap{homogeneous-formula}{一般表达式：}\\[.28em]
+  \MultiThirteenPartThreeTap{homogeneous-formula}{$f(x_1,x_2,\ldots,x_n)={}$}\\[.3em]
+  \MultiThirteenPartThreeTap{homogeneous-formula}{$\displaystyle x_1^k\cdot\varphi\left(\frac{x_2}{x_1},\ldots,\frac{x_n}{x_1}\right)$}};
+ \node[multi13p3 leaf,align=center,minimum width=24mm] (P3euler) at (134,84.5) {%
+  \MultiThirteenPartThreeMapKey{homogeneous-euler}\MultiThirteenPartThreeTap{homogeneous-euler}{欧拉碎碎念}};
+ \draw[multi13p3 edge] (P3forms.south)--(P3source.north)
+  (P3homo.south)--(99,79.5) (65,79.5)--(134,79.5);
+ \foreach \nn in {P3definition,P3form,P3euler} \draw[multi13p3 edge] (\nn.north)--(\nn.north |- 99,79.5);
+\end{bookguidedmap}%
+}
+% Dependency graphs for the three source p319 small blue cues. Boxed as natural
+% target width by bookprintedmathcue, with a vertical fallback reserved if needed.
+\newsavebox{\MultiThirteenCueSimpleBox}
+\newsavebox{\MultiThirteenCueDoubleBox}
+\newsavebox{\MultiThirteenCueTimeBox}
+\newcommand{\MultiThirteenCueSimple}{\usebox{\MultiThirteenCueSimpleBox}}
+\newcommand{\MultiThirteenCueDouble}{\usebox{\MultiThirteenCueDoubleBox}}
+\newcommand{\MultiThirteenCueTime}{\usebox{\MultiThirteenCueTimeBox}}
+\AtBeginDocument{%
+\sbox{\MultiThirteenCueSimpleBox}{%
+ \tikz[x=1mm,y=1mm,baseline=(s.base),text=bookblue]{
+  \node[multi13p3 node] (s) at (0,0) {$y$};
+  \node[multi13p3 node] (g) at (8,0) {$g$};
+  \node[multi13p3 node] (x) at (16,0) {$x$};
+  \draw[multi13p3 blueedge] (s)--(g)--(x);
+  \draw[multi13p3 arrow] (0,2) to[out=52,in=137] (7.8,2)
+    (8.3,2) to[out=51,in=137] (16,2);
+ }}%
+\sbox{\MultiThirteenCueDoubleBox}{%
+ \tikz[x=1mm,y=1mm,baseline=(z.base),text=bookblue]{
+  \node[multi13p3 node] (z) at (0,0) {$z$};
+  \node[multi13p3 node] (u) at (5.5,4) {$u$};
+  \node[multi13p3 node] (v) at (5.5,-4) {$v$};
+  \node[multi13p3 node] (x) at (14,4) {$x$};
+  \node[multi13p3 node] (y) at (14,-4) {$y$};
+  \draw[multi13p3 blueedge] (z)--(u)--(x) (z)--(v)--(y) (u)--(y) (v)--(x);
+ }}%
+\sbox{\MultiThirteenCueTimeBox}{%
+ \tikz[x=1mm,y=1mm,baseline=(z.base),text=bookblue]{
+  \node[multi13p3 node] (z) at (0,0) {$z$};
+  \node[multi13p3 node] (u) at (6.1,4) {$u$};
+  \node[multi13p3 node] (v) at (6.1,-4) {$v$};
+  \node[multi13p3 node] (t) at (13.4,0) {$t$};
+  \draw[multi13p3 blueedge] (z)--(u)--(t) (z)--(v)--(t);
+ }}%
+}
+\newcommand{\MultiThirteenTotalDerivativeCue}{%
+ \bookprintedmathcue[direction=right,flow=toward-note,annotation-layout=overlay,width=22mm,side-gap=11mm]
+ {\displaystyle
+  \bookprintedmathcue[direction=below-left,flow=toward-note,annotation-layout=overlay,width=10mm,
+    gap=1.2mm,side-gap=4.5mm,align=left]{\displaystyle\frac{\mathrm dz}{\mathrm dt}}{全导数}%
+  =\frac{\partial z}{\partial u}\cdot\frac{\mathrm du}{\mathrm dt}+
+    \frac{\partial z}{\partial v}\cdot\frac{\mathrm dv}{\mathrm dt}}
+ {\MultiThirteenCueTime}}
+% p320 black dependency graph; independent variable x also feeds y(x), z(x).
+\newcommand{\MultiThirteenImplicitStructure}{%
+ \vcenter{\hbox{\tikz[x=1mm,y=1mm]{
+ \foreach \fn/\off in {F/0,G/25}{
+  \begin{scope}[xshift=\off mm]
+  \node[multi13p3 node] (left) at (0,0) {$\fn$};
+  \node[multi13p3 node] (up) at (7.5,6) {$x$};
+  \node[multi13p3 node] (middle) at (7.5,0) {$y$};
+  \node[multi13p3 node] (down) at (7.5,-6) {$z$};
+  \node[multi13p3 node] (right) at (15,0) {$x$};
+  \draw[line width=.45bp] (left)--(up)--(right) (left)--(middle)--(right) (left)--(down)--(right);
+  \end{scope}
+ }
+ }}}}
+\newcommand{\MultiThirteenExtremumGraph}{%
+ \vcenter{\hbox{\tikz[x=1mm,y=1mm,text=bookblue]{
+  \node[multi13p3 node] (f) at (0,0) {$f$};
+  \node[multi13p3 node] (a) at (13,7) {$x+y$};
+  \node[multi13p3 node] (b) at (13,-10) {$f(x,y)$};
+  \node[multi13p3 node] (x) at (29.5,7) {$x$};
+  \node[multi13p3 node] (y) at (29.5,0) {$y$};
+  \node[multi13p3 node] (bx) at (22.5,-5) {$x$};
+  \node[multi13p3 node] (by) at (22.5,-15) {$y$};
+  \draw[multi13p3 blueedge] (f)--(a)--(x) (a)--(y) (f)--(b)--(bx)--(x) (b)--(by)--(y);
+  \node[font=\scriptsize] at (13,4) {1};
+  \node[font=\scriptsize] at (13,-6.5) {2};
+  \node[font=\scriptsize] at (22.5,-7.8) {1};
+  \node[font=\scriptsize] at (22.5,-12.3) {2};
+ }}}}
+\newcommand{\MultiThirteenExtremumDisplay}{%
+ \begin{aligned}
+ \frac{\partial z}{\partial x}
+ &=f'_1[x+y,f(x,y)]+f'_2[x+y,f(x,y)]\cdot f'_1(x,y),\\[.35em]
+ \frac{\partial^2 z}{\partial x\partial y}
+ &=f''_{11}[x+y,f(x,y)]+f''_{12}[x+y,f(x,y)]\cdot f'_2(x,y)+\\
+ &\quad f''_{12}(x,y)\cdot f'_2[x+y,f(x,y)]+f'_1(x,y)\{f''_{21}[x+y,f(x,y)]+\\
+ &\quad f''_{22}[x+y,f(x,y)]\cdot f'_2(x,y)\}.
+ \end{aligned}
+ \qquad \MultiThirteenExtremumGraph}
+\newcommand{\MultiThirteenExpSumStructure}{%
+ \vcenter{\hbox{\tikz[x=1mm,y=1mm]{
+  \node[multi13p3 node] (f) at (0,0) {$z(x,y)=f(\mathrm e^y,x+y)$};
+  \node[multi13p3 node] (exp) at (27,3.4) {$\mathrm e^y$};
+  \node[multi13p3 node] (sum) at (27,-3.4) {$x+y$};
+  \node[multi13p3 node] (x) at (40,3.4) {$x$};
+  \node[multi13p3 node] (y) at (40,-3.4) {$y$};
+  \draw[line width=.46bp] (f.east)--(exp) (f.east)--(sum) (exp)--(y) (sum)--(y) (sum)--(x);
+ }}}}

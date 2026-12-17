@@ -1,0 +1,54 @@
+% Printed p255 = physical PDF p272. Example 10.33 continues to p256 (parts 3 and 4).
+\booksubsection{求对数函数表达式的几何量}{}
+\begin{bookexample}[example-10-32]
+求曲线段 $y=\ln x$（$2\leq x\leq6$）的一条切线，使该切线与直线 $x=2$，$x=6$ 及此曲线段所围平面图形的面积最小。
+\bookrole{解}曲线 $y=\ln x$ 在点 $(x_0,\ln x_0)$ 处的切线方程为
+$y=\ln x_0+\dfrac1{x_0}(x-x_0)$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 曲线 $y=\ln x$ 在 $(x_0,\ln x_0)$ 处的切线与直线 $x=2$，$x=6$ 及此曲线段所围平面图形的面积为
+\[
+S(x_0)=\int_2^6\left[\ln x_0+\frac1{x_0}(x-x_0)-\ln x\right]\,\mathrm dx
+=4\ln x_0+\frac{16}{x_0}-6\ln6+2\ln2.
+\]
+\bookproseparagraph 令 $S'(x_0)=\dfrac{4x_0-16}{x_0^2}=0$，解得 $x_0=4$。
+
+\bookproseparagraph 因为当 $x<4$ 时，$S'(x)<0$，当 $x>4$ 时，$S'(x)>0$，所以在 $x_0=4$ 处，
+$S(x_0)$ 取得极小值，即 $S(4)$ 最小，故所求切线方程为 $y=\ln4+\dfrac14(x-4)$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-33]
+\textbf{（仅数学一、数学二）}计算下列曲线的弧长。
+\begin{bookquestions}
+\item $y=\ln(1-x^2)$，$0\leq x\leq\dfrac12$；
+\item $y=\dfrac14x^2-\dfrac12\ln x$（$1\leq x\leq\mathrm e$）；
+\item $y=\ln\cos x\left(0\leq x\leq\dfrac\pi6\right)$；
+\item $\ln y+2x-\dfrac12y^2=0$（$1\leq y\leq\mathrm e$）。
+\end{bookquestions}
+\bookrole{解}（1）由题可得，$y'=\dfrac{-2x}{1-x^2}$，则
+\[
+1+y'^2=1+\frac{4x^2}{(1-x^2)^2}=\frac{(1+x^2)^2}{(1-x^2)^2},
+\]
+故弧长
+\[
+\begin{aligned}
+s&=\int_0^{\frac12}\sqrt{1+y'^2}\,\mathrm dx
+=\int_0^{\frac12}\sqrt{\frac{(1+x^2)^2}{(1-x^2)^2}}\,\mathrm dx
+=\int_0^{\frac12}\frac{1+x^2}{1-x^2}\,\mathrm dx
+=\int_0^{\frac12}\frac{2-(1-x^2)}{1-x^2}\,\mathrm dx\\
+&=2\int_0^{\frac12}\frac{\mathrm dx}{1-x^2}-\frac12
+=\left.\ln\frac{1+x}{1-x}\right|_0^{\frac12}-\frac12
+=\ln3-\frac12.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph （2）由题可得，$y'=\dfrac12\left(x-\dfrac1x\right)$，则
+$1+y'^2=1+\dfrac14\left(x^2-2+\dfrac1{x^2}\right)
+=\dfrac14\left(x+\dfrac1x\right)^2$，故弧长
+\[
+s=\int_1^{\mathrm e}\sqrt{1+y'^2}\,\mathrm dx
+=\frac12\int_1^{\mathrm e}\left(x+\frac1x\right)\,\mathrm dx
+=\left.\frac12\left(\frac{x^2}{2}+\ln x\right)\right|_1^{\mathrm e}
+=\frac{\mathrm e^2+1}{4}.
+\]
+\end{bookcjkbody}

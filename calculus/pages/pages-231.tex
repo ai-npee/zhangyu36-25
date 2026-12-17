@@ -1,0 +1,35 @@
+% 2025 source physical 248, printed 231. First printed page of Chapter 10.
+\providecommand{\BookResearchMapCard}[2]{}
+\chapter[一元函数积分学的应用（一）——几何应用]{一元函数积分学的应用（一）——几何应用}
+\bookmethod{三向解题法}
+\begin{bookguidedmap}[bookblue!80!blue]{153}
+  \node[guidehead,guidefilled,minimum width=84mm] (target) at (88,0)
+    {计算图形的相关几何量（测度）};
+\BookResearchMapCard{c10-geometry-measure}{target}
+  \bookmapgoalprompt{target}
+  \node[guideprimary,text width=29mm] (formula) at (29,23)
+    {\booknavigationlink{intgeom-body-formulas}{1. \IntGeomAreasTitle}};
+  \node[guideprimary,text width=44mm] (shapes) at (81,23)
+    {\booknavigationlink{intgeom-body-shapes}{2. 基本图形的相关}\\
+     \booknavigationlink{intgeom-body-shapes}{几何量大观}};
+  \node[guideprimary,text width=49mm] (forms) at (141,23)
+    {\booknavigationanchor{intgeom-map-functionals-preview}\IntGeomToThird{3. 各种函数表达形式}\\
+     \IntGeomToThird{的几何量计算}};
+  \coordinate (formbus) at ($(target.south)!.5!(target.south |- formula.north)$);
+  \draw[guideedge] (target.south)--(formbus) (formula.north |- formbus)--(forms.north |- formbus);
+  \foreach\b in {formula,shapes,forms}{\draw[guideedge] (\b.north |- formbus)--(\b.north);}
+  \node[guideprimary,text width=29mm] (formuladetail) at (88,53)
+    {\booknavigationanchor{intgeom-map-formulas}\booknavigationlink{intgeom-body-formulas}{1. \IntGeomAreasTitle}};
+  \IntGeomDetailPrompt{formuladetail}
+  \node[guidepanel,text width=148mm,font=\zhangyuSong\fontsize{9.3bp}{14.4bp}\selectfont] (calc) at (88,70)
+    {\bookmapcircled{1}面积：$S=\displaystyle\IntGeomAreaRect$（直角坐标系下）；\\[.42em]
+     $S=\displaystyle\IntGeomAreaPolar$（极坐标系下）；\\[.42em]
+     $S=\displaystyle\IntGeomAreaParam$（参数方程 $\IntGeomParamXY$（$\alpha\le t\le\beta$））。\\[.56em]
+     \bookmapcircled{2}旋转体体积：$V_x=\displaystyle\IntGeomVolX$（绕 $x$ 轴）；\\[.42em]
+     $V_y=\displaystyle\IntGeomVolY$（绕 $y$ 轴）；\\[.42em]
+     $V_{L_0}=\displaystyle\IntGeomVolLine$（曲线 $y=f(x)$（$a\le x\le b$）绕\\
+     直线 $L_0$：$Ax+By+C=0$）；\\[.42em]
+     $V=\displaystyle\IntGeomVolPolar$（绕极轴）。};
+  \draw[guideedge] (formuladetail.south)--(calc.north);
+\end{bookguidedmap}
+% Original formula card continues as a new continuation panel on printed p232.

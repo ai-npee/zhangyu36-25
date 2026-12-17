@@ -1,0 +1,53 @@
+% Chapter 9 (second half) and the actual onset of the appendix.
+% Reuse the publisher's existing exercise counters and true reciprocal links.
+% Only the driver that includes genuine solutions may opt into verified pairs.
+\input{content/appendix-exercises.tex}
+\input{content/appendix-answers.tex}
+\input{pages/figures/late-i-region.tex}
+\newcommand\pbLateILog{\ln L(\theta)}
+\newcommand\pbLateILd{\frac{\mathrm d[\pbLateILog]}{\mathrm d\theta}}
+\newcommand\pbLateIL{L(x_1,x_2,\cdots,x_n;\theta,c)}
+\newcommand\pbLateIC{\left(\pbGsum x_i-nc\right)}
+\newcommand\pbLateIx{\overline x}
+\newcommand\pbLateIy{\overline Y}
+\newcommand\pbLateIth{\hat\theta}
+\newcommand\pbLateIk{\sum_{i=1}^k}
+\newcommand\pbLateIr{\sum_{i=k+1}^n}
+\newcommand\pbLateIJ{\sum_{j=1}^m}
+\newcommand\pbLateIH{\dfrac{2n\pbHX+m\pbLateIy}{2(n+m)}}
+\newcommand\pbLateIsum{\sum_{i=1}^4a_iN_i}
+\newcommand\pbLateIENT{\pbeq{\begin{pbAligned}
+ ET&=\sum_{i=1}^4a_iEN_i=a_1n(1-\theta)+a_2n(\theta-\theta^2)+a_3n(\theta^2-\theta^3)+a_4n\theta^3\\[3bp]
+ &=na_1+n(a_2-a_1)\theta+n(a_3-a_2)\theta^2+n(a_4-a_3)\theta^3.
+ \end{pbAligned}}}
+\newcommand\pbLateISolve{\pbeq{\pbBSystem{na_1=0,\\[2bp]
+ n(a_2-a_1)=1,\\[2bp]n(a_3-a_2)=0,\\[2bp]n(a_4-a_3)=0,}}
+ \pbELead{解得}{a_1=0,a_2=a_3=a_4=\frac1n.}}
+\newcommand\pbLateICons[1]{\pbGnlim P\{|\pbLateIth-\theta|#1\varepsilon\}}
+\newcommand\pbLateIRef[2]{\mbox{\bookcrossref{#1}{#2}}}
+\newcommand\pbLateIN{\!n_2+2n_3+3n_4}
+\newcommand\pbLateIM{n_1+n_2+n_3}
+\newcommand\pbLateID{n_1+2n_2+3n_3+3n_4}
+\newcommand\pbLateIA{\frac{\alpha}2}
+\newcommand\pbLateIZ{\dfrac{\sigma}{\sqrt n}z_{\pbLateIA}}
+\newcommand\pbLateIT{\dfrac{S}{\sqrt n}t_{\pbLateIA}(n-1)}
+\newcommand\pbLateICl[1]{\left(\pbHX-#1,\pbHX+#1\right)}
+\newcommand\pbLateIX[1]{\chi^2_{\pbLateIA}(#1)}
+\newcommand\pbLateIY[1]{\chi^2_{1-\pbLateIA}(#1)}
+\newcommand\pbLateISig[2]{\left(\dfrac{#1}{\pbLateIX{#2}},\dfrac{#1}{\pbLateIY{#2}}\right)}
+\newcommand\pbLateIR[1]{\left(-\infty,\mu_0-#1\right]\cup\left[\mu_0+#1,+\infty\right)}
+\newcommand\pbLateIOZ{\dfrac{\sigma}{\sqrt n}z_\alpha}
+\newcommand\pbLateIOT{\dfrac S{\sqrt n}t_\alpha(n-1)}
+\newcommand\pbLateICue[3]{\text{\pbGnote{2}{-.4}{
+ \pbGArrow{11.7}{2.7}\pbGCue{.25,4.8}{记为$I_{#1}$}\pbGCue{12.1,2.6}{$P\{#2\in I_{#1}\}=1-\alpha$}#3}}}
+\newcommand\pbLateICueM[2]{\pbGnote{#1}{#2}{\pbGArrow{9}{3.3}\pbGCue{9.9,3.1}{考前记一记，喝前摇一摇，即可．}}}
+\newcommand\pbLateIRule[2]{\pbRule{#1}\pbmark{4}{\arabic{pbring}. #2}}
+\newcommand\pbLateIReject[3]{\pbLateIRule{#1}{#2}$\sigma^2$#3，$\mu$未知．}
+\newcommand\pbLateIDual{$H_0\colon\mu=\mu_0$，$H_1\colon\mu\ne\mu_0$，则拒绝域为}
+\newcommand\pbLateIRight[1]{$H_0\colon\mu\leqslant\mu_0$，$H_1\colon\mu>\mu_0$，则拒绝域为$\left[\mu_0+#1,+\infty\right)$．}
+\newcommand\pbLateILeft[1]{$H_0\colon\mu\geqslant\mu_0$，$H_1\colon\mu<\mu_0$，则拒绝域为$\left(-\infty,\mu_0-#1\right]$．}
+\newcommand\pbLateIPlot[1]{\par\noindent\makebox[\linewidth][c]{\input{pages/figures/figure-#1.tex}\unskip}\par}
+\newcommand\pbLateIHeader{\thispagestyle{pbopen}\renewcommand\pbheadright{probHeadAppendix}%
+ \phantomsection\label{probappendix}\pbmark{0}{附录}%
+ \par\noindent\makebox[\linewidth][c]{\bookcrossref{probtoc}{\includegraphics[width=32mm]{assets/probTitleAppendix.pdf}}}\par
+ \AppendixExercisesHeading}

@@ -1,0 +1,66 @@
+% Physical 360 / print 343. Continues 13.60, then 13.61; source annotation follows f(x,y).
+\bookcircled{1}$-$\bookcircled{2}$\times b^2$，消去 $y_0^2$，得
+$(x_0-1)^2-\dfrac{b^2}{a^2}x_0^2=1-b^2$，整理得
+$\left(\dfrac{b^2}{a^2}-1\right)x_0^2+2x_0-b^2=0$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于二者相切，故 $(x_0,y_0)$ 唯一。
+
+\bookproseparagraph 当 $a=b$ 时，$x_0=\dfrac{b^2}2$。两圆内切，切点只能为 $(2,0)$，故 $\dfrac{b^2}2=2$，$b=2=a$。
+
+\bookproseparagraph 当 $a\ne b$ 时，$\left(\dfrac{b^2}{a^2}-1\right)x_0^2+2x_0-b^2=0$ 有唯一解，
+$\Delta=4+4b^2\left(\dfrac{b^2}{a^2}-1\right)=0$，整理为 $b^4-a^2b^2+a^2=0$。
+
+\bookproseparagraph 构造拉格朗日函数 $F(a,b,\lambda)=\pi ab+\lambda(b^4-a^2b^2+a^2)$，令
+\[
+ \left\{\begin{aligned}
+ F'_a&=\pi b+\lambda(-2ab^2+2a)=0,\\
+ F'_b&=\pi a+\lambda(4b^3-2a^2b)=0,\\
+ F'_\lambda&=b^4-a^2b^2+a^2=0,
+ \end{aligned}\right.
+\]
+解得 $a=\dfrac{3\sqrt2}2$，$b=\dfrac{\sqrt6}2$。
+
+\bookproseparagraph 比较 $S\left(\dfrac{3\sqrt2}2,\dfrac{\sqrt6}2\right)=\dfrac32\sqrt3\pi$，
+$S(2,2)=4\pi$，得当 $a=\dfrac{3\sqrt2}2$，$b=\dfrac{\sqrt6}2$ 时，面积最小，为 $\dfrac32\sqrt3\pi$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-61]
+求 $u=\sqrt{x^2+y^2}$ 在约束条件 $5x^2+4xy+2y^2=1$ 下的最大值与最小值。
+\bookrole{解} $\sqrt{x^2+y^2}$ 在约束条件 $5x^2+4xy+2y^2=1$ 下的最大值与最小值，
+即等价于 $x^2+y^2$ 在约束条件 $5x^2+4xy+2y^2=1$ 下的最大值与最小值。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $f(x,y)=5x^2+4xy+2y^2$，此为 $2$ 次齐次函数，有 $xf'_x+yf'_y=2f(x,y)$。
+
+\bookproseparagraph 构造拉格朗日函数 $F(x,y,\lambda)=x^2+y^2+\lambda(5x^2+4xy+2y^2-1)$，令
+\begin{equation*}
+ \left\{\begin{aligned}
+ F'_x&=2x+\lambda f'_x=0,\\
+ F'_y&=2y+\lambda f'_y=0,\\
+ F'_\lambda&=f-1=0.
+ \end{aligned}\right.
+ \tag*{\ensuremath{\vcenter{\hbox{\shortstack{\bookcircled{1}\\[.46em]\bookcircled{2}\\[.46em]\bookcircled{3}}}}}}
+\end{equation*}
+\bookproseparagraph \bookcircled{1}$\times x+$\bookcircled{2}$\times y$，得
+\[
+ 2x^2+2y^2+\lambda(xf'_x+yf'_y)=0,
+\]
+即 $2x^2+2y^2+2\lambda\bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+ width=27mm,gap=2.6mm,side-gap=3.6mm]{f(x,y)}{由\bookcircled{3}知 $f(x,y)=1$}=0$，
+解得 $x^2+y^2=-\lambda$，故目标转化为求 $\lambda$ 的最值。
+
+\bookproseparagraph 由方程\bookcircled{1}，\bookcircled{2}得到
+$\left\{\begin{aligned}
+ (1+5\lambda)x+2\lambda y&=0,\\
+ 2\lambda x+(1+2\lambda)y&=0,
+ \end{aligned}\right.$
+显然所求 $(x,y)\ne(0,0)$。故其系数行列式
+\[
+ \begin{vmatrix}1+5\lambda&2\lambda\\2\lambda&1+2\lambda\end{vmatrix}=6\lambda^2+7\lambda+1=0,
+\]
+解得
+\[
+ \lambda_1=-1,\quad\lambda_2=-\frac16.
+\]
+\end{bookcjkbody}
+% p344 begins with the comparison, Example 13.61 remains open.

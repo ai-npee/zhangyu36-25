@@ -1,0 +1,27 @@
+% 原印143，物理159，例9.4收；例9.5实承144。
+为所求矩阵．
+\end{booksolution}
+\end{bookexample}
+\LAtopic[反求参数，A（或 f）]{quad_reverse}{反求参数，$\LAA$（或 $f$）}
+\begin{bookexample}[ex_quad_5]
+设齐次线性方程组 $(2\LAE-\LAA)\LQx=\LAZ$ 有通解 $\LQx=k\LQxi_1=k[-1,1,1]\LAT$，其中 $k$ 是任意常数，$\LAA$ 是二次型 $f(x_1,x_2,x_3)=\LQx\LAT\LAA\LQx$ 的对应矩阵，且 $r(\LAA)=1$．
+\begin{bookquestions}
+\item\label{quad_ex5_vectors} 问 $\LQeta_1=[1,1,0]\LAT$、$\LQeta_2=[1,-1,0]\LAT$ 是不是方程组 $\LAA\LQx=\LAZ$ 的解向量，说明理由；
+\item\label{quad_ex5_form} 求二次型 $f(x_1,x_2,x_3)$．
+\end{bookquestions}
+\begin{booksolution}
+\bookcrossref{quad_ex5_vectors}{\bookanswerstep} $\LAA$ 是二次型的对应矩阵，故 $\LAA\LAT=\LAA$，由 $(2\LAE-\LAA)\LQx=\LAZ$ 有通解 $\LQx=k\LQxi_1=k[-1,1,1]\LAT$，知 $\LAA$ 有特征值 $\lambda=2$，且 $\LQxi_1=[-1,1,1]\LAT$ 为 $\LAA$ 的对应于 $\lambda=2$ 的特征向量．又 $r(\LAA)=1$，故 $\lambda=0$ 是 $\LAA$ 的二重特征值．
+
+$\LAA\LQx=\LAZ$ 的非零解向量即是 $\LAA$ 的对应于 $\lambda=0$ 的特征向量，其应与对应于 $\lambda=2$ 的特征向量 $\LQxi_1$ 正交，因
+\LAeq[2]{(\LQxi_1,\LQeta_1)=\LQxi_1\LAT\LQeta_1=[-1,1,1]\LAcol{1\\1\\0}=0,}
+故 $\LQeta_1$ 是 $\LAA\LQx=\LAZ$ 的解向量，即是 $\LAA$ 的对应于 $\lambda=0$ 的特征向量．因
+\LAeq[2]{(\LQxi_1,\LQeta_2)=\LQxi_1\LAT\LQeta_2=[-1,1,1]\LAcol{1\\-1\\0}=-2\ne0,}
+故 $\LQeta_2$ 不是 $\LAA\LQx=\LAZ$ 的解向量．
+
+\indent\bookcrossref{quad_ex5_form}{\bookanswerstep} 求二次型即求其对应矩阵．
+
+求对应于 $\lambda=0$ 的正交的特征向量，设为 $\LQxi=[x_1,x_2,x_3]\LAT$，由 $\LQxi_1\LAT\LQxi=-x_1+x_2+x_3=0$，解得 $\LQxi_2=[1,1,0]\LAT$、$\LQxi_3=[1,-1,2]\LAT$，并将 $\LQxi_1,\LQxi_2,\LQxi_3$ 单位化后合并成正交矩阵有
+\LAeq[2]{\LQQ=[\LQxi_1^\circ,\LQxi_2^\circ,\LQxi_3^\circ]=\LQBQ,}
+则有
+\LAeq[2]{\LQQ^{-1}\LAA\LQQ=\LQQ\LAT\LAA\LQQ=\LSBDiii200.}
+故

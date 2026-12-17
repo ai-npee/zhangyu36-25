@@ -1,0 +1,29 @@
+% Exercise 6.1 opens in 097; both original subquestions and their solution belong to it.
+\Needspace{8\baselineskip}% keep both questions and the opening system together
+\begin{bookquestions}
+\item\label{ex_vec_avalue} 求$a$的值；
+\item\label{ex_vec_expression} 求$\LAbe$由$\LVthree$线性表示的表达式．
+\end{bookquestions}
+\begin{booksolution}
+设$\LVcoef=\LAbe$，即
+\LVstareq{parameter}{\left\{\begin{aligned}&x_1+x_2+ax_3=4,\\&-x_1+ax_2+x_3=a^2,\\&x_1-x_2+2x_3=-4.\end{aligned}\right.}
+\LAfig{098-001}
+\LVsolpart{avalue}由题设，知$\LVr=\LVra<3$，从而$a=4$．
+
+\LVsolpart{expression}结合\bookcrossref{ex_vec_avalue}{（1）}，有
+\LAfig{098-002}
+\LArow[7]{方程组\LVstar{parameter}的通解为$\LVcol{x_1}{x_2}{x_3}=k\LVcol{-3}{-1}1+\LVcol040$，$k$为任意常数．所以}
+\LArow[6]{\makebox[\linewidth][c]{$\LAbe=-3k\LAal_1+(4-k)\LAal_2+k\LAal_3$，$k$为任意常数．}}
+\end{booksolution}
+\end{bookexample}
+\LAtopic[α1，α2，…，αn]{vec_alpha}{$\LVal n$}
+\begin{booktext}
+\LVmethod{more}{向量个数大于维数}若向量个数大于维数，则必线性相关．
+\LVmethod{equal}{向量个数等于维数}若向量个数等于维数，则可用行列式讨论．
+\LVitem{detdep}{$\LVdet=0\Leftrightarrow$线性相关；}
+\LVitem{detind}{$\LVdet\ne0\Leftrightarrow$线性无关．}
+\LVmethod{less}{向量个数小于维数}若向量个数小于维数，则化阶梯形$\LAA=\LVmat n\LVrowop\LVechelon0$．
+\LVitem{rankdep}{$\LVr<n\Leftrightarrow$线性相关；}
+\LVitem{rankind}{$\LVr=n\Leftrightarrow$线性无关．}
+\LVitem{rankrel}{若线性相关，问$\LAal_s$与$\LVrest$的表示关系，回到“\bookcrossref{vec_beta}{\ref*{vec_beta}.}”即可．}
+\end{booktext}

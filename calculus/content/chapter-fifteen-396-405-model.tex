@@ -1,0 +1,40 @@
+% Chapter 15 Part 2 diagram and independently real named body nodes.
+\newcommand{\OdeModelMapAnchor}[1]{\booknavigationanchor{ode15-model-map-#1}\label{ode15-model-label-map-#1}}
+\newcommand{\OdeModelBodyAnchor}[1]{\booknavigationanchor{ode15-model-body-#1}\label{ode15-model-label-#1}}
+\newcommand{\OdeModelTap}[2]{\IfRefUndefinedExpandable{ode15-model-label-#1}{#2}{\booknavigationlink{ode15-model-body-#1}{#2}}}
+\newcommand{\OdeModelSection}[2]{%
+ \IfRefUndefinedExpandable{ode15-model-label-map-#1}
+  {\BookMapSection[#2][][\OdeModelBodyAnchor{#1}]{#2}{}}
+  {\BookMapSection[#2][ode15-model-map-#1][\OdeModelBodyAnchor{#1}]{#2}{}}}
+\newcommand{\OdeModelNumbered}[2]{%
+ \IfRefUndefinedExpandable{ode15-model-label-map-#1}
+  {\booknumberedheading[][ode15-model-body-#1][\label{ode15-model-label-#1}]{#2}}
+  {\booknumberedheading[ode15-model-map-#1][ode15-model-body-#1][\label{ode15-model-label-#1}]{#2}}}
+\newcommand{\OdeModelAnalysisSystem}{%
+ \left\{\begin{aligned} f'(x)+xf'(-x)&=x,\\ f'(-x)-xf'(x)&=-x\end{aligned}\right.}
+\newcommand{\OdeModelAnalysisDerivative}{f'(x)=\frac{x+x^2}{1+x^2}}
+\newcommand{\OdeModelAnalysisIntegral}{f(x)=x+\frac12\ln(1+x^2)-\arctan x+C}
+\newcommand{\OdeModelSlope}{k=f'(x_0)=\tan\alpha}
+\newcommand{\OdeModelPairSlope}{f'(x_0)=g'(x_0)}
+\newcommand{\OdeModelIntercept}{%
+ Y-y=y'(X-x)\left\{\begin{aligned}
+ &\text{令 }Y=0,\text{ 则 }X=x-\frac{y}{y'}\text{（}x\text{ 轴上的截距）；}\\[.30em]
+ &\text{令 }X=0,\text{ 则 }Y=y-xy'\text{（}y\text{ 轴上的截距）。}
+ \end{aligned}\right.}
+\newcommand{\OdeModelArea}{\int_a^b f(x)\,\mathrm dx}
+\newcommand{\OdeModelVolume}{V_x=\int_a^b\pi f^2(x)\,\mathrm dx,\quad V_y=\int_a^b2\pi x|f(x)|\,\mathrm dx}
+\newcommand{\OdeModelAverage}{\bar f=\frac{1}{b-a}\int_a^b f(x)\,\mathrm dx=f(\xi)}
+\newcommand{\OdeModelArc}{s=\int_a^b\sqrt{1+(y'_x)^2}\,\mathrm dx}
+\newcommand{\OdeModelSurface}{S=\int_a^b2\pi|y(x)|\sqrt{1+(y'_x)^2}\,\mathrm dx}
+\newcommand{\OdeModelCurvature}{k=\frac{|y''|}{[1+(y')^2]^{3/2}}}
+\newcommand{\OdeModelCenter}{\bar x=\frac{\iint_D x\,\mathrm d\sigma}{\iint_D\,\mathrm d\sigma},
+ \quad\bar y=\frac{\iint_D y\,\mathrm d\sigma}{\iint_D\,\mathrm d\sigma}}
+\newcommand{\OdeModelMathOneTwo}{（仅数学一、数学二）}
+\newcommand{\OdeModelGeoRow}[4]{%
+ \par\noindent\OdeModelMapAnchor{geometry-#1}\OdeModelTap{geometry-#1}{（#2）#3}\par
+ {\centering\(\displaystyle #4.\)\par}\smallskip}
+\tikzset{
+ ode15 local card/.style={guidepanel,inner sep=1.85mm,text=black,
+    font=\zhangyuSong\fontsize{9.5bp}{13.7bp}\selectfont},
+ ode15 local group/.style={guidebox,draw=bookmapborder,fill=bookmapfill!33!white,
+    text=black,font=\zhangyuSong\fontsize{10.25bp}{13.3bp}\selectfont}}

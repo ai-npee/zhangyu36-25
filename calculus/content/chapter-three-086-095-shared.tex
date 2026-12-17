@@ -1,0 +1,129 @@
+% Shared mathematical statements and one navigation namespace for lecture 3.
+% Each map item has one canonical anchor. A repeated entry uses DiffToBody.
+\RequirePackage{book-map-cases}
+\newcommand{\DiffToBody}[2]{%
+  \IfRefUndefinedExpandable{diff-label-#1}{#2}{\hyperlink{diff-body-#1}{#2}}}
+\newcommand{\DiffMapTitle}[2]{%
+  \hypertarget{diff-map-#1}{}\label{diff-map-label-#1}\DiffToBody{#1}{#2}}
+\newcommand{\DiffBodyAnchor}[1]{%
+  \hypertarget{diff-body-#1}{}\label{diff-label-#1}}
+% The class link parameter covers the full numbered title, including all wraps.
+\newcommand{\DiffHeading}[4]{%
+  \IfRefUndefinedExpandable{diff-map-label-#2}%
+    {#1[#3][][\DiffBodyAnchor{#2}]{#4}{}}%
+    {#1[#3][diff-map-#2][\DiffBodyAnchor{#2}]{#4}{}}}
+\newcommand{\DiffMajorHeading}[3]{%
+  \DiffHeading{\BookMapSection}{#1}{#2}{#3}}
+\newcommand{\DiffSubheading}[2]{%
+  \DiffHeading{\BookMapSubsection}{#1}{#2}{#2}}
+\newcommand{\DiffRelationTitle}{\texorpdfstring{$f'(x_0)$ 与 $f'(x)$ 的关系}{f'(x₀) 与 f'(x) 的关系}}
+\newcommand{\DiffAbsoluteTitle}{绝对值函数求导}
+\newcommand{\DiffPiecewiseTitle}[1]{分段函数在分段点处的#1可导性}
+\newcommand{\DiffLinearApproximation}{%
+  f(x)-f(x_0)=f'(x_0)\Delta x+o(1)\Delta x=f'(x_0)\Delta x+o(\Delta x)\ (\Delta x\to0).}
+\NewDocumentCommand{\DiffAbsOverview}{s O{cases}}{%
+  \begin{bookquestions}[nosep,labelindent=0pt,labelwidth=1.6em,labelsep=.16em,leftmargin=1.76em]
+    \item 设 $f(x)$ 在 $x_0$ 处连续，则 $|f(x)|$ 在 $x_0$ 处连续；反之不真。
+    \item 设 $f(x)$ 在 $x_0$ 处可导，则\par
+    \bookmapcircled{1}$f(x_0)\ne0\Rightarrow |f(x)|$ 在 $x_0$ 处可导，且\par
+    \centerline{$\left.\bigl[|f(x)|\bigr]'\right|_{x=x_0}=
+    \begin{#2}f'(x_0),&f(x_0)>0,\\-f'(x_0),&f(x_0)<0.\end{#2}$}
+    \bookmapcircled{2}$f(x_0)=0$，且\IfBooleanF{#1}{\par}
+    $\begin{#2}f'(x_0)=0\Rightarrow |f(x)|\text{ 在 }x_0\text{ 处可导且 }\left.[|f(x)|]'\right|_{x=x_0}=0,\\
+    f'(x_0)\ne0\Rightarrow |f(x)|\text{ 在 }x_0\text{ 处不可导}.\end{#2}$
+  \end{bookquestions}}
+\newcommand{\DiffOscillatoryOverview}{%
+  $f(x)=\begin{bookmapcases}[.72em][1.18]
+    \BookMapCaseCell{x^a\cos\dfrac1{x^b},}{x^a\sin\dfrac1{x^b},}&x\ne0,\\[5bp]
+    0,&x=0,
+  \end{bookmapcases}$ $b>0$，或\par
+  $f(x)=\begin{bookmapcases}[.72em][1.18]
+    \BookMapCaseCell{x^a\cos\dfrac1{x^b},}{x^a\cos\dfrac1{x^b},}&x\ne0,\\[5bp]
+    0,&x=0,
+  \end{bookmapcases}$ $b>0$，则\par
+  $f(x)$ 在 $x=0$ 处\par
+  \hspace*{.6em}$\begin{bookmapcases}[.52em][1.09]
+    \text{连续，}&\text{当 }a>0\text{ 时，}\\
+    \text{可导，}&\text{当 }a>1\text{ 时，}\\
+    \text{一阶导数连续，}&\text{当 }a>b+1\text{ 时，}
+  \end{bookmapcases}$\par
+  客观题中，可直接使用此结论}
+\newcommand{\DiffMicroPoints}[2]{%
+  \vcenter{\hbox{\begin{tikzpicture}[x=7.2mm,y=6.5mm,>=stealth,
+    every node/.style={font=\scriptsize,inner sep=1pt}]
+    \draw[->] (-1.35,0)--(2.45,0) node[below] {$x$};
+    \draw[->] (0,-1.35)--(0,1.45) node[left] {$y$};
+    \node[below left] at (0,0) {$O$};
+    \node[below] at (1.05,0) {$x_0$};
+    \node at (1,-1.65) {(#1)};
+    \IfStrEqCase{#2}{
+      {below}{\def\DiffDots{.78/-.64,1.05/-.49,1.28/-.36}\draw[dashed] (1.05,0)--(1.05,-.49);}
+      {above}{\def\DiffDots{.78/.36,1.05/.49,1.28/.64}\draw[dashed] (1.05,0)--(1.05,.49);}
+      {cross}{\def\DiffDots{.78/-.28,1.05/0,1.28/.22}}
+      {reflected}{\def\DiffDots{.78/.64,1.05/.49,1.28/.36}\draw[dashed] (1.05,0)--(1.05,.49);}
+      {valley}{\def\DiffDots{.78/.22,1.05/0,1.28/.22}}
+      {jumpabs}{\def\DiffDots{.82/-.93,1.05/.93,1.28/-.93}\node at (1.06,1.24){$f(x)$};}
+      {flatabs}{\def\DiffDots{.82/.93,1.05/.93,1.28/.93}\node at (1.06,1.24){$|f(x)|$};\draw[dashed] (1.05,0)--(1.05,.93);}
+      {abovewide}{\def\DiffDots{.68/.64,1.07/.93,1.46/1.18}}
+      {belowwide}{\def\DiffDots{.84/-.61,1.12/-.8,1.34/-1.02}}
+      {line}{\def\DiffDots{.48/-.64,1.05/0,1.61/.45}\draw (.48,-.64) circle (2.3pt);\node at (1.08,.92){$f(x)$};}
+      {corner}{\def\DiffDots{.48/.64,1.05/0,1.61/.45}\draw (.48,.64) circle (2.3pt);\node at (1.08,1.2){$|f(x)|$};}
+    }
+    \foreach \px/\py in \DiffDots{\fill (\px,\py) circle (1.25pt);}
+  \end{tikzpicture}}}}
+\newcommand{\DiffTinyPoints}[1]{%
+  \tikz[baseline=-1mm,x=3.3mm,y=2mm,>=stealth]{%
+  \IfStrEqCase{#1}{
+    {down}{\draw[->] (0,1)--(1,0);\fill (0,1) circle (.8pt) (1,0) circle (.8pt);}
+    {up}{\draw[->] (0,0)--(1,1);\fill (0,0) circle (.8pt) (1,1) circle (.8pt);}
+    {valley}{\draw[->] (0,1)--(.5,0)--(1,1);\fill (0,1) circle (.8pt) (.5,0) circle (.8pt) (1,1) circle (.8pt);}
+  }}}
+\newcommand{\DiffSineAtZero}{\begin{cases}\sin\frac1x,&x\ne0,\\0,&x=0,\end{cases}}
+% Analytic representative waves. At the origin the reciprocal argument is
+% not sampled; the boundary square denotes accumulation, not filled values.
+\newcommand{\DiffWave}[1]{%
+ \begin{tikzpicture}[baseline=-.7mm,x=5mm,y=3.5mm,>=stealth,
+   every node/.style={inner sep=1pt,font=\scriptsize}]
+ \IfStrEqCase{#1}{
+   {bounded}{\draw[->] (-.25,0)--(6.55,0);\draw[->] (0,-1.5)--(0,1.65);
+     \draw[dashed] (0,1)--(6.22,1) (0,-1)--(6.22,-1);
+     \node[left] at (0,1){$1$};\node[left] at (0,-1){$-1$};
+     \draw[smooth,samples=95,domain=0:5.78] plot(\x,{sin(deg(3.3*\x))});}
+   {forward}{\draw[->] (-.2,0)--(5.92,0);\draw[->] (0,-1.58)--(0,1.5);
+      \draw[smooth,samples=85,domain=0:5.35] plot(\x,{sin(deg(3.25*\x))});
+      \node[below] at (5.1,-1.32){$x\to+\infty$};}
+   {right}{\draw[->] (-.7,0)--(4.5,0);\draw[->] (0,-1.58)--(0,1.5);
+      \node[left] at (0,1){$1$};\node[left] at (0,-1){$-1$};
+      \draw[variable=\zz, samples=270, domain=1.65:52] plot({5.4/\zz},{sin(deg(\zz))});}
+   {spread}{\draw[->] (-2.9,0)--(3.12,0);\draw[->] (0,-1.5)--(0,1.55);
+      \draw[smooth,samples=85,domain=-2.75:2.72] plot(\x,{sin(deg(4.2*\x))});}
+   {dotted-near}{\draw[->] (-2.9,0)--(3.12,0);\draw[->] (0,-1.3)--(0,1.55);
+      \draw[dotted,thick,smooth,samples=45,domain=-1.15:1.15] plot(\x,{sin(deg(2.65*\x))});}
+   {dotted}{\draw[->] (-2.8,0)--(3.2,0);\draw[->] (0,-1.3)--(0,1.55);
+      \draw[dotted,thick,smooth,samples=90,domain=-2.62:2.85] plot(\x,{sin(deg(3.23*\x))*.82});}
+   {two}{\DiffWaveTwo}
+   {two-title}{\DiffWaveTwo\node[above] at (0,1.55){$\sin\frac1x$};}
+   {approach}{\draw[->] (-2.9,0)--(3.25,0);\draw[->] (0,-1.65)--(0,1.7);
+      \foreach \sign in {-1,1}{
+        \begin{scope}[xscale=\sign]
+          \draw (1.1,-1) rectangle (1.9,1);
+          \draw[smooth,samples=75,domain=1.1:1.9] plot(\x,{sin(deg((\x-1.1)*33))});
+          \draw[<-] (.22,.64)--(.96,.64) (.22,-.64)--(.96,-.64);
+        \end{scope}}}
+   {jump}{\draw[->] (-1,0)--(3,0);\draw[->] (0,-1.04)--(0,2.48);
+      \draw (.2,1.22) .. controls (1.02,1.33) and (1.58,1.84) .. (1.62,2.06);
+      \draw (1.62,.86) .. controls (2.02,.83) and (2.55,.95) .. (2.82,1.24);
+      \draw[dashed] (1.62,.86)--(1.62,2.06);
+      \draw[fill=white] (1.62,2.06) circle (1.15pt);\fill (1.62,.86) circle (1.18pt);}
+   {removable}{\draw[->] (-1,0)--(3,0);\draw[->] (0,-1.04)--(0,2.38);
+      \draw (.22,.7) .. controls (1.52,1.03) and (2.32,1.7) .. (2.7,2.06);
+      \draw[dashed] (1.55,1.24)--(1.55,2.55);
+      \draw[fill=white] (1.55,1.24) circle (1.15pt);\fill (1.55,2.55) circle (1.18pt);}
+ }\end{tikzpicture}}
+\newcommand{\DiffWaveTwo}{%
+ \draw[->] (-3.1,0)--(3.32,0);\draw[->] (0,-1.55)--(0,1.55);
+ \draw (-.55,-1) rectangle (.55,1);
+ \foreach \sign in {-1,1}{%
+   \begin{scope}[xscale=\sign,yscale=\sign]
+     \draw[variable=\zz,domain=3.1:53,samples=265] plot({9/\zz},{sin(deg(\zz))});
+   \end{scope}}}

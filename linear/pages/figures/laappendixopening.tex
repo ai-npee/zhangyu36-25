@@ -1,0 +1,24 @@
+% 附录是独立模块，并不作为“第10讲”。习题与解答使用正式附录联号接口。
+\newcommand\LAAppHeadText{\LAblue{\LAsize{11}{15}附录}}
+\newcommand\LAAppInkHead{\ifcsname BookInkSlot\endcsname\BookInkSlot[8.4mm]{linear-app-right}{\LAAppHeadText}\else\LAAppHeadText\fi}
+\newcommand\LAAppTitleText{\LAheadingface\LAsize{27}{33}附\quad 录}
+\newcommand\LAAppInkTitle{\ifcsname BookInkSlot\endcsname\BookInkSlot[28mm]{linear-app-title}{\LAAppTitleText}\else\LAAppTitleText\fi}
+\newcommand\LAAppOpener{%
+ \clearpage\phantomsection\label{la_appendix}\addcontentsline{toc}{chapter}{附录}%
+ \renewcommand\LAheadodd{\hfill\bookcrossref{la_appendix}{\raisebox{6bp}[13bp][0bp]{\LAAppInkHead}}\hspace{9mm}}%
+ \LAbeginlecture\thispagestyle{laopener}%
+ \noindent\makebox[\linewidth][c]{\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt}]
+   \path[use as bounding box](-37,-14)rectangle(37,16);
+   \node at(-17,-5){\includegraphics[width=30.6mm]{\QianghuaAssetPath chapter-motif-left.pdf}};
+   \node at(18,4){\includegraphics[width=27mm]{\QianghuaAssetPath chapter-motif-right.pdf}};
+   \node at(0,0){\bookcrossref{toc}{\XeTeXLinkBox{\LAAppInkTitle}}};
+ \end{tikzpicture}}\par\nobreak
+ \phantomsection\label{la_appendix_exercises}%
+ \begingroup
+ \expandafter\patchcmd\csname AppendixExercisesHeading code\endcsname{\vspace{23mm}}{\vspace{2mm}}{}{\PackageError{LAapp}{Appendix heading API has changed}{}}%
+ \AppendixExercisesHeading\endgroup
+ \LAsize{9.4}{16.1}}
+\newcommand\LAAppAx{\LAA\LAma x}
+\newcommand\LAAppB{\LAma b}
+\newcommand\LAAppBx{\LAB\LAma x}
+\newcommand\LAAppBlank{\bookblank[4em]}

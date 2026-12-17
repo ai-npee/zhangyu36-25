@@ -1,0 +1,36 @@
+% Source page: pages-169
+得驻点 $x=-1$，$x=2$ 及不可导点 $x=0$。
+
+当 $x<-1$ 时，$f'(x)>0$；当 $-1<x<0$ 时，$f'(x)<0$；当 $0<x<2$ 时，$f'(x)<0$；当 $x>2$ 时，$f'(x)>0$，且
+\[
+\begin{aligned}
+\lim_{x\to0^+}f(x)&=\lim_{x\to0^+}(x+2)e^{\frac1x}-k=+\infty,&
+\lim_{x\to0^-}f(x)&=\lim_{x\to0^-}(x+2)e^{\frac1x}-k=-k,\\
+\lim_{x\to+\infty}f(x)&=\lim_{x\to+\infty}(x+2)e^{\frac1x}-k=+\infty,&
+\lim_{x\to-\infty}f(x)&=\lim_{x\to-\infty}(x+2)e^{\frac1x}-k=-\infty.
+\end{aligned}
+\]
+\noindent\begin{minipage}[c]{.65\linewidth}
+故 $f(-1)=\dfrac1e-k$ 为极大值，$f(2)=4\sqrt e-k$ 为极小值。
+
+其大致图形如\booknavigationanchor{chsix_root_return_a}\hyperref[chsix_root_a]{图（a）}所示（此题不涉及凹凸性，考生可不必研究 $f''(x)$）。
+
+结合图形，讨论如下：
+\end{minipage}\hfill
+\begin{minipage}[c]{.33\linewidth}\centering
+\ChapterSixRootOverview
+\end{minipage}\par
+
+\begin{bookcircleditems}
+\item 当 $f(-1)=\dfrac1e-k<0$ 且 $f(2)=4\sqrt e-k>0$，即 $\dfrac1e<k<4\sqrt e$ 时，方程无实根［见\booknavigationanchor{chsix_root_return_b}\hyperref[chsix_root_b]{图（b）}］；
+\item 当 $\displaystyle\lim_{x\to0^-}f(x)=-k>0$，即 $k<0$ 时，方程有且仅有一个实根［见\booknavigationanchor{chsix_root_return_c}\hyperref[chsix_root_c]{图（c）}］；
+\item 当 $k=0$ 或 $\dfrac1e$ 或 $4\sqrt e$ 时，方程有且仅有一个实根，其分别为 $x=-2$、$x=-1$、$x=2$［分别见\booknavigationanchor{chsix_root_return_d}\hyperref[chsix_root_d]{图（d）}、\booknavigationanchor{chsix_root_return_e}\hyperref[chsix_root_e]{（e）}、\booknavigationanchor{chsix_root_return_f}\hyperref[chsix_root_f]{（f）}］；
+\item 当 $0<k<\dfrac1e$ 时，方程恰有 $2$ 个不同实根，分别位于 $(-2,-1)$ 与 $(-1,0)$ 内［见\booknavigationanchor{chsix_root_return_g}\hyperref[chsix_root_g]{图（g）}］；
+\item 当 $k>4\sqrt e$ 时，方程恰有 $2$ 个不同实根，分别位于 $(0,2)$ 与 $(2,+\infty)$ 内［见\booknavigationanchor{chsix_root_return_h}\hyperref[chsix_root_h]{图（h）}］。
+\end{bookcircleditems}
+\ChapterSixRootPanels
+\end{bookexample}
+
+\ChapterSixParameterType[chsix_type_mixed_body][chsix_type_mixed_map]{$f(x,k)$。}
+\begin{bookexample}[example-6-44]
+已知常数 $k\ge\ln2-1$。证明：$(x-1)(x-\ln^2x+2k\ln x-1)\ge0$。

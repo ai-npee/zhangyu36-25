@@ -1,0 +1,27 @@
+
+\newcommand\LAfiftyBlocksABCD{\LAm\LAA\LAB{\LAma C}{\LAma D}}
+\newcommand\LAfiftyDotted[2]{\LAfiftyMatrix{%
+ \foreach \atfifty in {.25,.5,.75}{%
+  \ifstrequal{#1}{horizontal}
+   {\draw[densely dotted,line width=.35bp]($([xshift=3bp]mat.north west)!\atfifty!([xshift=3bp]mat.south west)$)--($([xshift=-3bp]mat.north east)!\atfifty!([xshift=-3bp]mat.south east)$);}
+   {\draw[densely dotted,line width=.35bp]($(mat.north west)!\atfifty!(mat.north east)$)--($(mat.south west)!\atfifty!(mat.south east)$);}
+ }}{#2}}
+\newcommand\LAfiftyTwoLines[2]{\LAfiftyMatrix{%
+ \foreach \atfifty in {.273,.727}{%
+  \ifstrequal{#1}{horizontal}
+   {\draw[LAcyan,densely dotted,line width=.36bp]($([xshift=3bp]mat.north west)!\atfifty!([xshift=3bp]mat.south west)$)--($([xshift=-3bp]mat.north east)!\atfifty!([xshift=-3bp]mat.south east)$);}
+   {\draw[LAcyan,densely dotted,line width=.36bp]($(mat.north west)!\atfifty!(mat.north east)$)--($(mat.south west)!\atfifty!(mat.south east)$);}
+ }}{#2}}
+\newcommand\LAfiftyBlockInverseArrow{%
+ \node[fiftyCueTiny,align=left,anchor=west,text width=86bp] (fiftywhy) at ([xshift=8bp,yshift=6bp]mat.north east)
+   {由第3讲的“\bookcrossref{matrix_block_inverse_note}{四、2.（6）的注}”可知};
+ \draw[fiftyCueArrow] ([xshift=-34bp,yshift=-3bp]mat.north east) to[bend left=15] (fiftywhy.west);}
+\newcommand\LAfiftyBlockAdjArrow{%
+ \node[fiftyCueTiny] (r) at ([xshift=7bp,yshift=-6bp]mat.north east) {$\LAB^*$};
+ \node[fiftyCueTiny] (a) at ($(mat.south west)!.28!(mat.south east)+(0,-7bp)$) {$\LAA^*$};
+ \node[fiftyCueTiny] (b) at ($(mat.south west)!.64!(mat.south east)+(0,-7bp)$) {$\LAA^*$};
+ \node[fiftyCueTiny] (c) at ($(mat.south west)!.84!(mat.south east)+(0,-7bp)$) {$\LAB^*$};
+ \draw[fiftyCueArrow] ([xshift=-12bp,yshift=-11bp]mat.north east)to[bend right=38](r.south);
+ \draw[fiftyCueArrow] ($(mat.south west)!.13!(mat.south east)$)to[bend right=36](a.north);
+ \draw[fiftyCueArrow] ($(mat.south west)!.52!(mat.south east)$)to[bend right=38](b.north);
+ \draw[fiftyCueArrow] ($(mat.south west)!.72!(mat.south east)$)to[bend right=38](c.north);}

@@ -1,0 +1,25 @@
+% The matrix in case 7 belongs to the item begun at the bottom of 039.
+\LAeq[8]{\LAPowJzero=\LAPowJ{\lambda_0}.}
+\LArow[10]{\hspace*{2em}当$k=\lambda_0$时，有$\LAPowJzero-k\LAE=\LAPowJ0=\LAPowN_n$，则$r[(\LAPowJzero-k\LAE)^t]=\begin{cases}
+ n-t,& t\le n,\\[3bp]0,&t>n.
+\end{cases}$}
+\LArow[10]{\hspace*{2em}当$k\ne\lambda_0$时，$r[(\LAPowJzero-k\LAE)^t]=n$．}
+
+\LAPowCase{jordan}{约当块的幂}{jordanpower}若$\LAA=\LAPowJ\lambda_k$，则$\LAA^n=\LAcol{
+\lambda^n&\mathrm C_n^1\lambda^{n-1}&\mathrm C_n^2\lambda^{n-2}&\cdots&\mathrm C_n^{k-1}\lambda^{n-k+1}\\
+&\lambda^n&\mathrm C_n^1\lambda^{n-1}&\cdots&\mathrm C_n^{k-2}\lambda^{n-k+2}\\
+&&\lambda^n&\cdots&\mathrm C_n^{k-3}\lambda^{n-k+3}\\
+&&&\ddots&\vdots\\
+&&&&\lambda^n}$．
+
+这些均十分重要．
+\end{booktext}
+\begin{bookexample}[ex_mat_proj]
+设$\LAA=\LAprojThird$，则$\LAA^9=$\bookblank[4em]．
+\begin{booksolution}
+应填$\LAprojThird$．
+
+\LArow[8]{\hspace*{2em}试算$\LAA^2$，找规律．}
+\LAeq[8]{\LAA^2=\LAprojThird^2=\dfrac19\LAcol{2&-1&-1\\-1&2&-1\\-1&-1&2}^2}
+\LAeq[10]{\hspace*{3em}=\dfrac19\LAcol{6&-3&-3\\-3&6&-3\\-3&-3&6}=\LAprojThird=\LAA,}
+% Continue in the real printed page 041; do not close either environment here.

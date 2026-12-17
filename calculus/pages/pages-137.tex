@@ -1,0 +1,46 @@
+% Source page: pages-137 (printed)
+\[
+[f(x)\cdot e^x]''=e^x[f''(x)+2f'(x)+f(x)].
+\]
+
+\BookMapSubsection[\SixQuotientTitle][mvt-map-quotient][\label{mvt-body-quotient}]{\SixQuotientTitle}{}
+\[
+\SixQuotientRule.
+\]
+\begin{bookcircleditems}
+\item $\left[\dfrac{f(x)}x\right]'=\dfrac{f'(x)x-f(x)}{x^2}$。
+
+见到 $f'(x)x-f(x)$，$x\ne0$，令 $F(x)=\dfrac{f(x)}x$。
+\item $\left[\dfrac{f'(x)}{f(x)}\right]'=\dfrac{f''(x)f(x)-[f'(x)]^2}{f^2(x)}$。
+
+见到 $f''(x)f(x)-[f'(x)]^2$，$f(x)\ne0$，令 $F(x)=\dfrac{f'(x)}{f(x)}$。
+\item $[\ln f(x)]'=\dfrac{f'(x)}{f(x)}$，故
+$[\ln f(x)]''=\left[\dfrac{f'(x)}{f(x)}\right]'=\dfrac{f''(x)f(x)-[f'(x)]^2}{f^2(x)}$。
+
+见到 $f''(x)f(x)-[f'(x)]^2$，$f(x)\ne0$，亦可考虑令 $F(x)=\ln f(x)$。
+\end{bookcircleditems}
+
+\BookMapSubsection[\SixAncestorTitle][mvt-map-ancestor][\label{mvt-body-ancestor}]{\SixAncestorTitle}{}
+\begingroup
+若欲证结论“差辈分”，如
+\[
+f''(\xi)=f(\xi)\text{ 或 }f'(\xi)=\int_0^\xi f(t)\,\mathrm dt,
+\]
+则补齐辈分，作恒等变形。
+
+对 $f''(\xi)=f(\xi)$ 作恒等变形：
+\[
+\SixPairedUnderCue{f''(\xi)-f'(\xi)}
++\SixPairedUnderCue{f'(\xi)-f(\xi)}=0.
+\]
+令 $F'(x)=[f''(x)-f'(x)]e^x+[f'(x)-f(x)]e^x$，则
+\[
+F(x)=[f'(x)-f(x)]e^x.
+\]
+对 $f'(\xi)=\displaystyle\int_0^\xi f(t)\,\mathrm dt$ 作恒等变形：
+\[
+\SixPairedUnderCue{f'(\xi)-f(\xi)}
++\SixPairedUnderCue{f(\xi)-\int_0^\xi f(t)\,\mathrm dt}=0.
+\]
+令 $F'(x)=\left\{[f'(x)-f(x)]+\left[f(x)-\displaystyle\int_0^x f(t)\,\mathrm dt\right]\right\}e^x$，则
+\endgroup

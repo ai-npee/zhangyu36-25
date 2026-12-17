@@ -1,0 +1,32 @@
+% 原印101，物理117。例6.4起；全页真源。
+\input{pages/figures/vectorend.tex}
+\begin{bookexample}[ex_vec_iterate]
+设 $\LAA$ 是 $3$ 阶矩阵，$\LAal_1$、$\LAal_2$、$\LAal_3$ 是三个 $3$ 维列向量，$\LAal_1\ne\LAZ$，且 $\LAA\LAal_1=\LAal_1$，$\LAA\LAal_2=\LAal_1+\LAal_2$，$\LAA\LAal_3=\LAal_2+\LAal_3$，证明 $\LAal_1$、$\LAal_2$、$\LAal_3$ 线性无关．
+\begin{bookproof}
+用定义证．设存在数 $k_1$、$k_2$、$k_3$，使得
+\LAcycle
+\LVEeq{vec_iterate_assume}{k_1\LAal_1+k_2\LAal_2+k_3\LAal_3=\LAZ.}
+在 \LVEcircle{vec_iterate_assume}{1} 式两边的左边乘 $\LAA$，且利用题设条件，得
+\LVEeq{vec_iterate_first}{k_1\LAal_1+k_2(\LAal_1+\LAal_2)+k_3(\LAal_2+\LAal_3)=\LAZ.}
+\LVEcircle{vec_iterate_first}{2} 式 $-$ \LVEcircle{vec_iterate_assume}{1} 式，得
+\LVEeq{vec_iterate_reduce}{k_2\LAal_1+k_3\LAal_2=\LAZ.}
+在 \LVEcircle{vec_iterate_reduce}{3} 式两边的左边乘 $\LAA$，且利用题设条件，得
+\LVEeq{vec_iterate_second}{k_2\LAal_1+k_3(\LAal_1+\LAal_2)=\LAZ.}
+\LVEcircle{vec_iterate_second}{4} 式 $-$ \LVEcircle{vec_iterate_reduce}{3} 式，得
+\LAeq[2]{k_3\LAal_1=\LAZ.}
+因 $\LAal_1\ne\LAZ$，故 $k_3=0$，代入 \LVEcircle{vec_iterate_reduce}{3} 式，得 $k_2=0$，将 $k_3=k_2=0$ 代入 \LVEcircle{vec_iterate_assume}{1} 式，得 $k_1=0$．故若要 \LVEcircle{vec_iterate_assume}{1} 式成立，必须有 $k_1=k_2=k_3=0$，故 $\LAal_1$、$\LAal_2$、$\LAal_3$ 线性无关．
+\end{bookproof}
+\end{bookexample}
+\LAtopic{vec_rank}{用秩}
+\LVEcue{秩的公式见第4讲的“\bookcrossref{la_rank_formulas}{二、}”}
+\begin{bookexample}[ex_vec_rank_ab]
+设 $\LAA$ 是 $3$ 阶非零矩阵，$\LAB=[\LAbe_1,\,\LAbe_2,\,\LAbe_3]$，且 $\LAA\LAB=\LAO$．若 齐次线性方程组 $\LAB\LVx=\LAZ$ 的一个基础解系为 $\LVcol120$，则齐次线性方程组 $\LAA\LVx=\LAZ$ 的基础解系为\bookchoiceblank[2em]．
+\bookchoices[mode=four,label=paren]{$\LAbe_1$}{$\LAbe_2$}{$\LAbe_1,\,\LAbe_2$}{$\LAbe_2,\,\LAbe_3$}
+\begin{booksolution}
+应选（D）．
+
+由题设知，$r(\LAA)\ge1$，$r(\LAB)=2$．由于 $\LAA\LAB=\LAO$，故 $r(\LAA)\le3-r(\LAB)=1$，则 $r(\LAA)=1$，从而齐次线性方程组 $\LAA\LVx=\LAZ$ 的基础解系含有两个线性无关的解向量．又由 $\LAA\LAB=\LAO$，知 $\LAB$ 的列向量均为方程组 $\LAA\LVx=\LAZ$ 的解向量．由于 $\LVcol120$ 是方程组 $\LAB\LVx=\LAZ$ 的解，而 $\LAB=[\LAbe_1,\,\LAbe_2,\,\LAbe_3]$，故 $\LAbe_1+2\LAbe_2=\LAZ$，从而 $\LAbe_1$、$\LAbe_2$ 线性相关．因此，$\LAbe_1,\LAbe_3$（或 $\LAbe_2,\LAbe_3$）一定线性无关．事实上，若 $\LAbe_1,\LAbe_3$ 线性相关，则存在不全为零的数 $k_1,k_2$，使得 $k_1\LAbe_1+k_2\LAbe_3=\LAZ$．由于 $\LAbe_1=-2\LAbe_2$，故 $-2k_1\LAbe_2+k_2\LAbe_3=\LAZ$，这表明 $\LAbe_2,\LAbe_3$ 线性相关，即矩阵 $\LAB$ 的任意两个列向量均线性相关，从而 $r(\LAB)<2$，这与 $r(\LAB)=2$ 矛盾．故齐次线性方程组 $\LAA\LVx=\LAZ$ 的一个基础解系为 $\LAbe_1,\LAbe_3$ 或 $\LAbe_2,\LAbe_3$．应选（D）．
+\end{booksolution}
+\end{bookexample}
+\LVsection{equiv}{研究向量组等价}
+\phantomsection\label{vec_equiv_definition}给出向量组（Ⅰ）：$\LVal s$；向量组（Ⅱ）：$\LVbt$，其中 $\LAal_i$（$i=1,\,2,\,\cdots,\,s$）与 $\LAbe_j$（$j=1,\,2,\,\cdots,\,t$）同维，若 $\LAal_i$ 均可由 $\LVbt$ 线性表示，且 $\LAbe_j$ 均可由 $\LVal s$ 线性表示，则称向量组（Ⅰ）与向量组（Ⅱ）等价．

@@ -1,0 +1,292 @@
+% Editable region figures, printed 350–355. Coordinates use actual equations;
+% axis scales may differ between sketches as in the printed book.
+\usetikzlibrary{arrows.meta,calc}
+\tikzset{double14 axis/.style={draw=bookblack,line width=.43bp,-{Stealth[length=1.7mm,width=1.3mm]}},
+ double14 edge/.style={draw=bookblack,line width=.50bp,line cap=round,line join=round},
+ double14 projection/.style={draw=bookblack,line width=.39bp,dash pattern=on 2bp off 1.55bp},
+ double14 point label/.style={font=\fontsize{8.5bp}{9.35bp}\selectfont,inner sep=.40mm,outer sep=0pt}}
+\newcommand{\DoubleFourteenDefineRegionPlot}[2]{\expandafter\newcommand\csname DoubleFourteenRegion#1\endcsname{#2}}
+\newcommand{\DoubleFourteenDrawRegion}[1]{\csname DoubleFourteenRegion#1\endcsname}
+\newcommand{\DoubleFourteenAxes}[5]{%
+ \draw[double14 axis] (#1,0)--(#2,0) node[double14 point label,right] {$x$};
+ \draw[double14 axis] (0,#3)--(0,#4) node[double14 point label,above] {$y$};
+ \node[double14 point label,#5] at (0,0) {$O$};}
+\newcommand{\DoubleFourteenXTick}[2]{\node[double14 point label,below] at (#1,0) {$#2$};}
+\newcommand{\DoubleFourteenYTick}[2]{\node[double14 point label,left] at (0,#1) {$#2$};}
+\newcommand{\DoubleFourteenPlot}[7]{%
+ \begin{tikzpicture}[#1,every node/.append style={double14 point label}]
+ \DoubleFourteenAxes{#2}{#3}{#4}{#5}{#6}%
+ #7%
+ \end{tikzpicture}}
+\newcommand{\DoubleFourteenRegionEntry}[2]{%
+ \begin{minipage}[t]{.487\linewidth}%
+  \vspace{0pt}\raggedright
+  \fontsize{9.55bp}{13.2bp}\selectfont #1\par
+  \vspace{4pt}%
+  {\centering \DoubleFourteenDrawRegion{#2}\par}%
+ \end{minipage}}
+\newcommand{\DoubleFourteenRegionPair}[4]{%
+ \par\addvspace{1.35em}\noindent
+ \DoubleFourteenRegionEntry{#1}{#2}\hfill
+ \DoubleFourteenRegionEntry{#3}{#4}\par\addvspace{.6em}}
+\DoubleFourteenDefineRegionPlot{l01}{%
+ \DoubleFourteenPlot{x=14mm,y=14mm}{-.37}{1.7}{-.35}{1.47}{below right}{%
+ \draw[double14 edge] (0,0)--(0,1)--(1,1)--(1,0)--cycle;
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{l02}{%
+ \DoubleFourteenPlot{x=14mm,y=14mm}{-.38}{1.62}{-.35}{1.53}{below left}{%
+ \draw[double14 edge] (0,1)--(1,0) node[pos=.53,above right] {$x+y=1$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{l03}{%
+ \DoubleFourteenPlot{x=13.6mm,y=13.6mm}{-.33}{1.66}{-.30}{1.47}{below right}{%
+ \draw[double14 edge] (-.21,-.21)--(1.19,1.19) node[near end,right] {$y=x$};
+ \draw[double14 edge] (1,-.22)--(1,1.19);
+ \DoubleFourteenXTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{l04}{%
+ \DoubleFourteenPlot{x=9.5mm,y=7.9mm}{-.45}{3.4}{-.63}{3.55}{above left}{%
+ \draw[double14 edge] (-.95,-.95)--(2,2) node[near end,right] {$y=x$};
+ \draw[double14 edge] (-.41,{-.41*sqrt(3)})--(2,{2*sqrt(3)}) node[near end,left] {$y=\sqrt3x$};
+ \draw[double14 edge] (2,0)--(2,{2*sqrt(3)});
+ \DoubleFourteenXTick{2}{2}}}
+\DoubleFourteenDefineRegionPlot{l05}{%
+ \DoubleFourteenPlot{x=8.9mm,y=12mm}{-.65}{3.8}{-.56}{1.63}{below left}{%
+ \draw[double14 edge] (0,1)--({pi},1)--({pi},0);
+ \DoubleFourteenXTick{{pi}}{\pi}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{l06}{%
+ \DoubleFourteenPlot{x=9.5mm,y=8.9mm}{-.42}{2.86}{-.66}{2.73}{below left}{%
+ \draw[double14 edge] (0,2)--(2,0) node[pos=.55,above right] {$x+y=2$};
+ \draw[double14 edge] (0,1)--(1,0);
+ \draw[double14 edge] (.47,.53)--(.65,-.43) node[below] {$x+y=1$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{2}{2}\DoubleFourteenYTick{1}{1}\DoubleFourteenYTick{2}{2}}}
+\DoubleFourteenDefineRegionPlot{l07}{%
+ \DoubleFourteenPlot{x=6.85mm,y=7.3mm}{-.50}{4.52}{-.53}{4.45}{below left}{%
+ \draw[double14 edge] (0,3)--(3,3)--(3,0);
+ \draw[double14 edge] (0,0)--(2.46,{2.46*sqrt(3)}) node[right] {$y=\sqrt3x$};
+ \draw[double14 edge] (0,0)--(4.04,{4.04/sqrt(3)}) node[above] {$y=\frac{\sqrt3}{3}x$};
+ \DoubleFourteenXTick{3}{3}\DoubleFourteenYTick{3}{3}}}
+\DoubleFourteenDefineRegionPlot{l08}{%
+ \DoubleFourteenPlot{x=9.5mm,y=9.5mm}{-.42}{2.62}{-.60}{2.55}{below left}{%
+ \draw[double14 edge] (0,2)--(2,0) node[pos=.70,above right] {$x+y=2$};
+ \draw[double14 edge] (0,1)--(1,0);
+ \draw[double14 edge] (0,0)--(1.60,1.60) node[right] {$y=x$};
+ \draw[double14 edge] (.61,.39)--(.66,-.32) node[below] {$x+y=1$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{2}{2}\DoubleFourteenYTick{1}{1}\DoubleFourteenYTick{2}{2}}}
+\DoubleFourteenDefineRegionPlot{l09}{%
+ \DoubleFourteenPlot{x=12mm,y=12mm}{-1.20}{1.40}{-.34}{1.54}{below left}{%
+ \draw[double14 edge] (-1,1) node[above] {$x+y=0$}--(0,0);
+ \draw[double14 edge] (-1,1)--(0,1)--(1,0) node[pos=.48,above right] {$x+y=1$};
+ \draw[double14 projection] (-1,0)--(-1,1);
+ \DoubleFourteenXTick{-1}{-1}\DoubleFourteenXTick{1}{1}
+ \node[right] at (0,1) {$1$};}}
+\DoubleFourteenDefineRegionPlot{l10}{%
+ \DoubleFourteenPlot{x=13mm,y=13mm}{-.48}{1.55}{-.48}{1.61}{below right}{%
+ \draw[double14 edge] (-.37,-.37)--(1.24,1.24) node[right] {$y=x$};
+ \draw[double14 edge] (0,1)--(1,1);
+ \draw[double14 projection] (1,0)--(1,1);
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{l11}{%
+ \DoubleFourteenPlot{x=9.6mm,y=9.6mm}{-1.53}{1.79}{-1.30}{1.57}{above left}{%
+ \draw[double14 edge] (-1.25,-1.25)--(1.16,1.16) node[right] {$y=x$};
+ \draw[double14 edge] (-1,-1)--(1,-1)--(1,1);
+ \draw[double14 projection] (-1,0)--(-1,-1) (0,1)--(1,1);
+ \DoubleFourteenXTick{-1}{-1}\DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}
+ \node[below right] at (0,-1) {$-1$};}}
+\DoubleFourteenDefineRegionPlot{l12}{%
+ \DoubleFourteenPlot{x=24mm,y=24mm}{-.33}{.90}{-.33}{.93}{below right}{%
+ \draw[double14 edge] (-.23,-.23)--(.75,.75) node[right] {$y=x$};
+ \draw[double14 edge] (0,.25)--(.62,.25) (0,.5)--(.6,.5) (.5,0)--(.5,.5);
+ \draw[double14 projection] (.25,0)--(.25,.25);
+ \DoubleFourteenXTick{.25}{\frac14}\DoubleFourteenXTick{.5}{\frac12}
+ \DoubleFourteenYTick{.25}{\frac14}\DoubleFourteenYTick{.5}{\frac12}}}
+\DoubleFourteenDefineRegionPlot{l13}{%
+ \DoubleFourteenPlot{x=12mm,y=10.5mm}{-.34}{2.13}{-.28}{2.39}{below left}{%
+ \draw[double14 edge] (0,0)--(1.3,1.3) node[right] {$y=x$};
+ \draw[double14 edge] (0,1)--(1.30,2.30) node[right] {$y=1+x$};
+ \draw[double14 edge] (1,0)--(1,2.21);
+ \draw[double14 projection] (0,2)--(1,2);
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}\DoubleFourteenYTick{2}{2}}}
+\DoubleFourteenDefineRegionPlot{l14}{%
+ \DoubleFourteenPlot{x=3.6mm,y=3.70mm}{-.33}{10.3}{-.34}{9.1}{below left}{%
+ \draw[double14 edge] (0,0)--(2.65,7.95) node[above right] {$y=3x$};
+ \draw[double14 edge] (0,0)--(8.30,2.7667) node[right] {$x=3y$};
+ \draw[double14 edge] (.88,7.12)--(6.80,1.20) node[pos=.47,above right] {$x+y=8$};
+ \draw[double14 projection] (0,6)--(2,6)--(2,0) (0,2)--(6,2)--(6,0);
+ \DoubleFourteenXTick{2}{2}\DoubleFourteenXTick{6}{6}\DoubleFourteenYTick{2}{2}\DoubleFourteenYTick{6}{6}}}
+\DoubleFourteenDefineRegionPlot{l15}{%
+ \DoubleFourteenPlot{x=9.3mm,y=8.9mm}{-.45}{2.95}{-.61}{2.71}{below left}{%
+ \draw[double14 edge] (0,2)--(2,0) node[pos=.55,above right] {$|x|+|y|=2$};
+ \draw[double14 edge] (0,1)--(1,0) (.54,.46)--(.70,-.47) node[below] {$|x|+|y|=1$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{2}{2}\DoubleFourteenYTick{1}{1}\DoubleFourteenYTick{2}{2}}}
+\DoubleFourteenDefineRegionPlot{l16}{%
+ \DoubleFourteenPlot{x=12mm,y=12mm}{-1.18}{1.63}{-1.24}{1.55}{above left}{%
+ \draw[double14 edge] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+ \DoubleFourteenXTick{-1}{-1}\DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}\DoubleFourteenYTick{-1}{-1}}}
+\DoubleFourteenDefineRegionPlot{l17}{%
+ \DoubleFourteenPlot{x=16mm,y=16mm}{-.30}{1.40}{-.26}{1.38}{below left}{%
+ \draw[double14 edge] (0,.5)--(.5,1)--(1,1)--(1,.5)--(.5,0);
+ \draw[double14 projection] (0,1)--(.5,1) (1,0)--(1,.5);
+ \DoubleFourteenXTick{.5}{\frac12}\DoubleFourteenXTick{1}{1}
+ \DoubleFourteenYTick{.5}{\frac12}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{l18}{%
+ \DoubleFourteenPlot{x=10.6mm,y=10.6mm}{-1.35}{1.70}{-1.28}{1.59}{below left}{%
+ \draw[double14 edge] (-1,-1) rectangle (1,1);
+ \DoubleFourteenXTick{-1}{-1}\DoubleFourteenXTick{1}{1}
+ \DoubleFourteenYTick{1}{1}\DoubleFourteenYTick{-1}{-1}}}
+% Quarter-circles/semicircles use analytic TikZ arcs. Other curves are each a
+% single smooth analytic parameter pass. Cosine easing closes polar lobes at
+% exactly the origin without a lifted-up endpoint or a false seam.
+% Snap only the final 180-degree sample to r=0: PGF accumulated step rounding
+% otherwise leaves a ~0.25pt seam. The preceding sample is 178.2 degrees.
+\newcommand{\DoubleFourteenSinLoop}[1]{%
+ \draw[double14 edge] plot[smooth,variable=\t,domain=0:180,samples=101]
+ ({#1*(\t<179.9)*sqrt(max(0,sin(90*(1-cos(\t)))))*cos(45*(1-cos(\t)))},
+  {#1*(\t<179.9)*sqrt(max(0,sin(90*(1-cos(\t)))))*sin(45*(1-cos(\t)))});}
+\DoubleFourteenDefineRegionPlot{c01}{%
+ \DoubleFourteenPlot{x=14mm,y=14mm}{-.38}{1.60}{-.25}{1.48}{below left}{%
+ \draw[double14 edge] (0,1)--(1,1);
+ \draw[double14 projection] (1,0)--(1,1);
+ \draw[double14 edge] plot[smooth,variable=\t,domain=0:1,samples=55] ({\t*\t*\t},{\t})
+  node[right] {$y=\sqrt[3]x$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{c02}{%
+ \DoubleFourteenPlot{x=15mm,y=15mm}{-.40}{1.55}{-.34}{1.19}{below right}{%
+ \draw[double14 edge] (0,{pi/4})--(1,{pi/4});
+ \draw[double14 projection] (1,0)--(1,{pi/4});
+ \draw[double14 edge] plot[smooth,variable=\t,domain=-.23:1,samples=60]
+  ({\t},{atan(\t)*pi/180});
+ \node[above right] at (.16,.11) {$y=\arctan x$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{{pi/4}}{\frac\pi4}}}
+\DoubleFourteenDefineRegionPlot{c03}{%
+ \DoubleFourteenPlot{x=16mm,y=15mm}{-.31}{1.34}{-.30}{1.31}{below left}{%
+ \draw[double14 edge] (0,1)--(1,1)--(1,0);
+ \draw[double14 edge] (0,1) arc[start angle=180,end angle=270,radius=1];
+ \draw[double14 edge] (.14,.49)--(-.07,.42) node[left] {$(x-1)^2+(y-1)^2=1$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{c04}{%
+ \DoubleFourteenPlot{x=15mm,y=15mm}{-.44}{1.44}{-.45}{1.20}{below left}{%
+ \draw[double14 edge] (0,0)--({sqrt(.5)},{sqrt(.5)}) node[pos=.64,above left] {$y=x$};
+ \draw[double14 edge] (1,0) arc[start angle=0,end angle=45,radius=1];
+ \node[right] at (.94,.47) {$x^2+y^2=1$};
+ \DoubleFourteenXTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{c05}{%
+ \DoubleFourteenPlot{x=7mm,y=7mm}{-.37}{3.54}{-.36}{3.47}{below left}{%
+ \draw[double14 edge] (1,0) arc[start angle=0,end angle=90,radius=1];
+ \draw[double14 edge] ({exp(1)},0) arc[start angle=0,end angle=90,radius={exp(1)}];
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{{exp(1)}}{\mathrm e}
+ \DoubleFourteenYTick{1}{1}\DoubleFourteenYTick{{exp(1)}}{\mathrm e}}}
+\DoubleFourteenDefineRegionPlot{c06}{%
+ \DoubleFourteenPlot{x=9mm,y=9mm}{-1.42}{2.49}{-.63}{2.45}{below left}{%
+ \draw[double14 edge] (2,0) arc[start angle=0,end angle=135,radius=2];
+ \draw[double14 edge] (2,0) arc[start angle=0,end angle=180,radius=1];
+ \draw[double14 edge] (-1.71,1.71)--(.55,-.55) node[below right] {$y=-x$};
+ \node[above right] at (.93,1.76) {$y=\sqrt{4-x^2}$};
+ \draw[double14 edge] (1.36,.93)--(1.93,1.1) node[right] {$y=\sqrt{2x-x^2}$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{2}{2}
+ \node[above right] at (0,2) {$2$};}}
+\DoubleFourteenDefineRegionPlot{c07}{%
+ \DoubleFourteenPlot{x=7.0mm,y=7.0mm}{-.64}{4.67}{-.72}{4.68}{below left}{%
+ \draw[double14 edge] (1,1) circle[radius={sqrt(2)}];
+ \draw[double14 edge] (-1.15,1.15)--(1.21,-1.21) node[below right] {$x+y=0$};
+ \draw[double14 edge] (0,4)--(4,0) node[pos=.63,above right] {$x+y=4$};
+ \draw[double14 projection] (0,0)--(2,2) (0,1)--(1,1)--(1,0);
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{4}{4}\DoubleFourteenYTick{1}{1}\DoubleFourteenYTick{4}{4}}}
+\DoubleFourteenDefineRegionPlot{c08}{%
+ \DoubleFourteenPlot{x=17mm,y=17mm}{-.27}{1.59}{-.28}{1.50}{below left}{%
+ \draw[double14 edge] (.5,0) arc[start angle=0,end angle=90,radius=.5];
+ \draw[double14 edge] plot[smooth,variable=\t,domain=0:90,samples=91]
+ ({cos(\t)/sqrt(cos(\t)^4+sin(\t)^4)},{sin(\t)/sqrt(cos(\t)^4+sin(\t)^4)});
+ \DoubleFourteenXTick{.5}{\frac12}\DoubleFourteenXTick{1}{1}
+ \DoubleFourteenYTick{.5}{\frac12}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{c09}{%
+ \DoubleFourteenPlot{x=16mm,y=9.8mm}{-.42}{1.76}{-.40}{2.78}{below left}{%
+ \draw[double14 edge] (0,2)--({ln(2)},2);
+ \draw[double14 projection] ({ln(2)},2)--({ln(2)},0);
+ \draw[double14 edge] plot[smooth,variable=\t,domain=0:{ln(2)},samples=62] ({\t},{exp(\t)})
+  node[above right] {$y=\mathrm e^x$};
+ \DoubleFourteenXTick{{ln(2)}}{\ln2}\DoubleFourteenYTick{1}{1}\DoubleFourteenYTick{2}{2}}}
+\DoubleFourteenDefineRegionPlot{c10}{%
+ \DoubleFourteenPlot{x=13.4mm,y=13.4mm}{-.39}{1.76}{-.37}{1.55}{below left}{%
+ \draw[double14 edge] (0,1) arc[start angle=180,end angle=270,radius=1];
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{c11}{%
+ \DoubleFourteenPlot{x=13.6mm,y=13.6mm}{-.49}{1.94}{-.43}{1.65}{below left}{%
+ \draw[double14 edge] (1,0) arc[start angle=0,end angle=90,radius=1];
+ \draw[double14 edge] ({sqrt(2)},0) arc[start angle=0,end angle=180,radius={sqrt(.5)}];
+ \draw[double14 edge] (0,0)--(1.18,1.18) node[above right] {$y=x$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{{sqrt(2)}}{\sqrt2}}}
+\DoubleFourteenDefineRegionPlot{c12}{%
+ \DoubleFourteenPlot{x=20mm,y=20mm}{-.32}{1.18}{-.32}{1.21}{below right}{\DoubleFourteenSinLoop{1}}}
+\DoubleFourteenDefineRegionPlot{c13}{%
+ \DoubleFourteenPlot{x=16mm,y=10.5mm}{-.38}{2.19}{-.32}{2.81}{below left}{%
+ \draw[double14 projection] (0,1)--(1,1);
+ \draw[double14 edge] (1,0)--(1,2.60);
+ \draw[double14 edge] plot[smooth,variable=\t,domain=0:1.59,samples=76] ({\t},{\t*\t})
+  node[above right] {$y=x^2$};
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{c14}{%
+ \DoubleFourteenPlot{x=11mm,y=11mm}{-.36}{2.35}{-.47}{2.41}{below left}{%
+ \draw[double14 edge] (0,2)--(2,0) node[pos=.16,above right] {$x+y=2$};
+ \draw[double14 edge] (2,0) arc[start angle=0,end angle=90,radius=1];
+ \draw[double14 projection] (1,0)--(1,1);
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{2}{2}\DoubleFourteenYTick{2}{2}}}
+\newcommand{\DoubleFourteenRationalArcPair}{%
+ \draw[double14 edge] (1,0) arc[start angle=0,end angle=90,radius=1];
+ \draw[double14 edge] plot[smooth,variable=\t,domain=0:1,samples=71] ({\t},{(1-\t)/(1+\t)});
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}}
+\DoubleFourteenDefineRegionPlot{c15}{%
+ \DoubleFourteenPlot{x=15.7mm,y=15.7mm}{-.38}{1.45}{-.43}{1.43}{below left}{%
+ \DoubleFourteenRationalArcPair
+ \node[right] at (.67,.80) {$y=\sqrt{1-x^2}$};
+ \draw[double14 edge] (.31,.52)--(.36,-.37) node[below] {$y=\frac{1-x}{1+x}$};}}
+\DoubleFourteenDefineRegionPlot{c16}{%
+ \DoubleFourteenPlot{x=15.7mm,y=15.7mm}{-.38}{1.46}{-.43}{1.43}{below left}{%
+ \DoubleFourteenRationalArcPair
+ \node[right] at (.66,.74) {$x^2+y^2=1$};
+ \draw[double14 edge] (.31,.52)--(.37,-.31) node[below] {$x+y+xy=1$};}}
+\DoubleFourteenDefineRegionPlot{c17}{%
+ \DoubleFourteenPlot{x=10.4mm,y=10.4mm}{-1.44}{1.60}{-.35}{1.52}{below left}{%
+ \draw[double14 edge] (1,0) arc[start angle=0,end angle=180,radius=1];
+ \draw[double14 edge] (-1,1) arc[start angle=180,end angle=360,radius=1];
+ \node[left] at (-1,.28) {$y=\sqrt{1-x^2}$};
+ \node[above right] at (.70,.91) {$y=1-\sqrt{1-x^2}$};
+ \DoubleFourteenXTick{-1}{-1}\DoubleFourteenXTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{c18}{%
+ \DoubleFourteenPlot{x=7.1mm,y=7.1mm}{-2.46}{2.71}{-2.60}{2.53}{below left}{%
+ \draw[double14 edge] (0,0) circle[radius=2];
+ \draw[double14 edge] (1,0) circle[radius=1];
+ \draw[double14 edge] (1.18,.985)--(1.58,1.52) node[above right] {$2x-x^2-y^2=0$};
+ \node[right] at (.91,-1.77) {$x^2+y^2=4$};
+ \DoubleFourteenXTick{-2}{-2}\DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{2}{2}
+ \DoubleFourteenYTick{-2}{-2}\node[above right] at (0,2) {$2$};}}
+\DoubleFourteenDefineRegionPlot{c19}{%
+ \DoubleFourteenPlot{x=17mm,y=17mm}{-.99}{1.08}{-.84}{1.05}{below right}{%
+ \DoubleFourteenSinLoop{1}
+ \DoubleFourteenSinLoop{-1}}}
+\DoubleFourteenDefineRegionPlot{c20}{%
+ \DoubleFourteenPlot{x=12.7mm,y=12.7mm}{-1.53}{1.94}{-.72}{1.45}{below left}{%
+ \draw[double14 edge] (0,1) arc[start angle=90,end angle=180,radius=1];
+ \draw[double14 edge] (0,1)--(1,0);
+ \DoubleFourteenXTick{-1}{-1}\DoubleFourteenXTick{1}{1}\DoubleFourteenYTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{c21}{%
+ \DoubleFourteenPlot{x=7.4mm,y=7.4mm}{-2.66}{2.83}{-1.05}{2.86}{below left}{%
+ \draw[double14 edge] (2,0) arc[start angle=0,end angle=180,radius=2];
+ \draw[double14 edge] (1,0) arc[start angle=0,end angle=180,radius=1];
+ \draw[double14 edge] (-2.0,2.0)--(1.01,-1.01) node[below right] {$y=-x$};
+ \draw[double14 edge] (-1,0)--(-1,2.44) (1,0)--(1,2.44);
+ \DoubleFourteenXTick{-2}{-2}\DoubleFourteenXTick{-1}{-1}
+ \DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{2}{2}}}
+\DoubleFourteenDefineRegionPlot{c22}{%
+ \DoubleFourteenPlot{x=11.4mm,y=11.4mm}{-1.35}{2.50}{-.66}{1.82}{below left}{%
+ \draw[double14 edge] (1,0) arc[start angle=0,end angle=180,radius=1];
+ \draw[double14 edge] (2,0) arc[start angle=0,end angle=180,radius=1];
+ \DoubleFourteenXTick{-1}{-1}\DoubleFourteenXTick{1}{1}\DoubleFourteenXTick{2}{2}}}
+\DoubleFourteenDefineRegionPlot{c23}{%
+ \DoubleFourteenPlot{x=19mm,y=19mm}{-.49}{1.46}{-.91}{1.12}{below left}{%
+ \draw[double14 edge] plot[smooth,variable=\t,domain=0:180,samples=101]
+ ({(\t<179.9)*sqrt(max(0,cos(-90*cos(\t))))*cos(-45*cos(\t))},
+  {(\t<179.9)*sqrt(max(0,cos(-90*cos(\t))))*sin(-45*cos(\t))});
+ \DoubleFourteenXTick{1}{1}}}
+\DoubleFourteenDefineRegionPlot{c24}{%
+ \DoubleFourteenPlot{x=12mm,y=4.25mm}{-.45}{3.64}{-1.42}{6.89}{below left}{%
+ \draw[double14 edge] plot[smooth,variable=\t,domain=0:2,samples=74] ({\t},{4-\t*\t});
+ \DoubleFourteenXTick{2}{2}\DoubleFourteenYTick{4}{4}}}

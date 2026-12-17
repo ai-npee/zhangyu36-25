@@ -1,0 +1,65 @@
+% Physical PDF p011; prefatory folio 5. The second example is from the companion linear-algebra volume.
+到底是什么？显然，无论是 $\sin(\sin x)$ 的展开，还是 $\sin^2x$ 的展开，再作差，无疑都是复杂的，即使考虑到 $x\sin(\sin x)-x^2+x^2-\sin^2x$，困难依然存在。这启发我们，细节处理的工作，事实上还没有做到位，换句话说，细节处理的工作不在此处。此时，要考虑的是前面所述的法则三的细节处理之（4）：有一种细节，是复杂的，很难看懂的……试着引入新元，换掉旧元，使其变得更简洁。
+
+故寻至《张宇高等数学18讲》中第1讲\BookFrontTargetLink{pref-substitution}{换元法\bookcircled{1}复杂部分代换}，正如前述，引入新元，使表达式简单，易于处理，如令复杂部分等于 $t$。
+
+考生可以看到，令 $\sin x=t$，就是引入新元，使问题形式简单化，于是 $x=\arcsin t$，故
+\[
+\begin{aligned}
+\text{原式}&=\arcsin t\cdot\sin t-t^2\\
+&=\left[t+\frac16t^3+\frac3{40}t^5+o(t^5)\right]
+  \left[t-\frac16t^3+\frac1{120}t^5+o(t^5)\right]-t^2\\
+% Original print: the arrow leaves the lower lip of the right delimiter,
+% sweeps toward the two-line blue note, and does not circle or cover t^4.
+&=t^2-t^2+\left(\frac16-\frac16\right)%
+  \mathord{\text{\smash{\rlap{%
+    \begin{tikzpicture}[x=1mm,y=1mm,baseline=0pt]
+      \path[use as bounding box] (0,0) rectangle (0,0);
+      \begin{scope}[overlay]
+        \node[anchor=west,align=left,inner sep=0pt,outer sep=0pt,text=bookblue,
+          font=\zhangyuHand\fontsize{8.3bp}{10.25bp}\selectfont]
+          (preface-taylor-cue) at (11.8,-13.7)
+          {结合选项，最高阶为\\6，故以下不算亦可};
+        \draw[bookblue,line width=.44bp,line cap=round,
+          -{Straight Barb[length=1.45mm,width=1.1mm]}]
+          (-.55,-3.3) .. controls (2.0,-10.6) and (8.2,-13.3) ..
+          (14.35,-14.8);
+      \end{scope}
+    \end{tikzpicture}%
+  }}}}t^4
+  +\left(\frac3{40}+\frac1{120}-\frac1{36}\right)t^6+o(t^6)\\
+&=\frac1{18}t^6+o(t^6),
+\end{aligned}
+\]
+\begin{bookblueannotationblock}
+% Retain the existing local vertical clearance; the editable blue ink above is
+% painted from its mathematical anchor and takes no horizontal layout space.
+\vphantom{结合选项，最高阶为 6，故以下不算亦可}
+\end{bookblueannotationblock}
+即选(D)。
+\end{FMPrefExample}
+
+\begin{FMPrefExample}
+设 $\symbf{A}$ 为 $n$ 阶实矩阵，且 $\symbf{A}$ 可分解为初等矩阵的乘积，则以下命题：
+\begin{bookcircleditems}
+\item 存在可逆矩阵 $\symbf{P}$，使得 $(\symbf{AP})^{\mathrm T}\symbf{AP}=\symbf{E}$；
+\item 任意的 $n$ 维实列向量 $\symbfit{\beta}$，均可由 $\symbf{A}$ 的列向量组唯一线性表示；
+\item 任给实矩阵 $\symbf{C}_{n\times m}$，$\symbf{AX}=\symbf{C}$ 有解；
+\item 任给实矩阵 $\symbf{C}_{n\times m}$，$\symbf{AX}=\symbf{C}$ 有唯一解。
+\end{bookcircleditems}
+正确命题的个数为\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{1}{2}{3}{4}
+\bookrole{解} 应选(D)。
+
+用三向解题法。首先，盯住目标，这是《张宇线性代数9讲》中第3讲\\*\FMPrefGoal{$\symbf{A}^*,\ \symbf{A}^{-1}$ 与初等矩阵的计算}，接下来检索思路。
+\begin{bookguidedmap}[FMdeep]{54}
+  \node[guidehead] (mat) at (68,0) {矩阵运算};
+  \node[guideprimary,minimum width=56mm] (matgoal) at (68,15)
+    {$\symbf{A}^*,\ \symbf{A}^{-1}$ 与初等矩阵的计算};
+  \bookmapgoalprompt{matgoal}
+  \node[guideleaf,minimum width=11mm] (inv) at (68,30) {$\symbf{A}^{-1}$};
+  \node[guideleaf,minimum width=47mm] (req) at (68,45) {$\symbf{A}_{n\times n}$ 可逆的充要条件大观};
+  \bookmapdetailprompt{req}
+  \draw[guideedge] (mat.south)--(matgoal.north) (matgoal.south)--(inv.north) (inv.south)--(req.north);
+\end{bookguidedmap}
+至此，进入细节处理。

@@ -1,0 +1,29 @@
+% Source page: pages-207 (printed); end of Lecture 8.
+\bookneedspace{124mm}
+\begin{bookexample}[example-8-19]
+设函数 $f(x)$ 在 $[0,+\infty)$ 上可导，且 $f'(x)>0$，$f(0)=1$，则 $\displaystyle\int_0^{+\infty}\frac1{f(x)+f'(x)}\,\mathrm dx$ 收敛是 $\displaystyle\int_0^{+\infty}\frac1{f(x)}\,\mathrm dx$ 收敛的\bookchoiceblank。
+\bookchoices[mode=two,label=paren]{充要条件}{充分非必要条件}{必要非充分条件}{既非充分也非必要条件}
+
+\bookrole{解}应选（A）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 依题设，有
+\[
+0<\frac1{f(x)}-\frac1{f(x)+f'(x)}
+=\frac{f'(x)}{f^2(x)+f(x)f'(x)}<\frac{f'(x)}{f^2(x)}.
+\]
+\bookproseparagraph 由于 $f'(x)>0$，因此 $f(x)$ 单调增加，又 $f(0)=1$，故 $f(x)\geq1\ (x\geq0)$，则 $\dfrac1{f(x)}$ 单调减少且 $\dfrac1{f(x)}>0$，故
+\[
+\lim_{x\to+\infty}\frac1{f(x)}\booklongequal[\text{记为}]{\text{存在}}A.
+\]
+\bookproseparagraph 又
+\[
+\int_0^{+\infty}\frac{f'(x)}{f^2(x)}\,\mathrm dx
+=\int_0^{+\infty}\frac{\mathrm d[f(x)]}{f^2(x)}
+=-\left.\frac1{f(x)}\right|_0^{+\infty}
+=-\frac1{f(+\infty)}+\frac1{f(0)}=-A+1,
+\]
+故 $\displaystyle\int_0^{+\infty}\frac{f'(x)}{f^2(x)}\,\mathrm dx$ 收敛，则 $\displaystyle\int_0^{+\infty}\left[\frac1{f(x)}-\frac1{f(x)+f'(x)}\right]\,\mathrm dx$ 收敛，\newline
+故 $\displaystyle\int_0^{+\infty}\frac1{f(x)+f'(x)}\,\mathrm dx$ 收敛是 $\displaystyle\int_0^{+\infty}\frac1{f(x)}\,\mathrm dx$ 收敛的充要条件。
+\end{bookcjkbody}
+\end{bookexample}

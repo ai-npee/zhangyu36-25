@@ -1,0 +1,34 @@
+% Original printed 476 / physical 493. Four true source detail nodes.
+\begin{bookguidedmap}[bookblue!79!cyan]{191}
+\TripleEighteenMapStyles
+\TripleEighteenDetail{region}{(88,8)}{regions}{2. 空间区域 $\Omega$ 大观}
+\node[t18text=137mm,align=center] (regiont) at (88,22)
+ {考生应能熟练画出图形，并时常翻之、看之，动手画图。\TripleEighteenGoBody{regions}{见 P480--485}};
+\draw[guideedge] (region.south)--(regiont.north);
+\TripleEighteenDetail{order}{(88,43)}{order}{3. 交换积分次序问题}
+\node[t18text=137mm,align=center] (ordert) at (88,60)
+ {将所给积分次序还原至 $\displaystyle\TripleEighteenF$，再换需求、选择新的积分次序};
+\draw[guideedge] (order.south)--(ordert.north);
+\TripleEighteenDetail{sign}{(88,83)}{sign}{4. 积分保号性的使用}
+\node[t18text=154mm] (signt) at (88,109)
+ {\bookcircled{1}若连续函数 $f(x,y,z)\geq0$ 且不恒为零，则 $\displaystyle\TripleEighteenF>0$。\\[2pt]
+  \bookcircled{2}若连续函数 $f(x,y,z)$ 满足 $\displaystyle\TripleEighteenF=0$，且 $\Omega$ 是任意有界闭区域，则 $f(x,y,z)=0$，$(x,y,z)\in\Omega$};
+\draw[guideedge] (sign.south)--(signt.north);
+\TripleEighteenDetail{sym}{(88,137)}{symmetry}{5. 对称性的使用}
+\node[t18leaf] (ordinary) at (67,154) {普通对称性};
+\node[t18leaf] (cycle) at (146,154) {轮换对称性};
+\TripleEighteenSplit{sym}{ordinary}{cycle}
+\node[t18text=108mm,anchor=north] (ordinaryt) at (65,164) {%
+ \bookcircled{1}设 $\Omega$ 关于 $xOz$ 面对称，则\\[-1pt]
+ $\displaystyle\TripleEighteenF=
+   \begin{cases}2\iiint_{\Omega_1} f(x,y,z)\,\mathrm dv,& f(x,y,z)=f(x,-y,z),\\
+            0,& f(x,y,z)=-f(x,-y,z).\end{cases}$\\[2pt]
+ \bookcircled{2}设 $\Omega$ 关于三个坐标面对称，$\Omega_1$ 是 $\Omega$ 在第一卦限的部分，则\\[-1pt]
+ $\displaystyle\TripleEighteenF=
+   \begin{cases}8\iiint_{\Omega_1} f(x,y,z)\,\mathrm dv,& f(x,y,z)=f(-x,-y,-z),\\
+            0,&f(x,y,z)=-f(-x,-y,-z).\end{cases}$};
+\node[t18text=44mm,anchor=north] (cyclet) at (145,164) {在直角坐标系下，若把 $x$ 与 $y$ 对调后，$\Omega$ 不变，则\\
+ $\displaystyle\iiint_\Omega f(x,y,z)\,\mathrm dx\mathrm dy\mathrm dz=$\\[1pt]
+ $\displaystyle\iiint_\Omega f(y,x,z)\,\mathrm dx\mathrm dy\mathrm dz$};
+\draw[guideedge] (ordinary.south)--(ordinaryt.north) (cycle.south)--(cyclet.north);
+\end{bookguidedmap}

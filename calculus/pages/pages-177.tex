@@ -1,0 +1,55 @@
+% 2025 source physical 194, printed 177.
+由 $(x-a)(x-b)$ 不变号，对最后一项使用第一积分中值定理，有
+\[
+\begin{aligned}
+ &\frac12\int_a^b f''(x)(x-a)(x-b)\,\mathrm dx\\
+ &\quad=\frac12 f''(\xi)\int_a^b(x-a)(x-b)\,\mathrm dx
+  =-\frac1{12}f''(\xi)(b-a)^3,
+\end{aligned}
+\]
+得证。
+\item 梯形近似法的公式同样易于记忆，可以看到
+$\displaystyle\int_a^b f(x)\,\mathrm dx$ 与 $\dfrac{f(a)+f(b)}2(b-a)$ 的误差是
+$\left|\dfrac{f''(\xi)}{12}(b-a)^3\right|$。于是若 $f(x)$ 为 $ax+b$，因 $f''(x)\equiv0$，即误差 $\equiv0$，则必有
+$\displaystyle\int_a^b f(x)\,\mathrm dx=\dfrac{f(a)+f(b)}2(b-a)$。
+
+反之亦然，这可直接回答\bookcrossref{example-6-49}{例6.49}。
+\end{bookquestions}
+\end{booknote}
+
+\begin{bookexample}[example-6-49]
+设函数 $f(x)$ 可导，则任给 $a<b$，均有
+$\dfrac1{b-a}\displaystyle\int_a^b f(x)\,\mathrm dx=f\left(\dfrac{a+b}2\right)$
+是 $f(x)$ 为直线的（\qquad）。
+\bookchoices[mode=two,label=paren]
+  {充分不必要条件}{必要不充分条件}{充要条件}{既不充分也不必要条件}
+\bookrole{解} 应选（C）。
+
+充分性。由于任给 $a,b$，且 $a<b$，取 $a=c-t$，$b=c+t$，$c$ 为任意值，$t>0$，则有
+\[
+ \frac1{2t}\int_{c-t}^{c+t}f(x)\,\mathrm dx=f(c),
+\]
+即
+\[
+ \int_{c-t}^{c+t}f(x)\,\mathrm dx=2t\cdot f(c).\booknavigationanchor{sem-c06-ex49-unscaled-equation}
+\]
+\booknavigationlink{sem-c06-ex49-unscaled-equation}{上式}两边对 $t$ 求导，得
+\[
+ f(c+t)+f(c-t)=2f(c),
+\]
+两边继续对 $t$ 求导，得
+\[
+ f'(c+t)-f'(c-t)=0.
+\]
+令 $c=t>0$，有 $f'(2t)-f'(0)=0$；令 $c=-t<0$，有 $f'(0)-f'(-2t)=0$。
+
+由于 $f'(0)$ 是常数，故 $f'(2t)=f'(-2t)=f'(0)$，为常数，即 $f(x)$ 为一次多项式，故 $f(x)$ 为直线。
+
+必要性。设 $f(x)=dx+e$，$d,e$ 为常数，则
+\[
+ \frac1{b-a}\int_a^b(dx+e)\,\mathrm dx
+ =\frac{d\frac{b^2-a^2}2+e(b-a)}{b-a}
+ =\frac{d(b+a)}2+e=f\left(\frac{a+b}2\right),
+\]
+对任意 $a<b$ 都成立。
+\end{bookexample}

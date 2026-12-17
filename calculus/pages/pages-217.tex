@@ -1,0 +1,88 @@
+% 2025 source physical 234, printed 217.
+（2）
+\[
+ \int\frac{x^2\mathrm e^x}{(2+x)^2}\,\mathrm dx
+ =-\frac{x^2\mathrm e^x}{2+x}+\int\frac{x(2+x)\mathrm e^x}{2+x}\,\mathrm dx
+ =-\frac{x^2\mathrm e^x}{2+x}+x\mathrm e^x-\mathrm e^x+C
+ =\frac{(x-2)\mathrm e^x}{2+x}+C.
+\]
+（3）
+\[
+ \int\frac{x\mathrm e^x}{\sqrt{\mathrm e^x+1}}\,\mathrm dx
+ =\int x\,\mathrm d(2\sqrt{\mathrm e^x+1})
+ =2x\sqrt{\mathrm e^x+1}-\int2\sqrt{\mathrm e^x+1}\,\mathrm dx.
+\]
+令 $\sqrt{\mathrm e^x+1}=t$，则 $x=\ln(t^2-1)$，$\mathrm dx=\dfrac{2t}{t^2-1}\,\mathrm dt$，所以
+\[
+ \int\sqrt{\mathrm e^x+1}\,\mathrm dx
+ =\int\frac{2t^2}{t^2-1}\,\mathrm dt
+ =2\sqrt{\mathrm e^x+1}+\ln\frac{\sqrt{\mathrm e^x+1}-1}{\sqrt{\mathrm e^x+1}+1}+C_1,
+\]
+故
+\[
+ \text{原式}=2x\sqrt{\mathrm e^x+1}-4\sqrt{\mathrm e^x+1}
+       -2\ln\frac{\sqrt{\mathrm e^x+1}-1}{\sqrt{\mathrm e^x+1}+1}+C.
+\]
+\end{bookexample}
+\booknumberedheading{通过分部积分公式建立方程，是为积分再现法。}
+
+\begin{bookexample}[example-9-10]
+求下列不定积分。
+\[
+ \begin{gathered}
+ (1)\ \int \mathrm e^x\sin x\,\mathrm dx;\quad
+ (2)\ \int\sec^3x\,\mathrm dx;\quad
+ (3)\ \int\sin(\ln x)\,\mathrm dx;\\
+ (4)\ \int\sqrt{1+x^2}\,\mathrm dx;\quad
+ (5)\ \int\sin^2x\,\mathrm dx.
+ \end{gathered}
+\]
+\bookrole{解} （1）
+\[
+\begin{aligned}
+ \int \mathrm e^x\sin x\,\mathrm dx
+ &=\int\mathrm e^x\,\mathrm d(-\cos x)
+ =-\mathrm e^x\cos x+\int\cos x\,\mathrm d(\mathrm e^x)
+ =-\mathrm e^x\cos x+\int\mathrm e^x\,\mathrm d(\sin x)\\
+ &=-\mathrm e^x\cos x+\mathrm e^x\sin x-\int\mathrm e^x\sin x\,\mathrm dx.
+\end{aligned}
+\]
+记 $I=\displaystyle\int\mathrm e^x\sin x\,\mathrm dx$，于是 $I=\mathrm e^x(\sin x-\cos x)-I$，
+即 $I=\dfrac12\mathrm e^x(\sin x-\cos x)+C$。
+
+\begin{booknote}
+本积分也可利用
+$\displaystyle\int\mathrm e^{ax}\sin bx\,\mathrm dx
+=\frac{\begin{vmatrix}(\mathrm e^{ax})'&(\sin bx)'\\ \mathrm e^{ax}&\sin bx\end{vmatrix}}{a^2+b^2}+C$
+求解，即
+\[
+ \int\mathrm e^x\sin x\,\mathrm dx
+ =\frac{\begin{vmatrix}(\mathrm e^x)'&(\sin x)'\\ \mathrm e^x&\sin x\end{vmatrix}}{1^2+1^2}+C
+ =\frac{\mathrm e^x\sin x-\mathrm e^x\cos x}{2}+C.
+\]
+\end{booknote}
+
+（2）
+\[
+\begin{aligned}
+ \int\sec^3x\,\mathrm dx
+ &=\int\sec x\,\mathrm d(\tan x)=\sec x\tan x-\int\sec x\tan^2x\,\mathrm dx\\
+ &=\sec x\tan x-\int\sec^3x\,\mathrm dx+\int\sec x\,\mathrm dx\\
+ &=\sec x\tan x-\int\sec^3x\,\mathrm dx+\ln|\sec x+\tan x|.
+\end{aligned}
+\]
+记 $I=\displaystyle\int\sec^3x\,\mathrm dx$，$I=\sec x\tan x-I+\ln|\sec x+\tan x|$，即
+\[
+ I=\frac12\sec x\tan x+\frac12\ln|\sec x+\tan x|+C.
+\]
+
+（3）记
+\[
+\begin{aligned}
+ I=\int\sin(\ln x)\,\mathrm dx
+ &=x\sin(\ln x)-\int x\,\mathrm d[\sin(\ln x)]\\
+ &=x\sin(\ln x)-\int x\cos(\ln x)\frac{\mathrm dx}{x}
+ =x\sin(\ln x)-\int\cos(\ln x)\,\mathrm dx.
+\end{aligned}
+\]
+% The same calculation, bookexample, and its parent booknumberedheadings continue on p218.

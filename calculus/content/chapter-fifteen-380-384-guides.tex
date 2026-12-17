@@ -1,0 +1,226 @@
+% Original printed 380–384 (physical 397–401); editable guide nodes, formulas and directed prompts.
+\usetikzlibrary{arrows.meta,calc}
+\tikzset{
+ ode15 guide edge/.style={draw=guideink!72!cyan,line width=.46bp},
+ ode15 guide upper/.style={guideprimary,font=\BookSectionHeadingFont\fontsize{11bp}{14.2bp}\selectfont,inner sep=1.2mm},
+ ode15 guide card/.style={guideleaf,draw=bookmapborder!63!cyan,inner xsep=1.65mm,inner ysep=1.65mm,
+   font=\zhangyuSong\fontsize{9.45bp}{13.4bp}\selectfont},
+ ode15 guide panel/.style={ode15 guide card,align=left},
+ ode15 compact panel/.style={ode15 guide panel,font=\zhangyuSong\fontsize{9.0bp}{12.55bp}\selectfont},
+}
+\newcommand{\ODEFifteenOpeningGuide}{%
+\begin{bookguidedmap}[bookblue!80!blue]{96}
+ \node[guidehead,minimum width=83mm] (o15goal) at (87,0) {求解微分方程并研究解的性质};
+ \bookmapgoalprompt{o15goal}
+ \node[ode15 guide upper,minimum width=28.5mm] (f1) at (22,22) {%
+  \ODEFifteenGuidePreview{first-order}{1.一阶微分}\\\ODEFifteenGuidePreview{first-order}{方程的求解}};
+ \node[ode15 guide upper,text width=33mm] (f2) at (57.5,22) {%
+  \ODEFifteenGuidePreview{reducible}{2.二阶可降阶}\\\ODEFifteenGuidePreview{reducible}{微分方程的求}\\
+  \ODEFifteenGuidePreview{reducible}{解（仅数学一、}\\\ODEFifteenGuidePreview{reducible}{数学二）}};
+ \node[ode15 guide upper,minimum width=40mm] (f3) at (100.5,22) {%
+  \ODEFifteenGuidePreview{constant}{3.高阶常系数微分}\\\ODEFifteenGuidePreview{constant}{方程的求解}};
+ \node[ode15 guide upper,minimum width=32.5mm] (f4) at (142,22) {%
+  \ODEFifteenGuidePreview{substitute}{4.用换元法求}\\\ODEFifteenGuidePreview{substitute}{解微分方程}};
+ \draw[ode15 guide edge] (o15goal.south)--(87,16.2) (22,16.2)--(142,16.2);
+ \foreach \f in {f1,f2,f3,f4} \draw[ode15 guide edge] (\f.north)--(\f.north |- 87,16.2);
+ \node[guideprimary,minimum width=49mm] (first) at (85,59) {%
+  \ODEFifteenMapAnchor{first-order}\ODEFifteenGuideBody{first-order}{1.一阶微分方程的求解}};
+ \bookmapdetailprompt{first}
+ \node[ode15 guide card,minimum width=25mm] (s) at (28,80) {\ODEFifteenGuidePreview{separable}{1.1可分离变量型}};
+ \node[ode15 guide card,minimum width=21.5mm] (h) at (65,80) {\ODEFifteenGuidePreview{homogeneous}{1.2齐次型}};
+ \node[ode15 guide card,minimum width=27mm] (l) at (95,80) {\ODEFifteenGuidePreview{linear}{1.3一阶线性型}};
+ \node[ode15 guide card,minimum width=27.5mm] (b) at (133,80) {%
+  \ODEFifteenGuidePreview{bernoulli}{1.4伯努利方}\\\ODEFifteenGuidePreview{bernoulli}{程（仅数学一）}};
+ \draw[ode15 guide edge] (first.south)--(85,75) (28,75)--(133,75);
+ \foreach \f in {s,h,l,b} \draw[ode15 guide edge] (\f.north)--(\f.north |- 85,75);
+\end{bookguidedmap}%
+}
+\newcommand{\ODEFifteenFirstTypesGuide}{%
+\begin{bookguidedmap}[bookblue!80!blue]{197}
+ \node[ode15 guide card,minimum width=32mm] (s) at (85,0) {%
+  \ODEFifteenMapAnchor{separable}\ODEFifteenGuideBody{separable}{1.1可分离变量型}};
+ \node[ode15 guide panel,text width=142mm] (sd) at (85,14.4) {%
+  \bookcircled{1}能写成 $y'=f(x)\cdot g(y)$。\\[.62em]
+  分离变量写成 $\displaystyle\frac{\mathrm dy}{g(y)}=f(x)\,\mathrm dx$，两边同时积分
+  $\displaystyle\int\frac{\mathrm dy}{g(y)}=\int f(x)\,\mathrm dx$。\\[.69em]
+  \bookcircled{2}能写成 $y'=f(ax+by+c)$。\\[.65em]
+  令 $u=ax+by+c$，则 $u'=a+bf(u)$，分离变量写成 $\displaystyle\frac{\mathrm du}{a+bf(u)}=\mathrm dx$，
+  两边同时积分 $\displaystyle\int\frac{\mathrm du}{a+bf(u)}=\int\mathrm dx$};
+ \draw[ode15 guide edge] (s.south)--(sd.north);
+ \node[ode15 guide card,minimum width=30mm] (h) at (85,65) {%
+  \ODEFifteenMapAnchor{homogeneous}\ODEFifteenGuideBody{homogeneous}{1.2齐次型}};
+ \node[ode15 guide panel,text width=142mm] (hd) at (85,80) {%
+  \bookcircled{1}能写成 $y'=f\left(\dfrac yx\right)$。\\[.56em]
+  令 $\dfrac yx=u$，换元后分离变量，即 $y=ux$，$\dfrac{\mathrm dy}{\mathrm dx}=u+x\dfrac{\mathrm du}{\mathrm dx}$，
+  原方程化为 $x\dfrac{\mathrm du}{\mathrm dx}+u=f(u)$，\\[.4em]
+  $\dfrac{\mathrm du}{f(u)-u}=\dfrac{\mathrm dx}{x}$，两边同时积分
+  $\displaystyle\int\frac{\mathrm du}{f(u)-u}=\int\frac{\mathrm dx}{x}$。\\[.65em]
+  \bookcircled{2}能写成 $\dfrac1{y'}=f\left(\dfrac xy\right)$。\\[.56em]
+  令 $\dfrac xy=u$，换元后分离变量，即 $x=uy$，$\dfrac{\mathrm dx}{\mathrm dy}=u+y\dfrac{\mathrm du}{\mathrm dy}$，
+  原方程化为 $y\dfrac{\mathrm du}{\mathrm dy}+u=f(u)$，\\[.40em]
+  $\dfrac{\mathrm du}{f(u)-u}=\dfrac{\mathrm dy}{y}$，两边同时积分
+  $\displaystyle\int\frac{\mathrm du}{f(u)-u}=\int\frac{\mathrm dy}{y}$。\\[.65em]
+  \bookcircled{3}能写成 $y'=f\left(\dfrac{ax+by+c}{a_1x+b_1y+c_1}\right)$。\\[.56em]
+  a.~当 $c^2+c_1^2=0$ 时，令 $y'=f\left(\dfrac{ax+by}{a_1x+b_1y}\right)=g\left(\dfrac yx\right)$；\\[.53em]
+  b.~当 $c^2+c_1^2\ne0$，$\dfrac a{a_1}=\dfrac b{b_1}$ 时，令
+  $y'=f\left(\dfrac{ax+by+c}{a_1x+b_1y+c_1}\right)=g(ax+by)$；\\[.55em]
+  c.~当 $c^2+c_1^2\ne0$，$\dfrac a{a_1}\ne\dfrac b{b_1}$ 时，由
+  $\bookpiecewise{ax+by+c=0,&\\a_1x+b_1y+c_1=0,&}$ 解得 $x_0,y_0$，令
+  $\bookpiecewise{x=X+x_0,&\\y=Y+y_0,&}$ 则\\[.57em]
+  $y'=f\left(\dfrac{ax+by+c}{a_1x+b_1y+c_1}\right)=f\left(\dfrac{aX+bY}{a_1X+b_1Y}\right)$，
+  可继续化为 $\dfrac{\mathrm dY}{\mathrm dX}=g\left(\dfrac YX\right)$ 求解};
+ \draw[ode15 guide edge] (h.south)--(hd.north);
+\end{bookguidedmap}%
+}
+\newcommand{\ODEFifteenReductionGuide}{%
+\begin{bookguidedmap}[bookblue!80!blue]{217}
+ \node[ode15 guide card,minimum width=28mm] (lin) at (43,0) {%
+  \ODEFifteenMapAnchor{linear}\ODEFifteenGuideBody{linear}{1.3一阶线性型}};
+ \node[ode15 guide panel,text width=59mm] (lint) at (43,13.5) {%
+  能写成 $y'+p(x)y=q(x)$，则\\[.62em]
+  \mbox{$\displaystyle y=\mathrm e^{-\int p(x)\,\mathrm dx}
+   \left[\int \mathrm e^{\int p(x)\,\mathrm dx}\cdot q(x)\,\mathrm dx+C\right]$}};
+ \node[ode15 guide card,minimum width=49mm] (bern) at (121,0) {%
+  \ODEFifteenMapAnchor{bernoulli}\ODEFifteenGuideBody{bernoulli}{1.4伯努利方程（仅数学一）}};
+ \node[ode15 guide panel,text width=64mm] (bernt) at (121,13.5) {%
+  能写成 $y'+p(x)y=q(x)y^n\ (n\ne0,1)$。\\[.48em]
+  \bookcircled{1}先变形为 $y^{-n}\cdot y'+p(x)y^{1-n}=q(x)$；\\[.52em]
+  \bookcircled{2}令 $z=y^{1-n}$，得
+  $\dfrac{\mathrm dz}{\mathrm dx}=(1-n)y^{-n}\dfrac{\mathrm dy}{\mathrm dx}$，则\\[.45em]
+  $\displaystyle\frac1{1-n}\frac{\mathrm dz}{\mathrm dx}+p(x)z=q(x)$；\\[.6em]
+  \bookcircled{3}解此一阶线性微分方程即可};
+ \draw[ode15 guide edge] (lin.south)--(lint.north) (bern.south)--(bernt.north);
+
+ \node[ode15 guide upper,minimum width=65mm] (red) at (83,62) {%
+  \ODEFifteenMapAnchor{reducible}\ODEFifteenGuideBody{reducible}{2.二阶可降阶微分方程的求解}\\
+  \ODEFifteenGuideBody{reducible}{（仅数学一、数学二）}};
+ \bookmapdetailprompt{red}
+ \node[ode15 guide card,align=left,minimum width=39mm] (yless) at (42,86) {%
+  能写成 $y''=f(x,y')$\\或 $y''=f(y')$};
+ \node[ode15 guide card,minimum width=40mm] (xless) at (125,86) {%
+  能写成 $y''=f(y,y')$};
+ \draw[ode15 guide edge] (red.south)--(83,81) (42,81)--(125,81)
+ (yless.north)--(42,81) (xless.north)--(125,81);
+ \node[ode15 guide panel,text width=55mm] (yl) at (42,106) {%
+  \bookcircled{1}缺 $y$，令 $y'=p$，$y''=p'$，则原方程变为一阶方程
+  $\dfrac{\mathrm dp}{\mathrm dx}=f(x,p)$ 或 $\dfrac{\mathrm dp}{\mathrm dx}=f(p)$；\\[.67em]
+  \bookcircled{2}若求得其通解为 $p=\varphi(x,C_1)$，即 $y'=\varphi(x,C_1)$，则原方程的通解为\\[.47em]
+  $\displaystyle y=\int\varphi(x,C_1)\,\mathrm dx+C_2$};
+ \node[ode15 compact panel,text width=64mm] (xl) at (122,103) {%
+  \bookcircled{1}缺 $x$，令 $y'=p$，$y''=\dfrac{\mathrm dp}{\mathrm dx}
+  =\dfrac{\mathrm dp}{\mathrm dy}\cdot\dfrac{\mathrm dy}{\mathrm dx}
+  =\dfrac{\mathrm dp}{\mathrm dy}\cdot p$，\\[.41em]
+  则原方程变为一阶方程 $p\dfrac{\mathrm dp}{\mathrm dy}=f(y,p)$；\\[.54em]
+  \bookcircled{2}若求得其通解为 $p=\varphi(y,C_1)$，则由 $p=\dfrac{\mathrm dy}{\mathrm dx}$
+  得 $\dfrac{\mathrm dy}{\mathrm dx}=\varphi(y,C_1)$，分离变量得 $\dfrac{\mathrm dy}{\varphi(y,C_1)}=\mathrm dx$；\\[.54em]
+  \bookcircled{3}两边积分得 $\displaystyle\int\frac{\mathrm dy}{\varphi(y,C_1)}=x+C_2$，
+  即可求得原方程的通解};
+ \draw[ode15 guide edge] (yless.south)--(yl.north)
+  (xless.south)--(xless.south |- xl.north);
+
+ \node[ode15 guide upper,minimum width=67mm] (co) at (92,168) {%
+  \ODEFifteenMapAnchor{constant}\ODEFifteenGuideBody{constant}{3.高阶常系数微分方程的求解}};
+ \bookmapdetailprompt{co}
+ \node[ode15 guide card,minimum width=30mm] (co1) at (25,187) {%
+  \ODEFifteenGuidePreview{const-single}{3.1能写成}\\\ODEFifteenGuidePreview{const-single}{$y''+py'+qy=f(x)$}};
+ \node[ode15 guide card,minimum width=43mm] (co2) at (53,204) {%
+  \ODEFifteenGuidePreview{const-split}{3.2能写成}\\\ODEFifteenGuidePreview{const-split}{$y''+py'+qy=f_1(x)+f_2(x)$}};
+ \node[ode15 guide card,minimum width=53mm] (co3) at (89,187) {%
+  \ODEFifteenGuidePreview{euler}{3.3能写成 $x^2y''+pxy'+qy=f(x)$}\\
+  \ODEFifteenGuidePreview{euler}{（欧拉方程）（仅数学一）}};
+ \node[ode15 guide card,minimum width=39mm] (co4) at (121,204) {%
+  \ODEFifteenGuidePreview{high-order}{3.4 $n$ 阶常系数齐次}\\\ODEFifteenGuidePreview{high-order}{线性微分方程的解}};
+ \node[ode15 guide card,minimum width=27mm] (co5) at (146,187) {%
+  \ODEFifteenGuidePreview{inverse}{3.5微分方程反}\\\ODEFifteenGuidePreview{inverse}{向问题}};
+ \draw[ode15 guide edge] (co.south)--(92,182.5) (25,182.5)--(146,182.5);
+ \foreach \a in {co1,co2,co3,co4,co5} \draw[ode15 guide edge] (\a.north)--(\a.north |- 92,182.5);
+\end{bookguidedmap}%
+}
+\newcommand{\ODEFifteenConstantGuide}{%
+\begin{bookguidedmap}[bookblue!80!blue]{218}
+ \node[ode15 guide card,minimum width=36mm] (co1) at (35,0) {%
+  \ODEFifteenMapAnchor{const-single}\ODEFifteenGuideBody{const-single}{3.1能写成}\\
+  \ODEFifteenGuideBody{const-single}{$y''+py'+qy=f(x)$}};
+ \node[ode15 guide card,minimum width=46mm] (co2) at (94,0) {%
+  \ODEFifteenMapAnchor{const-split}\ODEFifteenGuideBody{const-split}{3.2能写成}\\
+  \ODEFifteenGuideBody{const-split}{$y''+py'+qy=f_1(x)+f_2(x)$}};
+ \node[ode15 guide panel,text width=50mm] (cc1) at (35,20) {%
+  $\left\{\begin{array}{@{}l@{}}
+  \text{\bookcircled{1}写}\ \lambda^2+p\lambda+q=0\Rightarrow\lambda_1,\lambda_2\\[.35em]
+  \Rightarrow\text{写齐次方程的通解，}\\[.35em]
+  \text{\bookcircled{2}设特解}\ y^*\Rightarrow\text{代回方程，}\\[.35em]
+  \text{求待定系数}\Rightarrow\text{特解}
+  \end{array}\right.$\\[.58em]
+  $\Rightarrow$写出通解};
+ \node[ode15 guide panel,text width=55.7mm] (cc2) at (96,20) {%
+  $\left\{\begin{array}{@{}l@{}}
+  \text{\bookcircled{1}写}\ \lambda^2+p\lambda+q=0\Rightarrow\\[.32em]
+  \text{齐次方程的通解，}\\[.32em]
+  \text{\bookcircled{2}拆自由项}\\[.25em]
+  \left\{\begin{array}{@{}l@{}}
+   y''+py'+qy=f_1(x),\text{写特解}\ y_1^*,\\[.22em]
+   y''+py'+qy=f_2(x),\text{写特解}\ y_2^*
+  \end{array}\right.\\[.37em]
+  \Rightarrow y_1^*+y_2^*\text{ 为特解}
+  \end{array}\right.$\\[.54em]
+  $\Rightarrow$写出通解};
+ \draw[ode15 guide edge] (co1.south)--(cc1.north)
+  (co2.south)--(co2.south |- cc2.north);
+ \node[ode15 guide card,minimum width=42mm] (co3) at (40,68) {%
+  \ODEFifteenMapAnchor{euler}\ODEFifteenGuideBody{euler}{3.3能写成}\\
+  \ODEFifteenGuideBody{euler}{$x^2y''+pxy'+qy=f(x)$}\\
+  \ODEFifteenGuideBody{euler}{（欧拉方程）（仅数学一）}};
+ \node[ode15 guide card,minimum width=37mm] (co4) at (121,76) {%
+  \ODEFifteenMapAnchor{high-order}\ODEFifteenGuideBody{high-order}{3.4 $n$ 阶常系数齐次}\\
+  \ODEFifteenGuideBody{high-order}{线性微分方程的解}};
+ \node[ode15 guide panel,text width=64mm] (eul) at (40,98) {%
+  \bookcircled{1}当 $x>0$ 时，令 $x=\mathrm e^t$，则 $t=\ln x$，$\dfrac{\mathrm dt}{\mathrm dx}=\dfrac1x$，于是\\[.55em]
+  $\displaystyle\frac{\mathrm dy}{\mathrm dx}
+  =\frac{\mathrm dy}{\mathrm dt}\cdot\frac{\mathrm dt}{\mathrm dx}
+  =\frac1x\frac{\mathrm dy}{\mathrm dt}$，\\[.6em]
+  $\displaystyle\frac{\mathrm d^2y}{\mathrm dx^2}
+  =\frac{\mathrm d}{\mathrm dx}\left(\frac1x\frac{\mathrm dy}{\mathrm dt}\right)
+  =-\frac1{x^2}\frac{\mathrm dy}{\mathrm dt}+\frac1x\frac{\mathrm d}{\mathrm dx}\left(\frac{\mathrm dy}{\mathrm dt}\right)$\\[.52em]
+  $\displaystyle\qquad=-\frac1{x^2}\frac{\mathrm dy}{\mathrm dt}+\frac1{x^2}\frac{\mathrm d^2y}{\mathrm dt^2}$，\\[.6em]
+  方程化为\\[.39em]
+  $\displaystyle\frac{\mathrm d^2y}{\mathrm dt^2}+(p-1)\frac{\mathrm dy}{\mathrm dt}+qy=f(\mathrm e^t)$，\\[.55em]
+  即可求解（最后结果别忘了用 $t=\ln x$ 回代成 $x$ 的函数）。\\[.55em]
+  \bookcircled{2}当 $x<0$ 时，令 $x=-\mathrm e^t$，同理};
+ \node[ode15 guide panel,text width=73.3mm] (high) at (120,96) {%
+  \bookcircled{1}若 $\lambda$ 为单实根，写\\[.41em]
+  $\qquad C\mathrm e^{\lambda x}$；\\[.4em]
+  \bookcircled{2}若 $\lambda$ 为 $k$ 重实根，写\\[.41em]
+  $\qquad(C_1+C_2x+C_3x^2+\cdots+C_kx^{k-1})\mathrm e^{\lambda x}$；\\[.44em]
+  \bookcircled{3}若 $\lambda$ 为单复根 $\alpha\pm\beta\mathrm i$，写\\[.39em]
+  $\qquad\mathrm e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$；\\[.44em]
+  \bookcircled{4}若 $\lambda$ 为二重复根 $\alpha\pm\beta\mathrm i$，写\\[.44em]
+  $\mathrm e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x+C_3x\cos\beta x+C_4x\sin\beta x)$};
+ \draw[ode15 guide edge] (co3.south)--(eul.north) (co4.south)--(co4.south |- high.north);
+ \node[ode15 guide card,minimum width=37mm] (co5) at (62,184) {%
+  \ODEFifteenMapAnchor{inverse}\ODEFifteenGuideBody{inverse}{3.5微分方程反向问题}};
+ \node[ode15 guide card,minimum width=32mm] (iv1) at (28,205) {已知解反求方程};
+ \node[ode15 guide card,minimum width=40mm] (iv2) at (91,205) {已知部分解，求通解};
+ \draw[ode15 guide edge] (co5.south)--(62,199) (28,199)--(91,199) (iv1.north)--(28,199) (iv2.north)--(91,199);
+\end{bookguidedmap}%
+}
+\newcommand{\ODEFifteenSubstitutionGuide}{%
+\begin{bookguidedmap}[bookblue!80!blue]{75}
+ \node[guideprimary,minimum width=65mm] (sub) at (88,0) {%
+  \ODEFifteenMapAnchor{substitute}\ODEFifteenGuideBody{substitute}{4.用换元法求解微分方程}};
+ \bookmapdetailprompt{sub}
+ \node[ode15 guide panel,text width=42mm] (s1) at (37,20) {%
+  微分方程中出现以下表达式：\\[.55em]
+  \bookcircled{1}$f(x\pm y)$，令 $x\pm y=t$；\\[.53em]
+  \bookcircled{2}$f(xy)$，令 $xy=t$；\\[.53em]
+  \bookcircled{3}$f\left(\dfrac yx\right)$，令 $\dfrac yx=t$；\\[.43em]
+  \bookcircled{4}$f(x^2\pm y^2)$，令 $x^2\pm y^2=t$};
+ \node[ode15 guide panel,text width=49mm] (s2) at (86,20) {%
+  求导公式逆用来换元。\\[.46em]
+  \bookcircled{1}见到 $f'[g(x)]\cdot g'(x)$，想到
+  $\{f[g(x)]\}'$，令 $u=f[g(x)]$；\\[.53em]
+  \bookcircled{2}见到 $f'(x)g(x)+f(x)g'(x)$，想到 $[f(x)g(x)]'$，令 $u=f(x)\cdot g(x)$};
+ \node[ode15 guide panel,text width=38mm] (s3) at (135,20) {用自变量、因变量或 $x$、$y$ 地位互换来换元};
+ \draw[ode15 guide edge] (sub.south)--(88,15) (37,15)--(135,15);
+ \foreach \a in {s1,s2,s3} \draw[ode15 guide edge] (\a.north)--(\a.north |- 88,15);
+\end{bookguidedmap}%
+}

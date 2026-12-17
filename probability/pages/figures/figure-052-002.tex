@@ -1,0 +1,21 @@
+% source-page: pages-052. The point cloud is illustrative, not a data table.
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=0bp,font=\pbsize{7.9}{10.4},inner sep=0pt]
+ \node[probtxt,anchor=north west]at(0,0){对集中数据值按普通距\\离 $A$ 远，$B$ 近，但按马\\氏距离，$A$ 近，$B$ 远，故\\马氏更科学．};
+ \draw[probarr](78,-42)--(62,-33);
+ \begin{scope}[shift={(106,-53)},probink]
+  \draw[probarr](-38,0)--(39,0)node[below=2bp]{$x$};
+  \draw[probarr](0,-26)--(0,40)node[right=2bp]{$y$};
+  \node[below left=2bp]at(0,0){$O$};
+  \draw(0,0)circle(19);
+  \draw[rotate=24](-1,3)ellipse(33 and 11);
+  \foreach\x/\y in {1/15,4/15,8/13,2/12,4/10,6/12,10/10,13/11,1/8,3/6,7/8,10/6,14/7,16/5,2/3,5/2,6/5,9/4,11/2,15/3,18/1}
+      \fill[pbblue](\x,\y)circle(.63);
+  \fill[pbblue](-19,-6)circle(1.1) (13,-7)circle(1.1);
+  \node at(-35,-11){$A$};\node at(22,-9){$B$};
+  \draw[probarr](-19,-6)--(-27,-23);
+  \draw[probarr](13,-7)--(20,-23);
+  \node at(0,-31){\pbDPanel{pbDCompareDiagram}};
+  \node[probtxt,anchor=east]at(-11,-31){此点更亲近．};
+  \node[probtxt,anchor=north west]at(8,-30){此点不如\\$A$ 亲近．};
+ \end{scope}
+\end{tikzpicture}

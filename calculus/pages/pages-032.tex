@@ -1,0 +1,105 @@
+% Source page: pages-032
+\begingroup
+\fontsize{10.5bp}{15.5bp}\selectfont
+\setlength{\abovedisplayskip}{1.2bp plus .6bp minus .5bp}
+\setlength{\belowdisplayskip}{1.2bp plus .6bp minus .5bp}
+\setlength{\abovedisplayshortskip}{.8bp plus .4bp minus .3bp}
+\setlength{\belowdisplayshortskip}{.8bp plus .4bp minus .3bp}
+\setlength{\jot}{1bp}
+\begin{booknote}
+多说一句，对数学一、数学三的考生，看到 $x+y+z=1$，可否想到概率的归一性？见《张宇概率论与数理统计 9 讲》例 6.6。
+\end{booknote}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+
+\item \BookDetailBookmark[2]{c01-substitution-quotient}{④ 商抵换元法}商抵换元法。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}当 $x_1x_2=a^2$ 时，令 $x_1=ta$，$x_2=\dfrac at$。
+
+\item \BookDetailBookmark[2]{c01-substitution-rotation}{⑤ 旋转换元法}旋转换元法。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}此方法源于二次型的应用，在高等数学（微积分）中有重要用处，对于解决“古怪”表达式，如 $xy=3$，$x^2+xy+y^2=1$ 等有特效。考生可在二重积分处（当然不止于此）看到这种换元法的妙处。顺便说一句，在线性代数中，用正交矩阵作变换矩阵，在几何上就是此处的旋转。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如二元二次方程 $ax^2+bxy+cy^2+dx+ey+f=0$（$b\ne0$）。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}若 $a=c$，即方程中出现 $ax^2+ay^2$，可称“加法对称式”，则令
+$\begin{cases}
+x=u-v,\\
+y=u+v,
+\end{cases}$，
+因此有
+\[
+\begin{aligned}
+ax^2+bxy+ay^2
+&=a(u-v)^2+b(u^2-v^2)+a(u+v)^2\\
+&=a(u^2-2uv+v^2)+b(u^2-v^2)+a(u^2+2uv+v^2)\\
+&=(2a+b)u^2+(2a-b)v^2.
+\end{aligned}
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}若 $a\ne c$，记 $\Delta=b^2-4ac$。
+
+\begin{bookalphaitems}[bookflat]
+\item \BookDetailBookmark[3]{c01-rotation-a}{a. 判别式 Δ > 0}当 $\Delta>0$ 时，$ax^2+bxy+cy^2=(Ax+By)(Cx+Dy)$，则令
+\[
+\begin{cases}
+Ax+By=u-v,\\
+Cx+Dy=u+v,
+\end{cases}
+\quad\Longrightarrow\quad ax^2+bxy+cy^2=u^2-v^2,
+\]
+\booklistcontinuation 或令
+\[
+\begin{cases}
+Ax+By=uv,\\
+Cx+Dy=\dfrac uv,
+\end{cases}
+\quad\Longrightarrow\quad
+\begin{cases}
+x=x(u,v),\\
+y=y(u,v),
+\end{cases}
+\quad\Longrightarrow\quad ax^2+bxy+cy^2=u^2.
+\]
+
+\item \BookDetailBookmark[3]{c01-rotation-b}{b. 判别式 Δ = 0}当 $\Delta=0$ 时，$ax^2+bxy+cy^2=(Ax+By)^2$，则令
+\[
+\begin{cases}
+Ax+By=u,\\
+x=v,
+\end{cases}
+\quad\Longrightarrow\quad ax^2+bxy+cy^2=u^2.
+\]
+
+\item \BookDetailBookmark[3]{c01-rotation-c}{c. 判别式 Δ < 0}当 $\Delta<0$，即 $b^2<4ac$ 时，由于 $b\ne0$，知 $ac>0$，即 $a,c$ 同号。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}若 $a>0$，则令
+\[
+\begin{cases}
+\sqrt a\,x=u-v,\\
+\sqrt c\,y=u+v,
+\end{cases}
+\]
+则
+\[
+\begin{aligned}
+ax^2+bxy+cy^2
+&=(u-v)^2+\frac b{\sqrt{ac}}(u^2-v^2)+(u+v)^2\\
+&=\left(2+\frac b{\sqrt{ac}}\right)u^2
++\left(2-\frac b{\sqrt{ac}}\right)v^2.
+\end{aligned}
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}若 $a<0$，方程两边同乘以 $-1$，即可化为与 $a>0$ 时相同的情形。
+\end{bookalphaitems}
+\end{bookcjkbody}
+\endgroup
+\end{bookcircleditems}
+
+\booknumberedheading[map-eq-314][body-eq-314][\BookDetailBookmark{c01-eq-method-4}{（4）相消法}]{相消法。}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 加减相消法、乘除相消法和错位相消法是相消法的三种情况。
+\end{bookcjkbody}
+
+\begin{bookcircleditems}
+\item 加减相消法。

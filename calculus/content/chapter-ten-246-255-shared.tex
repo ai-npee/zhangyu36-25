@@ -1,0 +1,59 @@
+% Chapter 10, source printed p246-255; this scope owns only these macros.
+\newcommand{\IntGeomTenReturn}[1]{\IfRefUndefinedExpandable{intgeom-label-map-functionals}{#1}{\hyperlink{intgeom-map-functionals}{#1}}}
+% Printed Fig. p246: Descartes' folium uses exactly the normalized a=1 geometry.
+% Both negative intervals terminate at their own clipping edge, never across the pole.
+\newcommand{\IntGeomTenFolium}{%
+\begin{tikzpicture}[x=7mm,y=7mm,>=stealth]
+  \begin{scope}
+   \clip (-2.95,-2.82) rectangle (2.38,2.35);
+   \draw[dashed,line width=.42pt] (-3.5,2.5)--(2.6,-3.6);
+   \draw[line width=.52pt,smooth,samples=170,variable=\u,domain=0:.487]
+     plot ({-3*\u*(1-\u)^2/((1-\u)^3-\u^3)},{3*\u^2*(1-\u)/((1-\u)^3-\u^3)});
+   \draw[line width=.52pt,smooth,samples=170,variable=\u,domain=.513:1]
+     plot ({-3*\u*(1-\u)^2/((1-\u)^3-\u^3)},{3*\u^2*(1-\u)/((1-\u)^3-\u^3)});
+   \draw[line width=.52pt,smooth,samples=170,variable=\u,domain=0:1]
+     plot ({3*\u*(1-\u)^2/((1-\u)^3+\u^3)},{3*\u^2*(1-\u)/((1-\u)^3+\u^3)});
+  \end{scope}
+  \draw[->,line width=.43pt] (-2.79,0)--(2.83,0) node[right]{$x$};
+  \draw[->,line width=.43pt] (0,-2.82)--(0,2.57) node[above]{$y$};
+  \node[anchor=north east,inner sep=1pt] at (0,0){$O$};
+  \node[anchor=north,inner sep=1pt] at (-.92,0){$a$};
+  \node[anchor=east,inner sep=1pt] at (0,-1.0){$a$};
+\end{tikzpicture}}
+
+\usetikzlibrary{decorations.pathmorphing}
+% Printed p253: the wave is under the f term (not the >0); the arrow ends by the citation.
+\newcommand{\IntGeomTenEndpointCue}{%
+ \tikz[baseline=(term.base),>=stealth]{%
+  \node[inner sep=0pt] (term) {$\displaystyle f\left(\frac{3\pi}{2}\right)$};
+  \node[anchor=base west,inner sep=0pt] (sign) at ([xshift=.45mm]term.base east) {$>0$，};
+  \begin{scope}[overlay]
+  \node[anchor=base west,inner sep=0pt,text=bookblue,font=\zhangyuHand\fontsize{9bp}{11bp}\selectfont]
+    (citation) at ([xshift=5.3mm]sign.base east) {\bookcrossref{example-11-17}{见例11.17。}};
+  \draw[bookblue,line width=.43pt,decorate,decoration={snake,amplitude=.29mm,segment length=2mm}]
+     ([yshift=-.78mm]term.south west)--([yshift=-.78mm]term.south east);
+  \draw[bookblue,line width=.42pt,-{Stealth[length=1.8mm]}]
+     ([xshift=-3.05mm,yshift=-1.0mm]term.south east) to[out=-13,in=-40]
+     ([xshift=-2.6mm,yshift=-.24mm]citation.south east);
+  \end{scope}
+ }}
+\newcommand{\IntGeomTenLemniscate}{%
+ \begin{tikzpicture}[scale=1.55,>=stealth,line width=.47pt]
+   \draw[->](-1.2,0)--(1.34,0)node[right]{$x$};
+   \draw[->](0,-.74)--(0,.92)node[above]{$y$};
+   \draw[domain=-45:45,samples=100,smooth,variable=\t]
+     plot({sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)});
+   \draw[domain=135:225,samples=100,smooth,variable=\t]
+     plot({sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)});
+   \node[below left,inner sep=1pt]at(0,0){$O$};
+   \draw (0,0)--(.76,.76) node[anchor=south west,inner sep=1pt]{$\theta=\dfrac\pi4$};
+ \end{tikzpicture}}
+
+% A printed "如图所示" links to the drawing's own visible top edge.
+% Save the existing graphic once so its positioning and box size are unchanged.
+\newsavebox{\IntGeomRefFigureBox}
+\newcommand{\IntGeomNavFigure}[2]{%
+  \sbox{\IntGeomRefFigureBox}{#2}%
+  \makebox[0pt][l]{\raisebox{\dimexpr\ht\IntGeomRefFigureBox+3bp\relax}[0pt][0pt]{%
+    \booknavigationanchor{#1}}}%
+  \usebox{\IntGeomRefFigureBox}}

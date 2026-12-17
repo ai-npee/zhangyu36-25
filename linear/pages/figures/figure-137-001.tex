@@ -1,0 +1,49 @@
+% 3.4，4，5；长标题、分支盒按真实语义跳转，正定条件与必要条件不混用。
+\begin{lamap}{174}{1850}{187}
+\node[laleaf](geom)at(722,209){\LQMItem{geometry}{几何应用（仅数学一）}};
+\foreach \i/\loc/\signs/\surf in {1/312/3正/椭球面,2/518/2正1负/单叶双曲面,3/724/1正2负/双叶双曲面,4/930/2正1零/椭圆柱面,5/1136/1正1负1零/双曲柱面}{
+ \node[laleaf,anchor=north,font=\LAsize{8.1}{13.2}](geo\i)at(\loc,302){$\lambda_1$，$\lambda_2$，$\lambda_3$的符号\\为\signs，\\$f(x_1,\,x_2,\,x_3)=1$\\为\LQMdetail{geometry_\i}{\surf}};}
+\LQMRail{geom}{283}{geo1,geo2,geo3,geo4,geo5}
+\setcounter{laMapMain}{4}\setcounter{laMapSub}{0}
+\node[laroot](co)at(702,521){\LQMHeading{congruence}{实对称矩阵的合同}{实对称矩阵的合同}};
+\LQMGoal{co}\LQMTip{co}{14}
+\begin{scope}[every node/.append style={font=\LAsize{8.1}{12.5}}]
+\node[laleaf,anchor=north,text width=33mm](c1)at(422,607){同阶实对称矩阵$\LAA$，$\LAB$\LQMdetail{congruence_1}{合同的判定}．用定义法；用正、负惯性指数；用传递性；用相似};
+\node[laleaf,anchor=north,text width=29mm](c2)at(704,607){已知$\LAA$，$\LQL$（$\LQL$是对角矩阵），求可逆矩阵$\LAC$，使得\LQMdetail{congruence_2}{$\LAC\LAT\LAA\LAC=\LQL$}};
+\node[laleaf,anchor=north,text width=29mm](c3)at(970,607){已知$\LAA$，$\LAB$（$\LAB$不是对角矩阵），求可逆矩阵$\LAC$，使得\LQMdetail{congruence_3}{$\LAC\LAT\LAA\LAC=\LAB$}};
+\end{scope}
+\LQMRail{co}{586}{c1,c2,c3}
+\setcounter{laMapMain}{5}\setcounter{laMapSub}{0}
+\node[laroot](pos)at(703,837){\LQMHeading{positive}{判别正定二次型}{判别正定二次型}};
+\LQMGoal{pos}\LQMTip{pos}{14}
+\node[laleaf,anchor=north](pr)at(361,920){\LQMIndex{preface}{前提}};
+\node[laleaf,anchor=north](if)at(556,920){\LQMStackIndex{iff}{二次型$f=\LQf$\\正定的充要条件}};
+\node[laleaf,anchor=north](ne)at(814,920){\LQMStackIndex{necessary}{二次型$f=\LQf$\\正定的必要条件}};
+\node[laleaf,anchor=north](rs)at(1042,920){\LQMIndex{results}{重要结论}};
+\LQMRail{pos}{893}{pr,if,ne,rs}
+\node[laleaf](prep)at(274,1074){\LQMItem{preface}{前提}};
+\node[laleaf](iff)at(897,1074){\LQMMathItem{iff}{二次型正定的充要条件}{二次型$f=\LQf$正定的充要条件}};
+\begin{scope}[every node/.append style={font=\LAsize{8}{12.4}}]
+\node[laleaf](sym)at(274,1153){$\LAA=\LAA\LAT$};
+\LQMdown{prep}{sym}
+\node[laleaf,anchor=north](i1)at(425,1155){对任意的$\LQx\ne\LAZ$，\\有$\LQf>0$\LQMdetail{iff_1}{（定义）}};
+\node[laleaf,anchor=north](i2)at(628,1155){$\LAA$的特征值\LQMdetail{iff_2}{$\lambda_i>0$}\\（$i=1$，$2$，$\cdots$，\\$n$）};
+\node[laleaf,anchor=north](i3)at(795,1155){$f$的正惯性\\指数\LQMdetail{iff_3}{$p=n$}};
+\node[laleaf,anchor=north](i4)at(934,1155){存在可逆矩\\阵$\LAD$，使得\\\LQMdetail{iff_4}{$\LAA=\LAD\LAT\LAD$}};
+\node[laleaf,anchor=north](i5)at(1058,1155){$\LAA$与$\LAE$\\\LQMdetail{iff_5}{合同}};
+\node[laleaf,anchor=north](i6)at(1182,1155){$\LAA$的各阶顺\\序主子式均\\\LQMdetail{iff_6}{大于$0$}};
+\end{scope}
+\LQMRail{iff}{1134}{i1,i2,i3,i4,i5,i6}
+\node[laleaf](nec)at(754,1361){\LQMMathItem{necessary}{二次型正定的必要条件}{二次型$f=\LQf$正定的必要条件}};
+\node[laleaf,font=\LAsize{8.3}{13}](n1)at(645,1469){\LQMdetail{necessary_1}{$a_{ii}>0$}（$i=1,\,2,\,\cdots,\,n$）};
+\node[laleaf,font=\LAsize{8.3}{13}](n2)at(855,1469){\LQMdetail{necessary_2}{$|\LAA|>0$}};
+\LQMRail{nec}{1424}{n1,n2}
+\node[laleaf](results)at(829,1576){\LQMItem{results}{重要结论}};
+\begin{scope}[every node/.append style={font=\LAsize{8.1}{12.6}}]
+\node[laleaf,anchor=north,text width=39mm](r1)at(373,1669){若$\LAA$正定，则$\LAA^{-1}$，$\LAA^*$，$\LAA^m$（$m$为正整数），$k\LAA$（$k>0$），$\LAC\LAT\LAA\LAC$（$\LAC$可逆）\LQMdetail{results_1}{均正定}};
+\node[laleaf,anchor=north,text width=32mm](r2)at(670,1669){若$\LAA$，$\LAB$正定，则\LQMdetail{results_2}{$\LAA+\LAB$}正定，$\LAm\LAA\LAO\LAO\LAB$正定};
+\node[laleaf,anchor=north,text width=24.6mm](r3)at(916,1669){若$\LAA$，$\LAB$正定，则$\LAA\LAB$正定的充要条件是\LQMdetail{results_3}{$\LAA\LAB=\LAB\LAA$}};
+\node[laleaf,anchor=north,text width=24.6mm](r4)at(1139,1669){若$\LAA$正定且是正交矩阵，则\LQMdetail{results_4}{$\LAA=\LAE$}};
+\end{scope}
+\LQMRail{results}{1644}{r1,r2,r3,r4}
+\end{lamap}

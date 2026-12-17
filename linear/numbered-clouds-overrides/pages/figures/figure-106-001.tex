@@ -1,0 +1,28 @@
+% TikZ editing surface, matches hierarchy and original printed figure regions.
+\begin{lamap}{176}{1855}{650}
+\node  (SeriesChapterBrush) at(718,334){\bookcrossref{toc}{\XeTeXLinkBox{\LEinktitle}}};
+\SeriesNumberedChapterCloudsBehind{linear}{\value{booklecture}}{SeriesChapterBrush}
+\node[font=\bfseries\LAsize{15.8}{18},text=LAcyan]at(689,554){\phantomsection\label{eigen_map}\LAmark{1}{三向解题法}三向解题法};
+\node[laroot](root) at(835,747){\bookcrossref{la_front_task_la_eigen}{\raisebox{-.35\height}{\shortstack{\underline{求解}\\\underline{利用}}}\, $\LAA$ 的特征值与特征向量}};
+\draw[latip]([xshift=-15mm]root.west)--(root.west);
+\node[lanote,above]at([xshift=-11mm]root.west){盯住目标};
+\node[laroot](n1)at(455,899){\bookcrossref{map_eigen_definition}{\shortstack[l]{1.\ 特征值与特征\\向量的定义}}};
+\node[laroot](n2)at(728,899){\bookcrossref{map_eigen_values}{\shortstack[l]{2.\ 利用特征\\值命题}}};
+\node[laroot](n3)at(938,899){\bookcrossref{map_eigen_vectors}{\shortstack[l]{3.\ 利用特征\\向量命题}}};
+\node[laroot](n4)at(1130,899){\bookcrossref{map_eigen_equations}{\shortstack[l]{4.\ 利用矩阵\\方程命题}}};
+\LErail{root}{841}{455}{1130}\foreach\p in {n1,n2,n3,n4}{\LEdrop{\p}{841}}
+\node[laroot](d)at(631,1066){\LEmap{definition}{1}{特征值与特征向量的定义}};
+\draw[latip]([xshift=21mm]d.east)--(d.east);
+\node[lanote,above]at([xshift=13mm]d.east){细节处理};
+\node[laleaf](eq)at(631,1150){$\LAA\LExi=\lambda\LExi,\ \LExi\ne\LAZ$};
+\node[laleaf,anchor=north west,text width=54mm](how)at(458,1226){\LAdigit1 求 $\lvert\LEl\rvert=0$ 的根 $\lambda_i$．\par
+ \LAdigit2 求 $(\LEi i)\LEx=\LAZ$ 的基础解系 $\star$．\par
+ （注意 $\LEz$ 的 $\lambda$、$\LExi$ 的求法）};
+\draw[laedge](d.south)--(eq.north);\draw[laedge](eq.south)--(eq.south|-how.north);
+\node[lanote](h)at(1005,1336){试根法，长除法};
+\node[lanote](j)at(941,1205){细节处理};
+\draw[latip](h.north) to[bend right=12] (j.east);
+\draw[latip](j.south west) to[bend right=11] (how.north east);
+\node[lanote](ex)at(627,1397){\bookcrossref{ex_eigen_adjugate}{例7.1}，\bookcrossref{ex_eigen_2}{例7.2}};
+\draw[latip](how.south west) to[bend right=12] (ex.west);
+\end{lamap}

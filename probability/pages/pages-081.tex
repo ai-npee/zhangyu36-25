@@ -1,0 +1,52 @@
+% source-page: pages-081
+\pbturn
+\begin{booknote}[before skip=0pt,after skip=8bp,top=6bp,bottom=6bp,fontupper=\pbFNoteDense]
+\pbFProof 因$X$，$Y$相互独立，故$X^2$，$Y^2$也相互独立，即有
+\pbeq{E(XY)=EXEY\ ,}
+\pbeq{E(X^2Y^2)=E(X^2)E(Y^2)\ ,}
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+ D(XY)&=E(X^2Y^2)-[E(XY)]^2=E(X^2)E(Y^2)-(EX)^2(EY)^2\\[5bp]
+ &=[DX+(EX)^2][DY+(EY)^2]-(EX)^2(EY)^2\\[5bp]
+ &=DXDY+(EX)^2DY+(EY)^2DX\ .
+\end{pbAligned}}
+\pbgap{5}
+\noindent 又$(EX)^2DY+(EY)^2DX\geqslant0$，所以$D(XY)\geqslant DXDY$．
+\end{booknote}
+\begin{booktext}
+一般地，如果$X_1$，$X_2$，$\cdots$，$X_n$相互独立，$g_i(x)$为$x$的连续函数，则
+\pbgap{7}
+\pbeq{D\left(\sum_{i=1}^n a_iX_i\right)=\sum_{i=1}^n a_i^2DX_i\ ,}
+\pbgap{7}
+\pbeq{D\left[\sum_{i=1}^n g_i(X_i)\right]=\sum_{i=1}^n D[g_i(X_i)]\ .}
+\pbgap{6}
+\pbRule{pbFVarMin}对任意常数$c$，有$DX=\pbFMdef\leqslant E[(X-c)^2]$．
+\end{booktext}
+\begin{booknote}[before skip=10bp,after skip=15bp,top=6bp,bottom=6bp,fontupper=\pbFNoteDense]
+\pbFProof\hspace*{10em}$\begin{pbAligned}[t]
+ E[(X-c)^2]&=E(X^2-2cX+c^2)\\[4bp]
+ &=E(X^2)-2cEX+c^2\\[4bp]
+ &\pbFLet g(c).
+\end{pbAligned}$
+\pbgap{3}
+\pbSo{由}{g'(c)=-2EX+2c\pbFLet 0,}
+\noindent 得$c=EX$，又$g''(c)=2>0$，故$c=EX$是$g(c)$的最小值点．
+\end{booknote}
+\pbsec{pbFCommon}{常用分布的\texorpdfstring{$EX$，$DX$}{EX，DX}}
+\pbgap{6}
+\begin{booktext}
+考生应记住如下常用分布的$EX$，$DX$．
+\setcounter{pbring}{0}
+\pbRule{pbFBernoulli}$\,0$\textemdash$1$ 分布，\quad $EX=p\ ,\quad DX=p-p^2=(1-p)p$．
+\pbRule{pbFBinomial}$\,X\sim B(n,p)\ ,\quad EX=np\ ,\quad DX=np(1-p)$．
+\pbRule{pbFPoisson}$\,X\sim P(\lambda)\ ,\quad EX=\lambda\ ,\quad DX=\lambda$．
+\pbgap{5}
+\pbRule{pbFGeometric}$\displaystyle\,X\sim G(p)\ ,\quad EX=\frac1p\ ,\quad DX=\frac{1-p}{p^2}$．
+\pbgap{5}
+\pbRule{pbFUniform}$\displaystyle\,X\sim U(a,b)\ ,\quad EX=\frac{a+b}2\ ,\quad DX=\frac{(b-a)^2}{12}$．
+\pbgap{5}
+\pbRule{pbFExponential}$\displaystyle\,X\sim E(\lambda)\ ,\quad EX=\frac1\lambda\ ,\quad DX=\frac1{\lambda^2}$．
+\pbgap{4}
+\pbRule{pbFNormal}$\,X\sim N(\mu,\sigma^2)\ ,\quad EX=\mu\ ,\quad DX=\sigma^2$．
+\pbRule{pbFChi}$\,X\sim\chi^2(n)\ ,\quad EX=n\ ,\quad DX=2n$．
+\end{booktext}

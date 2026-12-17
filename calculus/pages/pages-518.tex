@@ -1,0 +1,48 @@
+% Original printed 518 / physical 535. Closes 18.31; opens/transcribes most of 18.32.
+又 $z^2\,\mathrm dy$ 与 $z^2\,\mathrm dy$ 相同，故
+\(\displaystyle\oint_Lz^2\,\mathrm dy=2\int_{L_1}z^2\,\mathrm dy\)，
+其中 $L_1$ 为从 $(2,0,0)$ 到 $(0,0,2)$ 在第一卦限的曲线。
+
+又设 $x=1+\cos\theta,\ y=\sin\theta$，则 $z^2=2-2\cos\theta$，因此
+\[
+ \begin{aligned}
+ I&=2\int_0^\pi(2-2\cos\theta)\,\mathrm d(\sin\theta)\\
+  &=4\int_0^\pi(1-\cos\theta)\cos\theta\,\mathrm d\theta\\
+  &=4\int_0^\pi\cos\theta\,\mathrm d\theta-4\int_0^\pi\cos^2\theta\,\mathrm d\theta\\
+  &=0-8\int_0^{\pi/2}\cos^2\theta\,\mathrm d\theta=-2\pi.
+ \end{aligned}
+\]
+\end{bookexample}
+
+\TripleLineType{project}{基本方法——一投二代三计算（化为定积分）。}
+如果平面有向曲线 $L$ 由参数方程
+\(\begin{cases}x=x(t),\\y=y(t)\end{cases}(t\colon\alpha\to\beta)\) 给出，
+其中 $t=\alpha$ 对应着起点 $A$，$t=\beta$ 对应着终点 $B$，则可以将平面第二型曲线积分化为定积分：
+\[
+ \int_L P(x,y)\,\mathrm dx+Q(x,y)\,\mathrm dy
+ =\int_\alpha^\beta\{P[x(t),y(t)]x'(t)+Q[x(t),y(t)]y'(t)\}\,\mathrm dt,
+\]
+这里的 $\alpha,\beta$ 谁大谁小无关紧要，关键是分别和起点与终点对应。
+
+\begin{bookexample}[example-18-32]
+设有向折线段 $L$ 由线段 $AB$ 和 $BC$ 构成，方向为
+$A(\frac\pi2,-\frac\pi2)\to B(\frac\pi2,\frac\pi2)\to C(-\frac\pi2,\frac\pi2)$，
+计算曲线积分 \(I=\displaystyle\int_L\cos^2y\,\mathrm dx-\sin^2x\,\mathrm dy\)。
+\bookrole{解}{\zhangyuHei 法一}\quad 化为定积分计算。
+
+因为线段 $AB$ 的方程为 $x=\frac\pi2$，$A$ 对应 $y=-\frac\pi2$，$B$ 对应 $y=\frac\pi2$；
+线段 $BC$ 的方程为 $y=\frac\pi2$，$B$ 对应 $x=\frac\pi2$，$C$ 对应 $x=-\frac\pi2$，所以
+\TripleLineSideFig{.75}
+ {\[
+  \begin{aligned}
+  I&=\int_L\cos^2y\,\mathrm dx-\sin^2x\,\mathrm dy\\
+   &=\int_{AB}\cos^2y\,\mathrm dx-\sin^2x\,\mathrm dy
+    +\int_{BC}\cos^2y\,\mathrm dx-\sin^2x\,\mathrm dy\\
+   &=\int_{-\frac\pi2}^{\frac\pi2}\left(-\sin^2\frac\pi2\right)\mathrm dy
+     +\int_{\frac\pi2}^{-\frac\pi2}\cos^2\frac\pi2\,\mathrm dx=-\pi.
+  \end{aligned}\]}
+ {\TripleLineABCFigure}
+
+\bookprinciple{法二} 利用格林公式。
+
+如图所示，取 $L_1$ 为线段 $CA$，其方程为 $y=-x$，起点 $C$ 对应 $x=-\frac\pi2$，终点

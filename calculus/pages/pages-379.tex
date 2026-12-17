@@ -1,0 +1,48 @@
+% Original physical 396 / printed 379. Ends Ex.14.20 and the entire Chapter 14.
+\[
+ \iint\limits_D(x-y)\,\mathrm dx\,\mathrm dy
+ =\iint\limits_D(u-v)\,\mathrm du\,\mathrm dv
+ =\int_{\frac\pi4}^{\frac{5\pi}4}\mathrm d\theta
+ \int_0^{\sqrt2} r(\cos\theta-\sin\theta)\cdot r\,\mathrm dr=-\frac83.
+\]
+\[
+ \DoubleFourteenCloseFigAnchor{ex14-20-shifted-semidisk}\DoubleFourteenShiftedSemidiskFigure
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-14-21]
+设 $a>0,b>0,\Gamma(a)=\displaystyle\int_0^{+\infty}x^{a-1}\mathrm e^{-x}\,\mathrm dx$，
+则 $\displaystyle\int_0^1x^{a-1}(1-x)^{b-1}\,\mathrm dx=$\bookblank[4em]。
+\bookrole{解}应填 $\dfrac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$。
+\[
+ \Gamma(a)\Gamma(b)=
+ \int_0^{+\infty}x^{a-1}\mathrm e^{-x}\,\mathrm dx
+ \cdot\int_0^{+\infty}x^{b-1}\mathrm e^{-x}\,\mathrm dx
+ =\iint\limits_{D\colon x>0,y>0}x^{a-1}y^{b-1}\mathrm e^{-(x+y)}\,\mathrm dx\,\mathrm dy.
+\]
+令 $\bookpiecewise{x+y=u,&\\x=uv,&}$ 则 $\bookpiecewise{x=uv,&\\y=u(1-v),&}$
+$J=\begin{vmatrix}v&u\\1-v&-u\end{vmatrix}=-u$，且由
+$\bookpiecewise{uv>0,&\\u(1-v)>0&}\Rightarrow
+ \bookpiecewise{u>0,&\\0<v<1,&}$ 于是
+\[
+\begin{aligned}
+ \Gamma(a)\Gamma(b)
+ &=\iint\limits_{D_{uv}\colon u>0,\,0<v<1}
+  (uv)^{a-1}[u(1-v)]^{b-1}\mathrm e^{-u}\,u\,\mathrm du\,\mathrm dv\\
+ &=\int_0^{+\infty}u^{a+b-1}\mathrm e^{-u}\,\mathrm du\cdot
+ \int_0^1v^{a-1}(1-v)^{b-1}\,\mathrm dv\\
+ &=\Gamma(a+b)\cdot\int_0^1x^{a-1}(1-x)^{b-1}\,\mathrm dx.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 于是
+\[
+ \int_0^1 x^{a-1}(1-x)^{b-1}\,\mathrm dx
+ =\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.
+\]
+\end{bookcjkbody}
+\begin{booknote}
+记 $B(a,b)=\displaystyle\int_0^1 x^{a-1}(1-x)^{b-1}\,\mathrm dx$，$a>0,b>0$，
+则 $B(a,b)=\dfrac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$，且 $B(a,b)=B(b,a)$。
+\end{booknote}
+\end{bookexample}

@@ -1,0 +1,29 @@
+% 印116，物理132；接例7.5，开启例7.6。
+\Needspace{53mm}% determinant, expansion cue and first eigenspace
+\LAeq[10]{|\lambda\LAE-\LAB|=\begin{vmatrix}
+\lambda&0&-1\\0&\tikz[baseline=(a.base),inner sep=0pt]{\node(a){$\lambda-1$};
+\begin{scope}[overlay]\draw[LAcyan,line width=.37bp](a.center) ellipse[x radius=12bp,y radius=21bp];
+\node[lanote,anchor=west](n)at([xshift=29bp,yshift=30bp]a.center){按此列展开};
+\draw[latip]([xshift=9bp,yshift=14bp]a.center)to[bend left=17](n.west);\end{scope}}&0\\-1&0&\lambda
+\end{vmatrix}=(\lambda-1)(\lambda^2-1)=(\lambda-1)^2(\lambda+1)=0,}
+\LArow[5]{得矩阵$\LAB$的特征值为$\lambda_1=\lambda_2=1$，$\lambda_3=-1$．}
+当$\lambda_1=\lambda_2=1$时，由$(\LAE-\LAB)\LEx=\LAZ$，即
+\LAeq[6]{\LETth{1&0&-1}{0&0&0}{-1&0&1}\LETx=\LETw000,}
+\LArow[5]{解得基础解系$\LExi_1=[\,1,\,0,\,1\,]\LAT$，$\LExi_2=[\,0,\,1,\,0\,]\LAT$．}
+当$\lambda_3=-1$时，由$(-\LAE-\LAB)\LEx=\LAZ$，即
+\LAeq[6]{\LETth{-1&0&-1}{0&-2&0}{-1&0&-1}\LETx=\LETw000,}
+\LArow[5]{解得基础解系$\LExi_3=[\,1,\,0,\,-1\,]\LAT$．}
+因为$\LEp^{-1}\LAA\LEp=\LAB$，所以$\LAA$与$\LAB$的特征值相同，且$\LAA$的相应的特征向量为$\LEp\LExi_i$（$i=1,\,2,\,3$）．故$\LAA$属于特征值$\lambda_1=\lambda_2=1$的特征向量为
+\LAeq[6]{\LETet_1=\LEp\LExi_1=\LETG\LETw101=\LETga_1+\LETga_3,}
+\LAeq[8]{\LETet_2=\LEp\LExi_2=\LETG\LETw010=\LETga_2,}
+\LArow[5]{$\LAA$属于特征值$\lambda_3=-1$的特征向量为}
+\LAeq[6]{\LETet_3=\LEp\LExi_3=\LETG\LETw10{-1}=\LETga_1-\LETga_3.}
+\par\addvspace{5bp}综上，$\LAA$的特征值为$\lambda_1=\lambda_2=1$，$\lambda_3=-1$，对应于$\lambda_1=\lambda_2=1$的全部特征向量是$k_1\,(\LETga_1+\LETga_3)+k_2\LETga_2$，$k_1$，$k_2$不全为$0$，对应于$\lambda_3=-1$的全部特征向量是$k_3\,(\LETga_1-\LETga_3)$，$k_3\ne0$．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_eigen_6]
+设$\LAA$，$\LAB$，$\LAC$均是$3$阶矩阵，且满足$\LAA\LAB=-2\LAB$，$\LAC\LAA\LAT=2\LAC$，其中
+\LAeq[6]{\LAB=\LETth{1&2&3}{-1&1&0}{2&-1&1},\quad\LAC=\LETth{1&-2&1}{-2&4&-2}{-1&2&-1}.}
+\par\addvspace{6bp}求矩阵$\LAA$的特征值与特征向量．
+\begin{booksolution}
+由题设条件：\LAcycle\LAcircle{eigen_ex6_ab}\,$\LAA\LAB=-2\LAB$，将$\LAB$按列分块，设$\LAB=\LETB$，则有

@@ -1,0 +1,14 @@
+% source-page: pages-056. Slice y=1/4, [1/2,1] inside [1/4,1].
+\begin{tikzpicture}[probink,x=36bp,y=40bp,font=\pbsize{8.1}{10},inner sep=1bp,baseline=-11bp]
+ \draw[probarr](-.38,0)--(1.78,0)node[below left]{$x$};
+ \draw[probarr](0,-.39)--(0,1.54)node[right]{$y$};\node[below left]at(0,0){$O$};
+ \draw(0,0)--(1,1)node[right]{$(1,1)$}--(1,0)node[below]{$1$};
+ \draw[dashed](0,.25)node[left]{$\frac14$}--(.25,.25)--(.25,0)node[below]{$\frac14$};
+ \draw[dashed](.5,.25)--(.5,0)node[below]{$\frac12$};
+ \draw(.25,.25)--(1,.25);
+ \draw(.50,.256)..controls(.52,.34)and(.55,.33)..(.62,.33)--(.70,.33)
+  ..controls(.74,.33)and(.74,.34)..(.75,.37)..controls(.76,.34)and(.76,.33)..(.80,.33)
+  --(.90,.33)..controls(.98,.33)and(1,.30)..(1,.256);
+ \draw[probarr](2.30,-.10)to[bend left=5](1.80,.10);
+ \node [font=\pbsize{7.7}{9}] at(2.04,-.4){$\dfrac{1/2}{3/4}=\dfrac23$};
+\end{tikzpicture}

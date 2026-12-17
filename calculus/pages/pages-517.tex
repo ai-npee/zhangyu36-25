@@ -1,0 +1,61 @@
+% Original printed 517 / physical 534. Examples 18.29--31; last example remains open.
+\begin{bookexample}[example-18-29]
+计算 \(\displaystyle I=\int_L(2x+y-\cos y)\,\mathrm dx+x\sin y\,\mathrm dy\)，
+其中 $L$ 是从 $A(-\pi,0)$ 沿曲线 $y=\cos\left(x+\frac\pi2\right)$ 到 $B(\pi,0)$ 的弧段。
+\TripleLineSideFig{.75}
+ {\bookrole{解} 如图所示，对称点处，$2x\,\mathrm dx$ 与 $(-2x)\,\mathrm dx$ 是相反的，故
+  \(\displaystyle\int_L2x\,\mathrm dx=0\)。
+  $y\,\mathrm dx$ 和 $(-y)\,\mathrm dx$ 是相反的，故 \(\displaystyle\int_Ly\,\mathrm dx=0\)。所以}
+ {\TripleLineSine}
+\[
+ I=\int_L(2x+y-\cos y)\,\mathrm dx+(x\sin y)\,\mathrm dy
+  =\int_L(-\cos y)\,\mathrm dx+x\sin y\,\mathrm dy.
+\]
+\TripleLineSideFig{.76}
+ {因为 $\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}=\sin y$，
+ 符合格林公式的条件，$L$ 取 $y=0$，故
+ \(\displaystyle I=\int_{-\pi}^{\pi}(-1)\,\mathrm dx=-2\pi\)。}
+ {\TripleLineEvenOddCue}
+\end{bookexample}
+
+\begin{bookexample}[example-18-30]
+已知曲线 $L$ 的方程为 \(\begin{cases}z=\sqrt{2-x^2-y^2},\\z=x,\end{cases}\)
+起点为 $A(0,\sqrt2,0)$，终点为 $B(0,-\sqrt2,0)$，计算曲线积分
+\[
+ I=\int_L(y+z)\,\mathrm dx+(z^2-x^2+y)\,\mathrm dy+x^2y^2\,\mathrm dz .
+\]
+\TripleLineSideFig{.73}
+ {\bookrole{解} 如图所示，在对称点处，$y\,\mathrm dx$ 与 $(-y)(-\mathrm dx)$ 相同；
+ $z\,\mathrm dx$ 与 $z(-\mathrm dx)$ 相反；
+ $y(-\mathrm dy)$ 与 $(-y)(-\mathrm dy)$ 相反；
+ $x^2y^2\,\mathrm dz$ 与 $x^2y^2(-\mathrm dz)$ 相反；故
+ \(\displaystyle\int_Lz\,\mathrm dx=\int_Ly\,\mathrm dy=\int_Lx^2y^2\,\mathrm dz=0\)。
+ 又 $z=x$，故 \(\displaystyle\int_L(z^2-x^2)\,\mathrm dy=0\)。}
+ {\TripleLineSphereCut{0}}
+\[
+ \text{由}\quad\begin{cases}z=\sqrt{2-x^2-y^2},\\z=x\end{cases}
+ \quad\text{得 }\sqrt{2-x^2-y^2}=x,\quad
+ \text{即 }2x^2+y^2=2,\quad\text{亦即 }x^2+\frac{y^2}2=1.
+\]
+又曲线 $L$ 的参数方程为
+\(\begin{cases}x=\cos t,\\y=\sqrt2\sin t,\\z=\cos t,\end{cases}\)
+$t$ 从 $\frac\pi2$（起点 $A$）到 $-\frac\pi2$（终点 $B$）。于是
+\[
+ \begin{aligned}
+ I=\int_Ly\,\mathrm dx
+ &=2\int_{\pi/2}^0\!\sqrt2\sin t\,\mathrm d(\cos t)
+ =2\sqrt2\int_0^{\pi/2}\sin^2t\,\mathrm dt
+ =2\sqrt2\cdot\frac12\cdot\frac\pi2=\frac{\sqrt2}2\pi .
+ \end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-18-31]
+计算曲线积分 \(\displaystyle I=\oint_L y^2\,\mathrm dx+z^2\,\mathrm dy+x^2\,\mathrm dz\)，
+其中曲线 $L$ 为 \(\begin{cases}x^2+y^2+z^2=4,\\ x^2+y^2=2x\end{cases}(z\ge0)\)，
+从 $x$ 轴的正向往负向看去，取逆时针方向。
+\TripleLineSideFig{.72}
+ {\bookrole{解} 如图所示，对称点处，$y^2\,\mathrm dx$ 与 $y^2(-\mathrm dx)$ 相反，
+  $x^2\,\mathrm dz$ 与 $x^2(-\mathrm dz)$ 相反，故
+  \[\oint_Ly^2\,\mathrm dx=\oint_Lx^2\,\mathrm dz=0.\]}
+ {\TripleLineSphereCut{1}}

@@ -1,0 +1,58 @@
+% source-page: pages-071; physical 87; folio visually checked.
+\pbturn
+\stepcounter{chapter}
+\renewcommand\BookOutlineExample{\pbmark{3}{例\space\thebookexample}}
+\pbLecture{problectureF}{数字特征}
+\renewcommand\pbheadright{probHeadF}
+\begin{probmap}{109}{154}{1677}
+\begin{scope}[x=.156mm,y=-.156mm]
+\node[anchor=north west,inner sep=0pt] (SeriesChapterBrush) at(354,130){\ProbLink{probtoc}{\includegraphics[width=55.53mm]{assets/probTitleF.pdf}}};
+\SeriesNumberedChapterCloudsBehind{probability}{\value{pblecture}}{SeriesChapterBrush}
+\node[text=pbblue,font=\sffamily\pbsize{15.2}{18}]at(565,432){\phantomsection\label{probmapF}\pbmark{1}{三向解题法}三\,向\,解\,题\,法};
+\pbRail{124}{543}{1530}
+\pbObjectiveArrow{191}{320}{570}{proboverviewJ}
+\node[pbbig,draw=pbblue,rounded corners=3bp,line width=.85bp,minimum width=82.6mm,minimum height=18.75mm,font=\bfseries\pbsize{12.7}{15}]at(585,590)
+ {\phantomsection\label{probgoalF}\pbmark{2}{计算数字特征、判别独立与不相关、用切比雪夫不等式做概率估计}%
+ \ProbLink{proboverviewJ}{计算数字特征、}\ProbLink{proboverviewK}{判别独立与不相关、}\\[6bp]
+ \ProbLink{proboverviewL}{用切比雪夫不等式做概率估计}};
+\draw[pbwire](571,650)--(571,681) (196,712)--(196,681)--(927,681)--(927,712)
+ (287,681)--(287,832) (398,681)--(398,712) (510,681)--(510,832)
+ (659,681)--(659,712) (811,681)--(811,832);
+\setcounter{pbmajor}{0}
+\pbCMenu{196}{765}{130}{pbFMean}{数学}{期望}
+\pbMenu{287}{867}{143}{pbFVar}{方差}{}
+\pbCMenu{398}{765}{184}{pbFCommon}{常用分布}{的$EX$，$DX$}
+\pbCMenu{510}{884}{192}{pbFConditional}{条件期望}{与条件方差}
+\pbCMenu{659}{765}{276}{pbFCov}{协方差$\pbFMcov$}{与相关系数$\pbFMrho$}
+\pbCMenu{811}{884}{216}{pbFInd}{独立性与不}{相关性的判定}
+\pbCMenu{927}{765}{186}{pbFCheb}{切比雪夫}{不等式}
+\setcounter{pbmajor}{0}
+\pbMenu{557}{995}{174}{pbFMean}{数学期望}{\pbTip{759}{632}{995}}
+\draw[pbwire](557,1029)--(557,1051) (199,1080)--(199,1051)--(909,1051)--(909,1080)
+ (271,1051)--(271,1142) (384,1051)--(384,1080) (496,1051)--(496,1142)
+ (657,1051)--(657,1080) (810,1051)--(810,1142);
+\pbLeaf{199}{1104}{104}{60}{map:pbFMeanX}{$X$}
+\pbLeaf{271}{1166}{167}{60}{map:pbFMeanG}{$g(X)$}
+\pbLeaf{384}{1104}{180}{60}{map:pbFMeanPair}{$g(X,Y)$}
+\pbLeaf{496}{1166}{142}{60}{map:pbFMeanExtreme}{最值}
+\pbLeaf{657}{1104}{299}{60}{map:pbFMeanAbs}{绝对值函数$|X-Y|$}
+\pbLeaf{810}{1166}{141}{60}{map:pbFMeanSplit}{分解}
+\pbLeaf{909}{1104}{141}{60}{map:pbFMeanProp}{性质}
+\setcounter{pbminor}{0}
+\pbCDHead{439}{1240}{88}{50}{pbFMeanX}{$X$}
+\pbCDHead{886}{1240}{126}{50}{pbFMeanG}{$g(X)$}
+\draw[pbwire](439,1265)--(439,1286) (267,1312)--(267,1286)--(602,1286)--(602,1312)
+ (886,1265)--(886,1290) (267,1410)--(267,1429) (196,1448)--(196,1429)--(350,1429)--(350,1448)
+ (602,1410)--(602,1429) (508,1448)--(508,1429)--(686,1429)--(686,1448);
+\pbBCard{267}{1361}{163}{118}{$X\sim p_i\Rightarrow$\\[2bp]$\displaystyle EX=\sum_i x_ip_i$}
+\pbBCard{602}{1361}{212}{118}{$X\sim f(x)\Rightarrow$\\[2bp]$\displaystyle EX=\pbFMint xf(x)\mathrm dx$}
+\pbBLabel{196}{1470}{149}{52}{pbFMeanDiscrete}{有限项相加}
+\pbBLabel{350}{1487}{168}{95}{pbFMeanDiscrete}{无穷项相加\\[4bp]（无穷级数）}
+\pbBLabel{508}{1487}{172}{95}{pbFMeanContinuous}{有限区间积分\\[4bp]（定积分）}
+\pbBLabel{686}{1487}{174}{95}{pbFMeanContinuous}{无穷区间积分\\[4bp]（反常积分）}
+\pbBCard{886}{1397}{280}{258}{$X\sim p_i,Y=g(X)\Rightarrow$\\[2bp]
+ $\displaystyle EY=\sum_i g(x_i)p_i$\\[5bp]
+ $X\sim f(x),Y=g(X)\Rightarrow$\\[2bp]
+ $\displaystyle EY=\pbFMint g(x)f(x)\mathrm dx$}
+\end{scope}
+\end{probmap}

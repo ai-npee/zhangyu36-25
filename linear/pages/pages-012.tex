@@ -1,0 +1,27 @@
+% pages-012: continues the same note and the same third observation
+\LAcycle
+\LArow[9]{又\hfill$\LAm{\LAZ}{\LAE_n}{1}{\LAZ}\LAm{a_0}{\LAbe\LAT}{\LAal}{\LAA}=\LAm{\LAal}{\LAA}{a_0}{\LAbe\LAT}$，\hfill\LAcircle{border_swap_row}}
+\LArow[11]{\hfill$\LAm{\LAal}{\LAA}{a_0}{\LAbe\LAT}\LAm{\LAZ}{1}{\LAE_n}{\LAZ}=\LAm{\LAA}{\LAal}{\LAbe\LAT}{a_0}$，\hfill\LAcircle{border_swap_col}}
+\LArow[11]{且$\LAd{\LAZ}{\LAE_n}{1}{\LAZ}=(-1)^n$，$\LAd{\LAZ}{1}{\LAE_n}{\LAZ}=(-1)^n$，故对\LAcircref{border_swap_row}\LAcircref{border_swap_col}均取行列式，有}
+\LAeq[12]{f(x)=\LAd{a_0}{\LAbe\LAT}{\LAal}{\LAA}=\LAd{\LAA}{\LAal}{\LAbe\LAT}{a_0}
+=x^n(a_0+a_1x^{-1}+a_2x^{-2}+\cdots+a_nx^{-n})=a_0x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n.}
+\LArow[11]{\LAparen{border_eigen}设$\LAA=\begin{bmatrix}
+0&1&&&\\ &0&1&&\\ &&\ddots&\ddots&\\ &&&0&1\\
+-a_0&-a_1&\cdots&-a_{n-2}&-a_{n-1}
+\end{bmatrix}$，若其特征值为$\lambda$，求对应的特征向量$\LAma{\xi}$．}
+\LArow[11]{{\bfseries 解}\quad 由$|\LAA-\lambda\LAE|=
+\begin{vmatrix}
+-\lambda&1&&&\\ &-\lambda&1&&\\ &&\ddots&\ddots&\\ &&&-\lambda&1\\
+-a_0&-a_1&\cdots&-a_{n-2}&-\lambda-a_{n-1}
+\end{vmatrix}=(-1)^n(\lambda^n+a_{n-1}\lambda^{n-1}+\cdots+a_1\lambda+a_0)=0$，}
+\LArow[10]{故$\lambda^n=-(a_{n-1}\lambda^{n-1}+\cdots+a_1\lambda+a_0)$，于是}
+\LAeq[11]{\LAA\LAcol{1\\\lambda\\\lambda^2\\\vdots\\\lambda^{n-1}}
+=\LAcol{\lambda\\\lambda^2\\\vdots\\-\displaystyle\sum_{k=0}^{n-1}a_k\lambda^k}
+=\LAcol{\lambda\\\lambda^2\\\vdots\\\lambda^n}
+=\lambda\LAcol{1\\\lambda\\\lambda^2\\\vdots\\\lambda^{n-1}}=\lambda\LAma{\xi},}
+\LArow[11]{故特征向量为$\LAcol{1\\\lambda\\\lambda^2\\\vdots\\\lambda^{n-1}}$．}
+\LArow[11]{进一步地，若$\lambda_i$两两不同，命$\LAma P=[\LAma{\xi}_1,\cdots,\LAma{\xi}_n]$，范德蒙德行列式$|\LAma P|\ne0$，有$\LAma P^{-1}\LAA\LAma P=\begin{bmatrix}\lambda_1&&&\\&\lambda_2&&\\&&\ddots&\\&&&\lambda_n\end{bmatrix}$．}
+\end{booknote}
+\begin{booktext}
+另外，常见的一些特殊行列式如：
+\end{booktext}

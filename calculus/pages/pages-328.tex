@@ -1,0 +1,50 @@
+% Original printed 328. Concludes homogeneous functions; begins fourth part.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 现在，回看\MultiPriorExample{example-13-40}{例13.40}，设
+$z(x,y)=\sqrt{\frac{x^2+y^2}{xy}}$，$xy>0$，则
+$x\frac{\partial z}{\partial x}+y\frac{\partial z}{\partial y}=\bookblank[3.8em]$。
+
+\bookproseparagraph 由于 $z$ 是 $0$ 次齐次函数，故
+$x\frac{\partial z}{\partial x}+y\frac{\partial z}{\partial y}=0\cdot z=0$。
+
+\bookproseparagraph 这一节就讲到这里。
+\end{bookcjkbody}
+
+\bookneedspace{163mm}
+\bookpartheading{化简、求解偏微分方程}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod[11mm]{三向解题法}
+\begin{bookguidedmap}[bookblue!76!cyan]{133}
+ \tikzset{dtitle/.style={guideprimary,text width=#1,align=center,font=\BookSectionHeadingFont\fontsize{9.2bp}{12bp}\selectfont},
+ dtext/.style={guidebox,text width=#1,align=left,font=\fontsize{8.5bp}{11.2bp}\selectfont},
+ dtail/.style={dtext=#1,draw=none,fill=none,inner xsep=1mm}}
+ \node[guidehead,minimum width=65mm] (goal) at (84,7) {化简、求解偏微分方程};
+ \bookmapgoalprompt{goal}
+ \node[guideprimary] (condition) at (84,23) {见到含有偏导数的等式};
+ \bookmapdetailprompt{condition}
+ \draw[guideedge] (goal.south)--(condition.north);
+ \node[dtitle=33mm,anchor=north] (a) at (25,39) {\MultiDiffMapAnchor{expression}\MultiDiffMapText{expression}{给出等式 $A$，要求}\\\MultiDiffMapText{expression}{$f(u,v)$ 的表达式}};
+ \node[dtitle=33mm,anchor=north] (b) at (63,39) {\MultiDiffMapAnchor{simplify}\MultiDiffMapText{simplify}{用 $\left\{\begin{smallmatrix}u=u(x,y),\\v=v(x,y)\end{smallmatrix}\right.$}\\\MultiDiffMapText{simplify}{将等式 $A$ 化简为}\\\MultiDiffMapText{simplify}{等式 $B$}};
+ \node[dtitle=33mm,anchor=north] (c) at (104,39) {\MultiDiffMapAnchor{composite}\MultiDiffMapText{composite}{给出 $u=f[g(x,y)]$ 满}\\\MultiDiffMapText{composite}{足含 $u$ 的偏导数等式}\\\MultiDiffMapText{composite}{$A$，求 $f(x)$ 的表达式}};
+ \node[dtitle=37mm,anchor=north] (d) at (146,39) {\MultiDiffMapAnchor{separate}\MultiDiffMapText{separate}{给出 $f'_x(x,y)=-f(x,y)$，}\\\MultiDiffMapText{separate}{$\frac1f\frac{\partial f}{\partial x}=-1\Rightarrow\ln|f|=$}\\\MultiDiffMapText{separate}{$-x+C_1(y)\Rightarrow$}\\\MultiDiffMapText{separate}{$|f(x,y)|=\mathrm e^{-x+C_1(y)}$}};
+ \coordinate (bus) at ($(condition.south)!.5!(condition.south |- a.north)$);
+ \draw[guideedge] (condition.south)--(bus) (a.north |- bus)--(d.north |- bus);
+ \foreach \i in {a,b,c,d}{\draw[guideedge] (\i.north |- bus)--(\i.north);}
+ \node[dtext=30mm,anchor=north] (a1) at ($(a.south)+(0,4)$) {立即寻找\\$u=u(x,y)$，\\$v=v(x,y)$};
+ \node[dtext=30mm,anchor=north] (a2) at ($(a1.south)+(0,4)$) {令 $g=g(u,v)$};
+ \node[dtail=32mm,anchor=north] (a3) at ($(a2.south)+(0,4)$) {写结构图\\\MultiPartialTree{g}};
+ \node[dtail=32mm,anchor=north] (a4) at ($(a3.south)+(0,3)$) {计算 $\frac{\partial g}{\partial x}$ 或 $\frac{\partial^2g}{\partial x\partial y}$ 等};
+ \node[dtail=33mm,anchor=north] (a5) at ($(a4.south)+(0,3)$) {代入题设等式 $A$\\得到 $\frac{\partial f}{\partial x}$ 或 $\frac{\partial^2 f}{\partial x\partial y}$\\即可求得 $f$};
+ \node[dtext=30mm,anchor=north] (b1) at ($(b.south)+(0,4)$) {写结构图\\\MultiPartialTree{z}};
+ \node[dtext=32mm,anchor=north] (b2) at ($(b1.south)+(0,4)$) {依次计算 $\frac{\partial z}{\partial x}$、$\frac{\partial z}{\partial y}$、\\
+ $\frac{\partial^2 z}{\partial x^2}$、$\frac{\partial^2 z}{\partial x\partial y}$、$\frac{\partial^2 z}{\partial y^2}$，均用 $z$ 对 $u,v$ 的各阶偏导数表示};
+ \node[dtail=33mm,anchor=north] (b3) at ($(b2.south)+(0,5)$) {代入题设等式 $A$ 化简为等式 $B$，反求参数};
+ \node[dtext=29mm,anchor=north] (c1) at ($(c.south)+(0,4)$) {令 $t=g(x,y)$，\\得 $u=f(t)$};
+ \node[dtext=29mm,anchor=north] (c2) at ($(c1.south)+(0,4)$) {写结构图\\\MultiRadialTree};
+ \node[dtail=33mm,anchor=north] (c3) at ($(c2.south)+(0,4)$) {计算 $\frac{\partial u}{\partial x}$、$\frac{\partial^2 u}{\partial x^2}$、$\frac{\partial u}{\partial y}$、$\frac{\partial^2 u}{\partial y^2}$ 等，代入等式 $A$ 得常微分方程\\即可求 $f$};
+ \node[dtext=32mm,anchor=north] (d1) at ($(d.south)+(0,4)$) {$f(x,y)=C(y)\mathrm e^{-x}$\\（$\pm\mathrm e^{C_1(y)}=C(y)$）};
+ \node[dtext=35mm,anchor=north] (d2) at ($(d1.south)+(0,4)$) {再根据题设条件求出 $C(y)$，如 $f'_y(0,y)=\tan y$，于是有\\$[f(0,y)]'_y=[C(y)]'_y=\tan y$};
+ \node[dtail=34mm,anchor=north] (d3) at ($(d2.south)+(0,4)$) {$C(y)=\int\tan y\,\mathrm dy$\\$\phantom{C(y)}=-\ln|\cos y|+C$};
+ \foreach \i/\j in {a/a1,a1/a2,a2/a3,a3/a4,a4/a5,b/b1,b1/b2,b2/b3,c/c1,c1/c2,c2/c3,d/d1,d1/d2,d2/d3}
+  {\draw[guideedge] (\i.south)--(\j.north);}
+\end{bookguidedmap}

@@ -1,0 +1,49 @@
+% Original printed 387. Solution of Example 15.3, then open Example 15.4.
+\bookrole{解}应选（A）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $y'+ay=f(x)$ 的通解公式为
+$y(x)=\mathrm e^{-ax}\left[\int_0^x\mathrm e^{at}f(t)\,\mathrm dt+C\right]$，$C$ 为任意常数。
+
+\bookproseparagraph 当 $a>0$ 时，
+\[
+ \lim_{x\to+\infty}y(x)
+ =\lim_{x\to+\infty}\frac{\int_0^x\mathrm e^{at}f(t)\,\mathrm dt+C}{\mathrm e^{ax}}
+ \booklongequal{\text{洛必达法则}}
+ \lim_{x\to+\infty}\frac{\mathrm e^{ax}f(x)}{a\mathrm e^{ax}}
+ =\lim_{x\to+\infty}\frac{f(x)}a=\frac ba.
+\]
+\bookproseparagraph 当 $a<0$ 时，在通解公式中令 $C=-\int_0^{+\infty}\mathrm e^{at}f(t)\,\mathrm dt$，则
+\begin{align*}
+ y_0(x)&=\mathrm e^{-ax}\left[\int_0^x\mathrm e^{at}f(t)\,\mathrm dt
+                                  -\int_0^{+\infty}\mathrm e^{at}f(t)\,\mathrm dt\right]\\
+       &=-\mathrm e^{-ax}\int_x^{+\infty}\mathrm e^{at}f(t)\,\mathrm dt,\\
+ \lim_{x\to+\infty}y_0(x)
+       &=-\lim_{x\to+\infty}\frac{\int_x^{+\infty}\mathrm e^{at}f(t)\,\mathrm dt}{\mathrm e^{ax}}
+ \booklongequal{\text{洛必达法则}}
+ -\lim_{x\to+\infty}\frac{-\mathrm e^{ax}f(x)}{a\mathrm e^{ax}}
+ =\lim_{x\to+\infty}\frac{f(x)}a=\frac ba.
+\end{align*}
+\bookproseparagraph 若 $C\ne-\int_0^{+\infty}\mathrm e^{at}f(t)\,\mathrm dt$，
+令 $C=-\int_0^{+\infty}\mathrm e^{at}f(t)\,\mathrm dt+k$，$k\ne0$，则
+\[
+ y(x)=\frac{-\int_x^{+\infty}\mathrm e^{at}f(t)\,\mathrm dt+k}{\mathrm e^{ax}},
+\]
+\booknavigationanchor{ode15-nohop-proof}
+\[
+ \lim_{x\to+\infty}y(x)\booklongequal{(*)}
+ \lim_{x\to+\infty}\frac{-\int_x^{+\infty}\mathrm e^{at}f(t)\,\mathrm dt}{\mathrm e^{ax}}
+ +\lim_{x\to+\infty}\frac{k}{\mathrm e^{ax}}=\frac ba+\infty=\infty.
+\]
+\bookproseparagraph 综上所述，当 $a>0$ 时，任意解均满足 $\lim_{x\to+\infty}y(x)=\frac ba$；
+
+\bookproseparagraph 当 $a<0$ 时，只有一个解 $y_0(x)$ 满足 $\lim_{x\to+\infty}y(x)=\frac ba$。选（A）。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+\booknavigationlink{ode15-nohop-proof}{（*）}处不可以直接使用洛必达法则，因为极限不是“$\frac00$”型。
+\end{booknote}
+
+\begin{bookexample}[example-15-4]
+（仅数学一、数学二）设函数 $y(x)$ 是微分方程 $2xy'-4y=2\ln x-1$ 满足条件 $y(1)=\frac14$ 的解，
+求曲线 $y=y(x)$（$1\le x\le\mathrm e$）的弧长。
+\bookrole{解}所给方程为 $y'-\frac2x\,y=\frac{2\ln x-1}{2x}$，这是一阶线性微分方程，故由通解公式，得

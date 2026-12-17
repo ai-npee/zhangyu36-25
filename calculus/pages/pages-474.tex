@@ -1,0 +1,38 @@
+% 原印474（供源物理491），第17讲真正结束；无开放环境。
+\begin{booknote}
+\setcounter{bookanswerstep}{0}%
+\bookanswerstep $\MultiPrepV n=\MultiPrepGrad F$；
+
+\bookanswerstep 显式方程 $\Sigma:z=f(x,y)$，且 $f(x,y)$ 具有一阶连续偏导数时，法向量为 $\MultiPrepV n=(-f'_x,-f'_y,1)$，所以曲面 $z=f(x,y)$ 在点 $(a,b,f(a,b))$ 处的切平面方程是
+\[
+-f'_x(a,b)(x-a)-f'_y(a,b)(y-b)+z-f(a,b)=0,
+\]
+即
+\[
+z-f(a,b)=f'_x(a,b)(x-a)+f'_y(a,b)(y-b).
+\]
+
+曲面 $z=f(x,y)$ 在点 $(a,b,f(a,b))$ 处的法线方程是
+\[
+\frac{x-a}{-f'_x(a,b)}=\frac{y-b}{-f'_y(a,b)}=\frac{z-f(a,b)}1.
+\]
+
+且当曲面方程是 $y=y(x,z)$ 时，法向量是 $\MultiPrepV n=(-y'_x,1,-y'_z)$；当曲面方程是 $x=x(y,z)$ 时，法向量是 $\MultiPrepV n=(1,-x'_y,-x'_z)$。
+\end{booknote}
+
+\begin{bookexample}[example-17-11]
+求旋转抛物面 $\Sigma:z=x^2+y^2$ 与平面 $\pi:x+y-2z=2$ 之间的最短距离。
+
+\bookrole{解}当 $\Sigma$ 的切平面与平面 $\pi$ 平行时，切点到 $\pi$ 的距离最短。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 曲面 $\Sigma:z=x^2+y^2$ 的法向量为 $\MultiPrepV n=(-2x,-2y,1)$，平面 $\pi$ 的法向量为 $\MultiPrepV{\tau}=(1,1,-2)$。
+由 $\MultiPrepV n\parallel\MultiPrepV{\tau}$ 得 $x=y=\dfrac14$，所以要求的切点为 $P\left(\dfrac14,\dfrac14,\dfrac18\right)$。
+点 $P$ 到平面 $\pi$ 的距离为
+\[
+\frac{\left|\dfrac14+\dfrac14-2\times\dfrac18-2\right|}{\sqrt{1^2+1^2+(-2)^2}}
+=\frac{7\sqrt6}{24}.
+\]
+\bookproseparagraph 所以曲面 $\Sigma$ 与平面 $\pi$ 之间的最短距离为 $\dfrac{7\sqrt6}{24}$。
+\end{bookcjkbody}
+\end{bookexample}
+

@@ -1,0 +1,81 @@
+% Physical 316 / print 299. Actual first page of Chapter 13.
+\chapter[多元函数微分学]{多元函数微分学}
+\bookpartheading{计算二元函数的极限}
+\bookmethod{三向解题法}
+\begin{bookguidedmap}[bookblue!80!blue]{133}
+ \node[guidehead,text width=137mm,inner sep=2mm] (lim-goal) at (103,0)
+  {\begin{tabular}{@{}c@{\hspace{.1em}}c@{}}
+   \shortstack{计算二元函\\数的极限}&
+   $\left\{\begin{array}{@{}l@{}}
+    \text{二重极限}\quad \MultiThirteenDLim{x_0}{y_0} f(x,y)\\[2.8mm]
+    \text{累次极限}\quad \MultiThirteenLimX\MultiThirteenLimY f(x,y)
+    \text{或}\MultiThirteenLimY\MultiThirteenLimX f(x,y)
+   \end{array}\right.$
+  \end{tabular}};
+ \bookmapgoalprompt{lim-goal}
+ \node[guideprimary,text width=29mm] (lim-path) at (36,32)
+  {\MultiThirteenMap{limit-path}\MultiThirteenTap{limit-path}{判别二重极}\\
+    \MultiThirteenTap{limit-path}{限是否存在}};
+ \node[guideprimary,text width=30mm] (lim-iter) at (98,32)
+  {\MultiThirteenMap{limit-iterated}\MultiThirteenTap{limit-iterated}{判别累次极}\\
+    \MultiThirteenTap{limit-iterated}{限是否存在}};
+ \node[guideprimary,text width=41mm] (lim-rel) at (148,67)
+  {\MultiThirteenMap{limit-relation}\MultiThirteenTap{limit-relation}{二重极限与累次}\\
+    \MultiThirteenTap{limit-relation}{极限的关系}};
+ \node[guideprimary,text width=36mm] (lim-count) at (97,103)
+  {\MultiThirteenMap{limit-compute}\MultiThirteenTap{limit-compute}{计算二重极限}};
+ \coordinate (lim-bus) at (103,28);
+ \draw[guideedge] (lim-goal.south)--(lim-bus)
+    (lim-path.north |- lim-bus)--(lim-rel.north |- lim-bus)
+    (lim-path.north |- lim-bus)--(lim-path.north)
+    (lim-iter.north |- lim-bus)--(lim-iter.north)
+    (lim-rel.north |- lim-bus)--(lim-rel.north)
+    (72,28)--(72,108)--(lim-count.west);
+ \bookmapdetailprompt{lim-iter}
+ \node[guidepanel,guidefilled,text width=53mm,inner sep=1.6mm,
+   font=\zhangyuSong\fontsize{8.8bp}{12.1bp}\selectfont] (lim-path-info) at (36,52)
+  {特殊路径法：\\
+   \MultiThirteenMap{limit-path-same}\MultiThirteenTap{limit-path-same}{\bookmapcircled{1}同阶路径法。}\\
+   如分母为 $x+y$，令 $y=kx$，则分母成为 $(1+k)x$。（同阶）\\
+   \MultiThirteenMap{limit-path-change}\MultiThirteenTap{limit-path-change}{\bookmapcircled{2}变阶路径法。}\\
+   如分母为 $x+y$，令 $y=-x+x^3$，则分母成为 $x^3$。（升阶）\\
+   令 $y=-x+\sqrt x$，则分母成为 $\sqrt x$。（降阶）\\
+   如分母为 $x^2+y$，令 $y=x^2$，则分母成为 $2x^2$（变为同阶）};
+ \node[guidepanel,guidefilled,text width=43mm,inner sep=1.6mm,
+   font=\zhangyuSong\fontsize{8.8bp}{12.1bp}\selectfont] (lim-iter-info) at (98,52)
+  {对于 $\displaystyle\MultiThirteenLimX\MultiThirteenLimY f(x,y)$，先固定 $x$（视为常数），
+   计算 $\displaystyle\MultiThirteenLimY f(x,y)$，若不存在，则累次不存在；若存在，
+   再计算 $\displaystyle\MultiThirteenLimX\bigl[\MultiThirteenLimY f(x,y)\bigr]$，
+   若不存在，则累次不存在，若存在，则累次存在};
+ \node[guidepanel,guidefilled,text width=42mm,inner sep=1.6mm,
+   font=\zhangyuSong\fontsize{8.8bp}{12.1bp}\selectfont] (lim-rel-info) at (148,86)
+  {\bookmapcircled{1}二重 $\exists\not\Leftrightarrow$ 累次 $\exists$；\\
+   \bookmapcircled{2}二重 $\exists$，累次 $\exists\Rightarrow$ 必相等；\\
+   \bookmapcircled{3}累次
+   $\left\{\begin{array}{@{}l@{}}
+     \text{先 }x\text{ 后 }y\;\exists,\\[-.25em]\text{先 }y\text{ 后 }x\;\exists,
+   \end{array}\right.$ 但不相等 $\Rightarrow$ 二重不 $\exists$};
+ \draw[guideedge] (lim-path.south)--(lim-path-info.north)
+    (lim-iter.south)--(lim-iter-info.north)
+    (lim-rel.south)--(lim-rel-info.north);
+ \node[guideleaf,text width=21mm,font=\zhangyuSong\fontsize{8.4bp}{11bp}\selectfont]
+  (lim-leaf-a) at (22,121)
+  {\MultiThirteenMap{limit-substitution}\MultiThirteenTap{limit-substitution}{整体换元法}};
+ \node[guideleaf,text width=23mm,font=\zhangyuSong\fontsize{8.4bp}{11bp}\selectfont]
+  (lim-leaf-b) at (52,121)
+  {\MultiThirteenMap{limit-squeeze}\MultiThirteenTap{limit-squeeze}{放缩法}\\
+   \MultiThirteenTap{limit-squeeze}{用夹逼准则}};
+ \node[guideleaf,text width=32mm,font=\zhangyuSong\fontsize{8.4bp}{11bp}\selectfont]
+  (lim-leaf-c) at (87,121)
+  {\MultiThirteenMap{limit-bounded}\MultiThirteenTap{limit-bounded}{无穷小量与有界量}\\
+   \MultiThirteenTap{limit-bounded}{的乘积是无穷小量}};
+ \node[guideleaf,text width=21mm,font=\zhangyuSong\fontsize{8.4bp}{11bp}\selectfont]
+  (lim-leaf-d) at (119,121)
+  {\MultiThirteenMap{limit-onevar}\MultiThirteenTap{limit-onevar}{实际上的}\\
+   \MultiThirteenTap{limit-onevar}{一元极限}};
+ \coordinate (lim-bottom) at (97,117);
+ \draw[guideedge] (lim-count.south)--(lim-bottom)
+  (lim-leaf-a.north |- lim-bottom)--(lim-leaf-d.north |- lim-bottom);
+ \foreach \nodeid in {lim-leaf-a,lim-leaf-b,lim-leaf-c,lim-leaf-d}
+  {\draw[guideedge] (\nodeid.north |- lim-bottom)--(\nodeid.north);}
+\end{bookguidedmap}

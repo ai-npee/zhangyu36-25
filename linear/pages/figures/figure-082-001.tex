@@ -1,0 +1,11 @@
+\LArow[4]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node(f){$\LAcompact{\LAcol{a_1-\LSBsum&a_2&a_3&\cdots&a_n\\-1&1&0&\cdots&0\\-1&0&1&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\-1&0&0&\cdots&1}}$};
+\node[anchor=base west] at (f.base east){$\LAcompact{\to\LAcol{0&0&0&\cdots&0\\-1&1&0&\cdots&0\\-1&0&1&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\-1&0&0&\cdots&1}\to\LAcol{-1&1&0&\cdots&0\\-1&0&1&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\-1&0&0&\cdots&1\\0&0&0&\cdots&0}}$，};
+\draw[latip] ([yshift=8bp]f.west) to[bend left=67] ([yshift=31bp]f.west);
+\draw[latip] ([yshift=-6bp]f.west) to[bend left=76] ([xshift=-3bp,yshift=31bp]f.west);
+\draw[latip] ([yshift=-33bp]f.west) to[bend left=81] ([xshift=-5bp,yshift=31bp]f.west);
+\node[lanote,anchor=east] at ([xshift=-11bp,yshift=10bp]f.west) {（$-a_2$）倍加至};
+\node[lanote,anchor=east] at ([xshift=-38bp,yshift=-6bp]f.west) {（$-a_3$）倍加至};
+\node[lanote,anchor=east] at ([xshift=-25bp,yshift=-20bp]f.west) {$\vdots$};
+\node[lanote,anchor=east] at ([xshift=-24bp,yshift=-35bp]f.west) {（$-a_n$）倍加至};
+\end{tikzpicture}}}

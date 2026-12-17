@@ -1,0 +1,33 @@
+% 原印 439：承接438任意项结论的同一圈码列表。
+\item $\SeriesSliceSum(a_{2n-1}+a_{2n})$ 收敛（收敛级数任意加括号所得的新级数仍收敛，且和不变，但反过来推要增加
+$\displaystyle\lim_{n\to\infty}a_n=0$ 的条件，即 $\SeriesSliceSum(a_{2n-1}+a_{2n})$ 收敛且 $\displaystyle\lim_{n\to\infty}a_n=0$，则 $\SeriesSliceSum a_n$ 收敛。因 $S_{2n}=(a_1+a_2)+(a_3+a_4)+\cdots+(a_{2n-1}+a_{2n})$，$\displaystyle\lim_{n\to\infty}S_{2n}=S$ 存在，$S_{2n+1}=S_{2n}+a_{2n+1}$，$\displaystyle\lim_{n\to\infty}S_{2n+1}=S+\lim_{n\to\infty}a_{2n+1}=S$，即可得 $\SeriesSliceSum a_n$ 收敛）。
+\item $\SeriesSliceSum(a_{2n-1}-a_{2n})$ 不定（例如 $a_1+a_2+a_3+a_4+a_5+a_6+\cdots=1-\dfrac12+\dfrac13-\dfrac14+\dfrac15-\dfrac16+\cdots$ 收敛，但 $\left(1+\dfrac12\right)\allowbreak+\left(\dfrac13+\dfrac14\right)\allowbreak+\left(\dfrac15+\dfrac16\right)+\cdots$ 发散）。
+\item $\SeriesSliceSum(a_n\pm a_{n+1})$ 收敛。
+\end{bookcircleditems}
+
+\SeriesSliceLinkedRule{conclusions-multi}{多通项结论。}
+\begin{bookcircleditems}
+\item 若 $\SeriesSliceSum a_n$，$\SeriesSliceSum b_n$ 均收敛，则 $\SeriesSliceSum(a_n\pm b_n)$ 收敛。
+\item 若 $\SeriesSliceSum a_n$ 收敛，$\SeriesSliceSum b_n$ 发散，则 $\SeriesSliceSum(a_n\pm b_n)$ 发散。
+\item 若 $\SeriesSliceSum a_n$ 发散，$\SeriesSliceSum b_n$ 发散，则
+\[
+\begin{cases}
+\text{当 } a_n\ge0,\ b_n\ge0\text{ 时，}\SeriesSliceSum(a_n+b_n)\text{ 发散，}\\[.42em]
+\text{当 } a_n,b_n\text{ 任意时，}\SeriesSliceSum(a_n\pm b_n)
+ \text{ 不定（见“}\text{（十一）\SeriesSliceStepRef{2}的\SeriesSliceRef{signed-six}{\bookcircled{6}}}\text{”）。}
+\end{cases}
+\]
+\item 若 $\SeriesSliceSum a_n$，$\SeriesSliceSum b_n$ 均收敛，则
+\[
+\begin{cases}
+\text{当 }a_n\ge0,\ b_n\ge0\text{ 时，}\SeriesSliceSum a_nb_n
+  \text{ 收敛}\left(a_nb_n\le\frac{a_n^2+b_n^2}{2}\right)\text{，}\\[.42em]
+\text{当 }a_n\text{ 任意，}b_n\ge0\text{ 时，}\SeriesSliceSum |a_n|\cdot b_n
+  \text{ 收敛}\left(\lim_{n\to\infty}\frac{|a_n|\cdot b_n}{b_n}=\lim_{n\to\infty}|a_n|=0\right)\text{，}\\[.42em]
+\text{当 }a_n,b_n\text{ 任意时，}\SeriesSliceSum a_nb_n
+  \text{ 不定（见“}\text{（十一）\SeriesSliceStepRef{2}的\SeriesSliceRef{signed-three}{\bookcircled{3}}}\text{”）。}
+\end{cases}
+\]
+\item 设 $a,b,c$ 为非零常数，且 $aa_n+bb_n+cc_n=0$，则在 $\SeriesSliceSum a_n$，$\SeriesSliceSum b_n$ 和 $\SeriesSliceSum c_n$ 中只要有两个级数是收敛的，另一个必收敛。
+\end{bookcircleditems}
+

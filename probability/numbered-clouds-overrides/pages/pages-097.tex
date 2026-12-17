@@ -1,0 +1,43 @@
+% source-page: pages-097
+\pbturn
+\stepcounter{chapter}
+\pbLecture{problectureH}{统计量及其分布}
+\renewcommand\pbheadright{probHeadH}
+\begin{probmap}{65}{114}{1620}
+\node[anchor=north west,inner sep=0pt] (SeriesChapterBrush) at(213,114){\ProbLink{probtoc}{\includegraphics[width=91.2mm]{assets/probTitleH.pdf}}};
+\SeriesNumberedChapterCloudsBehind{probability}{\value{pblecture}}{SeriesChapterBrush}
+\pbGtop{630}{468}{probmapH}
+\pbRail{113}{593}{1711}
+\draw[pbwire](675,687)--(675,742) (231,798)--(231,742)--(1062,742)--(1062,797) (547,742)--(547,799)
+ (602,1055)--(602,1091) (206,1135)--(206,1091)--(1038,1091)--(1038,1134)
+ (298,1091)--(298,1135) (452,1091)--(452,1135) (606,1091)--(606,1134) (756,1091)--(756,1135)
+ (209,1220)--(209,1299) (302,1220)--(302,1525) (452,1220)--(452,1298)
+ (612,1220)--(612,1521) (757,1220)--(757,1298) (1040,1220)--(1040,1298);
+\pbGGoal{680}{646}{445}{probgoalH}{统计量及其分布}
+\setcounter{pbmajor}{0}
+\pbMenu{222}{838}{156}{pbHStats}{统计量}{}
+\pbObjectiveArrow{325}{459}{854}{proboverviewP}
+\pbCMenu{561}{861}{203}{pbHSampling}{判别统计}{量的分布}
+\pbObjectiveArrow{672}{808}{854}{proboverviewQ}
+\pbCMenu{1001}{860}{387}{pbHUse}{用正态总体下的常用结}{论判别分布、计算概率}
+\setcounter{pbmajor}{0}
+\pbMenu{604}{1015}{231}{pbHStats}{统计量}{\pbTip{854}{720}{1016}}
+\pbEDash{209}{1178}{83}{88}{pbHMean}{样本\\[3bp]均值}
+\pbEDash{301}{1178}{82}{88}{pbHVar}{样本\\[3bp]方差}
+\pbEDash{455}{1178}{121}{88}{pbHSd}{样本\\[3bp]标准差}
+\pbEDash{612}{1178}{136}{88}{pbHAk}{样本$k$阶\\[3bp]原点矩}
+\pbEDash{757}{1178}{135}{88}{pbHBk}{样本$k$阶\\[3bp]中心矩}
+\pbEDash{1040}{1178}{158}{88}{pbHOrder}{顺序统计量}
+\pbGbranch{209}{1365}{159}{134}{pbHMean}{$\displaystyle\pbHmean$}
+\pbGbranch{453}{1364}{280}{135}{pbHSd}{$\displaystyle\pbHsd$}
+\pbGbranch{757}{1364}{237}{135}{pbHBk}{$\begin{pbAligned}
+ &\pbHbk\\[6bp]&\quad(k=2,3,\cdots)
+\end{pbAligned}$}
+\pbGbranch{1041}{1364}{308}{135}{pbHOrder}{$\begin{pbAligned}
+ &\pbHmin\\[7bp]&\pbHmax
+\end{pbAligned}$}
+\pbGbranch{301}{1615}{286}{183}{pbHVar}{$\begin{pbAligned}
+ S^2&=\pbHvar\\[5bp]&=\pbHvarSum
+\end{pbAligned}$}
+\pbGbranch{612}{1587}{298}{136}{pbHAk}{$\displaystyle\pbHak(k=1,2,\cdots)$}
+\end{probmap}

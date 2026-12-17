@@ -1,0 +1,19 @@
+% Printed 031–040: shared class owns all semantic environments and fonts.
+\def\theHpbq{more.\arabic{chapter}.\arabic{bookexample}.\arabic{pbq}}
+
+\newcommand\pbCMenu[6]{\stepcounter{pbmajor}%
+ \node[pbbig,draw=pbblue,rounded corners=3bp,line width=.48bp,minimum width=#3*.1316mm,minimum height=16.35mm,font=\bfseries\pbsize{10.35}{16}]
+ at(#1,#2){\ProbLink{#4}{\shortstack[c]{\arabic{pbmajor}.\,#5\\[6bp]#6}}};}
+\newcommand\pbBInline{\stepcounter{pbBtype}（\arabic{pbBtype}）}
+\newcommand\pbBLead[2]{\par\noindent\makebox[0pt][l]{#1}\pbeqinline{#2}\par}
+\newcommand\pbeqinline[1]{\makebox[\linewidth][c]{$\displaystyle #1$}}
+\newcommand\pbBSolAnchor[1]{\phantomsection\label{bookanswer_#1}}
+\newcommand\pbBDist[2]{\left(\begin{array}{@{}ccc@{}} #1\\ #2\end{array}\right)}
+\newcommand\pbBFigAxes[3][]{%
+\draw[pbBa] (-#2,0) -- (32,0) node[below=.4mm]{$x$};
+\draw[pbBa] (0,-2) -- (0,17) node[right=.4mm]{$#3$};
+\node[below left=.2mm] at (0,0){$O$};#1}
+\tikzset{pbBgrid/.style={x=1mm,y=1mm,font=\pbsize{8.65}{9.6},every node/.style={inner sep=0pt},line width=.35bp},
+ pbBa/.style={-{Stealth[length=3.6bp,width=3.3bp]}},pbBfn/.style={line width=.78bp,line cap=round},
+ pbBdash/.style={line width=.34bp,dash pattern=on 1.7bp off 1.3bp}}
+\def\theHpbBplot{more.\theHpbtopic.\arabic{booknumberedheading}.\arabic{pbBplot}}

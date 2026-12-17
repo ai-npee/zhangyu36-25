@@ -1,0 +1,43 @@
+% Original printed 243 (scan 260). Completes Example 10.5 and opens Example 10.7.
+\[
+\begin{aligned}
+ S&=\frac12\int_1^{\sqrt3}\left(\frac a\theta\right)^2\,\mathrm d\theta
+ =\frac{a^2}2\int_1^{\sqrt3}\frac{\mathrm d\theta}{\theta^2}\\
+ &=\frac{a^2}2\left(1-\frac{\sqrt3}3\right).
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-6]
+求三叶玫瑰线 $r=a\sin3\theta$（$a>0$）［见\booknavigationlink{sem-c10-ex-10-6-panel-a}{图(a)}］所围图形的面积。
+\begin{center}
+ \booknavigationanchor{sem-c10-ex-10-6-panel-a}\IntGeomRose{sin(3*\t)}{1}\par
+ (a)
+\end{center}
+\bookrole{解}所围图形的面积为
+\[
+\begin{aligned}
+ S&=3\int_0^{\frac\pi3}\frac12r^2(\theta)\,\mathrm d\theta
+  =\frac32a^2\int_0^{\frac\pi3}\sin^23\theta\,\mathrm d\theta\\
+  &\booklongequal{t=3\theta}\frac{a^2}2\int_0^\pi\sin^2t\,\mathrm dt
+  =\frac{a^2}2\times2\times\frac12\times\frac\pi2=\frac\pi4a^2.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{booknote}
+\booknavigationlink{sem-c10-ex-10-6-panel-b}{图(b)}\CJKecglue{}三叶玫瑰线所围图形的面积为 $\dfrac{\pi a^2}4$。
+\begin{center}
+ \booknavigationanchor{sem-c10-ex-10-6-panel-b}\IntGeomRose{cos(3*\t)}{2}\par
+ $r=a\cos3\theta$（$a>0$）\par (b)
+\end{center}
+\end{booknote}
+
+\begin{bookexample}[example-10-7]
+求四叶玫瑰线 $r=a\sin2\theta$（$a>0$）［见\booknavigationlink{sem-c10-ex-10-7-panel-a}{图(a)}］所围图形的面积。
+\begin{center}
+ \booknavigationanchor{sem-c10-ex-10-7-panel-a}\IntGeomRose{sin(2*\t)}{3}\par
+ (a)
+\end{center}
+% The solution starts on p244.

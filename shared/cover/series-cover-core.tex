@@ -1,0 +1,50 @@
+% Exact live-blue-cover geometry, detached from volume-local title and print labels.
+% This package declares a separate renderer: it never installs a global chapter or PDF hook.
+\RequirePackage{accsupp}
+\providecommand\SeriesCoverDirectory{.}
+\providecommand\SeriesCoverVolumeDir{\SeriesCoverDirectory}
+\providecommand\SeriesCoverArtworkDir{\SeriesCoverDirectory/assets}
+\newcommand\SeriesCoverArt[5]{%
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (#2,#3) {%
+   \includegraphics[width=\dimexpr\paperwidth*#4/100000\relax,height=\dimexpr\paperheight*#5/100000\relax]{\SeriesCoverArtworkDir/#1.pdf}};}
+% Native invisible token supplies one complete UTF16BE title to PDF search and extraction.
+\newcommand\SeriesCoverSearchTitle[1]{%
+  \node[anchor=base west,inner sep=0pt,text opacity=0,opacity=0,font=\fontsize{9bp}{10bp}\selectfont]
+    at (64.2,18) {\BeginAccSupp{method=hex,unicode,ActualText={#1}}\resizebox{32bp}{11bp}{M}\EndAccSupp{}};}
+\NewDocumentCommand\SeriesCoverRender{O{}mm}{%
+  \begingroup
+  \input{\SeriesCoverVolumeDir/volume-#2.tex}%
+  \def\SeriesCoverAnchor{#3}%
+  \clearpage\thispagestyle{empty}#1\null
+  \begin{tikzpicture}[remember picture,overlay,x=.01\paperwidth,y=-.01\paperheight]
+  \begin{scope}[shift={(current page.north west)}]
+  \input{\SeriesCoverDirectory/series-cover-drawing.tex}%
+  \end{scope}\end{tikzpicture}\par\clearpage
+  \endgroup
+}
+\newfontfamily\FPPCoverGlyphLatin[Path=\SeriesCoverDirectory/assets/]{GaoshuCoverInk2025.ttf}
+\newCJKfontfamily\FPPCoverGlyphCJK[Path=\SeriesCoverDirectory/assets/]{GaoshuCoverInk2025.ttf}
+\newcommand{\FPPCoverGlyphFace}{\FPPCoverGlyphLatin\FPPCoverGlyphCJK\fontsize{.07017544\paperwidth}{.081\paperwidth}\selectfont}
+\definecolor{FPPCoverSkyA}{HTML}{292D4A}
+\definecolor{FPPCoverSkyB}{HTML}{282C49}
+\definecolor{FPPCoverMid}{HTML}{303663}
+\definecolor{FPPCoverWash}{HTML}{35497B}
+\definecolor{FPPCoverLake}{HTML}{292E4F}
+\definecolor{FPPCoverLakeLow}{HTML}{292D4B}
+\definecolor{FPPCoverRipple}{HTML}{436293}
+\definecolor{FPPCoverHull}{HTML}{101628}
+\definecolor{FPPCoverBoatSky}{HTML}{B6C5D5}
+\definecolor{FPPCoverBoatBlue}{HTML}{43577C}
+\definecolor{FPPCoverDark}{HTML}{212B37}
+\definecolor{FPPCoverPaper}{HTML}{FDFDFD}
+\definecolor{FPPCoverOldGold}{HTML}{CAB672}
+\definecolor{FPPCoverBrick}{HTML}{A45E47}
+
+\definecolor{FPPCoverInk}{HTML}{22261E}
+\definecolor{FPPCoverDawn}{HTML}{2E345D}
+\definecolor{FPPCoverDusk}{HTML}{2C335A}
+\definecolor{FPPCoverRim}{HTML}{BC905B}
+\definecolor{FPPCoverReed}{HTML}{B07152}
+\definecolor{FPPCoverNight}{HTML}{282B47}
+\definecolor{FPPCoverGlow}{HTML}{303D6C}
+\definecolor{FPPseal}{HTML}{794245}

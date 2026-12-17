@@ -1,0 +1,25 @@
+% Source physical 335 / printed 318. Third Part starts after Example 13.33.
+\bookneedspace{54mm}
+\begin{bookexample}[example-13-33]
+已知二元函数 $z=f(x,y)$ 可微，两个偏增量
+\[
+ \Delta_x z=(2+3x^2y^2)\Delta x+3xy^2(\Delta x)^2+y^2(\Delta x)^3,\quad
+ \Delta_y z=2x^3y\Delta y+x^3(\Delta y)^2,
+\]
+且 $f(0,0)=1$，求 $f(x,y)$。
+\bookrole{解}由题意知 $\dfrac{\partial z}{\partial x}=2+3x^2y^2$，$\dfrac{\partial z}{\partial y}=2x^3y$，故 $f(x,y)=2x+x^3y^2+\varphi(y)$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又 $\dfrac{\mathrm d[\varphi(y)]}{\mathrm dy}=0$，故 $\varphi(y)=C$，所以 $f(x,y)=2x+x^3y^2+C$。
+
+\bookproseparagraph 又 $f(0,0)=1$，所以 $z=f(x,y)=2x+x^3y^2+1$。
+\end{bookcjkbody}
+\begin{booknote}
+$\Delta_xz=f(x+\Delta x,y)-f(x,y)=\dfrac{\partial z}{\partial x}\Delta x+o(\Delta x)$，
+$\Delta_yz=f(x,y+\Delta y)-f(x,y)=\dfrac{\partial z}{\partial y}\Delta y+o(\Delta y)$。
+\end{booknote}
+\end{bookexample}
+
+\bookpartheading{计算偏导数、全微分}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod{三向解题法}
+\MultiThirteenPartThreeMapA

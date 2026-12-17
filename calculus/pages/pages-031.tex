@@ -1,0 +1,53 @@
+% Source page: pages-031
+\booknumberedheading[map-eq-312][body-eq-312][\BookDetailBookmark{c01-eq-method-2}{（2）公式法}]{公式法。}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 数学公式是用数学思想与方法已经得出的解决问题的简便数学表达。一方面，要注意公式的特征（也就是说，这个数学表达式的独特性在哪里？此独特性就指向解题思考的方向）；另一方面，要注意公式的成立条件（也就是说，这个数学表达式在什么问题中使用？对成立条件的思考，可加强对解题方向的把握）。
+
+\noindent\makebox[0pt][l]{\hspace*{\BookCJKProseIndent}如：}%
+\makebox[\linewidth][c]{$\displaystyle f(x)=f(0)+f'(0)x+\frac{f''(0)}{2}x^2+\cdots,$}\par
+\noindent 泰勒展开式的独特性就在于它用函数在 $x=0$ 处的各阶导数值来近似表示 $x=0$ 附近的值，形式上联系了“$f(x)$ 与 $f^{(n)}(x)$，$n\ge2$”。独特性的成立条件是“$n$ 阶可导，$n\ge2$”，更可确认用泰勒公式。
+
+\booknumberedheading[map-eq-313][body-eq-313][\BookDetailBookmark{c01-eq-method-3}{（3）换元法}]{换元法。}
+\bookproseparagraph 引入新元，代换掉旧元，使问题在形式或表达上简单化、规范化和常规化，从而解决问题。
+
+\begin{bookcircleditems}
+\item \BookDetailBookmark[2]{c01-substitution-complex}{① 复杂部分代换}\BookResearchCounterpart{pref-substitution}{复杂部分代换。}
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}正如前述，引入新元，使表达式简单，易于处理，如令复杂部分等于 $t$。
+
+\item \BookDetailBookmark[2]{c01-substitution-shift}{② 平移换元法}平移换元法 $\bookpiecewise{\text{宏观},\\\text{微观}.}$
+\end{bookcircleditems}
+\begin{bookalphaitems}
+\item \BookDetailBookmark[3]{c01-shift-a}{a. 宏观平移}宏观上，若 $a>b+1$，令 $c=a-1$，则 $c>b$；若 $1<a<2$，令 $b=a-1$，则 $0<b<1$。
+\item \BookDetailBookmark[3]{c01-shift-b}{b. 微观平移（见缝插针）}微观上，若 $a>b$，则令 $c=b+\varepsilon\ (0<\varepsilon<a-b)$，于是有 $b<c<a$。
+\end{bookalphaitems}
+\bookproseparagraph 当 $a-b$ 极小时，也可称“见缝插针”。\par\smallskip
+\noindent\makebox[\linewidth][c]{\hspace*{-7mm}\BookGapNeedleDiagram\hspace*{7mm}}\par
+
+\begin{bookcircleditems}[resume]
+\item \BookDetailBookmark[2]{c01-substitution-elimination}{③ 消元换元法}消元换元法。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}此换元法的目的在于消元。
+\end{bookcircleditems}
+\begin{bookalphaitems}
+\item \BookDetailBookmark[3]{c01-elim-a}{a. 加法换元}若 $x_1>x_2$，可令 $x_1=x_2+t$，$t>0$，则 $x_1x_2=(x_2+t)x_2$。
+\item \BookDetailBookmark[3]{c01-elim-b}{b. 乘法换元}若 $x_1>x_2>0$，可令 $x_1=tx_2$，$t>1$，则 $x_1x_2=tx_2^2$。
+\item \BookDetailBookmark[3]{c01-elim-c}{c. 零和换元法}零和换元法。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}当 $x_1+x_2=a$ 时，令
+\[
+x_1=\frac a2+t,\qquad x_2=\frac a2-t.
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}当 $2x+y=1$ 时，令
+\[
+2x=\frac12+t,\qquad y=\frac12-t.
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}当 $x+y+z=1$ 时，令
+\[
+x=\frac13+t_1,\qquad y=\frac13+t_2,\qquad z=\frac13-t_1-t_2.
+\]
+\end{bookalphaitems}
+\end{bookcjkbody}
+\begin{bookcircleditems}[resume]

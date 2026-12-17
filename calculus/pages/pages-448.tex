@@ -1,0 +1,74 @@
+% Original printed 448 / physical 465. Finishes example16.63; starts second formula table.
+\[
+ \sum_{n=0}^{\infty}(n^2+2n-1)x^{2n}
+ =\frac{2x^4}{(1-x^2)^3}+\frac{3x^2}{(1-x^2)^2}-\frac1{1-x^2}
+ =\frac{-2x^4+5x^2-1}{(1-x^2)^3},
+\]
+故 $S(x)=\frac{-2x^5+5x^3-x}{(1-x^2)^3}$。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+当然，有些简单的结论可记住：
+\begin{gather*}
+ \bookcircled{1}\ \sum_{n=1}^{\infty}n^2x^n=\frac{x(1+x)}{(1-x)^3},
+ \qquad \bookcircled{2}\ \sum_{n=1}^{\infty}n(n+1)x^n=\frac{2x}{(1-x)^3},\\
+ \bookcircled{3}\ \sum_{n=1}^{\infty}n(n+2)x^n=\frac{x(3-x)}{(1-x)^3},
+ \qquad\text{等等。}
+\end{gather*}
+这样一些简单问题的答案可脱口而出，如
+$\sum_{n=1}^{\infty}\frac{n(n+1)}{2^n}=\frac{2\cdot\frac12}{(1-\frac12)^3}=8$。
+\end{booknote}
+
+\SeriesSixteenFormulaTopic{power-formula-quadratic}{\texorpdfstring{$\sum_{n=0}^{\infty}\frac1{an^2+bn+c}x^n$}{∑xⁿ/(an²+bn+c)}的和函数}
+因为以下简单事实：已知
+\begin{bookcircleditems}
+\item \begin{SeriesSixteenTableBody}
+\[
+ \sum_{n=1}^{\infty}\frac1n x^n=-\ln(1-x)\quad(-1\le x<1),
+\]
+\end{SeriesSixteenTableBody}
+有
+\item
+\begin{SeriesSixteenFormula}{series16_power_npone}
+\begin{aligned}
+ \sum_{n=1}^{\infty}\frac1{n+1}x^n
+ &=x^{-1}\sum_{n=1}^{\infty}\frac1{n+1}x^{n+1}
+  =x^{-1}\left(\sum_{n=2}^{\infty}\frac1n x^n\right)
+  =x^{-1}\left(\sum_{n=1}^{\infty}\frac1n x^n-x\right)\\
+ &=\begin{cases}
+ \frac1x[-\ln(1-x)-x]=-\frac1x\ln(1-x)-1,
+     &-1\le x<0\ \text{或}\ 0<x<1,\\
+ 0,&x=0.
+ \end{cases}
+\end{aligned}
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_nptwo}
+\begin{aligned}
+ \sum_{n=1}^{\infty}\frac1{n+2}x^n
+ &=\frac1{x^2}\sum_{n=1}^{\infty}\frac1{n+2}x^{n+2}
+  =\frac1{x^2}\sum_{n=3}^{\infty}\frac{x^n}{n}\\
+ &=\begin{cases}
+ -\frac1{x^2}\ln(1-x)-\frac1x-\frac12,
+   &-1\le x<0\ \text{或}\ 0<x<1,\\
+ 0,&x=0.
+ \end{cases}
+\end{aligned}
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_nmone}
+ \sum_{n=2}^{\infty}\frac1{n-1}x^n
+ =x\left(\sum_{n=2}^{\infty}\frac1{n-1}x^{n-1}\right)
+ =x\left(\sum_{n=1}^{\infty}\frac1n x^n\right)=-x\ln(1-x),\quad -1\le x<1 .
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_artanh}
+ \sum_{n=1}^{\infty}\frac1{2n-1}x^{2n-1}
+ =\frac12\ln\frac{1+x}{1-x}
+ =\sum_{n=0}^{\infty}\frac1{2n+1}x^{2n+1},\quad -1<x<1 .
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_arctan}
+ \sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}x^{2n+1}=\arctan x,\quad -1\le x\le1.
+\end{SeriesSixteenFormula}
+又结合下面积分式：

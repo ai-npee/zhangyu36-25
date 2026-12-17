@@ -1,0 +1,38 @@
+% source-page: pages-104
+\pbturn
+\begin{bookexample}[probexHAD]
+设总体$X$和$Y$相互独立，且都服从正态分布$N(0,\sigma^2)$，$X_1,X_2,\cdots,X_n$和$Y_1,Y_2,\cdots,Y_n$分别是来自总体$X$和$Y$且容量都为$n$的两个简单随机样本，样本均值、样本方差分别为$\pbHX$，$S_X^2$和$\pbHY$，$S_Y^2$，则（\qquad）．
+\pbgap{5}
+\bookchoices[mode=two,label=cnparen]{$\pbHX-\pbHY\sim N(0,\sigma^2)$}{$\pbHXX\sim\chi^2(2n-2)$}{$\dfrac{\pbHX-\pbHY}{\sqrt{\pbHXX}}\sim t(2n-2)$}{$\displaystyle\pbHratio\sim F(n-1,n-1)$}
+\begin{booksolution}
+\pbESol{probexHAD}应选（D）．
+\pbgap{8}
+由题设知$\pbHX$，$\pbHY$，$S_X^2$，$S_Y^2$相互独立，且
+\pbgap{6}
+\pbeq{\pbHX\sim N\left(0,\frac{\sigma^2}n\right)\ ,\quad\pbHY\sim N\left(0,\frac{\sigma^2}n\right)\ ,}
+\pbgap{8}
+\pbeq{\pbHNormVar X\sim\chi^2(n-1)\ ,\quad\pbHNormVar Y\sim\chi^2(n-1)\ ,}
+\pbgap{5}
+\noindent 由此可知$\displaystyle\pbHX-\pbHY\sim N\left(0,\frac{2\sigma^2}n\right)$，选项（A）不正确．
+\pbgap{7}
+\pbeq{\frac{n-1}{\sigma^2}(\pbHXX)\sim\chi^2(2n-2)\ ,}
+\pbgap{4}
+\noindent 选项（B）不正确．
+\pbgap{10}
+\pbeq{\frac{\sqrt n(\pbHX-\pbHY)\big/\sqrt2\sigma}{\sqrt{\dfrac{n-1}{\sigma^2}(\pbHXX)\big/2(n-1)}}=\frac{\sqrt n(\pbHX-\pbHY)}{\sqrt{\pbHXX}}\sim t(2n-2)\ ,}
+\pbgap{4}
+\noindent 选项（C）不正确．
+\pbgap{9}
+\pbeq{\frac{\displaystyle\pbHNormVar X\Big/(n-1)}{\displaystyle\pbHNormVar Y\Big/(n-1)}=\pbHratio\sim F(n-1,n-1)\ ,}
+\pbgap{4}
+\noindent 选择（D）．
+\end{booksolution}
+\pbgap{7}
+\begin{booknote}[top=7bp,bottom=8bp]
+事实上，可以继续求相关的数字特征．\par
+\pbgap{8}
+\noindent 由选项（D）可知，$\displaystyle\pbHratio\sim F(n-1,n-1)$，则
+\pbgap{7}
+\pbeq{P\left\{\pbHratio\leqslant1\right\}=1-P\left\{\pbHratio>1\right\}=1-P\left\{\pbHratio>F_{0.5}(n-1,n-1)\right\}=1-0.5=0.5\ .}
+\end{booknote}
+\end{bookexample}

@@ -1,0 +1,41 @@
+% 2025 source physical 288, printed 271.
+即 $F(\eta)=0$。又 $F\!\left(\dfrac\pi2\right)=0$，根据罗尔定理，存在
+$\xi\in\left(\eta,\dfrac\pi2\right)\subset\left(0,\dfrac\pi2\right)$，使得 $F'(\xi)=0$，即
+\[
+ f'(\xi)\cos\xi-f(\xi)\sin\xi=0.
+\]
+
+因为 $\cos\xi\ne0$，所以 $f'(\xi)=f(\xi)\tan\xi$。
+\end{bookexample}
+
+\IntEqLocalBodySection{10}{定积分的换元积分法}
+\begin{booktext}
+设 $f(x)$ 在 $[a,b]$ 上连续，函数 $x=\varphi(t)$ 满足
+\bookmapcircled{1}$\varphi(\alpha)=a$，$\varphi(\beta)=b$；
+\bookmapcircled{2}$x=\varphi(t)$ 在 $[\alpha,\beta]$（或 $[\beta,\alpha]$）上有连续的导数，且其值域为 $R_\varphi=[a,b]$，则有
+\[
+ \int_a^b f(x)\,\mathrm dx=\int_\alpha^\beta f[\varphi(t)]\varphi'(t)\,\mathrm dt.
+\]
+\end{booktext}
+
+\begin{booknote}
+\begin{bookquestions}
+\item 当 $\varphi(t)$ 的值域 $R_\varphi$ 超出 $[a,b]$，但 $\varphi(t)$ 满足其余条件时，只要 $f(x)$ 在 $R_\varphi$ 上连续，则上述结论仍成立。
+\item\label{inteq-substitution-note-method} 要知道，我们有了不定积分的换元积分法和分部积分法，又有了牛顿—莱布尼茨公式，那定积分的换元积分法和分部积分法是不是必须要掌握？因为如果只从求定积分值的角度来考虑，可以这样去想：利用不定积分的换元积分法和分部积分法求出原函数，再用牛顿—莱布尼茨公式，不就能求出定积分值了吗？实际上，大家一定要知道，定积分的换元积分法和分部积分法，主要不是用来求积分值的，它主要是用来讨论不同定积分之间的相互关系的。也就是说，我们在处理定积分问题时，能够求出积分大小的这样的题毕竟是少数，而一般的积分问题，都是讨论积分之间的相互关系，那关系是什么呢？就是把不同的定积分联系起来，实际就是要把一个定积分想办法变成另外一个定积分的形式，这是换元积分法和分部积分法最主要的目的。当然，如果积分区间发生了变化，那一定是用了换元积分法，因为只有当积分变量不同时，它的积分区间才可能发生变化。所以大家一定要掌握常用的换元积分法，变成另外一个区间，是一个线性的平移或者伸缩，所以如果区间相同，只是被积函数不一样，一般用分部积分法，有时候也会用换元积分法，因为并不是所有的换元都改变积分区间。
+\item 定积分中常用的换元法。
+\begin{bookcircleditems}
+\item 诱导公式。
+\[
+\begin{aligned}
+ \sin(\pi\pm t)&=\mp\sin t;\qquad &\cos(\pi\pm t)&=-\cos t;\\
+ \sin\left(\frac\pi2\pm t\right)&=\cos t;\qquad &
+ \cos\left(\frac\pi2\pm t\right)&=\mp\sin t .
+\end{aligned}
+\]
+\item 被积函数是复合函数 $f[g(x,t)]$ 等，令 $g(x,t)=u$，如
+\[
+ e^{-x^2}\int_0^1 f(te^{-x^2})\,\mathrm dt
+ \booklongequal{\scriptstyle te^{-x^2}=u}\int_0^{e^{-x^2}} f(u)\,\mathrm du,\qquad
+ \int_0^2 f(x-1)\,\mathrm dx\booklongequal{\scriptstyle x-1=u}\int_{-1}^1 f(u)\,\mathrm du .
+\]
+% p272 continues item ③ of the same nested list in the printed blue note.

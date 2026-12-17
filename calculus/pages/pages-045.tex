@@ -1,0 +1,69 @@
+% Source page: pages-045
+\bookcircled{3} 曲线凹凸性中的不等关系。
+\[
+f''(x)>0\Longrightarrow f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a),
+\qquad a\le x\le b.
+\]
+
+\bookcircled{4} 积分不等关系。
+\[
+0<a_n=\int_0^{\frac\pi4}\tan^n x\,\mathrm dx
+=\int_0^1\frac{t^n}{1+t^2}\,\mathrm dt
+<\int_0^1t^n\,\mathrm dt=\frac1{n+1},
+\]
+因此 $0<a_n<\dfrac1{n+1}<\dfrac1n\Longrightarrow\dfrac{a_n}{n^p}<\dfrac1{n^{1+p}}$。
+
+\bookcircled{5} 绝对值不等关系。
+\[
+\begin{aligned}
+&\left|\int_0^1 f(x)\,\mathrm dx-\frac1n\sum_{k=1}^{n}f\left(\frac{k-1}{n}\right)\right|\\
+={}&\left|\sum_{k=1}^{n}\int_{\frac{k-1}{n}}^{\frac kn}f(x)\,\mathrm dx
+-\frac1n\sum_{k=1}^{n}f\left(\frac{k-1}{n}\right)\right|\\
+={}&\left|\sum_{k=1}^{n}\int_{\frac{k-1}{n}}^{\frac kn}
+\left[f(x)-f\left(\frac{k-1}{n}\right)\right]\,\mathrm dx\right|\\
+\le{}&\sum_{k=1}^{n}\int_{\frac{k-1}{n}}^{\frac kn}
+\left|f(x)-f\left(\frac{k-1}{n}\right)\right|\,\mathrm dx.
+\end{aligned}
+\]
+
+\booknumberedheading[map-ineq-elimination][body-ineq-elimination][\BookDetailBookmark{c01-ineq-method-5}{（5）消去法中的不等关系}]{消去法中的不等关系。}
+
+\begin{bookcircleditems}
+\item 因 $
+\frac1{(2n-1)^2}>\frac1{(2n-1)(2n+1)}
+=\frac12\left(\frac1{2n-1}-\frac1{2n+1}\right)$，故
+\[
+\begin{aligned}
+1+\frac1{3^2}+\frac1{5^2}+\cdots+\frac1{(2n-1)^2}
+&>1+\frac12\left(\frac13-\frac15+\frac15-\frac17+\cdots+\frac1{2n-1}-\frac1{2n+1}\right)\\
+&=1+\frac12\left(\frac13-\frac1{2n+1}\right)
+=\frac76-\frac1{2(2n+1)}.
+\end{aligned}
+\]
+
+\item $0<a<b$，$
+\sqrt b-\frac a{\sqrt b}
+=\frac{b-a}{\sqrt b}
+=\frac{(\sqrt b+\sqrt a)(\sqrt b-\sqrt a)}{\sqrt b}
+=\left(1+\sqrt{\frac ab}\right)(\sqrt b-\sqrt a)
+<2(\sqrt b-\sqrt a)$。
+
+\item $S_n=\displaystyle\sum_{k=1}^{n}a_k$，$a_n>0\Longrightarrow$
+\[
+\frac{a_n}{S_n^2}
+=\frac{S_n-S_{n-1}}{S_n^2}
+<\frac{S_n-S_{n-1}}{S_n\cdot S_{n-1}}
+=\frac1{S_{n-1}}-\frac1{S_n},
+\]
+\booklistcontinuation 故
+\[
+\sum_{k=2}^{n}\frac{a_k}{S_k^2}
+<\frac1{S_1}-\frac1{S_2}+\frac1{S_2}-\frac1{S_3}+\cdots
++\frac1{S_{n-1}}-\frac1{S_n}
+=\frac1{a_1}-\frac1{S_n}.
+\]
+\end{bookcircleditems}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 本小节至此结束，但我希望考生将本小节的内容反复练习、思考，甚至反复抄写，达到能背诵的程度，你自会发现能力不知不觉上来了。事实上，要想解决棘手的问题，必须达到“用数学思考数学”的状态，请考生认真体会。
+\end{bookcjkbody}

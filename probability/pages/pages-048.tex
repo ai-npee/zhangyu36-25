@@ -1,0 +1,58 @@
+% source-page: pages-048; physical 64; folio visually checked.
+\pbturn
+\begin{probmap}{129}{157}{1650}
+\begin{scope}[x=.156mm,y=-.156mm]
+\pbRail{155}{140}{1500}
+\pbCDHead{605}{157}{185}{42}{pbDMarginal}{求边缘分布}
+\draw[pbwire](605,178)--(605,209) (300,245)--(300,209)--(855,209)--(855,245)
+ (548,209)--(548,245) (300,315)--(300,347) (548,315)--(548,350) (855,315)--(855,347);
+\pbBCard{300}{280}{194}{85}{求$F_X(x),F_Y(y)$}
+\pbBCard{548}{280}{171}{85}{求$p_{i\cdot},p_{\cdot j}$}
+\pbBCard{855}{280}{185}{85}{求$f_X(x),f_Y(y)$}
+\pbBCard{300}{391}{220}{106}{$F_X(x)=F(x,+\infty)$\\$F_Y(y)=F(+\infty,y)$}
+\pbBCard{548}{412}{190}{148}{$\displaystyle p_{i\cdot}=\sum_jp_{ij}$\\[6bp]$\displaystyle p_{\cdot j}=\sum_ip_{ij}$}
+\pbBCard{855}{461}{425}{272}{$\begin{pbAligned}
+ f_X(x)&=\int_{-\infty}^{+\infty}f(x,y)\,\mathrm dy\\[5bp]
+ &=\int_{-\infty}^{+\infty} f_Y(y)f_{X\mid Y}(x\mid y)\,\mathrm dy\\[7bp]
+ f_Y(y)&=\int_{-\infty}^{+\infty}f(x,y)\,\mathrm dx\\[5bp]
+ &=\int_{-\infty}^{+\infty} f_X(x)f_{Y\mid X}(y\mid x)\,\mathrm dx
+\end{pbAligned}$}
+\pbCDHead{603}{632}{185}{42}{pbDConditional}{求条件分布}
+\draw[pbwire](603,653)--(603,685) (271,719)--(271,685)--(973,685)--(973,719)
+ (524,685)--(524,719) (757,685)--(757,719)
+ (271,813)--(271,845) (524,801)--(524,847) (757,817)--(757,848) (973,819)--(973,849);
+\pbBCard{271}{766}{171}{113}{求$F(x\mid y_j),$\\$F(y\mid x_i)$}
+\pbBCard{524}{760}{249}{98}{求$F(x\mid y),F(y\mid x)$}
+\pbBCard{757}{768}{259}{118}{求$\pbCDYgivenX,$\\$\pbCDXgivenY$}
+\pbBCard{973}{769}{197}{120}{求$f_{Y\mid X}(y\mid x),$\\$f_{X\mid Y}(x\mid y)$}
+\path[pbframe](168,845)rectangle(395,1072) (402,847)rectangle(630,1094)
+ (640,848)rectangle(889,1093) (897,849)rectangle(1049,1092);
+\node[pbcard,font=\pbsize{8.5}{14.8}]at(176,859){$\quad F(x\mid y_j)$\\[3bp]
+ $\displaystyle=\sum_{x_i\leqslant x}\pbCDXgivenY$\\[6bp]$\quad F(y\mid x_i)$\\[3bp]
+ $\displaystyle=\sum_{y_j\leqslant y}\pbCDYgivenX$};
+\node[pbcard,font=\pbsize{8.35}{14.0}]at(410,855){$\begin{pbAligned}
+ F(x\mid y)&=\int_{-\infty}^x f(u\mid y)\mathrm du\\[3bp]
+ &=\int_{-\infty}^x\frac{f(u,y)}{f_Y(y)}\,\mathrm du\\[6bp]
+ F(y\mid x)&=\int_{-\infty}^y f(v\mid x)\mathrm dv\\[3bp]
+ &=\int_{-\infty}^y\frac{f(x,v)}{f_X(x)}\,\mathrm dv
+\end{pbAligned}$};
+\node[pbcard,font=\pbsize{8.45}{15}]at(650,873){$\quad\pbCDYgivenX$\\[3bp]
+ $\displaystyle=\frac{\pbCDXY}{P\{X=x_i\}}=\frac{p_{ij}}{p_{i\cdot}}$\\[8bp]
+ $\quad\pbCDXgivenY$\\[3bp]
+ $\displaystyle=\frac{\pbCDXY}{P\{Y=y_j\}}=\frac{p_{ij}}{p_{\cdot j}}$};
+\node[pbcard,font=\pbsize{8.65}{15}]at(907,873){$\quad f_{Y\mid X}(y\mid x)$\\[3bp]
+ $\displaystyle=\frac{f(x,y)}{f_X(x)}$\\[8bp]$\quad f_{X\mid Y}(x\mid y)$\\[3bp]
+ $\displaystyle=\frac{f(x,y)}{f_Y(y)}$};
+\pbCDHead{618}{1130}{150}{43}{pbDIndependence}{判独立}
+\draw[pbwire](618,1151)--(618,1187);
+\path[pbframe](181,1187)rectangle(1053,1480);
+\node[pbcard,font=\pbsize{8.9}{16.7}]at(206,1209){%
+ \pbDot 对任意$x,y,F(x,y)=F_X(x)F_Y(y)$\\
+ \pbDot 对任意$i,j,p_{ij}=p_{i\cdot}\,p_{\cdot j}$\\
+ \pbDot 联合分布律的每行元素对应成比例\\
+ \pbDot 对任意$x,y,f(x,y)=f_X(x)f_Y(y)$\\
+ \pbDot 若$(X,Y)\sim f(x,y),X\sim f_X(x),Y\sim f_Y(y)$ 则$X$与$Y$相互独立$\Leftrightarrow f(x,y)=h(x)g(y)$\\
+ \pbDot 若$X_1,X_2,\cdots,X_n$相互独立，则其任意$k$（$2\leqslant k\leqslant n$）个随机变量也相互独立，且其函数\\
+ \hspace*{1em}$g_1(X_1),g_2(X_2),\cdots,g_n(X_n)$也相互独立};
+\end{scope}
+\end{probmap}

@@ -1,0 +1,77 @@
+% Original printed 489 / physical 506. Closes Example 18.4; Example 18.6 remains open.
+同样地，因为区域 $\Omega_1$ 关于 $xOz$ 和 $yOz$ 坐标面都对称，且函数 $w(x,y,z)=z$ 满足
+\[
+ w(-x,y,z)=w(x,y,z),\quad w(x,-y,z)=w(x,y,z),
+\]
+所以 \(\displaystyle\iiint_{\Omega_1} z\,\mathrm dv=4\iiint_{\Omega_2} z\,\mathrm dv\)。
+\end{bookexample}
+
+\begin{bookexample}[example-18-5]
+设有界闭区域 $\Omega$ 由半球面 $z=\sqrt{a^2-x^2-y^2}\ (a>0)$ 与锥面
+$z=\sqrt{x^2+y^2}$ 围成，且
+\(\displaystyle I=\iiint_\Omega(x+y+z)\,\mathrm dv=\frac\pi8\)，则
+$a=\underline{\hspace{12mm}}$。
+\bookrole{解} 应填 $1$。
+
+因为 $\Omega$ 关于 $yOz$ 和 $xOz$ 坐标面均对称，所以
+\(\displaystyle\iiint_\Omega x\,\mathrm dv=0,\ \iiint_\Omega y\,\mathrm dv=0\)，从而
+\[
+ I=\iiint_\Omega(x+y+z)\,\mathrm dv=\iiint_\Omega z\,\mathrm dv.
+\]
+因为在球坐标系中，积分区域 $\Omega$ 可以表示为
+\[
+ \begin{cases}
+ 0\le\theta\le2\pi,\\ 0\le\varphi\le\frac\pi4,\\ 0\le r\le a,
+ \end{cases}
+\]
+所以
+\[
+ \begin{aligned}
+ I=\iiint_\Omega z\,\mathrm dv
+ &=\int_0^{\pi/4}\mathrm d\varphi\int_0^{2\pi}\mathrm d\theta
+   \int_0^a r\cos\varphi\,r^2\sin\varphi\,\mathrm dr\\
+ &=\frac{\pi}{2}a^4\int_0^{\pi/4}\cos\varphi\sin\varphi\,\mathrm d\varphi
+ =\frac\pi8a^4=\frac\pi8,
+ \end{aligned}
+\]
+故 $a=1$。
+\end{bookexample}
+
+\begin{booknote}
+三重积分 \(\displaystyle\iiint_\Omega z\,\mathrm dv\) 的数值也可以利用柱坐标或直角坐标计算，
+下列是几种其他常用方法：
+\par\noindent（1）柱坐标系：
+\[
+ \begin{aligned}
+ I=\iiint_\Omega z\,\mathrm dv
+ &=\int_0^{2\pi}\mathrm d\theta\int_0^{\frac{\sqrt2}2a}\mathrm dr
+       \int_r^{\sqrt{a^2-r^2}}zr\,\mathrm dz
+ =\pi\int_0^{\frac{\sqrt2}2a}(a^2-2r^2)r\,\mathrm dr=\frac\pi8a^4.
+ \end{aligned}
+\]
+（2）直角坐标系：
+
+先一后二法，得
+\[
+ \begin{aligned}
+ I&=\int_{-\frac{\sqrt2}2a}^{\frac{\sqrt2}2a}\mathrm dx
+      \int_{-\sqrt{a^2/2-x^2}}^{\sqrt{a^2/2-x^2}}\mathrm dy
+      \int_{\sqrt{x^2+y^2}}^{\sqrt{a^2-x^2-y^2}}z\,\mathrm dz\\
+ &=\frac12\int_{-\frac{\sqrt2}2a}^{\frac{\sqrt2}2a}\mathrm dx
+      \int_{-\sqrt{a^2/2-x^2}}^{\sqrt{a^2/2-x^2}}
+      [a^2-2(x^2+y^2)]\,\mathrm dy=\frac\pi8a^4.
+ \end{aligned}
+\]
+先二后一法，得
+\[
+ \begin{aligned}
+ I&=\int_0^a z\,\mathrm dz\iint_{D_z}\mathrm dx\mathrm dy\\
+  &=\int_0^{\frac{\sqrt2}2a}z\pi z^2\,\mathrm dz
+     +\int_{\frac{\sqrt2}2a}^a z\pi(a^2-z^2)\,\mathrm dz=\frac\pi8a^4.
+ \end{aligned}
+\]
+\end{booknote}
+
+\begin{bookexample}[example-18-6]
+设 $\Omega=\{(x,y,z)\mid x^2+y^2+z^2\le2z\}$，且
+\(\displaystyle\iiint_\Omega(ax+by+cz)\,\mathrm dv=\frac{8\pi}3\)，则\bookchoiceblank。

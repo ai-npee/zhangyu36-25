@@ -1,0 +1,50 @@
+% Source page: pages-122 (printed).
+\BookMapSection[渐近线][geom-map-3][\hypertarget{geom-body-3}{}\label{geom-label-3}]{渐近线}{}
+\begin{booktext}
+\textbf{详细求解思路见三向解题法图。}
+\end{booktext}
+
+\begin{bookexample}[example-5-13]
+曲线 $y=x\ln\left(\mathrm e+\dfrac1{x-1}\right)$ 的斜渐近线方程为\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{$y=x+\mathrm e$}{$y=x+\dfrac1{\mathrm e}$}{$y=x$}{$y=x-\dfrac1{\mathrm e}$}
+
+\bookrole{解}应选（B）。
+\begin{gather*}
+a=\lim_{x\to\infty}\frac yx=\lim_{x\to\infty}\ln\left(\mathrm e+\frac1{x-1}\right)=\ln\mathrm e=1,\\
+b=\lim_{x\to\infty}(y-ax)=\lim_{x\to\infty}\left[x\ln\left(\mathrm e+\frac1{x-1}\right)-x\right]
+\booklongequal{\text{由\bookcrossref{example-1-56}{例1.56}}}\frac1{\mathrm e},
+\end{gather*}
+所以所求斜渐近线方程为 $y=x+\dfrac1{\mathrm e}$。故选（B）。
+\end{bookexample}
+
+\begin{bookexample}[example-5-14]
+曲线 $y=\dfrac{(1+x)^{\frac32}}{\sqrt x}$ 的斜渐近线方程为\bookblank。
+
+\bookrole{解}应填 $y=x+\dfrac32$。
+
+因为
+\begin{gather*}
+a=\lim_{x\to+\infty}\frac yx
+=\lim_{x\to+\infty}\frac{(1+x)^{\frac32}}{x^{\frac32}}
+=\lim_{x\to+\infty}\left(\frac1x+1\right)^{\frac32}=1,\\
+b=\lim_{x\to+\infty}(y-ax)=\lim_{x\to+\infty}\left[\frac{(1+x)^{\frac32}}{\sqrt x}-x\right]
+\booklongequal{\text{由\bookcrossref{example-1-58}{例1.58}}}\frac32,
+\end{gather*}
+故所求斜渐近线方程为 $y=x+\dfrac32$。
+\end{bookexample}
+
+\begin{bookexample}[example-5-15]
+求曲线 $y=\dfrac{x^{1+x}}{(1+x)^x}\ (x>0)$ 的斜渐近线方程。
+
+\bookrole{解}因为
+\begin{gather*}
+a=\lim_{x\to+\infty}\frac yx
+=\lim_{x\to+\infty}\frac1{\left(1+\frac1x\right)^x}
+=\frac1{\mathrm e},\\
+b=\lim_{x\to+\infty}(y-ax)
+=\lim_{x\to+\infty}\left(y-\frac x{\mathrm e}\right)
+=\lim_{x\to+\infty}\left[\frac{x^{1+x}}{(1+x)^x}-\frac x{\mathrm e}\right]
+\booklongequal{\text{由\bookcrossref{example-1-60}{例1.60}}}\frac1{2\mathrm e}.
+\end{gather*}
+所以曲线 $y=\dfrac{x^{1+x}}{(1+x)^x}\ (x>0)$ 的斜渐近线方程为 $y=\dfrac1{\mathrm e}x+\dfrac1{2\mathrm e}$。
+\end{bookexample}

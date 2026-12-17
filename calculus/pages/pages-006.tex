@@ -1,0 +1,49 @@
+% Source page: pages-006
+\[
+\begin{aligned}
+\lim_{x\to0}\frac{f(x)}{g(x)}
+&=\lim_{x\to0}\frac{\frac12\left[x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)\right]
+-\frac12\left[-x-\frac{x^2}{2}-\frac{x^3}{3}+o(x^3)\right]
+-\left[x-\frac{x^3}{3}+o(x^3)\right]}{ax^b}\\
+&=\lim_{x\to0}\frac{\frac{2x^3}{3}}{ax^b}=1,
+\end{aligned}
+\]
+故 $a=\dfrac23$，$b=3$，即 $ab=2$。
+\end{bookexample}
+
+\begin{bookexample}当 $x\to0$ 时，函数 $f(x)=ax+bx^2+\ln(1+x)$ 与 $g(x)=e^{x^2}-\cos x$ 是等价无穷小，则 $ab=\bookblank[4em]$。
+\bookrole{解}应填 $-2$。
+
+\[
+\lim_{x\to0}\frac{ax+bx^2+\ln(1+x)}{e^{x^2}-\cos x}
+=\lim_{x\to0}\frac{ax+bx^2+\left[x-\dfrac12x^2+o(x^2)\right]}{1+x^2+o(x^2)-\left[1-\dfrac12x^2+o(x^2)\right]}=1,
+\]
+所以有 $a+1=0$，$b-\dfrac12=\dfrac32$，因此 $a=-1$，$b=2$，故 $ab=-2$。
+\end{bookexample}
+
+\bookmappedsubsection{body-o-12}{map-o-12}{极限定义型}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 微积分始于极限，用极限定义函数顺理成章。
+
+\bookproseparagraph 要注意：\bookcircled{1}识别谁是变量，谁是常数；\bookcircled{2}判断类型，正确计算；\bookcircled{3}分类讨论，不重不漏。
+
+\end{bookcjkbody}
+\begin{bookexample}已知 $f(x)=\lim_{n\to\infty}\dfrac{(n-1)x}{nx^2+1}$，则 $f(x)=\bookblank[4em]$。
+\bookrole{解}应填 $\bookpiecewise{0, & x=0,\\ \dfrac1x, & x\ne0.}$
+\[
+f(x)=\lim_{n\to\infty}\frac{(n-1)x}{nx^2+1}
+=\lim_{n\to\infty}\frac{\dfrac{n-1}{n}x}{x^2+\dfrac1n}
+=\bookpiecewise{0, & x=0,\\ \dfrac1x, & x\ne0.}
+\]
+\end{bookexample}
+
+\begin{bookexample}已知 $f(x)=\lim_{t\to0}\left(1+\dfrac{\sin t}{x}\right)^{\frac{x^2}{t}}$，则 $f(x)=\bookblank[4em]$。
+\bookrole{解}应填 $e^x\;(x\ne0)$。
+\[
+f(x)=\lim_{t\to0}\left(1+\frac{\sin t}{x}\right)^{\frac{x^2}{t}}
+=\lim_{t\to0}e^{\frac{x^2}{t}\cdot\frac{\sin t}{x}}=e^x\quad(x\ne0).
+\]
+\end{bookexample}
+
+\begin{bookexample}已知 $f(x)=\lim_{t\to x}\left(\dfrac{\sin t}{\sin x}\right)^{\frac{x}{\sin t-\sin x}}$，则 $f(x)=\bookblank[5em]$。
+\bookrole{解}应填 $e^{\frac{x}{\sin x}}\;(x\ne k\pi,\ k\in\mathbb Z)$。

@@ -1,0 +1,52 @@
+% Source page: pages-142 (printed)
+\begin{bookquestions}
+\item 存在 $\xi\in(0,1)$，使得 $f'(\xi)>2$；
+\item 存在 $\eta\in(0,1)$，使得 $f''(\eta)<-4$。
+\end{bookquestions}
+\begin{bookquestions}
+\item \bookrolelabel{证}\quad 设 $f(x)$ 在 $x_1\in(0,1)$ 处取得最大值，即 $f(x_1)=2$。在 $[0,x_1]$ 上对 $f(x)$ 应用拉格朗日中值定理，得
+\[
+f(x_1)-f(0)=f'(\xi)\cdot(x_1-0),\quad \xi\in(0,x_1)\subset(0,1),\quad
+\text{即 } f'(\xi)\cdot x_1=2.
+\]
+又 $0<x_1<1$，则 $\dfrac1{x_1}>1$，即 $f'(\xi)=\dfrac2{x_1}>2$。
+\item 由题设及费马定理，有 $f'(x_1)=0$。
+
+又设 $f(x)$ 在 $x_2\in(0,1)$ 处取得最小值，记 $f(x_2)=m$，由 $f(0)=0$，则 $m\leq0$。
+
+将 $f(x)$ 在 $x=x_1$ 处一阶泰勒展开，
+\[
+f(x)=f(x_1)+\frac{f''(\eta_1)}{2!}(x-x_1)^2,
+\]
+其中 $\eta_1$ 介于 $x$ 与 $x_1$ 之间。令 $x=x_2$，则有
+$f(x_2)=f(x_1)+\dfrac{f''(\eta)}{2!}(x_2-x_1)^2$，即
+\[
+f(x_2)=2+\frac{f''(\eta)}{2!}(x_2-x_1)^2\leq0,
+\]
+其中 $\eta$ 介于 $x_1$ 与 $x_2$ 之间。于是
+$\dfrac{f''(\eta)}{2!}(x_2-x_1)^2\leq-2$，又 $0<(x_2-x_1)^2<1$，故
+$f''(\eta)\leq\dfrac{-4}{(x_2-x_1)^2}<-4$。
+\end{bookquestions}
+\end{bookexample}
+
+\begin{bookexample}[example-6-10]设函数 $f(x)$ 在 $[a,b]$ 上一阶可导，在 $(a,b)$ 内二阶可导，且 $f(a)=f(b)=0$，$f'(a)f'(b)>0$，证明：
+\begin{bookquestions}
+\item 存在 $\xi\in(a,b)$，使得\SixTermToPrintedNote[29mm]{$f(\xi)=0$}{用连续函数性质}；
+\item 存在 $\eta\in(a,b)$，使得\SixTermToPrintedNote[53mm]{$f''(\eta)=f'(\eta)$}{$f'(x)-f(x)\to f(x)e^{-x}$，用罗尔定理}；
+\item 存在 $\zeta\in(a,b)$，使得\SixTermToPrintedNote[49mm]{$f''(\zeta)=f(\zeta)$}{$[f'(x)-f(x)]e^x$，用罗尔定理}。
+\end{bookquestions}
+\begin{bookquestions}
+\item \bookrolelabel{证}\quad 由\bookcrossref{example-6-1}{例6.1}知，存在 $\xi\in(a,b)$，使得 $f(\xi)=0$。
+\item 令 $F_1(x)=f(x)e^{-x}$，则函数 $F_1(x)$ 在 $[a,b]$ 上一阶可导，且
+\[
+F_1(a)=F_1(\xi)=F_1(b)=0,
+\]
+所以存在 $\xi_1<\xi_2\in(a,b)$，使得 $F_1'(\xi_1)=F_1'(\xi_2)=0$，故
+\[
+f'(\xi_1)-f(\xi_1)=0,\quad f'(\xi_2)-f(\xi_2)=0.
+\]
+令 $F_2(x)=f'(x)-f(x)$，有 $F_2(\xi_1)=F_2(\xi_2)=0$。因此存在 $\eta\in(\xi_1,\xi_2)\subset(a,b)$，使
+\[
+f''(\eta)-f'(\eta)=0.
+\]
+\item 由（2），令 $G(x)=[f'(x)-f(x)]e^x$，则 $G(\xi_1)=G(\xi_2)=0$，所以存在 $\zeta\in(\xi_1,\xi_2)\subset(a,b)$，使得

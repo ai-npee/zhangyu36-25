@@ -1,0 +1,40 @@
+% pages-016
+\begin{booktext}
+\LAstep{laMethod}{block_commute}（\arabic{laMethod}）设$\LAA_{n\times n}$可逆，$\LAB$，$\LAC$，$\LAD$与$\LAA$同阶，$\LAA\LAC=\LAC\LAA$，则$\LAd\LAA\LAB\LAC\LAD=|\LAA\LAD-\LAC\LAB|$．
+\end{booktext}
+\begin{booknote}
+{\bfseries 证}\hfill$\LAm\LAE\LAO{-\LAC\LAA^{-1}}\LAE\LAblock=\LAm\LAA\LAB\LAO{\LASchur}$，\hfill\null
+\LArow[11]{则\hfill$\begin{aligned}[t]
+\LAd\LAA\LAB\LAC\LAD&=|\LAA|\left|\LASchur\right|\\[8bp]
+&=\left|\LAA\LAD-\LAA\LAC\LAA^{-1}\LAB\right|\\[8bp]
+&=|\LAA\LAD-\LAC\LAB|.
+\end{aligned}$\hfill\null}
+\end{booknote}
+\begin{booktext}
+\LAstep{laMethod}{block_square}（\arabic{laMethod}）设$\LAA_{n\times n}$，$\LAB_{n\times n}$均可逆，$\LAA\LAB=\LAB\LAA$，则$\LAd\LAA{-\LAB}\LAB\LAA=\left|\LAA^2+\LAB^2\right|$．
+\end{booktext}
+\begin{booknote}
+{\bfseries 证}\hfill$\LAm\LAA\LAO\LAO\LAE\LAm\LAA{-\LAB}\LAB\LAA=\LAm{\LAA^2}{-\LAA\LAB}\LAB\LAA$，\hfill\null
+\LAeq[11]{\LAm\LAE\LAO\LAO\LAB\LAm{\LAA^2}{-\LAA\LAB}\LAB\LAA
+=\LAm{\LAA^2}{-\LAA\LAB}{\LAB^2}{\LAB\LAA},}
+\LAeq[11]{\LAm\LAE\LAE\LAO\LAE\LAm{\LAA^2}{-\LAA\LAB}{\LAB^2}{\LAA\LAB}
+=\LAm{\LAA^2+\LAB^2}\LAO{\LAB^2}{\LAB\LAA},}
+\LArow[11]{则$|\LAA|\cdot|\LAB|\LAd\LAA{-\LAB}\LAB\LAA=|\LAA^2+\LAB^2||\LAA\LAB|$，故$\LAd\LAA{-\LAB}\LAB\LAA=|\LAA^2+\LAB^2|$．}
+\end{booknote}
+\begin{booktext}
+\LAstep{laMethod}{block_pair}（\arabic{laMethod}）设$\LAA_{n\times n}$，$\LAB_{n\times n}$，则$\LAd{\LAA+\LAB}{\LAA-\LAB}{\LAA-\LAB}{\LAA+\LAB}=4^n|\LAA||\LAB|$．
+\end{booktext}
+\begin{booknote}
+{\bfseries 证}\hfill$\LAm\LAE\LAO\LAE\LAE
+\LAm{\LAA+\LAB}{\LAA-\LAB}{\LAA-\LAB}{\LAA+\LAB}
+\LAm\LAE\LAO{-\LAE}\LAE=\LAm{2\LAB}{\LAA-\LAB}\LAO{2\LAA}$，\hfill\null
+\LArow[11]{则\hfill$\LAd{\LAA+\LAB}{\LAA-\LAB}{\LAA-\LAB}{\LAA+\LAB}=4^n|\LAA||\LAB|$．\hfill\null}
+\end{booknote}
+\begin{booktext}
+\LAstep{laMethod}{block_symmetric}（\arabic{laMethod}）设$\LAA_{n\times n}$，$\LAB_{n\times n}$，则
+$\LAd\LAA\LAB\LAB\LAA=\LAd{\LAA+\LAB}{\LAA+\LAB}\LAB\LAA
+=\LAd{\LAA+\LAB}\LAO\LAB{\LAA-\LAB}=|\LAA+\LAB||\LAA-\LAB|$．
+\end{booktext}
+\begin{booknote}
+考生应熟知，这十大行列式的样子就是矩阵的样子，就是向量组的样子，就是方程组的样子，就是二次型的样子，……．行列式大观，即大观全局，熟之，便大局可定．
+\end{booknote}

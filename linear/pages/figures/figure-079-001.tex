@@ -1,0 +1,10 @@
+% Linear image between the two coordinate frames, as printed.
+\LArow[7]{\makebox[\linewidth][c]{\begin{tikzpicture}[x=1bp,y=1bp,>=Stealth,every node/.style={inner sep=1bp,outer sep=0pt},line width=.37bp]
+\foreach \u/\i in {0/m,99/n}{
+ \draw[->](\u,0)--++(0,28)node[right]{$\symbf R_{\i}$};
+ \draw[->](\u,0)--++(-13,-16);}
+\draw[dashed,dash pattern=on 2bp off 1.6bp](0,0)--(22,0)node[right]{$\LSx$} (99,0)--(113,-11);
+\draw[->](20,4)--(29,8);\draw[->](109,-4)--(111,5)node[below right]{$\LSb$};
+\draw[->](38,0)--(72,0)node[midway,above]{$\LAA$};
+\node at(51,-15){$\LAA$：线性映射};
+\end{tikzpicture}}}

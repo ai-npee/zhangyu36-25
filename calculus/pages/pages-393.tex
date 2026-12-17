@@ -1,0 +1,56 @@
+% Original printed 393. Negative Euler branch, Examples 15.12 and start of 15.13.
+\item 当 $x<0$ 时，令 $x=-\mathrm e^t$，同理。
+\end{bookcircleditems}
+\begin{bookexample}[example-15-12]
+欧拉方程 $x^2y''+xy'-4y=0$ 满足条件 $y(1)=1,\ y'(1)=2$ 的解为 $y=\bookblank[4em]$。
+\bookrole{解}应填 $x^2$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $x=\mathrm e^t$，原方程可化简为
+$\frac{\mathrm d^2y}{\mathrm dt^2}-\frac{\mathrm dy}{\mathrm dt}+\frac{\mathrm dy}{\mathrm dt}-4y=0$，即 $y''(t)-4y(t)=0$。
+
+\bookproseparagraph 特征方程为 $r^2-4=0$，解得 $r_1=2,\ r_2=-2$，
+故 $y(t)=C_1\mathrm e^{2t}+C_2\mathrm e^{-2t}$，即 $y(x)=C_1x^2+\frac{C_2}{x^2}$，
+代入条件 $y(1)=1,\ y'(1)=2$ 得 $C_1=1,\ C_2=0$，所以 $y=x^2$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\item {\zhangyuHei \ODEFifteenLocalInline{high-order}{$n$ 阶常系数齐次线性微分方程的解。}}
+\begin{bookcircleditems}
+\item 若 $\lambda$ 为单实根，写 $C\mathrm e^{\lambda x}$；
+\item 若 $\lambda$ 为 $k$ 重实根，写
+\[
+ (C_1+C_2x+C_3x^2+\cdots+C_kx^{k-1})\mathrm e^{\lambda x};
+\]
+\item 若 $\lambda$ 为单复根 $\alpha\pm\beta\mathrm i$，写
+\[
+ \mathrm e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x);
+\]
+\item 若 $\lambda$ 为二重复根 $\alpha\pm\beta\mathrm i$，写
+\[
+ \mathrm e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x+C_3x\cos\beta x+C_4x\sin\beta x).
+\]
+\end{bookcircleditems}
+\begin{booknote}
+\begin{enumerate}[label=（\arabic*）,leftmargin=*,labelsep=.45em]
+\item 如果解中含特解 $\mathrm e^{\lambda x}$，则 $\lambda$ 至少为单实根；
+\item 如果解中含特解 $x^{k-1}\mathrm e^{\lambda x}$，则 $\lambda$ 至少为 $k$ 重实根；
+\item 如果解中含特解 $\mathrm e^{\alpha x}\cos\beta x$ 或 $\mathrm e^{\alpha x}\sin\beta x$，则 $\alpha\pm\beta\mathrm i$ 至少为单复根；
+\item 如果解中含特解 $\mathrm e^{\alpha x}x\cos\beta x$ 或 $\mathrm e^{\alpha x}x\sin\beta x$，则 $\alpha\pm\beta\mathrm i$ 至少为二重复根。
+\end{enumerate}
+\end{booknote}
+
+如，$y'''-y=0$，有 $\lambda^3-1=0$，即 $(\lambda-1)(\lambda^2+\lambda+1)=0$，
+解得 $\lambda_1=1,\lambda_{2,3}=-\frac12\pm\frac{\sqrt3}2\mathrm i$，故
+\[
+ y_{\text{齐通}}=C_1\mathrm e^x+\mathrm e^{-\frac12x}
+ \left(C_2\cos\frac{\sqrt3}{2}x+C_3\sin\frac{\sqrt3}{2}x\right),
+\]
+其中 $C_1,C_2,C_3$ 为任意常数。
+
+\begin{bookexample}[example-15-13]
+以 $y_1=t\mathrm e^t,\ y_2=\sin2t$ 为两个特解的四阶常系数齐次线性微分方程为\bookchoiceblank{}。
+\bookchoices[mode=two,label=paren]
+{$y^{(4)}-2y'''+5y''-8y'+4y=0$}
+{$y^{(4)}-2y'''+5y''+8y'+4y=0$}
+{$y^{(4)}+2y'''+5y''-8y'+4y=0$}
+{$y^{(4)}-2y'''-5y''-8y'+4y=0$}

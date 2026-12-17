@@ -1,0 +1,39 @@
+% Source page: pages-163. Three remaining diagram cards and the first method in the body.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{106}
+  \node[guideprimary,text width=45mm] (four) at (44,4)
+    {\booknavigationanchor{mvt-ineq-lagrange-map}\hyperref[mvt-ineq-lagrange]{4.\ 用拉格朗日中值定理}};
+  \node[guideprimary,text width=40mm] (five) at (120,4)
+    {\booknavigationanchor{mvt-ineq-cauchy-map}\hyperref[mvt-ineq-cauchy]{5.\ 用柯西中值定理}};
+  \SixTwoLinePrompt{four}
+  \SixTwoLinePrompt{five}
+  \node[guidepanel,text width=56mm] (a) at (44,26) {\MvtLagrangeGiven，有 $\begin{gathered}\MvtLagrangeConclude[\\]\end{gathered}$。};
+  \node[guidepanel,text width=59mm] (b) at (120,26) {\MvtCauchyGiven，有 $\MvtCauchyConclude$。};
+  \node[guideprimary,text width=46mm] (six) at (82,61)
+    {\booknavigationanchor{mvt-ineq-taylor-map}\hyperref[mvt-ineq-taylor]{6.\ 用带有拉格朗日余项的泰勒公式}};
+  \SixTwoLinePrompt{six}
+  \node[guidepanel,text width=122mm] (c) at (82,83) {%
+    \MvtTaylorGiven，\\
+    $\MvtTaylorExpansion$（$\xi$ 介于 $x$ 与 $x_0$ 之间），于是有 $\MvtTaylorConclude$。};
+  \draw[guideedge] (four.south)--(a.north) (five.south)--(b.north) (six.south)--(c.north);
+\end{bookguidedmap}
+
+\BookMapSubsection[用单调性][mvt-ineq-monotonicity-map][\label{mvt-ineq-monotonicity}]{用单调性}{}
+\begin{bookquestions}
+\item \MvtMonoLeft。
+\begin{booknote}
+\begin{enumerate}[label=（\arabic*）,leftmargin=*]
+\item 若在 $x=a$ 处 $F(x)$ 右连续，则可用 $F(a)$ 代替 $\displaystyle\lim_{x\to a^+}F(x)$。
+\item 若当 $x\in(a,b)$ 时，$F'(x)>0$，则在 $(a,b)$ 内 $F(x)>0$。
+\end{enumerate}
+\end{booknote}
+\item \MvtMonoRight。
+\begin{booknote}
+\begin{enumerate}[label=（\arabic*）,leftmargin=*]
+\item 若在 $x=b$ 处 $F(x)$ 左连续，则可用 $F(b)$ 代替 $\displaystyle\lim_{x\to b^-}F(x)$。
+\item 若当 $x\in(a,b)$ 时，$F'(x)<0$，则在 $(a,b)$ 内 $F(x)>0$。
+\end{enumerate}
+\end{booknote}
+\end{bookquestions}
+上面讲的区间 $(a,b)$ 既可以是有限区间，也可以是无穷区间。
+\end{booktext}

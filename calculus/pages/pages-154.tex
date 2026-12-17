@@ -1,0 +1,58 @@
+% Source page: pages-154
+\begin{booknote}
+\bookanswerstep 清楚看到各种常用表达式的多项式近似精确度。
+
+\bookanswerstep 快速计算极限。
+
+\bookanswerstep 快速展开与求和。
+
+\bookanswerstep 不求全记，但求常看，反复看，当作字典去查，去用。
+\end{booknote}
+
+\BookMapSubsection[本质][mvt-map-taylor-nature][\hypertarget{mvt-body-taylor-nature}{}\label{mvt-label-taylor-nature}]{本质}{}
+泰勒公式证明题的本质就是把 $n$ 阶可导函数 $f(x)$ 在一点附近用多项式表示，然后讨论其
+\par\noindent$\begin{cases}
+ \text{佩亚诺余项（定性），}\\
+ \text{拉格朗日余项（定量），}
+\end{cases}$
+并用到实际问题上（如函数值、积分值的估计）。
+\begin{bookcircleditems}
+ \item 可微是一阶近似：$f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)$。
+ \item 泰勒是 $n$ 阶近似：
+ \[
+ f(x)=\sum_{k=0}^n\frac1{k!}f^{(k)}(x_0)(x-x_0)^k+
+ \begin{cases}
+  o[(x-x_0)^n],\\
+  \frac1{(n+1)!}f^{(n+1)}(\xi)(x-x_0)^{n+1}.
+ \end{cases}
+ \]
+ \item 误差处理 $\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\le M$。
+\end{bookcircleditems}
+
+\BookMapSubsection[使用场合][mvt-map-taylor-uses][\hypertarget{mvt-body-taylor-uses}{}\label{mvt-label-taylor-uses}]{使用场合}{}
+\begin{booknumberedheadings}
+\booknumberedheading{求极限。}
+\booknumberedheading{确定无穷小阶数。}
+\booknumberedheading{求 $f^{(n)}(x_0)$。}
+\booknumberedheading{作证明。}
+\end{booknumberedheadings}
+
+\BookMapSubsection[公式中 x 与 x0 的选取][mvt-map-taylor-points][\hypertarget{mvt-body-taylor-points}{}\label{mvt-label-taylor-points}]{公式中 $x$，$x_0$ 的选取}{}
+\begin{booknumberedheadings}
+\booknumberedheading{$x_0$ 的选取。}
+\par\vspace{2.5mm}\bookcircled{1} 使 $f^{(k)}(x_0)$ 的值简单甚至为 $0$；\bookcircled{2} $[a,b]$ 上的特殊点，如\booknotecue[above]{\SixBlueBoxText{端点，中点}}{这主要是为了消项}等。
+
+\booknumberedheading{$x$ 的选取。}
+\par\vspace{2.5mm}\bookcircled{1} $[a,b]$ 上的泛指点 $x$；\bookcircled{2} $[a,b]$ 上的特殊点，如端点，中点，关于 $x_0$ 的对称点，\booknotecue[aboveleft]{\SixBlueBoxText{$x_0+h$，$x_0-h$}}{这主要是为了消项}。
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-6-27]
+设函数 $f(x)$ 在 $[0,1]$ 上二阶可导，\SixOvalPrinted[below]{$f(0)=f(1)$}{见到点的函数值，考虑在此点展开}，且 $|f''(x)|\le2$，证明：$|f'(x)|\le1$，$x\in[0,1]$。\par\vspace{4.5mm}
+\bookrole{证}由泰勒公式，有
+\[
+\begin{aligned}
+ f(0)&=f(x)+f'(x)(0-x)+\frac12f''(\xi_1)(0-x)^2,\\
+ f(1)&=f(x)+f'(x)(1-x)+\frac12f''(\xi_2)(1-x)^2,
+\end{aligned}
+\]
+其中 $\xi_1$ 介于 $0$ 与 $x$ 之间，$\xi_2$ 介于 $1$ 与 $x$ 之间。因为 $f(0)=f(1)$，所以

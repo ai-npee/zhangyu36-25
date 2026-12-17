@@ -1,0 +1,53 @@
+% source-page: pages-106
+\pbturn
+\begin{probmap}{130}{155}{1630}
+\pbRail{179}{156}{1759}
+\draw[pbwire](812,211)--(812,247) (480,276)--(480,247)--(1172,247)--(1172,278) (986,247)--(986,278)
+ (482,329)--(482,359) (1000,329)--(1000,361) (528,721)--(528,760)
+ (268,805)--(268,760)--(756,760)--(756,804) (486,760)--(486,804)
+ (268,856)--(268,948) (484,856)--(484,948) (759,904)--(759,948)
+ (1103,752)--(1103,804) (686,1274)--(686,1313)
+ (363,1356)--(363,1313)--(1053,1313)--(1053,1356) (626,1313)--(626,1356)
+ (359,1410)--(359,1448) (256,1491)--(256,1448)--(452,1448)--(452,1491)
+ (627,1410)--(627,1448) (566,1491)--(566,1448)--(846,1448)--(846,1678)
+ (614,1448)--(614,1676) (727,1448)--(727,1491)
+ (1052,1410)--(1052,1448) (918,1491)--(918,1448)--(1187,1448)--(1187,1491);
+\pbIMajorHead{814}{185}{234}{\phantomsection\label{pbMapIMLE}\ProbLink{pbIMLE}{\arabic{pbmajor}.\arabic{pbminor}\enspace 最大似然估计}};
+\pbBLabel{478}{302}{192}{56}{pbILike}{写似然函数}
+\pbBLabel{1003}{304}{126}{56}{pbIParam}{求参数}
+\pbBLabel{1166}{304}{180}{56}{pbIInvariant}{不变性原则}
+\setcounter{pbmapring}{0}
+\pbBCard{497}{480}{587}{246}{\shortstack[l]{\quad\ProbLink{pbILike}{$L(x_i;\theta)=$}\\[7bp]
+ $\pbBSystem{\text{\pbIRow{pbILikeD}{$\displaystyle\pbIProd p(x_i;\theta)$（离散型总体$X$取$x_i$的概率）}}\\[7bp]
+ \text{\pbIRow{pbILikeC}{$\displaystyle\pbIProd f(x_i;\theta)$（连续型总体$X$取$x_i$的联合概率密度）}}}$}}
+\setcounter{pbmapring}{0}
+\pbBCard{1039}{456}{428}{194}{\shortstack[l]{\pbIRow{pbIParamA}{有驻点，令$\displaystyle\pbIStationary$}\\[7bp]
+ \pbIRow{pbIParamB}{无驻点（单调），用定义求$\pbITheta$}\\[7bp]\pbIRow{pbIParamC}{为常数，用定义求$\pbITheta$，$\pbITheta$不唯一}}}
+\pbIMajorHead{526}{693}{389}{\phantomsection\label{pbMapIEval}\ProbLink{pbIEval}{\arabic{pbmajor}.\arabic{pbminor}\enspace 估计量的评价（仅数学一）}};
+\stepcounter{pbminor}
+\node[pbsmall,pbframe,densely dashed,minimum width=40.3mm,minimum height=11.55mm]at(1102,710){\phantomsection\label{pbMapIMoments}\pbIKeep{pbIMoments}{\arabic{pbmajor}.\arabic{pbminor}\enspace 估计量的数字特\\[3bp]征（仅数学三）}};
+\pbBLabel{264}{830}{143}{56}{pbIUnbiased}{无偏性}
+\pbBLabel{486}{830}{143}{56}{pbIEfficient}{有效性}
+\pbBLabel{761}{854}{194}{103}{pbIConsistent}{一致性\\[7bp]（相合性）}
+\pbBLabel{264}{973}{143}{56}{pbIUnbiased}{$E\pbITheta=\theta$}
+\pbGbranch{479}{1013}{208}{133}{pbIEfficient}{\shortstack[l]{$D\pbITheta_1<D\pbITheta_2$，称\\[7bp]$\pbITheta_1$比$\pbITheta_2$有效}}
+\pbGbranch{766}{1017}{286}{141}{pbIConsistent}{\shortstack[l]{$\displaystyle\pbILimitA$或\\[7bp]$\displaystyle\pbILimitB$}}
+\setcounter{pbmapring}{0}
+\pbBCard{1099}{935}{322}{267}{\shortstack[l]{\pbIRow{pbIEstMean}{求$E\pbITheta$}\\[6bp]\pbIRow{pbIEstVar}{求$D\pbITheta$}\\[6bp]
+ \pbIRow{pbIEstConverges}{验证是否有$\pbITheta\pbGp\theta$，即}\\[6bp]
+ \ProbLink{pbIEstConverges}{$\displaystyle\pbILimitA$或}\\[6bp]\ProbLink{pbIEstConverges}{$\displaystyle\pbILimitB$}}}
+\stepcounter{pbmajor}
+\pbISelect{693}{1212}{569}{128}{\pbIKeep{pbITest}{\arabic{pbmajor}.\,作区间估计、假设检验、求两类错误\\[5bp]（仅数学一）}}
+\pbTip{1122}{981}{1211}
+\pbLeaf{363}{1383}{177}{58}{pbIInterval}{区间估计}
+\pbLeaf{630}{1383}{176}{58}{pbIHypothesis}{假设检验}
+\pbLeaf{1052}{1383}{181}{58}{pbIErrors}{两类错误}
+\pbBLabel{256}{1539}{63}{100}{pbIIntervalDef}{概\\[7bp]念}
+\pbGbranch{407}{1565}{203}{152}{pbINormCI}{\shortstack[l]{单个正态总体\\[7bp]均值和方差的\\[7bp]置信区间}}
+\pbBLabel{565}{1539}{63}{100}{pbIHypDef}{概\\[7bp]念}
+\pbGbranch{725}{1542}{192}{105}{pbISmallProb}{\shortstack[l]{小概率原理与\\[7bp]显著性水平}}
+\pbBLabel{954}{1540}{180}{100}{pbIFirstError}{第一类错误\\[7bp]（“弃真”）}
+\pbBLabel{1148}{1540}{182}{100}{pbISecondError}{第二类错误\\[7bp]（“取伪”）}
+\pbGbranch{588}{1727}{151}{104}{pbIHypPair}{\shortstack[l]{原假设与\\[7bp]备择假设}}
+\pbGbranch{887}{1728}{238}{104}{pbIReject}{\shortstack[l]{正态总体下的六\\[7bp]大检验及拒绝域}}
+\end{probmap}

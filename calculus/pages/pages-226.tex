@@ -1,0 +1,65 @@
+% 2025 source physical 243, printed 226. Continues example 9.25 only.
+\bookrole{解}令 $x^2-t^2=u$，则
+\[
+\int_0^x tf(x^2)f(x^2-t^2)\,\mathrm dt
+=f(x^2)\left[-\frac12\int_{x^2}^{0}f(u)\,\mathrm du\right]
+=\frac12 f(x^2)\int_0^{x^2}f(u)\,\mathrm du,
+\]
+于是有 $\displaystyle f(x^2)\int_0^{x^2}f(u)\,\mathrm du=2\sin^2(x^2)$，再令 $x^2=v$，有
+\[
+f(v)\int_0^v f(u)\,\mathrm du=2\sin^2 v.
+\]
+
+又令 $\displaystyle F(v)=\int_0^v f(u)\,\mathrm du$，于是
+\[
+F(v)F'(v)=2\sin^2 v,
+\]
+上式在 $[0,\pi]$ 上对 $v$ 作积分，有
+\[
+\int_0^\pi F(v)F'(v)\,\mathrm dv
+=\int_0^\pi F(v)\,\mathrm d[F(v)]
+=\left.\frac12 F^2(v)\right|_0^\pi
+=2\int_0^\pi\sin^2 v\,\mathrm dv=\pi,
+\]
+故 $F(\pi)=\sqrt{2\pi}$，则 $f(x)$ 在 $[0,\pi]$ 上的平均值为
+$\dfrac1\pi\displaystyle\int_0^\pi f(x)\,\mathrm dx=\sqrt{\dfrac2\pi}$。
+\end{bookexample}
+
+\begin{booknote}
+\begin{bookquestions}
+\item 连续函数 $f(x)$ 的一个原函数的表达形式常写为 $\displaystyle F(x)=\int_0^x f(u)\,\mathrm du$，考生须熟知，见到 $\displaystyle f(x)\int_0^x f(u)\,\mathrm du$，一般令 $\displaystyle F(x)=\int_0^x f(u)\,\mathrm du$，这样便有 $F'(x)=f(x)$，即得 $F'(x)F(x)$，于是
+\[
+\int F'(x)F(x)\,\mathrm dx
+=\int F(x)\,\mathrm d[F(x)]
+=\frac12 F^2(x)+C,
+\]
+此思路非常重要。
+\item 平均值是考研重点。
+\end{bookquestions}
+\end{booknote}
+
+\subsection{拆分求导型}
+\begin{booktext}
+需先拆分区间化成若干个积分，再用求导公式\bookcrossref{sem-c09-vlimit-derive-one}{\bookcircled{1}}、\bookcrossref{sem-c09-vlimit-derive-two}{\bookcircled{2}}求导的积分（往往带绝对值）称为拆分求导型积分。
+\end{booktext}
+
+\begin{bookexample}[example-9-26]
+设 $|x|\le1$，求积分 $\displaystyle I(x)=\int_{-1}^1|t-x|e^{2t}\,\mathrm dt$ 的最大值。
+
+\bookrole{解}由题设知，
+\[
+\begin{aligned}
+&\IntNineDomainCue[linked]{I(x)=\int_{-1}^1|t-x|e^{2t}\,\mathrm dt}\\
+&\quad=\int_{-1}^x(x-t)e^{2t}\,\mathrm dt+\int_x^1(t-x)e^{2t}\,\mathrm dt\\
+&\quad=x\int_{-1}^x e^{2t}\,\mathrm dt-\int_{-1}^x te^{2t}\,\mathrm dt
+        +\int_x^1te^{2t}\,\mathrm dt-x\int_x^1 e^{2t}\,\mathrm dt,
+\end{aligned}
+\]
+\[
+\begin{aligned}
+I'(x)&=\int_{-1}^x e^{2t}\,\mathrm dt+xe^{2x}-xe^{2x}-xe^{2x}
+         -\int_x^1 e^{2t}\,\mathrm dt+xe^{2x}\\
+     &=\int_{-1}^x e^{2t}\,\mathrm dt-\int_x^1 e^{2t}\,\mathrm dt
+\end{aligned}
+\]
+% The last equality and solution continue at the top of printed p227.

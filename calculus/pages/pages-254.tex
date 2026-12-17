@@ -1,0 +1,72 @@
+% Printed p254 = physical PDF p271.
+\[
+\begin{aligned}
+&\booklongequal{x=t+2k\pi}
+\frac{\pi}{n(n+1)}\sum_{k=0}^\infty\int_0^\pi \mathrm e^{-2(2k\pi+t)}\sin t\,\mathrm dt\\
+&=\frac{\pi}{n(n+1)}\sum_{k=0}^\infty\mathrm e^{-4k\pi}
+   \int_0^\pi\mathrm e^{-2t}\sin t\,\mathrm dt.
+\end{aligned}
+\]
+\bookproseparagraph 又
+\[
+\begin{aligned}
+\int_0^\pi \mathrm e^{-2t}\sin t\,\mathrm dt
+&=\frac{\left.\begin{vmatrix}(\mathrm e^{-2t})'&(\sin t)'\\\mathrm e^{-2t}&\sin t\end{vmatrix}\right|_0^\pi}{5}\\
+&=\left.\frac15(-2\mathrm e^{-2t}\sin t-\mathrm e^{-2t}\cos t)\right|_0^\pi
+=\frac15(1+\mathrm e^{-2\pi}),
+\end{aligned}
+\]
+故
+\[
+\begin{aligned}
+V_n&=\frac{\pi}{5n(n+1)}\sum_{k=0}^\infty \mathrm e^{-4k\pi}\cdot(1+\mathrm e^{-2\pi})\\
+&=\frac{\pi}{5n(n+1)}(1+\mathrm e^{-2\pi})\cdot\frac1{1-\mathrm e^{-4\pi}}
+=\frac{\pi}{5n(n+1)(1-\mathrm e^{-2\pi})}.
+\end{aligned}
+\]
+\bookproseparagraph （3）设围成的平面区域绕 $x$ 轴旋转一周所得的旋转体的体积为 $V$，则
+\[
+\begin{aligned}
+V&=\frac23\pi-\int_0^1\pi y^2\,\mathrm dx
+=\frac23\pi-\int_{\frac\pi2}^0\pi\sin^6t(\cos^3t)'\,\mathrm dt\\
+&=\frac23\pi+3\pi\int_0^{\frac\pi2}(1-\cos^2t)^3\cos^2t\,\mathrm d(\cos t)
+=\frac23\pi-\frac{16}{105}\pi=\frac{18}{35}\pi.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-30]
+\bookexamplelead{设星形线的方程为 $\begin{cases}x=2\cos^3t,\\y=2\sin^3t,\end{cases}$ 则它绕 $x$ 轴旋转一周而成的旋转体的表面积为 \allowbreak\bookblank[4em]。}
+\bookrole{解}应填 $\dfrac{48}{5}\pi$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 旋转体的表面积为
+\[
+S=2\int_0^{\frac\pi2}2\pi y\sqrt{(x_t')^2+(y_t')^2}\,\mathrm dt
+=4\pi\int_0^{\frac\pi2}2\sin^3t\cdot6\sin t\cos t\,\mathrm dt=\frac{48}5\pi.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-31]
+双纽线 $r^2=a^2\cos2\theta$（$a>0$）绕极轴旋转一周所围成的旋转曲面面积
+$S=\bookblank[4em]$。
+\bookrole{解}应填 $2\pi a^2(2-\sqrt2)$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \booknavigationlink{sem-c10-ex31-own-figure}{如图所示}，由对称性知，只需计算第一象限的曲线绕 $x$ 轴旋转一周的曲面面积，
+且 $r=a\sqrt{\cos2\theta}$，于是
+\begin{center}\IntGeomNavFigure{sem-c10-ex31-own-figure}{\IntGeomTenLemniscate}\end{center}
+\[
+\begin{aligned}
+S&=2\int_0^{\frac\pi4}2\pi r\sin\theta\cdot\sqrt{r^2+(r')^2}\,\mathrm d\theta\\
+&=4\pi a\int_0^{\frac\pi4}\sqrt{\cos2\theta}\cdot\sin\theta
+ \sqrt{a^2\cos2\theta+\left[\frac{a(-2\sin2\theta)}{2\sqrt{\cos2\theta}}\right]^2}\,\mathrm d\theta\\
+&=4\pi a\int_0^{\frac\pi4}\sqrt{\cos2\theta}\cdot\sin\theta
+ \sqrt{a^2\cos2\theta+\frac{a^2\sin^22\theta}{\cos2\theta}}\,\mathrm d\theta\\
+&=4\pi a\int_0^{\frac\pi4}\sqrt{\cos2\theta}\cdot\sin\theta\cdot
+ \frac{a}{\sqrt{\cos2\theta}}\,\mathrm d\theta\\
+&=4\pi a^2\int_0^{\frac\pi4}\sin\theta\,\mathrm d\theta=2\pi a^2(2-\sqrt2).
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}

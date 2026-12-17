@@ -1,0 +1,57 @@
+% Source page: pages-072
+\[
+\begin{aligned}
+|x_{n+1}-\sqrt a|
+  &=\left|\frac{a+ax_n-\sqrt a\cdot a-\sqrt a x_n}{a+x_n}\right|
+   =\left|\frac{(a-\sqrt a)x_n-(a-\sqrt a)\cdot\sqrt a}{a+x_n}\right|\\
+  &=\frac{a-\sqrt a}{a+x_n}|x_n-\sqrt a|
+    \le\frac{a-\sqrt a}{a}|x_n-\sqrt a|\le\cdots
+    \le\left(\frac{a-\sqrt a}{a}\right)^n|x_1-\sqrt a|.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又因为 $\frac{a-\sqrt a}{a}<1$，所以当 $n\to\infty$ 时，$\left(\frac{a-\sqrt a}{a}\right)^n\to0^+$，故 $\lim_{n\to\infty}x_n=\sqrt a$。
+\end{bookcjkbody}
+
+\begin{booknote}
+法二直接构造“压缩映射”，略复杂，但亦是一种重要方法。
+\end{booknote}
+\end{bookexample}
+
+\begin{bookquestions}[resume=seqRecurrence]
+\item \textbf{若 $x_{n+1}=f(x_n)$，$a=f(a)$，$|f'(x)|\le k<1$，考虑}
+\[
+|x_{n+1}-a|=|f(x_n)-f(a)|=|f'(\xi)|\,|x_n-a|\le k|x_n-a|,
+\]
+\textbf{亦可有 $\lim_{n\to\infty}x_n=a$。}
+\end{bookquestions}
+
+\begin{bookexample}[example-2-7]
+若 $x_{n+1}=\frac{x_n+2}3\ (n=1,2,\ldots)$，$x_1=0$，证明数列 $\{x_n\}$ 收敛，并求 $\lim_{n\to\infty}x_n$。
+\bookrole{解}令 $f(x)=\frac{x+2}3$，则 $f(1)=1$，$|f'(x)|=\frac13<1$，则有
+\[
+x_{n+1}-1=\frac{x_n-1}3=\cdots=\left(\frac13\right)^n\cdot(x_1-1)=-\left(\frac13\right)^n,
+\]
+故 $x_{n+1}=1-\left(\frac13\right)^n$，因为 $\lim_{n\to\infty}\left(\frac13\right)^n=0$，故数列 $\{x_n\}$ 收敛。
+
+设 $\lim_{n\to\infty}x_n=a$，则有 $a=1-\lim_{n\to\infty}\left(\frac13\right)^n=1$，即 $\lim_{n\to\infty}x_n=1$。
+\end{bookexample}
+
+\begin{bookexample}[example-2-8]
+若 $x_{n+1}=\frac\pi2+\frac12\cos x_n\ (n=1,2,\ldots)$，$x_1=\pi$，证明数列 $\{x_n\}$ 收敛，并求 $\lim_{n\to\infty}x_n$。
+\bookrole{解}令 $f(x)=\frac\pi2+\frac12\cos x$，则 $f\left(\frac\pi2\right)=\frac\pi2$，
+$|f'(x)|=\left|-\frac12\sin x\right|\le\frac12<1$，则有
+\[
+\left|x_{n+1}-\frac\pi2\right|=\left|f(x_n)-f\left(\frac\pi2\right)\right|\le\frac12\left|x_n-\frac\pi2\right|,
+\]
+从而有
+\[
+\left|x_{n+1}-\frac\pi2\right|\le\frac12\left|x_n-\frac\pi2\right|\le\cdots\le
+\left(\frac12\right)^n\left|x_1-\frac\pi2\right|,
+\]
+又当 $n\to\infty$ 时，$\left(\frac12\right)^n\to0^+$，故数列 $\{x_n\}$ 收敛，且 $\lim_{n\to\infty}x_n=\frac\pi2$。
+\end{bookexample}
+
+\begin{bookquestions}[resume=seqRecurrence]
+\item \textbf{建立压缩映射关系：}$|x_{n+1}-a|\le k^n\cdot|x_1-a|$，$0\le k<1$。
+\end{bookquestions}

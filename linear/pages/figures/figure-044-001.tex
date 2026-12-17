@@ -1,0 +1,6 @@
+% The unboxed blue pointer targets the product of the perturbed matrices.
+\LArow[6]{\begin{tikzpicture}[baseline=(t.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node[anchor=west] (t) at (0,0) {当$|\LAA\LAB|=0$时，令$\LAA_1=\LAA+t\LAE$，$\LAB_1=\LAB+t\LAE$，使$|\LAA_1\LAB_1|=|(\LAA+t\LAE)(\LAB+t\LAE)|\ne0$．};
+\node[lanote,anchor=west,overlay] (blue) at ([xshift=10bp,yshift=18bp]t.east){这个证明方法为“扰\\动法”，要掌握};
+\draw[latip] ([xshift=-53bp,yshift=1bp]t.north east) to[out=20,in=175] ([xshift=-2bp,yshift=-3bp]blue.west);
+\end{tikzpicture}}

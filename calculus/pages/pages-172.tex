@@ -1,0 +1,52 @@
+% Source page: pages-172
+\begin{bookguidedmap}{65}
+  \node[guideprimary,minimum width=41mm] (trap) at (46,0)
+    {\booknavigationanchor{chsix_trapezoid_map}\ChapterSixNextMapTitle{chsix_trapezoid_body}{3. \ChapterSixTrapezoidTitle}};
+  \node[guideprimary,minimum width=41mm] (rect) at (129,0)
+    {\booknavigationanchor{chsix_rect_map}\ChapterSixNextMapTitle{chsix_rect_body}{4. \ChapterSixRectTitle}};
+  \bookmapdetailprompt{trap}\bookmapdetailprompt{rect}
+  \node[guidepanel,guidefilled,anchor=north] (trappara) at (46,14) {\parbox{54mm}{\raggedright
+    设 $f(x)$ 在 $[a,b]$ 上具有二阶连续导数，则存在 $\xi\in(a,b)$，使\\[.3em]
+    $\displaystyle\int_a^b f(x)\,\mathrm dx=\frac{f(a)+f(b)}2(b-a)-$\\[.5em]
+    $\displaystyle\frac{f''(\xi)}{12}(b-a)^3$。}};
+  \node[guidepanel,guidefilled,anchor=north] (rectpara) at (129,14) {\parbox{54mm}{\raggedright
+    设 $f(x)$ 在 $[a,b]$ 上具有二阶连续导数，则存在 $\xi\in(a,b)$，使\\[.3em]
+    $\displaystyle\int_a^b f(x)\,\mathrm dx=f\left(\frac{a+b}2\right)(b-a)+$\\[.5em]
+    $\displaystyle\frac{f''(\xi)}{24}(b-a)^3$。}};
+  \draw[guideedge] (trap.south)--(trappara.north) (rect.south)--(rectpara.north);
+\end{bookguidedmap}
+
+\BookMapSection[\ChapterSixNewtonTitle][chsix_newton_map][\booknavigationanchor{chsix_newton_body}]{\ChapterSixNewtonTitle}{}
+\begin{booktext}
+理论依据：用多项式近似函数。
+
+\subsection{第一种情形：给出三个点}\label{sem-c06-newton-three-points}
+步骤：
+\begin{booknumberedheadings}
+\booknumberedheading{用两点法写直线方程。}
+设两点 $(x_1,y_1)$，$(x_2,y_2)$，$x_1\ne x_2$，则过此两点的直线方程为
+$y_{(1)}=y_1+\dfrac{y_2-y_1}{x_2-x_1}(x-x_1)$，即用 $y$ 关于 $x$ 的一次多项式近似函数 $f(x)$，是最粗糙的近似，\hyperref[chsix_interpolation_points]{如图所示}。
+
+\noindent\begin{minipage}[c]{.70\linewidth}
+\booknumberedheading{增加 $x$ 的二次项。}
+\indent 令
+\[
+y_{(2)}=y_1+\frac{y_2-y_1}{x_2-x_1}(x-x_1)+b(x-x_1)(x-x_2),
+\]
+代入 $(x_3,y_3)$，求出 $b$，即用 $y$ 关于 $x$ 的二次多项式近似函数 $f(x)$，\booknavigationanchor{chsix_interpolation_return_points}\hyperref[chsix_interpolation_points]{如图所示}。
+\end{minipage}\hfill
+\begin{minipage}[c]{.29\linewidth}\centering\ChapterSixInterpDiagram{points}\end{minipage}\par
+\end{booknumberedheadings}
+
+\begin{bookexample}[example-6-46]
+设函数 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=f(1)=0$，$\displaystyle\min_{x\in[0,1]}\{f(x)\}=-1$，证明：存在 $\xi\in(0,1)$，使 $f''(\xi)\ge8$。
+
+\bookrole{证}由题意可知，$f(0)=0$，$f(1)=0$，又 $\displaystyle\min_{x\in[0,1]}\{f(x)\}=-1$，故存在 $x_0\in(0,1)$，使得 $f(x_0)=-1$。
+
+由牛顿插值辅助法，设 $g(0)=g(1)=0$，$g(x_0)=-1$，令
+\[
+g(x)=0+\frac{0-0}{1-0}(x-0)+b(x-0)(x-1),
+\]
+代入 $g(x_0)=-1$，即 $g(x_0)=bx_0(x_0-1)=-1$，则 $b=\dfrac1{x_0(1-x_0)}$，故 $g(x)=\dfrac1{x_0(1-x_0)}x(x-1)$。
+
+令 $\displaystyle F(x)=f(x)-g(x)=f(x)-\frac1{x_0(1-x_0)}x(x-1)$，则

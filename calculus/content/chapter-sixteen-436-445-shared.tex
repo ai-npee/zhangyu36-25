@@ -1,0 +1,68 @@
+% Local reusable formula, keyed printed reference and blue cue roles for p436–445.
+\newcommand{\SeriesSliceSum}{\displaystyle\sum_{n=1}^{\infty}}
+\newcommand{\SeriesSliceSumTwo}{\displaystyle\sum_{n=2}^{\infty}}
+\newcommand{\SeriesSliceSumZero}{\displaystyle\sum_{n=0}^{\infty}}
+\newcommand{\SeriesSliceStepRef}[1]{（#1）}
+\providecommand{\SeriesSliceRule}{\SeriesSixteenCase}% upstream uses the same interface
+\newcommand{\SeriesSlicePrintedRule}[1]{%
+  \par\addvspace{.5em}\refstepcounter{SeriesSixteenCaseNo}%
+  {\noindent\hspace*{\BookHeadingIndent}\zhangyuHei
+    （\arabic{SeriesSixteenCaseNo}）#1\par}\nobreak\smallskip}
+\newcommand{\SeriesSliceLinkedRule}[2]{%
+  \SeriesSlicePrintedRule{\SeriesSixteenBody{#1}\SeriesSixteenGoMap{#1}{#2}}}
+\makeatletter
+\newcommand{\SeriesSlicePowerSub}[2]{%
+  \setcounter{SeriesSixteenCaseNo}{0}%
+  \@ifundefined{r@series16-label-map-#1}%
+    {\BookMapSubsection[#2][][\SeriesSixteenBody{#1}]{#2}{}}%
+    {\BookMapSubsection[#2][series16-map-#1][\SeriesSixteenBody{#1}]{#2}{}}}
+\makeatother
+\makeatletter
+\newcommand{\SeriesSliceMark}[1]{\booknavigationanchor{series16-passage-#1}\label{series16-label-passage-#1}}
+\newcommand{\SeriesSliceRef}[2]{\@ifundefined{r@series16-label-passage-#1}{#2}{\booknavigationlink{series16-passage-#1}{#2}}}
+\newcommand{\SeriesSliceLinkBody}[2]{\SeriesSixteenGoBody{#1}{#2}}
+\makeatother
+\newcommand{\SeriesSlicePlogLabel}[2]{\bookcircled{#1}\kern.12em--\kern.12em#2}
+\newcommand{\SeriesSlicePlogPoint}[2]{\SeriesSliceMark{plog-#1-#2}\textcolor{bookblue}{\SeriesSlicePlogLabel{#1}{#2}}}
+\newcommand{\SeriesSlicePlogRef}[2]{\SeriesSliceRef{plog-#1-#2}{\SeriesSlicePlogLabel{#1}{#2}}}
+\newcommand{\SeriesSlicePlogFirst}{%
+\noindent\hspace*{\BookHeadingIndent}\bookcircled{1}%
+$\SeriesSliceSumTwo\dfrac1{n^p\ln^q n}
+ \left\{\begin{array}{@{}lll@{}}
+ \text{收敛，}&p>1,\ q\text{ 任意，}&\text{\SeriesSlicePlogPoint{1}{1}}\\
+ \text{发散，}&p<1,\ q\text{ 任意，}&\text{\SeriesSlicePlogPoint{1}{2}}\\
+ \text{收敛，}&p=1,\ q>1,&\text{\SeriesSlicePlogPoint{1}{3}}\\
+ \text{发散，}&p=1,\ q\le1.&\text{\SeriesSlicePlogPoint{1}{4}}
+ \end{array}\right.$\par}
+\newcommand{\SeriesSlicePlogSecond}{%
+\noindent\hspace*{\BookHeadingIndent}\bookcircled{2}%
+$\SeriesSliceSumTwo\dfrac{(-1)^n}{n^p\ln^q n}
+ \left\{\begin{array}{@{}lll@{}}
+ \text{绝对收敛，}&p>1,\ q\text{ 任意，}&\text{\SeriesSlicePlogPoint{2}{1}}\\
+ \text{绝对收敛，}&p=1,\ q>1,&\text{\SeriesSlicePlogPoint{2}{2}}\\
+ \text{条件收敛，}&p=1,\ q\le1,&\text{\SeriesSlicePlogPoint{2}{3}}\\
+ \text{条件收敛，}&0<p<1,\ q\text{ 任意，}&\text{\SeriesSlicePlogPoint{2}{4}}\\
+ \text{条件收敛，}&p=0,\ q>0,&\text{\SeriesSlicePlogPoint{2}{5}}\\
+ \text{发散，}&p=0,\ q\le0,&\text{\SeriesSlicePlogPoint{2}{6}}\\
+ \text{发散，}&p<0,\ q\text{ 任意。}&\text{\SeriesSlicePlogPoint{2}{7}}
+ \end{array}\right.$\par}
+\newcommand{\SeriesSliceImportantCue}{\bookprintedmathcue[direction=right,flow=toward-note,annotation-layout=overlay,side-gap=5.2mm,arrow-head=1.55mm]{R=|x_1-x_0|\text{。}}{重要考点}}
+\newcommand{\SeriesSliceDomainCue}{%
+ \tikz[baseline=(s16domain.base)]{%
+  \node[inner sep=0,outer sep=0] (s16domain) {$(0,+\infty)$};%
+  \begin{scope}[overlay]
+   \node[anchor=north east,inner sep=0,outer sep=0,text=bookblue,
+      font=\zhangyuHand\fontsize{9bp}{11bp}\selectfont] (s16domainnote)
+       at ([yshift=-5mm]s16domain.south east)
+       {令 $\displaystyle\lim_{n\to\infty}\left|\dfrac{\mathrm e^{-(n+1)x}}{\mathrm e^{-nx}}\right|=\mathrm e^{-x}<1$，则 $x\in(0,+\infty)$};
+   \draw[bookblue,line width=.52bp,-{Stealth[length=1.55mm]}]
+    (s16domain.south) to[out=-88,in=92] (s16domain.south |- s16domainnote.north);
+  \end{scope}%
+ }}
+\newcommand{\SeriesSliceFormulaRefI}{\bookcircled{1}--\bookcircled{5}见 P446--447}
+\newcommand{\SeriesSliceFormulaRefII}{\bookcircled{1}--\bookcircled{13}见 P448--450}
+\newcommand{\SeriesSliceFormulaRefIII}{\bookcircled{1}--\bookcircled{11}见 P450--451}
+\newcommand{\SeriesSlicePoly}{\SeriesSliceSumZero(an^3+bn^2+cn+d)x^n}
+\newcommand{\SeriesSliceQuadratic}{\SeriesSliceSumZero\frac1{an^2+bn+c}x^n}
+\newcommand{\SeriesSliceRational}{\SeriesSliceSumZero\frac{cn^2+dn+e}{an+b}x^n}
+

@@ -1,0 +1,60 @@
+% Source page: pages-058
+\begin{booktext}
+\begin{bookcircleditems}
+\setcounter{bookcircleditemsi}{2}
+\item \textbf{当 $x\to x_0$ 时，设 $\alpha(x)\sim\beta(x)$，则有如下极限运算结果：}
+\[
+\ChapterOneEquivalentCalculations*
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\booklistcontinuation\hspace*{\BookCJKProseIndent}考生不妨证明之。
+\item 设 $f(x)=1+x^2+o(x^2)$，$x\to0$，且 $f(0)=1$，则有如下结论：
+\begin{bookalphaitems}[bookflat]
+\item $f(x)$ 在 $x=0$ 处连续。
+\item $\displaystyle f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x-0}
+=\lim_{x\to0}\frac{x^2+o(x^2)}x=0$。
+\item 但 $f'(x)\ne2x+o(x)$，为什么？关键是对 $o(x)$ 的把握：
+\end{bookalphaitems}
+\par
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如：设 $
+xD(x)=\begin{cases}0,&x\text{ 为有理数},\\x,&x\text{ 为无理数},\end{cases}
+\quad\text{其中}\quad D(x)=\begin{cases}0,&x\text{ 为有理数},\\1,&x\text{ 为无理数}.\end{cases}$
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}则 $f(x)=1+x^2+x^2\cdot xD(x)=1+x^2+o(x^2)$，但当 $x\ne0$ 时，$f(x)$ 处处不连续。不过，除了这种概念性要求高的试题，更多的是如下这种题：
+\end{bookcjkbody}
+\end{bookcircleditems}
+
+\begin{bookexample}[example-1-52]
+设 $f(x)=2-x^x-x+o(x-1)$，$x\to1$，且 $f'(1)=a$，则 $a=$\bookblank。
+
+\bookrole{解} 应填 $-2$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 该题给出 $f(x)$ 在 $x=1$ 处可导，自然可用导数定义处理。
+\[
+\begin{aligned}
+a=f'(1)&=\lim_{x\to1}\frac{f(x)-f(1)}{x-1}
+=\lim_{x\to1}\frac{1-x^x-(x-1)+o(x-1)-0}{x-1}\\
+&=\lim_{x\to1}\frac{1-e^{x\ln x}}{x-1}-1
+\booklongequal{x-1=t}\lim_{t\to0}\frac{1-e^{(t+1)\ln(t+1)}}t-1
+=-1-1=-2.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookmapheading{limit_15}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $\left\{\begin{aligned}
+&\text{当 }x\to+\infty\text{ 时，}\ \ChapterOneContinuousGrowth,\\
+&\text{当 }n\to\infty\text{ 时，}\ \ChapterOneDiscreteGrowth
+\end{aligned}\right.$（$p,q>0$，$a>1$），则
+\[
+\begin{gathered}
+\lim_{n\to\infty}\frac{\ln^p n}{n^q}=0,\quad\lim_{n\to\infty}\frac{n^q}{a^n}=0,\\
+\lim_{n\to\infty}\frac{a^n}{n!}=0,\quad\lim_{n\to\infty}\frac{n!}{n^n}=0.
+\end{gathered}
+\]
+\end{bookcjkbody}
+\end{booktext}

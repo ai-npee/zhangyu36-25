@@ -1,0 +1,73 @@
+% 2025 source physical 308, printed 291. Continue booktext from p290.
+\par\noindent\begin{minipage}[c]{.67\linewidth}
+\[
+ W=\IntApplyWorkFormula ,
+\]
+功的元素 $\mathrm dW=F(x)\,\mathrm dx$。
+\end{minipage}\hfill
+\begin{minipage}[c]{.30\linewidth}\centering
+ \IntApplyFigureMark{variable-work}\IntApplyWorkDiagram
+\end{minipage}\par
+\end{booktext}
+
+\begin{bookexample}[example-12-1]
+\IntApplyRef{well}{如图所示}，井深 $a$ 米，每米绳子的重量是 $5$ N，挂斗重 $400$ N，
+污泥重 $1500$ N，将挂斗从井底提到井口所做的功为 $59\,250$ J，
+则 $a=\bookblank$。
+
+\noindent\begin{minipage}[c]{.67\linewidth}
+\bookrole{解}应填 $30$。
+\[
+ W=\int_0^a[400+1500+5(a-x)]\,\mathrm dx=59\,250\;(\mathrm J),
+\]
+解得 $a=30$（因为 $a$ 为井深，大于 0，所以负值舍去）。
+\end{minipage}\hfill
+\begin{minipage}[c]{.29\linewidth}\centering
+  \IntApplyFigureMark{well}\IntApplyWellDiagram
+\end{minipage}\par
+\end{bookexample}
+
+\IntApplySection{pump}{\IntApplyPumpTitle}
+\begin{booktext}
+\noindent\begin{minipage}[c]{.66\linewidth}
+\indent \IntApplyRef{tank}{如图所示}，将容器中的水全部抽出所做的功为
+\[
+ W=\IntApplyPumpFormula ,
+\]
+其中 $\rho$ 为水的密度，$g$ 为重力加速度。
+
+功的元素 $\mathrm dW=\rho gxA(x)\,\mathrm dx$ 为位于 $x$ 处厚度为 $\mathrm dx$，水平截面面积为 $A(x)$ 的一层水被抽出（路程为 $x$）所做的功。
+
+求解这类问题的关键是确定 $x$ 处的水平截面面积 $A(x)$，其余的量都是固定的。
+\end{minipage}\hfill
+\begin{minipage}[c]{.31\linewidth}\centering
+ \IntApplyFigureMark{tank}\IntApplyTankDiagram
+\end{minipage}\par
+\end{booktext}
+
+\begin{bookexample}[example-12-2]
+半径为 $a$ 的半球形水池蓄满了水，水的比重为 $1$，现将水抽干，至少做功
+$\dfrac\pi2$，则 $a=\bookblank$。
+
+\bookrole{解}应填 $2^{1/4}$。
+
+\noindent\begin{minipage}[c]{.66\linewidth}
+\indent \IntApplyRef{hemisphere}{如图所示}，把水看作是一层一层抽出来的。
+
+任取一个与池面距离为 $h$ 的小薄层，厚度 $\mathrm dh$，它的重量为 $\pi(a^2-h^2)\,\mathrm dh$，
+把这层水（微元）抽到地面所做的功是
+\end{minipage}\hfill
+\begin{minipage}[c]{.31\linewidth}\centering
+ \IntApplyFigureMark{hemisphere}\IntApplyHemiDiagram
+\end{minipage}\par
+\[
+ \mathrm dW=\pi(a^2-h^2)h\,\mathrm dh,
+\]
+所以抽干水所做的功为
+\[
+ W=\int_0^a\pi(a^2-h^2)h\,\mathrm dh
+ =\left.\pi\left(\frac{a^2}2h^2-\frac{h^4}{4}\right)\right|_0^a
+ =\frac\pi4a^4=\frac\pi2 ,
+\]
+故 $a=2^{1/4}$。
+\end{bookexample}

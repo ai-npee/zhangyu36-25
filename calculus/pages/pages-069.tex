@@ -1,0 +1,23 @@
+% Source page: pages-069
+\begin{booktext}
+在这一讲开篇时，我强调的上一讲中的“变形”内容，将继续发挥重要作用。
+
+\SeqMappedSection{1}{收敛速度问题}{$\{x_n\}$ 收敛于 $a$ 的速度问题}
+
+\SeqSpeedStatement。
+
+\begin{bookexample}[example-2-1]
+“对任意给定的 $k\in\mathbb N_+$，总存在正整数 $N$，当 $n>N$ 时，恒有 $\left|x_n-a\right|\le\frac1{2^k}$”是数列 $\{x_n\}$ 收敛于 $a$ 的\bookchoiceblank。
+\SeqConditionChoices
+\bookrole{解}应选（C）。
+
+对于任意给定的 $k\in\mathbb N_+$，$\frac1{2^k}$ 可为任意小的正数，记 $\frac1{2^k}=\varepsilon>0$，则该题干说法是 $\{x_n\}$ 收敛于 $a$ 的充分必要条件。
+\end{bookexample}
+
+\begin{bookexample}[example-2-2]
+“存在正整数 $N$，当 $n\ge N$ 时，恒有 $|x_n-a|\le\frac1n$”是数列 $\{x_n\}$ 收敛于 $a$ 的\bookchoiceblank。
+\SeqConditionChoices
+\bookrole{解}应选（A）。
+
+如果存在正整数 $N$，当 $n\ge N$ 时，恒有 $|x_n-a|\le\frac1n$，那么任意的 $\varepsilon>0$，取
+$n=\max\left\{N,\left[\frac1\varepsilon\right]+1\right\}$，则 $|x_n-a|\le\frac1n<\varepsilon$，所以数列 $\{x_n\}$ 收敛于 $a$。

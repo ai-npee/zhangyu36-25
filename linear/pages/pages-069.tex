@@ -1,0 +1,44 @@
+% The unnumbered example belongs to the proof note that starts on 068.
+\LArow[4]{\textbf{注例}\quad 设$\LAA_{m\times n}$，$\LAB_{n\times s}$，若$\LAR{\LAA\LAB}=\LAR\LAB$，证明：对任意$\LAC_{s\times t}$，$\LAR{\LAA\LAB\LAC}=\LAR{\LAB\LAC}$．}
+
+\noindent\textbf{证}\quad 由$\LARtriple$，且$\LAR{\LAA\LAB}=\LAR\LAB$，有$\LAR{\LAA\LAB\LAC}\ge\LAR{\LAB\LAC}$．又$\LAR{\LAA\LAB\LAC}\le\LAR{\LAB\LAC}$，证毕．
+
+\noindent\textbf{注意：}此证法极简，否则要研究$\LAA\LAB\LAC\LAxm=\LAZ$与$\LAB\LAC\LAxm=\LAZ$同解，亦可得证．
+\end{booknote}
+\LARFormula{12}{转置、左和右 Gram 矩阵}设$\LAA$是$m\times n$实矩阵，则\LARf{12}
+\begin{booknote}
+$\LAA\LAT\LAA\LAxm=\LAZ$与$\LAA\LAxm=\LAZ$同解，$\LAA\LAA\LAT\LAxm=\LAZ$与$\LAA\LAT\LAxm=\LAZ$同解，故$\LAA\LAT\LAA$与$\LAA$的行向量组等价，$\LAA\LAA\LAT$与$\LAA\LAT$的行向量组等价．
+\end{booknote}
+\LARFormula{13}{伴随矩阵的秩}设$\LAA$是$n$阶方阵，$\LAA^*$是$\LAA$的伴随矩阵，则\LARf{13}
+
+\LARFormula{14}{二次零化多项式}设$n$阶矩阵$\LAA$满足$\LARquad$，$k_1\ne k_2$，则$\LARquadResult$．
+\begin{booknote}
+（1）\textbf{证}\quad 由$\LARquad$，得$(\LAA-k_1\LAE)(\LAA-k_2\LAE)=\LAO$，于是
+\LAeq[3]{\LAR{\LAA-k_1\LAE}+\LAR{\LAA-k_2\LAE}\le n.}
+\LArow[3]{又\hfill$\begin{aligned}
+\LAR{\LAA-k_1\LAE}+\LAR{\LAA-k_2\LAE}
+&=\LAR{k_1\LAE-\LAA}+\LAR{\LAA-k_2\LAE}\\[3bp]
+&\ge\LAR{k_1\LAE-\LAA+\LAA-k_2\LAE}\\[3bp]
+&=r\Bigl[\bookprintedmathcue[annotation-layout=overlay,direction=below-right,mark=none,gap=2.3mm,side-gap=7mm,flow=toward-note]{(k_1-k_2)\LAE}{$k_1\ne k_2$，故$k_1-k_2\ne0$}\Bigr]\\[3bp]
+&=\LAR\LAE=n,
+\end{aligned}$\hfill\null}
+故$\LARquadResult$．
+
+\noindent（2）设$\LAA$为$n$阶方阵，则由上述结论可知：
+\LAcycle
+\LArow[3]{\LAcircle{la_rank_idempotent}若$\LAA^2=\LAA$，则}
+\begin{bookalphaitems}
+\item $\LAR\LAA+\LAR{\LAA-\LAE}=n$；
+\item $\LAA$可相似对角化；
+\item $\LAA+\LAE$可逆；
+\item $(\LAA+\LAE)^n=\LAE+(2^n-1)\LAA$．
+\end{bookalphaitems}
+\LArow[4]{\LAcircle{la_rank_involution}若$\LAA^2=\LAE$，则$\LAR{\LAA+\LAE}+\LAR{\LAA-\LAE}=n$．}
+\end{booknote}
+\LARFormula{15}{基础解系的向量个数}设$\LAA$是$m\times n$矩阵，则\LARf{15}
+
+\LARFormula{16}{同解与秩}方程组$\LAA_{m\times n}\LAxm=\LAZ$与$\LAB_{s\times n}\LAxm=\LAZ$同解$\Longleftrightarrow\LARsame$．
+
+\LARFormula{17}{向量组等价}设两个向量组：（I）$\LAal_1,\;\LAal_2,\;\cdots,\;\LAal_s$，（II）$\LAbe_1,\;\LAbe_2,\;\cdots,\;\LAbe_t$，则$\bookprintedmathcue[annotation-layout=overlay,direction=above,mark=none,gap=1.6mm]{\LARBlueLine{\LAR{\mathrm I}=\LAR{\mathrm{II}}=\LAR{\mathrm I,\mathrm{II}}}}{三秩相等！}\Longleftrightarrow$向量组（I）与向量组（II）等价．
+
+\LARFormula{18}{特征根的重数}\LARf{18}

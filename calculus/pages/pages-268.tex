@@ -1,0 +1,49 @@
+% 2025 source physical 285, printed 268.
+\begin{bookexample}[example-11-8]
+$I=\displaystyle\int_0^1\frac{\ln(1+x)}{1+x^2}\,\mathrm dx=\bookblank$。
+
+\bookrole{解}应填 $\dfrac\pi8\ln2$。
+
+令 $x=\tan t$，则
+\[
+\begin{aligned}
+ I&=\int_0^{\pi/4}\ln(1+\tan t)\,\mathrm dt
+    \booklongequal{\scriptstyle u=\frac\pi4-t}\int_0^{\pi/4}\ln\!\left[1+\tan\!\left(\frac\pi4-u\right)\right]\,\mathrm du\\
+  &=\int_0^{\pi/4}\ln\!\left(1+\frac{1-\tan u}{1+\tan u}\right)\mathrm du
+    =\int_0^{\pi/4}\ln\frac2{1+\tan u}\,\mathrm du\\
+  &=\frac\pi4\ln2-I ,
+\end{aligned}
+\]
+得 $I=\dfrac\pi8\ln2$。
+\end{bookexample}
+
+\begin{booknote}
+常见区间再现的题目。
+\begin{gather*}
+ \int_0^1\frac{x}{e^x+e^{1-x}}\,\mathrm dx
+ =\left.\frac1{2\sqrt e}\arctan x\right|_{1/\sqrt e}^{\sqrt e}
+ =\frac1{2\sqrt e}\left(\arctan\sqrt e-\arctan\frac1{\sqrt e}\right),\\[.3em]
+ \int_0^{n\pi}x|\sin x|\,\mathrm dx=\frac12n^2\pi\int_0^\pi|\sin x|\,\mathrm dx=n^2\pi,\\[.3em]
+ \int_0^2\frac{\sqrt{4-x}}{\sqrt{4-x}+\sqrt{x+2}}\,\mathrm dx
+ =\frac12\int_0^2 1\,\mathrm dx=1,\\[.3em]
+ \int_0^a\frac{\mathrm dx}{x+\sqrt{a^2-x^2}}
+ =\int_0^{\pi/2}\frac{\cos t}{\sin t+\cos t}\,\mathrm dt
+ =\frac12\int_0^{\pi/2}\mathrm dt=\frac\pi4 .
+\end{gather*}
+\end{booknote}
+
+\begin{bookexample}[example-11-9]
+$\displaystyle\int_0^\pi x\sqrt{\cos^2 x-\cos^4x}\,\mathrm dx=\bookblank$。
+
+\bookrole{解}应填 $\dfrac\pi2$。
+\[
+\begin{aligned}
+ \int_0^\pi x\sqrt{\cos^2x-\cos^4x}\,\mathrm dx
+ &=\int_0^\pi x\sqrt{\cos^2x\cdot(1-\cos^2x)}\,\mathrm dx\\
+ &=\int_0^\pi x\sqrt{(1-\sin^2x)\cdot\sin^2x}\,\mathrm dx\\
+ &=\IntEqMirrorProofCue{\pi\int_0^{\pi/2}\sqrt{(1-\sin^2x)\cdot\sin^2x}\,\mathrm dx}\\
+ &=\pi\int_0^{\pi/2}\cos x\cdot\sin x\,\mathrm dx
+  =\left.\pi\cdot\frac12\sin^2x\right|_0^{\pi/2}=\frac\pi2 .
+\end{aligned}
+\]
+\end{bookexample}

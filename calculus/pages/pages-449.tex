@@ -1,0 +1,65 @@
+% Original printed 449 / physical 466. Continues truthfully the second table (7)–(11).
+\begin{align*}
+ \int_0^x \SeriesSixteenExactCue{1}{\frac1{1+t^3}}{=\frac13\left(\frac1{1+t}-\frac{t-2}{1-t+t^2}\right)}\,\mathrm dt
+ &=\frac13\ln|1+x|-\frac16\ln(1-x+x^2)\\
+ &\qquad+\frac1{\sqrt3}\left(\arctan\frac{2x-1}{\sqrt3}+\frac\pi6\right),\\[1.75em]
+ \int_0^x \SeriesSixteenExactCue{2}{\frac t{1+t^3}}{=-\frac13\left(\frac1{1+t}-\frac{t+1}{1-t+t^2}\right)}\,\mathrm dt
+ &=-\frac13\ln|1+x|+\frac16\ln(1-x+x^2)\\
+ &\qquad+\frac1{\sqrt3}\left(\arctan\frac{2x-1}{\sqrt3}+\frac\pi6\right),\\
+ \int_0^x \frac1{1-t^4}\,\mathrm dt
+ &=\frac14\ln\left|\frac{1+x}{1-x}\right|+\frac12\arctan x,\\
+ \int_0^x \frac{t^4}{1-t^4}\,\mathrm dt
+ &=\frac14\ln\left|\frac{1+x}{1-x}\right|+\frac12\arctan x-x .
+\end{align*}
+有
+\item \begin{SeriesSixteenTableBody}
+\begin{align*}
+ \sum_{n=0}^{\infty}\frac{(-1)^nx^{3n+1}}{3n+1}
+ &=\int_0^x\sum_{n=0}^{\infty}(-1)^nt^{3n}\,\mathrm dt
+  =\int_0^x\frac1{1+t^3}\,\mathrm dt\\
+ &=\frac13\ln(1+x)-\frac16\ln(1-x+x^2)
+  +\frac1{\sqrt3}\left(\arctan\frac{2x-1}{\sqrt3}+\frac\pi6\right),\quad -1<x\le1,
+\end{align*}
+\end{SeriesSixteenTableBody}
+\item \begin{SeriesSixteenTableBody}
+\begin{align*}
+ \sum_{n=0}^{\infty}\frac{(-1)^nx^{3n+2}}{3n+2}
+ &=\int_0^x\frac{t}{1+t^3}\,\mathrm dt\\
+ &=-\frac13\ln(1+x)+\frac16\ln(1-x+x^2)\\
+ &\quad+\frac1{\sqrt3}\left(\arctan\frac{2x-1}{\sqrt3}+\frac\pi6\right),\quad -1<x\le1,
+\end{align*}
+\end{SeriesSixteenTableBody}
+\item \begin{SeriesSixteenTableBody}
+\[
+ \sum_{n=1}^{\infty}\frac{x^{4n+1}}{4n+1}
+ =\int_0^x\frac{t^4}{1-t^4}\,\mathrm dt
+ =\frac14\ln\frac{1+x}{1-x}+\frac12\arctan x-x,\quad -1<x<1.
+\]
+\end{SeriesSixteenTableBody}
+\item \begin{SeriesSixteenTableBody}
+\[
+ \sum_{n=1}^{\infty}\frac{x^{4n-3}}{4n-3}
+ =\int_0^x\frac1{1-t^4}\,\mathrm dt
+ =\frac14\ln\frac{1+x}{1-x}+\frac12\arctan x,\quad -1<x<1.
+\]
+\end{SeriesSixteenTableBody}
+且
+\begin{gather*}
+ \frac1{n(n+1)}=\frac1n-\frac1{n+1},
+ \qquad \frac1{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right),\\
+ \frac{n+2}{n(n+1)}=\frac{n+1+1}{n(n+1)}=\frac1n+\frac1{n(n+1)},
+ \qquad\frac1{n^2-1}=\frac12\left(\frac1{n-1}-\frac1{n+1}\right),\\
+ \frac1{2n(2n+1)}=\frac1{2n}-\frac1{2n+1},
+ \qquad\frac1{(2n+1)(2n-1)}=\frac12\left(\frac1{2n-1}-\frac1{2n+1}\right),\\
+ \frac1{2n(2n-1)}=\frac1{2n-1}-\frac1{2n},
+ \qquad\frac1{(2n+1)(n+1)}=\frac2{2n+1}-\frac1{n+1},\\
+ \frac1{n(4n+1)}=\frac1n-\frac4{4n+1}.
+\end{gather*}
+于是可解决形如 $\sum_{n=0}^{\infty}\frac1{an^2+bn+c}x^n$ 的问题。
+\item \begin{SeriesSixteenTableBody}
+\[
+ \sum_{n=1}^{\infty}\frac{x^{n+1}}{n(n+1)}
+ =\sum_{n=1}^{\infty}\left(\frac1n-\frac1{n+1}\right)x^{n+1}
+ =x\cdot\sum_{n=1}^{\infty}\frac{x^n}{n}-\sum_{n=1}^{\infty}\frac{x^{n+1}}{n+1}
+\]
+\end{SeriesSixteenTableBody}

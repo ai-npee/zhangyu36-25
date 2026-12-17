@@ -1,0 +1,21 @@
+% Source page: pages-095
+\begin{bookalphaitems}[bookcjkinlinegrid]
+\item \BookDetailBookmark[2]{c03-oscillation-a}{a. 无限压缩}所谓“无限压缩”，可以认为在 $x=0$ 的任意邻域内，都有无数次 $-1$ 到 $1$ 的振荡；
+\item \BookDetailBookmark[2]{c03-oscillation-b}{b. 放大横坐标}若将横坐标 $x$ 的比例放大无穷倍，就会看到形如 \DiffWave{spread} 的样子了。我们能够放大无穷倍吗？显然不能，故我们是看不到实际图形的，好在人类有思考能力可以想象到。
+\item \BookDetailBookmark[2]{c03-oscillation-c}{c. 还原振荡间断图形}振荡间断点露出了本来的面目，放大无穷倍后即 \DiffWave{dotted-near} 还原成原来的样子，它是这样的（见图）。
+\begin{center}\DiffWave{two}\end{center}
+\end{bookalphaitems}
+\bookproseparagraph \BookDetailBookmark[2]{c03-oscillation-meaning}{理解“振荡”和“间断”}至此，我们明白了：
+\begin{bookalphaitems}[bookcjkinlinegrid]
+\item \BookDetailBookmark[3]{c03-meaning-a}{a. “振荡”指什么}“振荡”是它的左右函数值的特征，即
+\begin{center}\DiffWave{approach}\end{center}
+密集地像矩形块一样无限靠近 $y$ 轴。
+\item \BookDetailBookmark[3]{c03-meaning-b}{b. “间断”指什么}“间断”只是在描述上述特征，即 $\lim_{x\to0}\sin\frac1x$ 不存在。
+\end{bookalphaitems}
+\bookproseparagraph 谁叫连续的定义是 $\lim_{x\to x_0}f(x)=f(x_0)$ 呢，没办法 $\left.\lim_{x\to0}\sin\frac1x\ne\sin\frac1x\right|_{x=0}$（无定义），于是只能叫间断。
+
+即使定义成 $\DiffSineAtZero$，依然是 $\lim_{x\to0}\sin\frac1x\ne0$，也只能叫间断。
+
+不过，对于 $\DiffSineAtZero$ 这样的振荡间断点，我们可以说，曲线上的点均是相依相偎的，它们并没有“断开”（如 \DiffWave{jump} 跳跃，断开！如 \DiffWave{removable} 可去，断开！），而是 \DiffWave{dotted} 绵延不绝。
+\end{bookcircleditems}
+\end{bookquestions}

@@ -1,0 +1,60 @@
+% 026-001: title brush outlines, product diagrams, and first power identity.
+\begin{lamap}{190}{1855}{640}
+\node  (SeriesChapterBrush) at (685,330) {\bookcrossref{toc}{\LAink{matrixtitle}{51.1mm}}};
+\SeriesNumberedChapterCloudsBehind{linear}{\value{booklecture}}{SeriesChapterBrush}
+\node[font=\bfseries\LAsize{15.8}{18},text=LAcyan] at (688,556) {\phantomsection\label{mat_map}\LAmark{1}{三向解题法}三向解题法};
+\node[laroot,font=\bfseries\LAsize{12.6}{14.5},minimum height=7.2mm] (main) at (669,660) {\bookcrossref{overview}{矩阵运算}};
+\begin{scope}[every node/.append style={font=\LAsize{10.2}{13.5}}]
+\node[laroot,align=center,anchor=north,minimum width=17.5mm] (shape) at (279,731){\LAmapMain{mat_shape}{矩阵乘}\\\bookcrossref{detail_mat_shape}{法的形状}\\\bookcrossref{detail_mat_shape}{大观}};
+\node[laroot,anchor=north,minimum height=6.3mm] (pow) at (533,731){\LAmapMain{mat_pow}{求$\LAA^n$}};
+\node[laroot,anchor=north,align=center,minimum width=17.5mm] (adj) at (669,731){\LAmapMain{mat_inverse}{$\LAA^*$，$\LAA^{-1}$}\\\bookcrossref{detail_mat_inverse}{与初等}\\\bookcrossref{detail_mat_inverse}{矩阵的}\\\bookcrossref{detail_mat_inverse}{计算}};
+\node[laroot,anchor=north,align=center,minimum width=14mm] (blk) at (919,731){\LAmapMain{mat_block}{分块}\\\bookcrossref{detail_mat_block}{矩阵的}\\\bookcrossref{detail_mat_block}{计算}};
+\node[laroot,anchor=north,align=center,minimum width=17.7mm] (sol) at (1169,731){\LAmapMain{mat_solve}{求解矩}\\\bookcrossref{detail_mat_solve}{阵方程}};
+\end{scope}
+\LAMatFan{main}{711}{shape,pow,adj,blk,sol}
+\LAtarget{467}{755}\LAtarget{598}{818}\LAtarget{861}{775}\LAtarget{1094}{775}
+\node[laroot,minimum height=6.4mm] (shapes) at (685,955) {\LAmatHead{shape}{矩阵乘法的形状大观}{矩阵乘法的形状大观}{}};
+\LAmatHint{shapes}
+\draw[laedge](shapes.south)--(685,1020);
+\LAbox{206}{1020}{1243}{1448}{}
+% Width x height expressed in the same units for all ten products.
+\newcommand\MAshape[3]{\begin{scope}[shift={(#1,#2)}]
+\node at (0,0) {\LAcircle{mat_shape_#3}};
+\end{scope}}
+\newcommand\MArow[1]{\draw (#1,-11) rectangle ++(73,22);}
+\newcommand\MAcol[1]{\draw (#1,-37) rectangle ++(22,74);}
+\newcommand\MAsq[1]{\draw (#1,-37) rectangle ++(74,74);}
+\newcommand\MAsca[1]{\draw (#1,-11) rectangle ++(22,22);}
+\newcommand\MAeq[1]{\node at (#1,0) {$=$};}
+\newcommand\MAdiag[2]{\begin{scope}[shift={(#1,0)},yscale=#2]
+\draw (7,-37)--(0,-37)--(0,37)--(7,37) (67,-37)--(74,-37)--(74,37)--(67,37);
+\draw (3,-22)--(18,-37)--(71,16)--(56,31)--cycle;
+\end{scope}}
+\LAcycle
+\begin{scope}[line width=.34bp,line join=round,font=\LAsize{8.2}{10}]
+\MAshape{234}{1074}{scalar}\begin{scope}[shift={(254,1074)}]\MArow{0}\MAcol{79}\MAeq{115}\MAsca{132}\end{scope}
+\MAshape{548}{1074}{outer}\begin{scope}[shift={(568,1074)}]\MAcol{0}\MArow{27}\MAeq{114}\MAsq{131}\end{scope}
+\MAshape{871}{1074}{row}\begin{scope}[shift={(891,1074)}]\MArow{0}\MAsq{79}\MAeq{168}\MArow{185}\end{scope}
+\MAshape{234}{1179}{column}\begin{scope}[shift={(254,1179)}]\MAsq{0}\MAcol{79}\MAeq{115}\MAcol{132}\end{scope}
+\MAshape{548}{1179}{bilinear}\begin{scope}[shift={(568,1179)}]\MArow{0}\MAsq{79}\MAcol{158}\MAeq{194}\MAsca{211}\end{scope}
+\MAshape{234}{1284}{right_diag}\begin{scope}[shift={(254,1284)}]\MAsq{0}\MAdiag{79}{1}\MAeq{168}\MAsq{181}\end{scope}
+\MAshape{548}{1284}{left_diag}\begin{scope}[shift={(568,1284)}]\MAdiag{0}{1}\MAsq{79}\MAeq{168}\MAsq{181}\end{scope}
+\MAshape{871}{1284}{both}\begin{scope}[shift={(891,1284)}]\MAdiag{0}{1}\MAsq{79}\MAdiag{158}{1}\MAeq{247}\MAsq{260}\end{scope}
+\MAshape{234}{1388}{reverse}\begin{scope}[shift={(254,1388)}]\MAsq{0}\MAdiag{79}{-1}\MAeq{168}\MAsq{181}\end{scope}
+\MAshape{548}{1388}{triple}\begin{scope}[shift={(568,1388)}]\MAsq{0}\MAdiag{79}{1}\MAsq{158}\MAeq{247}\MAsq{260}\end{scope}
+\end{scope}
+\setcounter{laMapMain}{2}
+\node[laroot,minimum height=6.4mm] (powers) at (734,1495) {\LAmatHead{pow}{求 A 的 n 次幂}{求$\LAA^n$}{}};
+\begin{scope}[font=\LAsize{9}{12.1}]
+\node[laleaf,anchor=north] (a) at (335,1566){\LAmatPow{rankone}{A 为方阵且 r(A) = 1}{$\LAA$为方阵}\\\bookcrossref{map_mat_rankone}{且$r(\LAA)=1$}};
+\node[laleaf,anchor=north] (b) at (526,1566){\LAmatPow{trial}{试算 A² 或 A³，找规律}{试算$\LAA^2$（或}\\\bookcrossref{map_mat_trial}{$\LAA^3$），找规律}};
+\node[laleaf,anchor=north] (c) at (736,1566){\LAmatPow{decomp}{分解为 B + C}{$\LAmatdecomp$}};
+\node[laleaf,anchor=north] (d) at (923,1566){\LAmatPow{elp}{用初等矩阵知识求幂}{用初等}\\\bookcrossref{map_mat_elp}{矩阵知识求}\\\bookcrossref{map_mat_elp}{$\LAP_1^m\LAA\LAP_2^n$}};
+\node[laleaf,anchor=north] (e) at (1076,1566){\LAmatPow{similar}{用相似理论求幂}{用相}\\\bookcrossref{map_mat_similar}{似理论}\\\bookcrossref{map_mat_similar}{求$\LAA^n$}};
+\end{scope}
+\LAMatFan{powers}{1546}{a,b,c,d,e}
+\node[laleaf,minimum height=6.4mm] (rankone) at (688,1738){\LAmatDesc{rankone}{$\LAA$为方阵且$r(\LAA)=1$}};
+\LAmatHint{rankone}
+\draw[laedge](rankone.south)--(688,1801);
+\node[laleaf,minimum height=6.3mm,font=\LAsize{8.1}{10}] at (688,1826){$\LAA^n=[\operatorname{tr}(\LAA)]^{n-1}\LAA$};
+\end{lamap}

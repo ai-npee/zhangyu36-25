@@ -1,0 +1,47 @@
+% 原印149，物理165。同例9.10题解闭；本例书注留150。
+\begin{bookexample}[ex_quad_10]
+已知实矩阵 $\LAA=\begin{bmatrix}2&2\\2&a\end{bmatrix}$、$\LAB=\begin{bmatrix}4&b\\3&1\end{bmatrix}$，$a$ 为正整数，且 $\LAA$ 与 $\LAB$ 合同．
+\begin{bookquestions}
+\item\label{quad_ex10_ab} 求 $a,b$ 的值；
+\item\label{quad_ex10_d} 求可逆矩阵 $\LAma D$，使得 $\LAA=\LAma D\LAT\LAB\LAma D$．
+\end{bookquestions}
+\begin{booksolution}
+\bookcrossref{quad_ex10_ab}{\bookanswerstep} 由于 $\LAA$ 与 $\LAB$ 合同，故存在可逆矩阵 $\LAma D$，使得 $\LAA=\LAma D\LAT\LAB\LAma D$．因 $\LAA\LAT=\LAA$，故
+\LAeq[2]{\LAA\LAT=(\LAma D\LAT\LAB\LAma D)\LAT=\LAma D\LAT\LAB\LAT\LAma D=\LAma D\LAT\LAB\LAma D,}
+由 $\LAma D$ 可逆，故 $\LAB=\LAB\LAT,\ b=3$．
+
+对于
+\LAeq[2]{\begin{aligned}
+ f(x_1,x_2)&=[x_1,x_2]\begin{bmatrix}2&2\\2&a\end{bmatrix}\LAcol{x_1\\x_2}
+ =2x_1^2+ax_2^2+4x_1x_2\\
+ &=2(x_1+x_2)^2+(a-2)x_2^2;
+\end{aligned}}
+对于
+\LAeq[2]{\begin{aligned}
+ g(y_1,y_2)&=[y_1,y_2]\begin{bmatrix}4&3\\3&1\end{bmatrix}\LAcol{y_1\\y_2}
+ =4y_1^2+y_2^2+6y_1y_2\\
+ &=4\left(y_1+\frac34y_2\right)^2-\frac54y_2^2.
+\end{aligned}}
+由于 $\LAA$ 与 $\LAB$ 合同，记 $p_{\LAA},q_{\LAA},p_{\LAB},q_{\LAB}$ 分别为二次型 $f,g$ 的正、负惯性指数，故 $p_{\LAA}=p_{\LAB},q_{\LAA}=q_{\LAB}$，于是 $a-2<0$，即 $a<2$，又 $a$ 为正整数，故 $a=1$．
+
+综上所述，$a=1,\ b=3$．
+
+\indent\bookcrossref{quad_ex10_d}{\bookanswerstep} 由 \bookcrossref{quad_ex10_ab}{（1）} 得
+\LAeq[1]{f(x_1,x_2)=2(x_1+x_2)^2-x_2^2,}
+令 $\begin{cases}z_1=x_1+x_2,\\z_2=x_2,\end{cases}$ 即
+$\LAcol{z_1\\z_2}=\begin{bmatrix}1&1\\0&1\end{bmatrix}\LAcol{x_1\\x_2}=\LAma D_1\LAcol{x_1\\x_2}$，
+则 $f(x_1,x_2)=2z_1^2-z_2^2$；
+
+对于
+\LAeq[1]{g(y_1,y_2)=4\left(y_1+\frac34y_2\right)^2-\frac54y_2^2,}
+令 $\begin{cases}z_1=\sqrt2y_1+\frac{3\sqrt2}4y_2,\\z_2=\frac{\sqrt5}2y_2,\end{cases}$ 即
+$\LAcol{z_1\\z_2}=\begin{bmatrix}\sqrt2&\frac{3\sqrt2}4\\0&\frac{\sqrt5}2\end{bmatrix}\LAcol{y_1\\y_2}=\LAma D_2\LAcol{y_1\\y_2}$，
+则 $g(y_1,y_2)=2z_1^2-z_2^2$．
+
+于是有 $\LAma D_1\LAcol{x_1\\x_2}=\LAma D_2\LAcol{y_1\\y_2}$，故 $\LAcol{y_1\\y_2}=\LAma D_2^{-1}\LAma D_1\LAcol{x_1\\x_2}=\LAma D\LAcol{x_1\\x_2}$，即
+\LAeq[2]{\LAma D=\begin{bmatrix}\sqrt2&\frac{3\sqrt2}4\\0&\frac{\sqrt5}2\end{bmatrix}^{-1}
+ \begin{bmatrix}1&1\\0&1\end{bmatrix}
+ =\begin{bmatrix}\frac1{\sqrt2}&-\frac{3\sqrt5}{10}\\0&\frac2{\sqrt5}\end{bmatrix}\begin{bmatrix}1&1\\0&1\end{bmatrix}
+ =\begin{bmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}-\frac{3\sqrt5}{10}\\0&\frac2{\sqrt5}\end{bmatrix},}
+则 $\LAA=\LAma D\LAT\LAB\LAma D$．
+\end{booksolution}

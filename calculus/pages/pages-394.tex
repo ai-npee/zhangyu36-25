@@ -1,0 +1,60 @@
+% Original printed 394. Continues Example 15.13; starts inverse tasks and leaves Example 15.15 open.
+\bookrole{解}应选（A）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $y_1=t\mathrm e^t$ 可知 $\lambda=1$ 至少为二重根，由 $y_2=\sin2t$ 可知 $\lambda=\pm2\mathrm i$ 至少是单复根，
+故所求方程对应的特征方程的根为 $\lambda_1=\lambda_2=1,\ \lambda_3=2\mathrm i,\ \lambda_4=-2\mathrm i$，其特征方程为
+\[
+ (\lambda-1)^2(\lambda^2+4)=\lambda^4-2\lambda^3+5\lambda^2-8\lambda+4=0.
+\]
+故所求微分方程为 $y^{(4)}-2y'''+5y''-8y'+4y=0$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\item {\zhangyuHei \ODEFifteenLocalInline{inverse}{微分方程反问题。}}
+\begin{bookcircleditems}
+\item {\zhangyuHei 已知解反求方程。}
+\begin{bookexample}[example-15-14]
+求曲线 $(y-C_2)^2=4C_1x$ 满足的微分方程。
+\bookrole{解}将 $y$ 看成 $x$ 的函数，在 $(y-C_2)^2=4C_1x$ 两端关于 $x$ 求导，得
+\[
+ 2(y-C_2)y'=4C_1,
+\]
+再次对 $x$ 求导，得
+\[
+ (y')^2+(y-C_2)y''=0,
+\]
+所以
+\[
+ y-C_2=-\frac{(y')^2}{y''},\quad C_1=-\frac12\frac{(y')^3}{y''},
+\]
+将其代入 $(y-C_2)^2=4C_1x$，得 $\frac{(y')^4}{(y'')^2}=-2x\frac{(y')^3}{y''}$，即 $2xy''+y'=0$。
+\end{bookexample}
+\begin{booknote}
+本题实际上就是已知通解反求方程。
+\end{booknote}
+
+\item {\zhangyuHei 已知部分解，求通解。}
+\begin{bookexample}[example-15-15]
+已知 $y(x)=u(x)x+v(x)\mathrm e^x$ 是 $(x-1)y''-xy'+y=(x-1)^2$ 的解，求该微分方程的通解。
+\bookrole{解}将 $(x-1)y''-xy'+y=(x-1)^2$ 表示为
+\begin{equation}
+ y''-\frac{x}{x-1}y'+\frac1{x-1}y=x-1.\tag*{\bookcircled{1}}\label{ode15_inv_first}
+\end{equation}
+已知 $y(x)=u(x)x+v(x)\mathrm e^x$，则有
+\[
+ y'=u'x+v'\mathrm e^x+u+v\mathrm e^x.
+\]
+要求满足 $y''-\frac{x}{x-1}y'+\frac1{x-1}y=x-1$ 的解，不妨令
+\begin{equation}
+ u'x+v'\mathrm e^x=0,\tag*{\bookcircled{2}}\label{ode15_inv_second}
+\end{equation}
+从而 $y'=u+v\mathrm e^x$，则 $y''=u'+v'\mathrm e^x+v\mathrm e^x$，
+将 $y,\ y',\ y''$ 代入\hyperref[ode15_inv_first]{\bookcircled{1}}式，有
+\[
+ u'+v'\mathrm e^x+v\mathrm e^x-\frac{x}{x-1}(u+v\mathrm e^x)
+   +\frac1{x-1}(ux+v\mathrm e^x)=x-1.
+\]
+整理得
+\begin{equation}
+ u'+v'\mathrm e^x=x-1.\tag*{\bookcircled{3}}\label{ode15_inv_third}
+\end{equation}

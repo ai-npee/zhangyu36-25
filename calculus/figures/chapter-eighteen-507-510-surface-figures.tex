@@ -1,0 +1,112 @@
+% Editable geometry for printed 507, 508 and 510.
+\newsavebox{\SurfaceEighteenProofGraphic}
+\newcommand{\SurfaceEighteenFigInline}[2]{%
+ \sbox{\SurfaceEighteenProofGraphic}{#2}%
+ \raisebox{\ht\SurfaceEighteenProofGraphic}[0pt][0pt]{\SurfaceEighteenFigMark{#1}}%
+ \usebox{\SurfaceEighteenProofGraphic}}
+\newcommand{\SurfaceEighteenAxes}[1]{%
+ \draw[-{Stealth[length=1.6mm]}] (0,0)--(-7,-5) node[below left,inner sep=1pt] {$x$};
+ \draw[-{Stealth[length=1.6mm]}] (0,0)--(#1,0) node[right,inner sep=1pt] {$y$};
+ \draw[-{Stealth[length=1.6mm]}] (0,0)--(0,15) node[above,inner sep=1pt] {$z$};
+ \node[below,inner sep=1pt] at (0,0) {$O$};}
+\newcommand{\SurfaceEighteenPlaneMass}{%
+ \begin{tikzpicture}[x=1mm,y=1mm,line width=.49bp,font=\fontsize{9bp}{11bp}\selectfont]
+  \SurfaceEighteenAxes{18}
+  \draw (7,-6) ellipse[x radius=6mm,y radius=2.65mm];
+  \node[right] at (12.5,-6.2) {$D$};
+  \draw (4.8,-5.7)--(7.05,-3.65)--(9.6,-5.15)--(7.2,-7.13)--cycle
+    (4.8,-5.7)--(4.8,10.2)--(7.05,12.25)--(9.6,10.8)--(7.2,8.82)--cycle
+    (7.2,-7.13)--(7.2,8.82) (9.6,-5.15)--(9.6,10.8);
+  \node[above left,inner sep=1pt] at (7.6,13.6) {$f(x,y)$};
+  \node[anchor=west,inner sep=1pt] at (12,8.2) {$\mathrm dv=f(x,y)\,\mathrm d\sigma$};
+  \draw (3.5,-8.2)--(-.6,-14.5) node[below,inner sep=1pt] {$\mathrm d\sigma$};
+  \draw (9.5,-8.4) to[out=-70,in=172] (15.7,-13.1)
+    node[right,inner sep=1pt]{二维平面域 $D$};
+ \end{tikzpicture}}
+\newcommand{\SurfaceEighteenCurvedMass}{%
+ \begin{tikzpicture}[x=1mm,y=1mm,line width=.49bp,font=\fontsize{9bp}{11bp}\selectfont]
+  \SurfaceEighteenAxes{18}
+  \draw (5,8) .. controls (9.5,12.2) and (13.4,14.7) .. (16.3,12.1)
+    .. controls (18.2,10.2) and (19.3,7.7) .. (20,5.9)
+    .. controls (17,8.8) and (13.7,7.2) .. (11.7,5.1)
+    .. controls (9.6,6.9) and (6.6,8.2) .. (5,8);
+  \draw (11.7,10.7)--(13.9,12.6)--(16.1,11.1)--(13.8,8.8)--cycle;
+  \draw (12.2,11.9)--(7.5,22.1) node[above,inner sep=1pt] {$\rho(x,y,z)$};
+  \draw (15.1,11.9)--(22.4,21.8) node[above right,inner sep=1pt] {$\mathrm dm=\rho(x,y,z)\,\mathrm dS$};
+  \draw (12.1,6.4) to[out=-99,in=117] (12.3,-9.2)
+   node[below,inner sep=1pt]{三维曲面域 $\Sigma$};
+  \node[right,inner sep=1pt] at (20.7,3.8) {$\mathrm dS$};
+ \end{tikzpicture}}
+\newcommand{\SurfaceEighteenMassFigPair}{%
+ \par\smallskip\noindent
+ \begin{minipage}[t]{.48\linewidth}\centering
+ \SurfaceEighteenFigInline{mass-plane}{\SurfaceEighteenPlaneMass}\par(a)\end{minipage}\hfill
+ \begin{minipage}[t]{.48\linewidth}\centering
+ \SurfaceEighteenFigInline{mass-surface}{\SurfaceEighteenCurvedMass}\par(b)\end{minipage}\par\smallskip}
+\newcommand{\SurfaceEighteenSymmetryFigAndFormula}{%
+ \par\smallskip\noindent\hfill\ensuremath{\displaystyle\SurfaceEighteenOddEven}\hfill
+ \begin{tikzpicture}[x=.9mm,y=.9mm,baseline=-1mm,line width=.48bp,bookblue,
+   font=\fontsize{8.5bp}{10bp}\selectfont]
+  \draw[-{Stealth[length=1.5mm]}] (-12,0)--(13,0) node[right]{$y$};
+  \draw[-{Stealth[length=1.5mm]}] (0,-1)--(0,15) node[above right,inner sep=.7pt]{$z$};
+  \draw[-{Stealth[length=1.5mm]}] (0,0)--(-8.5,-10) node[below,inner sep=1pt]{$x$};
+  \draw (6,0) arc[start angle=0,end angle=180,x radius=6mm,y radius=7.1mm];
+  \draw (6,0) arc[start angle=0,end angle=-180,x radius=6mm,y radius=3.1mm];
+  \draw[dashed] (6,0) arc[start angle=0,end angle=180,x radius=6mm,y radius=3.1mm];
+  \draw (-2.7,5)--(-6.2,8.2) node[above left,inner sep=.8pt]{$(x,-y,z)$};
+  \draw (2.5,4.8)--(6,8.1) node[above right,inner sep=.8pt]{$(x,y,z)$};
+  \node[below right,inner sep=0] at (0,0) {$O$};
+ \end{tikzpicture}\hfill\mbox{}\par\smallskip}
+\newcommand{\SurfaceEighteenSingleFigure}[2]{%
+ \par\smallskip\noindent\hfill\SurfaceEighteenFigInline{#1}{#2}\hfill\mbox{}\par\smallskip}
+\newcommand{\SurfaceEighteenCylinderPair}{%
+ \begin{tikzpicture}[x={(-.55cm,-.35cm)},y={(.9cm,0cm)},z={(0cm,.86cm)},
+   scale=.81,line width=.56bp,font=\fontsize{9bp}{11bp}\selectfont]
+  \draw[-{Stealth[length=1.65mm]}] (0,0,0)--(1.8,0,0) node[below,inner sep=1pt]{$x$};
+  \draw[-{Stealth[length=1.65mm]}] (0,2.08,0)--(0,3.1,0) node[below,inner sep=1pt]{$y$};
+  \draw[-{Stealth[length=1.65mm]}] (0,0,1.7)--(0,0,2.84) node[right,inner sep=1pt]{$z$};
+  \draw[dashed] (0,0,0)--(0,2.08,0) (0,0,0)--(0,0,1.7);
+  \node[below,inner sep=1pt] at (0,0,0) {$O$};
+  \draw plot[smooth,samples=89,domain=0:360,variable=\t] ({cos(\t)},{sin(\t)},1.95);
+  \draw plot[smooth,samples=89,domain=0:360,variable=\t] ({cos(\t)},2.06,{sin(\t)});
+  \draw plot[smooth,samples=43,domain=35:215,variable=\t] ({cos(\t)},{sin(\t)},0);
+  \draw[dashed] plot[smooth,samples=43,domain=215:395,variable=\t] ({cos(\t)},{sin(\t)},0);
+  \draw ({cos(58)},{sin(58)},0)--({cos(58)},{sin(58)},1.95)
+   ({cos(238)},{sin(238)},0)--({cos(238)},{sin(238)},1.95);
+  \draw ({cos(112)},0,{sin(112)})--({cos(112)},2.06,{sin(112)})
+   ({cos(292)},0,{sin(292)})--({cos(292)},2.06,{sin(292)});
+  \draw plot[smooth,samples=31,domain=0:90,variable=\t] ({cos(\t)},{sin(\t)},{sin(\t)});
+  \draw[dashed] plot[smooth,samples=31,domain=90:180,variable=\t] ({cos(\t)},{sin(\t)},{sin(\t)});
+  \draw[dashed] plot[smooth,samples=31,domain=0:90,variable=\t] ({cos(\t)},{sin(\t)},{-sin(\t)});
+ \end{tikzpicture}}
+\newcommand{\SurfaceEighteenConeCylinder}{%
+ \begin{tikzpicture}[x={(.92cm,0cm)},y={(.47cm,.31cm)},z={(0cm,.82cm)},
+   scale=.87,line width=.55bp,font=\fontsize{9bp}{11bp}\selectfont]
+  \draw[-{Stealth[length=1.8mm]}] (0,0,0)--(2.68,0,0) node[right,inner sep=1pt]{$x$};
+  \draw[-{Stealth[length=1.8mm]}] (0,0,0)--(0,2.08,0) node[above right,inner sep=1pt]{$y$};
+  \draw[-{Stealth[length=1.8mm]}] (0,0,1.8)--(0,0,3.05) node[left,inner sep=1.25pt]{$z$};
+  \draw[dashed] (0,0,0)--(0,0,1.8);
+  \node[left,inner sep=1pt] at (0,0,0) {$O$};
+  \node[below,inner sep=.45pt] at (2,0,0) {$2$};
+  \draw plot[smooth,samples=81,domain=0:360,variable=\t] ({1.83*cos(\t)},{1.83*sin(\t)},1.83);
+  \draw (0,0,0)--({1.83*cos(205)},{1.83*sin(205)},1.83)
+        (0,0,0)--({1.83*cos(25)},{1.83*sin(25)},1.83);
+  \draw plot[smooth,samples=61,domain=165:360,variable=\t] ({1+cos(\t)},{sin(\t)},0);
+  \draw[dashed] plot[smooth,samples=39,domain=0:165,variable=\t] ({1+cos(\t)},{sin(\t)},0);
+  \draw plot[smooth,samples=81,domain=0:360,variable=\t] ({1+cos(\t)},{sin(\t)},{sqrt(2+2*cos(\t))});
+  \draw ({1+cos(25)},{sin(25)},0)--({1+cos(25)},{sin(25)},{sqrt(2+2*cos(25))});
+  \draw ({1+cos(355)},{sin(355)},0)--({1+cos(355)},{sin(355)},{sqrt(2+2*cos(355))});
+  \foreach \u in {.15,.31,.47,.63,.79,.95,1.11,1.27,1.43,1.59,1.75}{
+    \draw[line width=.32bp] ({1+cos(355)},{sin(355)},\u)--({1+cos(25)},{sin(25)},{\u+.12});}
+  \draw (1.77,.64,1.85) to[out=110,in=-131] (2.1,1.02,2.62)
+   node[above left,inner sep=.7pt] {$z=\sqrt{x^2+y^2}$};
+  \draw (1.98,-.05,0) -- (2.35,-.37,-.48) node[below,inner sep=1pt] {$\mathrm ds$};
+ \end{tikzpicture}}
+
+% Native right-hand diagrams are kept with the actual solution introduction.
+\long\def\SurfaceEighteenFigureRow#1#2#3{%
+ \par\smallskip\noindent
+ \begin{minipage}[c]{.71\linewidth}#2\end{minipage}\hfill
+ \begin{minipage}[c]{.27\linewidth}\centering\SurfaceEighteenFigInline{#1}{#3}\end{minipage}
+ \par\smallskip}
+

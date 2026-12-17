@@ -1,0 +1,64 @@
+% Printed 497 / physical 514.
+\[
+ \begin{aligned}
+ &=\frac{2\sqrt6}{3}\pi\int_0^\pi\sin^4\varphi\,\mathrm d\varphi\\
+ &=\frac{2\sqrt6}{3}\pi\cdot 2\cdot\frac34\cdot\frac12\cdot\frac{\pi}{2}
+  =\frac{\sqrt6}{4}\pi^2.
+ \end{aligned}
+\]
+\end{bookexample}
+\TripleEighteenSection{applications}{重积分的应用}
+\setcounter{booknumberedheading}{0}
+\TripleApplicationHeading{volume}{求 $\Omega$ 的体积。}
+\begin{booktext}
+\[
+ V=\iint_D f(x,y)\,\mathrm d\sigma.
+\]
+\end{booktext}
+\begin{bookexample}[example-18-11]
+求由曲面 $z=8-x^2-y^2$ 与平面 $z=2x$ 围成的有界闭区域 $\Omega$ 的体积。
+\bookrole{解}曲线 $\begin{cases}z=8-x^2-y^2,\\z=2x\end{cases}$
+在 $xOy$ 坐标面上的投影曲线为 $(x+1)^2+y^2=9$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $D=\{(x,y)\mid(x+1)^2+y^2\le9\}$，则
+\[
+ V=\iint_D[(8-x^2-y^2)-2x]\,\mathrm dx\,\mathrm dy.
+\]
+\bookproseparagraph 令 $\begin{cases}x+1=r\cos\theta,\\ y=r\sin\theta,\end{cases}$
+则 $V=\displaystyle\int_0^{2\pi}\mathrm d\theta\int_0^3(9-r^2)r\,\mathrm dr=\dfrac{81\pi}{2}$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\TripleApplicationHeading{center}{求 $\Omega$ 的重心（质心）或形心。}
+\begin{booktext}
+当空间物体 $\Omega$ 的体密度为 $\rho(x,y,z)$ 时，其重心 $(\bar x,\bar y,\bar z)$ 的计算公式为
+\[
+ \bar x=\frac{\iiint_\Omega x\rho(x,y,z)\,\mathrm dv}{\iiint_\Omega\rho(x,y,z)\,\mathrm dv},
+ \quad\bar y=\frac{\iiint_\Omega y\rho(x,y,z)\,\mathrm dv}{\iiint_\Omega\rho(x,y,z)\,\mathrm dv},
+ \quad\bar z=\frac{\iiint_\Omega z\rho(x,y,z)\,\mathrm dv}{\iiint_\Omega\rho(x,y,z)\,\mathrm dv}.
+\]
+\end{booktext}
+\begin{booknote}
+\setcounter{bookanswerstep}{0}%
+\bookanswerstep{}在考研的范畴内，重心就是质心。
+
+\bookanswerstep{}当体密度 $\rho(x,y,z)$ 为常数时，重心就成了形心。
+\end{booknote}
+\begin{bookexample}[example-18-12]
+设 $\Omega=\{(x,y,z)\mid x^2+y^2\le z\le1\}$，则 $\Omega$ 的形心为\bookblank[5em]。
+\bookrole{解}应填 $\left(0,0,\dfrac23\right)$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $\Omega$ 的形心为 $(\bar x,\bar y,\bar z)$，根据对称性可知 $\bar x=\bar y=0$。
+
+\bookproseparagraph 设 $D=\{(x,y)\mid x^2+y^2\le1\}$，则
+\[
+\begin{aligned}
+ \iiint_\Omega\mathrm dx\,\mathrm dy\,\mathrm dz
+ &=\iint_D\mathrm dx\,\mathrm dy\int_{x^2+y^2}^1\mathrm dz
+   =\iint_D(1-x^2-y^2)\,\mathrm dx\,\mathrm dy\\
+ &=\int_0^{2\pi}\mathrm d\theta\int_0^1(1-r^2)r\,\mathrm dr=\frac{\pi}{2},
+\end{aligned}
+\]
+\end{bookcjkbody}
+% Only example-18-12 remains open; printed 498 starts its z moment.

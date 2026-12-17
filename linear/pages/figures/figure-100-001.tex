@@ -1,0 +1,34 @@
+% Original five-column correspondence and all seven elementary row-operation cues.
+\begin{LVrows}{164}
+\LVmatrix{a}{166}{45}{\LAcol{1&-1&3&-2&4\\1&-3&2&-6&1\\1&5&-1&10&6\\3&1&a+2&a&10}}
+\LVmatrix{b}{289}{45}{\LAcol{1&-1&3&-2&4\\0&-2&-1&-4&-3\\0&6&-4&12&2\\0&4&a-7&a+6&-2}}
+\LVnext{a}{b}
+\draw[latip]([xshift=3bp,yshift=21bp]a.west)to[bend right=47]([xshift=3bp,yshift=7bp]a.west);
+\draw[latip]([xshift=0bp,yshift=21bp]a.west)..controls+(-72bp,-2bp)and+(-72bp,2bp)..([xshift=3bp,yshift=-7bp]a.west);
+\draw[latip]([xshift=-4bp,yshift=21bp]a.west)..controls+(-134bp,-5bp)and+(-134bp,6bp)..([xshift=3bp,yshift=-21bp]a.west);
+\node[lvcue,anchor=east]at([xshift=-10bp,yshift=7bp]a.west){（$-1$）倍加至};
+\node[lvcue,anchor=east,rotate=-10]at([xshift=-49bp,yshift=-5bp]a.west){（$-1$）倍加至};
+\node[lvcue,anchor=east]at([xshift=-51bp,yshift=-25bp]a.west){（$-3$）倍加至};
+\draw[latip]([xshift=-2bp,yshift=7bp]b.east)to[bend left=47]([xshift=-2bp,yshift=-7bp]b.east);
+\draw[latip]([xshift=5bp,yshift=7bp]b.east).. controls+(47bp,-1bp) and+(51bp,12bp)..([yshift=-20bp]b.east);
+\node[lvcue,anchor=west]at([xshift=4bp]b.east){3倍加至};
+\node[lvcue,anchor=west]at([xshift=31bp,yshift=-12bp]b.east){2倍加至};
+\LVmatrix{c}{105}{113}{\LAcol{1&-1&3&-2&4\\0&-2&-1&-4&-3\\0&0&-7&0&-7\\0&0&a-9&a-2&-8}}
+\LVmatrix{d}{225}{113}{\LAcol{1&-1&3&-2&4\\0&-2&-1&-4&-3\\0&0&1&0&1\\0&0&a-9&a-2&-8}}
+\LVmatrix{e}{347}{113}{\LAcol{1&-1&3&-2&4\\0&-2&-1&-4&-3\\0&0&1&0&1\\0&0&0&a-2&1-a}}
+\node[anchor=east]at([xshift=-1bp]c.west){$\to$};\LVnext{c}{d}\LVnext{d}{e}
+\node[anchor=west]at(e.east){．};
+\node[lvcue,anchor=east](seventh)at([xshift=-12bp,yshift=-15bp]c.west){$\to\times\!\left(-\dfrac17\right)$};
+\draw[latip](seventh.east)to[bend left=14]([yshift=-7bp]c.west);
+\draw[latip]([xshift=-2bp,yshift=-7bp]d.east)to[bend left=40]([yshift=-21bp]d.east);
+\node[lvcue,anchor=east]at([xshift=6bp,yshift=-7bp]d.south east){$-(a-9)$倍加至};
+\draw[lvcurve] (166,-9)ellipse[x radius=52bp,y radius=7.5bp];
+\foreach \x/\s in {-40/1,-23/2,0/3,23/4,42/0}{%
+  \node[lvcue]at({166+\x},-9){$\LAal\ifnum\s>0_{\s}\fi$};}
+\draw[lvcurve] (347,-150)ellipse[x radius=55bp,y radius=8.3bp];
+\foreach \x/\s in {-43/1,-25/2,-5/3,20/4,43/0}{%
+  \node[lvcue]at({347+\x},-150){$\LAbe\ifnum\s>0_{\s}\fi$};}
+\node[lvcue](same)at(385,-72){它们具有完全相同\\的线性相关性};
+\draw[latip] (199,-3)..controls(314,0)and(407,-8)..([xshift=17bp]same.north);
+\draw[latip] (401,-150)..controls(419,-139)and(421,-110)..([xshift=22bp,yshift=-3bp]same.south);
+\end{LVrows}

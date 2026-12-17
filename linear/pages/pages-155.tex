@@ -1,0 +1,23 @@
+% 印155，物理171。③第二因子原书印作 Λ，非 Λ^(-1)，按印本原式保留。
+\Needspace{75mm}
+令$\LQTX=\LQTXc$，则$\LQTX\LAT\LAm1001\LQTX=[x,\,y]\LAm1001\LQTXc=x^2+y^2=1$，即$\LQTcirc=1$．
+
+\medskip\LAcircle{quad_scale}（放缩）令$\LQL=\LQTR$，记$\LQL\LQTX=\LQTR\LQTXc=\LAcol{Rx\\Ry}=\LQTY=\LQTYc$．由$\LQTcirc=1$，即$(\LQL^{-1}\LQTY)\LAT\,(\LQL^{-1}\LQTY)=1$，
+\LArow[7]{有$\LQTY\LAT\LQL^{-1}\LQL^{-1}\LQTY=1$，也即$[y_1,\,y_2]\LQTrr RR\LQTYc=1$，即$\dfrac{y_1^2}{R^2}+\dfrac{y_2^2}{R^2}=1$．}
+
+\medskip\LAcircle{quad_shift}（平移）令$\LQTX_0=\LAcol{x_0\\y_0}$，记$\LQL\LQTX+\LQTX_0=\LAcol{Rx+x_0\\Ry+y_0}=\LQTZ=\LQTZc$，则$\LQTX=\LQL^{-1}\LQTz$，由$\LQTcirc=1$，
+\LArow[5]{即$[\LQL^{-1}\LQTz]\LAT[\LQL\LQTz]=1$，有$\LQTz\LAT\LQL^{-1}\LQL^{-1}\LQTz=1$，也即}
+\LAeq[5]{[Z_1-x_0,\,Z_2-y_0]\LQTrr RR\LAcol{Z_1-x_0\\Z_2-y_0}=1.}
+
+\medskip 以上\LAcircref{quad_scale}，\LAcircref{quad_shift}将\LAcircref{quad_original}中的单位圆分别作了放缩与平移，即$\LQTX\LQTarrow{放缩}\LQL\LQTX\LQTarrow{平移}\LQL\LQTX+\LQTX_0$，得到
+\LArow[6]{$\LQTz\LAT\LQTrr RR\LQTz=1$．}
+\end{booktext}
+\LAmethod{quad_transforms_2}{放缩、旋转、平移变换}
+\begin{booktext}
+在上述\LAcircref{quad_scale}处，若令$\LQL=\LQTRR$，且$R_1\ne R_2$，则$\LQL\LQTX=\LQTRR\LQTXc=\LAcol{R_1x\\R_2y}\booklongequal{\text{记}}\LQTY=\LQTYc$，此时
+\LArow[6]{$\LQTcirc=(\LQL^{-1}\LQTY)\LAT(\LQL^{-1}\LQTY)=\LQTY\LAT(\LQL^{-1})^2\LQTY=[y_1,\,y_2]\LQTrr{R_1}{R_2}\LQTYc=\dfrac{y_1^2}{R_1^2}+\dfrac{y_2^2}{R_2^2}=1$，图形成为了椭圆．若增加正交旋转的一步，再作平移，即令$\LSimP=\LAm{\cos\theta}{-\sin\theta}{\sin\theta}{\cos\theta}$，$\LSimP\LAT=\LSimP^{-1}$，$\LSimP\LQL\LQTX+\LQTX_0=\LQTZ=\LQTZc$，此时}
+\LAeq[6]{\begin{aligned}
+\LQTcirc&=[\LQL^{-1}\LSimP^{-1}\LQTz]\LAT[\LQL^{-1}\LSimP^{-1}\LQTz]=\LQTz\LAT\LSimP\LQL^{-1}\LQL^{-1}\LSimP^{-1}\LQTz\\[7bp]
+&=\LQTz\LAT\LSimP(\LQL^{-1})^2\LSimP\LAT\LQTz=[Z_1-x_0,\,Z_2-y_0]\LSimP\LQTrr{R_1}{R_2}\LSimP\LAT\LAcol{Z_1-x_0\\Z_2-y_0}=1.
+\end{aligned}}
+\end{booktext}

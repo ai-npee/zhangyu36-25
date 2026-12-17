@@ -1,0 +1,49 @@
+% 2025 scan physical p282, printed p265. Example 11.5 continues to p266.
+\begin{bookcircleditems}
+ \setcounter{bookcircleditemsi}{4}
+ \item $\displaystyle\int_{-a}^{a}f(x)\,\mathrm dx
+    =\bookpiecewise{2\displaystyle\int_0^a f(x)\,\mathrm dx,&f(x)\text{ 为偶函数},\\0,&f(x)\text{ 为奇函数}.}$
+ \item $\displaystyle\int_{-a}^{a}f(x)\,\mathrm dx=\IntEqParitySum$。
+\end{bookcircleditems}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \IntEqParityExamples
+\end{bookcjkbody}
+
+\begin{bookexample}[example-11-3]
+$I=\displaystyle\int_{-1}^{1}\dfrac{\mathrm dx}{1+\mathrm e^{\frac1x}}=\bookblank[4em]$。
+\bookrole{解}应填 $1$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $f(x)=\dfrac1{1+\mathrm e^{\frac1x}}$，则
+$f(x)+f(-x)=\dfrac1{1+\mathrm e^{\frac1x}}+
+\dfrac1{1+\mathrm e^{-\frac1x}}=1$。故 $I=\displaystyle\int_0^1 1\,\mathrm dx=1$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-11-4]
+$I=\displaystyle\int_{-\frac\pi2}^{\frac\pi2}\dfrac{\sin^4x}{1+\mathrm e^{-x}}\,\mathrm dx=\bookblank[4em]$。
+\bookrole{解}应填 $\dfrac{3\pi}{16}$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 注意到积分区间关于原点对称，则
+\[
+I=\int_0^{\frac\pi2}\left[\frac{\sin^4x}{1+\mathrm e^{-x}}
+  +\frac{\sin^4(-x)}{1+\mathrm e^{-(-x)}}\right]\,\mathrm dx
+=\int_0^{\frac\pi2}\sin^4x\,\mathrm dx
+=\frac34\cdot\frac12\cdot\frac\pi2=\frac{3\pi}{16}.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\IntEqBodySection{06}{“祖孙三代”的周期性}{“祖孙三代”（$\IntEqWholeGeneration$）的周期性}
+\begin{bookcircleditems}
+ \item \IntEqPeriodOne
+ \item\label{inteq-period-primitive-condition} \IntEqPeriodTwo
+ \item \IntEqPeriodThree
+\end{bookcircleditems}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \IntEqPeriodGeneral
+\end{bookcjkbody}
+\begin{bookexample}[example-11-5]
+\bookanswerstep 设 $I=\displaystyle\int_a^{a+\pi}|\sin nx|\,\mathrm dx$，$n=1,2,\ldots$，$a$ 为任意常数，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{$I$ 只与 $a$ 有关}{$I$ 只与 $n$ 有关}
+{$I$ 与 $a$，$n$ 均有关}{$I$ 与 $a$，$n$ 均无关}

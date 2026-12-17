@@ -1,0 +1,54 @@
+% Original printed 386. Only bookexample[example-15-2] is open from p385.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 令 $U=\frac{Y}{X}$，则 $U+X\frac{\mathrm dU}{\mathrm dX}=\frac{2-5U}{2+4U}$，整理得
+\[
+ \frac{2+4U}{2-7U-4U^2}\,\mathrm dU=\frac{\mathrm dX}{X},
+\]
+当 $U\ne-2$ 且 $U\ne\frac14$ 时，有
+\[
+ \left(\frac23\cdot\frac1{U+2}+\frac43\cdot\frac1{4U-1}\right)\,\mathrm dU
+ =-\frac1X\,\mathrm dX.
+\]
+积分得
+\[
+ \ln\sqrt[3]{(U+2)^2(4U-1)}=\ln\frac CX.
+\]
+\bookproseparagraph 将 $U=\frac YX$ 代入并整理，得 $(Y+2X)^2(4Y-X)=C_1$，所以原方程的通解为
+$(y+2x-3)^2(4y-x-3)=C_1$。
+
+\bookproseparagraph 又 $y(0)=2$，即 $C_1=5$，故微分方程满足 $y(0)=2$ 的特解为 $(y+2x-3)^2(4y-x-3)=5$。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+当 $U=-2$ 时，即 $Y=-2X$，也即 $y-1=-2(x-1)$；
+
+当 $U=\frac14$ 时，即 $Y=\frac14X$，也即 $y-1=\frac14(x-1)$。
+
+以上均不满足 $y(0)=2$。
+\end{booknote}
+
+\ODEFifteenPrintedType{linear}{一阶线性型（或可换元化为它）。}
+能写成 $y'+p(x)y=q(x)$，则
+\[
+ y=\mathrm e^{-\int p(x)\,\mathrm dx}
+ \left[\int \mathrm e^{\int p(x)\,\mathrm dx}\cdot q(x)\,\mathrm dx+C\right].
+\]
+\begin{booknote}
+由于 $\int p(x)\,\mathrm dx$ 与 $\int q(x)\mathrm e^{\int p(x)\,\mathrm dx}\,\mathrm dx$
+均应理解为某一不含任意常数的原函数，故公式法亦可写成
+\[
+ y=\mathrm e^{-\int_{x_0}^x p(t)\,\mathrm dt}
+ \left[\int_{x_0}^xq(t)\mathrm e^{\int_{x_0}^t p(t)\,\mathrm dt}\,\mathrm dt+C\right],
+\]
+这里的 $x_0$ 在题设未提出定值要求时，可按方便解题的原则来取。
+
+此写法在研究解的性质时颇为有用。
+\end{booknote}
+
+\begin{bookexample}[example-15-3]
+设 $f(x)$ 在 $[0,+\infty)$ 上连续且有水平渐近线 $y=b\ne0$，则\bookchoiceblank{}。
+\bookchoices[mode=vertical,label=paren]
+ {当 $a>0$ 时，$y'+ay=f(x)$ 的任意解都满足 $\lim_{x\to+\infty}y(x)=\frac ba$}
+ {当 $a>0$ 时，$y'+ay=f(x)$ 的任意解都满足 $\lim_{x\to+\infty}y(x)=\frac ab$}
+ {当 $a<0$ 时，$y'+ay=f(x)$ 的任意解都满足 $\lim_{x\to+\infty}y(x)=\frac ba$}
+ {当 $a<0$ 时，$y'+ay=f(x)$ 的任意解都满足 $\lim_{x\to+\infty}y(x)=\frac ab$}

@@ -1,0 +1,50 @@
+% Original printed 390. Completes 15.6 and 15.7; opens 15.8 within second reduction type.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $y'(x)=u(x)\equiv0$，得 $y=C_1$。因为 $y(0)=1$，所以 $C_1=1$，故原定解问题的解为 $y=1$。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+在求解变量可分离微分方程 $u'+2xu^2=0$ 时，容易丢掉解 $u\equiv0$，从而得不到原定解问题的解。
+\end{booknote}
+
+\begin{bookexample}[example-15-7]
+求解定解问题 $\begin{cases}y''+2x(y')^2=0,\\y(0)=1,\\y'(0)=-\frac12.\end{cases}$
+\bookrole{解}令 $u(x)=y'(x)$，得 $u'+2xu^2=0$，分离变量，得 $\frac1{u^2}\,\mathrm du=-2x\,\mathrm dx$，
+两边积分，得 $-\frac1u=-x^2-C_1$，即 $u=\frac1{x^2+C_1}$ 或 $u\equiv0$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又 $y'(0)=-\frac12$，则 $C_1=-2$，即 $u=\frac1{x^2-2}$，
+故 $\mathrm dy=\frac1{x^2-2}\,\mathrm dx$，解得
+\[
+ y=\frac1{2\sqrt2}\ln\left|\frac{x-\sqrt2}{x+\sqrt2}\right|+C_2.
+\]
+\bookproseparagraph 代入 $y(0)=1$，得 $C_2=1$，故原定解问题的解为
+$y=\frac1{2\sqrt2}\ln\left|\frac{x-\sqrt2}{x+\sqrt2}\right|+1$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\item {\zhangyuHei 能写成 $y''=f(y,y')$。}
+\begin{bookcircleditems}
+ \item 缺 $x$，令 $\bookprintedmathcue[direction=above-left,flow=toward-note,annotation-layout=overlay,width=14mm,gap=.9mm]{y'=p}{$p=p(y)$}$，
+ $y''=\frac{\mathrm dp}{\mathrm dx}=\frac{\mathrm dp}{\mathrm dy}\cdot\frac{\mathrm dy}{\mathrm dx}
+   =\frac{\mathrm dp}{\mathrm dy}\cdot p$，
+ 则原方程变为一阶方程 $p\frac{\mathrm dp}{\mathrm dy}=f(y,p)$；
+ \item 若求得其通解为 $p=\varphi(y,C_1)$，则由 $p=\frac{\mathrm dy}{\mathrm dx}$ 得
+  $\frac{\mathrm dy}{\mathrm dx}=\varphi(y,C_1)$，分离变量得
+ \[
+  \frac{\mathrm dy}{\varphi(y,C_1)}=\mathrm dx;
+ \]
+ \item 两边积分得 $\int\frac{\mathrm dy}{\varphi(y,C_1)}=x+C_2$，即可求得原方程的通解。
+\end{bookcircleditems}
+\begin{booknote}
+有时构造成全微分形式，亦可求解。
+\end{booknote}
+
+\begin{bookexample}[example-15-8]
+求解微分方程 $y^2y''-y'=0$。
+\bookrole{解}令 $u(y)=y'(x)$，则 $y''(x)=u'(y)u(y)$，所以 $y^2y''-y'=0$ 变为
+\[
+ y^2u\frac{\mathrm du}{\mathrm dy}=u.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $u\ne0$ 时，变形得 $\mathrm du=\frac{\mathrm dy}{y^2}$，解得 $u=C-\frac1y$，
+即 $y'=C-\frac1y$，整理得 $\frac y{Cy-1}\,\mathrm dy=\mathrm dx$，两边积分，解得

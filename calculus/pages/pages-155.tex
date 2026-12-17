@@ -1,0 +1,52 @@
+% Source page: pages-155
+\[
+f'(x)=\frac12\left[f''(\xi_1)x^2-f''(\xi_2)(1-x)^2\right].
+\]
+又因为 $|f''(x)|\le2$，所以 $|f'(x)|\le\frac12\cdot2\left[x^2+(1-x)^2\right]\le1$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-28]
+设函数 $f(x)$ 在 $[a,b]$ 上有二阶导数，且 \SixOvalRightPrinted{$f'(a)=f'(b)=0$}{\shortstack[l]{见到点的导数值，考虑\\在此点展开}}。
+证明：存在一点 $\xi\in(a,b)$，使得 $|f''(\xi)|\ge\frac4{(b-a)^2}|f(b)-f(a)|$。
+\bookrole{证}注意到 $f'(a)=f'(b)=0$，将 $f(x)$ 分别在 $a,b$ 处展开为带有二阶拉格朗日余项的泰勒公式，
+\[
+\begin{aligned}
+ f(x)&=f(a)+\frac{f''(\xi_1)}2(x-a)^2,\\
+ f(x)&=f(b)+\frac{f''(\xi_2)}2(x-b)^2,
+\end{aligned}
+\]
+其中 $\xi_1$ 介于 $x$ 与 $a$ 之间，$\xi_2$ 介于 $x$ 与 $b$ 之间。
+
+取 $x=\frac{a+b}2$，得
+\[
+\begin{aligned}
+ f\left(\frac{a+b}2\right)&=f(a)+\frac{f''(\xi_1)}2\frac{(b-a)^2}4,\\
+ f\left(\frac{a+b}2\right)&=f(b)+\frac{f''(\xi_2)}2\frac{(b-a)^2}4,
+\end{aligned}
+\]
+两式相减，得
+\[
+f(b)-f(a)=\frac{(b-a)^2}8\left[f''(\xi_1)-f''(\xi_2)\right],
+\]
+所以
+\[
+|f(b)-f(a)|\le\frac{(b-a)^2}8\left[|f''(\xi_1)|+|f''(\xi_2)|\right].
+\]
+令 $|f''(\xi)|=\max\{|f''(\xi_1)|,|f''(\xi_2)|\}$，则有 $|f(b)-f(a)|\le\frac{(b-a)^2}4|f''(\xi)|$，即
+\[
+|f''(\xi)|\ge\frac4{(b-a)^2}|f(b)-f(a)|,\quad \xi\in(a,b).
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-6-29]
+设函数 \SixContinuityProofCue{$f(x)$ 在 $[a,b]$ 上连续}，在 $(a,b)$ 内二阶可导，\kern-1.0pt且\kern-1.2pt
+\SixBoxPrinted[below]{$|f''(x)|\ge1$}{\shortstack[l]{\bookmapcircled{1} 用于余项放缩；\\
+\bookmapcircled{2} 说明 $f'(x)$ 非常数；\\
+\bookmapcircled{3} 说明 $f(x)$ 非常数。}}，\kern-1.0pt\allowbreak
+\SixBoxPrinted[above]{$f(a)=f(b)=0$}{$a,b$ 为 $x$}。\par\vspace{10.5mm}
+证明：$\max_{a\le x\le b}\{|f(x)|\}\ge\frac18(b-a)^2$。
+\bookrole{证}由于函数 \SixWavePrinted{$|f(x)|$ 在 $[a,b]$ 上连续}，并且 $|f(x)|$ 不是常数，因此存在 $x_0\in(a,b)$，使得
+\[
+\max_{a\le x\le b}\{|f(x)|\}=|f(x_0)|.
+\]
+\par 又由于 $f(x)$ 在 $[a,b]$ 上也连续，因此 $x_0$ 也是 $f(x)$ 的极值点，所以 \SixOvalPrinted[below]{$f'(x_0)=0$}{$x_0$ 为展开点}。\par\vspace{5mm}

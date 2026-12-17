@@ -1,0 +1,13 @@
+% source-page: pages-057. The blank interior grid follows the original table.
+\begin{tikzpicture}[x=.1305mm,y=-.129mm,inner sep=0pt,outer sep=0pt]
+ \draw[line width=.62bp](0,0)rectangle(1130,243);
+ \draw[line width=.43bp](0,0)--(226,89)(226,0)--(226,243)(904,0)--(904,243)
+ (0,89)--(1130,89)(0,190)--(1130,190);
+ \node at(60,66){$X$};\node at(164,25){$Y$};
+ \foreach \x/\j in {339/1,565/2,791/3}{
+  \node at(\x,45){$y_\j$};\node at(\x,216){$p_{\cdot\j}$};
+  \foreach \y/\i in {115/1,165/2}{\node at(\x,\y){$p_{\i\j}$};}}
+ \foreach\y/\i in {115/1,165/2}{
+ \node at(113,\y){$x_\i$};\node at(1017,\y){$p_{\i\cdot}$};}
+ \node at(1017,45){$p_{i\cdot}$};\node at(113,216){$p_{\cdot j}$};\node at(1017,216){$1$};
+\end{tikzpicture}

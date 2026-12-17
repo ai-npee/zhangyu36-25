@@ -1,0 +1,22 @@
+% Reused mathematical forms in the cofactor examples; inherited typography.
+\newcommand\LAcofpart[2]{%
+  \begingroup\renewcommand\LAconditional[2]{\bookcrossref{detail_cof_#1}{##2}}%
+  \LApart{cof_#1_body}{#2}{}\endgroup}
+\newcommand\LAcoftopic[2]{\par\addvspace{9bp}\refstepcounter{laTopic}\label{#1}%
+  \LAmark{2}{\thelaTopic. #2}\noindent\hspace*{2em}\textbf{\thelaTopic.}\,}
+\newcommand\LAcofsum[1]{\sum_{i=1}^{#1}\sum_{j=1}^{#1}A_{ij}}
+\newcommand\LAcofthree[1]{\begin{vmatrix}a_{11}#1&a_{12}#1&a_{13}#1\\
+a_{21}#1&a_{22}#1&a_{23}#1\\a_{31}#1&a_{32}#1&a_{33}#1\end{vmatrix}}
+\newcommand\LAcofn[1]{\begin{vmatrix}a_{11}#1&a_{12}#1&\cdots&a_{1n}#1\\
+a_{21}#1&a_{22}#1&\cdots&a_{2n}#1\\\vdots&\vdots&&\vdots\\
+a_{n1}#1&a_{n2}#1&\cdots&a_{nn}#1\end{vmatrix}}
+\newcommand\LAcofdiff[3]{\begin{vmatrix}a_{11}-a_{12}&a_{12}-a_{13}&#1\\
+a_{21}-a_{22}&a_{22}-a_{23}&#2\\a_{31}-a_{32}&a_{32}-a_{33}&#3\end{vmatrix}}
+\newcommand\LAcofones{\LAcofdiff111}
+\newcommand\LAcofxy{\LAma x\LAma y\LAT}
+\newcommand\LAcofblockinv{\LAm\LAO{\LAC^{-1}}{\LAB^{-1}}\LAO}
+\newcommand\LAcoftrace{\lambda_1^*+\lambda_2^*+\lambda_3^*}
+\newcommand\LAcofpairs{\lambda_2\lambda_3+\lambda_1\lambda_3+\lambda_1\lambda_2}
+\newcommand\LAcofdiag{A_{11}+A_{22}+A_{33}}
+\newcommand\LAcoffour{\LAfrom{cof_block_body}{cof_block_unit}}
+\newcommand\LAcofside[3][8]{\LArow[#1]{\rlap{\hspace*{2em}#2}\makebox[\linewidth][c]{$\displaystyle#3$}}}

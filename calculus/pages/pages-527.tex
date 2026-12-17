@@ -1,0 +1,52 @@
+% Printed 527 / physical 544. Original Example 18.39 concluding equation.
+\[
+ m=\oint_C\frac{x\,\mathrm dy-y\,\mathrm dx}{ax^2+by^2}
+ =\pm\iint_{|ax^2+by^2|\le1}2\,\mathrm dx\,\mathrm dy=\pm\frac{2\pi}{\sqrt{ab}},
+\]
+即 $ab=\left(\dfrac{2\pi}{m}\right)^2$，则 $ab=\dfrac{\pi^2}{4}=\dfrac{4\pi^2}{m^2}$，得 $m=\pm4$。
+\end{bookexample}
+\TripleLineType{relations}{两类曲线积分的关系。}
+\begin{booktext}
+\[
+ \int_\Gamma P\,\mathrm dx+Q\,\mathrm dy+R\,\mathrm dz
+ =\int_\Gamma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,\mathrm ds,
+\]
+其中 $\Gamma$ 为 $\begin{cases}x=x(t),\\y=y(t),\\z=z(t),\end{cases}t:a\to b$，
+$\symbfit{\tau}=(\cos\alpha,\cos\beta,\cos\gamma)$ 为 $\Gamma$ 上点 $(x,y,z)$ 处的正向单位切向量，
+且当起点参数 $a$ 小于终点参数 $b$ 时，
+\[
+ \symbfit{\tau}=\frac1{\sqrt{[x'(t)]^2+[y'(t)]^2+[z'(t)]^2}}\bigl(x'(t),y'(t),z'(t)\bigr).
+\]
+反之，
+\[
+ \symbfit{\tau}=-\frac1{\sqrt{[x'(t)]^2+[y'(t)]^2+[z'(t)]^2}}\bigl(x'(t),y'(t),z'(t)\bigr).
+\]
+\end{booktext}
+\begin{bookexample}[example-18-40]
+设 $L$ 是从点 $A(1,-1)$ 沿曲线 $x^2+y^2=-2y$（$y\ge-1$）到点 $B(-1,-1)$ 的有向曲线，
+$f(x)$ 是连续函数，计算
+\[
+ I=\int_L x[f(x)+1]\,\mathrm dy-\frac{y^2[f(x)+1]+2yf(x)}{\sqrt{1-x^2}}\,\mathrm dx.
+\]
+\bookrole{解}有向曲线 $L$ 的参数方程为
+$\begin{cases}x=\cos t,\\y=-1+\sin t\end{cases}$（$t$ 从0变到 $\pi$），于是
+\[
+ \begin{aligned}
+ \symbfit{\tau}&=\frac{(x'(t),y'(t))}{\sqrt{[x'(t)]^2+[y'(t)]^2}}=(-\sin t,\cos t)\\
+ &=(-1-y,x)=(-\sqrt{1-x^2},x)=(\cos\alpha,\cos\beta),
+ \end{aligned}
+\]
+所以
+\[
+\begin{aligned}
+ I&=\int_L x[f(x)+1]\,\mathrm dy-\frac{y^2[f(x)+1]+2yf(x)}{\sqrt{1-x^2}}\,\mathrm dx\\
+ &=\int_L\left\{-\frac{y^2[f(x)+1]+2yf(x)}{\sqrt{1-x^2}}\cos\alpha
+      +x[f(x)+1]\cos\beta\right\}\mathrm ds\\
+ &=\int_L\left\{-\frac{y^2[f(x)+1]+2yf(x)}{\sqrt{1-x^2}}(-\sqrt{1-x^2})
+      +x[f(x)+1]x\right\}\mathrm ds\\
+ &=\int_L[(x^2+y^2+2y)f(x)+x^2+y^2]\,\mathrm ds\\
+ &=\int_L(x^2+y^2)\,\mathrm ds=\int_L(-2y)\,\mathrm ds\\
+ &=2\int_0^\pi(1-\sin t)\,\mathrm dt=2\pi-4.
+\end{aligned}
+\]
+\end{bookexample}

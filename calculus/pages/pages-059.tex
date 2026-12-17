@@ -1,0 +1,56 @@
+% Source page: pages-059
+\begin{booktext}
+\begin{booknote}
+数学一、数学三的考生需注意：在前述条件下，
+$\displaystyle\sum_{n=1}^{\infty}\frac{n^q}{a^n}$、
+$\displaystyle\sum_{n=1}^{\infty}\frac{a^n}{n!}$、
+$\displaystyle\sum_{n=1}^{\infty}\frac{n!}{n^n}$ 均收敛，
+$\displaystyle\sum_{n=1}^{\infty}\frac{\ln^p n}{n^q}$ 在 $q>1$ 时收敛。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 如，$\displaystyle\lim_{n\to\infty}\frac{a^{n+1}}{(n+1)!}\cdot\frac{n!}{a^n}=0$，
+$\displaystyle\sum_{n=1}^{\infty}\frac{a^n}{n!}$ 收敛；
+
+\bookproseparagraph 再如，当 $\displaystyle\lim_{n\to\infty}\frac{(n+1)^q}{a^{n+1}}\cdot\frac{a^n}{n^q}=\frac1a<1$，即 $a>1$ 时，
+$\displaystyle\sum_{n=1}^{\infty}\frac{n^q}{a^n}$ 收敛；
+
+\bookproseparagraph 又如，当 $q>1$ 时，存在 $\varepsilon>0$，使得 $q-\varepsilon>1$，有
+ $\displaystyle\lim_{n\to\infty}\left(\frac{\ln^p n}{n^q}\Big/\frac1{n^{q-\varepsilon}}\right)
+=\lim_{n\to\infty}\frac{\ln^p n}{n^\varepsilon}=0$，
+又 $\displaystyle\sum_{n=1}^{\infty}\frac1{n^{q-\varepsilon}}$ 收敛，故
+$\displaystyle\sum_{n=1}^{\infty}\frac{\ln^p n}{n^q}$ 收敛。
+\end{bookcjkbody}
+\end{booknote}
+
+\begin{bookexample}[example-1-53]
+若极限 $\lim_{x\to+\infty}\frac{x^{10}}{x^\alpha-x^\alpha\left(1-\frac1x\right)^\alpha}$ 存在，求 $\alpha$ 的取值范围与此极限的值。
+
+\bookrole{解} 因为
+\[
+\lim_{x\to+\infty}\frac{x^{10}}{x^\alpha-x^\alpha\left(1-\frac1x\right)^\alpha}
+=\lim_{x\to+\infty}\frac{x^{10-\alpha}}{1-\left[1-\alpha\frac1x+o\left(\frac1x\right)\right]}
+=\lim_{x\to+\infty}\frac{x^{11-\alpha}}{\alpha+o(1)},
+\]
+\noindent 要使极限 $\lim_{x\to+\infty}\frac{x^{11-\alpha}}{\alpha+o(1)}$ 存在，必须 $\alpha\ge11$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $\alpha=11$ 时，
+\[\lim_{x\to+\infty}\frac{x^{10}}{x^\alpha-x^\alpha\left(1-\frac1x\right)^\alpha}=\frac1{11}\text{；}\]
+
+\bookproseparagraph 当 $\alpha>11$ 时，
+\[\lim_{x\to+\infty}\frac{x^{10}}{x^\alpha-x^\alpha\left(1-\frac1x\right)^\alpha}=0\text{。}\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\bookmapheading{limit_16}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 关于 $\infty-\infty$，亦有如下 4 点要注意：
+\end{bookcjkbody}
+\begin{bookcircleditems}
+\item \textbf{设函数 $f(x)$ 在 $|x|$ 充分大时有定义，则极限 $\lim_{x\to\infty}f(x)$ 存在的充分必要条件是极限 $\lim_{x\to+\infty}f(x)$ 和极限 $\lim_{x\to-\infty}f(x)$ 均存在且相等，即 $\lim_{x\to\infty}f(x)=a\Leftrightarrow\lim_{x\to+\infty}f(x)=\lim_{x\to-\infty}f(x)=a$。}
+\item \textbf{在 $\lim$ 局部中，见到 $f-f$ 函数，如三角函数、反三角函数、对数函数之差，考虑用拉格朗日中值定理处理后再计算。}
+\end{bookcircleditems}
+\begin{bookexample}[example-1-54]
+求 $\displaystyle I=\lim_{n\to\infty}n^2(\sqrt[n]{a}-\sqrt[n+1]{a})$，其中 $a>0$ 且 $a\ne1$。
+
+\bookrole{解} 对函数 $a^x$（$a>0$ 且 $a\ne1$）在区间 $[\dfrac1{n+1},\dfrac1n]$ 上应用拉格朗日中值定理，有

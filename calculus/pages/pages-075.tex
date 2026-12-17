@@ -1,0 +1,48 @@
+% Source page: pages-075
+\par 设 $0<x_k\le1\ (k>1)$，则 $0<x_{k+1}=\sqrt{x_k(2-x_k)}\le\frac12(x_k+2-x_k)=1$，由数学归纳法知，对任意正整数 $n>1$，都有 $0<x_n\le1$，即数列 $\{x_n\}$ 有界。
+
+再证明数列 $\{x_n\}$ 单调：当 $n>1$ 时，
+\[
+\frac{x_{n+1}}{x_n}=\sqrt{\frac2{x_n}-1}\ge1,
+\]
+即 $x_{n+1}\ge x_n\ (n>1)$，所以数列 $\{x_n\}\ (n>1)$ 单调增加。
+
+根据单调有界数列必有极限的准则知 $\lim_{n\to\infty}x_n$ 存在，设其为 $a$，则
+\[
+a=\lim_{n\to\infty}x_n=\lim_{n\to\infty}\sqrt{x_{n-1}(2-x_{n-1})}=\sqrt{a(2-a)},
+\]
+解得 $a=1$ 或 $a=0$（舍去）。故 $\lim_{n\to\infty}x_n=1$。
+\end{bookexample}
+
+\begin{bookcircleditems}[resume=seqMonotone]
+\item \textbf{根据题设提示（往往是第（1）问），判有界或单调。}
+\end{bookcircleditems}
+
+\begin{bookexample}[example-2-14]
+\begin{bookquestions}
+\item 证明对任意正整数 $n$，都有 $\frac1{n+1}<\ln\left(1+\frac1n\right)<\frac1n$ 成立；
+\item 设 $a_n=1+\frac12+\cdots+\frac1n-\ln n\ (n=1,2,\ldots)$，证明数列 $\{a_n\}$ 收敛。
+\end{bookquestions}
+\bookrole{证}\bookanswerstep\label{seq-214-first}令 $f(x)=\ln x\ (x>0)$。对任意正整数 $n$，根据拉格朗日中值定理，得
+\[
+\ln\left(1+\frac1n\right)=\ln(1+n)-\ln n=\frac1\xi,
+\]
+其中 $n<\xi<n+1$，所以 $\frac1{n+1}<\ln\left(1+\frac1n\right)<\frac1n$。
+
+\bookanswerstep 由（\ref{seq-214-first}）知，当 $n\ge1$ 时，有
+\[
+a_{n+1}-a_n=\frac1{n+1}-\ln\left(1+\frac1n\right)<0,
+\]
+\[
+\begin{aligned}
+a_n&=1+\frac12+\cdots+\frac1n-\ln n
+>\ln(1+1)+\ln\left(1+\frac12\right)+\cdots+\ln\left(1+\frac1n\right)-\ln n\\
+&=\ln(1+n)-\ln n>0,
+\end{aligned}
+\]
+故数列 $\{a_n\}$ 单调减少且有下界，所以数列 $\{a_n\}$ 收敛。
+\end{bookexample}
+
+\end{booktext}
+\begin{booknote}
+更一般地，设 $f(x)$ 为 $(0,+\infty)$ 上连续单调减少的正值函数，$a_n=\sum_{k=1}^n f(k)-\int_1^n f(x)\mathrm dx$，则数列 $\{a_n\}$ 收敛。

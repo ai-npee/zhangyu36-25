@@ -1,0 +1,59 @@
+% Original printed 519 / physical 536. Closes 18.32, starts Green and 18.33.
+$A$ 对应 $x=\frac\pi2$。
+
+因为
+\[
+ \begin{aligned}
+ I&=\int_L\cos^2y\,\mathrm dx-\sin^2x\,\mathrm dy\\
+ &=\oint_{L+L_1}\cos^2y\,\mathrm dx-\sin^2x\,\mathrm dy
+  -\int_{L_1}\cos^2y\,\mathrm dx-\sin^2x\,\mathrm dy,
+ \end{aligned}
+\]
+且
+\[
+ \begin{aligned}
+ \oint_{L+L_1}\cos^2y\,\mathrm dx-\sin^2x\,\mathrm dy
+   &=\iint_{\triangle ABC}(-2\sin x\cos x+2\sin y\cos y)\,\mathrm dx\mathrm dy=0,\\
+ \int_{L_1}\cos^2y\,\mathrm dx-\sin^2x\,\mathrm dy
+   &=\int_{-\frac\pi2}^{\frac\pi2}[\cos^2(-x)+\sin^2x]\,\mathrm dx
+     =\int_{-\frac\pi2}^{\frac\pi2}\mathrm dx=\pi,
+ \end{aligned}
+\]
+所以 $I=-\pi$。
+\end{bookexample}
+
+\TripleLineType{green}{格林公式。}
+设平面有界闭区域 $D$ 由分段光滑曲线 $L$ 围成，$P(x,y)$、$Q(x,y)$ 在 $D$ 上具有一阶连续偏导数，
+$L$ 取正向，则
+\[
+ \oint_LP(x,y)\,\mathrm dx+Q(x,y)\,\mathrm dy
+ =\iint_D\left(\TripleLineGreen\right)\mathrm d\sigma.
+\]
+\TripleLineSideFig{.77}
+ {（如图所示，所谓 $L$ 取正向，是指当一个人沿着 $L$ 的这个方向前进时，左手始终在
+ $L$ 所围成的 $D$ 内。）}
+ {\TripleLinePositive}
+
+\bookcircled{1}{\zhangyuHei 曲线封闭且无奇点在其内部，直接用格林公式。}\par
+若给的是封闭曲线的曲线积分 \(\displaystyle\oint_L\TripleLinePD\)，可以检验 $P$ 和 $Q$
+是否满足“在该封闭曲线所包围的区域 $D$ 内，$P$ 和 $Q$ 具有一阶连续偏导数”。
+若满足，则可用格林公式
+\[
+ \oint_L\TripleLinePD=\iint_D\left(\TripleLineGreen\right)\mathrm d\sigma,
+\]
+计算之。这里要求 $L$ 为 $D$ 的边界，且正向。
+
+\begin{bookexample}[example-18-33]
+设正向闭曲线 $L$ 的方程为 $|x|+|ay|=1\ (a>0)$，若曲线积分
+\(\displaystyle\oint_L\frac{\mathrm dx+4x\,\mathrm dy}{|x|+|ay|+2}=\frac43\)，则
+$a=\underline{\hspace{11mm}}$。
+\bookrole{解} 应填 $2$。
+\TripleLineSideFig{.74}
+ {设 $D$ 是曲线 $L$ 围成的菱形区域（见图），则
+ \[
+  I=\oint_L\frac{\mathrm dx+4x\,\mathrm dy}{|x|+|ay|+2}
+  =\frac13\oint_L\mathrm dx+4x\,\mathrm dy
+  =\frac13\iint_D4\,\mathrm dx\mathrm dy
+  =\frac43\cdot\frac1{2a}\cdot4=\frac43,
+ \]}
+ {\TripleLineDiamond}

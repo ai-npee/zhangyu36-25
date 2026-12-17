@@ -1,0 +1,56 @@
+% 2025 source physical 237, printed 220.
+\[
+ =n\int_0^{+\infty}x^{n-1}\mathrm e^{-x}\,\mathrm dx=na_{n-1},\quad n=1,2,\ldots,
+\]
+故 $a_n=na_{n-1}=n(n-1)a_{n-2}=\cdots=n(n-1)\cdots1=n!\quad(n=1,2,\ldots)$。
+\end{bookexample}
+
+\IntCalcSection{5}{有理函数的积分}{有理函数的积分}
+\begin{booktext}
+形如 $\displaystyle\int\frac{P_n(x)}{Q_m(x)}\,\mathrm dx\ (n<m)$ 的积分称为有理函数的积分，其中 $P_n(x)$，$Q_m(x)$ 分别是 $x$ 的 $n$ 次多项式和 $m$ 次多项式。
+
+四个简单积分（部分分式的积分）：
+\end{booktext}
+\begin{bookcircleditems}
+\item $\displaystyle\int\frac{A}{ax+b}\,\mathrm dx=\frac{A}{a}\ln|ax+b|+C$。
+\item $\displaystyle\int\frac{A}{(ax+b)^k}\,\mathrm dx
+        =\frac{A}{a(1-k)}\frac{1}{(ax+b)^{k-1}}+C,\quad k>0\text{ 且 }k\ne1$。
+\item $\displaystyle\int\frac{Bx+C}{px^2+qx+r}\,\mathrm dx\quad(q^2-4pr<0)$。
+
+如
+\[
+ \int\frac{x+1}{x^2+x+1}\,\mathrm dx
+ =\frac12\int\frac{2x+1}{x^2+x+1}\,\mathrm dx
+   +\frac12\int\frac1{\left(x+\frac12\right)^2+\left(\frac{\sqrt3}2\right)^2}\,\mathrm dx.
+\]
+\item $\displaystyle\int\frac{Bx+C}{(px^2+qx+r)^k}\,\mathrm dx
+ \quad(q^2-4pr<0,\ k>0\text{ 且 }k\ne1)$。
+
+如
+\[
+ \int\frac{x+1}{(x^2+x+1)^k}\,\mathrm dx
+ =\frac12\int\frac{2x+1}{(x^2+x+1)^k}\,\mathrm dx
+ +\frac12\int\frac1{\left[\left(x+\frac12\right)^2+\left(\frac{\sqrt3}2\right)^2\right]^k}\,\mathrm dx.
+\]
+\end{bookcircleditems}
+
+\begin{bookexample}[example-9-15]
+求不定积分 $\displaystyle\int\frac{x^3+1}{x^3-5x^2+6x}\,\mathrm dx$。
+
+\bookrole{解}
+$\dfrac{x^3+1}{x^3-5x^2+6x}=1+\dfrac{5x^2-6x+1}{x^3-5x^2+6x}$。由于 $x^3-5x^2+6x=x(x-2)(x-3)$，故可设
+\[
+ \frac{5x^2-6x+1}{x^3-5x^2+6x}=\frac Ax+\frac B{x-2}+\frac C{x-3},
+\]
+即
+\[
+ \frac{5x^2-6x+1}{x^3-5x^2+6x}
+ =\frac{A(x-2)(x-3)+Bx(x-3)+Cx(x-2)}{x^3-5x^2+6x},
+\]
+所以
+\[
+ 5x^2-6x+1=A(x-2)(x-3)+Bx(x-3)+Cx(x-2).
+\]
+令 $x=0$，得 $6A=1$，即 $A=\dfrac16$；令 $x=2$，得 $-2B=9$，即 $B=-\dfrac92$；
+令 $x=3$，得 $3C=28$，即 $C=\dfrac{28}3$。所以
+% Example 9.15 continues on p221.

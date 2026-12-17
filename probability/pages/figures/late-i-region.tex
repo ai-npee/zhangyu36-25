@@ -1,0 +1,16 @@
+% Real chapter 9 rejection regions, as printed 116–117. Reuse the same critical distances in line labels and formulas.
+\newcommand\pbLateITwoAxis[1]{\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt,font=\pbsize{7.3}{7.9}},line width=.4bp]
+ \draw(-29,0)--(29,0) (0,0)--(0,1.4) (-13,1.2)--(-13,-1.2)--(-14,-1.2) (-13,1.2)--(-14,1.2) (13,1.2)--(13,-1.2)--(14,-1.2) (13,1.2)--(14,1.2);
+ \draw[line width=1bp](-29,0)--(-13,0) (13,0)--(29,0);
+ \node at(-29,0){\strut(}; \node at(29,0){\strut)};
+ \node[below=.8mm]at(-29,0){$-\infty$};\node[below=.8mm]at(29,0){$+\infty$};\node[below=.8mm]at(0,0){$\mu_0$};
+ \node[below=1.25mm]at(-13,0){$\mu_0-#1$};\node[below=1.25mm]at(13,0){$\mu_0+#1$};
+\end{tikzpicture}}
+\newcommand\pbLateIOneAxis[2]{（或写$\mu=\mu_0$）\qquad\qquad\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt,font=\pbsize{7.3}{7.9}},baseline=-.8mm,line width=.4bp]
+ \draw(-18,0)--(18,0) ({-7*#1},0)--({-7*#1},1.1) ({6*#1},1)--({5*#1},1)--({5*#1},-1)--({6*#1},-1);
+ \draw[line width=1bp]({5*#1},0)--({18*#1},0);
+ \node at({18*#1},0){\ifnum#1=1 )\else (\fi};
+ \node[below=.85mm]at({18*#1},0){$\ifnum#1=1 +\else -\fi\infty$};
+ \node[below=.85mm]at({-7*#1},0){$\mu_0$};
+ \node[below=1.15mm]at({5*#1},0){$\mu_0\ifnum#1=1+\else-\fi #2$};
+\end{tikzpicture}}

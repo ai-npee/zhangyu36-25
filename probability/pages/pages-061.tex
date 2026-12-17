@@ -1,0 +1,55 @@
+% source-page: pages-061
+\pbturn
+\renewcommand\pbheadright{probHeadE}
+\begin{probmap}{76}{118}{1450}
+\pbRail{118}{145}{1542}
+\draw[pbwire](614,180)--(614,210) (251,265)--(251,210)--(855,210)--(855,262) (625,210)--(625,264)
+ (1065,229)--(1065,262) (250,360)--(250,379) (855,356)--(855,376)
+ (625,324)--(625,355) (524,378)--(524,355)--(724,355)--(724,378) (524,429)--(524,448);
+\pbMapHeader{608}{154}{440}{pbMapECC}{pbECC}{（连续型，连续型）$\to$连续型}
+\stepcounter{pbminor}
+\node[pbsmall,pbframe,minimum width=33.4mm,minimum height=13.75mm]at(1070,176)
+ {\phantomsection\label{pbMapEDC}\ProbLink{pbEDC}{\shortstack[c]{\arabic{pbmajor}.\arabic{pbminor}\enspace（离散型，连\\[6bp]续型）$\to$连续型}}};
+\pbEDash{251}{312}{136}{96}{pbECDF}{分布\\[5bp]函数法}
+\pbEDash{626}{294}{138}{62}{pbEChange}{换元法}
+\pbEDash{855}{309}{159}{96}{pbEExtreme}{最值函数\\[5bp]的分布}
+\pbECard{1070}{308}{253}{95}{pbEDC}{\shortstack[c]{$X\sim p_i,Y\sim f_Y(y),$\\[4bp]$Z=g(X,Y)$}}
+\pbECard{246}{477}{233}{196}{pbECDF}{$\begin{pbAligned}
+ &F_Z(z)\\[4bp]
+ &=P\{g(X,Y)\leqslant z\}\\[4bp]
+ &=\iint\limits_{g(x,y)\leqslant z}f(x,y)\mathrm dx\mathrm dy
+\end{pbAligned}$}
+\pbEDash{523}{404}{139}{53}{pbEChange}{思想方法}
+\pbECard{517}{542}{284}{189}{pbEChange}{\shortstack[c]{$f(u)={}$\\[3bp]$\pbEall f[x(u,v),y(u,v)]\cdot{}$\\[4bp]$|J|\,\mathrm dv,J=\dfrac{\partial(x,y)}{\partial(u,v)}$}}
+\pbECard{726}{451}{120}{148}{probexEAB}{\shortstack[c]{可直接推\\[6bp]出卷积公\\[6bp]式见例\,\ref*{probexEAB}}}
+\node[font=\kaishu\pbsize{7.95}{10.4},text=pbblue,align=left,inner sep=0pt] at(726,581){并不需记公\\式，不需想\\过程．};
+\pbECard{996}{474}{401}{198}{pbEExtreme}{$\begin{pbAligned}
+ F_{\max}(z)&=P\{\max\{X,Y\}\leqslant z\}\\[2bp]
+ &=P\{X\leqslant z,Y\leqslant z\}=F(z,z)\\[2bp]
+ F_{\min}(z)&=P\{\min\{X,Y\}\leqslant z\}\\[2bp]
+ &=F_X(z)+F_Y(z)-F(z,z)
+\end{pbAligned}$}
+\draw[pbwire](664,750)--(664,780) (378,814)--(378,780)--(976,780)--(976,811)
+ (383,874)--(383,910) (962,873)--(962,907);
+\pbMenu{656}{710}{229}{pbEOneMany}{一维$\to$多维}{\pbTip{912}{770}{701}}
+\pbEDash{382}{844}{394}{61}{pbEOneDD}{离散型$\to$（离散型，离散型）}
+\pbEDash{962}{841}{381}{62}{pbEOneCD}{连续型$\to$（离散型，离散型）}
+\pbECard{378}{971}{423}{124}{pbEOneDD}{$X\sim p_i\ ,\ \pbEU{g(X)}{h(X)}\Rightarrow(U,V)\sim q_{ij}$}
+\pbECard{966}{969}{464}{124}{pbEOneCD}{$X\sim f(x)\ ,\ \pbEU{g(X)}{h(X)}\Rightarrow(U,V)\sim p_{ij}$}
+\draw[pbwire](666,1147)--(666,1168) (298,1208)--(298,1168)--(1042,1168)--(1042,1206) (675,1168)--(675,1207)
+ (298,1350)--(298,1396) (675,1351)--(675,1395) (1046,1348)--(1046,1394);
+\pbMenu{655}{1106}{242}{pbEManyMany}{多维$\to$多维}{\pbTip{915}{776}{1101}}
+\pbEDash{303}{1279}{303}{143}{pbEMultiDD}{（离散型，离散型）\\[5bp]$\to$（离散型，离散型）}
+\pbEDash{675}{1279}{326}{144}{pbEMultiCC}{（连续型，连续型）$\to$\\[5bp]（离散型，离散型）\\[5bp]或（连续型，连续型）}
+\pbEDash{1043}{1277}{303}{142}{pbEMultiDC}{（离散型，连续型）$\to$\\[6bp]（离散型，离散型）}
+\pbECard{301}{1475}{316}{160}{pbEMultiDD}{$\begin{pbAligned}&(X,Y)\sim p_{ij}\ ,\\[3bp]&\pbEUV\Rightarrow(U,V)\sim q_{ij}\end{pbAligned}$}
+\pbECard{675}{1475}{408}{160}{pbEMultiCC}{$\begin{pbAligned}&(X,Y)\sim f(x,y)\ ,\\[3bp]&\pbEUV\Rightarrow(U,V)\sim p_{ij}\text{或}f(u,v)\end{pbAligned}$}
+\pbECard{1043}{1474}{315}{160}{pbEMultiDC}{$\begin{pbAligned}&X\sim p_i\ ,\ Y\sim f_Y(y)\ ,\\[3bp]&\pbEUV\Rightarrow(U,V)\sim q_{ij}\end{pbAligned}$}
+\end{probmap}
+\pbgap{11}
+\pbsec{pbEManyOne}{\texorpdfstring{多维$\to$一维}{多维→一维}}
+\pbBTopic{pbEDD}{\texorpdfstring{（离散型，离散型）$\to$离散型}{（离散型，离散型）→离散型}}
+\begin{booktext}
+\setcounter{pbBtype}{0}
+\indent\pbBInline\phantomsection\label{pbEDDjoint}$(X,Y)\sim p_{ij}$，$Z=g(X,Y)$，有$Z\sim q_i$．
+\end{booktext}

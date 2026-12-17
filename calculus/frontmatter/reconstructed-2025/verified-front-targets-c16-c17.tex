@@ -1,0 +1,43 @@
+% Audited source map roots of Lectures 16 and 17; this module is used by
+% this umbrella only. Do not infer a task counterpart from a lecture title.
+% The listed PDF scan/printed pairs are 426/409, 457/440, 472/455,
+% 475/458, and 480/463; compare their exact originals with scan 017.
+\BookFrontRegisterTarget{research-c16-series-convergence}{book2025-body-research-c16-series-convergence}
+\BookFrontRegisterTarget{research-c16-power-sum}{book2025-body-research-c16-power-sum}
+\BookFrontRegisterTarget{research-c16-power-expansion}{book2025-body-research-c16-power-expansion}
+\BookFrontRegisterTarget{research-c16-fourier}{book2025-body-research-c16-fourier}
+\BookFrontRegisterTarget{research-c17-multivariate-point}{book2025-body-research-c17-multivariate-point}
+\ExplSyntaxOn
+\int_new:N \g_gaoshu_research_true_source_int
+\cs_new_eq:NN \gaoshu_front_source_original:n \gaoshu_input_source:n
+\cs_set_protected:Npn \gaoshu_input_source:n #1
+  {
+    \int_gset:Nn \g_gaoshu_research_true_source_int {#1}
+    \gaoshu_front_source_original:n {#1}
+  }
+\prop_new:N \g_gaoshu_later_research_drawn_prop
+\cs_new_protected:Npn \gaoshu_mark_later_research_map:nn #1 #2
+  {
+    \prop_if_in:NnTF \g_gaoshu_later_research_drawn_prop {#1}
+      { \PackageError{bookfront}{Duplicate~audited~map~root~'#1'}{Inspect~the~source~map~boundary.} }
+      {
+        \prop_gput:Nnn \g_gaoshu_later_research_drawn_prop {#1}{#2}
+        \BookResearchMapCard{#1}{#2}
+      }
+  }
+\AddToHook{env/bookguidedmap/end}[bookfront-16-17-native-roots]
+  {
+    \int_case:nn {\g_gaoshu_research_true_source_int}
+      {
+        {409}{\gaoshu_mark_later_research_map:nn {c16-series-convergence}{goal}}
+        {440}{\gaoshu_mark_later_research_map:nn {c16-power-sum}{goal}}
+        {455}{\gaoshu_mark_later_research_map:nn {c16-power-expansion}{root}}
+        {458}{\gaoshu_mark_later_research_map:nn {c16-fourier}{main}}
+        {463}{\gaoshu_mark_later_research_map:nn {c17-multivariate-point}{m17goal}}
+      }
+  }
+\AtEndDocument{
+  \int_compare:nNnF {\prop_count:N \g_gaoshu_later_research_drawn_prop} = {5}
+    { \PackageError{bookfront}{Audited~later~map~root~not~emitted}{Check~source~page~registration.} }
+}
+\ExplSyntaxOff

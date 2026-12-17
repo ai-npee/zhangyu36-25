@@ -1,0 +1,72 @@
+% Physical 414 / print 397. Continues 15.19 and reconstructs the known relation graphic in 15.20.
+\bookrole{解}
+\[
+ y'=\frac{\mathrm dy}{\mathrm dx}=\frac{\mathrm dy}{\mathrm dt}\cdot
+ \frac{1}{\dfrac{\mathrm dx}{\mathrm dt}}=-\frac{1}{\sin t}\frac{\mathrm dy}{\mathrm dt},
+\]
+\[
+ \begin{aligned}
+ y''&=\frac{\mathrm d^2y}{\mathrm dx^2}
+ =\frac{\mathrm d}{\mathrm dt}\left(\frac{\mathrm dy}{\mathrm dx}\right)\cdot
+   \frac{1}{\dfrac{\mathrm dx}{\mathrm dt}}\\
+ &=\left(\frac{\cos t}{\sin^2 t}\frac{\mathrm dy}{\mathrm dt}
+       -\frac{1}{\sin t}\frac{\mathrm d^2y}{\mathrm dt^2}\right)
+       \left(-\frac{1}{\sin t}\right)\\
+ &=\frac{1}{\sin^2 t}\frac{\mathrm d^2y}{\mathrm dt^2}
+    -\frac{\cos t}{\sin^3 t}\frac{\mathrm dy}{\mathrm dt},
+ \end{aligned}
+\]
+将 $y'$，$y''$ 代入原方程，得
+\[
+ (1-\cos^2 t)\left(\frac{1}{\sin^2 t}\frac{\mathrm d^2y}{\mathrm dt^2}
+ -\frac{\cos t}{\sin^3 t}\frac{\mathrm dy}{\mathrm dt}\right)
+ +\frac{\cos t}{\sin t}\frac{\mathrm dy}{\mathrm dt}+y=0,
+\]
+即
+\[
+ \frac{\mathrm d^2y}{\mathrm dt^2}+y=0,
+\]
+其特征方程为 $\lambda^2+1=0$，解得 $\lambda=\pm\mathrm i$，于是此方程的通解为
+\[
+ y=C_1\cos t+C_2\sin t,
+\]
+从而原方程的通解为
+\[
+ y=C_1x+C_2\sqrt{1-x^2}.
+\]
+\begin{booktext}
+由 $\left.y\right|_{x=0}=1$，$\left.y'\right|_{x=0}=2$，得 $C_1=2$，$C_2=1$，
+故所求方程的特解为 $y=2x+\sqrt{1-x^2}$。
+\end{booktext}
+\end{bookexample}
+
+\bookneedspace{26mm}
+\begin{bookexample}[example-15-20]
+以 $u=\dfrac yx$ 变换方程 $x^2y''+(x^2-2x)y'+(2-x-2x^2)y=10x^3$，并求其通解。
+\par\addvspace{8mm}
+\bookrole{解}由 $u=\dfrac yx$，得
+$\bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+   width=41mm,gap=2.5mm,side-gap=5mm]{y=ux}{\OdeFifteenRelationCue}$，则
+\[
+ y'=u+u'x,\quad y''=u'+u''x+u'=2u'+u''x,
+\]
+将 $y$，$y'$，$y''$ 代入原式有
+\[
+ x^2(2u'+xu'')+(x^2-2x)(u+xu')+(2-x-2x^2)xu=10x^3,
+\]
+整理可得
+\[
+ x^3u''+x^3u'-2x^3u=10x^3,
+\]
+即
+\[
+ u''+u'-2u=10,
+\]
+该微分方程为二阶常系数非齐次线性微分方程，对应齐次方程的特征方程为 $r^2+r-2=0$，
+解得 $r=-2,\,1$，则齐次方程的通解为 $u_C=C_1\mathrm e^{-2x}+C_2\mathrm e^x$。
+\begin{booktext}
+设方程的特解 $u^*=C$，代入方程得 $-2C=10$，解得 $C=-5$，则微分方程的特解为 $u^*=-5$，
+通解为 $u=C_1\mathrm e^{-2x}+C_2\mathrm e^x-5$。故原方程的通解为
+$y=x(C_1\mathrm e^{-2x}+C_2\mathrm e^x-5)$。
+\end{booktext}
+\end{bookexample}

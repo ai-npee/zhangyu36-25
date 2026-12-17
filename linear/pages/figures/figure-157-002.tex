@@ -1,0 +1,10 @@
+% O附近数据群，A在椭圆中、B为椭圆外离群点。
+\par\nobreak\nointerlineskip\hbox to \linewidth{\hfill\smash{\raisebox{-6mm}{\phantomsection\label{quad_fig_outlier}%
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.38bp,font=\LAsize{8}{10},inner sep=.4bp]
+ \draw[->,>={Stealth[length=3.6bp,width=3.4bp]}](-14,-9)--(14,-9);
+ \draw[rotate=-16](1,0)ellipse[x radius=9.9mm,y radius=5.7mm];
+ \foreach \x/\y in {-5/3,-4/2.9,-3/3.4,-2/3.2,-.7/3,-1.8/2,-.4/1.3,-3.3/1.9,-4.9/1.2,-5/.5,-3.4/-.2,-1.7/-.1,-.5/.3,-4/-1.4,-2.9/-1.3,-2.9/-3,-1.8/-2.6}
+ \fill(\x,\y)circle[radius=.21mm];
+ \fill(8.5,-3)circle[radius=.23mm]node[right=1.6mm]{$A$};
+ \fill(-1.6,7.4)circle[radius=.23mm]node[right=.9mm]{$B$};
+\end{tikzpicture}}}}\par

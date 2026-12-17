@@ -1,0 +1,59 @@
+% source-page: pages-079; physical 95; folio visually checked.
+\pbturn
+\pbBTopic{pbFMeanSplit}{分解}
+\begin{booktext}
+若$X=X_1+X_2+\cdots+X_n$，则$EX=EX_1+EX_2+\cdots+EX_n$．
+\end{booktext}
+\begin{bookexample}[probexFAE]
+设随机变量$X$服从参数为$\lambda$的指数分布，$Y=[X],Z=\{X\}$分别是$X$的整数部分和小数部分．求$EY$和$EZ$．
+\begin{booksolution}
+\pbBSolAnchor{probexFAE}由\pbFMex{probexCAC}{3.3}可知$Y+1$服从参数为$1-\mathrm e^{-\lambda}$的几何分布．则
+\pbgap{4}
+\pbeq{E(Y+1)=\frac1{1-\mathrm e^{-\lambda}},EY=\frac1{1-\mathrm e^{-\lambda}}-1=\frac1{\mathrm e^\lambda-1}\ .}
+\pbgap{5}
+由题意，有
+\pbgap{5}
+\pbeq{X=Y+Z,}
+\noindent 于是
+\pbgap{5}
+\pbeq{EZ=EX-EY=\frac1\lambda-\frac1{\mathrm e^\lambda-1}=\frac{\mathrm e^\lambda-1-\lambda}{\lambda(\mathrm e^\lambda-1)}.}
+\end{booksolution}
+\begin{booknote}[before skip=7bp,after skip=9bp,top=6bp,bottom=6bp]
+由$EX=EY+EZ$，巧妙回避了求$Z$的分布的难题，而$Y$，$Z$满足上式也并无独立性要求．
+\end{booknote}
+\end{bookexample}
+\pbgap{11}
+\pbBTopic{pbFMeanProp}{性质}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbFMeanConst}$\,Ea=a\ ,\quad E(EX)=EX\ .$
+\pbgap{3}
+\pbRule{pbFMeanLinear}$\,E(aX+bY)=aEX+bEY\ ,\quad\pbFMeanlin\ .$
+\pbgap{4}
+\pbRule{pbFMeanInd}若$X$，$Y$相互独立，则$E(XY)=EXEY$．
+\end{booktext}
+\pbgap{16}
+\pbsec{pbFVar}{方差}
+\pbgap{7}
+\pbBTopic{pbFVarX}{\texorpdfstring{$X$}{X}}
+\pbBHeading{pbFVarDef}{定义}
+\begin{booktext}
+$DX=\pbFMdef$，$X$的方差就是$Y=(X-EX)^2$的数学期望．
+\end{booktext}
+\pbBHeading{pbFVarMethod}{定义法}
+\begin{booktext}
+$\pbBSystem{\displaystyle X\sim p_i\Rightarrow DX=\pbFMdef=\sum_i(x_i-EX)^2p_i,\\[5bp]
+ \displaystyle X\sim f(x)\Rightarrow DX=\pbFMdef=\pbFMint(x-EX)^2 f(x)\mathrm dx.}$
+\end{booktext}
+\pbBHeading{pbFVarFormula}{公式法}
+\begin{booktext}
+$DX=E(X^2)-(EX)^2$．
+\end{booktext}
+\pbBTopic{pbFVarExtreme}{最值}
+\begin{booktext}
+接“\ProbLink{pbFMean}{一、数学期望}”的“\ProbLink{pbFMeanExtreme}{4. 最值}”，有
+\pbgap{4}
+\noindent\hspace*{2em}$\displaystyle E(Y^2)=\pbFMint y^2f_Y(y)\mathrm dy\Rightarrow DY=E(Y^2)-(EY)^2$；\par
+\pbgap{4}
+\noindent\hspace*{2em}$\displaystyle E(Z^2)=\pbFMint z^2f_Z(z)\mathrm dz\Rightarrow DZ=E(Z^2)-(EZ)^2$．
+\end{booktext}

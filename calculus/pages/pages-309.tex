@@ -1,0 +1,66 @@
+% 2025 scan physical p326, printed p309. Continues example 13.16.
+\[
+\begin{aligned}
+\lim_{\substack{x\to0\\y\to0}}f'_x(x,y)
+&=\lim_{\substack{x\to0\\y\to0}}\left(2x\sin\frac1{x^2+y^2}
+ -\frac{2x}{x^2+y^2}\cos\frac1{x^2+y^2}\right)\\
+&=\lim_{\substack{x\to0\\y\to0}}
+ \left(-\frac{2x}{x^2+y^2}\cos\frac1{x^2+y^2}\right).
+\end{aligned}
+\]
+\bookproseparagraph 当 $(x,y)$ 沿 $y=x$ 趋于 $(0,0)$ 点时，
+$\displaystyle\lim_{\substack{x\to0\\y=x}}\left(-\frac{2x}{x^2+y^2}\cos\frac1{x^2+y^2}\right)
+=\lim_{x\to0}\left(-\frac1x\cos\frac1{2x^2}\right)$ 不存在，
+故 $\displaystyle\lim_{\substack{x\to0\\y\to0}}f'_x(x,y)$ 不存在，故 $f'_x(x,y)$ 在 $(0,0)$ 处不连续，
+同理 $f'_y(x,y)$ 在 $(0,0)$ 处不连续。
+
+\bookproseparagraph 又
+\[
+\begin{aligned}
+&\lim_{\substack{\Delta x\to0\\\Delta y\to0}}
+ \left|\frac{f(\Delta x,\Delta y)-f(0,0)-f'_x(0,0)\cdot\Delta x-f'_y(0,0)\cdot\Delta y}
+ {\sqrt{(\Delta x)^2+(\Delta y)^2}}\right|\\
+&\qquad=\lim_{\substack{\Delta x\to0\\\Delta y\to0}}\sqrt{(\Delta x)^2+(\Delta y)^2}
+ \sin\frac1{(\Delta x)^2+(\Delta y)^2}=0,
+\end{aligned}
+\]
+故 $f(x,y)$ 在 $(0,0)$ 处可微。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-17]
+函数 $f(x,y)=\bookpiecewise{xy\sin\dfrac1y,&y\ne0,\\0,&y=0}$，
+在 $(0,0)$ 处\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{可微，关于 $y$ 的偏导数 $f'_y(x,y)$ 连续}
+{可微，关于 $y$ 的偏导数 $f'_y(x,y)$ 不连续}
+{不可微，关于 $y$ 的偏导数 $f'_y(x,y)$ 连续}
+{不可微，关于 $y$ 的偏导数 $f'_y(x,y)$ 不连续}
+\bookrole{解}应选（B）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题意可知
+\[
+f'_x(x,y)=\bookpiecewise{y\sin\dfrac1y,&y\ne0,\\0,&y=0,}\quad
+f'_y(x,y)=\bookpiecewise{x\sin\dfrac1y-\dfrac xy\cos\dfrac1y,&y\ne0,\\
+0,&x=0,\ y=0,\\\text{不存在},&x\ne0,\ y=0.}
+\]
+\bookproseparagraph $f'_y(x,y)$ 在 $(0,0)$ 的邻域内存在无意义的点，故 $f'_y(x,y)$ 在 $(0,0)$ 处不连续。又
+\[
+\begin{aligned}
+&\left|\frac{f(\Delta x,\Delta y)-f(0,0)-f'_x(0,0)\cdot\Delta x-f'_y(0,0)\cdot\Delta y}
+ {\sqrt{(\Delta x)^2+(\Delta y)^2}}\right|\\
+&=\frac{|\Delta x\Delta y|}{\sqrt{(\Delta x)^2+(\Delta y)^2}}\sin\frac1{|\Delta y|}
+ \leq\frac{|\Delta x\Delta y|}{\sqrt{2|\Delta x\Delta y|}}\sin\frac1{|\Delta y|}\to0\quad(\rho\to0),
+\end{aligned}
+\]
+故 $f(x,y)$ 在 $(0,0)$ 处可微。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-18]
+设函数 $f(x,y)=\bookpiecewise{xy\,\dfrac{x^2-y^2}{x^2+y^2},&x^2+y^2\ne0,\\0,&x^2+y^2=0,}$，
+则\bookchoiceblank。
+\bookchoices[mode=two,label=paren,content=math]
+{f''_{xy}(0,0)=1,\ f''_{yx}(0,0)=1}{f''_{xy}(0,0)=1,\ f''_{yx}(0,0)=-1}
+{f''_{xy}(0,0)=-1,\ f''_{yx}(0,0)=1}{f''_{xy}(0,0)=-1,\ f''_{yx}(0,0)=-1}
+\bookrole{解}应选（C）。

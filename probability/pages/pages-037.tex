@@ -1,0 +1,40 @@
+% source-page: pages-037
+\ifpbfolioalign\tcbbreak\fi
+\pbgap{6}
+\pbBLead{若$X\sim N(0,1)$，则}{\Phi(-x)=1-\Phi(x)\ ;\quad 
+ \bookprintedmathcue[annotation-layout=overlay,direction=right,flow=toward-note,gap=5mm,side-gap=7.5mm,width=41mm]{\Phi(0)=\dfrac12\ ;}{说明正态分布取值的集中性\\$\Phi(6)=0.999\,999\,999$}}
+\pbeq{P\{|X|\leqslant a\}=2\Phi(a)-1(a>0)\ ;}
+\noindent 这里有几个数据：
+\pbeq{\begin{pbAligned}
+ P\{|X|\leqslant3\}&=2\Phi(3)-1=0.997\,4;\\
+ P\{|X|\leqslant2\}&=2\Phi(2)-1=0.954\,5;\\
+ P\{|X|\leqslant1\}&=2\Phi(1)-1=0.682\,7,
+\end{pbAligned}}
+\noindent 很重要．
+\pbeq{P\{|X|>a\}=2[1-\Phi(a)](a>0)\ .}
+\pbBType\phantomsection\label{pbBStdRule}标准化．
+\pbBLead{若$X\sim N(\mu,\sigma^2)$，则}{\begin{pbAligned}[t]
+ &\frac{X-\mu}{\sigma}\sim N(0,1)\ ,\\[5bp]
+ &F(x)=P\{X\leqslant x\}=\Phi\left(\frac{x-\mu}\sigma\right),\\[5bp]
+ &P\{a\leqslant X\leqslant b\}=\Phi\left(\frac{b-\mu}\sigma\right)-\Phi\left(\frac{a-\mu}\sigma\right),\\[5bp]
+ &P\{\mu-\sigma\leqslant X\leqslant\mu+\sigma\}=2\Phi(1)-1\ ,
+\end{pbAligned}}
+\noindent 同样，$P\{|X-\mu|\leqslant3\sigma\}=0.997\,4$；\ $P\{|X-\mu|\leqslant2\sigma\}=0.954\,5$；\ $P\{|X-\mu|\leqslant\sigma\}=0.682\,7$，在处理实际问题中是重要的尺度．
+\pbeq{P\{\mu-k\sigma\leqslant X\leqslant\mu+k\sigma\}=2\Phi(k)-1(k>0)\ .}
+\pbBType 含参数的概率密度的结构．\par
+\noindent 设函数$f(x)=k\mathrm e^{-(ax^2+bx+c)}$，$x\in(-\infty,+\infty)(a>0)$，则
+\pbeq{ax^2+bx+c=a\left[\left(x+\frac b{2a}\right)^2+\frac{4ac-b^2}{4a^2}\right],}
+\noindent 且$k=\sqrt{\dfrac a\pi}\mathrm e^{\frac{4ac-b^2}{4a}}$，如$f(x)=k\mathrm e^{-\left(\frac{x^2}4+\frac x2+\frac14\right)}$，则
+\pbeq{\begin{pbAligned}
+ \frac{x^2}4+\frac x2+\frac14&=\frac14\left[\left(x+\frac{\dfrac12}{2\cdot\dfrac14}\right)^2+
+ \frac{4\cdot\dfrac14\cdot\dfrac14-\left(\dfrac12\right)^2}{4\cdot\left(\dfrac14\right)^2}\right]\\[4bp]
+ &=\frac14(x+1)^2,
+\end{pbAligned}}
+\noindent 且$k=\sqrt{\dfrac1{4\pi}}\mathrm e^0=\dfrac1{2\sqrt\pi}$．
+\end{booknote}
+\begin{bookexample}[probexBAH]
+设$X_1$，$X_2$，$X_3$是随机变量，且
+\pbeq{X_1\sim N(0,1),X_2\sim N(0,2^2),X_3\sim N(5,3^2)\ ,}
+\pbeq{p_i=P\{-2\leqslant X_i\leqslant2\}(i=1,2,3),}
+\noindent 则\bookchoiceblank[2em]．
+\bookchoices[mode=four,label=cnparen]{$p_1>p_2>p_3$}{$p_2>p_1>p_3$}{$p_3>p_1>p_2$}{$p_1>p_3>p_2$}

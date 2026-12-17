@@ -1,0 +1,47 @@
+% Opt-in source handwriting. No document-class or global header/title hook is installed here.
+\RequirePackage{graphicx,xparse,tikz,accsupp}
+\providecommand\BookInkDirectory{../assets/}
+\ExplSyntaxOn
+\prop_new:N \g_book_ink_record_prop
+\cs_new_protected:Npn \book_ink_set:nnnnnnn #1#2#3#4#5#6#7
+ { \prop_gput:Nnn \g_book_ink_record_prop {#1} {{#2}{#3}{#4}{#5}{#6}{#7}} }
+\NewDocumentCommand\BookInkDeclare{mmmmmmm}{\book_ink_set:nnnnnnn{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
+\cs_new_protected:Npn \book_ink_use:nnN #1#2#3
+ { \prop_get:NnNTF \g_book_ink_record_prop {#1}\l_tmpa_tl
+   { \exp_after:wN #3 \l_tmpa_tl {#1}{#2} }
+   { \PackageError{bookink}{No~verified~source~asset~for~#1}{} } }
+% Node zero-opacity leaves only searchable/tagged text; painted ink is pure vector.
+% Exact \ActualText spans the brush-shaped graphic and invisible text inside its box.
+\cs_new_protected:Npn \book_ink_face:nnnnnnnn #1#2#3#4#5#6#7#8
+ {
+  \group_begin:
+  \def\bookinkW{#3bp}
+  \tl_if_blank:nF {#8}{\def\bookinkW{#8}}
+  \BeginAccSupp{method=hex,unicode,ActualText={#6}}
+  \begin{tikzpicture}[baseline=0pt]
+   \node[anchor=south~west,inner~sep=0pt,outer~sep=0pt](bookink@native)at(0,0)
+        {\includegraphics[width=\bookinkW]{\BookInkDirectory #7.pdf}};
+   \begin{scope}[overlay]
+   \node[opacity=0,anchor=base~west,inner~sep=0pt,text~opacity=0,
+    font=\fontsize{7.8bp}{8.4bp}\selectfont]
+      at([xshift=.4bp,yshift=2.7bp]bookink@native.south~west)
+      {\resizebox{\dimexpr\bookinkW-.8bp\relax}{7.8bp}{M}};
+   \end{scope}
+  \end{tikzpicture}
+  \EndAccSupp{}
+  \group_end:
+ }
+\NewDocumentCommand\BookInkNatural{O{}m}{\book_ink_use:nnN{#2}{#1}\book_ink_face:nnnnnnnn}
+% For page-align proofs: measure from the physical upper-left source trim.
+% Optional responsive width is for reusing an existing layout's slot width.
+\cs_new_protected:Npn \book_ink_at:nnnnnnnn #1#2#3#4#5#6#7#8
+ {
+  \begin{tikzpicture}[remember~picture,overlay]
+    \node[anchor=north~west,inner~sep=0pt,outer~sep=0pt]
+      at([xshift=#1bp,yshift=-#2bp]current~page.north~west)
+      {#8{\book_ink_face:nnnnnnnn{#1}{#2}{#3}{#4}{#5}{#6}{#7}{}}};
+  \end{tikzpicture}
+ }
+\NewDocumentCommand\BookInkAtSource{O{\use:n}m}{\book_ink_use:nnN{#2}{#1}\book_ink_at:nnnnnnnn}
+\ExplSyntaxOff
+\input{bookink-records.tex}

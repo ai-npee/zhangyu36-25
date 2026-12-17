@@ -1,0 +1,39 @@
+% Source page: pages-167
+\begin{gather*}
+\frac4{\pi^2}<\frac1{(\arctan x)^2}-\frac1{x^2}<\frac23,\quad x\in(0,+\infty),\\
+-\frac2\pi<\frac1{\arctan x}-\frac1x<\frac2\pi,\quad |x|\in(0,+\infty).
+\end{gather*}
+\item 若令 $\begin{cases}
+x=\dfrac1{g(t)},\\[.3em]
+y=\dfrac1{f(t)}-\dfrac1{g(t)},
+\end{cases}$ $t\in(a,b)$，使该方程可确定函数 $y=f(x)$，则 $y(t)$ 的取值范围亦是 $f(x)$ 的取值范围。如可命题：设 $y=f(x)$ 由
+$\begin{cases}
+x=\dfrac1{t^2},\\[.3em]
+y=\dfrac1{\sin^2t}-\dfrac1{t^2}
+\end{cases}$
+$t\in\left(0,\dfrac\pi2\right)$ 所确定，由\ref{chsix_range_note_one}可知当 $t\in\left(0,\dfrac\pi2\right)$ 时，$\dfrac1{\sin^2t}-\dfrac1{t^2}<1-\dfrac4{\pi^2}$，故 $f(x)<1-\dfrac4{\pi^2}$。
+\end{bookquestions}
+\end{booknote}
+
+\bookneedspace{141mm}
+\bookpartheading{求解含参等式或不等式问题}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod[12mm]{三向解题法}
+\begin{bookguidedmap}{95}
+\node[guidehead,guidefilled,minimum width=81mm,minimum height=14mm] (goal) at (85,0)
+ {\BookResearchCounterpart{c06-parametric}{求解含参等式或不等式问题}};
+\bookmapgoalprompt{goal}
+\node[guidepanel,minimum height=40mm] (left) at (37,25)
+ {\booknavigationanchor{chsix_parameter_absent_map}\parbox{58mm}{\raggedright\ChapterSixUnparamCase[chsix_parameter_absent]}};
+\node[guidepanel,minimum height=40mm] (right) at (119,25)
+ {\booknavigationanchor{chsix_parameter_present_map}\parbox{62mm}{\raggedright\ChapterSixParamCase[chsix_parameter_present]}};
+\draw[guideedge] (goal.south)--(85,18) (37,18)--(119,18)
+ (37,18)--(left.north) (119,18)--(right.north);
+\SixTwoLinePrompt{left}\SixTwoLinePrompt{right}
+\node[guideleaf,guidepanel,minimum width=22mm,minimum height=12mm] (fixed) at (17,75) {\booknavigationanchor{chsix_type_fixed_map}\booknavigationlink{chsix_type_fixed_body}{$f(x)=k$}};
+\node[guideleaf,guidepanel,minimum width=25mm,minimum height=18mm] (param) at (57,75)
+ {\booknavigationanchor{chsix_type_parametric_map}\booknavigationlink{chsix_type_parametric_body}{$\left\{\begin{array}{@{}l@{}}x=x(t,k),\\y=y(t,k)\end{array}\right.$}};
+\node[guideleaf,guidepanel,minimum width=28mm,minimum height=12mm] (mixed) at (119,75) {\booknavigationanchor{chsix_type_mixed_map}\booknavigationlink{chsix_type_mixed_body}{$f(x,k)$}};
+\draw[guideedge] (left.south)--(37,70) (17,70)--(57,70)
+ (17,70)--(fixed.north) (57,70)--(param.north) (right.south)--(mixed.north);
+\end{bookguidedmap}

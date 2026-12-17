@@ -1,0 +1,49 @@
+% source-page: pages-041; physical 57; folio visually checked.
+\pbturn
+\renewcommand\pbheadright{probHeadC}
+\begin{booktext}
+如果有若干个$g(x_k)$相同，则合并该项为一项$g(x_k)$，并将相应概率相加作为$Y$取$g(x_k)$值的概率．
+\end{booktext}
+\begin{bookexample}[probexCAA]
+设随机变量$X$的概率分布为$P\{X=k\}=\dfrac1{2^k},k=1,2,3,\cdots$．若$Y$表示$X$被$3$除的余数，则$Y$的概率分布为\bookblank[4em]．
+\begin{booksolution}
+\pbBSolAnchor{probexCAA}应填$Y\sim\pbCDRemainder$．\par
+$Y$的可能取值为$0$，$1$，$2$．
+\pbgap{5}
+\pbeq{\begin{pbAligned}
+ P\{Y=0\}&=\sum_{k=1}^{\infty}P\{X=3k\}=\sum_{k=1}^{\infty}\frac1{2^{3k}}=\frac17,\\
+ P\{Y=1\}&=\sum_{k=0}^{\infty}P\{X=3k+1\}=\sum_{k=0}^{\infty}\frac1{2^{3k+1}}=\frac47,\\
+ P\{Y=2\}&=\sum_{k=0}^{\infty}P\{X=3k+2\}=\sum_{k=0}^{\infty}\frac1{2^{3k+2}}=\frac27,
+\end{pbAligned}}
+\pbgap{4}
+\noindent\rlap{所以$Y$的概率分布为}\makebox[\linewidth][c]{$Y\sim\pbCDRemainder$．}
+\end{booksolution}
+\end{bookexample}
+\pbgap{7}
+\pbsec{pbCCont}{\texorpdfstring{连续型$\to$连续型（或混合型）}{连续型→连续型（或混合型）}}
+\pbgap{5}
+\begin{booktext}
+设$X$为连续型随机变量，其分布函数、概率密度分别为$F_X(x)$与$f_X(x)$，随机变量$Y=g(X)$是$X$的函数，则$Y$的分布函数或概率密度可用下面两种方法求得．
+\end{booktext}
+\pbgap{5}
+\pbBTopic{pbCCdf}{分布函数法}
+\begin{booktext}
+直接由定义求$Y$的分布函数
+\pbgap{4}
+\pbeq{F_Y(y)=P\{Y\leqslant y\}=P\{\pbCDCdfCue\}=\int_{g(x)\leqslant y} f_X(x)\,\mathrm dx\ .}
+如果$F_Y(y)$连续，且除有限个点外，$F'_Y(y)$存在且连续，则$Y$的概率密度$f_Y(y)=F'_Y(y)$．
+\end{booktext}
+\pbgap{5}
+\pbBTopic{pbCFormula}{公式法}
+\begin{booktext}
+根据上面的\ProbLink{pbCCdf}{分布函数法}，若$y=g(x)$在$(a,b)$上是关于$x$的严格单调可导函数，则存在$x=h(y)$是$y=g(x)$在$(a,b)$上的可导反函数．
+\setcounter{pbring}{0}
+\pbRule{pbCUp}若$y=g(x)$严格单调增加，则$x=h(y)$也严格单调增加，即$h'(y)>0$，且
+\pbeq{F_Y(y)=P\{Y\leqslant y\}=P\{g(X)\leqslant y\}=P\{X\leqslant h(y)\}=\int_{-\infty}^{h(y)}f_X(x)\,\mathrm dx\ ,}
+\noindent 故$f_Y(y)=F'_Y(y)=f_X[h(y)]\cdot h'(y)$．
+\pbRule{pbCDown}若$y=g(x)$严格单调减少，则$x=h(y)$也严格单调减少，即$h'(y)<0$，且
+\pbeq{F_Y(y)=P\{Y\leqslant y\}=P\{g(X)\leqslant y\}=P\{X\geqslant h(y)\}=\int_{h(y)}^{+\infty} f_X(x)\,\mathrm dx\ ,}
+\noindent 故$f_Y(y)=F'_Y(y)=-f_X[h(y)]\cdot h'(y)=f_X[h(y)]\cdot[-h'(y)]$．
+\pbgap{3}
+\noindent\rlap{\hspace*{2em}综上，}\makebox[\linewidth][c]{$f_Y(y)=\pbBCase{f_X[h(y)]\cdot|h'(y)|,&\pbCDRangeCue,\\0,&\text{其他},}$}
+\end{booktext}

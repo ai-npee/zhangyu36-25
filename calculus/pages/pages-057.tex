@@ -1,0 +1,61 @@
+% Source page: pages-057
+\begin{booktext}
+\begin{booknote}
+\textbf{证} 必要性：因为 $\alpha(x)\sim\beta(x)$（$x\to x_0$），所以
+$\displaystyle\lim_{x\to x_0}\frac{\alpha(x)}{\beta(x)}=1$，从而
+\[
+\lim_{x\to x_0}\frac{\alpha(x)-\beta(x)}{\beta(x)}=0,
+\]
+\noindent 故 $\alpha(x)-\beta(x)=o(\beta(x))$（$x\to x_0$）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 充分性：因为 $\alpha(x)-\beta(x)=o(\beta(x))$（$x\to x_0$），所以
+$\displaystyle\lim_{x\to x_0}\frac{\alpha(x)-\beta(x)}{\beta(x)}=0$，
+从而 $\displaystyle\lim_{x\to x_0}\frac{\alpha(x)}{\beta(x)}=1$，
+故 $\alpha(x)\sim\beta(x)$（$x\to x_0$）。
+
+\bookproseparagraph 熟练掌握此证明过程，体会无穷小运算的风格。
+\end{bookcjkbody}
+\end{booknote}
+
+\begin{bookexample}[example-1-51]
+当 $x\to0$ 时，$\alpha(x),\beta(x)$ 是非零无穷小量，判断以下四个命题：
+\begin{bookcircleditems}
+\item 若 $\alpha\sim\beta$，则 $\alpha^2\sim\beta^2$；
+\item 若 $\alpha^2\sim\beta^2$，则 $\alpha\sim\beta$；
+\item 若 $\alpha\sim\beta$，则 $\alpha-\beta=o(\alpha)$；
+\item 若 $\alpha-\beta=o(\alpha)$，则 $\alpha\sim\beta$。
+\end{bookcircleditems}
+所有真命题的序号是\bookchoiceblank{}。
+\bookchoices[mode=four,label=paren]{\bookcircled{1}\bookcircled{3}}{\bookcircled{1}\bookcircled{4}}{\bookcircled{1}\bookcircled{3}\bookcircled{4}}{\bookcircled{2}\bookcircled{3}\bookcircled{4}}
+
+\bookrole{解} 应选（C）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于\bookcircled{1}，由 $\displaystyle\lim_{x\to0}\frac{\alpha(x)}{\beta(x)}=1$，得 $
+\lim_{x\to0}\frac{\alpha^2(x)}{\beta^2(x)}
+=\left[\lim_{x\to0}\frac{\alpha(x)}{\beta(x)}\right]^2=1^2=1$，正确；
+
+\bookproseparagraph 对于\bookcircled{2}，$\displaystyle\lim_{x\to0}\frac{\alpha^2(x)}{\beta^2(x)}
+=\lim_{x\to0}\left[\frac{\alpha(x)}{\beta(x)}\right]^2=1$，
+不能得到 $\displaystyle\lim_{x\to0}\frac{\alpha(x)}{\beta(x)}=1$，取反例：
+\[
+\alpha(x)=x,\quad\beta(x)=-x,\quad
+\lim_{x\to0}\frac{x^2}{(-x)^2}=1,
+\]
+\noindent 而 $\displaystyle\lim_{x\to0}\frac{x}{-x}=-1$，错误；
+
+\bookproseparagraph 对于\bookcircled{3}，已知 $\displaystyle\lim_{x\to0}\frac{\alpha(x)}{\beta(x)}=1$，则 $
+\lim_{x\to0}\frac{\alpha(x)-\beta(x)}{\alpha(x)}
+\booklongequal{\frac00\text{型}}1-\lim_{x\to0}\frac{\beta(x)}{\alpha(x)}=1-1=0$，正确；
+
+\bookproseparagraph 对于\bookcircled{4}，因为 $\displaystyle\lim_{x\to0}\frac{\alpha(x)-\beta(x)}{\alpha(x)}=0$，所以
+\[
+\lim_{x\to0}\frac{\beta(x)}{\alpha(x)}
+=\lim_{x\to0}\left[\frac{\beta(x)-\alpha(x)}{\alpha(x)}+1\right]
+=\lim_{x\to0}\frac{\beta(x)-\alpha(x)}{\alpha(x)}+1=1,
+\]
+\noindent 即 $\alpha(x)\sim\beta(x)$，$x\to0$，正确。故选（C）。
+\end{bookcjkbody}
+\end{bookexample}
+\end{booktext}

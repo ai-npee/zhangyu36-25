@@ -1,0 +1,47 @@
+% source-page: pages-049; physical 65; folio visually checked.
+\pbturn
+\begin{probmap}{102}{157}{398}
+\begin{scope}[x=.156mm,y=-.156mm]
+\pbRail{147}{138}{458}
+\draw[pbwire](554,204)--(554,230);
+\pbMenu{554}{170}{192}{pbDUse}{用分布}{\pbTip{754}{636}{169}}
+\setcounter{pbmapring}{0}
+\path[pbframe,densely dashed](283,230)rectangle(837,470);
+\node[pbcard,font=\pbsize{8.95}{16}]at(305,244){
+ \pbDot$(X,Y)\sim p_{ij}$，则$\displaystyle P\{(X,Y)\in D\}=\sum_{(x_i,y_j)\in D}p_{ij}$\\[4bp]
+ \pbDot$(X,Y)\sim f(x,y)$，则$\displaystyle P\{(X,Y)\in D\}=\iint\limits_D f(x,y)\mathrm dx\mathrm dy$\\[5bp]
+ \pbDot$(X,Y)$为混合型，则用\ProbLink{pbDUse}{全概率公式}\\
+ \pbDot\ProbLink{pbDUse}{反问题：已知概率反求参数}};
+\end{scope}
+\end{probmap}
+\pbgap{37}
+\pbsec{pbDJudge}{判分布}
+\pbgap{7}
+\begin{booktext}
+对任意的实数$x$，$y$，称二元函数
+\pbeq{F(x,y)=\pbCDJoint}
+\noindent 为二维随机变量$(X,Y)$的\pbterm{分布函数}，记为$(X,Y)\sim F(x,y)$．$F(x,y)$是事件$A=\{X\leqslant x\}$与$B=\{Y\leqslant y\}$同时发生的概率且根据单调性$P(AB)\leqslant\min\{P(A),P(B)\}$，知$F(x,y)\leqslant F_X(x),\ F(x,y)\leqslant F_Y(y)$．
+\end{booktext}
+\pbgap{9}
+\pbBTopic{pbDCdf}{\texorpdfstring{$F(x,y)$}{F(x,y)}是联合分布函数的充要条件}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbDMonotone}\pbterm{单调性}\quad $F(x,y)$是$x$，$y$的单调不减函数：\pbCDDerivativeCue\par
+\noindent\rlap{\makebox[\linewidth][r]{\smash{\raisebox{-78bp}{\pbCDPlane}}}}\hspace*{2em}当$x_1<x_2$时，$F(x_1,y)\leqslant F(x_2,y)$；当$y_1<y_2$时，$F(x,y_1)\leqslant F(x,y_2)$．
+\pbRule{pbDRight}\pbterm{右连续性}\quad $F(x,y)$是$x$，$y$的右连续函数：
+\pbeq{\pbCDLimitX\ ;}
+\pbeq{\pbCDLimitY\ .}
+\pbRule{pbDBounds}\pbterm{有界性}\quad $F(-\infty,y)=F(x,-\infty)=F(-\infty,-\infty)=0\ ,\quad F(+\infty,+\infty)=1$．
+\pbRule{pbDNonneg}\pbterm{非负性}\quad 对任意$x_1<x_2$，$y_1<y_2$，有
+\pbeq{\pbCDRectCue=F(x_2,y_2)-F(x_2,y_1)-F(x_1,y_2)+F(x_1,y_1)\geqslant0\ .}
+\end{booktext}
+\pbgap{8}
+\pbBTopic{pbDPmf}{\texorpdfstring{$\{p_{ij}\}$}{\{pij\}}是联合分布律的充要条件}
+\begin{booktext}
+\xeCJKsetup{CJKecglue={}}
+如果二维随机变量$(X,Y)$的可能取值是有限对值或可列无限对值，则称$(X,Y)$为\pbterm{二维离散型随机变量}．
+\pbSo{\hspace*{2em}称}{p_{ij}=\pbCDXY\ ,\quad i,\quad j=1\ ,\ \ 2\ ,\ \ \cdots}
+\noindent 为$(X,Y)$的\pbterm{分布律}或称为随机变量$X$和$Y$的\pbterm{联合分布律}，记为$(X,Y)\sim p_{ij}$．联合分布律常用表格形式表示．
+\end{booktext}
+\pbgap{7}
+\pbCDJointTable

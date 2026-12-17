@@ -1,0 +1,59 @@
+% source-page: pages-013
+\pbturn
+若$X<\dfrac a2$且$Y<\dfrac a2$，有$X+Y<a$，则
+\pbgap{5}
+\pbeq{\{X+Y\geqslant a\}\subset\left\{X\geqslant\dfrac a2\cup Y\geqslant\dfrac a2\right\},}
+\noindent 于是由\ProbLink{pbMonotone}{单调性}，有
+\pbgap{6}
+\pbeq{P\{X+Y\geqslant a\}\leqslant P\left\{X\geqslant\dfrac a2\cup Y\geqslant\dfrac a2\right\}\leqslant P\left\{X\geqslant\dfrac a2\right\}+P\left\{Y\geqslant\dfrac a2\right\}.}
+\pbgap{7}
+又$|X+Y|\leqslant |X|+|Y|$，则当$|X|<\dfrac a2$，且$|Y|<\dfrac a2$时，有$|X+Y|\leqslant |X|+|Y|<a$，则
+\pbgap{4}
+\pbeq{\{|X+Y|\geqslant a\}\subset\left\{|X|\geqslant\dfrac a2\cup |Y|\geqslant\dfrac a2\right\}.}
+\noindent 于是由\ProbLink{pbMonotone}{单调性}，有
+\pbgap{5}
+\pbeq{P\{|X+Y|\geqslant a\}\leqslant P\left\{|X|\geqslant\dfrac a2\cup |Y|\geqslant\dfrac a2\right\}\leqslant P\left\{|X|\geqslant\dfrac a2\right\}+P\left\{|Y|\geqslant\dfrac a2\right\}.}
+故选（C）．
+\end{probsolution}
+\end{probexample}
+\pbgap{3}
+\begin{probexample}{probexAAP}
+对任意的事件$A$，$B$，$C$，证明：
+\pbQuestion{pbAPqA}$P(AB)+P(AC)+P(BC)\leqslant P(A)+P(B)+P(C)$；
+\pbQuestion{pbAPqB}当$P(ABC)=\dfrac12$时，$P(AB)+P(AC)+P(BC)\geqslant P(A)+P(B)+P(C)-\dfrac12$．
+\pbgap{3}
+\begin{probproof}
+\pbQ{pbAPqA}\quad $\begin{pbAligned}[t]
+ P(A)&\geqslant P[A(B\cup C)]=P(AB\cup AC)\\
+ &=P(AB)+P(AC)-P(ABC)\\
+ &\geqslant P(AB)+P(AC)-P(BC).
+\end{pbAligned}$\par
+由对称性，得
+\pbeq{\begin{pbAligned}
+ P(B)&\geqslant P(BA)+P(BC)-P(AC),\\
+ P(C)&\geqslant P(CB)+P(CA)-P(AB),
+\end{pbAligned}}
+\noindent\makebox[0pt][l]{故}\makebox[\linewidth]{$P(AB)+P(AC)+P(BC)\leqslant P(A)+P(B)+P(C).$}\par
+\pbAnswer{pbAPqB}\quad $\begin{pbAligned}[t]
+ 1&\geqslant P(A\cup B\cup C)\\
+ &=P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC),
+\end{pbAligned}$\par
+\pbgap{5}
+\noindent\makebox[0pt][l]{故}\makebox[\linewidth]{$\displaystyle\begin{pbAligned}[t]
+ P(AB)+P(AC)+P(BC)&\geqslant P(A)+P(B)+P(C)+\frac12-1\\[2bp]
+ &=P(A)+P(B)+P(C)-\frac12.
+\end{pbAligned}$}\par
+\end{probproof}
+\end{probexample}
+\pbgap{6}
+\pbtopic{pbBonferroni}{用邦费罗尼不等式处理}
+\begin{probtext}
+邦费罗尼不等式为$P(A_1A_2\cdots A_n)\geqslant P(A_1)+P(A_2)+\cdots+P(A_n)-(n-1)$．\par
+当$n=2$时，有$P(AB)\geqslant P(A)+P(B)-1$．当$n=3$时，有$P(A_1A_2A_3)\geqslant P(A_1)+P(A_2)+P(A_3)-2$．
+\end{probtext}
+\pbgap{3}
+\begin{probexample}{probexAAQ}
+设$A_1$，$A_2$，$A_3$为随机事件，且满足$A_1\cup A_2\cup A_3=\Omega$，$A_1\cap A_2\cap A_3=\varnothing$，若$P(A_1)=P(A_2)=P(A_3)=a$，则$a$的取值范围为\pbblank．
+\begin{probsolution}
+应填$\left[\dfrac13,\dfrac23\right]$．\par
+由$A_1\cap A_2\cap A_3=\varnothing$，且由\ProbLink{pbBonferroni}{邦费罗尼不等式}，有$0=P(A_1A_2A_3)\geqslant P(A_1)+P(A_2)+P(A_3)-2$，即$3a-2\leqslant0$，解得$a\leqslant\dfrac23$．又$A_1\cup A_2\cup A_3=\Omega$，则

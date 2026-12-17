@@ -1,0 +1,276 @@
+\documentclass{qianghua-proof}
+\input{series-numbered-chapter-clouds.tex}
+\input{series-native-front-surface.tex}
+\input{gaoshu-native-series-title-renderer.tex}
+\input{project-settings.tex}
+\BookSetIntegralFont{LibertinusMath-Regular.otf}
+\BookSetupOpening{-18.5mm}{40.8mm}{7mm}
+\BookSetPartOrnaments{5.5mm}{10mm}{1.55mm}{20.5bp}
+
+% Preamble dependencies of the admitted standalone 2025 lecture sources.
+% Reuse the formal chapter bodies and common geometry; do not embed their PDFs.
+\input{../figures/chapter-1-2-figures.tex}
+\input{../figures/chapter-one-function-plots.tex}
+\input{../content/chapter-one-shared.tex}
+\input{../content/chapter-two-2025-shared.tex}
+\input{../content/chapter-three-086-095-shared.tex}
+\input{../content/chapter-four-2025-shared.tex}
+\input{../content/chapter-five-2025-shared.tex}
+\input{../content/chapter-six-2025-shared.tex}
+\input{../figures/chapter-six-166-175-figures.tex}
+\input{../content/chapter-eight-190-195-shared.tex}
+\input{../content/chapter-eight-196-205-shared.tex}
+\input{../content/chapter-nine-2025-shared.tex}
+\input{../content/chapter-ten-231-235-shared.tex}
+\input{../figures/chapter-ten-231-235-figures.tex}
+\input{../content/chapter-ten-236-245-shared.tex}
+\input{../figures/chapter-ten-236-245-mechanism.tex}
+\input{../content/chapter-ten-246-255-shared.tex}
+\input{../figures/chapter-ten-246-255-figures.tex}
+\input{../figures/chapter-ten-256-259-figures.tex}
+\input{../content/chapter-eleven-2025-shared.tex}
+\input{../content/chapter-twelve-290-295-shared.tex}
+\input{../figures/chapter-twelve-290-295-figures.tex}
+\input{../content/chapter-twelve-296-298-shared.tex}
+\input{../content/chapter-thirteen-299-305-shared.tex}
+\input{../figures/chapter-thirteen-306-315-figures.tex}
+\input{../content/chapter-thirteen-part-three-shared.tex}
+\input{../figures/chapter-thirteen-316-325-figures.tex}
+\input{../content/chapter-thirteen-326-335-shared.tex}
+\input{../figures/chapter-thirteen-326-335-figures.tex}
+\input{../content/chapter-thirteen-extremum-shared.tex}
+\input{../figures/chapter-thirteen-336-345-figures.tex}
+\input{../content/chapter-thirteen-336-345-cues.tex}
+\input{../content/chapter-fourteen-2025-components.tex}
+\input{../content/chapter-fifteen-380-385-shared.tex}
+\input{../content/chapter-fifteen-380-384-guides.tex}
+\input{../content/chapter-fifteen-386-395-shared.tex}
+\input{../content/chapter-fifteen-396-405-model.tex}
+\input{../content/chapter-fifteen-396-405-cues.tex}
+\input{../figures/chapter-fifteen-406-408-figures.tex}
+% Formally verified final lecture and original appendix, actual source only.
+\input{../content/chapter-eighteen-2025-components.tex}
+\input{content/appendix-exercises.tex}
+\input{../content/appendix-551-560-shared.tex}
+\input{../figures/appendix-541-550-figures.tex}
+\input{content/appendix-answers.tex}
+\input{../content/appendix-568-574-shared.tex}
+\AppendixEnableVerifiedPairs
+%
+% Verified independent Lectures 16 and 17, in their original component order.
+\input{../content/chapter-sixteen-409-415-shared.tex}
+\input{../figures/chapter-sixteen-416-425-figures.tex}
+\input{../content/chapter-sixteen-426-435-shared.tex}
+\input{../content/chapter-sixteen-436-445-shared.tex}
+\input{../figures/chapter-sixteen-440-441-power-maps.tex}
+\input{../content/chapter-sixteen-446-455-shared.tex}
+\input{../content/chapter-sixteen-456-462-shared.tex}
+\input{../content/chapter-seventeen-shared.tex}
+\input{../figures/chapter-seventeen-maps.tex}
+\input{../figures/chapter-seventeen-curve.tex}
+% Match the relation already real in the complete standalone Chapter 8.
+\renewcommand{\ImproperEightNextMapTitle}[2]{\booknavigationlink{#1}{#2}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\ExplSyntaxOn
+
+\bool_new:N \g_gaoshu_toc_emitted_bool
+\tl_new:N \g_gaoshu_frontmatter_source_tl
+\prop_new:N \g_gaoshu_research_rows_prop
+\msg_new:nnn { gaoshu-2025 } { missing-toc-anchor }
+  { The~verified~contents~heading~did~not~emit~its~named~target. }
+\msg_new:nnn { gaoshu-2025 } { duplicate-toc-anchor }
+  { The~verified~contents~may~only~be~rendered~once. }
+\msg_new:nnn { gaoshu-2025 } { research-key }
+  { Invalid~or~duplicate~research-object~index~key~'#1'. }
+\cs_new_protected:Npn \gaoshu_book_mark_toc:
+  {
+    \hypertarget{book2025-toc}{}
+    \bool_gset_true:N \g_gaoshu_toc_emitted_bool
+  }
+% An exact source-based contents plate can use the same hook as native TOC.
+% Its argument is the actual contents page, including \chapter*{目录}.
+\NewDocumentCommand{\BookReconstructedContentsPage}{+m}
+  {
+    \bool_if:NT \g_gaoshu_toc_emitted_bool
+      { \msg_fatal:nn { gaoshu-2025 } { duplicate-toc-anchor } }
+    \AddToHookNext{cmd/BookFrontHeading/before}{\gaoshu_book_mark_toc:}
+    #1
+    \bool_if:NF \g_gaoshu_toc_emitted_bool
+      { \msg_fatal:nn { gaoshu-2025 } { missing-toc-anchor } }
+  }
+\NewDocumentCommand{\BookReconstructedTOC}{}
+  { \BookReconstructedContentsPage{\tableofcontents} }
+% Opt in explicitly to an audited front sequence; nothing is auto-discovered.
+\NewDocumentCommand{\BookAdmitReconstructedFrontMatter}{m}
+  { \tl_gset:Nn \g_gaoshu_frontmatter_source_tl {#1} }
+\NewDocumentCommand{\BookPrintReconstructedFrontMatter}{}
+  {
+    \tl_if_empty:NTF \g_gaoshu_frontmatter_source_tl
+      { \BookReconstructedTOC }
+      { \exp_args:NV \file_input:n \g_gaoshu_frontmatter_source_tl }
+    \bool_if:NF \g_gaoshu_toc_emitted_bool
+      { \msg_fatal:nn { gaoshu-2025 } { missing-toc-anchor } }
+  }
+% Source-based TOC rows know the real lecture and source folio independently.
+% A row for a not-yet-built lecture just renders the supplied text.
+\NewDocumentCommand{\BookReconstructedContentsLink}{m m m}
+  {
+    \tl_set:Nx \l_tmpa_tl
+      { \gaoshu_source_padded:n {#1}-source-\gaoshu_source_padded:n {#2} }
+    \exp_args:Nx \IfRefUndefinedExpandable
+      { book2025-label-\tl_use:N \l_tmpa_tl }
+      {#3}
+      { \exp_args:Nx \hyperlink { book2025-\tl_use:N \l_tmpa_tl } {#3} }
+  }
+% Use a proven, existing TeX reference label for the counterpart. No target is
+% inferred from the lecture number or a visually similar heading.
+\NewDocumentCommand{\BookReconstructedResearchEntry}{m m m}
+  {
+    \regex_match:nnF {\Ac[0-9][0-9]-[a-z][a-z0-9-]*\Z} {#1}
+      { \msg_fatal:nnn {gaoshu-2025}{research-key}{#1} }
+    \prop_if_in:NnT \g_gaoshu_research_rows_prop {#1}
+      { \msg_fatal:nnn {gaoshu-2025}{research-key}{#1} }
+    \prop_gput:Nnn \g_gaoshu_research_rows_prop {#1} {#2}
+    \hypertarget{book2025-overview-research-#1}{}
+    \tl_if_blank:nTF {#2}
+      {#3}
+      {
+        \IfRefUndefinedExpandable{#2}
+          {#3}
+          { \label{book2025-label-overview-research-#1}\hyperref[#2]{#3} }
+      }
+  }
+\NewDocumentCommand{\BookReconstructedResearchReturn}{m m}
+  {
+    \IfRefUndefinedExpandable{book2025-label-overview-research-#1}
+      {#2}
+      { \hyperlink{book2025-overview-research-#1}{#2} }
+  }
+% The renderer measures and wraps the same title text in its native parbox.
+% The chapter-number node and the title lines share the actual TOC route.
+% Apply links only inside the two existing visible text arguments; the
+% renderer still owns measurements/line wraps and motifs stay unlinked.
+\cs_new_eq:NN \gaoshu_original_chapter_heading:nn \BookChapterHeading
+\cs_new_protected:Npn \gaoshu_caption_toc_return:n #1
+  { \hyperlink{book2025-toc}{#1} }
+\cs_set_protected:Npn \BookChapterHeading #1#2
+  {
+    \bool_if:NTF \g_gaoshu_toc_emitted_bool
+      { \gaoshu_original_chapter_heading:nn
+          { \gaoshu_caption_toc_return:n {#1} }
+          { \gaoshu_caption_toc_return:n {#2} } }
+      { \gaoshu_original_chapter_heading:nn {#1}{#2} }
+  }
+\tl_new:N \g_gaoshu_pending_lecture_tl
+\int_new:N \g_gaoshu_last_source_int
+\msg_new:nnn { gaoshu-2025 } { noncontiguous-source }
+  { Source~range~begins~at~#1,~but~the~next~registered~source~is~#2. }
+\msg_new:nnn { gaoshu-2025 } { lecture-number }
+  { Lecture~#1~does~not~follow~the~native~chapter~counter~#2. }
+\msg_new:nnn { gaoshu-2025 } { missing-heading }
+  { Lecture~#1~has~no~native~chapter~heading. }
+\cs_new:Npn \gaoshu_source_padded:n #1
+  {
+    \int_compare:nNnT {#1} < {100} {0}
+    \int_compare:nNnT {#1} < {10} {0}
+    \int_eval:n {#1}
+  }
+\cs_new_protected:Npn \gaoshu_input_source:n #1
+  { \exp_args:Nx \file_input:n { ../pages/pages-\gaoshu_source_padded:n {#1}.tex } }
+\cs_new_protected:Npn \gaoshu_book_mark_lecture:
+  {
+    \tl_if_empty:NF \g_gaoshu_pending_lecture_tl
+      {
+        \exp_args:Nx \hypertarget { book2025-\tl_use:N \g_gaoshu_pending_lecture_tl } {}
+        \exp_args:Nx \label {book2025-label-\tl_use:N \g_gaoshu_pending_lecture_tl}
+        \tl_gclear:N \g_gaoshu_pending_lecture_tl
+      }
+  }
+\AddToHook{cmd/BookChapterHeading/after}{\gaoshu_book_mark_lecture:}
+\NewDocumentCommand{\BookReconstructedLecture}{m m m}
+  {
+    \SeriesCalcRegisterChapter{#1}{#2}
+    \int_compare:nNnF {#1} = { \value{chapter}+1 }
+      { \msg_fatal:nnxx { gaoshu-2025 } { lecture-number } {#1} {\arabic{chapter}} }
+    \int_compare:nNnF {#2} = { \g_gaoshu_last_source_int+1 }
+      { \msg_fatal:nnxx { gaoshu-2025 } { noncontiguous-source } {#2}
+        { \int_eval:n { \g_gaoshu_last_source_int+1 } } }
+    \tl_gset:Nx \g_gaoshu_pending_lecture_tl
+      { \gaoshu_source_padded:n {#1}-source-\gaoshu_source_padded:n {#2} }
+    % No grouping or page break between source files: text, math or semantic
+    % environments may continue across successive scanned source boundaries.
+    \int_step_inline:nnn {#2}{#3}{\gaoshu_input_source:n {##1}}
+    \tl_if_empty:NF \g_gaoshu_pending_lecture_tl
+      { \msg_fatal:nnx { gaoshu-2025 } { missing-heading } {#1} }
+    \int_gset:Nn \g_gaoshu_last_source_int {#3}
+  }
+\ExplSyntaxOff
+
+
+\input{../frontmatter/original-print-001-003/original-print-components.tex}
+\input{frontmatter/reconstructed-2025/frontmatter-components.tex}
+\input{../frontmatter/reconstructed-2025/front-015-contents.tex}
+\input{frontmatter/reconstructed-2025/preface-components.tex}
+\input{../frontmatter/reconstructed-2025/verified-front-targets.tex}
+\input{../frontmatter/reconstructed-2025/verified-front-targets-c16-c17.tex}
+\input{../frontmatter/reconstructed-2025/verified-front-targets-c12-c15.tex}
+\input{../frontmatter/reconstructed-2025/appendix-2025-assembly-navigation.tex}
+\input{../frontmatter/reconstructed-2025/verified-front-targets-c18.tex}
+\newcommand\SeriesCoverDirectory{../../shared/cover}
+\newcommand\SeriesCoverVolumeDir{../series-cover}
+\newcommand\SeriesCoverArtworkDir{../series-cover/assets}
+\input{\SeriesCoverDirectory/series-cover-core.tex}
+\input{gaoshu-running-release.tex}
+\begin{document}
+\hypersetup{pageanchor=false}
+\SeriesCoverRender{calc}{\pdfbookmark[0]{封面}{book2025Cover}}
+% Omitted at the user’s request (the original page and editable TeX are retained):
+% \input{../frontmatter/original-print-001-003/physical-002-book-pairing.tex}
+% Omitted at the user’s request (the original page and editable TeX are retained):
+% \input{../frontmatter/original-print-001-003/physical-003-study-route.tex}
+\input{../frontmatter/reconstructed-2025/front-004-title-series-shared.tex}
+\input{../frontmatter/reconstructed-2025/front-005-cip-series-shared.tex}
+\input{../frontmatter/reconstructed-2025/front-006-letter.tex}
+\input{../frontmatter/reconstructed-2025/front-007-preface.tex}
+\input{../frontmatter/reconstructed-2025/front-008-preface.tex}
+\input{../frontmatter/reconstructed-2025/front-009-preface.tex}
+\input{../frontmatter/reconstructed-2025/front-010-preface.tex}
+\input{../frontmatter/reconstructed-2025/front-011-preface.tex}
+\input{../frontmatter/reconstructed-2025/front-012-preface.tex}
+\input{../frontmatter/reconstructed-2025/front-013-preface.tex}
+\input{../frontmatter/reconstructed-2025/front-014-preface.tex}
+
+\BookReconstructedContentsPage{%
+  \clearpage\thispagestyle{empty}%
+  \pdfbookmark[0]{目录}{fm-original-toc-outline}%
+  \BookFrontHeading[4mm][-5.5mm]{目\quad 录}%
+  \BookRestoredContentsBody\clearpage}
+\input{../frontmatter/reconstructed-2025/front-016-overview.tex}
+\input{../frontmatter/reconstructed-2025/front-017-overview.tex}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\SeriesCalcBodytrue
+\BookReconstructedLecture{1}{1}{65}
+\BookReconstructedLecture{2}{66}{85}
+\BookReconstructedLecture{3}{86}{100}
+\BookReconstructedLecture{4}{101}{111}
+\BookReconstructedLecture{5}{112}{125}
+\BookReconstructedLecture{6}{126}{179}
+\BookReconstructedLecture{7}{180}{189}
+\BookReconstructedLecture{8}{190}{207}
+\BookReconstructedLecture{9}{208}{230}
+\BookReconstructedLecture{10}{231}{259}
+\BookReconstructedLecture{11}{260}{289}
+\BookReconstructedLecture{12}{290}{298}
+\BookReconstructedLecture{13}{299}{345}
+\BookReconstructedLecture{14}{346}{379}
+\BookReconstructedLecture{15}{380}{408}
+% Use the native standalone part-title profile for these admitted lectures.
+% The prior chapter is already complete; any current page boxes stay unchanged.
+\BookSetPartOrnaments{5.35mm}{9.75mm}{1.55mm}{17.5bp}
+\BookReconstructedLecture{16}{409}{462}
+\BookReconstructedLecture{17}{463}{474}
+\BookReconstructedLecture{18}{475}{540}
+\BookReconstructedAppendix{541}{574}
+\end{document}

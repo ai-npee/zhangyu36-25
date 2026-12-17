@@ -1,0 +1,12 @@
+% Underline to note, then to the upper-right corner of the unit square.
+\draw[probarr] (target.north) to[out=36,in=167] ([xshift=-2mm,yshift=2.5mm]target.north east);
+\node[probtxt,anchor=west](range)at([xshift=-1.8mm,yshift=2.5mm]target.north east){$0{<}u,v{<}1$};
+\begin{scope}[shift={([xshift=-14mm,yshift=-31mm]target.east)}]
+ \draw[probarr](-7,0)--(24.7,0)node[below,probtxt]{$u$};
+ \draw[probarr](0,-2.6)--(0,19.2)node[left,probtxt]{$v$};
+ \node[probtxt,below left=.35mm]at(0,0){$O$};
+ \node[probtxt,below=.5mm]at(16,0){$1$};
+ \draw[probink,densely dashed](0,14)--(16,14)--(16,0);
+ \draw[probarr](8,-2.6)--(8,20);
+ \draw[probarr](range.south) to[out=-61,in=86](15.7,14.7);
+\end{scope}

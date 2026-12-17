@@ -1,0 +1,47 @@
+% source-page: pages-088
+\pbturn
+\pbFNoteDense
+\pbSo{\hspace*{2em}\bookanswerstep 由于}{f(x\mid y)=\frac{f(x,y)}{f_Y(y)}=\pbBCase{\dfrac1y,&\pbFOrdX,\\[3bp]0,&\text{其他},}}
+\pbgap{5}
+\pbSo{于是}{\pbFExy=\int_0^y x\cdot\frac1y\mathrm dx=\frac y2.}
+\pbgap{5}
+\pbSo{\hspace*{2em}又}{f(y\mid x)=\frac{f(x,y)}{f_X(x)}=\pbBCase{\dfrac1{1-x},&\pbFOrdX,\\[3bp]0,&\text{其他},}}
+\pbgap{5}
+\pbSo{于是}{\pbFEyx=\int_x^1 y\cdot\frac1{1-x}\mathrm dy=\frac{1+x}2.}
+\pbgap{5}
+令$U=\pbFExY=\dfrac Y2$，其概率密度为
+\pbgap{5}
+\pbeq{f(u)=\pbBCase{f_Y(2u)\cdot2,&0<u<\dfrac12,\\[3bp]0,&\text{其他},}
+=\pbBCase{8u,&0<u<\dfrac12,\\[3bp]0,&\text{其他}.}}
+\pbgap{5}
+\noindent 令$V=\pbFEyX=\dfrac{1+X}2$，其概率密度为
+\pbgap{5}
+\pbeq{f(v)=\pbBCase{f_X(2v-1)\cdot2,&\dfrac12<v<1,\\[3bp]0,&\text{其他},}
+=\pbBCase{8(1-v),&\dfrac12<v<1,\\[3bp]0,&\text{其他}.}}
+\end{booksolution}
+\begin{booknote}[before skip=10bp,after skip=7bp,top=5bp,bottom=7bp,fontupper=\pbFNoteTight]
+此题也可用分布函数法先求$F(x,y)$，再求$f(x,y)$．\pbFOrderCue
+\setcounter{pbring}{0}
+\par\noindent\pbId{pbFOrderCDF}求（$X$，$Y$）的分布函数
+\par\noindent 命$A=\{X\leqslant x\},B\{Y\leqslant y\}$，则
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+ F_{X,Y}(x,y)&=P(X\leqslant x,Y\leqslant y)=P(AB)\\[3bp]
+ &=P(B)-P(\overline AB)\\[3bp]
+ &=P\{Y\leqslant y\}-P(X>x,Y\leqslant y)\\[3bp]
+ &=P\{\pbFMaxZ\leqslant y\}-P\{\pbFMinZ>x,\pbFMaxZ\leqslant y\}\\[3bp]
+ &=\pbBCase{P\{Z_1\leqslant y,Z_2\leqslant y\}-P\{x<Z_1,x<Z_2\leqslant y\},&x<y,\\[1bp]P\{Z_1\leqslant y,Z_2\leqslant y\},&x\geqslant y,}\\[4bp]
+ &=\pbBCase{F^2(y)-(F(y)-F(x))^2,&x<y,\\[1bp]F^2(y),&x\geqslant y.}
+\end{pbAligned}}
+\pbgap{5}
+\noindent\pbId{pbFOrderPDF}于是（$X$，$Y$）的概率密度$\displaystyle f(x,y)=\frac{\partial^2F(x,y)}{\partial x\partial y}=\pbBCase{2,&0<x<y<1,\\[1bp]0,&\text{其他}.}$
+\end{booknote}
+\end{bookexample}
+\pbgap{7}
+\pbsec{pbFInd}{独立性与不相关性的判定}
+\pbgap{8}
+\pbBTopic{pbFIndDist}{用分布判独立\texorpdfstring{\input{pages/figures/figure-088-001.tex}}{}}
+\begin{booktext}
+随机变量$X$与$Y$相互独立，指对任意实数$x$，$y$，事件$\{X\leqslant x\}$与$\{Y\leqslant y\}$相互独立，即$X$和$Y$的联合分布等于边缘分布相乘：$F(x,y)=F_X(x)\cdot F_Y(y)$．
+\setcounter{pbring}{0}
+\pbRule{pbFIndDensity}若$(X,Y)$是连续型的，则$X$与$Y$相互独立的充要条件是$f(x,y)=f_X(x)\cdot f_Y(y)$；

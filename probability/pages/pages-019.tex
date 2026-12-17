@@ -1,0 +1,14 @@
+% source-page: pages-019
+\pbturn
+\begin{probsolution}
+应选\ProbLink{pbAVd}{（D）}．\par
+\pbR{pbAVone}不正确．例如，袋中有$2$个球，$1$个白球，$1$个黑球，先后有放回地取两次．\par
+记$A=\{$第一次取到白球$\}$，$B=\{$两次取到不同颜色的球$\}$，$C=\{$第一次取到黑球$\}$，则样本空间为$\{$白，白$\}$，$\{$白，黑$\}$，$\{$黑，白$\}$，$\{$黑，黑$\}$．故$P(A)=\dfrac12$，$P(B)=\dfrac12$，$P(C)=\dfrac12$，
+\pbgap{4}
+\pbeq{P(AB)=\frac14,\quad P(AC)=0,\quad P(BC)=\frac14,}
+\pbgap{3}
+\pbeq{P(A)P(B)=P(AB),\quad P(B)P(C)=P(BC),}
+\noindent 但$P(A)P(C)\ne P(AC)$，故$A$，$C$不独立．\par
+\pbR{pbAVtwo}不正确．承接\pbR{pbAVone}，题设不变，$A$，$B$不变，令$C=\{$第一次取到白球，第二次取到黑球$\}$，$D=\{$第一次取到黑球，第二次取到白球$\}$，则$C\subset A$，$D\subset B$，且$P(C)=\dfrac14$，$P(D)=\dfrac14$，$P(CD)=0$，$P(C)P(D)\ne P(CD)$，故$C$，$D$不独立．
+\end{probsolution}
+\end{probexample}

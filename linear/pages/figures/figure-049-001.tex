@@ -1,0 +1,16 @@
+% Polynomial long division: terms are aligned by degree; no drawn text.
+\LArow[10]{\makebox[\linewidth][c]{\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt}]
+\node[anchor=east] at (0,19){$\LAA-\LAE$};
+\draw[line width=.49bp](1,27) .. controls (4,20) and (4,17) .. (1,11) -- (87,11);
+\node[anchor=east] at (86,0){$\LApolyInv$};
+\node at (11,19){$\LAA^3$};\node at (31,19){$-2\LAA^2$};\node at (54,19){$+3\LAA$};\node at (76,19){$-4\LAE$};
+\node at (11,36){$\LAA^3$};\node at (30,36){$-\LAA^2$};
+\draw[line width=.42bp](5,42)--(87,42);
+\node at (30,52){$-\LAA^2$};\node at (54,52){$+3\LAA$};\node at (76,52){$-4\LAE$};
+\node at (30,68){$-\LAA^2$};\node at (52,68){$+\LAA$};
+\draw[line width=.42bp](5,74)--(87,74);
+\node at (55,83){$2\LAA$};\node at (76,83){$-4\LAE$};
+\node at (55,98){$2\LAA$};\node at (76,98){$-2\LAE$};
+\draw[line width=.42bp](5,104)--(87,104);
+\node at (76,113){$-2\LAE$};
+\end{tikzpicture}}}

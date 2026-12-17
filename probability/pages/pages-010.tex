@@ -1,0 +1,52 @@
+% source-page: pages-010
+\pbturn
+\noindent\hspace*{6.45em}$=P(A)-P(A\bar B)$（由“\pbRuleRef{pbFormulas}{pbDisjoint}{pbSubtract}”知）．
+\pbgap{5}
+\begin{probnote}
+当$P(A_1A_2)>0$时，$P(A_1A_2A_3)=P(A_1)P(A_2\mid A_1)P(A_3\mid A_1A_2)$．
+\end{probnote}
+\pbgap{6}
+\pbRule{pbTotal}$\,A_1$，$A_2$，$\cdots$，$A_n$为完备事件组，$P(A_i)>0(i=1,2,\cdots,n)$，则
+\pbgap{3}
+\pbeq{P(B)=\sum_{i=1}^n P(A_i)P(B\mid A_i)\ .}
+\pbgap{6}
+\begin{probnote}
+\pbR{pbTotal}称为\pbterm{全概率公式}．全概率公式用于计算某个结果$B$发生的可能性大小．如果一个结果$B$的发生总是与某些前提条件（或原因、因素、前一阶段结果）$A_i$相联系，那么计算$P(B)$时，我们总是用$A_i$对$B$做分解：
+\pbgap{3}
+\pbeq{B=\Omega B=\bigcup_{i=1}^n A_i B\ ,}
+\pbgap{4}
+\noindent\makebox[0pt][l]{故}\makebox[\linewidth][c]{$\displaystyle\begin{pbAligned}[t]
+ P(B)&=P\left(\bigcup_{i=1}^n A_i B\right)\\[2bp]
+ &=P(A_1 B)+P(A_2 B)+\cdots+P(A_n B)\\[2bp]
+ &=P(A_1)P(B\mid A_1)+P(A_2)P(B\mid A_2)+\cdots+P(A_n)P(B\mid A_n)\\[2bp]
+ &=\sum_{i=1}^n P(A_i)P(B\mid A_i)\ .
+\end{pbAligned}$}
+\end{probnote}
+\pbgap{4}
+\pbRule{pbBayes}承接“\pbR{pbTotal}”，若已知$B$发生了，执果索因，有
+\pbgap{4}
+\pbeq{P(A_j\mid B)=\frac{P(A_jB)}{P(B)}=\frac{P(A_j)P(B\mid A_j)}{\displaystyle\sum_{i=1}^n P(A_i)P(B\mid A_i)},j=1,2,\cdots,n\ .}
+\pbgap{2}
+\begin{probnote}
+\pbR{pbBayes}称为\pbterm{贝叶斯公式}．
+\end{probnote}
+\end{probknowledge}
+\pbgap{6}
+\begin{probexample}{probexAAJ}
+从$1$，$2$，$3$，$4$中任取一个数记为$X$，再从$1$，$2$，$\cdots$，$X$中任取一个数记为$Y$．求：\par
+\pbQitem{pbAJqA}$P\{Y=2\}$；\quad\pbQitem{pbAJqB}$EY$．
+\begin{probsolution}
+\pbQ{pbAJqA}$\begin{pbAligned}[t]
+ P\{Y=2\}={}&P\{X=1\}P\{Y=2\mid X=1\}+P\{X=2\}P\{Y=2\mid X=2\}+{}\\
+ &P\{X=3\}P\{Y=2\mid X=3\}+P\{X=4\}P\{Y=2\mid X=4\}\\[3bp]
+ ={}&\dfrac14\times0+\dfrac14\times\dfrac12+\dfrac14\times\dfrac13+\dfrac14\times\dfrac14=\dfrac{13}{48}.
+\end{pbAligned}$
+\pbgap{3}
+\pbAnswer{pbAJqB}由于$E(Y\mid X=i)=1\cdot P\{Y=1\mid X=i\}+2P\{Y=2\mid X=i\}+\cdots+i\cdot P\{Y=i\mid X=i\}=\dfrac1i(1+2+\cdots+i)=\dfrac1i\cdot\dfrac{i(1+i)}2=\dfrac{1+i}2$，故
+\pbgap{3}
+\pbeq{EY=\sum_{i=1}^4 E(Y\mid X=i)P\{X=i\}=\frac14\sum_{i=1}^4\frac{1+i}2=\frac18\times\frac{4(2+5)}2=\frac74\ .}
+\end{probsolution}
+\end{probexample}
+\pbgap{4}
+\begin{probexample}{probexAAK}
+实验室器皿中产生甲、乙两类细菌的机会相等，且产生$k$个细菌的概率为$p_k=\dfrac{\lambda^k}{k!}\mathrm e^{-\lambda}$，$k=0,1,2,\cdots$，试求：

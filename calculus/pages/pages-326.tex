@@ -1,0 +1,45 @@
+% Original printed 326. Opens the first subheading after p325 homogeneous section.
+\MultiHomSub{definition}{齐次函数的定义}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $n$ 元函数 $f(x_1,\ldots,x_n)$，当它的所有变量 $x_1,\ldots,x_n$ 都乘以因子 $t$ 时，能得到公因子 $t^k$，即能够使得
+$f(tx_1,\ldots,tx_n)=t^k\cdot f(x_1,\ldots,x_n)$ 恒成立，则称 $f(x_1,\ldots,x_n)$ 为 $k$ 次齐次函数（简称 $k$ 齐次函数）。
+\end{bookcjkbody}
+\begin{booknote}
+在这里我们并不限定齐次函数的次数 $k$ 必须是正整数，事实上，$k$ 可以是任意实数。例如，函数
+$x^\pi\sin\frac{y}{x}+y^\pi\cos\frac{x}{y}$ 就是 $\pi$ 次齐次函数。
+\end{booknote}
+
+\MultiHomSub{formula}{一般表达式}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $k$ 次齐次函数的一般表达式为
+\[
+ f(x_1,x_2,\ldots,x_n)=x_1^k\cdot\varphi\left(\frac{x_2}{x_1},\ldots,\frac{x_n}{x_1}\right).
+\]
+\bookproseparagraph 这个式子并不抽象，只要我们先判断出该函数是 $k$ 次齐次函数，然后提出 $x_1^k$，即可得到一个“漂亮”的表达式，比如前面的例子，
+$f(x,y)=x\cdot\frac{\sqrt{x^4+y^4}}{x-y}\cdot\ln\frac{x}{y}$ 是一个 $2$ 次齐次函数，所以
+\[
+ f(x,y)=x^2\varphi\left(\frac{y}{x}\right)
+   =x^2\cdot\frac{\sqrt{1+\left(\frac{y}{x}\right)^4}}{\frac{y}{x}-1}\cdot\ln\frac{y}{x}.
+\]
+\end{bookcjkbody}
+
+\begin{bookexample}[example-13-41]
+请判断以下函数分别是几次齐次函数。
+\[
+ f_1=\sqrt{x+y},\quad f_2=\sqrt{x^2+xy+y^2},\quad
+ f_3=Ax^2+2Bxy+Cy^2,\quad f_4=\frac{x^2+y^2}{xy},\quad f_5=\frac{1}{\sqrt{xy}}.
+\]
+\bookrole{解}由于
+\begin{gather*}
+ \sqrt{tx+ty}=\sqrt{t}\cdot\sqrt{x+y},\\
+ \sqrt{(tx)^2+txty+(ty)^2}=t\sqrt{x^2+xy+y^2},\\
+ A(tx)^2+2Btxty+C(ty)^2=t^2(Ax^2+2Bxy+Cy^2),\\
+ \frac{(tx)^2+(ty)^2}{txty}=t^0\frac{x^2+y^2}{xy},\\
+ \frac{1}{\sqrt{txty}}=\frac{1}{t\sqrt{xy}}=t^{-1}\cdot\frac{1}{\sqrt{xy}},
+\end{gather*}
+故所给函数分别是 $\frac12$ 次、$1$ 次、$2$ 次、$0$ 次和 $-1$ 次齐次函数。
+\end{bookexample}
+
+\MultiHomSub{euler}{欧拉碎碎念}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 有一天，学生拉格朗日来拜访老师欧拉，可是欧拉却一改往日的热情好客，自己一个人在院子的一角来回踱步，嘴中念念有词，把拉格朗日冷落在一边。拉格朗日凑上前去，听到欧拉好像在反复说什么，“$kf,kf,kf,\cdots$”。拉格朗日开始了思考：“$f$ 的常数倍 $kf$ 是什么？老师如此认真思考的问题是什么？”于%

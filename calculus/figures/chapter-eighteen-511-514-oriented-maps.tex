@@ -1,0 +1,172 @@
+% Printed 511–514, directed-tree topology of the second-type integrals.
+\newcommand{\SurfaceEighteenLineTitle}{第二型曲线积分}
+\newcommand{\SurfaceEighteenOrientedTitle}{第二型曲面积分}
+\newcommand{\SurfaceEighteenWorkTitle}{概念——做功}
+\newcommand{\SurfaceEighteenFluxTitle}{概念——通量}
+\newcommand{\SurfaceEighteenLikeTitle}{“类”对称性}
+\newcommand{\SurfaceEighteenGreenTitle}{格林公式}
+\newcommand{\SurfaceEighteenBothLines}{两类曲线积分的关系}
+\newcommand{\SurfaceEighteenBothSurfaces}{两类曲面积分的关系}
+\newcommand{\SurfaceEighteenFluxIntegral}{\iint_\Sigma P(x,y,z)\,\mathrm dy\,\mathrm dz+
+ Q(x,y,z)\,\mathrm dz\,\mathrm dx+R(x,y,z)\,\mathrm dx\,\mathrm dy}
+\newcommand{\SurfaceEighteenOverviewTwo}{%
+\begin{bookguidedmap}[bookblue!82!blue]{41}
+ \SurfaceEighteenMapStyles
+ \node[guidehead] (ob) at (84,0) {\SurfaceEighteenSecondTitle};
+ \bookmapgoalprompt{ob}
+ \node[s18primary] (ll) at (60,24)
+   {\SurfaceEighteenMapCard{second-line}{1.\SurfaceEighteenLineTitle}};
+ \node[s18primary] (ss) at (113,24)
+   {\TripleEighteenGoBody{second-surface}{2.\SurfaceEighteenOrientedTitle}};
+ \SurfaceEighteenTree{ob}{60}{113}{18}{ll,ss}
+\end{bookguidedmap}}
+
+\newcommand{\SurfaceEighteenOrientedLineMap}{%
+\begin{bookguidedmap}[bookblue!82!blue]{218}
+ \SurfaceEighteenMapStyles
+ \node[s18primary] (lrt) at (78,0)
+   {\TripleEighteenGoBody{second-line}{1.\SurfaceEighteenLineTitle}};
+ \node[s18leaf] (lw) at (45,19)
+   {\TripleEighteenGoBody{second-line-work}{1.1\SurfaceEighteenWorkTitle}};
+ \node[s18leaf] (lc) at (108,19) {\SurfaceEighteenMapCard{second-line-compute}{1.2计算}};
+ \SurfaceEighteenTree{lrt}{45}{108}{14}{lw,lc}
+ \node[s18leaf,text width=18mm] (l1) at (58,37)
+   {\TripleEighteenGoBody{second-line-like}{1.2.1“类”\\对称性}};
+ \node[s18leaf,text width=28mm] (l2) at (84,57)
+   {\TripleEighteenGoBody{second-line-project}{1.2.2基本方法——一投二代三计算（化为定积分）}};
+ \node[s18leaf,text width=15mm] (l3) at (110,37)
+   {\TripleEighteenGoBody{second-line-green}{1.2.3格\\林公式}};
+ \node[s18leaf,text width=18mm] (l4) at (133,57)
+   {\TripleEighteenGoBody{second-line-relations}{1.2.4两类\\曲线积分\\的关系}};
+ \node[s18leaf,text width=17mm] (l5) at (153,37)
+   {\TripleEighteenGoBody{second-line-space}{1.2.5空间\\问题}};
+ \SurfaceEighteenTree{lc}{58}{153}{32}{l1,l2,l3,l4,l5}
+
+ \node[s18leaf] (wd) at (95,83) {\SurfaceEighteenMapCard{second-line-work}{1.1\SurfaceEighteenWorkTitle}};
+ \bookmapdetailprompt{wd}
+ \node[s18panel,text width=75mm] (we) at (95,96)
+  {第二型曲线积分的物理背景是变力 $\bookvector F(x,y)$（或 $\bookvector F(x,y,z)$）在平面曲线 $L$（或空间曲线 $\Gamma$）上从起点移动到终点所做的总功：\\[.3em]
+  \centering$\displaystyle\int_L P(x,y)\SurfaceEighteenDx+Q(x,y)\SurfaceEighteenDy$\\[.45em]
+  （或 $\displaystyle\int_\Gamma P(x,y,z)\SurfaceEighteenDx+Q(x,y,z)\SurfaceEighteenDy+R(x,y,z)\SurfaceEighteenDz$）};
+ \draw[guideedge] (wd.south)--(we.north);
+ \node[s18leaf] (ld) at (95,140) {\SurfaceEighteenMapCard{second-line-like}{1.2.1\SurfaceEighteenLikeTitle}};
+ \bookmapdetailprompt{ld}
+ \node[s18panel] (le) at (95,153) {$\displaystyle\int_{L^+}P(x,y)\SurfaceEighteenDx=
+  \begin{cases}\displaystyle2\int_{L_1}P(x,y)\SurfaceEighteenDx,&\text{对称点处 }P(x,y)\,\mathrm dx\text{ 相同，}\\
+   0,&\text{对称点处 }P(x,y)\,\mathrm dx\text{ 相反}\end{cases}$};
+ \draw[guideedge] (ld.south)--(le.north);
+ \node[s18leaf] (pd) at (95,179)
+  {\SurfaceEighteenMapCard{second-line-project}{\shortstack{1.2.2基本方法——一投\\二代三计算（化为定积分）}}};
+ \bookmapdetailprompt{pd}
+ \node[s18panel] (pe) at (95,196) {$\begin{aligned}
+ &\int_L P(x,y)\SurfaceEighteenDx+Q(x,y)\SurfaceEighteenDy\\
+ &=\int_\alpha^\beta\{P[x(t),y(t)]x'(t)+Q[x(t),y(t)]y'(t)\}\,\mathrm dt
+ \end{aligned}$};
+ \draw[guideedge] (pd.south)--(pe.north);
+\end{bookguidedmap}}
+
+\newcommand{\SurfaceEighteenGreenAndSurfaceMap}{%
+\begin{bookguidedmap}[bookblue!82!blue]{215}
+ \SurfaceEighteenMapStyles
+ \node[s18leaf] (gd) at (73,0) {\SurfaceEighteenMapCard{second-line-green}{1.2.3\SurfaceEighteenGreenTitle}};
+ \bookmapdetailprompt{gd}
+ \node[s18record,text width=22mm] (g1) at (21,18) {曲线闭合且无奇点在其内部，直接用格林公式};
+ \node[s18record,text width=34mm] (g2) at (41,48) {曲线闭合但有奇点在其内部，且除奇点外 $\dfrac{\partial Q}{\partial x}\equiv\dfrac{\partial P}{\partial y}$，则换路径};
+ \node[s18record,text width=27mm] (g3) at (57,18) {非封闭曲线且 $\dfrac{\partial Q}{\partial x}\equiv\dfrac{\partial P}{\partial y}$，则换路径};
+ \node[s18record,text width=27mm] (g4) at (76,48) {非封闭曲线 $\dfrac{\partial Q}{\partial x}\ne\dfrac{\partial P}{\partial y}$，可补线使其封闭（加线减线）};
+ \node[s18leaf,text width=23mm] (g5) at (131,18) {积分与路径\\无关问题};
+ \SurfaceEighteenTree{gd}{21}{131}{13}{g1,g2,g3,g4,g5}
+ \node[anchor=north,align=left,inner sep=0,text width=69mm,
+       font=\zhangyuSong\fontsize{8.8bp}{12bp}\selectfont] (gg) at (127,40) {%
+  设在单连通区域 $D$ 内，$P,Q$ 具有一阶连续偏导数，则下述6个命题等价。
+  \begin{enumerate}[label=\alph*.,leftmargin=1.4em,topsep=1pt,itemsep=0pt]
+  \item $\displaystyle\int_{L_{AB}}P(x,y)\SurfaceEighteenDx+Q(x,y)\SurfaceEighteenDy$ 在 $D$ 内与路径无关。
+  \item 沿 $D$ 内任意分段光滑闭曲线 $L$ 都有 \(\displaystyle\oint_LP\SurfaceEighteenDx+Q\SurfaceEighteenDy=0\)。
+  \item $P\SurfaceEighteenDx+Q\SurfaceEighteenDy$ 为某二元函数 $u(x,y)$ 的全微分。
+  \item $P\SurfaceEighteenDx+Q\SurfaceEighteenDy=0$ 为全微分方程。
+  \item $P\bookvector i+Q\bookvector j$ 为某二元函数 $u(x,y)$ 的梯度。
+  \item $\dfrac{\partial P}{\partial y}\equiv\dfrac{\partial Q}{\partial x}$ 在 $D$ 内处处成立
+  \end{enumerate}};
+ \draw[guideedge] (g5.south)--(g5.south |- gg.north);
+
+ \node[s18leaf] (rl) at (43,104) {\SurfaceEighteenMapCard{second-line-relations}{1.2.4\SurfaceEighteenBothLines}};
+ \node[s18leaf] (sp) at (116,104) {\SurfaceEighteenMapCard{second-line-space}{1.2.5空间问题}};
+ \bookmapdetailprompt{rl}
+ \bookmapdetailprompt{sp}
+ \node[s18panel] (rf) at (43,119) {$\begin{aligned}
+ &\int_\Gamma P\SurfaceEighteenDx+Q\SurfaceEighteenDy+R\SurfaceEighteenDz\\
+ &=\int_\Gamma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\SurfaceEighteenDSmall
+ \end{aligned}$};
+ \node[s18record,text width=32mm] (sa) at (95,123) {直接计算：\\一投二代三计算；\\用斯托克斯公式};
+ \node[s18record,text width=34mm] (sb) at (137,123) {换路径再计算。\\（若 $\operatorname{\mathbf{rot}}\bookvector F=0$（无旋场），可换路径）};
+ \draw[guideedge] (rl.south)--(rf.north);
+ \SurfaceEighteenTree{sp}{95}{137}{119}{sa,sb}
+
+ \node[s18primary] (sr) at (83,149) {\SurfaceEighteenMapCard{second-surface}{2.\SurfaceEighteenOrientedTitle}};
+ \node[s18leaf] (fx) at (38,167) {\TripleEighteenGoBody{second-surface-flux}{2.1\SurfaceEighteenFluxTitle}};
+ \node[s18leaf] (cp) at (104,167) {\SurfaceEighteenMapCard{second-surface-compute}{2.2计算}};
+ \SurfaceEighteenTree{sr}{38}{104}{163}{fx,cp}
+ \node[s18leaf,text width=19mm] (ss1) at (51,184)
+   {\TripleEighteenGoBody{second-surface-like}{2.2.1“类”\\对称性}};
+ \node[s18leaf,text width=26mm] (ss2) at (76,200)
+   {\TripleEighteenGoBody{second-surface-project}{2.2.2基本方法——一投二代三计算（化为二重积分）}};
+ \node[s18leaf,text width=19mm] (ss3) at (100,184)
+   {\TripleEighteenGoBody{second-surface-switch}{2.2.3转换\\投影法}};
+ \node[s18leaf] (ss4) at (123,200)
+   {\TripleEighteenGoBody{second-surface-gauss}{2.2.4高斯公式}};
+ \node[s18leaf,text width=24mm] (ss5) at (147,184)
+   {\TripleEighteenGoBody{second-surface-relations}{2.2.5两类曲面\\积分的关系}};
+ \SurfaceEighteenTree{cp}{51}{147}{179}{ss1,ss2,ss3,ss4,ss5}
+\end{bookguidedmap}}
+
+\newcommand{\SurfaceEighteenOrientedSurfaceMap}{%
+\begin{bookguidedmap}[bookblue!82!blue]{214}
+ \SurfaceEighteenMapStyles
+ \node[s18leaf] (ft) at (86,0) {\SurfaceEighteenMapCard{second-surface-flux}{2.1\SurfaceEighteenFluxTitle}};
+ \node[s18panel,text width=77mm] (fc) at (86,14)
+  {第二型曲面积分的物理背景是向量函数 $\bookvector F(x,y,z)$ 通过曲面 $\Sigma$ 的通量：\\[.45em]
+  $\displaystyle\SurfaceEighteenFluxIntegral$};
+ \draw[guideedge] (ft.south)--(fc.north);
+
+ \node[s18leaf] (lt) at (85,51) {\SurfaceEighteenMapCard{second-surface-like}{2.2.1\SurfaceEighteenLikeTitle}};
+ \bookmapdetailprompt{lt}
+ \node[s18panel] (ll) at (85,65) {$\displaystyle\iint_{\Sigma^+}R(x,y,z)\SurfaceEighteenDxy
+ =\begin{cases}2\iint_{\Sigma_1}R(x,y,z)\SurfaceEighteenDxy,
+      &\text{对称点处 }R\,\mathrm dx\,\mathrm dy\text{ 相同，}\\
+  0,&\text{对称点处 }R\,\mathrm dx\,\mathrm dy\text{ 相反}\end{cases}$};
+ \draw[guideedge] (lt.south)--(ll.north);
+
+ \node[s18leaf,text width=47mm,align=left] (pt) at (56,94)
+  {\SurfaceEighteenMapCard{second-surface-project}{2.2.2基本方法——一投二\\代三计算（化为二重积分）}};
+ \node[s18leaf,text width=21mm] (wt) at (136,94)
+  {\SurfaceEighteenMapCard{second-surface-switch}{2.2.3转换\\投影法}};
+ \bookmapdetailprompt{pt}\bookmapdetailprompt{wt}
+ \node[s18record,text width=22mm] (p1) at (20,120) {拆成三个积分（如果有的话），一个一个做};
+ \node[s18record,text width=15.7mm] (p2) at (43.5,120) {分别投影到相应的坐标面上};
+ \node[s18record,text width=35mm] (p3) at (73,120) {一投二代三计算：
+  \begin{enumerate}[label=\alph*.,leftmargin=1.35em,topsep=1pt,itemsep=2pt]
+  \item 一投：确定出 $\Sigma$ 在 $xOy$ 平面上的投影域 $D_{xy}$。
+  \item 二代：将 $z=z(x,y)$ 代入 $R(x,y,z)$。
+  \item 三计算：将 $\mathrm dx\,\mathrm dy$ 写成 $\pm\mathrm dx\,\mathrm dy$
+  \end{enumerate}};
+ \node[s18record,text width=13mm] (p4) at (103,120) {计算已转化成的二重积分};
+ \node[s18record,text width=19mm] (w1) at (124,120) {转换投影法中有向曲面正向单位法向量的求法};
+ \node[s18record,text width=14mm] (w2) at (148,120) {转换投影定理};
+ \SurfaceEighteenTree{pt}{20}{103}{115}{p1,p2,p3,p4}
+ \SurfaceEighteenTree{wt}{124}{148}{115}{w1,w2}
+
+ \node[s18leaf] (gt) at (85,167) {\SurfaceEighteenMapCard{second-surface-gauss}{2.2.4高斯公式}};
+ \bookmapdetailprompt{gt}
+ \node[s18record,text width=22mm] (h1) at (23,186)
+   {封闭曲面且内部无奇点，直接用高斯公式};
+ \node[s18record,text width=30mm] (h2) at (53,186)
+   {封闭曲面、有奇点在其内部，且除奇点外 $\operatorname{\mathbf{div}}\bookvector F=0$，可换个面积分。（边界无须与原曲面重合）};
+ \node[s18record,text width=24mm] (h3) at (85,186)
+   {非封闭曲面，且 $\operatorname{\mathbf{div}}\bookvector F=0$，可换个面积分。（边界需与原曲面重合）};
+ \node[s18record,text width=24mm] (h4) at (116,186)
+   {非封闭曲面，且 $\operatorname{\mathbf{div}}\bookvector F\ne0$，补面使其封闭（加面减面）};
+ \node[s18record,text width=21mm] (h5) at (147,186)
+   {由 $\operatorname{\mathbf{div}}\bookvector F=0$，建方程求 $f(x)$};
+ \SurfaceEighteenTree{gt}{23}{147}{181}{h1,h2,h3,h4,h5}
+\end{bookguidedmap}}
+

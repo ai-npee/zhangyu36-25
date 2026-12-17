@@ -1,0 +1,29 @@
+% pages-046. Use the original (*) mark and the exact cross-lecture statement.
+\LAeq[8]{|\LAA|=a_{k1}A_{k1}+a_{k2}A_{k2}+a_{k3}A_{k3}=-a_{k1}^2-a_{k2}^2-a_{k3}^2<0,}
+\LArow[3]{故由\bookcrossref{mat_negadj_star}{（$*$）}式知，$|\LAA|=-1$．}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_mat_adj_reverse]
+设矩阵$\LAA=(a_{ij})_{3\times3}$，其伴随矩阵$\LAA^*=\LAcompact{\LAcol{1&-2&1\\0&2&-2\\-1&2&1}}$，且$\displaystyle\LAcofthree{+1}-\LAcofsum3<0$，
+\LArow[8]{则$\LAA=$\bookblank[4em]．}
+\begin{booksolution}
+应填$\LAadjreverse$．
+\LArow[9]{\hspace*{2em}由题设知$\big|\LAA^*\big|=4$，又$\big|\LAA^*\big|=\big|\LAA\big|^{3-1}$，可得$\big|\LAA\big|=\pm2$．}
+
+又由题设及\bookcrossref{la_cofactor}{第2讲}的“\bookcrossref{cof_block_unit}{四、1.}”，有
+\LAeq[8]{\LAcofthree{+1}=|\LAA|+\LAcofsum3.}
+\LArow[7]{则$|\LAA|<0$，故$|\LAA|=-2$．于是}
+\LAeq[8]{\LAA=|\LAA|(\LAA^*)^{-1}=-2\LAcol{\dfrac32&1&\dfrac12\\[4bp]\dfrac12&\dfrac12&\dfrac12\\[4bp]\dfrac12&0&\dfrac12}=\LAadjreverse.}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_mat_rank_four]
+设
+\LAeq[8]{\LAA=\LAxsumfour,\quad x_i\ne0(i=1,\,2,\,3,\,4).}
+\LArow[7]{则$r(\LAA^*)=$\bookchoiceblank{}．}
+\bookchoices[mode=four,label=paren]{$0$}{$4$}{$0$或$4$}{$1$或$4$}
+\begin{booksolution}
+应选（D）．
+
+由题设，有
+\LAeq[8]{\LAA=\LAxvecfour+\LAcol{\LAxsignfour}.}
+\LArow[7]{又}

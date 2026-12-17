@@ -1,0 +1,50 @@
+% Rank formulas reuse the common notation and the shared genuine-anchor workflow.
+\providecommand\LAP{\LAma P}
+\providecommand\LAQm{\LAma Q}
+\providecommand\LAX{\LAma X}
+\providecommand\LAxm{\LAma x}
+\providecommand\LALambda{\LAma\Lambda}
+\providecommand\LAMxy[2]{\LAcol{#1\\#2}}
+\newcommand\LAR[1]{r\!\left(#1\right)}
+\newcommand\LARdef{定义}
+\newcommand\LARf[1]{\csname LARf#1\endcsname}
+\newcommand\LARItem[2]{\expandafter\def\csname LARf#1\endcsname{#2}}
+\LARItem{1}{$0\le \LAR{\LAA_{m\times n}}\le\min\{m,n\}$．}
+\LARItem{2}{$\LAR{k\LAA}=\LAR\LAA$（$k\ne0$）．}
+\LARItem{3}{$\LAR\LAA=\LAR{\LAP\LAA}=\LAR{\LAA\LAQm}=\LAR{\LAP\LAA\LAQm}$（$\LAP$，$\LAQm$为可逆矩阵）．}
+\newcommand\LARmnns{设$\LAA$是$m\times n$矩阵，$\LAB$是$n\times s$矩阵．}
+\newcommand\LARFullCol{若$\LAR\LAA=n$（列满秩），则$\LAR{\LAA\LAB}=\LAR\LAB$，$\LAA\LAB\LAxm=\LAZ$与$\LAB\LAxm=\LAZ$同解；}
+\newcommand\LARFullRow{若$\LAR\LAB=n$（行满秩），则$\LAR{\LAA\LAB}=\LAR\LAA$，$\LAR{\LAB\LAT\LAA\LAT}=\LAR{\LAA\LAT}$，$\LAB\LAT\LAA\LAT\LAxm=\LAZ$与$\LAA\LAT\LAxm=\LAZ$同解．}
+\LARItem{4}{\LARmnns}
+\LARItem{5}{$\LAR{\LAA\LAB}\le\min\{\LAR\LAA,\LAR\LAB\}$．}
+\LARItem{6}{$\LAR{\LAA+\LAB}\le\LAR{[\LAA,\LAB]}\le\LAR\LAA+\LAR\LAB$．}
+\newcommand\LARswap{\LAR{\LAE-\LAA\LAB}=\LAR{\LAE-\LAB\LAA}}
+\LARItem{7}{$\LARswap$（$\LAA$，$\LAB$为$n$阶矩阵）．}
+\newcommand\LARdiff{\LAR{\LAE_m-\LAA\LAT\LAA}-\LAR{\LAE_n-\LAA\LAA\LAT}=m-n}
+\LARItem{8}{$\LARdiff$（$\LAA$为$n\times m$矩阵）．}
+\newcommand\LARlambdaDet{\lambda^m|\lambda\LAE_n-\LAA\LAB|=\lambda^n|\lambda\LAE_m-\LAB\LAA|}
+\newcommand\LARlambdaRank{m+\LAR{\lambda\LAE_n-\LAA\LAB}=n+\LAR{\lambda\LAE_m-\LAB\LAA}}
+\LARItem{9}{$\LARlambdaDet$；$\LARlambdaRank$（$\lambda\ne0$）（$\LAA$，$\LAB$分别为$n\times m$与$m\times n$矩阵）．}
+\newcommand\LARproduct{\LAR{\LAA\LAB}\ge\LAR\LAA+\LAR\LAB-n}
+\LARItem{10}{$\LARproduct$（$\LAA$，$\LAB$分别为$m\times n$与$n\times s$矩阵）．}
+\newcommand\LARtriple{\LAR{\LAA\LAB\LAC}\ge \LAR{\LAA\LAB}+\LAR{\LAB\LAC}-\LAR\LAB}
+\LARItem{11}{$\LARtriple$．}
+\newcommand\LARgram{\LAR\LAA=\LAR{\LAA\LAT}=\LAR{\LAA\LAA\LAT}=\LAR{\LAA\LAT\LAA}}
+\LARItem{12}{$\LARgram$．}
+\newcommand\LARadj{\LAR{\LAA^*}=\begin{cases}n,&\LAR\LAA=n,\\1,&\LAR\LAA=n-1,\\0,&\LAR\LAA<n-1.\end{cases}}
+\LARItem{13}{$\LARadj$}
+\newcommand\LARquad{\LAA^2-(k_1+k_2)\LAA+k_1k_2\LAE=\LAO}
+\newcommand\LARquadResult{\LAR{\LAA-k_1\LAE}+\LAR{\LAA-k_2\LAE}=n}
+\LARItem{14}{若$\LARquad$，$k_1\ne k_2$，则$\LARquadResult$．}
+\LARItem{15}{$\LAA\LAxm=\LAZ$的基础解系所含向量的个数为$s=n-\LAR\LAA$．}
+\newcommand\LARsame{\LAR\LAA=\LAR{\LAMxy\LAA\LAB}=\LAR\LAB}
+\LARItem{16}{方程组$\LAA_{m\times n}\LAxm=\LAZ$与$\LAB_{s\times n}\LAxm=\LAZ$同解$\Longleftrightarrow\LARsame$．}
+\LARItem{17}{$\LAR{\mathrm I}=\LAR{\mathrm{II}}=\LAR{\mathrm I,\mathrm{II}}\Longleftrightarrow$向量组（I）与向量组（II）等价．}
+\LARItem{18}{若$\LAA\sim\LALambda$，则$n_i=n-\LAR{\lambda_i\LAE-\LAA}$，其中$\lambda_i$是$n_i$重特征根．}
+\LARItem{19}{若$\LAA\sim\LALambda$，则$\LAR\LAA$等于非零特征值的个数，重根按重数算．}
+\newcommand\LARMap[1]{\phantomsection\label{map_la_rank_formula_#1}\LAmark{3}{公式 #1}\bookcrossref{la_rank_formula_#1}{\bookcircled{#1}}\,}
+\newcommand\LARFormula[2]{\par\addvspace{5bp}\noindent\hspace*{2em}\refstepcounter{laTopic}\label{la_rank_formula_#1}\LAmark{2}{\arabic{laTopic}. #2}%
+  \bookcrossref{map_la_rank_formula_#1}{\textbf{\arabic{laTopic}.}}\,\ignorespaces}
+\newcommand\LARTitle[2]{\begingroup\renewcommand\LAconditional[2]{\bookcrossref{map_la_rank_#1}{##2}}\LApart{la_rank_#1}{#2}{}\endgroup}
+\newcommand\LARBlueLine[1]{\tikz[baseline=(e.base)]{\node[inner sep=0pt,outer sep=0pt](e){$#1$};
+\draw[LAcyan,line width=.32bp,overlay]([yshift=-1bp]e.south west)--([yshift=-1bp]e.south east);}}

@@ -1,0 +1,48 @@
+% source-page: pages-085
+\pbturn
+\begin{booknote}[before skip=0pt,after skip=7bp,top=6bp,bottom=9bp,fontupper=\pbFNoteDense]
+此题一般解决如下：
+\par\noindent 由题设知$E(X)=0$，$D(X)=1$，且$(X,Y)$的概率密度为
+\pbgap{4}
+\pbeq{f(x,y)=f_X(x)\pbFFyx=\frac1{2\pi}\pbFGsplit\ ,}
+\noindent 从而
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+ E(Y)&=\pbFNormalPair y\pbFGsplit\mathrm dx\mathrm dy\\[5bp]
+ &=\pbFGcoef\pbFMint\pbFGauss\mathrm dx\pbFMint y\cdot\pbFGcoef\pbFGaussY\mathrm dy\\[5bp]
+ &=\pbFGcoef\pbFMint x\pbFGauss\mathrm dx\\[4bp]
+ &=0,\\[5bp]
+ E(Y^2)&=\pbFNormalPair y^2\pbFGsplit\mathrm dx\mathrm dy\\[5bp]
+ &=\pbFGcoef\pbFMint\pbFGauss\mathrm dx\pbFMint y^2\cdot\pbFGcoef\pbFGaussY\mathrm dy\\[5bp]
+ &=\pbFMint(x^2+1)\cdot\pbFGcoef\pbFGauss\mathrm dx\\[4bp]
+ &=2,
+\end{pbAligned}}
+\pbeq{D(Y)=E(Y^2)-[E(Y)]^2=2,}
+\pbgap{4}
+% Both factors on the next split line are printed 1/(2π), without radical.
+\pbeq{\begin{pbAligned}
+ E(XY)&=\pbFNormalPair xy\pbFGsplit\mathrm dx\mathrm dy\\[5bp]
+ &=\frac1{2\pi}\pbFMint x\pbFGauss\mathrm dx\pbFMint y\cdot\frac1{2\pi}\pbFGaussY\mathrm dy\\[5bp]
+ &=\pbFMint x^2\cdot\pbFGcoef\pbFGauss\mathrm dx\\[4bp]
+ &=1,
+\end{pbAligned}}
+\pbeq{\pbFMcov=E(XY)-E(X)E(Y)=1,}
+\noindent 所以$X$与$Y$的相关系数为：
+\pbgap{5}
+\pbeq{\frac{\pbFMcov}{\sqrt{D(X)},\sqrt{D(Y)}}=\frac{\sqrt2}2\ .}
+\end{booknote}
+\end{bookexample}
+\pbsec{pbFCov}{协方差\texorpdfstring{$\pbFMcov$}{Cov(X,Y)}与相关系数\texorpdfstring{$\pbFMrho$}{ρXY}}
+\pbgap{6}
+\pbBTopic{pbFCovIntro}{\texorpdfstring{$\pbFMcov$}{Cov(X,Y)}}
+\pbBHeading{pbFCovDef}{定义}
+\begin{booktext}
+\pbgap{10}
+\input{pages/figures/figure-085-001.tex}\unskip$\mathrel{\overset{\triangle}{\pbFLongEqual}}\pbFJointCov$．
+\end{booktext}
+\begin{booknote}[before skip=7bp,after skip=0pt,top=5bp,bottom=5bp,fontupper=\pbFNoteDense]
+$\begin{pbAligned}[t]
+ \pbBCov(X,X)&=E[(X-EX)(X-EX)]\\[4bp]
+ &=\pbFMdef=DX\ .
+\end{pbAligned}$
+\end{booknote}

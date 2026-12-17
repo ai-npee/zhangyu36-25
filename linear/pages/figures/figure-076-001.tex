@@ -1,0 +1,61 @@
+% Four genuine comparison groups. Circled data are local to each theorem.
+\begin{lamap}{189}{1856}{190}
+\node[laleaf](hom)at(705,214){\LSback{shared_hom}{齐次方程组非零公共解}};
+\LSdetail{hom}\LSbox{hom}{245}{275}{1172}{727}
+\node[laleaf](inh)at(704,780){\LSback{shared_inhom}{非齐次方程组公共解}};
+\LSdetail{inh}\LSbox{inh}{213}{840}{1222}{1266}
+\node[laleaf](same)at(699,1314){\LSback{equiv_hom}{齐次线性方程组}};
+\LSdetail{same}\LSbox{same}{242}{1365}{1160}{1528}
+\node[laleaf](other)at(699,1573){\LSback{equiv_inhom}{非齐次线性方程组}};
+\LSdetail{other}\LSbox{other}{403}{1620}{995}{1844}
+\begin{scope}[font=\LAsize{8.15}{11.4}]
+\LAcycle
+\LSrow{255}{310}{\LSpairmark{shared_hom_stack}{\,$\LSsm$和$\LSsn$有非零公共解的充要条件是$\LSstack\LSx=\LAZ$有非零解，也即$r\!\left(\LSstack\right)<n$．}}
+\LSfit{255}{368}{900}{\LSpairmark{shared_hom_basis}{设$\LSsm$和$\LSsn$有非零公共解，求出$\LSsm$的通解$\LSspan{m_1}$，代}}
+\LSfit{255}{411}{900}{入$\LSsn$，得$\LAB\,(\LSspan{m_1})=\LAZ$，即$k_1\LAB\LSxi_1+k_2\LAB\LSxi_2+\cdots+k_{m_1}\LAB\LSxi_{m_1}=\LAZ$，因$k_i$（$i=1$，}
+\LSrow{255}{452}{$2$，$\cdots$，$m_1$）不全为0，故$\LAB\LSxi_1,\,\LAB\LSxi_2,\,\cdots,\,\LAB\LSxi_{m_1}$线性相关．此过程可逆．}
+\LSfit{255}{492}{900}{\LSpairmark{shared_hom_both}{设$\LSsm$和$\LSsn$有非零公共解，若给出$\LSsm$的基础解系$\LSxiList{m_1}$与}}
+\LSrow{255}{533}{$\LSsn$的基础解系$\LSeta_1,\,\LSeta_2,\,\cdots,\,\LSeta_{m_2}$，则公共解}
+\node at(703,575){$\LSga=\LSspan{m_1}=l_1\LSeta_1+l_2\LSeta_2+\cdots+l_{m_2}\LSeta_{m_2}$，};
+\LSrow{255}{612}{即}
+\node at(703,649){$\LScmb$．};
+\LSrow{255}{693}{由于$k_1,\,\cdots,\,k_{m_1},\,l_1,\,\cdots,\,l_{m_2}$不全为0，故$\LSxi_1,\,\cdots,\,\LSxi_{m_1},\,\LSeta_1,\,\cdots,\,\LSeta_{m_2}$线性相关}
+\newcommand\LSgiven[1]{设\LAstep{laRoman}{#1_first}（\Roman{laRoman}）$\LAA_{m\times n}\LSx=\LAbe$与\LAstep{laRoman}{#1_second}（\Roman{laRoman}）$\LAB_{s\times n}\LSx=\LSga$均有解，则}
+\newcommand\LSrefI{\bookcrossref{map_sys_common_first}{（I）}}
+\newcommand\LSrefII{\bookcrossref{map_sys_common_second}{（II）}}
+\newcommand\LSlr{r\!\left(\LSstack\right)}
+\newcommand\LSrr{r\!\left(\LSaugstack\right)}
+\LAcycle\setcounter{laRoman}{0}
+\LSrow{222}{862}{\LSgiven{map_sys_common}}
+\LSrow{222}{922}{\LAcircle{map_sys_common_aug}\LSrefI 与\LSrefII 有公共解的充要条件是$\LSlr=\LSrr$．}
+\node[anchor=west](beginone)at(222,981){\LAcircle{map_sys_common_basis}若\LSrefI 与\LSrefII 有公共解，且$\LSxiList{m_1}$是\LSrefII 的};
+\node[anchor=west](firsti)at(beginone.east){$n-r\,(\LAB)+1$};
+\node[anchor=west]at(firsti.east){个线性无关的解，则存在数};
+\LSrow{222}{1029}{$k_1,\,k_2,\,\cdots,\,k_{m_1}$，使得将$k_1\LSxi_1+\cdots+k_{m_1}\LSxi_{m_1}$代入\LSrefI，有$k_1\LAA\LSxi_1+\cdots+k_{m_1}\LAA\LSxi_{m_1}=\LAbe$，且$\displaystyle\sum_{i=1}^{m_1}k_i=1$．}
+\begin{scope}[font=\LAsize{7.4}{11.4}]
+\node[anchor=west](beginboth)at(222,1085){\LAcircle{map_sys_common_both}若\LSrefI 与\LSrefII 有公共解，且$\LSxiList{m_1}$是\LSrefI 的};
+\node[anchor=west](secondi)at(beginboth.east){$n-r\,(\LAA)+1$};
+\node[anchor=west]at(secondi.east){个线性无关的解，$\LSeta_1,\,\LSeta_2,\,\cdots,\,\LSeta_{m_2}$是\LSrefII};
+\node[anchor=west](thirdi)at(222,1126){的$n-r\,(\LAB)+1$};
+\node[anchor=west]at(thirdi.east){个线性无关的解，则存在数$k_1,\,k_2,\,\cdots,\,k_{m_1}$与$l_1,\,l_2,\,\cdots,\,l_{m_2}$，使得};
+\end{scope}
+\node at(729,1172){$\LScmb$，};
+\LSrow{222}{1220}{且$\displaystyle\sum_{i=1}^{m_1}k_i=1$，$\displaystyle\sum_{i=1}^{m_2}l_i=1$}
+\foreach \name in {firsti,secondi,thirdi}{\draw[laedge](\name.south west)--(\name.south east);}
+\draw[latip](firsti.north)to[bend left=20](906,934) node[lanote,anchor=west]{即等于$m_1$};
+\draw[latip](secondi.south east).. controls (927,1107) and (993,1105) .. (1043,1142) node[lanote,anchor=west]{即等于$m_1$};
+\draw[latip](thirdi.south)to[bend right=16](304,1163) node[lanote,anchor=west]{即等于$m_2$};
+\LAcycle
+\LSrow{253}{1403}{\LSpairmark{equiv_rank}{方程组$\LSsm$与$\LSsn$同解的充要条件是$\LSlr=\LSra=r\,(\LAB)$．}}
+\LSrow{253}{1457}{\LSpairmark{equiv_rows}{方程组$\LSsm$与$\LSsn$同解的充要条件是$\LAA$的行向量组与$\LAB$的行向量组等价．}}
+\LSfit{253}{1500}{894}{\LSpairmark{equiv_factor}{设矩阵$\LAA_{m\times n}$，$\LAB_{s\times n}$，$\LSzero$与$\LAB\LSx=\LAZ$同解的充要条件是存在矩阵$\LAP$，$\LAQm$，使得$\LAB=\LAP\LAA$，$\LAA=\LAQm\LAB$}}
+\LAcycle\setcounter{laRoman}{0}
+\LSrow{417}{1647}{\LSgiven{map_sys_equal}}
+\renewcommand\LSrefI{\bookcrossref{map_sys_equal_first}{（I）}}
+\renewcommand\LSrefII{\bookcrossref{map_sys_equal_second}{（II）}}
+\LSrow{437}{1681}{\LAcircle{map_sys_equal_cond}\LSrefI 与\LSrefII 同解}
+\LSrow{417}{1716}{$\Leftrightarrow$\LAcircle{map_sys_equal_common}$\LSsm$与$\LSsn$同解且\LSrefI 与\LSrefII 有公共解}
+\LSrow{417}{1770}{$\Leftrightarrow$\LAcircle{map_sys_equal_rank}$\LSrr=\LSlr=\LSra=r\,(\LAB)$}
+\LSrow{417}{1819}{$\Leftrightarrow$\LAcircle{map_sys_equal_rows}$\LSadj\LAA\LAbe$与$\LSadj\LAB\LSga$的行向量组等价}
+\end{scope}
+\end{lamap}

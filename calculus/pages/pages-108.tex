@@ -1,0 +1,50 @@
+% Source page: pages-108 (printed)
+故 $\displaystyle\lim_{x\to0^+}f'(x)=\lim_{x\to0^-}f'(x)=0=f'(0)$，则 $f'(x)$ 在 $x=0$ 处连续，故 $f'(x)$ 在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 内连续。
+
+\bookproseparagraph 又
+\[
+\begin{aligned}
+f''_+(0)&=\lim_{x\to0^+}\frac{f'(x)-f'(0)}{x-0}
+=\lim_{x\to0^+}\frac{\frac13\tan\frac x3+\frac x9\sec^2\frac x3}{x}=\frac29,\\
+f''_-(0)&=\lim_{x\to0^-}\frac{f'(x)-f'(0)}{x-0}
+=\lim_{x\to0^-}\frac{-\tan x-x\sec^2 x}{x}=-2,
+\end{aligned}
+\]
+故 $f''_+(0)\ne f''_-(0)$，即 $f''(0)$ 不存在。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-4-10]设 $f(x)=3x^3+x^2|x|$，则使 $f^{(n)}(0)$ 存在的最高阶数 $n$ 为\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{0}{1}{2}{3}
+\bookrole{解}应选(C)。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $3x^3$ 任意阶可导，则只需考查 $x^2|x|$。令 $\varphi(x)=x^2|x|$，则
+\[
+\varphi(x)=\bookpiecewise{x^3,&x\geq0,\\-x^3,&x<0,}\qquad
+\varphi'(x)=\bookpiecewise{3x^2,&x>0,\\0,&x=0,\\-3x^2,&x<0,}
+\]
+\[
+\varphi''(x)=\bookpiecewise{6x,&x>0,\\0,&x=0,\\-6x,&x<0,}
+\]
+即 $\varphi''(x)=6|x|$。由于 $|x|$ 在 $x=0$ 处不可导，则 $f^{(n)}(0)$ 存在的最高阶数是 2。
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+事实上，函数 $f(x)=(x-x_0)^k|x-x_0|$ 在 $x=x_0$ 处最多 $k$ 阶可导。本题是该结论的特例，故直接选(C)。
+\end{booknote}
+
+\BookMapSection[奇偶、周期函数的高阶导数]{\hypertarget{calc-body-5}{}\label{calc-label-5}\hyperlink{calc-map-5}{奇偶、周期函数的高阶导数}}{}
+\begin{bookquestions}
+\item \textbf{$f(x)$ 为奇函数 $\Rightarrow\displaystyle\begin{cases}
+f^{(2n)}(x)\text{ 为奇函数},\\ f^{(2n+1)}(x)\text{ 为偶函数}.
+\end{cases}$}
+\item \textbf{$f(x)$ 为偶函数 $\Rightarrow\displaystyle\begin{cases}
+f^{(2n)}(x)\text{ 为偶函数},\\ f^{(2n+1)}(x)\text{ 为奇函数}.
+\end{cases}$}
+\item \textbf{$f(x)$ 为周期函数 $\Rightarrow f^{(n)}(x)$ 为周期函数。}
+\end{bookquestions}
+
+\begin{bookexample}[example-4-11]已知函数 $f(x)=\dfrac{\sin(\sin x)}{2+\cos(\sin x)}$，则 $f^{(10)}(2\pi)=\bookblank[5em]$。
+
+\bookrole{解}应填 $0$。

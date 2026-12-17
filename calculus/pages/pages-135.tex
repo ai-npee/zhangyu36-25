@@ -1,0 +1,56 @@
+% Source page: pages-135. The unclosed body list continues in pages-136.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{122}
+  \node[guideleaf,text width=22mm] (nature) at (40,0) {%
+    \booknavigationanchor{mvt-map-taylor-nature}\hyperlink{mvt-body-taylor-nature}{4.2 本质}};
+  \node[guidepanel,text width=54mm,below=5mm of nature] (natureText) {%
+    泰勒公式证明题的本质就是把 $n$ 阶可导函数 $f(x)$ 在一点附近用多项式表示，然后讨论其
+    $\left\{\begin{array}{@{}l@{}}\text{佩亚诺余项（定性），}\\\text{拉格朗日余项（定量），}\end{array}\right.$
+    并用到实际问题上（如函数值、积分值的估计）。};
+  \node[guidepanel,densely dashed,text width=54mm,below=5mm of natureText] (natureMath) {%
+    \bookmapcircled{1}可微是一阶近似：\\
+    $f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)$。\\[.4em]
+    \bookmapcircled{2}泰勒是 $n$ 阶近似：\\
+    $\displaystyle f(x)=\sum_{k=0}^n\frac1{k!}f^{(k)}(x_0)(x-x_0)^k+$\\[.25em]
+    $\displaystyle\left\{\begin{array}{@{}l@{}}
+          o[(x-x_0)^n],\\[.4em]
+          \dfrac1{(n+1)!}f^{(n+1)}(\xi)(x-x_0)^{n+1}
+         \end{array}\right.$。\\[.4em]
+    \bookmapcircled{3}误差处理
+    $\displaystyle\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\le M$。};
+  \draw[guideedge] (nature.south)--(natureText.north) (natureText.south)--(natureMath.north);
+
+  \node[guideleaf,text width=30mm] (uses) at (118,0) {%
+    \booknavigationanchor{mvt-map-taylor-uses}\hyperlink{mvt-body-taylor-uses}{4.3 使用场合}};
+  \node[guideleaf,text width=12mm] (limit) at (87.5,23) {求极限};
+  \node[guideleaf,text width=16mm] (orders) at (105.5,23) {确定无穷\\小阶数};
+  \node[guideleaf,text width=16mm] (deriv) at (126,23) {求 $f^{(n)}(x_0)$};
+  \node[guideleaf,text width=12mm] (proof) at (145,23) {作证明};
+  \coordinate (sixTaylorUseBus) at ($(uses.south)!0.5!(limit.north)$);
+  \draw[guideedge] (uses.south)--(uses.south |- sixTaylorUseBus)
+    (limit.north |- sixTaylorUseBus)--(proof.north |- sixTaylorUseBus);
+  \foreach \branch in {limit,orders,deriv,proof}
+    \draw[guideedge] (\branch.north)--(\branch.north |- sixTaylorUseBus);
+
+  \node[guideleaf,text width=41mm] (points) at (117,48) {%
+    \booknavigationanchor{mvt-map-taylor-points}\hyperlink{mvt-body-taylor-points}{4.4 公式中 $x,x_0$ 的选取}};
+  \node[guidepanel,text width=62mm,below=5mm of points] (pointsText) {%
+    （1）$x_0$ 的选取：\bookmapcircled{1}使 $f^{(k)}(x_0)$ 的值简单甚至为 $0$；
+      \bookmapcircled{2}$[a,b]$ 上的特殊点，如 \SixBlueBoxText{端点}、\SixBlueBoxText{中点}等。\\
+      \SixPrintHint{$\longrightarrow$ 这主要是为了消项}\\[.4em]
+    （2）$x$ 的选取：\bookmapcircled{1}$[a,b]$ 上的泛指点 $x$；
+      \bookmapcircled{2}$[a,b]$ 上的特殊点，如端点、中点，关于 $x_0$ 的对称点，
+      \SixBlueBoxText{$x_0+h$、$x_0-h$}。\\
+      \SixPrintHint{$\longrightarrow$ 这主要是为了消项}};
+  \draw[guideedge] (points.south)--(pointsText.north);
+\end{bookguidedmap}
+\BookMapSection[\SixFirstTitle][mvt-map-antiderivative][\label{mvt-body-antiderivative}]{\SixFirstTitle}{}
+\SixLookFor。
+\BookMapSubsection[\SixProductTitle][mvt-map-product][\label{mvt-body-product}]{\SixProductTitle}{}
+\[
+\SixProductRule.
+\]
+\begin{bookcircleditems}
+\SixFirstProducts
+% Scope boundary: p136 starts with items 7–9. Preserve this open list and
+% booktext across inputs. The isolated driver closes only its partial sample.

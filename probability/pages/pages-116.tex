@@ -1,0 +1,47 @@
+% source-page: pages-116
+\pbturn
+\noindent 因此标准差$\sigma$的置信水平为$0.98$的\pbLateIRef{pbICId}{置信区间}是
+\pbgap{5}
+\pbeq{\left(\sqrt{\frac{(n-1)s^2}{\pbLateIX{n-1}}},\sqrt{\frac{(n-1)s^2}{\pbLateIY{n-1}}}\right)
+ =\left(\sqrt{\frac{(10-1)\times0.04}{21.67}},\sqrt{\frac{(10-1)\times0.04}{2.09}}\right)=(0.129,0.415).}
+\end{booksolution}
+\end{bookexample}
+\pbBTopic{pbIHypothesis}{假设检验}
+\pbBHeading{pbIHypDef}{概念}
+\begin{booktext}
+\pbECompact
+关于总体（分布中的未知参数，分布的类型、特征、相关性、独立性……）的每一种论断（“看法”）称为\pbterm{统计假设}．然后根据样本观察数据或试验结果所提供的信息去推断（检验）这个“看法”（即假设）是否成立，这类统计推断问题称为\pbterm{假设检验}．
+\end{booktext}
+\pbBHeading{pbIHypPair}{原假设与备择假设}
+\begin{booktext}
+\pbECompact
+常常把没有充分理由不能轻易否定的假设取为\pbterm{原假设}（\pbterm{基本假设}或\pbterm{零假设}），记为$H_0$，将其否定的陈述（假设）称为\pbterm{对立假设}或\pbterm{备择假设}，记为$H_1$．
+\end{booktext}
+\pbBHeading{pbISmallProb}{小概率原理与显著性水平}
+\begin{booktext}
+\pbECompact
+\setcounter{pbring}{0}
+\pbLateIRule{pbIPrinciple}{小概率原理}小概率原理．\par
+% Literal source wording checked at the page level.
+对假设进行检验的\pbterm{基本思想}是采用\pbterm{某种带有概率性质的反证法}．这种方法的依据是小概率原理——概率很接近于$0$的事件在一次试验或观察中认为备择假设不会发生．若小概率事件发生了，则拒绝原假设．
+\pbLateIRule{pbISignificance}{显著性水平}显著性水平$\alpha$．\par
+小概率事件中的“小概率”的值没有统一规定，通常是根据实际问题的要求，规定一个界限$\alpha(0<\alpha<1)$，当一个事件的概率不大于$\alpha$时，即认为它是小概率事件．在假设检验问题中，$\alpha$称为\pbterm{显著性水平}，通常取$\alpha=0.1$，$0.05$，$0.01$等．
+\end{booktext}
+\pbBHeading{pbIReject}{正态总体下的六大检验及拒绝域}
+\begin{booktext}
+\pbECompact
+\setcounter{pbring}{0}
+\pbLateIReject{pbIRejA}{方差已知，双侧检验}{已知}\pbLateICueM{35}{8.9}\pbLateIDual$\pbLateIR{\pbLateIZ}$．
+\pbgap{4}
+\pbLateIPlot{116-001}
+\pbLateIReject{pbIRejB}{方差未知，双侧检验}{未知}\pbLateIDual
+\pbeq{\pbLateIR{\pbLateIT}\ .}
+\pbgap{4}
+\pbLateIPlot{116-002}
+\pbLateIReject{pbIRejC}{方差已知，右侧检验}{已知}\pbLateIRight{\pbLateIOZ}
+\pbgap{4}
+\pbLateIPlot{116-003}
+\pbLateIReject{pbIRejD}{方差已知，左侧检验}{已知}\pbLateILeft{\pbLateIOZ}
+\pbgap{4}
+\pbLateIPlot{116-004}
+\pbLateIReject{pbIRejE}{方差未知，右侧检验}{未知}\pbLateIRight{\pbLateIOT}

@@ -1,0 +1,14 @@
+% This file is in the isolated stage only until organizer approval.
+\usepackage{series-running-heads}
+\makeatletter
+\ifLinearSharedBookStyle
+  \SeriesRunningSetEvenHead{toc}{\BookInkSlot{linear-left}{线性代数9讲}}
+  \renewcommand\qianghua@oddtitle{%
+    \ifLinearInAppendix
+      \SeriesRunningVerifiedLink{la_appendix}{\BookInkSlot[8.4mm]{linear-app-right}{附录}}%
+    \else
+      \bookcrossref{\LinearCurrentChapterKey}{\XeTeXLinkBox{%
+        \BookInkSlot[\LinearRightInkWidth]{\BookInkForChapter{linear}{\value{booklecture}}-right}{}}}%
+    \fi}
+\fi
+\makeatother

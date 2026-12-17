@@ -1,0 +1,30 @@
+% pages-009
+\begin{bookexample}[ex_frac]
+计算$\begin{vmatrix}\LAfracGrid\end{vmatrix}$．
+\begin{booksolution}
+\hspace*{6em}$\begin{bmatrix}\LAfracGrid\end{bmatrix}
+=\begin{bmatrix}\LAfracDiag\end{bmatrix}
++\LAcol{1\\1\\1\\1\\1}[1,\,1,\,1,\,1,\,1]$，
+\LArow[8]{则$\LAB=\LAA+\LAal\LAal\LAT$，$|\LAB|=|\LAA+\LAal\LAal\LAT|=|\LAA|(1+\LAal\LAT\LAA^{-1}\LAal)
+=\dfrac1{5!}(1+1+2+3+4+5)=\dfrac{16}{120}=\dfrac2{15}$．}
+\end{booksolution}
+\begin{booknote}
+\setcounter{laSmall}{0}
+\LAparen{adddiag}当$a\ne0$时，
+$\begin{bmatrix}a+a_1b_1&a_1b_2&\cdots&a_1b_n\\a_2b_1&a+a_2b_2&\cdots&a_2b_n\\\vdots&\vdots&&\vdots\\a_nb_1&a_nb_2&\cdots&a+a_nb_n\end{bmatrix}
+=\begin{bmatrix}a&&&\\&a&&\\&&\ddots&\\&&&a\end{bmatrix}
++\LAcol{a_1\\a_2\\\vdots\\a_n}[b_1,\,b_2,\,\cdots,\,b_n]$，
+\LArow[9]{则$\displaystyle|\LAB|=\left|a\LAE+\LAal\LAbe\LAT\right|=|a\LAE|\left(1+\LAbe\LAT\dfrac1a\LAE\LAal\right)=a^n\cdot\left(1+\dfrac{a_1b_1+\cdots+a_nb_n}a\right)$．}
+\LArow[10]{\LAparen{addindex}当$a\ne0$时，\qquad
+$\LAA=\begin{bmatrix}1+a&2&\cdots&n\\1&2+a&\cdots&n\\\vdots&\vdots&&\vdots\\1&2&\cdots&n+a\end{bmatrix}
+=a\LAE+\LAones[1,\,2,\,\cdots,\,n]$，}
+\LArow[10]{则$\displaystyle|\LAA|=\left|a\LAE+\LAal\LAbe\LAT\right|=|a\LAE|[1+\LAbe\LAT(a\LAE)^{-1}\LAal]
+=a^n\left(1+\sum_{i=1}^n\frac1ai\right)=a^n\left[1+\frac{n(n+1)}{2a}\right]$．}
+\LArow[10]{\LAparen{addconstant}\hspace*{6em}
+$\begin{bmatrix}a_{11}+x&a_{12}+x&\cdots&a_{1n}+x\\a_{21}+x&a_{22}+x&\cdots&a_{2n}+x\\\vdots&\vdots&&\vdots\\a_{n1}+x&a_{n2}+x&\cdots&a_{nn}+x\end{bmatrix}
+=\LAA+\LAcol{x\\x\\\vdots\\x}[1,\,1,\,\cdots,\,1]$，}
+\LArow[10]{则$\displaystyle|\LAB|=\LArank=\LArankR=|\LAA|+\LAbe\LAT\LAA^*\LAal
+=|\LAA|+x\sum_{i=1}^n\sum_{j=1}^n A_{ij}$．}
+\LArow[10]{特别地，$\displaystyle\left|(a_{ij}+1)_{n\times n}\right|=|\LAA|+\sum_{i=1}^n\sum_{j=1}^n A_{ij}$．}
+\end{booknote}
+\end{bookexample}

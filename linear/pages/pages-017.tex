@@ -1,0 +1,48 @@
+% pages-017
+\par\needspace{105bp}\LApart{la_abs_detail}{\texorpdfstring{\bookcrossref{la_det_abstract}{抽象型行列式的计算}}{抽象型行列式的计算}}{%
+\begin{tikzpicture}[baseline=0pt,inner sep=0pt,outer sep=0pt,x=1bp,y=1bp]
+\draw[latip] (1,4) to[bend left=10] (43,0);
+\node[lanote,anchor=west,font=\mdseries\LAnoteface\LAsize{7.4}{10}] at (44,0){$a_{ij}$未给出};
+\end{tikzpicture}}
+\LAtopic{absdet}{用行列式的性质}
+\begin{booktext}
+用行列式的性质将所求行列式进一步化成已知行列式．
+\end{booktext}
+\LAtopic{absmat}{用矩阵知识}
+\begin{booktext}
+\LAstep{laMethod}{abs_product}（\arabic{laMethod}）设$\LAC=\LAA\LAB$，$\LAA$，$\LAB$为同阶方阵，则$|\LAC|=|\LAA\LAB|=|\LAA|\,|\LAB|$．
+\end{booktext}
+\begin{booknote}
+要善于发现$\LAA\cdot\LAB$，如$\LAA=[\LAal_1,\LAal_2,\LAal_3]$，$\LAB=\begin{bmatrix}a&b&b\\b&a&b\\b&b&a\end{bmatrix}$，$\LAC=\begin{bmatrix}1&2&3\\2&3&4\\3&4&5\end{bmatrix}$．
+\LArow[8]{{\bfseries 注例}\hfill$\LAD_1=[a\LAal_1+b(\LAal_2+\LAal_3),\,a\LAal_2+b(\LAal_1+\LAal_3),\,a\LAal_3+b(\LAal_1+\LAal_2)]=\LAA\LAB$；\hfill\null}
+\LAeq[7]{\LAD_2=[\LAal_1+2\LAal_2+3\LAal_3,\,2\LAal_1+3\LAal_2+4\LAal_3,\,3\LAal_1+4\LAal_2+5\LAal_3]=\LAA\LAC.}
+\LArow[7]{这样利于使用$|\LAD_1|=|\LAA||\LAB|$，$|\LAD_2|=|\LAA||\LAC|$．}
+\end{booknote}
+\begin{booktext}
+\LAstep{laMethod}{abs_sum}（\arabic{laMethod}）设$\LAC=\LAA+\LAB$，$\LAA$，$\LAB$为同阶方阵，则$|\LAC|=|\LAA+\LAB|$，但由于$|\LAA+\LAB|$不一定等于$|\LAA|+|\LAB|$，故需对$|\LAA+\LAB|$作恒等变形，转化为矩阵乘积的行列式．这里的恒等变形一般是：\LAcycle\LAcircle{abs_condition}由题设条件，如$\LAE=\LAA\LAA\LAT$，\LAcircle{abs_identity}用$\LAE=\LAA\LAA^{-1}$等．
+\end{booktext}
+\begin{bookexample}[ex_odd_orthogonal]
+设$\LAA$，$\LAB$为$n$阶正交矩阵，则$n$为奇数时，$|(\LAA-\LAB)(\LAA+\LAB)|=$\bookblank[4em]．
+\begin{booksolution}
+应填0．
+\LAeq[8]{|(\LAA-\LAB)(\LAA+\LAB)|=|(\LAA-\LAB)\LAT(\LAA+\LAB)|
+=|\LAA\LAT\LAA-\LAB\LAT\LAA+\LAA\LAT\LAB-\LAB\LAT\LAB|=|\LAA\LAT\LAB-\LAB\LAT\LAA|,}
+\LArow[7]{又$|(\LAA-\LAB)(\LAA+\LAB)|=|(\LAA+\LAB)\LAT(\LAA-\LAB)|=(-1)^n|\LAA\LAT\LAB-\LAB\LAT\LAA|$，故当$n$为奇数时，$|(\LAA-\LAB)(\LAA+\LAB)|=0$．}
+\end{booksolution}
+\begin{booknote}
+$|\LAA|=0$，可如下考虑：
+\begin{bookcircleditems}
+\item $|\LAA|=k|\LAA|$，$k\ne1$，常考$|\LAA|=(-1)^n|\LAA|$（$n$为奇数）．
+\item $\LAA$有特征值0．
+\item $\LAA_{n\times n}\LAma x=\LAZ$有非零解．
+\item $r(\LAA_{n\times n})<n$．
+\item $\LAA$的极大无关组成员个数$<n$（也即$\LAA$行（列）向量组线性相关）．
+\item 实在不行，或显而易见时，立即推——放弃考研！不，用反证法，设$\LAA$可逆，即$|\LAA|\ne0$，推得矛盾，即可得证！
+\end{bookcircleditems}
+\end{booknote}
+\end{bookexample}
+\begin{booktext}
+\LAstep{laMethod}{abs_adj}（\arabic{laMethod}）设$\LAA$为$n$阶矩阵，则$|\LAA^*|=|\LAA|^{n-1}$，$|(\LAA^*)^*|=\bigl||\LAA|^{n-2}\LAA\bigr|=|\LAA|^{(n-1)^2}$．更全面的公式总结在\bookcrossref{la_mat_adjugate}{第3讲“三、1.（2）”}处．
+\end{booktext}
+\begin{bookexample}[ex_eigen_det]
+设$\LAA$是4阶矩阵，$\LAA^*$是$\LAA$的伴随矩阵，$\LAA^*$的特征值为1，$-1$，$-2$，4，则%

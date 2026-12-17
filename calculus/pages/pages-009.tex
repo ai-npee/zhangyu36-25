@@ -1,0 +1,60 @@
+% Source page: pages-009
+又 $f(0)=\displaystyle\int_0^1\ln t\,\mathrm dt=t(\ln t-1)\Big|_0^1=-1$，\hfil\break
+故
+$f'_+(0)=\lim_{x\to0^+}\frac{f(x)-f(0)}{x-0}$\allowbreak
+$=\lim_{x\to0^+}\frac{\dfrac12\ln(x^2+1)+x\arctan\dfrac1x}{x}
+=\frac\pi2$。
+\end{bookexample}
+
+\Needspace{5\baselineskip}
+\begin{bookexample}设 $f(x)=\displaystyle\int_{-1}^{x}\frac{\sin|t|}{|t|}\,\mathrm dt$，则 $f'(0)$\bookchoiceblank{}。
+\bookchoices[mode=two,label=paren]
+  {不存在且为 $\infty$}
+  {存在且不为零}
+  {存在且为零}
+  {不存在且 $f'_+(0)\ne f'_-(0)$}
+\bookrole{解}应选（B）。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $\displaystyle\lim_{t\to0}\frac{\sin|t|}{|t|}=1$，故 $t=0$ 是 $\dfrac{\sin|t|}{|t|}$ 的可去间断点，可知 $f(x)$ 在 $x=0$ 处必可导，且
+\[
+\begin{aligned}
+f'(0)&=\lim_{x\to0}\frac{f(x)-f(0)}{x-0}\\
+&=\lim_{x\to0}\frac{\displaystyle\int_{-1}^{x}\frac{\sin|t|}{|t|}\,\mathrm dt-\int_{-1}^{0}\frac{\sin|t|}{|t|}\,\mathrm dt}{x}\\
+&\booklongequal{\text{洛必达法则}}\lim_{x\to0}\frac{\sin|x|}{|x|}=1.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}已知 $f(x)=\displaystyle\int_0^{\sin x}\sin t^2\,\mathrm dt$，判断 $f(x)$ 的奇偶性。
+\bookrole{解}由于
+\[
+\begin{aligned}
+f(-x)&=\int_0^{-\sin x}\sin t^2\,\mathrm dt
+\booklongequal{t=-u}\int_0^{\sin x}\sin u^2\,\mathrm d(-u)\\
+&=-\int_0^{\sin x}\sin u^2\,\mathrm du
+=-\int_0^{\sin x}\sin t^2\,\mathrm dt=-f(x),
+\end{aligned}
+\]
+因此 $f(x)$ 为奇函数。
+
+\begin{booknote}
+$\sin t^2$ 为偶函数，由\bookcrossref{sem-c11-part1-five-parity-four}{第 11 讲第一部分的“五、\bookcircled{4}”}知，$g(x)=\displaystyle\int_0^x\sin t^2\,\mathrm dt$ 为奇函数，而 $\sin x$ 为奇函数，根据“内奇同外”，于是 $f(x)=g(\sin x)$ 为奇函数。
+\end{booknote}
+\end{bookexample}
+
+\begin{bookexample}已知 $f(x)=\displaystyle\int_0^1|t^2-tx|\,\mathrm dt\ (0<x<1)$，求 $f(x)$ 的一般表达式。
+\bookrole{解}由题设可知，当 $0<x<1$ 时，
+\[
+f(x)=\int_0^x(tx-t^2)\,\mathrm dt+\int_x^1(t^2-tx)\,\mathrm dt
+=\frac13-\frac{x}{2}+\frac{x^3}{3}.
+\]
+\end{bookexample}
+
+\begin{bookexample}已知 $f(a)=\displaystyle\int_a^{a+2\pi}\ln(2+\cos x)\cos x\,\mathrm dx$，则 $f(a)$ 的值\bookchoiceblank{}。
+\bookchoices[mode=two,label=paren]
+  {与 $a$ 无关，且大于 0}
+  {与 $a$ 无关，且小于 0}
+  {与 $a$ 有关，且不小于 0}
+  {与 $a$ 有关，且不大于 0}

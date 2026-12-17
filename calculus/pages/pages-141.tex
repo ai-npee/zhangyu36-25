@@ -1,0 +1,60 @@
+% Source page: pages-141 (printed)
+存在两个不同的点 $\xi_1,\xi_2$，使得 $f(\xi_1)=f(\xi_2)=0$。
+
+\bookrole{证}令 $F(x)=\displaystyle\int_0^x f(t)\,\mathrm dt$，$0\leq x\leq\pi$，则有 $F(0)=0$，$F(\pi)=0$。又因为
+\[
+\begin{aligned}
+0&=\int_0^\pi f(x)\cos x\,\mathrm dx=\int_0^\pi\cos x\,\mathrm d[F(x)]\\
+&=\left.F(x)\cos x\right|_0^\pi+\int_0^\pi F(x)\sin x\,\mathrm dx
+=\int_0^\pi F(x)\sin x\,\mathrm dx,
+\end{aligned}
+\]
+所以存在 $\xi\in(0,\pi)$，使得 $F(\xi)\sin\xi=0$。又当 $\xi\in(0,\pi)$ 时，$\sin\xi\ne0$。故 $F(\xi)=0$。
+
+由上证得 $F(0)=F(\xi)=F(\pi)=0\ (0<\xi<\pi)$。
+
+再对 $F(x)$ 在区间 $[0,\xi]$、$[\xi,\pi]$ 上分别应用罗尔定理，知至少存在两点 $\xi_1\in(0,\xi)$、$\xi_2\in(\xi,\pi)$，使得
+$F'(\xi_1)=F'(\xi_2)=0$，即 $f(\xi_1)=f(\xi_2)=0$。
+\end{bookexample}
+\item \textbf{将 $f(x)$ 泰勒展开，再作积分。}
+
+第11讲中，有不少这样的例子，如\bookcrossref{example-11-29}{例11.29}。
+\end{bookcircleditems}
+\end{bookquestions}
+
+\BookMapSection[证明导数在ξ点等于零][mvt-map-zero-derivative][\label{mvt-body-zero-derivative}]{\texorpdfstring{证明 $f'(\xi)=0$}{证明导数在ξ点等于零}}{}
+\begin{bookquestions}
+\newcommand{\SixStationaryCallout}[2]{%
+\begin{tikzpicture}[baseline=(term.base),line width=.48bp,>=Stealth]
+  \node[anchor=base west,draw=bookblue,inner xsep=.75mm,inner ysep=.45mm] (term) {#1};
+  \node[anchor=base west,inner sep=0pt] (result) at ([xshift=11mm]term.base east)
+    {\bookblueannotation{$f'(\xi)=0$}};
+  \draw[bookblue,->] ([yshift=-.35mm]term.east) to[out=-17,in=190] (result.west);
+  \if\relax\detokenize{#2}\relax\else
+    \node[anchor=west,inner sep=0pt] (hint) at ([xshift=-8mm,yshift=5.4mm]term.north east)
+      {\bookblueannotation[size=8bp]{#2}};
+    \draw[bookblue,->] (term.north west) to[out=145,in=195,looseness=1.25] (hint.west);
+  \fi
+\end{tikzpicture}}
+\item\label{mvt-stationary-extremum-body} \booknavigationlink{mvt-stationary-extremum-map}{\textbf{证区间内部最值点：}}\SixStationaryCallout{费马定理}{关键是证明 $\xi$ 不是区间端点且 $\xi$ 为最值点}
+\item\label{mvt-stationary-endpoint-body} \booknavigationlink{mvt-stationary-endpoint-map}{\textbf{证区间端点值相等：}}\SixStationaryCallout{罗尔定理}{}。
+\item\label{mvt-stationary-derivative-body} \booknavigationlink{mvt-stationary-derivative-map}{\textbf{证区间端点导数值异号：}}\SixStationaryCallout{导数介值定理}{}。
+\end{bookquestions}
+
+\begin{bookexample}[example-6-8]设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上具有一阶导数，$\displaystyle\lim_{x\to\infty}\dfrac{f(x)}{|x|}=+\infty$。证明：对任意 $a$，存在 $\xi\in(-\infty,+\infty)$，使 $f'(\xi)=a$。
+
+\bookrole{证}对任意 $a$，令 $g(x)=f(x)-ax$。因为 $\displaystyle\lim_{x\to\infty}\dfrac{f(x)}{|x|}=+\infty$，所以
+\[
+\lim_{x\to\infty}\frac{g(x)}{|x|}
+=\lim_{x\to\infty}\frac{f(x)-ax}{|x|}=+\infty,
+\]
+从而 $\displaystyle\lim_{x\to\infty}g(x)=+\infty$。
+
+由 $\displaystyle\lim_{x\to\infty}g(x)=+\infty$ 知，存在 $X>0$，当 $|x|\geq X$ 时，$g(x)>g(0)$。
+
+因为 $g(x)$ 在区间 $[-X,X]$ 上连续，所以存在 $\xi\in[-X,X]$，使得 $g(\xi)$ 是 $g(x)$ 在区间 $[-X,X]$ 上的最小值。由于当 $|x|\geq X$ 时，$g(x)>g(0)$，因此即 $g(\xi)\ (\xi\in(-X,X))$ 是 $g(x)$ 的极小值。
+
+综上可知，$g'(\xi)=0$，即 $f'(\xi)=a$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-9]设函数 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=0$，且 $f(x)$ 在 $(0,1)$ 内取得最大值 $2$，在 $(0,1)$ 内取得最小值，证明：

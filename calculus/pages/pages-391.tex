@@ -1,0 +1,56 @@
+% Original printed 391. Completes reduction; opens higher constant-coefficient section and Example 15.10.
+\[
+ \frac{y}{C}+\frac1{C^2}\ln|Cy-1|=x+C_1.
+\]
+\bookproseparagraph 当 $u\equiv0$，即 $y'(x)=0$ 时，解得 $y=C$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-15-9]
+求解微分方程 $xyy''+x(y')^2-yy'=0$。
+\bookrole{解}原方程化为 $x(yy')'-yy'=0$。两端同乘以 $\frac1{x^2}$，得
+\[
+ \frac{x(yy')'-yy'}{x^2}=0,
+\]
+即 $\left(\frac{yy'}x\right)'=0$，所以 $\frac{yy'}x=C_1$。从而分离变量后，解得
+$\frac12y^2=\frac12C_1x^2+C_2$。
+\end{bookexample}
+\begin{booknote}
+利用全微分法进行高阶方程降阶是常用的方法之一。
+\end{booknote}
+\end{bookquestions}
+
+\ODEFifteenSection{constant}{高阶常系数线性微分方程的求解}
+\begin{bookquestions}
+\item {\zhangyuHei \ODEFifteenLocalInline{const-single}{能写成 $y''+py'+qy=f(x)$。}}
+\[
+ \left\{\begin{aligned}
+ &\text{写 }\lambda^2+p\lambda+q=0\Rightarrow\lambda_1,\lambda_2
+   \Rightarrow\text{写齐次方程的通解},\\
+ &\text{设特解 }y^*\Rightarrow\text{代回方程，求待定系数}\Rightarrow\text{特解}
+ \end{aligned}\right.\Rightarrow\text{写出通解}.
+\]
+\item {\zhangyuHei \ODEFifteenLocalInline{const-split}{能写成 $y''+py'+qy=f_1(x)+f_2(x)$。}}
+\[
+ \left\{\begin{aligned}
+ &\text{写 }\lambda^2+p\lambda+q=0\Rightarrow\text{齐次方程的通解},\\
+ &\text{拆自由项 }\left\{\begin{aligned}
+ y''+py'+qy&=f_1(x),\ \text{写特解 }y_1^*,\\
+ y''+py'+qy&=f_2(x),\ \text{写特解 }y_2^*
+ \end{aligned}\right.
+ \end{aligned}\right.\Rightarrow y_1^*+y_2^*\text{ 为特解}\Rightarrow\text{写出通解}.
+\]
+\begin{booknote}
+特解求法有二：一是待定系数法；二是微分算子法。
+\end{booknote}
+
+\begin{bookexample}[example-15-10]
+微分方程 $y''-y=\sin x$ 在 $(-\infty,+\infty)$ 上有界的解为\bookblank[4em]。
+\bookrole{解}应填 $y=-\frac12\sin x$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由微分方程对应的齐次方程的特征方程 $\lambda^2-1=0$，解得 $\lambda=\pm1$，即
+\[
+ Y=C_1\mathrm e^x+C_2\mathrm e^{-x}.
+\]
+\bookproseparagraph 设特解 $y^*=a\cos x+b\sin x$，则 $y^{*\,\prime\prime}=-a\cos x-b\sin x$，
+代入原微分方程，得 $-2a\cos x-2b\sin x=\sin x$，可知 $a=0,\ b=-\frac12$，即 $y^*=-\frac12\sin x$。

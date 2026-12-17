@@ -1,0 +1,30 @@
+% 原印148，物理164。例9.9 方法2及同例注闭。
+\begingroup\setlength\arraycolsep{2.6bp}
+\LAeq[2]{\begin{aligned}
+ &\xrightarrow[\color{LAcyan}C_1\to C_2]{\color{LAcyan}-\tfrac23}\LSBaug{3&0&1&1&0&0\\0&\frac23&\frac13&-\frac23&1&0\\1&\frac13&1&0&0&1}
+  \xrightarrow[\color{LAcyan}R_1\to R_3]{\color{LAcyan}(-\frac13)\text{倍加至}}
+ \LSBaug{3&0&1&1&0&0\\0&\frac23&\frac13&-\frac23&1&0\\0&\frac13&\frac23&-\frac13&0&1}\\[3bp]
+ &\xrightarrow[\color{LAcyan}C_1\to C_3]{\color{LAcyan}-\tfrac13}\LSBaug{3&0&0&1&0&0\\0&\frac23&\frac13&-\frac23&1&0\\0&\frac13&\frac23&-\frac13&0&1}
+ \xrightarrow[\color{LAcyan}R_2\to R_3]{\color{LAcyan}(-\frac12)\text{倍加至}}
+ \LSBaug{3&0&0&1&0&0\\0&\frac23&\frac13&-\frac23&1&0\\0&0&\frac12&0&-\frac12&1}\\[3bp]
+ &\xrightarrow[\color{LAcyan}C_2\to C_3]{\color{LAcyan}-\tfrac12}\LSBaug{3&0&0&1&0&0\\0&\frac23&0&-\frac23&1&0\\0&0&\frac12&0&-\frac12&1}
+ \xrightarrow[\color{LAcyan}\text{行列同乘}]{\color{LAcyan}\times\frac{\sqrt2}{\sqrt3},\ \times\frac3{\sqrt2},\ \times\sqrt2}
+ \LSBaug{2&0&0&\frac{\sqrt2}{\sqrt3}&0&0\\0&3&0&-\sqrt2&\frac3{\sqrt2}&0\\0&0&1&0&-\frac{\sqrt2}2&\sqrt2}
+ =[\LQL\;\vdots\;\LSBC\LAT],
+\end{aligned}}
+\endgroup
+故 $\LSBC=\begin{bmatrix}\frac{\sqrt2}{\sqrt3}&-\sqrt2&0\\0&\frac3{\sqrt2}&-\frac{\sqrt2}2\\0&0&\sqrt2\end{bmatrix}$．
+\end{booksolution}
+\begin{booknote}
+“成对初等变换”的原理如下：
+
+因 $\LSBC$ 可逆，故 $\LSBC\booklongequal{\text{可写作}}\LAE_1\LAE_2\cdots\LAE_k$，即 $\LSBC$ 等于若干（$k$）个初等矩阵的乘积．于是 $\LSBC\LAT\LAA\LSBC=\LQL$，即为
+\LAeq[2]{\LAE_k\LAT\cdots\LAE_2\LAT\LAE_1\LAT\LAA\LAE_1\LAE_2\cdots\LAE_k=\LQL,}
+而 $\LAE_k\LAT\cdots\LAE_2\LAT\LAE_1\LAT\LAE=\LSBC\LAT\LAE=\LSBC\LAT$，故通过初等行变换“$\LAE_k\LAT\cdots\LAE_2\LAT\LAE_1\LAT$”和初等列变换“$\LAE_1\LAE_2\cdots\LAE_k$”将 $\LAA$ 化成 $\LQL$ 的同时，行变换“$\LAE_k\LAT\cdots\LAE_2\LAT\LAE_1\LAT$”将 $\LAE$ 化成 $\LSBC\LAT$，
+$\LSBC\LAT$ 即可求出，写为
+\LAeq[2]{[\LAA\;\vdots\;\LAE]\xrightarrow{\text{成对初等变换}}[\LQL\;\vdots\;\LSBC\LAT].}
+需要指出的是，成对初等变换是指用结合律写成
+$\LAE_k\LAT\cdots[\LAE_2\LAT(\LAE_1\LAT\LAA\LAE_1)\LAE_2]\cdots\LAE_k$，
+即 $\LAE_i\LAT$ 与 $\LAE_i$（$i=1,2,\ldots,k$）要连续操作，这种方法要比配方法或正交变换法简单些，供考生参考，本题亦可用常规的配方法或正交变换法并进一步换元得到．显然，这里所求的 $\LSBC$ 不唯一．
+\end{booknote}
+\end{bookexample}

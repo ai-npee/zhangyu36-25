@@ -1,0 +1,28 @@
+% pages-050. Item two is the continuation of the note in example 3.11.
+\LArow[10]{\bookcrossref{map_mat_invtwo}{\LAparen{mat_invtwo_two}}$\LAA^{-1}=\LAupshift a$与$\LAA=\LAtriangularseries$（$a\ne0$）互为逆矩阵．}
+\LArow[8]{请考生记住这两个重要的例子．}
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[ex_mat_nil_inv]
+设$\LAA$为$n$阶非零矩阵，$\LAE$为$n$阶单位矩阵，若$\LAA^3=\LAO$，则\bookchoiceblank{}．
+\bookchoices[mode=two,label=paren]{$\LAE-\LAA$不可逆，$\LAE+\LAA$不可逆}{$\LAE-\LAA$不可逆，$\LAE+\LAA$可逆}{$\LAE-\LAA$可逆，$\LAE+\LAA$可逆}{$\LAE-\LAA$可逆，$\LAE+\LAA$不可逆}
+\begin{booksolution}
+应选（C）．
+\setcounter{laSmall}{0}
+\LArow[2]{\hspace*{2em}\LAstep{laSmall}{nil_inv_definition}\LAmark{2}{法\chinese{laSmall}：定义法}\textbf{法\chinese{laSmall}}\quad 因为$\LAA^3=\LAO$，故$\LAE=\LAE\pm\LAA^3=(\LAE\pm\LAA)\,(\LAE\mp\LAA+\LAA^2)$，即分别存在矩阵$\LAE-\LAA+\LAA^2$和$\LAE+\LAA+\LAA^2$，使得}
+\LAeq[2]{(\LAE+\LAA)\,(\LAE-\LAA+\LAA^2)=\LAE,\quad(\LAE-\LAA)\,(\LAE+\LAA+\LAA^2)=\LAE,}
+\LArow[2]{可知$\LAE-\LAA$与$\LAE+\LAA$都是可逆的，所以应选（C）．}
+\LArow[2]{\hspace*{2em}\LAstep{laSmall}{nil_inv_eigen}\LAmark{2}{法\chinese{laSmall}：特征值}\textbf{法\chinese{laSmall}}\quad 设$\lambda$是$\LAA$的实特征值，由$\LAA^3=\LAO$，得$\lambda^3=0$，故$\lambda=0$，所以$\LAA$的实特征值只有0．于是$\LAE-\LAA$的实特征值只有1，$\LAE+\LAA$的实特征值只有1，故二者均可逆，应选（C）．}
+\end{booksolution}
+\begin{booknote}
+\setcounter{laSmall}{0}
+\LAparen{nil_inv_methods}\bookcrossref{nil_inv_definition}{法一}是利用定义法，\bookcrossref{nil_inv_eigen}{法二}是说明0不是特征值．
+\LArow[3]{\LAparen{nil_inv_poly}一般地，设$\LAA_{n\times n}$，$f(x)=a_0+a_1x+a_2x^2+\cdots+a_m x^m$，$a_0\ne0$，若$f(\LAA)=\LAO$，则$\LAA$可逆．}
+\LAproselead[4]{\textbf{证}\quad 因为}{f(\LAA)=a_0\LAE+a_1\LAA+\cdots+a_m\LAA^m=\LAO,}
+\LAproselead[9]{所以}{\LAA\left(\frac{a_1}{a_0}\LAE+\cdots+\frac{a_m}{a_0}\LAA^{m-1}\right)=-\LAE,}
+\LArow[9]{故$\LAA$可逆，且$\displaystyle\LAA^{-1}=-\left(\frac{a_1}{a_0}\LAE+\cdots+\frac{a_m}{a_0}\LAA^{m-1}\right)$．}
+\LArow[9]{\LAparen{nil_inv_sum}设$\LAA_{n\times n}$满足$\LAA^k=\LAO$（$k$为正整数），则$(\LAE-\LAA)^{-1}=\LAE+\LAA+\LAA^2+\cdots+\LAA^{k-1}$．}
+\LArow[9]{\LAparen{nil_inv_rank}若$\LAA$可逆，$1+\LAbe\LAT\LAA^{-1}\LAal\ne0$，则$\displaystyle(\LAA+\LAal\LAbe\LAT)^{-1}=\LAA^{-1}-\frac{\LAA^{-1}\LAal\LAbe\LAT\LAA^{-1}}{1+\LAbe\LAT\LAA^{-1}\LAal}$．}
+\LArow[9]{\textbf{证}\quad 因为$\LAA+\LAal\LAbe\LAT=\LAA[\LAE-\LAA^{-1}\LAal(-\LAbe\LAT)]$，所以}
+\LAeq[9]{[\LAE-(\LAA^{-1}\LAal)(-\LAbe\LAT)]^{-1}}
+% Continue with the equality on printed 051; booknote and bookexample remain open.

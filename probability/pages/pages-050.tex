@@ -1,0 +1,52 @@
+% source-page: pages-050; physical 66; folio visually checked.
+\pbturn
+\begingroup\baselineskip=15.7bp\lineskip=2bp\lineskiplimit=1bp
+\begin{booktext}
+$\{p_{ij}\}$是联合分布律的充要条件为$p_{ij}\geqslant0$且$\displaystyle \pbCDSum=1$．
+\end{booktext}
+\pbBTopic{pbDPdf}{\texorpdfstring{$f(x,y)$}{f(x,y)}是联合概率密度的充要条件}
+\begin{booktext}
+如果二维随机变量$(X,Y)$的分布函数$F(x,y)$可以表示为
+\pbeq{F(x,y)=\int_{-\infty}^y\!\!\int_{-\infty}^xf(u,v)\,\mathrm du\mathrm dv\ ,\quad (x,y)\in\mathbf R^2\ ,}
+\noindent 其中$f(x,y)$是非负可积函数，则称$(X,Y)$为\pbterm{二维连续型随机变量}，称$f(x,y)$为$(X,Y)$的\pbterm{概率密度}，记为$(X,Y)\sim f(x,y)$．\par
+$f(x,y)$是联合概率密度的充要条件为$f(x,y)\geqslant0$且$\displaystyle\pbCDAll=1$．
+\end{booktext}
+\pbBTopic{pbDInv}{反问题（重点）}
+\begin{booktext}
+用$\pbBSystem{F(-\infty,y)=0,F(x,-\infty)=0,\\F(-\infty,-\infty)=0,F(+\infty,+\infty)=1,\\\displaystyle\pbCDSum=1,\pbCDAll=1}$ 建方程，求参数．
+\end{booktext}
+\pbgap{10}
+\pbsec{pbDFind}{求分布}
+\pbgap{6}
+\pbBTopic{pbDJoint}{求联合分布}
+\pbBHeading{pbDJointF}{求\texorpdfstring{$F(x,y)$}{F(x,y)}}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbDJointFDiscrete}$(X,Y)\sim p_{ij}$，则$\displaystyle F(x,y)=\pbCDJoint=\pbCDJointSum$．
+\pbgap{1}
+\pbRule{pbDJointFContinuous}$(X,Y)\sim f(x,y)$，则$\displaystyle F(x,y)=\pbCDJoint=\pbCDJointInt$．
+\end{booktext}
+\endgroup
+\begin{bookexample}[probexDAA]
+\begingroup\baselineskip=15.8bp\lineskip=1.6bp\lineskiplimit=.5bp
+已知二维随机变量$(X,Y)$的概率密度为
+\pbeq{f(x,y)=\pbBCase{2\mathrm e^{-(x+y)},&0<x<y,\\0,&\text{其他},}}
+\noindent 求$(X,Y)$的分布函数$F(x,y)$．
+\pbgap{6}
+\pbCDSlices
+\endgroup
+\begin{booksolution}
+\begingroup\baselineskip=15.6bp\lineskip=1.7bp\lineskiplimit=.4bp
+\setcounter{pbring}{0}
+\pbBSolAnchor{probexDAA}如图所示，\pbId{pbDCdfA}当$x<0$或$y<0$时，$F(x,y)=0$；
+\par\noindent\rlap{\pbCDSectors}\hspace*{2em}\pbId{pbDCdfB}当$0\leqslant y<x$时，
+\pbgap{2}
+\noindent\hspace*{4.4em}$\displaystyle\pbCDLeftArrow F(x,y)=\int_{-\infty}^x\mathrm ds\!\int_{-\infty}^y f(s,t)\mathrm dt
+=2\int_0^y\!\mathrm e^{-t}\mathrm dt\!\int_0^t\!\mathrm e^{-s}\mathrm ds=1-2\mathrm e^{-y}+\mathrm e^{-2y}$；
+\pbgap{2}
+\pbRule{pbDCdfC}当$0\leqslant x\leqslant y$时，$\begin{pbAligned}[t]
+ F(x,y)&=\int_{-\infty}^x\mathrm ds\!\int_{-\infty}^y f(s,t)\mathrm dt=2\int_0^x\!\mathrm e^{-s}\mathrm ds\!\int_s^y\!\mathrm e^{-t}\mathrm dt\\[4bp]
+ &=1-2\mathrm e^{-y}-\mathrm e^{-2x}+2\mathrm e^{-(x+y)}\ .\pbCDRightArrow
+\end{pbAligned}$
+\par\endgroup
+% Not the end of 4.1: the combined CDF starts printed page 051.

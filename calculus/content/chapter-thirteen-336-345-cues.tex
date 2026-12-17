@@ -1,0 +1,30 @@
+% Printed p341–343 source arrows, placed in local vertical lanes.
+\usetikzlibrary{calc,arrows.meta}
+\tikzset{multi13 last arrow/.style={draw=bookblue,line width=.39bp,
+ -{Stealth[length=1.55mm,width=1.05mm]},line cap=round},
+ multi13 last note/.style={anchor=base west,inner sep=0pt,outer sep=0pt,text=bookblue,
+ font=\zhangyuHand\fontsize{8.5bp}{11bp}\selectfont}}
+% Relates the existing left-hand variable list to the original line under it.
+\newcommand{\MultiExtLastVariablesCue}{%
+ \par\nobreak\noindent
+ \begin{tikzpicture}[x=1mm,y=-1mm]
+  \path (0,0);
+  \node[multi13 last note] (variable-note) at (40,3)
+   {辅助函数自变量个数 $=$ 目标函数自变量个数 $+$ 约束条件个数};
+  \draw[multi13 last arrow] (30,-2) to[out=-39,in=168] ([xshift=-.8mm]variable-note.west);
+ \end{tikzpicture}\par\nopagebreak}
+% An arrow begins at the final nonzero expression, pointing to the printed determinant.
+\newcommand{\MultiExtLastDeterminantCue}{%
+ \par\nobreak\noindent
+ \begin{tikzpicture}[x=1mm,y=-1mm]
+  \path (0,0) (151,0);
+  \node[anchor=base west,inner sep=0pt,outer sep=0pt] (det-term) at (57,0)
+   {$\displaystyle f'_y(x_0,y_0)\cdot g'_x(x_0,y_0)\ne0,$};
+  \node[multi13 last note] (det-note) at (109,-13)
+   {由前述结论，可直接获得};
+  \node[multi13 last note] (det-blue) at (109,-5)
+   {$\displaystyle
+     \left.\begin{vmatrix}f'_x&f'_y\\g'_x&g'_y\end{vmatrix}\right|_{P_0}=0$};
+  \draw[multi13 last arrow] ([xshift=-9mm]det-term.north east)
+    to[out=47,in=180] ([xshift=-1mm]det-blue.west);
+ \end{tikzpicture}\par}

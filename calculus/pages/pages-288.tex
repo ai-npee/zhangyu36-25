@@ -1,0 +1,76 @@
+% 2025 source physical 305, printed 288.
+又
+\[
+\begin{aligned}
+ \int_0^1|f''(x)|\,\mathrm dx
+ &\ge\int_{\xi_1}^{\xi_2}|f''(x)|\,\mathrm dx
+ \ge\left|\int_{\xi_1}^{\xi_2}f''(x)\,\mathrm dx\right|\\
+ &=\bigl|f'(\xi_2)-f'(\xi_1)\bigr|
+ =|f(x_0)|\cdot\frac1{x_0(1-x_0)}\ge4|f(x_0)| ,
+\end{aligned}
+\]
+其中 $x_0(1-x_0)=-\left(x_0-\dfrac12\right)^2+\dfrac14\le\dfrac14$，$x_0\in(0,1)$。
+故 $\displaystyle\int_0^1\left|\frac{f''(x)}{f(x)}\right|\,\mathrm dx\ge4$。
+\end{bookexample}
+
+\begin{bookexample}[example-11-33]
+设 $f(x)$ 在 $[a,b]$ 上单调递增且连续，证明
+$\displaystyle\int_a^b xf(x)\,\mathrm dx\ge\frac{a+b}{2}\int_a^b f(x)\,\mathrm dx$。
+
+\bookrole{证}
+\[
+\begin{aligned}
+ \int_a^b\left(x-\frac{a+b}{2}\right)f(x)\,\mathrm dx
+ &=\int_a^{(a+b)/2}\left(x-\frac{a+b}{2}\right)f(x)\,\mathrm dx
+  +\int_{(a+b)/2}^{b}\left(x-\frac{a+b}{2}\right)f(x)\,\mathrm dx\\
+ &=f(\xi_1)\int_a^{(a+b)/2}\left(x-\frac{a+b}{2}\right)\mathrm dx
+  +f(\xi_2)\int_{(a+b)/2}^{b}\left(x-\frac{a+b}{2}\right)\mathrm dx\\
+ &=-f(\xi_1)\frac{(b-a)^2}{8}+f(\xi_2)\frac{(b-a)^2}{8},
+\end{aligned}
+\]
+其中 $a<\xi_1<\dfrac{a+b}{2}<\xi_2<b$。
+
+又 $f(x)$ 在 $[a,b]$ 上单调递增，且 $\xi_2>\xi_1$，则 $f(\xi_2)\ge f(\xi_1)$，
+即 $-f(\xi_1)+f(\xi_2)\ge0$，
+\[
+ [-f(\xi_1)+f(\xi_2)]\cdot\frac18(b-a)^2\ge0 ,
+\]
+故
+\[
+ \int_a^b xf(x)\,\mathrm dx\ge\frac{a+b}{2}\int_a^b f(x)\,\mathrm dx .
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-11-34]
+求极限 $\displaystyle\lim_{n\to+\infty}\int_0^1 x^2\sin^2n\pi x\,\mathrm dx$。
+
+\bookrole{解}
+\[
+\begin{aligned}
+ \int_0^1 x^2\sin^2n\pi x\,\mathrm dx
+ &\booklongequal{\text{将 $[0,1]$ $n$ 等分}}
+    \sum_{k=1}^n\int_{(k-1)/n}^{k/n}x^2\sin^2n\pi x\,\mathrm dx\\
+ &\booklongequal{\text{第一积分中值定理}}
+    \sum_{k=1}^n\xi_k^2\int_{(k-1)/n}^{k/n}\sin^2n\pi x\,\mathrm dx
+ =\frac1{2n}\sum_{k=1}^n\xi_k^2,
+\end{aligned}
+\]
+所以
+\[
+ \lim_{n\to+\infty}\int_0^1x^2\sin^2n\pi x\,\mathrm dx
+ =\lim_{n\to+\infty}\left(\frac1{2n}\sum_{k=1}^n\xi_k^2\right)
+ =\frac12\int_0^1x^2\,\mathrm dx=\frac16 .
+\]
+\begin{booknote}
+直接计算也可以：
+\[
+\begin{aligned}
+ \int_0^1x^2\sin^2n\pi x\,\mathrm dx
+ &=\frac12\int_0^1x^2(1-\cos2n\pi x)\,\mathrm dx
+  =\frac16-\frac12\int_0^1x^2\cos2n\pi x\,\mathrm dx\\
+ &=\frac16-\frac12\left(
+    \left.\frac1{2n\pi}x^2\sin2n\pi x\right|_0^1
+       -\frac1{2n\pi}\int_0^1 2x\sin2n\pi x\,\mathrm dx\right)
+\end{aligned}
+\]
+% Paper 289 continues the existing blue note; no new example or box here.

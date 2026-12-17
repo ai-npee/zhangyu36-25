@@ -1,0 +1,19 @@
+% All map branches connect actual node borders.
+\setcounter{laMapMain}{0}
+\renewcommand\theHlaMapMain{\arabic{booklecture}.\arabic{laMapMain}}
+\renewcommand\theHlaMapSub{\theHlaMapMain.\arabic{laMapSub}}
+\newcommand\LSMain[2]{\refstepcounter{laMapMain}\label{top_sim_#1}\bookcrossref{map_sim_#1}{\shortstack[l]{\thelaMapMain.\,#2}}}
+\newcommand\LSHeading[3]{\phantomsection\label{map_sim_#1}\LAmark{2}{\getrefnumber{top_sim_#1}. #2}%
+ \ifcsname r@sim_#1\endcsname\hyperref[sim_#1]{\ref*{top_sim_#1}.\,#3}\else\bookcrossref{top_sim_#1}{\ref*{top_sim_#1}.\,#3}\fi}
+\newcommand\LSSub[3]{\refstepcounter{laMapSub}\label{map_sim_#1}\LAmark{3}{\thelaMapSub\space #2}\bookcrossref{sim_#1}{\shortstack[l]{\thelaMapSub\,#3}}}
+\newcommand\LSIndex[2]{\refstepcounter{laMapSub}\label{index_sim_#1}\bookcrossref{map_sim_#1}{\thelaMapSub\,#2}}
+\newcommand\LSItem[2]{\phantomsection\label{map_sim_#1}\LAmark{3}{\getrefnumber{index_sim_#1} #2}%
+ \ifcsname r@sim_#1\endcsname\hyperref[sim_#1]{\ref*{index_sim_#1}\,#2}\else\bookcrossref{index_sim_#1}{\ref*{index_sim_#1}\,#2}\fi}
+\newcommand\LSSym[2]{\phantomsection\label{map_sim_#1_#2}\bookcrossref{sim_#1_#2}{\LAdigit{#2}}}
+\newcommand\LSRail[3]{\draw[laedge](#1.south)--(#1.south |- 0,#2);
+ \foreach \pin [count=\i,remember=\pin as \prev] in {#3}{
+  \draw[laedge](\pin.north)--(\pin.north|-0,#2);
+  \ifnum\i>1\relax\draw[laedge](\prev.north|-0,#2)--(\pin.north|-0,#2);\fi}}
+\newcommand\LSTip[2]{\draw[LAcyan,line width=.76bp,-{Straight Barb[length=6bp,width=6bp]}]([xshift=#2mm]#1.east)--([xshift=1bp]#1.east)node[midway,above,lanote,yshift=1.4bp]{细节处理};}
+\newcommand\LSGoal[1]{\draw[LAcyan,line width=.76bp,-{Straight Barb[length=6bp,width=6bp]}]([xshift=-14mm]#1.west)--([xshift=-1bp]#1.west)node[midway,above,lanote,yshift=1.4bp]{盯住目标};}
+

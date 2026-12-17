@@ -1,0 +1,64 @@
+% Original printed 516 / physical 533. Continues paired symmetry rule, Examples 18.26--28.
+\TripleLineSideFig{.73}
+ {\[
+    \int_L Q(x,y)\,\mathrm dy=
+    \begin{cases}
+     0,&\TripleLineSymNotes{1}{Q(x,y)=Q(-x,y)}{$Q\mathrm dy$}{$Q(-\mathrm dy)$},\\[4pt]
+     2\int_{L_1}Q(x,y)\,\mathrm dy,&
+     \TripleLineSymNotes{0}{Q(x,y)=-Q(-x,y)}{$Q\mathrm dy$}{$(-Q)(-\mathrm dy)$},
+    \end{cases}
+   \]}
+ {\TripleLineDirectionCue}
+其中 $L_1$ 是 $L$ 在 $y$ 轴右侧的部分。
+
+\begin{bookexample}[example-18-26]
+已知曲线 $L$ 的方程为 $y=1-|x|\ (x\in[-1,1])$，起点是 $(-1,0)$，终点是 $(1,0)$，
+则曲线积分 \(\displaystyle\int_L xy\,\mathrm dx+x^2\,\mathrm dy=\underline{\hspace{12mm}}\)。
+\bookrole{解} 应填 $0$。
+
+如图所示，对称点处 $x^2(-\mathrm dy)$ 与 $x^2\mathrm dy$ 相反，故
+\(\displaystyle\int_Lx^2\,\mathrm dy=0\)；
+又 $xy\,\mathrm dx$ 与 $(-x)y\,\mathrm dx$ 相反，故
+\(\displaystyle\int_Lxy\,\mathrm dx=0\)。
+
+综上，\(\displaystyle\int_Lxy\,\mathrm dx+x^2\,\mathrm dy=0\)。
+\begin{center}\TripleLineTent\end{center}
+\end{bookexample}
+
+\begin{bookexample}[example-18-27]
+设 $L$ 为取正向的圆周 $x^2+y^2=1$，则曲线积分
+\(\displaystyle\oint_L(xy-y)\,\mathrm dx+(x^2-2x)\,\mathrm dy=\underline{\hspace{12mm}}\)。
+\bookrole{解} 应填 $-\pi$。
+\TripleLineSideFig{.76}
+ {如图所示，对称点处 $xy\,\mathrm dx$ 与 $-xy\,\mathrm dx$ 相反，故
+  \(\displaystyle\oint_Lxy\,\mathrm dx=0\)。
+  又 $x^2(-\mathrm dy)$ 与 $x^2\mathrm dy$ 相反，故
+  \(\displaystyle\oint_Lx^2\,\mathrm dy=0\)。}
+ {\TripleLineCircle{0}}
+所以
+\[
+ \text{原式}=\oint_L-y\,\mathrm dx-2x\,\mathrm dy
+ \overset{\text{格林公式}}{=}\iint_D(-2+1)\,\mathrm dx\mathrm dy
+ =-\iint_D\mathrm dx\mathrm dy=-\pi.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-18-28]
+设 $L\colon x^2+y^2=1$，取逆时针方向，则
+\(\displaystyle\oint_L\mathrm e^{-(x^2+y^2)}
+  [\cos(xy)\,\mathrm dx+\sin(x^2+y^2)\,\mathrm dy]=\underline{\hspace{12mm}}\)。
+\bookrole{解} 应填 $0$。
+\TripleLineSideFig{.76}
+ {首先，$\mathrm e^{-(x^2+y^2)}=\mathrm e^{-1}$，对称点 $(x,y)$ 与 $(x,-y)$ 处
+  $\cos(xy)(-\mathrm dx)$ 与 $\cos(xy)\,\mathrm dx$ 相反（见图），故
+  \(\displaystyle\oint_L\mathrm e^{-1}\cos(xy)\,\mathrm dx=0\)，于是}
+ {\TripleLineCircle{1}}
+\[
+ \text{原式}=\oint_L\mathrm e^{-1}\sin1\,\mathrm dy=\mathrm e^{-1}\sin1
+   \int_0^{2\pi}\mathrm d(\sin\theta)=0.
+\]
+又或对称点 $(x,y)$ 与 $(-x,y)$ 处：$\sin1\,\mathrm dy$ 与 $\sin1(-\mathrm dy)$ 相反（见图），
+则 \(\displaystyle\oint_L\sin(x^2+y^2)\,\mathrm dy=0\)。
+
+故原式 $=0$。
+\end{bookexample}

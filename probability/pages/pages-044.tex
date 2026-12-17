@@ -1,0 +1,40 @@
+% source-page: pages-044; physical 60; folio visually checked.
+\pbturn
+\noindent 这就是在区间$(0,1)$上的均匀分布函数，所以$Y\sim U(0,1)$．
+\end{bookproof}
+\end{bookexample}
+\begin{booknote}[before skip=9bp,after skip=13bp,top=10bp,bottom=9bp,fontupper=\pbsize{9.2}{15.5}]
+\setcounter{pbnoteordinal}{0}
+\pbNoteNo{pbCMonoCond}题设条件中的“$F_X(x)$严格单调增加”是充分条件，事实上只需要$F_X(x)$在$X$的正概率密度区间上严格单调增加即可，见\pbE{probexCAE}．\par
+\noindent\pbNoteNo{pbCMonoUse}本题是一个重要结论，即在满足$F_X(x)$在$X$的正概率密度区间上严格单调增加时，若$X\sim F_X(x)$，则$Y=F_X(X)\sim U(0,1)$．这一结论考研中常用．\par
+\noindent\pbNoteNo{pbCMonoInverse}事实上，在概率论专业教材中可定义$F_X(x)$具有广义反函数，即上述\pbQ{pbCMonoCond}并不需要，这已超出考研要求．
+\end{booknote}
+\begin{bookexample}[probexCAE]
+设随机变量$X$的概率密度为$f(x)=\pbBCase{\dfrac x2,&0<x<2,\\0,&\text{其他},}$
+$F(x)$为$X$的分布函数，$EX$为$X$的数学期望，则$P\{F(X)>EX-1\}=$\bookblank[4em]．
+\begin{booksolution}
+\pbBSolAnchor{probexCAE}应填$\dfrac23$．\par
+\pbterm{法一}\quad 由题意知，
+\pbgap{6}
+\pbeq{EX=\int_0^2xf(x)\,\mathrm dx=\int_0^2\frac{x^2}{2}\,\mathrm dx=\frac43\ .}
+\pbgap{6}
+由$\displaystyle F(x)=\int_{-\infty}^xf(t)\,\mathrm dt$，得
+\pbgap{5}
+\noindent\rlap{\makebox[\linewidth][r]{\smash{\raisebox{-13bp}{\pbCDCdfGraph}}}}\makebox[\linewidth][c]{$F(x)=\pbBCase{0,&x<0,\\\dfrac{x^2}4,&0\leqslant x<2,\\1,&x\geqslant2,}$}\par
+\pbgap{5}
+从而，
+\pbgap{6}
+\pbeq{P\{F(X)>EX-1\}=P\left\{\frac{X^2}4>\frac13\right\}=P\left\{2>X>\frac2{\sqrt3}\right\}=\int_{\frac2{\sqrt3}}^2\frac x2\,\mathrm dx=\frac23\ .}
+\pbgap{5}
+\pbterm{法二}\quad 令$Y=F(X)$，由\pbE{probexCAD}可知，$Y\sim U(0,1)$，则
+\pbgap{4}
+\pbeq{P\{F(X)>EX-1\}=P\left\{Y>\frac13\right\}=\frac23\ .}
+\end{booksolution}
+\end{bookexample}
+\pbgap{28}
+\pbBTopic{pbCToExp}{变换于\texorpdfstring{$E(1)$}{E(1)}}
+\pbgap{6}
+\begin{booktext}
+由\ProbLink{pbExerciseXXII}{习题$22$}，设$X\sim F_X(x)$，对任意的$x\in(-\infty,+\infty)$，$F_X(x)$连续且小于$1$（$F_X(x)<1$意味着$X$上方无界，对任意的$M>0$，即$P\{X>M\}>0$）．令$y=g(x)=\ln\dfrac1{1-F_X(x)},\quad x\in\mathbf R$，则$g(x)$单调不减、右连续，$g(-\infty)=0$，$g(+\infty)=+\infty$，故当$Y=g(X)$时，
+\pbeq{Y\sim E(1)\ .}
+\end{booktext}

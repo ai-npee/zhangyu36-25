@@ -1,0 +1,46 @@
+% Source page: pages-209 (printed); continuation of the Lecture 9 mind map.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{219.5}
+  \tikzset{intpanel/.style={guidepanel,font=\zhangyuSong\fontsize{9.15bp}{13.2bp}\selectfont,inner sep=1.35mm}}
+  \node[guideprimary,text width=41mm] (h3) at (87,0) {\IntCalcToBody{3}{3.第二类换元法}};
+  \bookmapdetailprompt{h3}
+  \node[intpanel,text width=148mm] (t3) at (89,16) {%
+    \centerline{$\displaystyle\int f(x)\,\mathrm dx\booklongequal{x=g(u)}\int f[g(u)]\,\mathrm d[g(u)]=\int f[g(u)]g'(u)\,\mathrm du,$}
+    \smallskip
+    即如果被积函数复杂，令 $x=g(u)$，引入新的自变量 $u$，使 $f(x)=f[g(u)]=h(u)$，若 $h(u)$ 简单，则换元成功，从而易获得原函数。显然，除了“去根号”和“将分母中的几项变成一项”这些简单的方法外，$h(u)$ 的命制，就是为了消除 $f$ 的复杂，故最为直接的方法是令 $f$ 复杂的部分等于 $u$，比如令 $\sqrt[n]{\dfrac{ax+b}{cx+d}}=u$，所以这里事实上解决了简单无理函数的积分问题};
+  \draw[guideedge] (h3.south)--(h3.south |- t3.north);
+
+  \node[guideprimary,text width=111mm,font=\BookSectionHeadingFont\fontsize{11.7bp}{16bp}\selectfont] (h4) at (89,65)
+    {\IntCalcToBody{4}{4.分部积分法 $\displaystyle\int u\,\mathrm dv=uv-\int v\,\mathrm du$ 或 $\displaystyle\int f(x)\cdot g(x)\,\mathrm dx$}};
+  \bookmapdetailprompt{h4}
+  \draw[guideedge] (h4.south)--(89,83) (25,83)--(149,83);
+  \node[intpanel,text width=25mm] (a4) at (25,89) {$f(x),g(x)$ 是不同类型因式};
+  \node[intpanel,text width=35mm] (b4) at (62,89) {易看出 $g(x)=v'(x)$，即使无明显不同类型函数乘积，亦可考虑分部积分法};
+  \node[intpanel,text width=34mm] (c4) at (103,89) {通过分部积分公式建立方程，是为积分再现法};
+  \node[intpanel,text width=26mm] (e4) at (149,89) {通过分部积分公式建立递推关系得 $I_n$};
+  \node[intpanel,text width=57mm] (d4) at (125,113) {通过分部积分公式抵消不易积分的部分，是为积分抵消法};
+  \foreach \k in {a,b,c,e}{\draw[guideedge] (\k4.north)--(\k4.north |- 0,83);}
+  \draw[guideedge] (125,83)--(d4.north);
+
+  \node[guideprimary,text width=43mm] (h5) at (79,136)
+    {\IntCalcToBody{5}{5.有理函数的积分}};
+  \bookmapdetailprompt{h5}
+  \draw[guideedge] (h5.south)--(79,151) (25,151)--(140,151);
+  \node[intpanel,text width=31mm] (a5) at (25,156) {%
+    $\displaystyle\int\frac A{ax+b}\,\mathrm dx$\\[1.15mm]
+    $\displaystyle=\frac A a\ln|ax+b|+C$};
+  \node[intpanel,text width=41mm] (b5) at (66,156) {%
+    $\displaystyle\int\frac A{(ax+b)^k}\,\mathrm dx$\\[1.15mm]
+    $\displaystyle=\frac A{a(1-k)}\frac1{(ax+b)^{k-1}}+C$};
+  \node[intpanel,text width=56mm] (c5) at (66,181) {\raggedright
+    $\displaystyle\int\frac{Bx+C}{px^2+qx+r}\,\mathrm dx\ (q^2-4pr<0)$。如\\
+    “$\displaystyle\int\frac{x+1}{x^2+x+1}\,\mathrm dx=\frac12\int\frac{2x+1}{x^2+x+1}\,\mathrm dx+$\\[.6mm]
+    $\displaystyle\frac12\int\frac1{\left(x+\tfrac12\right)^2+\left(\tfrac{\sqrt3}2\right)^2}\,\mathrm dx$”};
+  \node[intpanel,text width=67mm] (d5) at (134,156) {\raggedright
+    $\displaystyle\int\frac{Bx+C}{(px^2+qx+r)^k}\,\mathrm dx\ (q^2-4pr<0,\ k>0$ 且 $k\ne1)$。如\\
+    “$\displaystyle\int\frac{x+1}{(x^2+x+1)^k}\,\mathrm dx=\frac12\int\frac{2x+1}{(x^2+x+1)^k}\,\mathrm dx+$\\[.6mm]
+    $\displaystyle\frac12\int\frac1{\left[\left(x+\tfrac12\right)^2+\left(\tfrac{\sqrt3}2\right)^2\right]^k}\,\mathrm dx$”};
+  \draw[guideedge] (a5.north)--(25,151) (b5.north)--(66,151)
+   (90,151)--(90,181) (d5.north)--(d5.north |- 0,151);
+\end{bookguidedmap}
+\end{booktext}

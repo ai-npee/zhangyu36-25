@@ -1,0 +1,74 @@
+% 2025 source physical 195, printed 178.
+\BookMapSection[\ChapterSixRectTitle][chsix_rect_map][\booknavigationanchor{chsix_rect_body}\label{mvt-body-midpoint}]{\ChapterSixRectTitle}{}
+\begin{booktext}
+设 $f(x)$ 在 $[a,b]$ 上具有二阶连续导数，则存在 $\xi\in(a,b)$，使
+\[
+ \underset{\bookcircled{1}}{\underline{\int_a^b f(x)\,\mathrm dx}}
+ =\underset{\bookcircled{2}}{\underline{f\left(\frac{a+b}2\right)(b-a)}}
+ +\underset{\bookcircled{3}}{\underline{\frac{f''(\xi)}{24}(b-a)^3}},
+\]
+若 $f(x)$ 恒正，则\bookcircled{1}为曲边梯形的面积；
+
+\bookcircled{2}为矩形面积；
+
+\bookcircled{3}为\bookcircled{1}与\bookcircled{2}的误差。
+\end{booktext}
+
+\begin{booknote}
+\begin{bookquestions}
+\item \bookrolelabel{证}\quad
+\begin{equation*}
+\begin{aligned}[b]
+ \int_a^{\frac{a+b}2}f(x)\,\mathrm dx
+ &=\int_a^{\frac{a+b}2}f(x)\,\mathrm d(x-a)
+ =\left.f(x)(x-a)\right|_a^{\frac{a+b}2}
+ -\int_a^{\frac{a+b}2}(x-a)f'(x)\,\mathrm dx\\
+ &=f\left(\frac{a+b}2\right)\!\cdot\frac{b-a}2
+ -\left.f'(x)\cdot\frac{(x-a)^2}{2}\right|_a^{\frac{a+b}2}
+ +\int_a^{\frac{a+b}2}f''(x)\frac{(x-a)^2}2\,\mathrm dx\\
+ &=f\left(\frac{a+b}2\right)\!\cdot\frac{b-a}2
+ -f'\left(\frac{a+b}2\right)\!\cdot\frac{(b-a)^2}8
+ +\SixMidpointResidualCue{f''(\xi_1)\cdot\frac{(b-a)^3}{48}} ,
+\end{aligned}
+\tag{$*$}\label{chsix_midpoint_left_formula}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}[b]
+ \int_{\frac{a+b}2}^{b}f(x)\,\mathrm dx
+ &=\int_{\frac{a+b}2}^{b}f(x)\,\mathrm d(x-b)
+ =\left.f(x)(x-b)\right|_{\frac{a+b}2}^{b}
+ -\int_{\frac{a+b}2}^{b}(x-b)f'(x)\,\mathrm dx\\
+ &=f\left(\frac{a+b}2\right)\!\cdot\frac{b-a}2
+ -\left.f'(x)\cdot\frac{(x-b)^2}{2}\right|_{\frac{a+b}2}^{b}
+ +\int_{\frac{a+b}2}^{b}f''(x)\frac{(x-b)^2}2\,\mathrm dx\\
+ &=f\left(\frac{a+b}2\right)\!\cdot\frac{b-a}2
+ +f'\left(\frac{a+b}2\right)\!\cdot\frac{(b-a)^2}8
+ +f''(\xi_2)\cdot\frac{(b-a)^3}{48},
+\end{aligned}
+\tag{$**$}\label{chsix_midpoint_right_formula}
+\end{equation*}
+\hyperref[chsix_midpoint_left_formula]{（$*$）}式与\hyperref[chsix_midpoint_right_formula]{（$**$）}式相加，得
+\[
+\begin{aligned}
+ \int_a^b f(x)\,\mathrm dx
+ &=f\left(\frac{a+b}2\right)(b-a)
+ +\frac{f''(\xi_1)+f''(\xi_2)}2\cdot\frac{(b-a)^3}{24}\\
+ &\booklongequal[\text{介值性}]{\text{导函数的}}
+ f\left(\frac{a+b}2\right)(b-a)+f''(\xi)\frac{(b-a)^3}{24}.
+\end{aligned}
+\]
+\item 此方法有很多可用场合，如\bookcrossref{example-6-50}{例6.50}。
+\end{bookquestions}
+\end{booknote}
+
+\begin{bookexample}[example-6-50]
+设 $f(x)$ 在 $[-a,a]$ 上具有三阶连续导数，证明：存在 $\xi\in(-a,a)$，使
+\[
+ \frac{f'''(\xi)}3=\frac{f(a)-f(-a)}{a^3}-\frac{2f'(0)}{a^2}.
+\]
+\bookrole{证} $f'(x)$ 在 $[-a,a]$ 上具有二阶连续导数，其满足矩形近似法，即存在 $\xi\in(-a,a)$，使
+\[
+ \int_{-a}^a f'(x)\,\mathrm dx
+ =f'\left(\frac{-a+a}{2}\right)(a+a)+\frac{f'''(\xi)}{24}(a+a)^3,
+\]
+% Continues in pages-179.tex within bookexample.

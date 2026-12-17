@@ -1,0 +1,40 @@
+% Original printed 365. Finishes Ex.14.8; p366 begins a new example and no environment carries over.
+\begin{bookexample}[example-14-7]
+已知 $f(x)$ 具有三阶连续的导数，且 $f(0)=f'(0)=f''(0)=-1$，$f(2)=-\frac12$，计算累次积分
+\[
+ I=\int_0^2\!\mathrm dx\int_0^x\sqrt{(2-x)(2-y)}f'''(y)\,\mathrm dy.
+\]
+\bookrole{解}交换积分次序，得
+\begin{align*}
+ I&=\int_0^2(2-y)^{\frac12}f'''(y)\,\mathrm dy\int_y^2(2-x)^{\frac12}\,\mathrm dx\\
+  &=\frac23\int_0^2(2-y)^2 f'''(y)\,\mathrm dy
+    =\frac23\int_0^2(2-y)^2\,\mathrm d[f''(y)]\\
+  &=\left.\frac23(2-y)^2 f''(y)\right|_0^2+\frac43\int_0^2(2-y)f''(y)\,\mathrm dy\\
+  &=\frac83+\frac43\int_0^2(2-y)\,\mathrm d[f'(y)]\\
+  &=\frac83+\left.\frac43(2-y)f'(y)\right|_0^2+\frac43\int_0^2 f'(y)\,\mathrm dy\\
+  &=\frac83+\frac83+\frac43\left(-\frac12+1\right)=6.
+\end{align*}
+\end{bookexample}
+\begin{booknote}
+本题可将“$2$”变量化为“$t$”，则
+$I(t)=\int_0^t\!\mathrm dx\int_0^x\sqrt{(t-x)(t-y)}f'''(y)\,\mathrm dy$，求 $I(t)$ 的最值。
+\end{booknote}
+
+\DoubleFourteenSection{sign}{积分保号性的使用}
+\begin{bookcircleditems}
+\item 若连续函数 $f(x,y)\ge0$ 且不恒为零，则 $\iint_Df(x,y)\,\mathrm d\sigma>0$。
+\item 若连续函数 $f(x,y)$ 满足 $\iint_Df(x,y)\,\mathrm d\sigma\equiv0$，且 $D$ 是任意有界闭区域，则
+$f(x,y)=0,\ (x,y)\in D$。
+\end{bookcircleditems}
+
+\begin{bookexample}[example-14-8]
+确定积分区域 $D$，使得二重积分
+$I=\iint_D\left(1-x^2-\frac{y^2}{2}\right)\,\mathrm dx\mathrm dy$ 达到最大值。
+\bookrole{解}根据二重积分的比较定理和积分区域的可加性性质，只要积分区域 $D$
+包含了使得被积函数 $f(x,y)=1-x^2-\frac{y^2}{2}\ge0$ 的所有点，而没有包含
+$f(x,y)=1-x^2-\frac{y^2}{2}<0$ 的点，那么二重积分
+$I=\iint_D\left(1-x^2-\frac{y^2}{2}\right)\,\mathrm dx\mathrm dy$ 就会达到最大值，所以积分区域应取
+\[
+ D=\left\{(x,y)\mid x^2+\frac{y^2}{2}\le1\right\}.
+\]
+\end{bookexample}

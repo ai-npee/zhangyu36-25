@@ -1,0 +1,40 @@
+% Local formulas and original diagram/callout primitives for printed p366–375.
+\usetikzlibrary{calc,arrows.meta}
+\NewDocumentCommand{\DoubleSymmetryCases}{O{\mathrm d\sigma} m}{%
+ \iint_D f(x,y)\,\mathrm d\sigma=
+ \begin{cases}
+  2\iint_{D_1}f(x,y)\,#1, & f(x,y)=f(#2),\\[.75em]
+  0, & f(x,y)=-f(#2).
+ \end{cases}}
+\tikzset{double14 diagram/.style={line width=.48bp,line cap=round,line join=round,>=Stealth},
+ double14 fine note/.style={text=bookblue,inner sep=0pt,font=\zhangyuHand\fontsize{8.5bp}{11bp}\selectfont},
+ double14 fine arrow/.style={draw=bookblue,line width=.38bp,-{Stealth[length=1.6mm,width=1.1mm]}}}
+\newcommand{\DoubleHeartStroke}{%
+ \draw (0,0)..controls(-.29,.25) and(-.76,.50)..(-.76,.89)
+   ..controls(-.76,1.19) and(-.38,1.37)..(0,1.05)
+   ..controls(.38,1.37) and(.76,1.19)..(.76,.89)
+   ..controls(.76,.50) and(.29,.25)..(0,0);}
+\newcommand{\DoubleSymmetryElements}{%
+ \begin{tikzpicture}[x=10mm,y=10mm,double14 diagram,font=\small]
+  \draw[->] (-1.17,0)--(1.24,0) node[below] {$x$};
+  \draw[->] (0,-.93)--(0,1.49) node[above,inner sep=1pt] {$y$};
+  \DoubleHeartStroke
+  \node[below left,inner sep=1pt] at (0,0) {$O$};
+  \node at (.16,.32) {$D$};
+  \draw (-.41,.94) ellipse (.057 and .03) (.41,.94) ellipse (.057 and .03);
+  \draw[->] (-.41,.98)--(-.48,1.35) node[above,inner sep=0pt] {$\mathrm d\sigma$};
+  \draw[->] (.41,.98)--(.44,1.35) node[above,inner sep=0pt] {$\mathrm d\sigma$};
+  \node[font=\fontsize{8.6bp}{10bp}\selectfont] at (-.48,.67) {$(-x,y)$};
+  \node[font=\fontsize{8.6bp}{10bp}\selectfont] at (.48,.67) {$(x,y)$};
+ \end{tikzpicture}}
+\newcommand{\DoubleSymmetryFirstCue}{%
+ \par\noindent
+ \begin{tikzpicture}[x=1mm,y=-1mm,double14 diagram]
+  \path (0,0) (154,0);
+  \node[anchor=base west,inner sep=0pt] (case) at (31,0)
+   {$\displaystyle\DoubleSymmetryCases[\mathrm dx\,\mathrm dy]{-x,y}$};
+  \node[double14 fine note,anchor=west,align=left] (explain) at (126,1)
+   {把对称点代入，函数\\值相同，即$2$倍；函数\\值相反，即为$0$。};
+  \draw[double14 fine arrow] ([xshift=.8mm,yshift=-4mm]case.north east)
+   to[out=31,in=176] ([yshift=3mm,xshift=-1mm]explain.west);
+ \end{tikzpicture}\par}

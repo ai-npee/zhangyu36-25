@@ -1,0 +1,65 @@
+% Printed 457 / physical 474. Example 16.72 concludes.
+故 $f(x)=\displaystyle\sum_{n=0}^{\infty}\left(1-\dfrac1{2^{n+1}}\right)x^n$，其收敛区间为 $(-1,1)$。
+\end{bookexample}
+\SeriesSixteenExpansionType{expand-trig}{见到 sin²x，cos²x}{见到 $\sin^2x$，$\cos^2x$}
+\[
+ \sin^2x=\frac{1-\cos 2x}{2},\qquad \cos^2x=\frac{1+\cos 2x}{2}.
+\]
+\begin{bookexample}[example-16-73]
+已知幂级数 $\displaystyle\sum_{n=0}^{\infty}a_nx^n$ 的和函数为 $\ln(2+x)$，
+则 $\displaystyle\sum_{n=0}^{\infty}na_{2n}=$（\qquad）。
+\bookchoices[mode=four,label=paren]{\(\displaystyle-\frac16\)}{\(\displaystyle-\frac13\)}
+ {\(\displaystyle\frac16\)}{\(\displaystyle\frac13\)}
+\bookrole{解}应选(A)。
+\[
+\begin{aligned}
+ \ln(2+x)&=\ln\left(1+\frac x2\right)+\ln2
+ =\ln2+\sum_{n=1}^{\infty}(-1)^{n-1}\frac{\left(\dfrac x2\right)^n}{n}\\
+ &=\ln2+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n\cdot2^n}x^n,\qquad -2<x\le2.
+\end{aligned}
+\]
+依题意，有 $a_0=\ln2$，$a_n=\dfrac{(-1)^{n-1}}{n\cdot2^n}$（$n=1,2,\cdots$），
+进而 $a_{2n}=\dfrac{(-1)^{2n-1}}{2n\cdot2^{2n}}=-\dfrac1{2n\cdot4^n}$（$n=1,2,\cdots$），则
+\[
+ \sum_{n=0}^{\infty}na_{2n}=\sum_{n=1}^{\infty}na_{2n}
+ =-\sum_{n=1}^{\infty}n\cdot\frac1{2n\cdot4^n}
+ =-\frac12\sum_{n=1}^{\infty}\frac1{4^n}=-\frac12\cdot\frac{\dfrac14}{1-\dfrac14}
+ =-\frac16.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-16-74]
+已知 $\cos 2x-\dfrac1{(1+x)^2}=\displaystyle\sum_{n=0}^{\infty}a_nx^n$（$-1<x<1$），求 $a_n$。
+\bookrole{解}因为
+\[
+ \cos 2x=\sum_{n=0}^{\infty}\frac{(-1)^n(2x)^{2n}}{(2n)!}
+ =\sum_{n=0}^{\infty}\frac{(-1)^n4^nx^{2n}}{(2n)!},\quad x\in(-\infty,+\infty),
+\]
+\[
+\begin{aligned}
+ \frac1{(1+x)^2}
+ &=\left(-\frac1{1+x}\right)'=-\left[\sum_{n=0}^{\infty}(-1)^nx^n\right]'
+ =-\sum_{n=1}^{\infty}(-1)^nnx^{n-1}\\
+ &=-\sum_{n=0}^{\infty}(-1)^{n+1}(n+1)x^n,\qquad -1<x<1,
+\end{aligned}
+\]
+所以
+\[
+ \cos 2x-\frac1{(1+x)^2}
+ =\sum_{n=0}^{\infty}\frac{(-1)^n4^nx^{2n}}{(2n)!}
+ +\sum_{n=0}^{\infty}(-1)^{n+1}(n+1)x^n,\qquad -1<x<1.
+\]
+由题设知
+\[
+ \sum_{n=0}^{\infty}a_nx^n
+ =\sum_{n=0}^{\infty}\frac{(-1)^n4^nx^{2n}}{(2n)!}
+ +\sum_{n=0}^{\infty}(-1)^{n+1}(n+1)x^n,\qquad -1<x<1,
+\]
+故
+\[
+ \begin{cases}
+  a_{2n}=\dfrac{(-1)^n4^n}{(2n)!}-2n-1,\\
+  a_{2n+1}=2n+2,
+ \end{cases}\quad (n=0,1,2,\cdots).
+\]
+\end{bookexample}

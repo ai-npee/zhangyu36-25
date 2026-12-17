@@ -1,0 +1,107 @@
+% Analytic editable vector figures for printed 498–504. Coordinates are diagrammatic;
+% the defining surfaces, plotted symmetry, scales and figure legends are native.
+\newcommand{\TripleColumnMassFigure}{%
+ \begin{tikzpicture}[x=8.9mm,y=8.9mm,>=Latex,font=\scriptsize,line width=.48bp]
+ \draw[->] (.12,-.12)--(-1.52,-.84) node[below] {$x$};
+ \draw[->] (-1.65,0)--(1.64,0) node[right] {$y$};
+ \draw[->] (0,-.16)--(0,2.32) node[above] {$z$};
+ \node[above right,inner sep=1pt] at (0,0) {$O$};
+ \draw (0,1.65) ellipse (1.07 and .23);
+ \draw (-1.07,0)--(-1.07,1.65) (1.07,0)--(1.07,1.65);
+ \draw (1.07,0) arc [start angle=0,end angle=-180,x radius=1.07,y radius=.24];
+ \draw[dash pattern=on 2pt off 1.65pt] (1.07,0) arc [start angle=0,end angle=180,x radius=1.07,y radius=.24];
+ \node[above right,inner sep=1pt] at (0,1.65) {$2$};
+ \end{tikzpicture}%
+}
+\newcommand{\TripleConeAttractionFigure}{%
+ \begin{tikzpicture}[x=8.7mm,y=8.7mm,>=Latex,font=\scriptsize,line width=.48bp]
+ \draw[->] (-1.65,0)--(1.66,0) node[right] {$y$};
+ \draw[->] (0,-.35)--(0,2.73) node[above] {$z$};
+ \draw[->] (.16,.13)--(-1.06,-.59) node[below left] {$x$};
+ \node[below right,inner sep=1pt] at (0,0) {$O$};
+ \draw (0,2.18) ellipse (1.06 and .235);
+ \draw (-1.06,1.05)--(-1.06,2.18) (1.06,1.05)--(1.06,2.18);
+ \draw (1.06,1.05) arc [start angle=0,end angle=-180,x radius=1.06,y radius=.235];
+ \draw[dashed] (1.06,1.05) arc [start angle=0,end angle=180,x radius=1.06,y radius=.235];
+ \draw (-1.06,1.05)--(0,0)--(1.06,1.05);
+ \end{tikzpicture}%
+}
+\newcommand{\CurveDefinitionLineFigure}{%
+ \begin{tikzpicture}[x=10mm,y=10mm,>=Latex,line width=.48bp,font=\scriptsize]
+ \draw[->] (-.40,0)--(3.43,0) node[right] {$x$};
+ \draw[->] (0,-.17)--(0,1.56) node[above] {$y$};
+ \node[below left,inner sep=1pt] at (0,0) {$O$};
+ \draw (.62,0) node[below]{$a$}--(.62,1.09)
+  .. controls (1.10,1.55) and (1.42,1.00) .. (1.79,.91)
+  .. controls (2.08,.80) and (2.46,1.00) .. (2.83,1.24)
+  -- (2.83,0) node[below]{$b$};
+ \draw (1.65,0) --(1.65,.95) (1.88,0)--(1.88,.89);
+ \node[below,inner sep=1pt] at (1.77,0) {$\mathrm dx$};
+ \node[above] at (2.05,1.17) {$f(x)$};
+ \end{tikzpicture}
+}
+\newcommand{\CurveDefinitionSpaceFigure}{%
+ \begin{tikzpicture}[x=10mm,y=10mm,>=Latex,line width=.48bp,font=\scriptsize]
+ \draw[->] (0,0)--(-.84,-.87) node[below] {$x$};
+ \draw[->] (0,0)--(2.12,0) node[right] {$y$};
+ \draw[->] (0,0)--(0,1.75) node[above] {$z$};
+ \node[left,inner sep=1pt] at (0,0) {$O$};
+ \draw (.08,-.56).. controls (.69,-.08) and (1.35,-.23) ..(1.81,-.58)
+  node[right,inner sep=1pt] {$L:y=y(x)$};
+ \draw (.08,1.06).. controls (.69,1.60) and (1.35,.70) ..(1.81,1.16);
+ \draw (.08,-.56)--(.08,1.06) (1.81,-.58)--(1.81,1.16);
+ \draw (.77,-.28)--(.77,1.18) (.97,-.28)--(.97,1.09);
+ \node[below,inner sep=1pt] at (.85,-.25) {$\mathrm ds$};
+ \node[above right,inner sep=1pt] at (.69,1.28) {$z=f(x,y)$};
+ \end{tikzpicture}
+}
+\newcommand{\CurveDefinitionFigurePair}{%
+ \par\medskip\noindent
+ \begin{minipage}[t]{.47\linewidth}\centering
+ \TripleLocalAnchor{line-definition-a}\CurveDefinitionLineFigure\par
+ \(\displaystyle\int_a^b f(x)\,\mathrm dx\)\par (a)
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.47\linewidth}\centering
+ \TripleLocalAnchor{line-definition-b}\CurveDefinitionSpaceFigure\par
+ \(\displaystyle\int_L f(x,y)\,\mathrm ds\)\par (b)
+ \end{minipage}\par\medskip
+}
+\newcommand{\CurvePlaneSymmetryFigure}{%
+ \begin{tikzpicture}[x=10mm,y=10mm,>=Latex,font=\scriptsize,color=bookblue,line width=.57bp]
+ \draw[->] (-1.26,0)--(1.27,0) node[right] {$y$};
+ \draw[->] (.05,.04)--(-.88,-.88) node[below left] {$x$};
+ \draw[->] (0,-.22)--(0,1.26) node[above] {$z$};
+ \node[below right,inner sep=1pt] at (0,0) {$O$};
+ \draw (-1.18,-.36).. controls (-.60,-.21) and (-.68,.42) .. (-.49,.56)
+   .. controls (-.19,.83) and (.19,.83) ..(.49,.56)
+   .. controls (.68,.42) and (.60,-.21)..(1.18,-.36);
+ \draw (.50,.57)--(.76,.86) node[right,inner sep=1pt] {$(x,y,z)$};
+ \draw (-.50,.57)--(-.76,.86) node[left,inner sep=1pt] {$(x,-y,z)$};
+ \end{tikzpicture}
+}
+\newcommand{\CurveDiamondFigure}{%
+ \begin{tikzpicture}[x=14mm,y=14mm,>=Latex,font=\scriptsize,line width=.5bp]
+ \draw[->] (-1.30,0)--(1.32,0) node[right] {$x$};
+ \draw[->] (0,-.77)--(0,1.05) node[above] {$y$};
+ \draw (-1,0)--(0,.5)--(1,0)--(0,-.5)--cycle;
+ \node[below,inner sep=1pt] at (-1,0) {$-1$};
+ \node[below,inner sep=1pt] at (1,0) {$1$};
+ \node[above left,inner sep=1pt] at (0,.5) {$\frac12$};
+ \node[below left,inner sep=1pt] at (0,-.5) {$-\frac12$};
+ \node[below left,inner sep=1pt] at (0,0) {$O$};
+ \node[above right,inner sep=1pt] at (.48,.26) {$L$};
+ \end{tikzpicture}
+}
+\newcommand{\CurveFoldedRodFigure}{%
+ \begin{tikzpicture}[x=13mm,y=13mm,>=Latex,font=\scriptsize,line width=.5bp]
+ \draw[->] (-.25,0)--(1.67,0) node[right] {$x$};
+ \draw[->] (0,-.22)--(0,1.29) node[above] {$y$};
+ \draw[line width=.72bp] (0,0)-- node[below,inner sep=1.2pt]{$L_1$}(1,0)
+  --node[right,inner sep=2pt]{$L_2$}(1,1);
+ \fill (0,0) circle (1.25bp) (1,0) circle (1.25bp) (1,1) circle (1.25bp);
+ \node[below left,inner sep=1pt] at (0,0) {$A$};
+ \node[below,inner sep=1pt] at (1,0) {$B$};
+ \node[above left,inner sep=1pt] at (1,1) {$C$};
+ \node[right,inner sep=1pt] at (1,1) {$(1,1)$};
+ \end{tikzpicture}
+}

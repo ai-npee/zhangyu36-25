@@ -1,0 +1,42 @@
+% Source page: pages-160. Root-count methods and examples 6.35–6.36.
+\MvtZeroContradictionLast。
+\item\label{mvt-zeros-monotonicity}\booknavigationlink{mvt-zeros-monotonicity-map}{\textbf{用导数工具研究函数性态（单调性为主）。}}
+\item\label{mvt-zeros-rolle}\booknavigationlink{mvt-zeros-rolle-map}{\textbf{罗尔定理的推论。}}
+\par\MvtRolleCount。
+\item\label{mvt-zeros-odd-poly}\booknavigationlink{mvt-zeros-odd-poly-map}{\textbf{实系数奇次方程 $\MvtOddEquation$ 至少有一个实根。}}
+\item\label{mvt-zeros-asymptotic}\booknavigationlink{mvt-zeros-asymptotic-map}{\textbf{渐近性态。}}
+\end{bookquestions}
+\end{booktext}
+
+\begin{bookexample}[example-6-35]
+设函数 $f(x)$ 在区间 $[0,1]$ 上连续，且 $\displaystyle a=\int_0^1 f(x)\,\mathrm dx\ne0$。证明：在区间 $(0,1)$ 内至少存在不同的两点 $\xi_1,\xi_2$，使得
+\[
+\frac1{f(\xi_1)}+\frac1{f(\xi_2)}=\frac2a.
+\]
+\bookrole{证}令 $\displaystyle F(x)=\frac1a\int_0^x f(t)\,\mathrm dt$，$x\in[0,1]$，则 $F(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，$F(0)=0$，$F(1)=1$。
+
+由连续函数的介值定理知，至少存在一点 $\xi\in(0,1)$，使得 $F(\xi)=\dfrac12$，即
+\[
+\frac1a\int_0^\xi f(t)\,\mathrm dt=\frac12,\qquad \xi\in(0,1).
+\]
+由拉格朗日中值定理知，存在 $\xi_1\in(0,\xi)$ 及 $\xi_2\in(\xi,1)$，使得
+\[
+\begin{aligned}
+F'(\xi_1)&=\frac{F(\xi)-F(0)}{\xi-0}=\frac{\frac12-0}{\xi}=\frac1{2\xi},\\
+F'(\xi_2)&=\frac{F(1)-F(\xi)}{1-\xi}=\frac{1-\frac12}{1-\xi}=\frac1{2(1-\xi)}.
+\end{aligned}
+\]
+由于 $F'(x)=\dfrac1a f(x)$，因此
+\[
+\frac1{f(\xi_1)}+\frac1{f(\xi_2)}
+=\frac1{aF'(\xi_1)}+\frac1{aF'(\xi_2)}
+=\frac1a[2\xi+2(1-\xi)]=\frac2a.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-6-36]
+设函数 $f(x)$ 在 $[a,b]$ 上连续，对任意的 $x\in[a,b]$，总存在 $y\in[a,b]$，使得 $|f(y)|\le\dfrac12|f(x)|$。证明：至少存在一点 $\eta\in[a,b]$，使得 $f(\eta)=0$。
+
+\bookrole{证}反证法。若函数 $f(x)$ 在 $[a,b]$ 上没有零点，则函数 $|f(x)|$ 在 $[a,b]$ 上也没有零点，所以 $|f(x)|>0$。
+
+因为 $|f(x)|$ 在 $[a,b]$ 上连续，根据闭区间上连续函数的性质，必存在最小值，即存在点 $\xi\in[a,b]$，使得 $\displaystyle|f(\xi)|=\min_{a\le x\le b}\{|f(x)|\}>0$。

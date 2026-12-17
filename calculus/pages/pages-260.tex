@@ -1,0 +1,43 @@
+% 2025 scan physical p277, printed p260. Chapter 11 begins.
+\providecommand{\BookResearchMapCard}[2]{}
+\chapter[一元函数积分学的应用（二）——积分等式与积分不等式]{一元函数积分学的应用（二）——积分等式与积分不等式}
+\bookpartheading{定积分等式问题}
+\bookmethod[11mm]{三向解题法}
+
+\begin{bookguidedmap}[bookblue!80!blue]{102}
+ \tikzset{eqoverview/.style={guideprimary,font=\BookSectionHeadingFont\fontsize{10.45bp}{13.5bp}\selectfont}}
+ \node[guidehead,minimum width=44mm] (target) at (84,5) {定积分等式问题};
+\BookResearchMapCard{c11-integral-equality}{target}
+ \bookmapgoalprompt{target}
+ \draw[guideedge] (target.south)--(84,22) (18,22)--(162,22);
+ \node[eqoverview,text width=21mm] (i01) at (18,28)
+  {\IntEqToBodyOrCard{01}{1. 与字母}\\\IntEqToBodyOrCard{01}{无关性}};
+ \node[eqoverview,text width=21mm] (i02) at (30,67) {\IntEqToBodyOrCard{02}{2. 线性性}};
+ \node[eqoverview,text width=21mm] (i03) at (45,51) {\IntEqToBodyOrCard{03}{3. 方向性}};
+ \node[eqoverview,text width=23mm] (i04) at (50,28)
+  {\IntEqToBodyOrCard{04}{4. 可加}\\\IntEqToBodyOrCard{04}{（可拆）性}};
+ \node[eqoverview,text width=35mm] (i05) at (63,67)
+  {\IntEqToBodyOrCard{05}{5. “祖孙三代”}\\[.5mm]
+  \IntEqToBodyOrCard{05}{$\bigl(\displaystyle\int_a^x f(t)\,\mathrm dt,f(x),$}\\[.5mm]
+  \IntEqToBodyOrCard{05}{$f'(x)\bigr)$的奇偶性}};
+ \node[eqoverview,text width=35mm] (i06) at (84,28)
+  {\IntEqToBodyOrCard{06}{6. “祖孙三代”}\\[.5mm]
+  \IntEqToBodyOrCard{06}{$\bigl(\displaystyle\int_a^x f(t)\,\mathrm dt,f(x),$}\\[.5mm]
+  \IntEqToBodyOrCard{06}{$f'(x)\bigr)$的周期性}};
+ \node[eqoverview,text width=21mm] (i07) at (104,67)
+  {\IntEqToBodyOrCard{07}{7. 区间再}\\\IntEqToBodyOrCard{07}{现下的积}\\\IntEqToBodyOrCard{07}{分公式}};
+ \node[eqoverview,text width=20mm] (i08) at (116,28)
+  {\IntEqToBodyOrCard{08}{8. 华里}\\\IntEqToBodyOrCard{08}{士公式}};
+ \node[eqoverview,text width=20mm] (i09) at (119,49)
+  {\IntEqToBodyOrCard{09}{9. 积分中}\\\IntEqToBodyOrCard{09}{值定理}};
+ \node[eqoverview,text width=23mm] (i10) at (134,67)
+  {\IntEqToBodyOrCard{10}{10. 定积}\\\IntEqToBodyOrCard{10}{分的换元}\\\IntEqToBodyOrCard{10}{积分法}};
+ \node[eqoverview,text width=23mm] (i11) at (149,28)
+  {\IntEqToBodyOrCard{11}{11. 定积}\\\IntEqToBodyOrCard{11}{分的分部}\\\IntEqToBodyOrCard{11}{积分法}};
+ \node[eqoverview,text width=23mm] (i12) at (161,67)
+  {\IntEqToBodyOrCard{12}{12. 牛顿—}\\\IntEqToBodyOrCard{12}{莱布尼茨}\\\IntEqToBodyOrCard{12}{公式}};
+ \foreach \j in {01,04,06,08,11}{\draw[guideedge](i\j.north)--(i\j.north |- 0,22);}
+ \draw[guideedge] (31,22)--(31,67) (37,22)--(37,51)
+   (63,22)--(63,67) (103,22)--(103,67) (128,22)--(128,49)
+   (135.5,22)--(135.5,67) (162,22)--(162,67);
+\end{bookguidedmap}

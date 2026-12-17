@@ -1,0 +1,52 @@
+% Original physical 441 / printed 424. 16.28 finishes; both original pale notes retained.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于\bookcircled{4}，当 $n\to\infty$ 时，有
+$\dfrac{a_n}{1+n^2a_n}=\dfrac1{\frac1{a_n}+n^2}\le\dfrac1{n^2}$，
+由于 $\displaystyle\sum_{n=1}^\infty\dfrac1{n^2}$ 收敛，所以\bookcircled{4}一定收敛。
+\end{bookcjkbody}
+\end{bookexample}
+
+\SeriesSixteenCase{设 $\displaystyle\lim_{n\to\infty}a_n=p$，则
+\[
+ \sum_{n=1}^\infty\frac1{n^{a_n}}
+ \bookpiecewise{\text{发散，当 $p<1$ 时，}&\\
+             \text{收敛，当 $p>1$ 时，}&\\
+             \text{不定，当 $p=1$ 时。}&}
+\]}
+
+\begin{bookexample}[example-16-29]
+判别级数 $\displaystyle\sum_{n=1}^\infty\dfrac1{n^{1+\frac1n}}$ 的敛散性。
+\bookrole{解}由于
+$\displaystyle\lim_{n\to\infty}\frac{\dfrac1{n^{1+\frac1n}}}{\dfrac1n}=1$，
+因此由正项级数比较判别法的极限形式知，级数 $\displaystyle\sum_{n=1}^\infty\dfrac1{n^{1+\frac1n}}$ 发散。
+\begin{booknote}
+$\displaystyle\lim_{n\to\infty}\left(1+\dfrac1n\right)=1$。
+\end{booknote}
+\end{bookexample}
+
+\begin{bookexample}[example-16-30]
+判别级数 $\displaystyle\sum_{n=2}^\infty\dfrac1{n^{1+\frac1{\sqrt{\ln n}}}}$ 的敛散性。
+\bookrole{解}
+\[
+ \frac1{n^{1+\frac1{\sqrt{\ln n}}}}
+ =\frac1{n\cdot\mathrm e^{\ln n\cdot\frac1{\sqrt{\ln n}}}}
+ =\frac1{n\cdot\mathrm e^{\sqrt{\ln n}}},
+\]
+令 $f(x)=\dfrac1{x\mathrm e^{\sqrt{\ln x}}}$，由于 $f(x)$ 在 $[2,+\infty)$ 上非负连续且单调递减，
+故级数 $\displaystyle\sum_{n=2}^\infty\dfrac1{n^{1+\frac1{\sqrt{\ln n}}}}$
+与反常积分 $\displaystyle\int_2^{+\infty}\dfrac1{x\mathrm e^{\sqrt{\ln x}}}\,\mathrm dx$
+敛散性相同。又因为
+\[
+\begin{aligned}
+ \int_2^{+\infty}\frac1{x\mathrm e^{\sqrt{\ln x}}}\,\mathrm dx
+ &=\int_2^{+\infty}\frac1{\mathrm e^{\sqrt{\ln x}}}\,\mathrm d(\ln x)
+ \booklongequal{\sqrt{\ln x}=t}\int_{\sqrt{\ln2}}^{+\infty}\frac{2t\,\mathrm dt}{\mathrm e^t}\\
+ &=\left.(-2t\mathrm e^{-t}-2\mathrm e^{-t})\right|_{\sqrt{\ln2}}^{+\infty}
+ =2(\sqrt{\ln2}+1)\mathrm e^{-\sqrt{\ln2}},
+\end{aligned}
+\]
+所以 $\displaystyle\sum_{n=2}^\infty\dfrac1{n^{1+\frac1{\sqrt{\ln n}}}}$ 收敛。
+\begin{booknote}
+$\displaystyle\lim_{n\to\infty}\left(1+\dfrac1{\sqrt{\ln n}}\right)=1$。
+\end{booknote}
+\end{bookexample}

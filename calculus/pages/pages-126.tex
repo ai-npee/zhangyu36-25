@@ -1,0 +1,35 @@
+% Source page: pages-126. Beginning of Chapter Six.
+\providecommand{\BookResearchCounterpart}[2]{#2}
+\chapter[一元函数微分学的应用（二）——中值定理、微分等式与微分不等式]{一元函数微分学的应用（二）——中值定理、微分等式与微分不等式}
+\bookpartheading{用微分中值定理作证明}
+\bookmethod{三向解题法}
+
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{99}
+\begin{scope}[xshift=8mm]
+  \node[guidehead,guidefilled,minimum width=58mm] (goal) at (81,0) {\BookResearchCounterpart{c06-mvt-proofs}{用微分中值定理作证明}};
+  \bookmapgoalprompt{goal}
+  \node[guideprimary,text width=24mm] (one) at (16,23) {\booknavigationanchor{mvt-map-antiderivative}\hyperref[mvt-body-antiderivative]{1.\ \SixFirstTitle}};
+  \node[guideprimary,text width=27mm] (two) at (48,23) {\booknavigationanchor{mvt-map-zero-derivative}\hyperref[mvt-body-zero-derivative]{2.\ 证明 $f'(\xi)=0$}};
+  \node[guideprimary,text width=50mm] (three) at (92,23) {\booknavigationanchor{mvt-map-derivative-equalities}\hyperref[mvt-body-derivative-equalities]{3.\ 证明含 $f^{(n)}(x)$}\\\hyperref[mvt-body-derivative-equalities]{$(n=1,2,\ldots)$ 的等式或不等式在 $\xi$ 点成立}};
+  \node[guideprimary,text width=22mm] (four) at (138,23) {\hyperlink{mvt-body-taylor}{4.\ 用泰勒公式}};
+  % The shared upper bus must sit outside the goal and branch boxes.
+  \coordinate (sixUpperBus) at ($(goal.south)!0.5!(one.north)$);
+  \draw[guideedge] (goal.south)--(goal.south |- sixUpperBus)
+    (one.north |- sixUpperBus)--(four.north |- sixUpperBus);
+  \foreach \branch in {one,two,three,four}
+    \draw[guideedge] (\branch.north)--(\branch.north |- sixUpperBus);
+  \node[guideprimary,minimum width=34mm] (detail) at (80,43) {\hyperref[mvt-body-antiderivative]{1.\ \SixFirstTitle}};
+  \bookmapdetailprompt{detail}
+  \node[guidepanel,text width=110mm] (how) at (80,56) {\SixLookFor};
+  \draw[guideedge] (detail.south)--(how.north) (how.south)--(80,69) (17,69)--(136,69);
+  \node[guideleaf,text width=28mm] (product) at (17,80) {\hyperref[mvt-body-product]{1.1 \SixProductTitle}};
+  \node[guideleaf,text width=38mm] (producttwo) at (47,92) {\hyperref[mvt-body-product-second]{1.2 \SixProductSecondTitle}};
+  \node[guideleaf,text width=43mm] (quotient) at (78,80) {\hyperref[mvt-body-quotient]{1.3 \SixQuotientTitle}};
+  \node[guideleaf,text width=29mm] (ancestor) at (107,92) {\hyperref[mvt-body-ancestor]{1.4 \SixAncestorTitle}};
+  \node[guideleaf,text width=29mm] (trick) at (136,80) {\hyperref[mvt-body-trick]{1.5 \SixTrickTitle}};
+  \foreach \branch in {product,producttwo,quotient,ancestor,trick}
+    \draw[guideedge] (\branch.north)--(\branch.north |- 80,69);
+\end{scope}
+\end{bookguidedmap}
+\end{booktext}

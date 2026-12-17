@@ -1,0 +1,53 @@
+% Source page: pages-186; scan physical page 203.
+\[
+\overline C=\frac{25\,000+200x+\dfrac{x^2}{40}}{x}
+=\frac{25\,000}{x}+200+\frac{x}{40}\quad(x>0).
+\]
+\bookproseparagraph 令
+\[
+\frac{\mathrm d\overline C}{\mathrm dx}=-\frac{25\,000}{x^2}+\frac1{40}=0,
+\]
+解得 $x=1\,000$ 或 $x=-1\,000$（舍去），故生产 $1\,000$ 件产品时，平均成本最小。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-7-6]
+某商品的需求量 $Q$ 与价格 $P$ 的函数关系为 $Q=aP^b$，其中 $a$ 和 $b$ 为常数，当需求量对价格 $P$ 的弹性为 $-\dfrac12$ 时，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$a\ne0,\ b=\dfrac12$}
+  {$a\ne0,\ b=-\dfrac12$}
+  {$a=1,\ b=2$}
+  {$a=1,\ b=-2$}
+\bookrole{解} 应选(B)。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $\dfrac{\mathrm dQ}{\mathrm dP}=abP^{b-1}$，则需求量对价格的弹性为
+\[
+E_P=\frac{\mathrm dQ/Q}{\mathrm dP/P}
+=\frac{\mathrm dQ}{\mathrm dP}\cdot\frac PQ
+=abP^{b-1}\cdot\frac{P}{aP^b}=-\frac12,
+\]
+故 $a\ne0$，$b=-\dfrac12$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-7-7]
+设某产品的需求函数为 $Q=Q(P)$，收益函数为 $R=PQ$，其中 $P$ 为产品价格，$Q$ 为需求量（产品的产量），$Q(P)$ 是单调减函数，如果当价格为 $P_0$，对应产量为 $Q_0$ 时，边际收益 $\left.\dfrac{\mathrm dR}{\mathrm dQ}\right|_{Q=Q_0}=a>0$，收益对价格的边际效应 $\left.\dfrac{\mathrm dR}{\mathrm dP}\right|_{P=P_0}=c<0$，需求对价格的弹性为 $E_P=b>1$，求 $P_0$ 和 $Q_0$。
+\bookrole{解} 由收益 $R=PQ$ 对 $Q$ 求导，有
+\[
+\frac{\mathrm dR}{\mathrm dQ}=P+Q\frac{\mathrm dP}{\mathrm dQ}
+=P+\left(-\frac{\mathrm dP}{P}\bigg/\frac{\mathrm dQ}{Q}\right)(-P)
+=P\left(1-\frac1{E_P}\right)=P\left(1-\frac1b\right),
+\]
+又 $\left.\dfrac{\mathrm dR}{\mathrm dQ}\right|_{Q=Q_0}=a$，得 $P_0=\dfrac{ab}{b-1}$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由收益 $R=PQ$ 对 $P$ 求导，有
+\[
+\frac{\mathrm dR}{\mathrm dP}=Q+P\frac{\mathrm dQ}{\mathrm dP}
+=Q+\left(-\frac{\mathrm dQ}{Q}\bigg/\frac{\mathrm dP}{P}\right)(-Q)
+=Q(1-E_P)=Q(1-b),
+\]
+又 $\left.\dfrac{\mathrm dR}{\mathrm dP}\right|_{P=P_0}=c$，得 $Q_0=\dfrac{c}{1-b}$。
+\end{bookcjkbody}
+\end{bookexample}

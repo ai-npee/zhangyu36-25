@@ -1,0 +1,17 @@
+% Local analytical diagrams for Chapter 13 p336–345. Black source linework.
+\newcommand{\MultiThirteenExtremumParabolas}{%
+ \begin{tikzpicture}[x=16mm,y=16mm,>=Stealth,font=\small,line cap=round]
+ \draw[->] (-1.27,0)--(1.37,0) node[below] {$x$};
+ \draw[->] (0,-.67)--(0,1.51) node[left] {$y$};
+ \node[below left,inner sep=1pt] at (0,0) {$O$};
+ \draw (0,0) circle[radius=.58];
+ \draw[domain=-1.13:1.13,samples=65,smooth] plot (\x,{\x*\x});
+ \draw[domain=-.80:.80,samples=65,smooth] plot (\x,{2*\x*\x});
+ \node[right,inner sep=1pt] at (1.10,1.10) {$y=x^2$};
+ \node[right,inner sep=1pt] at (.80,1.31) {$y=2x^2$};
+ \node at (.17,.35) {$D_1$};
+ \node[anchor=west,inner sep=1pt] at (.46,.29) {$D_2$};
+ \draw[thin] (.22,.44)--(.49,1.24) node[above left,inner sep=0pt] {$f>0$};
+ \draw[thin] (.43,.25)--(.76,-.43) node[right,inner sep=0pt] {$f<0$};
+ \node[overlay,anchor=north west,inner sep=0pt,outer sep=0pt] at (current bounding box.north west) {\booknavigationanchor{sem_c13_example_13_51_parabolas}};
+ \end{tikzpicture}}

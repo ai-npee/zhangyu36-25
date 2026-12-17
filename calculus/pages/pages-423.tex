@@ -1,0 +1,54 @@
+% Original physical 440 / printed 423. Native comparison annotation and Ex.16.28 start.
+\SeriesSixteenCase{对于“$\dfrac{x}{1\pm x}$”。}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \bookcircled{1}对于“$\dfrac{x}{1+x}$”（或“$\dfrac{\SeriesSixteenBoxSlot}{1+\SeriesSixteenBoxSlot}$”）。
+
+\bookproseparagraph 当 $x>1$ 时，则有 $2x>1+x\Rightarrow\dfrac{x}{1+x}>\dfrac12$。
+
+\bookproseparagraph 当 $0<x<1$ 时，则有
+$1<1+x<2\Rightarrow\dfrac12<\dfrac1{1+x}<1\Rightarrow\dfrac x2<\dfrac{x}{1+x}<x$。
+
+\bookproseparagraph \bookcircled{2}对于“$\dfrac{x}{1-x}$”（或“$\dfrac{\SeriesSixteenBoxSlot}{1-\SeriesSixteenBoxSlot}$”）。
+
+\bookproseparagraph 当 $0<x<\dfrac12$ 时，则有
+$\dfrac12<1-x<1\Rightarrow1<\dfrac1{1-x}<2\Rightarrow x<\dfrac{x}{1-x}<2x$。
+
+\bookproseparagraph 当 $0<x<1$ 时，则有
+$0<1-x<1\Rightarrow\dfrac1{1-x}>1\Rightarrow\dfrac{x}{1-x}>x$。
+\end{bookcjkbody}
+
+\begin{bookexample}[example-16-27]
+判别级数 $\displaystyle\sum_{n=2}^\infty\int_0^{1/n}\sqrt{\dfrac{x}{1-x}}\,\mathrm dx$ 的敛散性。
+\bookrole{解}由题设可知，
+\[
+ \SeriesSixteenCompareCue
+\]
+\par\addvspace{2.05em}
+由于级数 $\displaystyle\sum_{n=2}^\infty\dfrac1{n^{3/2}}$ 收敛，
+因此级数 $\displaystyle\sum_{n=2}^\infty\int_0^{1/n}\sqrt{\dfrac{x}{1-x}}\,\mathrm dx$ 收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-16-28]
+设 $\{a_n\}$ 为正项数列，且 $\displaystyle\sum_{n=1}^\infty a_n$ 发散，则以下级数：
+\[
+ \bookcircled{1}\sum_{n=1}^\infty\frac{a_n}{1+a_n};\quad
+ \bookcircled{2}\sum_{n=1}^\infty\frac{a_n}{1-a_n};\quad
+ \bookcircled{3}\sum_{n=1}^\infty\frac{a_n}{1+a_n^2};\quad
+ \bookcircled{4}\sum_{n=1}^\infty\frac{a_n}{1+n^2a_n}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 一定收敛的个数为\bookchoiceblank。
+\end{bookcjkbody}
+\bookchoices[mode=four,label=paren]{1}{2}{3}{4}
+\bookrole{解}应选（A）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于\bookcircled{1}，若 $a_n\ge1$，则有
+$\dfrac{a_n}{1+a_n}=\dfrac1{\frac1{a_n}+1}\ge\dfrac12$，显然发散；
+若 $0<a_n<1$，则有 $\dfrac{a_n}{1+a_n}>\dfrac{a_n}2$，显然发散。故\bookcircled{1}一定发散。
+
+\bookproseparagraph 对于\bookcircled{2}，若 $0<a_n<1$，则有
+$\dfrac{a_n}{1-a_n}>a_n$，显然发散。故\bookcircled{2}不一定收敛。
+
+\bookproseparagraph 对于\bookcircled{3}，举例说明，若 $a_n=n$，则发散；若 $a_n=n^2$，
+则收敛。故\bookcircled{3}不一定收敛。
+\end{bookcjkbody}

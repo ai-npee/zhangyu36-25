@@ -1,0 +1,63 @@
+% source-page: pages-002
+\pbturn
+\begin{probmap}{138}{160}{1680}
+\pbRail{185}{166}{1822}
+\setcounter{pbminor}{0}
+\draw[pbwire](392,218)--(392,252) (915,217)--(915,251)
+ (570,734)--(570,767) (1072,734)--(1072,766)
+ (494,1261)--(494,1295) (1029,1194)--(1029,1229);
+\pbMapHeader{420}{189}{223}{pbMapComplement}{pbComplement}{用对立处理}
+\path[pbframe](210,252)rectangle(554,499);
+\node[pbcard,align=left,font=\pbsize{8.9}{16.7}]at(231,275){%
+ \pbDot$\begin{pbAligned}&\overline{A\cup B}=\bar A\cap\bar B,\\&\overline{AB}=\bar A\cup\bar B\end{pbAligned}$（长杠变\\
+ 短杠，开口换方向）\\[3bp]
+ \pbDot$\,P(A)=1-P(\bar A)$};
+\pbMapHeader{915}{189}{240}{pbMapDisjoint}{pbDisjoint}{用互斥处理}
+\path[pbframe](568,251)rectangle(1264,639);
+\node[pbcard]at(587,278){%
+ \pbDot$\,A\cup B=A\cup\bar AB=B\cup A\bar B=A\bar B\cup AB\cup\bar AB$\\
+ \pbDot 若$B_1,B_2,B_3$为完备事件组，则$A=AB_1\cup AB_2\cup AB_3$\\
+ \pbDot$\,P(A\bar B)=P(A-B)=P(A)-P(AB)$\\
+ \pbDot$\,P(A+B)=P(A)+P(B)-P(AB)$\\
+ \pbDot$\quad P(A+B+C)$\\
+ $\quad=P(A)+P(B)+P(C)-P(AB)-P(BC)-P(AC)+P(ABC)$\\[4bp]
+ \pbDot 若$A_1,A_2,\cdots,A_n(n\geqslant 2)$两两互斥，则$\displaystyle P\left(\bigcup_{i=1}^n A_i\right)=\sum_{i=1}^n P(A_i)$};
+\pbMapHeader{570}{705}{221}{pbMapCondition}{pbCondition}{用条件处理}
+\path[pbframe](210,767)rectangle(858,1179);
+\node[pbcard,font=\pbsize{8.9}{16.2}]at(222,787){%
+ \pbDot$\,P(A\mid B)=\dfrac{P(AB)}{P(B)}\ (P(B)>0)$\\[6bp]
+ \pbDot$\,P(AB)=P(B)P(A\mid B)(P(B)>0)=P(A)P(B\mid A)(P(A)>0)$\\
+ $\hspace{4.3em}=P(A)+P(B)-P(A+B)=P(A)-P(A\bar B)$\\[5bp]
+ \pbDot$\displaystyle\,P(B)=\sum_{i=1}^n P(A_i)P(B\mid A_i)$\\[6bp]
+ \pbDot$\displaystyle\,P(A_j\mid B)=\frac{P(A_jB)}{P(B)}
+ =\frac{P(A_j)P(B\mid A_j)}{\displaystyle\sum_{i=1}^n P(A_i)P(B\mid A_i)}\ ,\quad j=1,2,\cdots,n$};
+\pbMapHeader{1072}{705}{230}{pbMapMonotone}{pbMonotone}{用单调性处理}
+\path[pbframe](884,766)rectangle(1260,986);
+\node[pbcard]at(907,800){%
+ \pbDot$\,0\leqslant P(A)\leqslant1$\\
+ \pbDot 若$\,A\subseteq B\,$，则$P(A)\leqslant P(B)$\\
+ \pbDot 由于 $\,AB\subseteq A\subseteq A+B\,$，故\\
+ $\,P(AB)\leqslant P(A)\leqslant P(A+B)$};
+\pbMapHeader{494}{1232}{357}{pbMapBonferroni}{pbBonferroni}{用邦费罗尼不等式处理}
+\path[pbframe](243,1295)rectangle(730,1571);
+\node[pbcard,font=\pbsize{8.8}{18.3}]at(262,1329){%
+ 邦费罗尼不等式为$P(A_1 A_2\cdots A_n)\geqslant P(A_1)+$\\
+ $P(A_2)+\cdots+P(A_n)-(n-1)$.\\
+ 当$n=2$时，有$P(AB)\geqslant P(A)+P(B)-1$；\\
+ 当$n=3$时，有$P(A_1A_2A_3)\geqslant P(A_1)+P(A_2)+$\\
+ $P(A_3)-2$};
+\pbMapHeader{1029}{1165}{306}{pbMapExtreme}{pbExtreme}{用最值关系式处理}
+\path[pbframe](783,1229)rectangle(1261,1841);
+\node[pbcard,font=\pbsize{8.75}{17.1}]at(799,1257){%
+ \pbDot$\,\{\max\{X,Y\}\leqslant a\}=\{X\leqslant a\}\cap\{Y\leqslant a\}$\\
+ \pbDot$\,\{\max\{X,Y\}>a\}=\{X>a\}\cup\{Y>a\}$\\
+ \pbDot$\,\{\min\{X,Y\}\leqslant a\}=\{X\leqslant a\}\cup\{Y\leqslant a\}$\\
+ \pbDot$\,\{\min\{X,Y\}>a\}=\{X>a\}\cap\{Y>a\}$\\
+ \pbDot$\,\{\max\{X,Y\}\leqslant a\}\subseteq\{\min\{X,Y\}\leqslant a\}$\\
+ \pbDot$\,\{\min\{X,Y\}>a\}\subseteq\{\max\{X,Y\}>a\}$\\[5bp]
+ \pbDot$\,\max\{X,Y\}=\dfrac{X+Y+|X-Y|}{2}$\\[7bp]
+ \pbDot$\,\min\{X,Y\}=\dfrac{X+Y-|X-Y|}{2}$\\[6bp]
+ \pbDot$\,\max\{X,Y\}+\min\{X,Y\}=X+Y$\\
+ \pbDot$\,\max\{X,Y\}-\min\{X,Y\}=|X-Y|$\\
+ \pbDot$\,\max\{X,Y\}\cdot\min\{X,Y\}=XY$};
+\end{probmap}

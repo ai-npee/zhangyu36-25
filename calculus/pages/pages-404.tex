@@ -1,0 +1,59 @@
+% Physical 421 / print 404. Curvature conclusion, 15.24 and modeling section three.
+两边积分得
+\[
+ 2\sqrt{y-1}=x+C_2.
+\]
+\begin{booktext}
+将 $x=3$，$y=2$ 代入得 $C_2=-1$，所以 $2\sqrt{y-1}=x-1$（$x\geq1$），所以
+\[
+ y=\frac14(x-1)^2+1\quad(x\geq1).
+\]
+\end{booktext}
+\end{bookexample}
+
+\begin{bookexample}[example-15-24]
+{\zhangyuHei（仅数学一、数学二）}设 $y=f(x)$ 是区间 $[0,+\infty)$ 上具有连续导数的单调增加函数，且 $f(0)=1$。
+对任意的 $t\in[0,+\infty)$，直线 $x=0$，$x=t$，曲线 $f(x)$ 以及 $x$ 轴所围成的曲边梯形绕 $x$ 轴旋转一周生成一旋转体。
+若该旋转体的侧面积在数值上等于其体积的 $2$ 倍，求函数 $y=f(x)$ 的表达式。
+\bookrole{解}旋转体的体积 $V=\pi\displaystyle\int_0^t f^2(x)\,\mathrm dx$，
+侧面积 $S=2\pi\displaystyle\int_0^t f(x)\sqrt{1+[f'(x)]^2}\,\mathrm dx$，由题设条件知
+\[
+ \int_0^t f^2(x)\,\mathrm dx=\int_0^t f(x)\sqrt{1+[f'(x)]^2}\,\mathrm dx.
+\]
+\begin{booktext}
+上式两端对 $t$ 求导得
+\[
+ f^2(t)=f(t)\sqrt{1+[f'(t)]^2},
+\]
+即
+\[
+ y'=\sqrt{y^2-1},
+\]
+由分离变量法解得
+\[
+ \ln(y+\sqrt{y^2-1})=t+C_1,
+\]
+即
+\[
+ y+\sqrt{y^2-1}=C\mathrm e^t.
+\]
+
+将 $y(0)=1$ 代入知 $C=1$，故
+\[
+ y=\frac12(\mathrm e^t+\mathrm e^{-t}),
+\]
+于是所求函数为
+\[
+ y=f(x)=\frac12(\mathrm e^x+\mathrm e^{-x})\quad(x\geq0).
+\]
+\end{booktext}
+\end{bookexample}
+
+\OdeModelSection{rate}{用变化率建方程}
+\OdeModelNumbered{rate-proportion}{信息点 $A$ 的变化率与 $B$ 成比例，令 $\dfrac{\mathrm dA}{\mathrm dt}=\pm kB$。}
+\begin{booktext}
+{\zhangyuHei 数学一、数学二的物理背景：位移、速度、加速度，$F=ma$；}
+
+{\zhangyuHei 数学三的经济背景：边际 $\dfrac{\mathrm dy}{\mathrm dx}$，弹性
+ $\dfrac{\mathrm dy}{\mathrm dx}\cdot\dfrac xy$。以上注意微分（增量）表达。}
+\end{booktext}

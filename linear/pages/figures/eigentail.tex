@@ -1,0 +1,39 @@
+% Only reusable mathematical objects and true map links for lecture 7.
+\newcommand\LETmethod[2]{\par\noindent\hspace*{2em}\LAstep{laMethod}{#1}%
+ \LAmark{3}{（\arabic{laMethod}）#2}\bookcrossref{map_#1}{\textbf{（\arabic{laMethod}）}}}
+\newcommand\LETterm[2]{\par\noindent\hspace*{2em}\LAstep{laCircle}{eigen_#1_#2}%
+ \bookcrossref{map_eigen_#1_#2}{\LAdigit{\value{laCircle}}}\,}
+\newcommand\LETpoly{\LAfromsub{eigen_values}{eigen_results}{la_eigen_poly}}
+\newcommand\LETv[2]{\LAcol{#1\\#2}}
+\newcommand\LETw[3]{\LAcol{#1\\#2\\#3}}
+\newcommand\LETth[3]{\begin{bmatrix}#1\\#2\\#3\end{bmatrix}}
+\newcommand\LETc[2]{\bookcrossref{eigen_#1_#2}{\LAdigit{#2}}}
+\newcommand\LETtr{\operatorname{tr}}
+\newcommand\LETproof{\par\noindent\textbf{证}\quad}
+\newcommand\LETpair[3]{\tikz[baseline=(a.base),inner sep=0pt,outer sep=0pt]{
+ \node(a){$#1$};\node[anchor=base west](c)at(a.base east){$#2$};\node[anchor=base west](b)at(c.base east){$#3$};
+ \draw[LAcyan,line width=.34bp,decorate,decoration={snake,amplitude=.42bp,segment length=2.8bp}] ([yshift=-1bp]a.south west)--([yshift=-1bp]a.south east) ([yshift=-1bp]b.south west)--([yshift=-1bp]b.south east);
+ \draw[latip]([yshift=-2bp]a.south) to[bend right=35] ([yshift=-2bp]b.south);}}
+\newcommand\LETline[3]{\LArow[2]{\makebox[\linewidth][c]{\rlap{\makebox[0pt][l]{#1}}\hfill$\displaystyle #2$\hfill\llap{#3}}}}
+\newcommand\LETsmall[1]{{\LAsize{7.5}{10}\color{LAcyan}\LAnoteface #1}}
+\newcommand\LETcircle[1]{\tikz[baseline=(a.base)]\node[ellipse,draw=LAcyan,densely dashed,inner sep=1bp,line width=.34bp](a){$#1$};}
+\newcommand\LETvpair{\LExi_1,\,\LExi_2}
+\newcommand\LETlpair{\lambda_1,\,\lambda_2}
+\newcommand\LETjoin{k_1\LExi_1+k_2\LExi_2}
+\newcommand\LETvpoint[2]{\LETmethod{eigen_v_#1}{#2}}
+\newcommand\LETga{\LAma\gamma}
+\newcommand\LETet{\LAma\eta}
+\newcommand\LETee{\LAma e}
+\newcommand\LETg{\LETga_1,\,\LETga_2,\,\LETga_3}
+\newcommand\LETG{[\,\LETg\,]}
+\newcommand\LETGr{[\,\LETga_3,\,\LETga_2,\,\LETga_1\,]}
+\newcommand\LETB{[\,\LAbe_1,\,\LAbe_2,\,\LAbe_3\,]}
+\newcommand\LETA{[\,\LAal_1,\,\LAal_2,\,\LAal_3\,]}
+\newcommand\LETrev{\LETth{0&0&1}{0&1&0}{1&0&0}}
+\newcommand\LETdiag{\LETth{a_1&&}{&a_2&}{&&a_3}}
+\newcommand\LETone{\LAcol{1\\1\\\vdots\\1}}
+\newcommand\LETbeta{[\,\LAbe_1,\,\LAbe_2,\,\cdots,\,\LAbe_n\,]}
+\newcommand\LETgamma{[\,\LETga_1,\,\LETga_2,\,\cdots,\,\LETga_n\,]}
+\newcommand\LETx{\LETw{x_1}{x_2}{x_3}}
+\newcommand\LETm[3]{\par\addvspace{5bp}\noindent\hspace*{2em}\LAstep{laTopic}{eigen_m_#1}\LAmark{2}{\arabic{laTopic}. #2}\bookcrossref{map_eigen_m_#1}{\textbf{\arabic{laTopic}.}}\,#3\par}
+

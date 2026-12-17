@@ -1,0 +1,53 @@
+% Source page: pages-008
+\bookmappedsubsection{body-o-13}{map-o-13}{积分定义型}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 用积分形式定义函数，是函数的一种高级表达形式，可综合积分计算法、积分与积分关系等重要内容，是考试命题的重中之重。
+
+\end{bookcjkbody}
+\begin{bookexample}\textbf{(仅数学一、数学二)}已知 $f(x)=\displaystyle\int_{-\sqrt3}^{x}\sqrt{3-t^2}\,\mathrm dt$，求曲线 $y=f(x)$ 在 $[-\sqrt3,\sqrt3]$ 上的弧长。
+\bookrole{解}由题设可知，$f'(x)=\sqrt{3-x^2}$，所以所求弧长为
+\[
+\begin{aligned}
+s&=\int_{-\sqrt3}^{\sqrt3}\sqrt{1+[f'(x)]^2}\,\mathrm dx
+=\int_{-\sqrt3}^{\sqrt3}\sqrt{4-x^2}\,\mathrm dx\\
+&\booklongequal{x=2\sin t}\int_{-\frac{\pi}{3}}^{\frac{\pi}{3}}\sqrt{4-4\sin^2t}\cdot2\cos t\,\mathrm dt\\
+&=8\int_0^{\frac{\pi}{3}}\cos^2t\,\mathrm dt
+=\frac43\pi+\sqrt3.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}\textbf{(仅数学一、数学二)}已知 $f(x)=\dfrac19\displaystyle\int_0^3x\sqrt{9-x^2t^2}\,\mathrm dt$，$x\ge0$，求曲线 $y=f(x)$ 的全长。
+\bookrole{解}由于 $y=f(0)=0$，$x=0$ 对应的点 $(0,0)$ 在曲线上，且要求 $9-x^2t^2\ge0$，其中 $0\le t\le3$，故曲线 $y=f(x)$ 在 $0\le x\le1$ 上存在。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 于是 $y=f(x)=\frac19\int_0^3x\sqrt{9-x^2t^2}\,\mathrm dt
+\booklongequal{xt=u}\frac19\int_0^{3x}\sqrt{9-u^2}\,\mathrm du$，则
+\[
+y'_x=\frac19\sqrt{9-9x^2}\cdot3=\sqrt{1-x^2},
+\]
+故所求曲线全长为
+\[
+\begin{aligned}
+s&=\int_0^1\sqrt{1+(y'_x)^2}\,\mathrm dx
+=\int_0^1\sqrt{2-x^2}\,\mathrm dx\\
+&\booklongequal{x=\sqrt2\sin t}\int_0^{\frac{\pi}{4}}\sqrt{2-2\sin^2t}\cdot\sqrt2\cos t\,\mathrm dt\\
+&=2\int_0^{\frac{\pi}{4}}\cos^2t\,\mathrm dt
+=\frac\pi4+\frac12.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}已知 $f(x)=\displaystyle\int_0^1\ln\sqrt{x^2+t^2}\,\mathrm dt$，求 $f'_+(0)$。
+\bookrole{解}当 $x>0$ 时，
+\[
+\begin{aligned}
+f(x)&=\int_0^1\ln\sqrt{x^2+t^2}\,\mathrm dt
+=\frac12\int_0^1\ln(x^2+t^2)\,\mathrm dt\\
+&=\left.\frac12t\cdot\ln(x^2+t^2)\right|_0^1
+-\frac12\int_0^1t\cdot\frac{2t}{x^2+t^2}\,\mathrm dt\\
+&=\frac12\ln(x^2+1)-\int_0^1\frac{t^2}{t^2+x^2}\,\mathrm dt
+=\frac12\ln(x^2+1)-1+x\arctan\frac1x,
+\end{aligned}
+\]

@@ -1,0 +1,61 @@
+% Printed 434 / physical 451.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 若 $\displaystyle\lim_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|=|a|<1$，
+则 $\displaystyle\sum_{n=1}^{\infty}a_n$ 绝对收敛，不合题意。
+
+\bookproseparagraph 若 $a=1$，由 $\displaystyle\lim_{n\to\infty}\dfrac{a_{n+1}}{a_n}=1$ 可知，存在 $N>0$，
+当 $n>N$ 时，$a_n$ 同正或同负，若收敛则为绝对收敛，不合题意。
+
+\bookproseparagraph 综上，由排除法可知 $a=-1$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+若 $\displaystyle\sum_{n=1}^{\infty}a_n$（$a_n>0$）收敛且
+$\displaystyle\lim_{n\to\infty}\dfrac{a_{n+1}}{a_n}=a$，则 $a\le1$。
+\end{booknote}
+
+\begin{bookexample}[example-16-51]
+若级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n$（$a_n>0$）满足：
+\bookcircled{1}数列 $\{a_n\}$ 单调递减，即 $a_{n+1}\le a_n$；\newline
+\bookcircled{2}$\displaystyle\lim_{n\to\infty}a_n=0$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 证明：$\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n$ 收敛，且
+$a_1-a_2\le\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n\le a_1$。
+\end{bookcjkbody}
+\bookrole{证}记 $S_{2n}=\displaystyle\sum_{k=1}^{2n}(-1)^{k-1}a_k$，则
+$S_{2n}=(a_1-a_2)+(a_3-a_4)+\cdots+(a_{2n-1}-a_{2n})$，且单调增加，又
+\[
+ S_{2n}=a_1-(a_2-a_3)-\cdots-(a_{2n-2}-a_{2n-1})-a_{2n}<a_1,
+\]
+所以 $\displaystyle\lim_{n\to\infty}S_{2n}$ 存在。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $S_{2n+1}=S_{2n}+a_{2n+1}$，
+且 $\displaystyle\lim_{n\to\infty}a_{2n+1}=0$，所以
+$\displaystyle\lim_{n\to\infty}S_{2n+1}$ 也存在，且
+$\displaystyle\lim_{n\to\infty}S_{2n+1}=\lim_{n\to\infty}S_{2n}$。
+
+\bookproseparagraph 综上所述，根据极限 $\displaystyle\lim_{n\to\infty}S_n$ 存在，
+即 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n$ 收敛。
+
+\bookproseparagraph 由于 $a_1-a_2<S_{2n}<a_1$，
+易知 $a_1-a_2\le\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n\le a_1$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+该证明方法在某些级数的敛散性的判别中比较有效。
+\end{booknote}
+\begin{bookexample}[example-16-52]
+判断下列级数的敛散性：
+\SeriesSliceThreeQuestions
+ {$\displaystyle\sum_{n=2}^{\infty}(-1)^n\dfrac{\ln n}{n}$；}
+ {$\displaystyle\sum_{n=1}^{\infty}\sin(\pi\sqrt{n^2+1})$；}
+ {$\displaystyle\sum_{n=2}^{\infty}\dfrac{(-1)^n}{\sqrt{n+(-1)^n}}$。}
+\bookrole{解}\bookanswerstep{}记 $f(x)=\dfrac{\ln x}{x}$，由 $f'(x)=\dfrac{1-\ln x}{x^2}<0$（$x>\mathrm e$），
+所以 $f(x)$ 在 $[\mathrm e,+\infty)$ 上单调递减。又易知 $\displaystyle\lim_{x\to+\infty}\dfrac{\ln x}{x}=0$，
+故 $\displaystyle\sum_{n=2}^{\infty}(-1)^n\dfrac{\ln n}{n}$ 满足莱布尼茨判别法的条件，从而收敛。
+
+\bookanswerstep{}因为
+% Only Example 16.52 open. The sentence starting “because” is contiguous with p435's first display.

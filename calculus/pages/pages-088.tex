@@ -1,0 +1,62 @@
+% Source page: pages-088
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 故 $f(x)$ 在 $x_0$ 处可微，由 $x_0$ 的任意性，可知 $f(x)$ 可微，且 $\mathrm d[f(x)]=f'(x)\mathrm dx$。
+
+\bookproseparagraph 必要性。设函数 $f(x)$ 在 $x_0$ 处可微，则
+\[
+\Delta f=f(x_0+\Delta x)-f(x_0)=a(x_0)\Delta x+o(\Delta x),
+\]
+所以 $\lim_{\Delta x\to0}\frac{\Delta f}{\Delta x}
+=\lim_{\Delta x\to0}\left[a(x_0)+\frac{o(\Delta x)}{\Delta x}\right]=a(x_0)$，故 $f(x)$ 在 $x_0$ 处可导，且 $f'(x_0)=a(x_0)$。
+
+\begin{booknote}
+\bookanswerstep 表达式 $f(x_0+\Delta x)-f(x_0)$ 的第一项的系数，是本题的核心。本讲的微分正是一阶泰勒公式，而高阶泰勒公式正是高阶微分的延伸，考生一定要熟练掌握这个核心的分析思想和方法。
+
+\bookproseparagraph 高等数学（或微积分）中，引进无穷小量，就是为了在一点处连续、可导、再到 $n$ 阶可导的条件下，进行函数变化量 $f(x+\Delta x)-f(x)$ 的表达：
+\begin{bookcircleditems}
+  \item 连续：$f(x+\Delta x)-f(x)=o(1)$，$\Delta x\to0$；
+  \item 可导：$f(x+\Delta x)-f(x)=f'(x)\Delta x+o(\Delta x)$，$\Delta x\to0$；
+  \item 泰勒公式：$f(x+\Delta x)-f(x)=f'(x)\Delta x+\frac1{2!}f''(x)(\Delta x)^2+\cdots
+  +\frac1{n!}f^{(n)}(x)(\Delta x)^n+o[(\Delta x)^n]$，$\Delta x\to0$。
+\end{bookcircleditems}
+\bookproseparagraph 可以理解成，微分学就是将 $f(x+\Delta x)-f(x)$ 表示成一个多项式和一个余项的和，且在一点处，函数的性质越强（可导阶数越高），则表示的越精确，误差越小。
+
+% Printed upper annotation, with the arrowhead at its derivative formula.
+\begin{bookblueannotationblock}
+\makebox[\dimexpr\linewidth-\BookRoleIndent\relax][r]{%
+  \tikz[baseline=(diffCueUp.base)]{%
+    \node[anchor=base east,inner sep=0pt] (diffCueUp) {$\displaystyle f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$};
+    \draw[bookblue,line width=.42bp,-{Stealth[length=1.55mm]}]
+      ([xshift=-3mm,yshift=-3.4mm]diffCueUp.south east) to[out=108,in=-57]
+      ([xshift=-4.65mm,yshift=-.45mm]diffCueUp.south east);
+  }}%
+\end{bookblueannotationblock}
+\bookanswerstep “虽然一元函数在一点处可导与在一点处可微是等价的，但是从实际意义上说，{\CJKunderwave[format={\color{bookblue}}]{一点处可导是借用这一点附近的值来刻画这一点的变化率}}，{\CJKunderwave[format={\color{bookblue}}]{而一点处可微是借用这一点的值来刻画这一点附近的值的大小}}。”这是对可微和可导要达到的理解程度。
+% Printed lower annotation, with the arrowhead at its linear-increment formula.
+\begin{bookblueannotationblock}
+\hspace*{.53\linewidth}%
+\tikz[baseline=(diffCueDown.base)]{%
+  \node[anchor=base west,inner sep=0pt] (diffCueDown) {$\Delta y=f'(x_0)\Delta x+o(\Delta x)$};
+  \draw[bookblue,line width=.42bp,-{Stealth[length=1.55mm]}]
+    ([xshift=-3.5mm,yshift=3.1mm]diffCueDown.north west) to[out=-50,in=145]
+    ([xshift=-.55mm,yshift=.5mm]diffCueDown.west);
+}%
+\end{bookblueannotationblock}
+\bookanswerstep 因为 $\bookvector{\tau}=(1,f'(x_0))$ 是曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处切线的方向向量，所以 $\mathrm dx\,\bookvector{\tau}=(\mathrm dx,f'(x_0)\mathrm dx)=(\mathrm dx,\mathrm dy)$ 也是曲线 $y=f(x)$ 切线的方向向量。
+\end{booknote}
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-3-2]
+设函数 $f(x)$ 在点 $x_0$ 处可导，$l(x)$ 为曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处的切线。
+\begin{bookquestions}
+\item 写出 $l(x)$ 的方程；
+\item 对于经过切点 $(x_0,f(x_0))$ 但不是 $l(x)$ 的其他任何直线 $L(x)=ax+b$，证明：存在 $\delta>0$，使得当 $0<|x-x_0|<\delta$ 时，有 $|f(x)-l(x)|<|f(x)-L(x)|$。
+\end{bookquestions}
+\bookanswersteprole{解}$l(x)=f(x_0)+f'(x_0)(x-x_0)$。
+
+\bookanswersteprole{证}根据题意，有 $L(x_0)=f(x_0)$，则 $y_0=L(x_0)=f(x_0)=l(x_0)$。
+
+令 $L(x)=ax+b=a(x-x_0)+f(x_0)$，因为 $L(x)\ne l(x)$，故 $a\ne f'(x_0)$。
+
+由于 $f(x)$ 在点 $x_0$ 处可导，所以

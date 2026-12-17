@@ -1,0 +1,51 @@
+% Original physical 439 / printed 422. Source box proves previous case (2).
+\begin{booknote}
+\textbf{证}\quad 由题设，$\displaystyle\lim_{n\to\infty}a_n=0$，
+又 $\{a_n\}$ 单调减少，由\bookcrossref{example-1-64}{例1.64}知 $a_n\ge0$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 记 $S_n=a_1+a_2+\cdots+a_n$，则
+$\displaystyle\lim_{n\to\infty}S_n=\lim_{n\to\infty}S_{2n}=A$，
+$\displaystyle\lim_{n\to\infty}(S_{2n}-S_n)=0$。又 $S_{2n}-S_n=a_{n+1}+a_{n+2}+\cdots+a_{2n}\ge n\cdot a_{2n}\ge0$，
+由夹逼准则，$\displaystyle\lim_{n\to\infty}na_{2n}=0$，
+且 $0\le(2n+1)a_{2n+1}=2na_{2n+1}+a_{2n+1}\le2na_{2n}+a_{2n+1}$，
+再由夹逼准则，$\displaystyle\lim_{n\to\infty}(2n+1)a_{2n+1}=0$，证毕。
+
+\bookproseparagraph 注意：\bookcircled{1}$\{a_n\}$ 单调递减，$\displaystyle\lim_{n\to\infty}na_n=0
+\nRightarrow\sum a_n$ 收敛。（反例：$\displaystyle\sum_{n=2}^\infty\dfrac1{n\ln n}$）
+
+\bookproseparagraph \bookcircled{2}$a_n>0$，$\displaystyle\sum a_n$ 收敛
+$\nRightarrow\displaystyle\lim_{n\to\infty}na_n=0$。
+\end{bookcjkbody}
+\end{booknote}
+
+\SeriesSixteenCase{若 $\displaystyle\lim_{n\to\infty}n^2a_n=a>0$，则
+$\bookpiecewise{|na_n|\le M,&\\|a_n|\le\dfrac M{n^2}.&}$}
+\begin{bookexample}[example-16-25]
+设正项级数 $\displaystyle\sum_{n=1}^\infty a_n$ 满足 $\displaystyle\lim_{n\to\infty}n^2a_n=\dfrac12$，
+判别级数 $\displaystyle\sum_{n=1}^\infty a_n$ 的敛散性。
+\bookrole{解}由 $\displaystyle\lim_{n\to\infty}n^2a_n=\dfrac12$ 知，存在 $N>0$，当 $n>N$ 时，
+$n^2a_n\le1$，因此当 $n\to\infty$ 时，
+\[
+ a_n\le\frac1{n^2},
+\]
+由于级数 $\displaystyle\sum_{n=1}^\infty\dfrac1{n^2}$ 收敛，
+因此级数 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛。
+\end{bookexample}
+
+\SeriesSixteenCase{若 $\displaystyle\lim_{n\to\infty}n^2(a_n-b_n)=1$，则
+$\displaystyle\sum(a_n-b_n)$ 收敛。}
+\begin{bookexample}[example-16-26]
+设两个数列 $\{a_n\}$，$\{b_n\}$，若 $\displaystyle\lim_{n\to\infty}n^2(a_n-b_n)=k$，
+$k$ 为正常数，则 $\displaystyle\sum_{n=1}^\infty(a_n-b_n)$\bookchoiceblank。
+\bookchoices[mode=vertical,label=paren]
+ {收敛}{发散}{当 $k>1$ 时，发散；当 $0<k<1$ 时，收敛}
+ {当 $k>1$ 时，收敛；当 $0<k<1$ 时，发散}
+\bookrole{解}应选（A）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于
+$\displaystyle\lim_{n\to\infty}n^2(a_n-b_n)
+=\lim_{n\to\infty}\dfrac{a_n-b_n}{1/n^2}=k$，
+又 $\displaystyle\sum_{n=1}^\infty\dfrac1{n^2}$ 收敛，
+由比较判别法的极限形式，有 $\displaystyle\sum_{n=1}^\infty(a_n-b_n)$ 收敛。
+\end{bookcjkbody}
+\end{bookexample}

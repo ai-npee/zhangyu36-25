@@ -1,0 +1,37 @@
+% Original printed 409 / physical 426. Starts Chapter 16 (the previous lecture is entirely closed).
+\chapter{无穷级数（仅数学一、数学三）}
+\bookpartheading{判别\texorpdfstring{$\SeriesSixteenSum$}{∑uₙ}的敛散性}
+\bookmethod{三向解题法}
+\begin{bookguidedmap}[bookblue!79!cyan]{124}
+ \tikzset{seriescard/.style={guidebox,densely dashed,text width=22mm,inner sep=.6mm,font=\zhangyuSong\fontsize{9bp}{13bp}\selectfont},
+          seriestiny/.style={guidebox,fill=bookmapfill!15!white,inner sep=1mm,font=\zhangyuSong\fontsize{10.2bp}{13.5bp}\selectfont}}
+ \node[guidehead,minimum width=63mm] (goal) at (92,6) {判别 $\SeriesSixteenSum$ 的敛散性};
+ \bookmapgoalprompt{goal}
+ \node[guideprimary,minimum width=43mm] (term) at (92,31)
+   {\SeriesSixteenMark{limit}\SeriesSixteenGoBody{limit}{计算 $\SeriesSixteenLimitTest$}};
+ \draw[guideedge] (goal.south)--(term.north);
+ \node[seriestiny] (zero) at (63,54) {$=0$};
+ \node[seriestiny] (nonzero) at (122,54) {$\ne0$};
+ \SeriesSixteenFork{term}{zero}{nonzero}
+ \node[seriestiny] (research) at (63,70)
+   {\SeriesSixteenMark{research}\SeriesSixteenGoBody{research}{研究 $u_n$}};
+ \bookmapdetailprompt{research}
+ \node[seriestiny] (diverge) at (122,70) {发散};
+ \draw[guideedge] (zero.south)--(research.north) (nonzero.south)--(diverge.north);
+ \node[seriescard] (b1)  at (22,91) {\SeriesSixteenGoMap{f-n}{1. 见到 $f(n)$}};
+ \node[seriescard] (b3)  at (49,91) {\SeriesSixteenGoMap{difference}{3. 见到}\\\SeriesSixteenGoMap{difference}{$f(n)-f(n-1)$}};
+ \node[seriescard] (b5)  at (76,91) {\SeriesSixteenGoMap{successive}{5. 见到}\\\SeriesSixteenGoMap{successive}{$f(a_n,a_{n+1})$}};
+ \node[seriescard] (b7)  at (103,91) {\SeriesSixteenGoMap{a-npower}{7. 见到}\\\SeriesSixteenGoMap{a-npower}{$f(a_n,n^r)$}};
+ \node[seriescard] (b9)  at (130,91) {\SeriesSixteenGoMap{alternating}{9. 见到 $f(n)$，}\\\SeriesSixteenGoMap{alternating}{含 $(-1)^{n+1}$}};
+ \node[seriescard] (b11) at (157,91) {\SeriesSixteenGoMap{conclusions}{11. 常用结}\\\SeriesSixteenGoMap{conclusions}{论大观}};
+ \node[seriescard] (b2)  at (35.5,111) {\SeriesSixteenGoMap{f-derivative}{2. 见到}\\\SeriesSixteenGoMap{f-derivative}{$f(n)$ 与 $f'(n)$}};
+ \node[seriescard] (b4)  at (62.5,111) {\SeriesSixteenGoMap{a-n}{4. 见到}\\\SeriesSixteenGoMap{a-n}{$f(a_n)$}};
+ \node[seriescard] (b6)  at (89.5,111) {\SeriesSixteenGoMap{two-sequences}{6. 见到}\\\SeriesSixteenGoMap{two-sequences}{$f(a_n,b_n)$}};
+ \node[seriescard] (b8)  at (116.5,111) {\SeriesSixteenGoMap{partial-sum}{8. 见到}\\\SeriesSixteenGoMap{partial-sum}{$f(a_n,S_n)$}};
+ \node[seriescard] (b10) at (143.5,111) {\SeriesSixteenGoMap{p-log}{10. 见到}\\\SeriesSixteenGoMap{p-log}{$f(n^p,\ln^q n)$}};
+ \coordinate (s16overviewbus) at ($(research.south)!.46!(research.south |- b1.north)$);
+ \draw[guideedge] (research.south)--(s16overviewbus)
+    (b1.north |- s16overviewbus)--(b11.north |- s16overviewbus);
+ \foreach \limb in {b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11}
+   {\draw[guideedge] (\limb.north |- s16overviewbus)--(\limb.north);}
+\end{bookguidedmap}

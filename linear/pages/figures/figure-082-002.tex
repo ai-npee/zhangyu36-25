@@ -1,0 +1,11 @@
+\LArow[5]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node(a){$\LSBMat$};
+\node[anchor=base west](b) at ([xshift=36bp]a.base east){$\to\LAcol{1&2&-2\\1&-1&1\\4&5&-5}$};
+\node[anchor=base west](c) at ([xshift=37bp]b.base east){$\to\LAcol{1&2&-2\\0&-3&3\\0&-3&3}$};
+\node[anchor=base west] at ([xshift=32bp]c.base east){$\to$};
+\LASolvFold{a}{0}{10}{\shortstack[l]{（$-1$）倍\\加至}}
+\LASolvFold{b}{10}{0}{\shortstack[l]{（$-1$）倍\\加至}}
+\draw[latip] ([yshift=10bp]b.east) to[bend left=43] ([yshift=-11bp]b.east);
+\node[lanote,anchor=west] at ([xshift=-1bp,yshift=21bp]b.east) {（$-4$）倍加至};
+\LASolvFold{c}{0}{-11}{\shortstack[l]{（$-1$）倍\\加至}}
+\end{tikzpicture}}}

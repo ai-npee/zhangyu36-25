@@ -1,0 +1,30 @@
+% pages-021. The first sentence is the conclusion of the open solution on 020.
+\par\addvspace{10bp}\noindent 所以$a=4$，$b$为任意常数．故选（C）．
+\end{booksolution}
+\end{bookexample}
+\input{pages/figures/cofmath.tex}
+\LAcofpart{matrix}{用矩阵}
+\begin{booktext}
+当$|\LAA|\ne 0$时，\hfill $\LAA^*=|\LAA|\LAA^{-1}$．\hfill\LAcircle{cof_adjoint}\hspace*{5.5em}
+
+由于$\LAA^*$由$A_{ij}$组成，用\LAcircref{cof_adjoint}式求出$\LAA^*$，即得到所有的$A_{ij}$．但要注意，此方法要求$|\LAA|\ne 0$，这既是前提，也是一种限制．
+\end{booktext}
+\begin{bookexample}[ex_cof_blocks]
+设$\LAA=\begin{bmatrix}0&0&0&5&6\\0&0&0&7&8\\1&2&3&0&0\\0&1&4&0&0\\0&0&1&0&0\end{bmatrix}$，则$|\LAA|$中所有元素的代数余子式之和为\bookblank[4em]．
+\begin{booksolution}
+应填$-4$．
+\LArow[9]{\hspace*{2em}令$\LAB=\LAm5678$，$\LAC=\LAcol{1&2&3\\0&1&4\\0&0&1}$，则}
+\LAfig{021-001}
+\LArow[10]{其中$\LAB^{-1}=\LAm{-4}3{\dfrac72}{-\dfrac52}$，$\LAC^{-1}=\LAcol{1&-2&5\\0&1&-4\\0&0&1}$．}
+\LArow[8]{\hspace*{2em}于是，}
+\LAeq[4]{|\LAA|=(-1)^{2\times3}|\LAB|\,|\LAC|=(-2)\times1=-2,}
+\LAeq[9]{\LAA^*=|\LAA|\LAA^{-1}=-2\LAcofblockinv=-2\begin{bmatrix}
+0&0&1&-2&5\\0&0&0&1&-4\\0&0&0&0&1\\-4&3&0&0&0\\[4bp]
+\dfrac72&-\dfrac52&0&0&0\end{bmatrix},}
+\LAfig{021-002}
+\end{booksolution}
+\end{bookexample}
+\LAcofpart{eigen}{用特征值}
+\begin{booktext}
+设$\LAA$为3阶方阵，当$\LAA$为可逆矩阵时，记其特征值为$\lambda_1$，$\lambda_2$，$\lambda_3$，则$\LAA^{-1}$的特征值为$\lambda_1^{-1}$，$\lambda_2^{-1}$，$\lambda_3^{-1}$，且由$\LAA^*=|\LAA|\LAA^{-1}=\lambda_1\lambda_2\lambda_3\LAA^{-1}$，可知$\LAA^*$的特征值为
+\LAfig{021-003}

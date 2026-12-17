@@ -1,0 +1,43 @@
+% The printed row and column operations point at the affected entries.
+\begingroup\renewcommand{\arraystretch}{.73}
+\newcommand{\cofdet}[1]{\begin{vmatrix}2&1&0&-1\\-1&2&-5&3\\3&0&a&b\\#1\end{vmatrix}}
+\tikzset{laWave/.style={draw=LAcyan,line width=.25bp,decorate,decoration={snake,segment length=3bp,amplitude=.47bp}}}
+\LArow[6]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node (mid) {$1\cdot A_{41}+(-1)\cdot A_{42}+1\cdot A_{43}+0\cdot A_{44}$};
+\node[anchor=base east] at (mid.base west){$A_{41}-A_{42}+A_{43}={}$};
+\node[anchor=base west] (right) at (mid.base east){$ =\cofdet{1&-1&1&0}$，};
+\draw[laWave]([yshift=-1bp]mid.south west)--([yshift=-1bp]mid.south east);
+\draw[laedge] ([xshift=2.4bp,yshift=6bp]right.south) ellipse [x radius=33.5bp,y radius=7.6bp];
+\draw[latip] ([yshift=-1bp]mid.south) to[bend right=19] ([xshift=-15bp,yshift=-1bp]right.south);
+\end{tikzpicture}}}
+\LArow[5]{故}
+\LArow[5]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node (first) {$\cofdet{1&-3&5&0}-(A_{41}-A_{42}+A_{43})={}$};
+\node[anchor=base west] (a) at (first.base east){$\cofdet{1&-3&5&0}$};
+\node[anchor=base west] (b) at (a.base east){$ -\cofdet{1&-1&1&0}$};
+\node[anchor=base west] (c) at (b.base east){$ =\cofdet{0&-2&4&0}$};
+\draw[laWave]([xshift=2bp,yshift=-1bp]a.south west)--([xshift=-2bp,yshift=-1bp]a.south east)
+ ([xshift=13bp,yshift=-1bp]b.south west)--([xshift=-2bp,yshift=-1bp]b.south east);
+\draw[LAcyan,line width=.32bp,{Straight Barb[length=3bp]}-{Straight Barb[length=3bp]}] (a.south) to[bend right=17] (b.south);
+\node[lanote] at ([yshift=-12bp]a.south east) {第4行对应元素相减};
+\draw[latip] ([xshift=-4bp]c.south) to[bend right=53] ([xshift=14bp]c.south);
+\node[lanote] at ([xshift=5bp,yshift=-10bp]c.south) {2倍加至};
+\end{tikzpicture}}}
+\LArow[5]{\hspace*{15em}\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node (d) {$=\begin{vmatrix}2&1&2&-1\\-1&2&-1&3\\3&0&a&b\\0&-2&0&0\end{vmatrix}$};
+\node[anchor=base west] (e) at (d.base east){$ =(-2)\begin{vmatrix}2&2&-1\\-1&-1&3\\3&a&b\end{vmatrix}$};
+\draw[laWave]([xshift=10bp]d.south west)--([xshift=-2bp]d.south east);
+\node[lanote,anchor=west](c) at ([xshift=-10bp,yshift=-7bp]d.south){按第4行展开};
+\draw[latip]([xshift=-17bp]d.south) to[bend right=35] (c.west);
+\foreach \y/\m in {14/2,-14/3}{
+ \draw[latip](e.east) to[bend right={\y*2}] ([yshift=\y bp]e.east);
+ \node[lanote,anchor=west] at ([xshift=5bp,yshift=\y bp]e.east){$\m$倍\\加至};}
+\end{tikzpicture}}
+\LArow[6]{\hspace*{15em}\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node (f){$=(-2)\begin{vmatrix}0&0&5\\-1&-1&3\\0&a-3&b+9\end{vmatrix}$};
+\node[anchor=base west] at (f.base east){$ =10(a-3)=10$，};
+\draw[laWave] ([xshift=33bp,yshift=7bp]f.west)--([xshift=-5bp,yshift=7bp]f.east);
+\node[lanote,anchor=west] (cx) at ([xshift=9bp,yshift=11bp]f.east){按第1行展开};
+\draw[latip] ([xshift=-10bp,yshift=7bp]f.east) to[bend right=12] (cx.west);
+\end{tikzpicture}}
+\endgroup

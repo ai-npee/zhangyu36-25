@@ -1,0 +1,65 @@
+% Two editable native p440/441 directed trees; no raster, footer overlays or margin QR.
+\newcommand{\SeriesSlicePowerOverview}{%
+\begin{bookguidedmap}{111}
+ \tikzset{powerleaf/.style={guideleaf,align=left,font=\zhangyuSong\fontsize{9.4bp}{13bp}\selectfont}}
+ \node[guidehead] (goal) at (85,0) {求幂级数的和函数};
+ \node[guidehint,anchor=south] at (48,3.5) {盯住目标};
+ \draw[guideink,line width=.68bp,-{Stealth[length=2.5mm]}] (39,6.5)--([xshift=-2mm]goal.west);
+ \node[guideprimary,text width=17mm] (p1) at (19,21) {\SeriesSixteenMark{power-domain}\SeriesSixteenGoBody{power-domain}{\shortstack{1.先求\\收敛域}}};
+ \node[guideprimary,text width=17mm] (p2) at (43,21) {\SeriesSixteenMark{power-integrate-first}\SeriesSixteenGoBody{power-integrate-first}{\shortstack{2.先积\\后导法}}};
+ \node[guideprimary,text width=17mm] (p3) at (84,21) {\SeriesSixteenMark{power-differentiate-first}\SeriesSixteenGoBody{power-differentiate-first}{\shortstack{3.先导\\后积法}}};
+ \node[guideprimary,text width=17mm] (p4) at (124,32) {\shortstack{4.微分\\方程法}};
+ \node[guideprimary,text width=19mm,minimum height=8mm] (p5) at (149,21) {\SeriesSixteenMark{power-formula}\SeriesSixteenGoBody{power-formula}{5.公式法}};
+ \draw[guideedge] (goal.south)--(85,16) (19,16)--(149,16);
+ \foreach \j in {p1,p2,p3,p4,p5}{\draw[guideedge] (\j.north)--(\j.north |- 85,16);}
+ \bookmapdetailprompt{p2}
+ \bookmapdetailprompt{p3}
+ \bookmapdetailprompt{p4}
+ \node[powerleaf,text width=65mm] (rule2) at (44,45)
+ {$S(x)=\left[\int S(x)\,\mathrm dx\right]^{\prime}$并建立公式 $\sum nx^{n-1}$，\\[.5em]
+  $\sum n(n-1)x^{n-2}$，$\sum n(n-1)(n-2)x^{n-3}$};
+ \node[powerleaf,text width=73mm] (rule3) at (84,74)
+ {$S(x)=S(x_0)+\int_{x_0}^x S'(t)\,\mathrm dt$并建立公式 $\sum\dfrac1n x^n$，\\[.48em]
+  $\sum\dfrac1{n+1}x^n$，$\sum\dfrac1{n-1}x^n$，$\sum\dfrac1{n(n+1)}x^n$，\\[.55em]
+  \centering $\sum\dfrac1{n+2}x^n$，$\sum\dfrac1{n(n+2)}x^n$};
+ \draw[guideedge] (p2.south)--(p2.south |- rule2.north) (p3.south)--(p3.south |- rule3.north);
+ \node[guideleaf,minimum height=7mm] (given) at (113,59)
+ {\SeriesSixteenMark{power-ode-given}\SeriesSixteenGoBody{power-ode-given}{已知方程}};
+ \node[guideleaf,minimum height=7mm] (build) at (135,59)
+ {\SeriesSixteenMark{power-ode-build}\SeriesSixteenGoBody{power-ode-build}{自创方程}};
+ \draw[guideedge] (p4.south)--(124,54) (given.north)--(113,54)--(135,54)--(build.north);
+\end{bookguidedmap}}
+\newcommand{\SeriesSlicePowerDetails}{%
+\begin{bookguidedmap}{124}
+ \node[guideprimary] (p1) at (86,0) {\SeriesSixteenGoBody{power-domain}{1.先求收敛域}};
+ \bookmapdetailprompt{p1}
+ \node[guideleaf] (concrete) at (45,20)
+ {\SeriesSixteenMark{power-concrete}\SeriesSixteenGoBody{power-concrete}{具体型问题}};
+ \node[guideleaf] (abstract) at (131,20)
+ {\SeriesSixteenMark{power-abstract}\SeriesSixteenGoBody{power-abstract}{抽象型问题}};
+ \draw[guideedge] (p1.south)--(86,15) (concrete.north)--(45,15)--(131,15)--(abstract.north);
+ \node[guidedetail,text width=27mm] (full) at (25,38)
+ {\SeriesSixteenMark{power-complete}\SeriesSixteenGoBody{power-complete}{\shortstack{对于不缺项\\幂级数 $\SeriesSliceSumZero a_nx^n$}}};
+ \node[guidedetail,text width=28mm] (partial) at (62,38)
+ {\SeriesSixteenMark{power-incomplete}\SeriesSixteenGoBody{power-incomplete}{\shortstack{对于缺项幂级\\数或一般函数\\项级数 $\SeriesSliceSum u_n(x)$}}};
+ \node[guidedetail,minimum width=24mm] (abel) at (107,38)
+ {\SeriesSixteenMark{power-abel}\SeriesSixteenGoBody{power-abel}{阿贝尔定理}};
+ \node[guidedetail] (c1) at (134,38)
+ {\SeriesSixteenMark{power-conclusion-one}\SeriesSixteenGoBody{power-conclusion-one}{结论1}};
+ \node[guidedetail] (c2) at (155,38)
+ {\SeriesSixteenMark{power-conclusion-two}\SeriesSixteenGoBody{power-conclusion-two}{结论2}};
+ \draw[guideedge] (concrete.south)--(45,34) (full.north)--(25,34)--(62,34)--(partial.north);
+ \draw[guideedge] (abstract.south)--(131,34) (107,34)--(155,34);
+ \foreach \j in {abel,c1,c2}{\draw[guideedge] (\j.north)--(\j.north |- 131,34);}
+ \node[guideprimary,minimum height=9mm] (form) at (86,73) {\SeriesSixteenGoBody{power-formula}{5.公式法}};
+ \bookmapdetailprompt{form}
+ \node[guideleaf,minimum width=43mm] (poly) at (39,93) {\SeriesSixteenMark{power-formula-poly}\SeriesSixteenGoBody{power-formula-poly}{\shortstack{$\SeriesSlicePoly$\\的和函数}}};
+ \node[guideleaf,minimum width=31mm] (quad) at (86,93) {\SeriesSixteenMark{power-formula-quadratic}\SeriesSixteenGoBody{power-formula-quadratic}{\shortstack{$\SeriesSliceQuadratic$\\的和函数}}};
+ \node[guideleaf,minimum width=32mm] (rat) at (132,93) {\SeriesSixteenMark{power-formula-rational}\SeriesSixteenGoBody{power-formula-rational}{\shortstack{$\SeriesSliceRational$\\的和函数}}};
+ \draw[guideedge] (form.south)--(86,87) (poly.north)--(39,87)--(132,87)--(rat.north) (quad.north)--(86,87);
+ \node[guidedetail,minimum height=7mm] (ra) at (39,117) {\SeriesSixteenGoBody{power-formula-poly}{\SeriesSliceFormulaRefI}};
+ \node[guidedetail,minimum height=7mm] (rb) at (86,117) {\SeriesSixteenGoBody{power-formula-quadratic}{\SeriesSliceFormulaRefII}};
+ \node[guidedetail,minimum height=7mm] (rc) at (132,117) {\SeriesSixteenGoBody{power-formula-rational}{\SeriesSliceFormulaRefIII}};
+ \foreach \a/\b in {poly/ra,quad/rb,rat/rc}{\draw[guideedge] (\a.south)--(\b.north);}
+\end{bookguidedmap}}
+

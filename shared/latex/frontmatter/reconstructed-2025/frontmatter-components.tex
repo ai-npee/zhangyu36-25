@@ -1,0 +1,48 @@
+% Source-grounded frontmatter workbench; no headline/body destinations are manufactured here.
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{FMink}{HTML}{0399E2}
+\definecolor{FMdeep}{HTML}{007AE2}
+\definecolor{FMcyan}{HTML}{DCFCFF}
+\definecolor{FMblack}{HTML}{151519}
+\ExplSyntaxOn
+\prop_new:N \g_bookfront_target_prop
+\NewDocumentCommand \BookFrontRegisterTarget { m m }
+  { \prop_gput:Nnn \g_bookfront_target_prop {#1} {#2} }
+\cs_new_protected:Npn \bookfront_link_to:nn #1#2
+  { \IfRefUndefinedExpandable{#1}{#2}{\hyperref[#1]{#2}} }
+\NewDocumentCommand \BookFrontTargetLink { m m }
+  { \prop_get:NnNTF \g_bookfront_target_prop {#1} \l_tmpa_tl
+    { \exp_args:NV \bookfront_link_to:nn \l_tmpa_tl {#2} } {#2} }
+\ExplSyntaxOff
+\newcommand{\FMBlue}[1]{{\color{FMdeep}#1}}
+\newcommand{\FMTOCRow}[4]{%
+  \noindent\BookFrontPublishedContents{#1}{#4}{%
+    \hbox to .99\linewidth{%
+      \makebox[1.62cm][l]{{\BookSectionHeadingFont #2}}%
+      {\zhangyuHei\mdseries #3}\kern .25em\dotfill\kern .25em #4}}\par
+  \addvspace{5.0mm}}
+\newcommand{\FMGoalRow}[4]{%
+  \node[fmgoal,anchor=west] (#1) at (#2,#3) {%
+    \BookFrontPublishedOverview{#1}{#4}};
+  \draw[fmlead] ([xshift=-15.5mm,yshift=-.5mm]#1.west)
+    -- ([xshift=-3.15mm,yshift=-.5mm]#1.west)
+    node[midway,above=.55mm,guideprompt]{盯住目标};}
+\NewDocumentEnvironment{FMOverviewPicture}{O{FMcyan}}{%
+  \null\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,%
+    fmgoal/.style={draw=FMink,text=FMdeep,fill=white,rounded corners=1.35mm,%
+      line width=.78bp,align=center,minimum height=11.3mm,%
+      inner xsep=2.7mm,inner ysep=1.15mm,font=\BookSectionHeadingFont\fontsize{12.5bp}{16.4bp}\selectfont},%
+    fmlead/.style={draw=FMink,line width=.46bp,-{Stealth[length=2.45mm,width=1.63mm]}},%
+    guideprompt/.style={text=FMink,inner sep=0pt,font=\zhangyuHand\fontsize{8.35bp}{9.5bp}\selectfont}]
+  \begin{scope}[shift={(current page.north west)}]
+  \path[fill=#1,rounded corners=2mm] (1,1) rectangle (195.75,272);
+}{\end{scope}\end{tikzpicture}\par}
+\newcommand{\FMOverviewPaper}[4]{%
+  \path[fill=white,rounded corners=.6mm] (#1,#2) rectangle (#3,#4);
+  \draw[FMink,line width=.42bp] (#1,#2+2)--(#1,#2)--(#1+2,#2)
+    (#3,#4-2)--(#3,#4)--(#3-2,#4);}
+\newcommand{\FMTOCPilotPage}[1]{%
+  \clearpage\thispagestyle{empty}\hypertarget{book2025-toc}{}%
+  \pdfbookmark[0]{目录}{fm-pilot-toc}%
+  \BookFrontHeading[4mm][-5.5mm]{目\quad 录}%
+  #1\clearpage}

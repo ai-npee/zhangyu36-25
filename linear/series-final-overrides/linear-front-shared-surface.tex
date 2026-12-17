@@ -1,0 +1,48 @@
+\input{series-native-front-surface.tex}
+% Scope-only page placement. Shared qianghua-proof and zhangyu are the only class/style.
+\input{frontmatter/reconstructed-2025/frontmatter-components.tex}
+\input{frontmatter/reconstructed-2025/preface-components.tex}
+\usepackage{accsupp}
+\usetikzlibrary{arrows.meta,calc,positioning,backgrounds}
+\providecommand\LinearFrontDir{./}
+\DeclareRobustCommand\LAFLink[2]{\bookcrossref{#1}{#2}}
+\newcommand\LAFIn[1]{\input{\LinearFrontDir front/#1.tex}}
+\newcommand\LAFSize[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand\LAFWidth[1]{\dimexpr\paperwidth/\LAFGridWidth*#1\relax}
+\newcommand\LAFHeight[1]{\dimexpr\paperheight/\LAFGridHeight*#1\relax}
+\colorlet{LAFInk}{bookcyan}
+\colorlet{LAFDeep}{bookblue}
+\colorlet{LAFCardCyan}{FMink}
+\newenvironment{LAFLeaf}[5]{%
+ \clearpage\thispagestyle{empty}\null
+ \def\LAFGridWidth{#1}\def\LAFGridHeight{#2}%
+ \begin{tikzpicture}[remember picture,overlay,inner sep=0pt,outer sep=0pt]
+ \begin{scope}[shift={(current page.north west)},x=\LAFWidth{1},y=-\LAFHeight{1}]
+ \node[anchor=base west] at (0,0) {\pdfbookmark[0]{#3}{#4}};
+ \node[anchor=base west] at (14,42) {\phantomsection\label{#5}\LAFLeafAliases{#5}};
+}{\end{scope}\end{tikzpicture}\par}
+\newcommand\LAFLeafAliases[1]{\ifstrequal{#1}{la_front_toc}{\label{toc}\label{latoc}}{\ifstrequal{#1}{la_front_overview}{\label{overview}}{}}}
+\newcommand\LAFInkArt[6]{\node[anchor=north west] at (#2,#3){%
+ \if\relax\detokenize{#6}\relax\else
+ \BeginAccSupp{method=pdfstringdef,unicode,ActualText={#6}}%
+ \rlap{\raisebox{.27\height}[0pt][0pt]{\tikz[baseline=0pt]\node[text opacity=0,inner sep=0pt,outer sep=0pt,font=\LAFSize{5}{6}]{M};}}%
+ \fi
+ \includegraphics[width=\LAFWidth{#4},height=\LAFHeight{#5}]{\LinearFrontDir assets/ink/#1.pdf}%
+ \if\relax\detokenize{#6}\relax\else\EndAccSupp{}\fi};}
+\newcommand\LAFColumn[6]{\foreach \LAFGlyph[count=\LAFIndex from 0] in {#6}{%
+ \node[text=#1,font=\zhangyuSong\LAFSize{#2}{#2}] at (#3,{#4+#5*\LAFIndex}){\LAFGlyph};}}
+\newcommand\LAFSeries[5]{\LAFColumn{#1}{#2}{#3}{#4}{#5}{张,宇,考,研,数,学,系,列,丛,书,·,四}}
+\newcommand\LAFEditor[4]{%
+ \draw[#1,line width=1.03bp] (#2,#3) circle[radius=5.15bp];
+ \LAFColumn{#1}{14}{#2}{#4}{30}{主,编}
+ \LAFColumn{#1}{14}{#2}{#4+80}{30}{张,宇}}
+\newcommand\LAFTask[6]{%
+ \node[font=\zhangyuHand\LAFSize{8.1}{9},text=LAFCardCyan] at ({#1-43},{#2-5}) {盯住目标};
+ \draw[LAFCardCyan,line width=.36bp,-{Stealth[length=3.3bp,width=3bp]}] ({#1-65},{#2+9}) -- ({#1-16},{#2+9});
+ \node[anchor=west,draw=LAFCardCyan,rounded corners=2.3bp,line width=.75bp,inner xsep=4.6bp,inner ysep=3.4bp,
+   minimum height=\LAFHeight{#3},align=left,fill=white,text=FMdeep,font=\BookSectionHeadingFont\LAFSize{10.55}{14.2}]
+   at (#1,#2){\phantomsection\label{la_front_task_#4}\LAFLink{#5}{#6}};}
+\newcommand\LinearFrontMatter{%
+ \clearpage\pagenumbering{Roman}\hypersetup{pageanchor=false}%
+ \SeriesCoverRender[\phantomsection\label{la_front_cover}]{linear}{\pdfbookmark[0]{封面}{linearCover}}\input{title-linear-native-candidate.tex}\input{publication-linear-native-candidate.tex}\LAFIn{letter}\input{front/preface-style-refined.tex}\LAFIn{toc}\LAFIn{overview}%
+ \clearpage\hypersetup{pageanchor=true}}

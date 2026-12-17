@@ -1,0 +1,53 @@
+% Printed 456 / physical 473. Item ② continues the actual list opened in p455.
+\[
+ \SeriesSixteenLnQuadratic,
+\]
+其中 $a=c+d$，$b=cd$。
+\end{bookcircleditems}
+\begin{bookexample}[example-16-71]
+将函数 $y=\ln(1-x-2x^2)$ 展开成 $x$ 的幂级数，并指出其收敛区间。
+\bookrole{解}由 $\ln(1-x-2x^2)=\ln(1+x)+\ln(1-2x)$，且
+\[
+\begin{aligned}
+ \ln(1+x)&=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^n}{n} \quad (-1<x\le1),\\
+ \ln(1-2x)&=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{(-2x)^n}{n}
+  =-\sum_{n=1}^{\infty}\frac{2^n x^n}{n}\quad\left(-\frac12\le x<\frac12\right),
+\end{aligned}
+\]
+于是有 $\displaystyle\ln(1-x-2x^2)=\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}-2^n}{n}x^n$，
+其收敛区间为 $\left(-\dfrac12,\dfrac12\right)$。
+\end{bookexample}
+
+\begin{booknote}
+{\fontsize{9.4bp}{13.2bp}\selectfont
+ \(\displaystyle
+ \ln(1+x+x^2)=\ln\frac{1-x^3}{1-x}=\ln(1-x^3)-\ln(1-x)
+  =-\sum_{n=1}^{\infty}\frac{x^{3n}}{n}+\sum_{n=1}^{\infty}\frac{x^n}{n},
+  \quad -1<x\le1.\)}
+\end{booknote}
+
+\SeriesSixteenExpansionType{expand-inverse}{见到 1/u}{见到 $\dfrac1u$}
+\begin{bookcircleditems}
+ \item $\dfrac1{a+bx}$：
+ \[
+  \SeriesSixteenReciprocalAffine,\quad a\ne0.
+ \]
+ \item $\dfrac1{(x+a)(x+b)}$：
+ \[
+  \SeriesSixteenReciprocalFactors.
+ \]
+\end{bookcircleditems}
+
+\begin{bookexample}[example-16-72]
+将函数 $f(x)=\dfrac1{x^2-3x+2}$ 展开成 $x$ 的幂级数，并指出其收敛区间。
+\bookrole{解}因
+\[
+ \frac1{x^2-3x+2}=\frac1{1-x}-\frac1{2-x}
+   =\frac1{1-x}-\frac12\cdot\frac1{1-\dfrac12x},
+\]
+又
+\[
+ \frac1{1-x}=\sum_{n=0}^{\infty}x^n\quad(-1<x<1),\qquad
+ \frac1{1-\dfrac12x}=\sum_{n=0}^{\infty}\left(\frac x2\right)^n\quad(-2<x<2),
+\]
+% Original p457 continues Example 16.72 after this completed display.

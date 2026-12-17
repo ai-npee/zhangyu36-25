@@ -1,0 +1,51 @@
+% Physical 386 / print 369. Actual rule (4) then subsection two.
+\item \booknavigationanchor{double14-symmetry-ordinary-four}
+若 $D$ 关于 $y=x$ 对称，则
+\DoubleSymmetryDiagonalCase
+其中 $D_1$ 是 $D$ 关于 $y=x$ 对称的半个部分。
+\end{bookquestions}
+
+\DoubleFourteenSubsection{symmetry-swap}{轮换对称性}
+\bookprinciple{引例1}
+\[
+ \iint_{\substack{D_1:\ \frac{x^2}{4}+\frac{y^2}{3}\leq1}} (2x^2+3y^2)\,\mathrm dx\,\mathrm dy
+ \overset{?}{=}
+ \iint_{\substack{D_2:\ \frac{y^2}{4}+\frac{x^2}{3}\leq1}} (2y^2+3x^2)\,\mathrm dy\,\mathrm dx.
+\]
+\bookrole{解}因为上述两个积分只是将 $x$ 与 $y$ 这两个字母对调了，
+而\textbf{积分值与用什么字母表示是无关的}，故它们是相等的。
+
+\bookprinciple{引例2}
+\[
+ \iint_{\substack{D:\ \frac{x^2}{4}+\frac{y^2}{4}\leq1}} (2x^2+3y^2)\,\mathrm dx\,\mathrm dy
+ \overset{?}{=}
+ \iint_{\substack{D:\ \frac{x^2}{4}+\frac{y^2}{4}\leq1}} (2y^2+3x^2)\,\mathrm dy\,\mathrm dx.
+\]
+\bookrole{解}理由如上，它们也是相等的。
+\begin{booktext}
+引例2中的区域 $D$ 有个特点，就是当你把 $x$ 与 $y$ 对调后，区域 $D$ 不变
+（事实上，区域 $D$ 关于 $y=x$ 对称）。于是抽象化写出的式子为
+\[
+ \iint_D f(x,y)\,\mathrm dx\,\mathrm dy=\iint_D f(y,x)\,\mathrm dy\,\mathrm dx.
+\]
+
+整理一下，我们可以这样来描述：
+
+在直角坐标系下，若把 $x$ 与 $y$ 对调后，区域 $D$ 不变（或区域 $D$ 关于 $y=x$ 对称），则
+\[
+ \iint_D f(x,y)\,\mathrm d\sigma=\iint_D f(y,x)\,\mathrm d\sigma,
+\]
+这就是\textbf{轮换对称性}。
+\end{booktext}
+
+\begin{booknote}
+（1）在直角坐标系中，若 $f(x,y)+f(y,x)\underset{(>)}{=}a$，则
+\[
+ I=\frac12\iint_D[f(x,y)+f(y,x)]\,\mathrm dx\,\mathrm dy
+ \underset{(>)}{=}\frac12\iint_D a\,\mathrm dx\,\mathrm dy=\frac a2 S_D.
+\]
+
+（2）要注意区分\booknavigationlink{double14-symmetry-ordinary-four}{普通对称性中的（4）}与这里轮换对称性的区别与联系。
+虽然它们都是 $D$ 关于 $y=x$ 对称，但普通对称性考查的是 $f(x,y)$ 与 $f(y,x)$ 是相等还是相反，
+轮换对称性考查的是 $f(x,y)+f(y,x)$ 是否简单。事实上，当 $f(x,y)=-f(y,x)$ 时，它们是一回事。
+\end{booknote}

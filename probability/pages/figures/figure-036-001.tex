@@ -1,0 +1,10 @@
+% Normal density, mean and one-sigma guides.
+\begin{tikzpicture}[pbBgrid,font=\pbsize{7.55}{9.6}]
+\draw[pbBa](-8,0)--(21.5,0)node[below=.35mm]{$x$};
+\draw[pbBa](0,-3)--(0,19)node[right=.6mm]{$f(x)$};
+\node[below left=.4mm] at (0,0){$O$};
+\draw[pbBdash] (0,12)--(10.3,12)--(10.3,0) (5.4,0)--(5.4,4.5) (15.2,0)--(15.2,4.5);
+\node[left=1.1mm]at(0,12){$\frac{1}{\sqrt{2\pi}\sigma}$};
+\foreach \x/\symbol in {5.4/{\mu-\sigma},10.3/\mu,15.2/{\mu+\sigma}}{\node[below=.8mm] at(\x,0){$\symbol$};}
+\draw[line width=.46bp]plot[domain=1.8:18.8,samples=56](\x,{2.3+9.7*exp(-.058*(\x-10.3)^2)});
+\end{tikzpicture}

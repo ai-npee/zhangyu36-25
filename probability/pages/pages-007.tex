@@ -1,0 +1,46 @@
+% source-page: pages-007
+\pbturn
+\begin{probnote}
+本题的点$(X,Y)$即随机取自$[0,1]\times[0,1]$的二维点，样本空间$\Omega$和事件$A$分别由不等式组\pbR{pbTriOmega}和\pbR{pbTriArea}决定，符合几何概型条件．
+\end{probnote}
+\end{probexample}
+\pbgap{13}
+\begin{probexample}{probexAAF}
+长为$1$的直杆任意截取一段，再将剩下的部分截为两段，则这三段直杆能构成三角形的概率为\pbblank．
+\pbgap{10}
+\begin{probsolution}
+应填$\ln2-\dfrac12$．\par
+如\pbF{pbSecondRod}所示，记$X(0<X<1)$为第一次截取的位置坐标，则$X\sim U(0,1)$，又记$Y\,(X<Y<1)$\hfil\break
+\makebox[0pt][l]{\raisebox{-16bp}[0pt][0pt]{\makebox[\linewidth][r]{\input{pages/figures/figure-007-001.tex}}}}%
+为第二次截取的位置坐标，则$Y\mid X\sim U(x,1)$．\par
+设$X$和$Y$的联合概率密度为$f(x,y)$，则
+\pbgap{8}
+\pbeq{f(x,y)=f(y\mid x)\cdot f(x)=\frac1{1-x}\cdot1=\frac1{1-x},0<x<1,x<y<1,}
+\pbgap{4}
+\noindent 且三条边长分别为$x$，$y-x$，$1-y$．由三角形中两边之和大于第三边，有
+\pbgap{5}
+\pbeq{\left\{\begin{pbAligned}&x+(y-x)>1-y,\\&x+(1-y)>y-x,\\&(y-x)+(1-y)>x,\end{pbAligned}\right.}
+\noindent 解得
+\pbgap{2}
+\pbeq{\left\{\begin{pbAligned}&0<x<\dfrac12,\\[4bp]&\dfrac12<y<\dfrac12+x,\end{pbAligned}\right.}
+\pbSide{-31}{figure-007-002}故可构成三角形的概率为（见\pbF{pbSecondArea}）
+\pbgap{5}
+\pbeq{p=\int_0^{\frac12}\mathrm dx\int_{\frac12}^{\frac12+x}\frac1{1-x}\,\mathrm dy=\ln2-\frac12\ .}
+\end{probsolution}
+\pbgap{8}
+\begin{probnote}
+本题条件中，$X$的分布是均匀分布，$Y$的条件分布亦是均匀分布，但$X$，$Y$的联合分布显示已经不是二维均匀分布了．\pbE{probexAAF}与\pbE{probexAAE}似之，但非之，考生一定要概念清晰，最后求概率时，若写成$p=\dfrac{S_\Omega}{S_A}$，就中计了．
+\end{probnote}
+\end{probexample}
+\pbgap{14}
+\pbsec{pbFormulas}{重要公式求概率}
+\pbgap{9}
+\pbtopic{pbComplement}{用对立处理}
+\begin{probknowledge}
+\pbRule{pbDeMorgan}$\,\overline{A\cup B}=\bar A\cap\bar B$，$\overline{AB}=\bar A\cup\bar B$．（长杠变短杠，开口换方向）
+\pbRule{pbOppose}$\,P(A)=1-P(\bar A)$．
+\pbgap{9}
+\begin{probnote}
+于是有$P(A\cup B)=1-P(\overline{A\cup B})=1-P(\bar A\bar B)$；$P(AB)=1-P(\overline{AB})=1-P(\bar A\cup\bar B)$．
+\end{probnote}
+\end{probknowledge}

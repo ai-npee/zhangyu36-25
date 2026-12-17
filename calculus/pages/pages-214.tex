@@ -1,0 +1,54 @@
+% Source page: pages-214 (printed); example 9.3 continues.
+\textbf{法二}\quad 令 $x=\dfrac1t$，则 $\mathrm dx=-\dfrac1{t^2}\,\mathrm dt$，所以
+\[
+\int\frac1{x^2\sqrt{1+x^2}}\,\mathrm dx
+=\int\frac{t^2}{\sqrt{1+\dfrac1{t^2}}}\left(-\frac1{t^2}\right)\mathrm dt
+=-\int\frac t{\sqrt{1+t^2}}\,\mathrm dt
+=-\sqrt{1+t^2}+C=-\frac{\sqrt{1+x^2}}x+C.
+\]
+（2）$\displaystyle\int\frac1{(1+x^2)^2}\,\mathrm dx\booklongequal{x=\tan t}\int\cos^2t\,\mathrm dt=\frac12(t+\sin t\cos t)+C=\frac12\left(\arctan x+\frac x{1+x^2}\right)+C$。
+\end{bookexample}
+
+\begin{bookexample}[example-9-4]
+求下列不定积分。
+
+（1）$\displaystyle\int\frac1{\sqrt{\mathrm e^x+1}}\,\mathrm dx$；（2）$\displaystyle\int\frac{\mathrm dx}{\mathrm e^x+1}$。
+
+\bookrole{解}（1）令 $\sqrt{\mathrm e^x+1}=t$，则 $x=\ln(t^2-1)$，$\mathrm dx=\dfrac{2t}{t^2-1}\,\mathrm dt$，所以
+\[
+\int\frac1{\sqrt{\mathrm e^x+1}}\,\mathrm dx
+=\int\frac1t\cdot\frac{2t}{t^2-1}\,\mathrm dt
+=\ln\frac{t-1}{t+1}+C
+=\ln\frac{\sqrt{\mathrm e^x+1}-1}{\sqrt{\mathrm e^x+1}+1}+C.
+\]
+（2）$\displaystyle\int\frac{\mathrm dx}{\mathrm e^x+1}\booklongequal{\mathrm e^x+1=t}\int\frac{\mathrm dt}{t(t-1)}=\ln\frac{t-1}t+C=x-\ln(\mathrm e^x+1)+C$。
+\end{bookexample}
+
+\begin{bookexample}[example-9-5]
+求下列不定积分。
+
+（1）$\displaystyle\int x\sqrt{x^2+2x+2}\,\mathrm dx$；（2）$\displaystyle\int x\sqrt{x^2+2x-3}\,\mathrm dx$。
+
+\bookrole{解}（1）$\displaystyle\begin{aligned}[t]
+\int x\sqrt{x^2+2x+2}\,\mathrm dx
+  &=\frac12\int(2x+2)\sqrt{x^2+2x+2}\,\mathrm dx-\int\sqrt{x^2+2x+2}\,\mathrm dx\\
+  &=\frac12\times\frac23(x^2+2x+2)^{\frac32}-\int\sqrt{1+(x+1)^2}\,\mathrm dx,
+\end{aligned}$
+
+其中 $\displaystyle\int\sqrt{1+(x+1)^2}\,\mathrm dx
+=\frac12\bigl[\ln(x+1+\sqrt{x^2+2x+2})+(x+1)\sqrt{x^2+2x+2}\bigr]+C$，故
+\[
+\text{原式}=\frac13(x^2+2x+2)^{\frac32}-\frac12\bigl[\ln(x+1+\sqrt{x^2+2x+2})+(x+1)\sqrt{x^2+2x+2}\bigr]+C.
+\]
+（2）$\displaystyle\begin{aligned}[t]
+\int x\sqrt{x^2+2x-3}\,\mathrm dx
+  &=\frac12\int(2x+2)\sqrt{x^2+2x-3}\,\mathrm dx-\int\sqrt{(x+1)^2-4}\,\mathrm dx\\
+  &=\frac12\times\frac23(x^2+2x-3)^{\frac32}-\int\sqrt{(x+1)^2-4}\,\mathrm dx,
+\end{aligned}$
+
+其中 $\displaystyle\int\sqrt{(x+1)^2-4}\,\mathrm dx
+=\frac{x+1}2\sqrt{(x+1)^2-4}-2\ln\bigl|x+1+\sqrt{(x+1)^2-4}\bigr|+C$，故
+\[
+\text{原式}=\frac13(x^2+2x-3)^{\frac32}-\frac{x+1}2\sqrt{x^2+2x-3}+2\ln\bigl|x+1+\sqrt{x^2+2x-3}\bigr|+C.
+\]
+\end{bookexample}

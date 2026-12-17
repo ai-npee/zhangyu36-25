@@ -1,0 +1,47 @@
+\par\needspace{54bp}
+\LARTitle{def}{定义}
+\begin{booktext}
+设$\LAA$是$m\times n$矩阵，$\LAA$中最大的不为零的子式的阶数称为矩阵$\LAA$的秩，记为$\LAR\LAA$。
+
+\par\vspace{6bp}
+也可以这样定义：若存在$\bookprintedmathcue[annotation-layout=overlay,direction=above-right,flow=toward-note,side-gap=2.3mm,mark=none,gap=2mm,width=52mm]{\LARBlueLine{k\text{ 阶子式}}}{任取$k$行，$k$列构成的$k$阶行列式}$不为零，而任意$k+1$阶子式全为零（如果有的话），则$\LAR\LAA=k$，且若$\LAA$为$n\times n$矩阵，则
+\LAeq[3]{\LAR{\LAA_{n\times n}}=n\Longleftrightarrow|\LAA|\ne0\Longleftrightarrow \LAA\text{ 可逆}.}
+\end{booktext}
+\begin{booknote}
+用初等变换将$\LAA$化为行阶梯形矩阵，阶梯数即为矩阵的秩．
+\end{booknote}
+\LARTitle{formulas}{公式}
+\LARFormula1{秩的范围}设$\LAA$是$m\times n$矩阵，则$0\le\LAR\LAA\le\min\{m,n\}$．
+
+\LARFormula2{非零数乘不变}设$\LAA$是$m\times n$矩阵，则$\LAR{k\LAA}=\LAR\LAA$（$k\ne0$）．
+
+\LARFormula3{乘可逆矩阵秩不变}设$\LAA$是$m\times n$矩阵，$\LAP$，$\LAQm$分别是$m$阶、$n$阶可逆矩阵，则
+\LAeq[4]{\LAR\LAA=\LAR{\LAP\LAA}=\LAR{\LAA\LAQm}=\LAR{\LAP\LAA\LAQm}.}
+\begin{booknote}
+（1）\bookcrossref{la_rank_formula_3}{公式3}表明初等变换不改变矩阵的秩．
+
+（2）若$\LAR{\LAA\LAB}<\LAR\LAA$，$\LAB$为$n$阶矩阵，则$\LAR\LAB<n$．
+\end{booknote}
+\LARFormula4{满秩与同解}\LARmnns
+\begin{bookquestions}
+\item \LARFullCol
+\item \LARFullRow
+\end{bookquestions}
+\begin{booknote}
+\textbf{证}\quad 由下面的\bookcrossref{la_rank_formula_5}{公式5}与\bookcrossref{la_rank_formula_10}{公式10}，知
+\LArow[3]{\null\hfill$\LAR\LAA+\LAR\LAB-n\le\LAR{\LAA\LAB}\le\min\{\LAR\LAA,\LAR\LAB\}$．\hfill\phantomsection\label{la_rank_full_star}（*）}
+\LAcycle
+\LArow[3]{\LAcircle{la_rank_fullcol_proof}当$\LAR\LAA=n$时，由\bookcrossref{la_rank_full_star}{（*）}式得}
+\LAeq[3]{n+\LAR\LAB-n\le\LAR{\LAA\LAB}\le\LAR\LAB,}
+故有$\LAR{\LAA\LAB}=\LAR\LAB$且$\LAA\LAB\LAxm=\LAZ$与$\LAB\LAxm=\LAZ$同解．
+\LArow[3]{\LAcircle{la_rank_fullrow_proof}当$\LAR\LAB=n$时，同样由\bookcrossref{la_rank_full_star}{（*）}式可得}
+\LAeq[3]{\LAR\LAA+n-n\le\LAR{\LAA\LAB}\le\LAR\LAA,}
+故有$\LAR{\LAA\LAB}=\LAR\LAA$，则$\LAR{\LAB\LAT\LAA\LAT}=\LAR{\LAA\LAT}$，$\LAB\LAT\LAA\LAT\LAxm=\LAZ$与$\LAA\LAT\LAxm=\LAZ$同解．
+\end{booknote}
+\LARFormula5{乘积秩的上界}设$\LAA$是$m\times n$矩阵，$\LAB$是$n\times s$矩阵，则\LARf5
+\begin{booknote}
+见到$\LAA\LAB$，$\LAA\LAB\LAC$，要善于想到单调性．
+\LAeq[3]{\LAR{\LAA\LAB\LAC}\le\LAR{\LAA\LAB}\le\LAR\LAA.}
+如$\LAA\LAB\LAC=\LAA\Rightarrow\LAR\LAA=\LAR{\LAA\LAB\LAC}\le\LAR{\LAA\LAB}\le\LAR\LAA\Rightarrow\LAR\LAA=\LAR{\LAA\LAB}$．
+\end{booknote}
+\LARFormula6{矩阵和的秩}设$\LAA$，$\LAB$为同型矩阵，则\LARf6

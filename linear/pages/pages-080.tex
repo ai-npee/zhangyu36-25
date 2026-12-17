@@ -1,0 +1,28 @@
+% pages-080. The sum continues the proof in the preceding booknote.
+\LArow[9]{于是$\displaystyle\LSas=1$．}
+\end{booknote}
+\begin{booktext}
+\LSsmall{5}{\LAcircle{sys_translate}设$\LSeta^*$是非齐次线性方程组$\LSlift$的一个解，$\LSxi_1,\,\cdots,\,\LSxi_{n-r}$是其导出组$\LSzero$的一个基础解系，且$\LSra=r$，则}
+\LSalphaStart
+\LSsub{5}{sys_translate_ind}{特解与各平移向量线性无关}{$\LSaff$线性无关；}
+\LSsub{5}{sys_translate_span}{任一解的线性表示}{方程组$\LSfull$的任一解都可由$\LSaff$线性表示．}
+\end{booktext}
+\begin{booknote}
+\textbf{证}\quad \LSsublink{sys_translate_ind}\,由条件可知$\LAA\LSeta^*=\LSb$，$\LAA\LSxi_i=\LAZ$，$i=1,\,2,\,\cdots,\,n-r$．
+\LArow[5]{设存在数$k_0,\,\LSkg$，使得}
+\LArow[5]{\makebox[\linewidth]{\hfill$k_0\LSeta^*+k_1\,(\LSeta^*+\LSxi_1)+k_2\,(\LSeta^*+\LSxi_2)+\cdots+k_{n-r}\,(\LSeta^*+\LSxi_{n-r})=\LAZ$，\hfill\llap{\phantomsection\label{sys_ind_star}（$*$）}}}
+\LArow[5]{在\LScstar 式两端同时左边乘$\LAA$，得}
+\LAeq[5]{k_0\LAA\LSeta^*+k_1\LAA\LSeta^*+k_1\LAA\LSxi_1+k_2\LAA\LSeta^*+k_2\LAA\LSxi_2+\cdots+k_{n-r}\LAA\LSeta^*+k_{n-r}\LAA\LSxi_{n-r}=\LAZ,}
+\LArow[5]{\rlap{则}\makebox[\linewidth][c]{$(k_0+k_1+\cdots+k_{n-r})\LSb=\LAZ$，}}
+\LArow[5]{由$\LSb\ne\LAZ$，得$k_0+k_1+\cdots+k_{n-r}=0$，代入\LScstar 式，得}
+\LAeq[5]{\LSspan{n-r}=\LAZ.}
+\LArow[5]{由于$\LSxiAll$是$\LSzero$的一个基础解系，故$k_1=k_2=\cdots=k_{n-r}=0$，代入\LScstar 式，得$k_0\LSeta^*=\LAZ$．又由$\LSeta^*\ne\LAZ$，故$k_0=0$．}
+\LArow[5]{综上，$\LSeta^*,\,\LSeta^*+\LSxi_1,\,\LSeta^*+\LSxi_2,\,\cdots,\,\LSeta^*+\LSxi_{n-r}$线性无关．}
+\LArow[5]{\LSsublink{sys_translate_span}\,设$\LSeta$是$\LSfull$的任一解，则$\LAA\LSeta=\LSb$，$\LAA\,(\LSeta-\LSeta^*)=\LSb-\LSb=\LAZ$，$\LSeta-\LSeta^*$是$\LSzero$的解．}
+\LArow[5]{故$\LSeta-\LSeta^*$可被$\LSxiAll$线性表示，即存在数$t_1,\,t_2,\,\cdots,\,t_{n-r}$，使得}
+\LAeq[5]{\LSeta-\LSeta^*=t_1\LSxi_1+t_2\LSxi_2+\cdots+t_{n-r}\LSxi_{n-r},}
+\LArow[5]{\rlap{则}\makebox[\linewidth][c]{$\LSeta=(1-t_1-t_2\cdots-t_{n-r})\LSeta^*+t_1\,(\LSeta^*+\LSxi_1)+t_2\,(\LSeta^*+\LSxi_2)+\cdots+t_{n-r}\,(\LSeta^*+\LSxi_{n-r})$，}}
+\LArow[5]{故$\LSeta$可被$\LSaff$线性表示．}
+\end{booknote}
+\LSsection{solve}{解线性方程组}
+\LStopic{reduce}{初等行变换判别、求解}{先用初等行变换将齐次方程组的系数矩阵或非齐次方程组的增广矩阵化为行阶梯形矩阵，再用方程组理论判别、求解．}

@@ -1,0 +1,62 @@
+% 原印 445：承例16.60的同一小问列表；本页末仅步骤计数=2。
+\item $S(x)$ 在 $x=0$ 处的 $n$ 阶导数 $S^{(n)}(0)$；
+\item 数项级数 $\SeriesSliceSum\dfrac{a_{2n}}n$ 的和。
+\end{bookquestions}
+
+\bookrole{解}\setcounter{bookanswerstep}{0}%
+\bookanswerstep $xS'(x)-S(x)=\dfrac{x^2}{1+x^2}$ 可化为 $S'(x)-\dfrac1xS(x)=\dfrac{x}{1+x^2}$，这是一阶线性微分方程，其通解为
+\[
+S(x)=\mathrm e^{\int\frac1x\,\mathrm dx}
+ \left[\int\frac{x}{1+x^2}\mathrm e^{\int(-\frac1x)\,\mathrm dx}\,\mathrm dx+C\right]
+ =x(\arctan x+C).
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $S(x)=\SeriesSliceSum a_{2n}x^{2n}$ 为偶函数，故 $C=0$。于是，$S(x)=x\arctan x$，$-1\le x\le1$。
+\end{bookcjkbody}
+
+\bookanswerstep 由基本公式 $\dfrac1{1+x}=\SeriesSliceSumZero(-1)^nx^n\ (-1<x<1)$，得 $\dfrac1{1+x^2}=\SeriesSliceSumZero(-1)^nx^{2n}\ (-1<x<1)$，
+\[
+\begin{aligned}
+S(x)&=x\arctan x=x\int_0^x\frac1{1+t^2}\,\mathrm dt
+=x\SeriesSliceSumZero\int_0^x(-1)^nt^{2n}\,\mathrm dt\\
+&=\SeriesSliceSumZero\frac{(-1)^n}{2n+1}x^{2n+2}
+=\SeriesSliceSum\frac{(-1)^{n-1}}{2n-1}x^{2n}\quad(-1\le x\le1).
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $S(x)=\SeriesSliceSum a_{2n}x^{2n}\ (-1\le x\le1)$，故 $a_{2n-1}=0$，$a_{2n}=\dfrac{(-1)^{n-1}}{2n-1}\ (n=1,2,\ldots)$。于是
+\[
+S^{(2n-1)}(0)=a_{2n-1}\cdot(2n-1)!=0,\quad
+S^{(2n)}(0)=a_{2n}\cdot(2n)!=\frac{(-1)^{n-1}(2n)!}{2n-1},
+\]
+即
+\[
+S^{(n)}(0)=
+\begin{cases}
+0,&n=2k-1,\\[.35em]
+\dfrac{(-1)^{k-1}(2k)!}{2k-1},&n=2k
+\end{cases}
+\quad(k=1,2,3,\ldots).
+\]
+\end{bookcjkbody}
+
+\bookanswerstep 由 \SeriesSliceStepRef{2} 知，$S(x)=x\arctan x=\SeriesSliceSum a_{2n}x^{2n}
+=\SeriesSliceSum\dfrac{(-1)^{n-1}}{2n-1}x^{2n}\ (-1\le x\le1)$，$a_{2n}=\dfrac{(-1)^{n-1}}{2n-1}\ (n=1,2,\ldots)$。故
+\[
+\begin{aligned}
+\SeriesSliceSum\frac{a_{2n}}n
+&=\SeriesSliceSum\frac{(-1)^{n-1}}{n(2n-1)}
+=2\SeriesSliceSum\frac{(-1)^{n-1}}{2n(2n-1)}\\
+&=2\SeriesSliceSum\frac{(-1)^{n-1}}{2n-1}
+ -\SeriesSliceSum\frac{(-1)^{n-1}}n\\
+&=2S(1)-\ln2=\frac\pi2-\ln2.
+\end{aligned}
+\]
+\end{bookexample}
+
+\SeriesSixteenSection{power-ode-build}{建立微分方程并求和函数}{建立微分方程并求和函数}
+\setcounter{bookanswerstep}{0}%
+步骤：\bookanswerstep 求 $y'$（或 $y',y''$），根据所给 $a_n,a_{n+1},a_{n-1}$ 的关系式建立微分方程；
+
+\bookanswerstep 求微分方程的通解；
+

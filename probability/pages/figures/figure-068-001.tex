@@ -1,0 +1,17 @@
+% source-page: pages-068  Marginal through a vertical section of D.
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=0mm]
+\begin{scope}[overlay]
+ \draw[probarr](-17,-2) to[out=-34,in=170](3,-7);
+\begin{scope}[shift={(7,-20)},x=13mm,y=13mm]
+ \fill[pblight!56] plot[domain=0:.8062,samples=36] ({\x*\x},\x) -- (.65,.4225)--plot[domain=.65:0,samples=36] (\x,{\x*\x})--cycle;
+ \draw[probink,dashed](0,1)node[probtxt,left=.6mm]{$1$}--(1,1)--(1,0)node[probtxt,below=.6mm]{$1$} (.65,.4225)--(.65,0)node[probtxt,below=.6mm]{$t$};
+ \draw[probink] plot[domain=0:1,samples=50] ({\x*\x},\x) plot[domain=0:1,samples=50] (\x,{\x*\x}) (.65,.4225)--(.65,.8062);
+ \draw[probarr] (-.21,0)--(1.43,0)node[probtxt,below=.6mm]{$x$};
+ \draw[probarr] (0,-.25)--(0,1.4)node[probtxt,right=.6mm]{$y$};
+ \node[probtxt,below left=.5mm]at(0,0){$O$};
+ \draw[probarr](.31,-.25)--(.31,.76);
+ \draw[probink](.7,.837) to[out=129,in=209](.83,1.23)node[probtxt,right=.6mm]{$y=\sqrt x$};
+ \draw[probink](.75,.563) to[out=-26,in=170](1.22,.42)node[probtxt,right=.6mm]{$y=x^2$};
+\end{scope}
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,84 @@
+% Chapter 11 local styling + navigation for verified printed pages 266–275.
+\newcommand{\IntEqLocalBodySection}[2]{%
+  \IfRefUndefinedExpandable{inteq-label-map-#1}
+  {\BookMapSection[#2][][\hypertarget{inteq-body-#1}{}\label{inteq-label-#1}]{#2}{}}%
+  {\BookMapSection[#2][inteq-map-#1][\hypertarget{inteq-body-#1}{}\label{inteq-label-#1}]{#2}{}}}
+\newcommand{\IntEqPeriodCue}{%
+  由本讲的“\IfRefUndefinedExpandable{inteq-period-primitive-condition}{六、\bookmapcircled{2}}%
+    {\hyperref[inteq-period-primitive-condition]{六、\bookmapcircled{2}}}”可得}
+% Paper 268 has the printed blue arrow emerging from this particular equality,
+% not a framed entire derivation. A compact vertical lane reserves its height.
+\newcommand{\IntEqMirrorProofCue}[1]{%
+ \mathord{\text{\tikz[baseline=(mirror.base)]{%
+   \node[inner sep=0pt] (mirror) {$\displaystyle #1$};
+   \path (mirror.south)--++(0,-8.5mm);
+   \begin{scope}[overlay]
+    \node[inner sep=.1mm,anchor=north east] (cue) at ([xshift=1mm,yshift=-2.5mm]mirror.south west)
+      {\bookblueannotation[size=8bp]{\hyperref[inteq-mirroring-half-sine]
+          {$\displaystyle\int_0^\pi x f(\sin x)\,\mathrm dx=\pi\int_0^{\pi/2}f(\sin x)\,\mathrm dx$}}};
+    \draw[bookblue,line width=.48bp,-{Stealth[length=1.35mm]}]
+      ([xshift=-1.9mm]mirror.west) to[out=221,in=38] ([xshift=-3mm]cue.north east);
+   \end{scope}
+ }}}}
+
+\newcommand{\IntEqWallisOdd}{\frac{n-1}{n}\cdot\frac{n-3}{n-2}\cdots\frac23\cdot1}
+\newcommand{\IntEqWallisEven}{\frac{n-1}{n}\cdot\frac{n-3}{n-2}\cdots\frac12\cdot\frac\pi2}
+% The distinct blue pointer begins at the equality near f(xi). Preserve only
+% a shallow vertical lane, never horizontal padding between black tokens.
+\newcommand{\IntEqMeanValueCue}{%
+ \mathord{\text{\tikz[baseline=(meanlhs.base)]{%
+   \node[inner sep=0pt] (meanlhs) {$\displaystyle\int_a^b f(x)g(x)\,\mathrm dx$};
+   \node[inner sep=0pt,anchor=base west] (meanrhs) at ([xshift=1.8mm]meanlhs.base east)
+     {$\displaystyle=f(\xi)\int_a^b g(x)\,\mathrm dx$};
+   \path (meanrhs.north) -- ++(0,11.0mm);
+   \begin{scope}[overlay]
+    \node[anchor=south west,inner sep=0pt] (meancue) at ([xshift=-7.2mm,yshift=4.9mm]meanrhs.north)
+      {\bookblueannotation[size=7.9bp,leading=9.9bp]{\shortstack[l]{%
+         当 $g(x)=1$ 时，存在 $\xi\in(a,b)$，使得 $\int_a^b f(x)\,\mathrm dx=$\\
+         $f(\xi)(b-a)$，这是“推广的积分中值定理”。}}};
+    \draw[bookblue,line width=.49bp,-{Stealth[length=1.35mm]}]
+      ([xshift=2mm]meanrhs.north west) to[out=55,in=188] ([yshift=-.6mm]meancue.west);
+   \end{scope}
+ }}}}
+
+\newcommand{\IntEqSymmetryMention}[2]{%
+   \booknavigationanchor{inteq-figtext-#1}\hyperref[inteq-fig-#1]{#2}}
+\NewDocumentCommand{\IntEqSymmetryMentionRepeat}{m m}{\hyperref[inteq-fig-#1]{#2}}
+\newcommand{\IntEqSymmetryAxis}[2]{%
+ \begin{tikzpicture}[x=9.2mm,y=8.1mm,>=Stealth,line width=.50bp,
+    font=\fontsize{8.9bp}{10.6bp}\selectfont]
+  \ifstrequal{#2}{x}{\def\shiftx{1}\def\xmin{-.26}\def\xmax{2.63}\def\vaxis{x}}%
+                    {\def\shiftx{0}\def\xmin{-1.32}\def\xmax{1.60}\def\vaxis{t}}%
+  \ifstrequal{#1}{linear}{%
+     \path[draw=black,fill=bookblue!36] ({\shiftx-1},0)--({\shiftx-1},-1)--(\shiftx,0)--cycle;
+     \path[draw=black,fill=bookblue!36] (\shiftx,0)--({\shiftx+1},1)--({\shiftx+1},0)--cycle;
+     \node[above right,inner sep=.7pt] at ({\shiftx+.56},.70)
+        {\ifstrequal{#2}{x}{$y=x-1$}{$y=t$}};
+  }{%
+     \path[draw=black,fill=bookblue!36,domain=-1:0,samples=63,smooth,variable=\z]
+        plot ({\z+\shiftx},{\z*(\z*\z-1)}) --cycle;
+     \path[draw=black,fill=bookblue!36,domain=0:1,samples=63,smooth,variable=\z]
+        plot ({\z+\shiftx},{\z*(\z*\z-1)}) --cycle;
+  }%
+  \draw[->] (\xmin,0)--(\xmax,0) node[below,inner sep=.55pt] {$\vaxis$};
+  \draw[->] (0,-1.15)--(0,1.24) node[above,inner sep=.5pt] {$y$};
+  \node[below left,inner sep=.55pt] at (0,0) {$O$};
+  \ifstrequal{#2}{x}{%
+    \node[below,inner sep=.6pt] at (1,0) {$1$};
+    \node[below,inner sep=.6pt] at (2,0) {$2$};
+  }{%
+    \node[above,inner sep=.55pt] at (-1,0) {$-1$};
+    \node[below,inner sep=.55pt] at (1,0) {$1$};
+  }%
+ \end{tikzpicture}}
+\newcommand{\IntEqSymmetryPair}[1]{%
+ \par\noindent\begingroup
+ \begin{minipage}[t]{.48\linewidth}
+ \centering\phantomsection\label{inteq-fig-#1-x}\IntEqSymmetryAxis{#1}{x}\par
+ \booknavigationlink{inteq-figtext-#1-x}{(a)}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.48\linewidth}
+ \centering\phantomsection\label{inteq-fig-#1-t}\IntEqSymmetryAxis{#1}{t}\par
+ \booknavigationlink{inteq-figtext-#1-t}{(b)}
+ \end{minipage}
+ \par\endgroup}

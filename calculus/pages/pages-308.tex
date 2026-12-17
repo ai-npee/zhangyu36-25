@@ -1,0 +1,57 @@
+% 2025 scan physical p325, printed p308. Continues Example 13.14 and starts 13.16.
+\bookproseparagraph 又知 $f'_x(0,0)=0$，$f'_y(0,0)=0$，所以，若可微，必有 $\mathrm df(0,0)=0$，即
+\[
+\Delta f(0,0)=\mathrm df(0,0)+o(\rho)=o(\rho).
+\]
+\bookproseparagraph 由于 $\Delta f(0,0)=\dfrac{(\Delta x)^2\Delta y}{(\Delta x)^2+(\Delta y)^2}$，
+$\rho=\sqrt{(\Delta x)^2+(\Delta y)^2}$，所以
+\[
+\lim_{\substack{\Delta x\to0\\\Delta y=\Delta x}}\frac{\Delta f(0,0)}{\rho}
+=\lim_{\substack{\Delta x\to0\\\Delta y=\Delta x}}
+\frac{(\Delta x)^2\Delta y}{[(\Delta x)^2+(\Delta y)^2]^{\frac32}}=\frac1{2\sqrt2}\ne0.
+\]
+\bookproseparagraph 这与 $\Delta f(0,0)=\mathrm df(0,0)+o(\rho)=o(\rho)$ 矛盾。由此可知函数 $f(x,y)$ 在点 $(0,0)$ 不可微。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-15]
+函数 $f(x,y)=\bookpiecewise{x^2,&y=0,\\y^2,&x=0,\\1,&\text{其他}}$，
+在点 $(0,0)$ 处\bookchoiceblank。
+\bookchoices[mode=vertical,label=paren]
+{两个偏导数均连续，且函数可微}
+{两个偏导数均连续，且函数不可微}
+{两个偏导数均不连续，且函数可微}
+{两个偏导数均不连续，且函数不可微}
+\bookrole{解}应选（D）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 函数 $f(x,y)$ 对 $x,y$ 的偏导数分别为
+\[
+\frac{\partial f(x,y)}{\partial x}
+=\bookpiecewise{2x,&y=0,\\\text{不存在},&y\ne0,\ x=0,\\0,&\text{其他},}
+\qquad
+\frac{\partial f(x,y)}{\partial y}
+=\bookpiecewise{2y,&x=0,\\\text{不存在},&x\ne0,\ y=0,\\0,&\text{其他}.}
+\]
+\noindent $\dfrac{\partial f(x,y)}{\partial x}$ 在点 $(0,0)$ 的邻域内存在无意义的点，故在该点处不连续。
+同理，$\dfrac{\partial f(x,y)}{\partial y}$ 在 $(0,0)$ 点不连续。
+
+\bookproseparagraph 又 $\displaystyle\lim_{x\to0}f(x,0)=\lim_{x\to0}x^2=0$，
+$\displaystyle\lim_{\substack{x\to0\\y=x}}f(x,y)=1$，故 $f(x,y)$ 在点 $(0,0)$ 处不连续，故在点 $(0,0)$ 处不可微。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-16]
+函数 $f(x,y)=\bookpiecewise{(x^2+y^2)\sin\dfrac1{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),}$，
+在 $(0,0)$ 处\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{可微，偏导数连续}{可微，但偏导数不连续}
+{不可微，偏导数连续}{不可微，且偏导数不连续}
+\bookrole{解}应选（B）。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由题设可知
+\[
+f'_x(x,y)=\bookpiecewise{2x\sin\dfrac1{x^2+y^2}-\dfrac{2x}{x^2+y^2}\cos\dfrac1{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),}
+\]
+\[
+f'_y(x,y)=\bookpiecewise{2y\sin\dfrac1{x^2+y^2}-\dfrac{2y}{x^2+y^2}\cos\dfrac1{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),}
+\]

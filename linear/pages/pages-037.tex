@@ -1,0 +1,37 @@
+% The same column-mean vector as in topic 3 on 036.
+\par\noindent $\left.\dfrac13\sum_{i=1}^3 x_{i3}\right]=[\overline{x}_1,\;\overline{x}_2,\;\overline{x}_3]\mathrel{\overset{\Delta}{\scalebox{2.65}[1]{$=$}}}\LAE\LAma X$，质心阵．）
+
+\LABshape{column}{行向求和}{MS=S}%
+．（列1阵：行向求和，如$\LABxthree\LABones=\LAcol{\displaystyle\sum_{j=1}^3x_{1j}\\[4bp]\displaystyle\sum_{j=1}^3x_{2j}\\[4bp]\displaystyle\sum_{j=1}^3x_{3j}}$．）
+
+\LABshape{bilinear}{全求和}{RMS=C}%
+．（行1、列1夹逼阵：全求和，如$[1,1,1]\LABxthree\LABones=\displaystyle\sum_{i=1}^3\sum_{j=1}^3x_{ij}$．）
+
+\LABshape{right_diag}{列放缩}{MD=M}%
+．（列放缩，如$[\LAal_1,\LAal_2,\LAal_3]\LABdiag=[\lambda_1\LAal_1,\lambda_2\LAal_2,\lambda_3\LAal_3]$．）
+
+\LABshape{left_diag}{行放缩}{DM=M}%
+．（行放缩，如\begin{tikzpicture}[baseline=(s.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node(s){$\LABdiag$};
+\node[anchor=base west](t) at (s.base east){$\LAcol{\LAbe_1\\\LAbe_2\\\LAbe_3}$};
+\node[anchor=base west](v) at (t.base east){$=\LAcol{\lambda_1\LAbe_1\\\lambda_2\LAbe_2\\\lambda_3\LAbe_3}$．）};
+\node[lanote,anchor=west](note) at ([xshift=9bp,yshift=9bp]v.south east){$\LAbe_i\,(i=1,2,3)$为行向量};
+\draw[latip] ([yshift=-1bp]t.south) .. controls +(.6cm,-.2cm) and +(-.5cm,-.4cm) .. (note.west);
+\end{tikzpicture}
+
+\LABshape{both}{行、列放缩}{DMD=M}%
+．（行、列放缩，如$\LAcompact{\LAm{\lambda_1}{}{}{\lambda_2}\LAm{a_{11}}{a_{12}}{a_{21}}{a_{22}}\LAm{\lambda_1}{}{}{\lambda_2}=\LAm{\lambda_1^2a_{11}}{\lambda_1\lambda_2a_{12}}{\lambda_1\lambda_2a_{21}}{\lambda_2^2a_{22}}}$．）
+
+\LABshape{reverse}{换列阵}{MJ=M}%
+．（副1阵：换列阵，如$[\LAal_1,\LAal_2,\LAal_3]\LAcol{&&1\\&1&\\1&&}=[\LAal_3,\LAal_2,\LAal_1]$．）
+\end{booktext}
+\begin{booknote}
+$[\LAal_1,\LAal_2,\LAal_3,\LAal_4]\LAcol{0&0&0&1\\0&1&0&0\\0&0&1&0\\1&0&0&0}=[\LAal_4,\LAal_2,\LAal_3,\LAal_1]$．
+\end{booknote}
+\begin{booktext}
+\LABshape{triple}{相似变换}{MDM=M}%
+．（相似变换，如$\LAcompact{\LAcol{1&1&1\\0&1&1\\0&0&1}\LAcol{1&&\\&2&\\&&3}\LAcol{1&-1&0\\0&1&-1\\0&0&1}=\LAcol{1&1&1\\0&2&1\\0&0&3}}$．）
+\end{booktext}
+\LAmBodyTitle{pow}{\texorpdfstring{求$\LAA^n$}{求 Aⁿ}}
+\begin{booktext}
+由$m\times n$个数$a_{ij}$（$i=1,2,\cdots,m$；$j=1,2,\cdots,n$）排成的$m$行$n$列的矩形表格

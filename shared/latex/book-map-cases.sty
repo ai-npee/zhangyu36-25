@@ -1,0 +1,31 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{book-map-cases}[2026/12/15 Scoped math delimiters for guide-map panels]
+\RequirePackage{array}
+
+% Use the active math font's native extensible brace. Do not draw a brace as
+% a nested TikZ picture: glyph metrics centre it on the same axis as = and ⇒.
+\newcommand{\BookMapDrawCases}[3]{%
+  \begingroup
+  \renewcommand{\arraystretch}{#1}%
+  \setlength{\arraycolsep}{0pt}%
+  \delimitershortfall=0pt\relax
+  \delimiterfactor=970\relax
+  \nulldelimiterspace=0pt\relax
+  \mathopen{\left\{\mkern1mu\begin{array}{#2}#3\end{array}\right.}%
+  \endgroup
+}
+\NewDocumentEnvironment{bookmapcases}{O{.72em}O{1.16}+b}{%
+  \BookMapDrawCases{#2}{@{}>{\everymath{}\textstyle}l@{\hspace{#1}}>{\everymath{}\textstyle}l@{}}{#3}%
+}{}
+\NewDocumentEnvironment{bookmapgroup}{+b}{%
+  \BookMapDrawCases{1.08}{@{}>{\everymath{}\textstyle}l@{}}{#1}%
+}{}
+\newlength{\BookMapCaseCellWidth}
+% #1 is the wider of the repeated cases expressions, not an arbitrary em
+% width. #2 is the actual value; its comma cannot overlap the condition.
+\newcommand{\BookMapCaseCell}[2]{%
+  \begingroup
+  \settowidth{\BookMapCaseCellWidth}{$\m@th\textstyle#1$}%
+  \makebox[\BookMapCaseCellWidth][l]{$\m@th\textstyle#2$}%
+  \endgroup
+}

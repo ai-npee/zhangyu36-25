@@ -1,0 +1,62 @@
+% Source page: pages-037
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 如 $f(x)=ax^3+bx^2+cx+d$，则
+\[
+\begin{aligned}
+a+b+c+d&=f(1),\\
+a-b+c-d&=-f(-1),\\
+3a+2b+c&=f'(1),
+\end{aligned}
+\]
+\noindent 所以
+\begin{gather*}
+a+c=\frac12[f(1)-f(-1)],\\
+b+d=\frac12[f(1)+f(-1)].
+\end{gather*}
+
+\booknumberedheading[map-eq-319][body-eq-319][\BookDetailBookmark{c01-eq-method-9}{（9）因式分解法}]{因式分解法。}
+\begin{gather*}
+\ChapterOneFactorDifference,\\
+\ChapterOneFactorSum.
+\end{gather*}
+
+\bookproseparagraph 当 $n$ 为正整数时，$
+a^{n-1}+a^{n-2}b+\cdots+ab^{n-2}+b^{n-1}
+=\frac{a^n-b^n}{a-b}$。
+
+\bookproseparagraph 当 $n$ 为正奇数时，$
+a^{n-1}-a^{n-2}b+\cdots-ab^{n-2}+b^{n-1}
+=\frac{a^n+b^n}{a+b}$。
+
+\booknumberedheading[map-eq-3110][body-eq-3110][\BookDetailBookmark{c01-eq-method-10}{（10）整数幂和法}]{整数幂和法。}
+\[
+1^k+2^k+\cdots+n^k=\frac1{k+1}n^{k+1}+R_k.
+\]
+
+\bookproseparagraph 如
+\[
+\begin{aligned}
+1^2+2^2+\cdots+n^2&=\frac13n^3+R_2,\\
+1^3+2^3+\cdots+n^3&=\frac14n^4+R_3,\\
+1^4+2^4+\cdots+n^4&=\frac15n^5+R_4.
+\end{aligned}
+\]
+
+\bookproseparagraph 这在放缩法中有重要作用。
+
+\end{bookcjkbody}
+\begin{bookexample}[example-1-45]计算
+$\lim_{n\to\infty}\left(\sin\frac1{n^2}+\sin\frac2{n^2}+\cdots+\sin\frac n{n^2}\right)$。
+\bookrole{解}{\zhangyuHei 法一}　用泰勒展开式，有 $\sin x=x+o(x)$，$x\to0$，所以
+\[
+\sin\frac{k}{n^2}=\frac{k}{n^2}+o\left(\frac{k}{n^2}\right),\qquad n\to\infty.
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 从而
+\[
+\sin\frac1{n^2}+\sin\frac2{n^2}+\cdots+\sin\frac n{n^2}
+=\frac1{n^2}+\frac2{n^2}+\cdots+\frac n{n^2}
++o\left(\frac1{n^2}\right)+o\left(\frac2{n^2}\right)+\cdots+o\left(\frac n{n^2}\right).
+\]
+\end{bookcjkbody}

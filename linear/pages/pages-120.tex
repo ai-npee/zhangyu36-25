@@ -1,0 +1,42 @@
+% 印120，物理136。末尾闭合充要条件注，印121从充分条件继续。
+\LAfig{120-001}
+\end{lamindmap}
+\LSimPart{diag}{$\LAA$的相似对角化（$\LSimA$）}{A 的相似对角化}
+\begin{booktext}
+\phantomsection\label{sim_standard}设$\LAA$为$n$阶矩阵，若存在$n$阶可逆矩阵$\LSimP$，使得$\LSimP^{-1}\LAA\LSimP=\LSimL$，其中$\LSimL$是对角矩阵，则称$\LAA$可相似对角化，记作$\LSimA$，称$\LSimL$是$\LAA$的\bookcrossref{map_sim_standard}{\textbf{相似标准形}}．
+
+于是可知，若$\LAA$可相似对角化，即$\LSimP^{-1}\LAA\LSimP=\LSimL$，其中$\LSimP$可逆，等式两边同时在左边乘$\LSimP$，有$\LAA\LSimP=\LSimP\LSimL$，记
+\LAeq[5]{\LSimP=\LSimGroup,\quad\LSimL=\LSimD,}
+\LArow[8]{\rlap{则}\hfill$\displaystyle\LAA\,\LSimGroup=\LSimGroup\LSimD,$\hfill\null}
+\noindent 即
+\LAeq[0]{[\,\LAA\LSimXi_1,\,\LAA\LSimXi_2,\,\cdots,\,\LAA\LSimXi_n\,]=[\,\lambda_1\LSimXi_1,\,\lambda_2\LSimXi_2,\,\cdots,\,\lambda_n\LSimXi_n\,],}
+\LArow[0]{\rlap{也即}\hfill$\LAA\LSimXi_i=\lambda_i\LSimXi_i,\quad i=1,\,2,\,\cdots,\,n.$\hfill\null}
+由$\LSimP$可逆，知$\LSimXi_1,\,\LSimXi_2,\,\cdots,\,\LSimXi_n$线性无关．上述过程可逆，于是，$n$阶矩阵$\LAA$可相似对角化$\iff\LAA$有$n$个线性无关的特征向量．据此，可得以下结论．
+
+设$\LAA$为$n$阶矩阵．
+\end{booktext}
+\LAtopic{sim_iff}{充要条件}
+\par\addvspace{8bp}\noindent\begin{minipage}[c]{.49\linewidth}
+\LSimRule{iff_1}{线性无关的特征向量}$\LAA$有$n$个线性无关的特征向量$\iff\LSimA$．
+\LSimRule{iff_2}{重数与秩}$n_i=n-r(\lambda_i\LAE-\LAA)\iff\LSimA$．
+\end{minipage}\hfill\begin{tikzpicture}[baseline=(n.center),inner sep=0pt]
+\node[lanote](n){如$\LAA_{5\times5}\quad
+\begin{array}{@{}ccc@{}}
+\lambda_1&=&\lambda_2=7\\
+\downarrow&&\downarrow\\
+\LSimXi_1&&\LSimXi_2\\
+\multicolumn{3}{c}{2=5-r(7\LAE-\LAA)}
+\end{array}\quad
+\begin{array}{@{}ccccc@{}}
+\lambda_3&=&\lambda_4&=&\lambda_5=2\\
+\downarrow&&\downarrow&&\downarrow\\
+\LSimXi_3&&\LSimXi_4&&\LSimXi_5\\
+\multicolumn{5}{c}{3=5-r(2\LAE-\LAA)}
+\end{array}$};
+\draw[latip,overlay]([xshift=-16mm,yshift=-3mm]n.west)to[bend right=20]([xshift=-1bp]n.west);
+\end{tikzpicture}\hspace*{9mm}\par
+\begin{booknote}
+（1）$\lambda_i$是$n_i$重根，故$n-r(\lambda_i\LAE-\LAA)$表示$(\lambda_i\LAE-\LAA)\LAma x=\LAZ$的解中线性无关的向量个数，也即属于$\lambda_i$的线性无关的特征向量的个数．当$n_i=n-r(\lambda_i\LAE-\LAA)$时，即知$\LAA$有$n$个线性无关的特征向量，等价于上面的“\bookcrossref{sim_iff_1}{充要条件（1）}”．
+
+（2）“\bookcrossref{sim_iff_2}{充要条件（2）}”常用于求秩．
+\end{booknote}

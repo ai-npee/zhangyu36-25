@@ -1,0 +1,58 @@
+% Source page: pages-121 (printed); example 5.9 continues from 120.
+线 $f(x)$ 在 $x=0$ 的某邻域内是凹的，但 $f''(0)=0$，排除（C）；
+
+对于选项（D），一点附近的凹凸性不能被该点的二阶导数正负所确定，除非二阶导数在该点还连续，使得其在该点附近均有二阶导数的定号结论，排除（D）。
+\end{bookexample}
+
+\begin{bookexample}[example-5-10]
+设 $y=k(x^2-3)^2\ (k\ne0)$ 在拐点处的法线经过原点，则 $k$ 的取值范围为\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+{$\left\{-1,\dfrac1{4\sqrt2}\right\}$}
+{$\left\{-\dfrac1{4\sqrt2},1\right\}$}
+{$\{-1,1\}$}
+{$\left\{-\dfrac1{4\sqrt2},\dfrac1{4\sqrt2}\right\}$}
+
+\bookrole{解}应选（D）。
+
+由
+\[
+y=k(x^2-3)^2,
+\]
+得
+\begin{gather*}
+y'=2k(x^2-3)\cdot2x=4kx(x^2-3),\\
+y''=4k(x^2-3+x\cdot2x)=4k(3x^2-3).
+\end{gather*}
+令 $y''=0$，解得 $x=\pm1$，可验证 $(\pm1,4k)$ 都是拐点。
+
+又 $\left.y'\right|_{x=-1}=8k$，$\left.y'\right|_{x=1}=-8k$，于是在拐点处的法线分别为
+\[
+y-4k=-\frac1{8k}(x+1),\ y-4k=\frac1{8k}(x-1).
+\]
+由法线过原点可得 $32k^2=1$，从而 $k=\pm\dfrac1{4\sqrt2}$，故选（D）。
+\end{bookexample}
+
+\begin{bookexample}[example-5-11]
+已知 $f'(x)$ 在 $[0,1]$ 上单调增加，$f(0)=f'(0)=0$，证明：函数 $g(x)=\dfrac{f(x)}{\mathrm e^x}$ 在 $[0,1]$ 上单调增加。
+
+\bookrole{证}$g'(x)=\dfrac{f'(x)-f(x)}{\mathrm e^x}=\dfrac{f'(x)-[f(x)-f(0)]}{\mathrm e^x}=\dfrac{f'(x)-f'(\xi)x}{\mathrm e^x}$，其中 $0<\xi<x\leq1$。
+
+因为 $f'(x)>f'(\xi)>f'(0)=0$，所以当 $0<x\leq1$ 时，有
+\[
+xf'(\xi)<xf'(x)\leq f'(x).
+\]
+因此 $g'(x)=\dfrac{f'(x)-f'(\xi)x}{\mathrm e^x}>0$，故函数 $g(x)=\dfrac{f(x)}{\mathrm e^x}$ 在 $[0,1]$ 上单调增加。
+\end{bookexample}
+
+\begin{bookexample}[example-5-12]
+设 $f(x)$ 在 $[0,+\infty)$ 上连续可微，且 $f(0)=1$，$|f'(x)|<f(x)$。证明：
+\[
+f(x)<\mathrm e^x\ (x>0).
+\]
+\bookrole{证}构造辅助函数 $F(x)=1-\mathrm e^{-x}f(x)$，则依题设有 $F(0)=1-f(0)=0$，且
+\[
+F'(x)=\mathrm e^{-x}[f(x)-f'(x)]
+\geq\mathrm e^{-x}\bigl[f(x)-|f'(x)|\bigr]>0\ (x>0),
+\]
+则 $F(x)$ 在 $[0,+\infty)$ 上单调增加。故当 $x>0$ 时，$F(x)>F(0)=0$，即 $f(x)<\mathrm e^x$。
+\end{bookexample}

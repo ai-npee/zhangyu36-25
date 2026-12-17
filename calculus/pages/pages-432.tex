@@ -1,0 +1,67 @@
+% Printed 432 / physical 449. The cyan, two-stroke remainder cue is printed, not handwriting.
+\[
+ \ln\left[1+\frac{(-1)^n}{n^p}\right]
+ =\frac{(-1)^n}{n^p}-\frac1{2n^{2p}}+\frac{(-1)^{3n}}{3n^{3p}}\SeriesSliceTailCue+\cdots.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于 $\displaystyle\sum_{n=2}^{\infty}\dfrac{(-1)^n}{n^p}$，有
+\[
+ \sum_{n=2}^{\infty}\frac{(-1)^n}{n^p}
+ \begin{cases}
+  \text{绝对收敛},&p>1,\\
+  \text{条件收敛},&0<p\le1.
+ \end{cases}
+\]
+
+\bookproseparagraph 对于 $\displaystyle\sum_{n=2}^{\infty}
+ \left[\dfrac1{n^{2p}}+o\left(\dfrac1{n^{2p}}\right)\right]$，有
+\[
+ \sum_{n=2}^{\infty}\left[\frac1{n^{2p}}+o\left(\frac1{n^{2p}}\right)\right]
+ \begin{cases}
+  \text{收敛},&p>\dfrac12,\\
+  \text{发散},&p\le\dfrac12.
+ \end{cases}
+\]
+故
+\[
+ \text{原级数}\begin{cases}
+  \text{绝对收敛},&p>1,\\
+  \text{条件收敛},&\dfrac12<p\le1,\\
+  \text{发散},&0<p\le\dfrac12.
+ \end{cases}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-46]
+判别级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^n\tan\dfrac{\pi}{3n}$ 的敛散性。
+\bookrole{解}当 $n\to\infty$ 时，
+\[
+ (-1)^n\tan\frac{\pi}{3n}=(-1)^n\frac{\pi}{3n}
+ +(-1)^n\cdot\frac13\left(\frac{\pi}{3n}\right)^3
+  +o\left(\left(\frac{\pi}{3n}\right)^3\right).
+\]
+对于 $\displaystyle\sum_{n=1}^{\infty}(-1)^n\dfrac{\pi}{3n}$，显然条件收敛；
+对于 $\displaystyle\sum_{n=1}^{\infty}
+\left[(-1)^n\cdot\dfrac13\left(\dfrac{\pi}{3n}\right)^3+
+ o\left(\left(\dfrac{\pi}{3n}\right)^3\right)\right]$，显然绝对收敛，
+所以 $\displaystyle\sum_{n=1}^{\infty}(-1)^n\tan\dfrac{\pi}{3n}$ 条件收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-16-47]
+判别级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{\sqrt n}\ln\dfrac{n+1}{n}$ 的敛散性。
+\bookrole{解}当 $n\to\infty$ 时，
+\[
+\begin{aligned}
+ \frac{(-1)^{n-1}}{\sqrt n}\ln\frac{n+1}{n}
+ &=\frac{(-1)^{n-1}}{\sqrt n}
+   \left[\frac1n-\frac1{2n^2}+o\left(\frac1{n^2}\right)\right]\\
+ &=(-1)^{n-1}\frac1{n^{3/2}}-(-1)^{n-1}\frac1{2n^{5/2}}
+   +o\left(\frac1{n^{5/2}}\right),
+\end{aligned}
+\]
+对于 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\dfrac1{n^{3/2}}$，显然绝对收敛；
+对于 $\displaystyle\sum_{n=1}^{\infty}
+ \left[(-1)^{n-1}\dfrac1{2n^{5/2}}+o\left(\dfrac1{n^{5/2}}\right)\right]$，显然绝对收敛，
+所以 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}}{\sqrt n}\ln\dfrac{n+1}{n}$ 绝对收敛。
+\end{bookexample}

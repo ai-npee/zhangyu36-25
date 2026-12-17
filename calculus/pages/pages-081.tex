@@ -1,0 +1,43 @@
+% Source page: pages-081
+\bookrole{证}当 $n\geq2$ 时，$\dfrac{x_{n-1}+y_{n-1}}2\geq
+\dfrac2{\dfrac1{x_{n-1}}+\dfrac1{y_{n-1}}}$，故 $x_n\geq y_n$。
+
+于是 $x_{n+1}-x_n=\dfrac12(y_n-x_n)\leq0$，故 $\{x_n\}$ 单调减少。
+$y_{n+1}-y_n=\dfrac{y_n(x_n-y_n)}{x_n+y_n}\geq0$，故 $\{y_n\}$ 单调增加。
+
+于是 $\dfrac{2ab}{a+b}\leq y_n\leq y_{n+1}\leq x_{n+1}\leq x_n\leq\dfrac{a+b}2$，故 $\{x_n\},\{y_n\}$ 均收敛。设 $\{x_n\}$ 收敛于 $A$，$\{y_n\}$ 收敛于 $B$，则
+$A=\dfrac{A+B}2$，解得 $A=B$，即 $\{x_n\},\{y_n\}$ 收敛于同一值。
+\end{bookexample}
+
+\booknumberedheading{转求 $\displaystyle\begin{cases}
+\lim\limits_{n\to\infty}\dfrac{f(b_n)}{b_n},\\[.25em]
+\lim\limits_{n\to\infty}\dfrac{a_n}{g(a_n)},
+\end{cases}$ 且常用\bookcircled{1}恒等变形；\bookcircled{2}无穷小比阶；\bookcircled{3}常用放缩；\bookcircled{4}函数单调性，来作细节处理。}
+
+\begin{bookexample}[example-2-23]\textbf{（仅数学一、数学三）}已知
+$a_n=b_n+\ln(1+a_n)$，$a_n>0$，$\displaystyle\lim_{n\to\infty}a_n=0$，且 $\displaystyle\sum_{n=1}^{\infty}a_n^2$ 收敛。
+\begin{bookquestions}
+\item 求 $\displaystyle\lim_{n\to\infty}\dfrac{b_n}{a_n^2}$；
+\item 证明 $\displaystyle\sum_{n=1}^\infty b_n$ 收敛。
+\end{bookquestions}
+\begin{bookquestions}
+\item \bookrolelabel{解}\quad $b_n=a_n-\ln(1+a_n)>0$，因为 $\displaystyle\lim_{n\to\infty}a_n=0$，所以
+\[
+b_n\sim\frac12a_n^2\quad(n\to\infty),
+\]
+\par\booklistcontinuation 故 $\displaystyle\lim_{n\to\infty}\dfrac{b_n}{a_n^2}=\dfrac12$。
+\item \bookrolelabel{证}\quad 由（1）可知 $\displaystyle\lim_{n\to\infty}\dfrac{b_n}{a_n^2}=\dfrac12$，且
+$\displaystyle\sum_{n=1}^{\infty}a_n^2$ 收敛，所以 $\displaystyle\sum_{n=1}^{\infty}b_n$ 收敛。
+\end{bookquestions}
+\end{bookexample}
+
+\begin{bookexample}[example-2-24]\textbf{（仅数学一、数学三）}已知
+$e^{a_n}=a_n+e^{a_n+b_n}$，$a_n>0$，且 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛。
+\begin{bookquestions}
+\item 证明 $\displaystyle\sum_{n=1}^{\infty}b_n$ 收敛；
+\item 求 $\displaystyle\lim_{n\to\infty}\dfrac{b_n}{a_n}$。
+\end{bookquestions}
+\begin{bookquestions}
+\item \bookrolelabel{证}\quad 令 $a_n+b_n=c_n$，则 $c_n=\ln(e^{a_n}-a_n)$。由于
+$\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛，故 $\displaystyle\lim_{n\to\infty}a_n=0$，所以有
+$\displaystyle\lim_{n\to\infty}\dfrac{c_n}{a_n}=0$，故

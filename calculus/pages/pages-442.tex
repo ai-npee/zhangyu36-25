@@ -1,0 +1,35 @@
+% 原印 442：收敛域后续，结论1 的第三条箭头下文实际引用。
+\SeriesSliceLinkedRule{power-incomplete}{对于缺项幂级数或一般函数项级数 $\sum u_n(x)$。}
+\begin{bookcircleditems}
+\item 加绝对值，即写成 $\sum|u_n(x)|$。
+\item 用正项级数的比值（或根值）判别法。
+
+令 $\displaystyle\lim_{n\to\infty}\left|\dfrac{u_{n+1}(x)}{u_n(x)}\right|$（或 $\displaystyle\lim_{n\to\infty}\sqrt[n]{|u_n(x)|}$）$<1$，求出收敛区间 $(a,b)$。
+\item 单独讨论当 $x=a$，$x=b$ 时 $\sum u_n(x)$ 的敛散性，从而确定收敛域。
+\end{bookcircleditems}
+
+\SeriesSlicePowerSub{power-abstract}{抽象型问题}
+\SeriesSliceLinkedRule{power-abel}{阿贝尔定理。}
+当幂级数 $\SeriesSliceSumZero a_nx^n$ 在点 $x=x_1(x_1\ne0)$ 处收敛时，对于满足 $|x|<|x_1|$ 的一切 $x$，幂级数绝对收敛；当幂级数 $\SeriesSliceSumZero a_nx^n$ 在点 $x=x_2(x_2\ne0)$ 处发散时，对于满足 $|x|>|x_2|$ 的一切 $x$，幂级数发散。
+
+\SeriesSliceLinkedRule{power-conclusion-one}{结论1。}
+根据阿贝尔定理，已知 $\SeriesSliceSumZero a_n(x-x_0)^n$ 在某点 $x_1(x_1\ne x_0)$ 的敛散性，确定该幂级数的收敛半径可分为以下三种情况。
+\begin{bookcircleditems}
+\item 若在 $x_1$ 处收敛，则收敛半径 $R\ge |x_1-x_0|$。
+\item 若在 $x_1$ 处发散，则收敛半径 $R\le |x_1-x_0|$。
+\item \SeriesSliceMark{power-conditional}若在 $x_1$ 处条件收敛，则 $\SeriesSliceImportantCue$
+\end{bookcircleditems}
+
+\SeriesSliceLinkedRule{power-conclusion-two}{结论2。}
+已知 $\sum a_n(x-x_1)^n$ 的敛散性，讨论 $\sum b_n(x-x_2)^m$ 的敛散性。
+\begin{bookcircleditems}
+\item \SeriesSliceMark{power-translate}$(x-x_1)^n$ 与 $(x-x_2)^m$ 的转化一般通过初等变形来完成，包括 a.“平移”收敛区间；b.提出或者乘以因式 $(x-x_0)^k$ 等。
+\item $a_n$ 与 $b_n$ 的转化一般通过微积分变形来完成，包括 a.对级数逐项求导；b.对级数逐项积分等。
+\item \SeriesSliceMark{power-radius}以下三种情况，级数的收敛半径不变，收敛域要具体问题具体分析。
+\begin{enumerate}[label=\alph*.,leftmargin=1.25em,topsep=2pt,itemsep=2pt]
+\item 对级数提出或者乘以因式 $(x-x_0)^k$，或者作平移等，收敛半径不变。
+\item 对级数逐项求导，收敛半径不变，收敛域可能缩小。
+\item 对级数逐项积分，收敛半径不变，收敛域可能扩大。
+\end{enumerate}
+\end{bookcircleditems}
+

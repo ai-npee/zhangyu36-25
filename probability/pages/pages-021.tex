@@ -1,0 +1,41 @@
+% source-page: pages-021
+\pbturn
+\pbBOutline
+\renewcommand\pbheadright{probHeadB}
+\begin{probmap}{112}{160}{1682}
+\pbRail{156}{166}{1840}
+\setcounter{pbbranch}{0}
+\draw[pbwire](569,224)--(569,263) (285,307)--(285,263)--(818,263)--(818,306)
+ (285,362)--(285,441) (818,360)--(818,398)
+ (508,440)--(508,398)--(1155,398)--(1155,534)
+ (704,398)--(704,439) (882,398)--(882,534) (1014,398)--(1014,438);
+\pbBBranch{568}{193}{221}{pbMapBDistributionFunction}{pbBFunction}{判分布函数}
+\pbBLabel{285}{334}{131}{54}{pbBCDFTest}{充要条件}
+\pbBLabel{818}{333}{130}{54}{pbBCDFForms}{形式大观}
+\pbBCard{285}{531}{195}{180}{\bookcrossref{pbBCDFTest}{$F(x)$单调不减}\\\bookcrossref{pbBCDFTest}{右连续}\\\bookcrossref{pbBCDFTest}{$F(-\infty)=0$}\\\bookcrossref{pbBCDFTest}{$F(+\infty)=1$}}
+\pbBCard{508}{530}{203}{191}{\bookcrossref{pbBCDFMixture}{$\displaystyle\sum_{i=1}^n\lambda_i F_i(x),\lambda_i>0$}\\[4bp]\bookcrossref{pbBCDFMixture}{且$\displaystyle\sum_{i=1}^n\lambda_i=1$}}
+\pbBCard{706}{487}{168}{95}{\bookcrossref{pbBCDFAverage}{$\displaystyle\pbBMean F$}}
+\pbBCard{882}{569}{157}{70}{\bookcrossref{pbBCDFRMS}{$\sqrt{F_1(x)F_2(x)}$}}
+\pbBCard{1013}{473}{110}{70}{\bookcrossref{pbBCDFPower}{$[F(x)]^n$}}
+\pbBCard{1156}{569}{168}{70}{\bookcrossref{pbBCDFPower}{$1-[1-F(x)]^n$}}
+\draw[pbwire](724,741)--(724,781);
+\pbBBranch{724}{710}{313}{pbMapBDistributionLaw}{pbBLaw}{判分布律充要条件}
+\pbBCard{724}{828}{308}{95}{\bookcrossref{pbBLaw}{$p_i\geqslant0,$}\bookcrossref{pbBLaw}{且$\displaystyle\sum_i p_i=1$}}
+\draw[pbwire](570,963)--(570,1002) (286,1045)--(286,1002)--(818,1002)--(818,1044)
+ (286,1100)--(286,1176) (818,1098)--(818,1135)
+ (498,1175)--(498,1135)--(1122,1135)--(1122,1363)
+ (629,1135)--(629,1377) (751,1135)--(751,1175) (865,1135)--(865,1362) (992,1135)--(992,1174);
+\pbBBranch{569}{932}{249}{pbMapBDensity}{pbBDensity}{判概率密度}
+\pbBLabel{286}{1072}{132}{54}{pbBDensityTest}{充要条件}
+\pbBLabel{818}{1071}{131}{54}{pbBDensityForms}{形式大观}
+\pbBCard{281}{1234}{180}{116}{\bookcrossref{pbBDensityTest}{$f(x)\geqslant0,$}且\\[2bp]\bookcrossref{pbBDensityTest}{$\displaystyle\int_{-\infty}^{+\infty} f(x)\,\mathrm dx=1$}}
+\pbBCard{498}{1264}{216}{185}{\bookcrossref{pbBDensityMixture}{$\displaystyle\sum_{i=1}^n\lambda_i f_i(x),\lambda_i>0$}\\[4bp]\bookcrossref{pbBDensityMixture}{且$\displaystyle\sum_{i=1}^n\lambda_i=1$}}
+\pbBCard{751}{1223}{197}{95}{\bookcrossref{pbBDensityPaired}{$\displaystyle\frac2n\sum_{i=1}^n F_i(x)f_i(x)$}}
+\pbBCard{992}{1206}{192}{63}{\bookcrossref{pbBDensityPower}{$n[F(x)]^{n-1}f(x)$}}
+\pbBCard{630}{1417}{180}{80}{\bookcrossref{pbBDensityAverage}{$\displaystyle\pbBMean f$}}
+\pbBCard{861}{1435}{262}{147}{\bookcrossref{pbBDensityProduct}{$f_1(x)F_2(x)\cdots F_n(x)+$}\\\bookcrossref{pbBDensityProduct}{$F_1(x)f_2(x)\cdots F_n(x)+$}\\\bookcrossref{pbBDensityProduct}{$\cdots+F_1(x)F_2(x)\cdots f_n(x)$}}
+\pbBCard{1121}{1398}{239}{71}{\bookcrossref{pbBDensityPower}{$n[1-F(x)]^{n-1}f(x)$}}
+\draw[pbwire](724,1664)--(724,1703);
+\pbBBranch{725}{1633}{198}{pbMapBInverse}{pbBInverse}{反问题}
+\pbBCard{727}{1751}{544}{96}{\bookcrossref{pbBInverse}{$\displaystyle F(-\infty)=0,F(+\infty)=1,\sum_i p_i=1,\int_{-\infty}^{+\infty} f(x)\,\mathrm dx=1$}}
+\end{probmap}

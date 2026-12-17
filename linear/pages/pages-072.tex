@@ -1,0 +1,28 @@
+% pages-072. Counter laSmall continues the 071 note.
+\LArow[10]{\LAparen{rank_double_kernel}当然，由$(\LAA\LAB)^2=9\LAA\LAB$，还可得到$\LAA\LAB\LAA\LAB-9\LAA\LAB=\LAA(\LAB\LAA-9\LAE_2)\LAB=\LAO$．又$r(\LAA)=2$，由\LAfutureEx{ex_rank_fullcol}{2}知，}
+\LArow[10]{$(\LAB\LAA-9\LAE_2)\LAB=\LAO$．又$r(\LAB)=2$，同理可知$\LAB\LAA-9\LAE_2=\LAO$，即$\LAB\LAA=9\LAE_2=\LArankNine$．}
+\end{booknote}
+\end{bookexample}
+\Needspace{7\baselineskip}% keep the question with its matrix reduction
+\begin{bookexample}[ex_rank_drop]
+已知$r\,(\LAA_{3\times3})=2$，$r\,(\LAA\LAB)=1$，$\LAB=\LArankB$，则$a=$\bookblank[4em]．
+\begin{booksolution}
+应填$-\dfrac12$．
+
+由题意知，$r\,(\LAA\LAB)<r\,(\LAA)$，若$r\,(\LAB)=3$，则$r\,(\LAA\LAB)=r\,(\LAA)=2$，与已知矛盾，故$r\,(\LAB)<3$，则
+\LAfig{072-001}
+\LArow[11]{由于$r\,(\LAB)<3$，因此$|\LAB|=-2a-1=0$，故$a=-\dfrac12$．}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_rank_three]
+已知$n$阶矩阵$\LAA$，$\LAB$，$\LAC$满足$\LAA\LAB\LAC=\LAO$，$\LAE$为$n$阶单位矩阵，记矩阵$\LArankFst$，$\LArankSnd$，
+\LArow[10]{$\LArankTrd$的秩分别为$r_1$，$r_2$，$r_3$，则\bookchoiceblank{}．}
+\bookchoices[mode=four,label=paren]{$r_1\leqslant r_2\leqslant r_3$}{$r_1\leqslant r_3\leqslant r_2$}{$r_3\leqslant r_1\leqslant r_2$}{$r_2\leqslant r_1\leqslant r_3$}
+\begin{booksolution}
+应选（B）．
+\LArankCue{\LArankFst}{}{二}{\LAA}{一}
+\LAeq[11]{\LArankUpper{\LAA}\LArankFst=\LAm{-\LAA\LAB\LAC}\LAO{\LAB\LAC}\LAE=\LAm\LAO\LAO{\LAB\LAC}\LAE,}
+\LArow[6]{其秩$r_1=n$；}
+\LArankCue{\LArankSnd}{}{二}{\LAC}{一}
+\LAeq[11]{\LArankUpper{\LAC}\LArankSnd=\LAm{\LAA\LAB}\LAO\LAO\LAE,}
+\LArow[6]{其秩$r_2=r\,(\LAA\LAB)+n$；}

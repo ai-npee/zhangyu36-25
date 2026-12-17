@@ -1,0 +1,10 @@
+% source-page: pages-108. Lower printed blue cue to the likelihood function, not part of its width.
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=0mm]
+ \begin{scope}[overlay]
+ \draw[probarr] (0,.9)..controls(-1.8,11)and(-2,16.2)..(2.8,17.7);
+ \draw[probink,decorate,decoration={brace,amplitude=1.05mm}](4.5,12.9)--(4.5,21.4);
+ \node[probtxt,anchor=west]at(5.2,20.6){独立：拆$\Rightarrow f=f_1f_2\cdots f_n$；$p=p_1p_2\cdots p_n$．};
+ \node[probtxt,anchor=west,font=\kaishu\pbsize{7.52}{9.5}]at(5.2,13.85)
+  {同分布：去下标$\displaystyle\Rightarrow f=\pbIProd f(x_i;\theta)$（连续型）；$\displaystyle p=\pbIProd p(x_i;\theta)$（离散型）};
+ \end{scope}
+\end{tikzpicture}

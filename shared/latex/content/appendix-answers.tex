@@ -1,0 +1,47 @@
+% Original appendix analysis, local to this backmatter. No fabricated answer items.
+\newcounter{appendixanswer}
+\newcounter{appendixanswerpart}
+\newcommand{\AppendixAnswerNumber}{\arabic{appendixanswer}}
+\newcommand{\AppendixNumberToAnswer}{%
+ \IfRefUndefinedExpandable{appendix_answer_\AppendixExerciseNumber}
+   {\AppendixExerciseNumber.}{\hyperref[appendix_answer_\AppendixExerciseNumber]{\AppendixExerciseNumber.}}}
+\newcommand{\AppendixNumberToExercise}{%
+ \IfRefUndefinedExpandable{appendix_exercise_\AppendixAnswerNumber}
+   {\AppendixAnswerNumber.}{\hyperref[appendix_exercise_\AppendixAnswerNumber]{\AppendixAnswerNumber.}}}
+% Opt-in by integration driver, after the compatible single-line exercise hook is installed.
+\newcommand{\AppendixEnableVerifiedPairs}{\let\AppendixExercisePrintedNumber\AppendixNumberToAnswer}
+\NewDocumentCommand{\AppendixAnswer}{O{解} +m}{%
+ \par\addvspace{.41em}\bookneedspace{1.35\baselineskip}%
+ \noindent\hspace*{\BookParagraphIndent}%
+ \refstepcounter{appendixanswer}\label{appendix_answer_\AppendixAnswerNumber}%
+ \typeout{APPENDIX-ANSWER:\AppendixAnswerNumber}%
+ \setcounter{appendixanswerpart}{0}%
+ \AppendixNumberToExercise\bookrolelabel{#1}\nobreak\hspace{.4em}%
+ #2\par}
+\NewDocumentCommand{\AppendixAnswerPart}{+m}{%
+ \unskip\allowbreak\hskip .17em plus .045em\relax
+ \stepcounter{appendixanswerpart}%
+ \typeout{APPENDIX-ANSWER-PART:\AppendixAnswerNumber.\arabic{appendixanswerpart}}%
+ （\arabic{appendixanswerpart}）\nobreak#1}
+\NewDocumentCommand{\AppendixAnswerNextLine}{}{\par\noindent\ignorespaces}
+\NewDocumentCommand{\AppendixAnswerHeading}{}{%
+ \par\clearpage\nointerlineskip\vspace*{4mm}%
+ \pdfbookmark[1]{解析}{appendix-answers-outline}%
+ \noindent\makebox[\linewidth][c]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+   \colorlet{appendixbadgeink}{cyan!77!blue}
+   \path[draw=appendixbadgeink,line width=.55bp,fill=appendixbadgeink!92]
+     (-6.5,-3)--(-8.2,3.5) to[out=22,in=158] (8.2,3.5)--(6.5,-3)
+     to[out=158,in=22](-6.5,-3)--cycle;
+   \draw[appendixbadgeink!65!white,line width=.38bp]
+     (-6.05,-2.45)--(-7.44,3.22) to[out=20,in=160] (7.44,3.22)--(6.05,-2.45);
+   \path[draw=appendixbadgeink,line width=.33bp,fill=appendixbadgeink!86]
+     (-8.7,3.66) to[out=140,in=115](-9.87,2.85)--(-7.8,-3.34)
+     to[out=-60,in=-35](-6.94,-3.18)--cycle;
+   \path[draw=appendixbadgeink,line width=.33bp,fill=appendixbadgeink!86]
+     (8.7,3.66) to[out=40,in=65](9.87,2.85)--(7.8,-3.34)
+     to[out=-120,in=-145](6.94,-3.18)--cycle;
+   \node[text=white,font=\zhangyuSong\fontsize{13bp}{15bp}\selectfont]
+     at (0,.52) {解析};
+  \end{tikzpicture}}%
+ \par\nobreak\addvspace{5.7mm}}

@@ -1,0 +1,37 @@
+% 印131，物理147；130末例8.10解(1)继续。第7讲三、2.(8)=图中第9支。
+\Needspace{3\baselineskip}
+\LAeq[5]{\LSimP^{-1}\LAA\LSimP=\begin{bmatrix}1&0&0\\1&0&2\\1&1&1\end{bmatrix}\booklongequal{\text{记为}}\LSBC.}
+\par\addvspace{5bp}由于$\LAA$与$\LSBC$相似，因此$\LAA$与$\LSBC$具有相同的特征值．由
+\LAeq[5]{|\lambda\LAE-\LSBC|=\begin{vmatrix}\lambda-1&0&0\\-1&\lambda&-2\\-1&-1&\lambda-1\end{vmatrix}=(\lambda-1)(\lambda+1)(\lambda-2)=0,}
+\LArow[4]{得特征值$\lambda_1=-1$，$\lambda_2=1$，$\lambda_3=2$．}
+\LSBanswer{ex_sim_10_proof}{证}由\bookcrossref{ex_sim_10_values}{（1）}知$\LAA$有$3$个互不相同的特征值，故$\LAA$与对角矩阵相似，且$\LAA$有$3$个线性无关的特征向量．又因为$\LAA$与$\LAB$乘积可交换，故由\bookcrossref{la_eigen}{第7讲}的“\bookcrossref{eigen_v_9}{三、2.（8）}”知，$\LAA$的特征向量都是$\LAB$的特征向量，即$\LAB$有$3$个线性无关的特征向量，因此$\LAB$也与对角矩阵相似．
+\end{booktext}
+\begin{booknote}
+（1）若考解答题，则需证明\bookcrossref{la_eigen}{第7讲}的“\bookcrossref{eigen_v_9}{三、2.（8）}”，不可直接使用．
+
+（2）设$\lambda_i$，$\mu_i$（$i=1,\,2,\,3$）分别为$\LAA$与$\LAB$的特征值，且$\lambda_i$互不相等．由于$\LAA$与$\LAB$有相同的特征向量，可设它们为$\LAbe_1$，$\LAbe_2$，$\LAbe_3$，则有
+\LAeq[2]{\LAA\LAbe_i=\lambda_i\LAbe_i,\quad\LAB\LAbe_i=\mu_i\LAbe_i,\quad i=1,\,2,\,3.}
+\noindent 令$\LSimQ=[\,\LAbe_1,\,\LAbe_2,\,\LAbe_3\,]$，则$\LSimQ$可逆，且
+\LAeq[3]{\LSimQ^{-1}\LAA\LSimQ=\LSimL_1=\LSBDiii{\lambda_1}{\lambda_2}{\lambda_3},\quad
+\LSimQ^{-1}\LAB\LSimQ=\LSimL_2=\LSBDiii{\mu_1}{\mu_2}{\mu_3}.}
+
+（3）事实上，亦可进行如下讨论．
+
+若$n$阶矩阵$\LAA$有$n$个互异特征值$\lambda_i\,(i=1,\,2,\,\cdots,\,n)$，且$\LAA\LAB=\LAB\LAA$，则$\LAB$可相似对角化．
+
+\textbf{证}\quad 因为$\LSimP^{-1}\LAA\LSimP=\LSimL$，且$\LAA\LAB=\LAB\LAA$，所以
+\LAeq[2]{\begin{aligned}\LSimP^{-1}\LAA\LAB\LSimP&=\LSimP^{-1}\LAA\LSimP\LSimP^{-1}\LAB\LSimP=\LSimL\LSimP^{-1}\LAB\LSimP,\\\LSimP^{-1}\LAB\LAA\LSimP&=\LSimP^{-1}\LAB\LSimP\LSimP^{-1}\LAA\LSimP=\LSimP^{-1}\LAB\LSimP\LSimL,\end{aligned}}
+\noindent 由于与主对角线元素两两不等的对角矩阵可交换的只能是对角矩阵，故$\LSimP^{-1}\LAB\LSimP=\widetilde{\LSimL}$，证毕．
+\end{booknote}
+\end{bookexample}
+\LSBpoint{both_2}{$\LAA$为正定矩阵，$\LAB$为对称矩阵$\Rightarrow$存在可逆矩阵$\LSimP$，使得$\LSimP\LAT\LAA\LSimP$，$\LSimP\LAT\LAB\LSimP$同时对角化．}
+\begin{bookexample}[ex_sim_11]
+设矩阵$\LAA=\LAm1112$，$\LAB=\LAm1{-1}{-1}1$．
+\begin{bookquestions}
+\item\label{ex_sim_11_pos} 证明：$\LAA$为正定矩阵；
+\item\label{ex_sim_11_both} 求一个可逆矩阵$\LSimP$，使得$\LSimP\LAT\LAA\LSimP$与$\LSimP\LAT\LAB\LSimP$均为对角矩阵．
+\end{bookquestions}
+\begin{booktext}
+\LSBanswer{ex_sim_11_pos}{证}$\LAA$的顺序主子式$a_{11}=1>0$，$|\LAA|=1>0$，又$\LAA\LAT=\LAA$，故$\LAA$为正定矩阵．
+\LSBanswer{ex_sim_11_both}{解}矩阵$\LAA$对应的二次型为
+\LAeq[3]{f(x_1,\,x_2)=x_1^2+2x_2^2+2x_1x_2=(x_1+x_2)^2+x_2^2.}

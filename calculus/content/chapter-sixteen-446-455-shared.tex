@@ -1,0 +1,56 @@
+% Chapter 16, power-series formulas and the actual third-part expansion labels.
+\newcounter{SeriesSixteenTableEquation}[chapter]
+\newenvironment{SeriesSixteenTableBody}{%
+ \leavevmode\begin{minipage}[c]{\linewidth}%
+ \setlength{\abovedisplayskip}{.35ex}\setlength{\belowdisplayskip}{.35ex}%
+ \setlength{\abovedisplayshortskip}{.35ex}\setlength{\belowdisplayshortskip}{.35ex}%
+}{\end{minipage}\par}
+\newenvironment{SeriesSixteenFormula}[1]{%
+ \begin{SeriesSixteenTableBody}\stepcounter{SeriesSixteenTableEquation}%
+ \begin{equation}\tag{\thechapter-\arabic{SeriesSixteenTableEquation}}\label{#1}%
+}{\end{equation}\end{SeriesSixteenTableBody}}
+\newcounter{SeriesSixteenExpansionNo}[bookpart]
+\newcommand{\SeriesSixteenExpansionType}[3]{%
+ \par\addvspace{.65em}\refstepcounter{SeriesSixteenExpansionNo}%
+ \BookOutlineHeading{\numexpr2+\BookOutlinePartOffset\relax}{\arabic{SeriesSixteenExpansionNo}. #2}%
+ {\noindent\hspace*{\BookHeadingIndent}\zhangyuHei\fontsize{11.2bp}{16bp}\selectfont
+  \SeriesSixteenBody{#1}\SeriesSixteenGoMap{#1}{\arabic{SeriesSixteenExpansionNo}.~#3}\par}%
+ \nobreak\smallskip}
+\newcommand{\SeriesSixteenLnAffine}{\ln(a+bx)=\ln a+\ln\left(1+\frac bax\right)}
+\newcommand{\SeriesSixteenLnQuadratic}{\ln(1+ax+bx^2)=\ln(1+cx)+\ln(1+dx)}
+\newcommand{\SeriesSixteenReciprocalAffine}{\frac1{a+bx}=\frac1a\cdot\frac1{1+\frac bax}}
+\newcommand{\SeriesSixteenReciprocalFactors}{\frac1{(x+a)(x+b)}=\frac1{b-a}\left(\frac1{x+a}-\frac1{x+b}\right)}
+
+\makeatletter
+\newcommand{\SeriesSixteenFormulaTopic}[2]{%
+ \@ifundefined{r@series16-label-map-#1}
+ {\BookMapSubsection[#2][][\SeriesSixteenBody{#1}]{#2}{}}
+ {\BookMapSubsection[#2][series16-map-#1][\SeriesSixteenBody{#1}]{#2}{}}}
+\makeatother
+% A natural one-line math-only cue; the circled atom sets the layout, never the ink.
+\newsavebox{\SeriesSixteenCueBox}
+\newlength{\SeriesSixteenCueX}
+\newlength{\SeriesSixteenCueY}
+\newcommand{\SeriesSixteenExactCue}[3]{%
+ \mathord{\mathpalette\SeriesSixteenExactCueDispatch{{#1}{#2}{#3}}}}
+\newcommand{\SeriesSixteenExactCueDispatch}[2]{\SeriesSixteenExactCueRender#2{#1}}
+\newcommand{\SeriesSixteenExactCueRender}[4]{%
+ \begingroup
+ \sbox{\SeriesSixteenCueBox}{$#4#2$}%
+ \setlength{\SeriesSixteenCueX}{\dimexpr\wd\SeriesSixteenCueBox/2+.6pt\relax}%
+ \setlength{\SeriesSixteenCueY}{\dimexpr(\ht\SeriesSixteenCueBox+\dp\SeriesSixteenCueBox)/2+.65pt\relax}%
+ \hbox{\usebox{\SeriesSixteenCueBox}\smash{\rlap{%
+ \begin{tikzpicture}[overlay,baseline=0pt,sixteencue/.style={draw=bookblue!77!cyan,line width=.45bp},
+   sixteennote/.style={text=bookblue!77!cyan,font=\fontsize{7.7bp}{9bp}\selectfont,inner sep=0pt,outer sep=0pt}]
+  \node[anchor=base east,inner sep=0pt,outer sep=0pt] (target) at (0,0) {\phantom{\usebox{\SeriesSixteenCueBox}}};
+  \draw[sixteencue] (target.center) ellipse[x radius=\SeriesSixteenCueX,y radius=\SeriesSixteenCueY];
+  \ifnum#1=1\relax
+    \node[sixteennote,anchor=west] (note) at ([xshift=10mm,yshift=4.2mm]target.north east) {$\scriptstyle#3$};
+    \draw[sixteencue,-{Stealth[length=1.3mm]}] ([xshift=.45pt]target.east)
+     .. controls +(26:3mm) and +(178:4mm) .. (note.west);
+  \else
+    \node[sixteennote,anchor=east] (note) at ([xshift=-6mm,yshift=3.1mm]target.north west) {$\scriptstyle#3$};
+    \draw[sixteencue,-{Stealth[length=1.3mm]}] ([xshift=-.45pt]target.west)
+     .. controls +(145:3mm) and +(0:2mm) .. (note.east);
+  \fi
+ \end{tikzpicture}}}}\endgroup}

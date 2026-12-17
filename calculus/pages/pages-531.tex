@@ -1,0 +1,64 @@
+% Printed 531 / physical 548.
+\TripleEighteenSubsection{second-surface-compute}{计算}
+\SecondSurfaceMethod{like}{“类”对称性。}
+\begin{booktext}
+设 $\displaystyle\iint_\Sigma R(x,y,z)\,\mathrm dx\,\mathrm dy$，
+$\Sigma$ 可分成关于某平面“类”对称的 $\Sigma_1\cup\Sigma_2$，且对称点处 $R$ 的绝对值相等，则
+\[
+ \iint_\Sigma R(x,y,z)\,\mathrm dx\,\mathrm dy=
+ \begin{cases}
+  2\iint_{\Sigma_1}R(x,y,z)\,\mathrm dx\,\mathrm dy,
+    &\text{对称点处 }R\,\mathrm dx\,\mathrm dy\text{ 相同},\\[.38em]
+  0,&\text{对称点处 }R\,\mathrm dx\,\mathrm dy\text{ 相反}.
+ \end{cases}
+\]
+$\displaystyle\iint_\Sigma P(x,y,z)\,\mathrm dy\,\mathrm dz$，
+$\displaystyle\iint_\Sigma Q(x,y,z)\,\mathrm dz\,\mathrm dx$ 类似。
+\end{booktext}
+
+\begin{bookexample}[example-18-44]
+计算曲面积分 $\displaystyle\iint_\Sigma\dfrac{x\,\mathrm dy\,\mathrm dz+z^2\,\mathrm dx\,\mathrm dy}{x^2+y^2+z^2}$，
+其中 $\Sigma$ 是由曲面 $x^2+y^2=R^2$ 及两平面 $z=R$、$z=-R$（$R>0$）所围成的区域的表面的外侧。
+\SurfaceSecondSide{%
+ \bookrole{解}设 $\Sigma_1$、$\Sigma_2$、$\Sigma_3$ 依次为 $\Sigma$ 的上、下底和圆柱面部分，
+ \SurfaceSecondFigRef{closed-cylinder}{如图所示}，则
+ \[
+  \iint_{\Sigma_1}\frac{x\,\mathrm dy\,\mathrm dz}{x^2+y^2+z^2}
+   =\iint_{\Sigma_2}\frac{x\,\mathrm dy\,\mathrm dz}{x^2+y^2+z^2}=0.
+ \]
+}{closed-cylinder}{\SurfaceSecondCylinderFigure}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又 $\Sigma_3$ 关于 $yOz$ 面对称，且 $\dfrac{x}{x^2+y^2+z^2}$ 关于 $x$ 为奇函数，故
+\[
+\begin{aligned}
+ \iint_{\Sigma_3}\frac{x\,\mathrm dy\,\mathrm dz}{x^2+y^2+z^2}
+ &=2\iint_{\Sigma'_3}\frac{x}{x^2+y^2+z^2}\,\mathrm dy\,\mathrm dz\\
+ &=2\iint_D\frac{\sqrt{R^2-y^2}}{R^2+z^2}\,\mathrm dy\,\mathrm dz
+ =2\int_{-R}^{R}\sqrt{R^2-y^2}\,\mathrm dy\int_{-R}^{R}\frac{\mathrm dz}{R^2+z^2}
+ =\frac{\pi^2R}{2},
+\end{aligned}
+\]
+其中 $\Sigma'_3$ 为 $\Sigma_3$ 在 $yOz$ 面前边的部分。又 $\Sigma_3$ 在 $xOy$ 面的投影是一条线，
+故 $\displaystyle\iint_{\Sigma_3}\dfrac{z^2}{x^2+y^2+z^2}\,\mathrm dx\,\mathrm dy=0$。
+由于 $\Sigma_1,\Sigma_2$ 关于 $xOy$ 面对称，且 $\dfrac{z^2}{x^2+y^2+z^2}$ 关于 $z$ 是偶函数，故
+\[
+ \iint_\Sigma\frac{z^2}{x^2+y^2+z^2}\,\mathrm dx\,\mathrm dy=0.
+\]
+所以，原式 $=\dfrac12\pi^2R$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-18-45]
+计算
+\[
+ I=\oiint_\Sigma |xy|z^2\,\mathrm dx\,\mathrm dy+|x|y^2z\,\mathrm dy\,\mathrm dz,
+\]
+其中 $\Sigma$ 为 $z=x^2+y^2$ 与 $z=1$ 所围区域 $\Omega$ 的表面，方向向外。
+\SurfaceSecondSide{%
+ \bookrole{解}由题设得，$\Sigma$ 关于 $yOz$ 面对称，\SurfaceSecondFigRef{paraboloid-sign}{如图所示}，
+ 且 $|x|y^2z=|-x|y^2z$，故
+ \[
+  \iint_\Sigma |x|y^2z\,\mathrm dy\,\mathrm dz=0,
+ \]
+}{paraboloid-sign}{\SurfaceSecondParaboloidFigure}
+% Original Example 18.45 is the only open stack; p532 begins “则”.

@@ -1,0 +1,44 @@
+% Source page: pages-074
+\bookrole{解}由 $x_{n+1}=\sqrt{x_n^2-2ax_n+2a^2}=\sqrt{(x_n-a)^2+a^2}\ge a>0$，又
+$x_{n+1}=\sqrt{x_n^2-2a(x_n-a)}\le\sqrt{x_n^2}=x_n$，故数列 $\{x_n\}$ 单调减少且有下界，因此数列 $\{x_n\}$ 收敛。
+
+设 $\lim_{n\to\infty}x_n=A$，则有 $A=\sqrt{A^2-2aA+2a^2}$，解得 $A=a$，故 $\lim_{n\to\infty}x_n=a$。
+\end{bookexample}
+
+\begin{bookcircleditems}[resume=seqMonotone]
+\item \textbf{作差 $x_{n+1}-x_n$，根据正负定单调。}
+\end{bookcircleditems}
+
+\begin{bookexample}[example-2-12]
+\begin{bookquestions}
+\item \textbf{（仅数学一、数学三）}设 $x_{n+1}=\sqrt{x_n(x_n+a_n)}\ (n=1,2,\ldots)$，$x_1=1$，且正项级数 $\sum_{n=1}^\infty a_n$ 收敛，证明数列 $\{x_n\}$ 收敛；
+\item 设 $x_{n+1}=\frac{x_n^2}{2(x_n-1)}\ (n=1,2,\ldots)$，$x_1>1$，证明数列 $\{x_n\}$ 收敛，并求 $\lim_{n\to\infty}x_n$；
+\item 设 $x_1>0$，$x_{n+1}=\frac{2x_n^3+1}{3x_n^2}\ (n=1,2,\ldots)$，证明数列 $\{x_n\}$ 收敛，并求 $\lim_{n\to\infty}x_n$。
+\end{bookquestions}
+\bookanswersteprole{证}由于 $a_n>0$，故 $x_{n+1}=\sqrt{x_n(x_n+a_n)}>x_n$，则
+$x_{n+1}-x_n=\sqrt{x_n(x_n+a_n)}-x_n=\frac{a_nx_n}{\sqrt{x_n(x_n+a_n)}+x_n}<\frac12a_n$，
+又 $\sum_{n=1}^\infty a_n$ 收敛，故 $\sum_{n=1}^\infty(x_{n+1}-x_n)$ 收敛，所以数列 $\{x_n\}$ 收敛。
+
+\bookanswersteprole{解}\hspace{12mm}\(\displaystyle x_{n+1}=\frac12\left(x_n-1+\frac1{x_n-1}\right)+1\ge2,\qquad
+x_{n+1}-x_n=\frac{x_n(2-x_n)}{2(x_n-1)}\le0,\)
+\par\noindent 故由单调有界准则知，数列 $\{x_n\}$ 收敛。
+
+设 $\lim_{n\to\infty}x_n=A$，则有 $A=\frac{A^2}{2(A-1)}$，解得 $A=2$ 或 $A=0$（舍去），故 $\lim_{n\to\infty}x_n=2$。
+
+\bookanswersteprole{解}\hspace{12mm}\(\displaystyle x_{n+1}=\frac13\left(x_n+x_n+\frac1{x_n^2}\right)\ge\sqrt[3]1=1,\qquad
+x_{n+1}-x_n=\frac{1-x_n^3}{3x_n^2}\le0,\)
+\par\noindent 故由单调有界准则知，数列 $\{x_n\}$ 收敛。
+
+设 $\lim_{n\to\infty}x_n=A$，则 $A=\frac{2A^3+1}{3A^2}$，解得 $A=1$，故 $\lim_{n\to\infty}x_n=1$。
+\end{bookexample}
+
+\begin{bookcircleditems}[resume=seqMonotone]
+\item \textbf{作商 $\frac{x_{n+1}}{x_n}$（$x_{n+1}$ 与 $x_n$ 同号），根据与 $1$ 的大小关系定单调。}
+\end{bookcircleditems}
+
+\begin{bookexample}[example-2-13]
+设 $x_{n+1}=\sqrt{x_n(2-x_n)}\ (n=1,2,\ldots)$，$0<x_1<2$，证明数列 $\{x_n\}$ 的极限存在，并求此极限。
+\bookrole{解}因为 $0<x_1<2$，所以 $x_1$，$2-x_1$ 均为正数，从而
+\[
+0<x_2=\sqrt{x_1(2-x_1)}\le\frac{x_1+2-x_1}{2}=1.
+\]

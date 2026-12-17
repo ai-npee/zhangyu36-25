@@ -1,0 +1,56 @@
+% Physical 389 / print 372. Last answer for 14.13; monotonic example 14.14; section six.
+\[
+ {}=2\left[\frac43\pi+\left(\frac43\pi-\frac{16}{9}\right)\right]
+ =\frac{16}{9}(3\pi-2).
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-14-14]
+已知
+$f(t)=\displaystyle\iint_{D(t):\,x^2+y^2\leq t^2}
+(\mathrm e^{x^2+y^2}-ky^2)\,\mathrm d\sigma$
+在 $t\in(0,+\infty)$ 内是单调增加函数，$k$ 为常数，求 $k$ 的取值范围。
+\bookrole{解}由轮换对称性，有
+\[
+\begin{aligned}
+ f(t)&=\iint_{D(t)}(\mathrm e^{x^2+y^2}-ky^2)\,\mathrm d\sigma
+    =\iint_{D(t)}(\mathrm e^{y^2+x^2}-kx^2)\,\mathrm d\sigma\\
+ &=\frac12\iint_{D(t)}(\mathrm e^{x^2+y^2}-ky^2+\mathrm e^{y^2+x^2}-kx^2)\,\mathrm d\sigma\\
+ &=\iint_{D(t)}\left[\mathrm e^{x^2+y^2}-\frac12k(x^2+y^2)\right]\mathrm d\sigma\\
+ &=\int_0^{2\pi}\mathrm d\theta\int_0^t\left(\mathrm e^{r^2}-\frac12kr^2\right)r\,\mathrm dr
+   =2\pi\int_0^t\left(\mathrm e^{r^2}-\frac12kr^2\right)r\,\mathrm dr,
+\end{aligned}
+\]
+故
+\[
+ f'(t)=2\pi t\left(\mathrm e^{t^2}-\frac12kt^2\right),\quad t>0.
+\]
+\begin{booktext}
+若 $k\leq0$，则 $f'(t)>0$，$f(t)$ 单调增加。
+
+若 $k>0$，令 $g(u)=\mathrm e^u-\dfrac12 ku$，$u\in(0,+\infty)$，则 $g'(u)=\mathrm e^u-\dfrac12k$。
+当 $0<k\leq2$ 时，$g'(u)>0$，$g(u)>0$；当 $k>2$ 时，令 $g'(u)=0$，得
+$u=\ln\left(\dfrac12k\right)$，$g''(u)=\mathrm e^u>0$，于是
+\[
+ g_{\min}=g\left[\ln\left(\frac12k\right)\right]
+ =\frac12 k-\frac12 k\ln\left(\frac12k\right)
+ =\frac12 k\left[1-\ln\left(\frac12k\right)\right].
+\]
+当 $\ln\left(\dfrac12 k\right)\leq1$，即 $2<k\leq2\mathrm e$ 时，$g(u)\geq0$。
+从而 $0<k\leq2\mathrm e$ 时，$f'(t)\geq0$，$f(t)$ 单调增加。
+
+综上，$k$ 的取值范围为 $(-\infty,2\mathrm e]$。
+\end{booktext}
+\end{bookexample}
+
+\DoubleFourteenSection{conclusions}{二重积分常用结论}
+\[
+ \begin{gathered}
+ \iint_{D:\,x^2+y^2\leq1}(x^2+y^2)\,\mathrm d\sigma=\frac{\pi}{2};\quad
+ \iint_{D:\,x^2+y^2\leq1}\sqrt{x^2+y^2}\,\mathrm d\sigma=\frac{2\pi}{3};\\
+ \iint_{D:\,x^2+y^2\leq1}\sqrt{1-(x^2+y^2)}\,\mathrm d\sigma=\frac{2\pi}{3};\quad
+ \iint_{D:\,x^2+y^2\leq1}\left(1-\sqrt{x^2+y^2}\right)\mathrm d\sigma=\frac{\pi}{3};\\
+ \iint_{D:\,x^2+y^2\leq1}\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}\right)\mathrm d\sigma
+   =\frac{\pi}{4}\left(\frac{1}{a^2}+\frac{1}{b^2}\right).
+ \end{gathered}
+\]

@@ -1,0 +1,49 @@
+% Source page: pages-113 (printed)
+\begin{bookguidedmap}[bookblue!80!blue]{166}
+  \node[guideprimary,text width=72mm] (detail) at (87,0)
+    {\hyperlink{geom-body-2}{2.单调性、极值、凹凸性与拐点}};
+  \bookmapdetailprompt{detail}
+  \draw[guideedge] (detail.south)--(87,15) (24,15)--(158,15);
+  \node[guideleaf,text width=25mm] (mono) at (24,21)
+    {\hypertarget{geom-map-2-1}{}\hyperlink{geom-body-2-1}{2.1 单调性的判别}};
+  \node[guideleaf,text width=25mm] (ext) at (55,21)
+    {\hypertarget{geom-map-2-2}{}\hyperlink{geom-body-2-2}{2.2 极值的定义}};
+  \node[guideleaf,text width=29mm] (curve) at (89,21)
+    {\hypertarget{geom-map-2-3}{}\hyperlink{geom-body-2-3}{2.3 凹凸性的定义}};
+  \node[guideleaf,text width=26mm] (infl) at (124,21)
+    {\hypertarget{geom-map-2-4}{}\hyperlink{geom-body-2-4}{2.4 拐点的定义}};
+  \node[guideleaf,text width=26mm] (concl) at (158,21)
+    {\hypertarget{geom-map-2-5}{}\hyperlink{geom-body-2-5}{2.5 重要结论}};
+  \foreach \name/\xx in {mono/24,ext/55,curve/89,infl/124,concl/158}
+    {\draw[guideedge] (\xx,15)--(\name.north);}
+
+  \node[guideleaf,text width=32mm] (monoh) at (48,48)
+    {\hyperlink{geom-body-2-1}{2.1 单调性的判别}};
+  \node[guideleaf,text width=31mm] (exth) at (128,48)
+    {\hyperlink{geom-body-2-2}{2.2 极值的定义}};
+  \node[guidepanel,text width=60mm] (monot) at (48,63) {%
+    设函数 $y=f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导。\par
+    \bookcircled{1}如果在 $(a,b)$ 内 $f'(x)\geq0$，且等号仅在有限多个点处成立，那么函数 $y=f(x)$ 在 $[a,b]$ 上单调增加；\par
+    \bookcircled{2}如果在 $(a,b)$ 内 $f'(x)\leq0$，且等号仅在有限多个点处成立，那么函数 $y=f(x)$ 在 $[a,b]$ 上单调减少
+  };
+  \node[guidepanel,text width=60mm] (extt) at (128,63) {%
+    对于函数 $f(x)$，若存在点 $x_0$ 的某个邻域，使得在该邻域内任意一点 $x$，均有
+    \par\centerline{$f(x)\leq f(x_0)\text{（或 }f(x)\geq f(x_0)\text{）}$}\par
+    成立，则称点 $x_0$ 为 $f(x)$ 的极大值点（或极小值点），$f(x_0)$ 为 $f(x)$ 的极大值（或极小值）
+  };
+  \draw[guideedge] (monoh.south)--(monot.north) (exth.south)--(extt.north);
+
+  \node[guideleaf,text width=36mm] (curveh) at (88,113)
+    {\hyperlink{geom-body-2-3}{2.3 凹凸性的定义}};
+  \node[guidepanel,text width=140mm] (curvet) at (88,127) {%
+    定义 1\quad 设函数 $f(x)$ 在区间 $I$ 上连续。如果对 $I$ 上任意不同两点 $x_1,x_2$，恒有
+    \par\centerline{$\displaystyle f\left(\frac{x_1+x_2}{2}\right)<\frac{f(x_1)+f(x_2)}2,$}\par
+    则称 $y=f(x)$ 在 $I$ 上的图形是凹的；如果恒有
+    \par\centerline{$\displaystyle f\left(\frac{x_1+x_2}{2}\right)>\frac{f(x_1)+f(x_2)}2,$}\par
+    则称 $y=f(x)$ 在 $I$ 上的图形是凸的。\par
+    定义 2\quad 设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，若对 $(a,b)$ 内的任意 $x$ 及 $x_0\ (x\ne x_0)$，均有
+    \par\centerline{$\displaystyle f(x_0)+f'(x_0)(x-x_0)\mathrel{\substack{<\\(>)}} f(x),$}\par
+    则称 $f(x)$ 在 $[a,b]$ 上是 $\substack{\text{凹}\\\text{（凸）}}$ 的
+  };
+  \draw[guideedge] (curveh.south)--(curvet.north);
+\end{bookguidedmap}

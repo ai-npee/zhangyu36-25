@@ -1,0 +1,47 @@
+% 原印123，物理139。例8.3相邻注，例8.4，二、1。
+\begin{booknote}
+若懂得了\bookcrossref{ex_sim_3}{例8.3}的道理，命题中若出现
+$\begin{bmatrix}1&0&1\\0&1&0\\0&0&1\end{bmatrix}$、$\begin{bmatrix}2&0&0\\1&2&0\\0&0&2\end{bmatrix}$ 等，均可直接判别出其不可相似对角化．
+\end{booknote}
+\begin{bookexample}[ex_sim_4]
+设矩阵 $\LAA$ 可相似对角化．方程组 \phantomsection\label{sim_ex4_i}（Ⅰ）$(\lambda\LAE-\LAA)^2\LSBX=\LAZ$，
+\phantomsection\label{sim_ex4_ii}（Ⅱ）$(\lambda\LAE-\LAA)\LSBX=\LAZ$，当方程组
+\bookcrossref{sim_ex4_i}{（Ⅰ）}、\bookcrossref{sim_ex4_ii}{（Ⅱ）}均有非零解时，证明：方程组
+\bookcrossref{sim_ex4_i}{（Ⅰ）}、\bookcrossref{sim_ex4_ii}{（Ⅱ）}同解．
+\begin{bookproof}
+\LAcycle\LAcircle{sim_ex4_contain} 方程组 \bookcrossref{sim_ex4_ii}{（Ⅱ）} 的解 $\LSimXi$ 为 \bookcrossref{sim_ex4_i}{（Ⅰ）} 的解．
+
+由 $(\lambda\LAE-\LAA)\LSimXi=\LAZ$，可得 $(\lambda\LAE-\LAA)^2\LSimXi=\LAZ$．
+
+\indent\LAcircle{sim_ex4_rank} $r[(\lambda\LAE-\LAA)^2]=r(\lambda\LAE-\LAA)$．
+
+因为矩阵 $\LAA$ 可相似对角化，所以存在可逆矩阵 $\LSimP$，使得 $\LSimP^{-1}\LAA\LSimP=\LSimL$，即 $\LAA=\LSimP\LSimL\LSimP^{-1}$，于是
+\LAeq[3]{\begin{aligned}
+ \lambda\LAE-\LAA&=\lambda\LAE-\LSimP\LSimL\LSimP^{-1}=\LSimP(\lambda\LAE-\LSimL)\LSimP^{-1},\\
+ (\lambda\LAE-\LAA)^2&=\LSimP(\lambda\LAE-\LSimL)^2\LSimP^{-1},
+\end{aligned}}
+故 $r[(\lambda\LAE-\LAA)^2]=r(\lambda\LAE-\LAA)$．
+
+综上，方程组 \bookcrossref{sim_ex4_i}{（Ⅰ）}、\bookcrossref{sim_ex4_ii}{（Ⅱ）} 同解．
+\end{bookproof}
+\end{bookexample}
+\LSimPart{equivalent}{$\LAA$ 相似于 $\LAB$（$\LSimB$）}{A 相似于 B}
+设 $\LAA$、$\LAB$ 都是 $n$ 阶方阵，若存在 $n$ 阶可逆矩阵 $\LSimP$，使得 $\LSimP^{-1}\LAA\LSimP=\LAB$，则称矩阵 $\LAA$ 相似于矩阵 $\LAB$，记作 $\LSimB$．
+\begin{booknote}
+（1）若 $\LAA\sim\LAB$，$\LAB\sim\LSBC$，则 $\LAA\sim\LSBC$．这个性质（传递性）以后常用．
+
+（2）用定义法可证明一些重要且有趣的结论，如，设 $\LAA$、$\LAB$ 都是 $n$ 阶方阵，
+\LAcycle
+\LArow[1]{\LAcircle{sim_equiv_prod_inv} 若 $\LAA$ 可逆，则 $\LAA\LAB\sim\LAB\LAA$．}
+\LArow[1]{\textbf{证}\quad 由于 $\LAA^{-1}(\LAA\LAB)\LAA=\LAB\LAA$，故 $\LAA\LAB\sim\LAB\LAA$．}
+\LArow[1]{\LAcircle{sim_equiv_prod_lambda} $\LAA\LAB$ 与 $\LAB\LAA$ 特征值相同．}
+\LArow[1]{\LAcircle{sim_equiv_prod_trace} $\LSBdet(\LAA\LAB)=\LSBdet(\LAB\LAA)$．}
+\end{booknote}
+\LAtopic{sim_properties}{六个性质}
+若 $\LSimB$，则
+\LSBcaption{properties_1}{行列式}$|\LAA|=|\LAB|$．
+\LSBcaption{properties_2}{秩}$r(\LAA)=r(\LAB)$．
+\LSBcaption{properties_3}{迹}$\LSBdet(\LAA)=\LSBdet(\LAB)$．
+\LSBcaption{properties_4}{特征值}$\lambda_{\LAA}=\lambda_{\LAB}$（或 $|\lambda\LAE-\LAA|=|\lambda\LAE-\LAB|$）．
+\LSBcaption{properties_5}{线性无关特征向量数}属于 $\lambda_{\LAA}$ 的线性无关的特征向量的个数等于属于 $\lambda_{\LAB}$ 的线性无关的特征向量的个数．
+\LSBcaption{properties_6}{各阶主子式之和}$\LAA$、$\LAB$ 的各阶主子式之和分别相等．

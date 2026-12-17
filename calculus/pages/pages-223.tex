@@ -1,0 +1,63 @@
+% 2025 source physical 240, printed 223.
+\[
+ =\frac45x-\frac35\ln|\sin x+2\cos x|+C.
+\]
+\end{bookexample}
+
+\subsection{半角万能换元（万能公式）}
+
+\begin{bookexample}[example-9-20]
+求不定积分 $\displaystyle\int\frac1{1+2\cos x}\,\mathrm dx$。
+
+\bookrole{解} 令 $\tan\dfrac x2=t$，则 $\mathrm dx=\dfrac2{1+t^2}\,\mathrm dt$，
+$\cos x=\dfrac{1-t^2}{1+t^2}$，所以
+\[
+\begin{aligned}
+ \int\frac1{1+2\cos x}\,\mathrm dx
+ &=\int\frac1{1+2\frac{1-t^2}{1+t^2}}\cdot\frac2{1+t^2}\,\mathrm dt
+ =\int\frac2{3-t^2}\,\mathrm dt\\
+ &=\frac1{\sqrt3}\ln\left|\frac{\sqrt3+t}{\sqrt3-t}\right|+C
+ =\frac{\sqrt3}3\ln\left|\frac{\sqrt3+\tan\frac x2}{\sqrt3-\tan\frac x2}\right|+C.
+\end{aligned}
+\]
+\end{bookexample}
+\begin{booknote}
+若不符合全角换元的情形，只好使出最后一招，即
+\[
+ \int R(\sin x,\cos x)\,\mathrm dx
+ \booklongequal{\tan\frac x2=t}
+ \int R\left(\frac{2t}{1+t^2},\frac{1-t^2}{1+t^2}\right)
+       \cdot\frac2{1+t^2}\,\mathrm dt
+ =\int\frac{Q(t)}{P(t)}\,\mathrm dt.
+\]
+\end{booknote}
+
+\IntCalcSection{7}{隐函数 F(x,y)=0 的积分}{隐函数 $F(x,y)=0$ 的积分}
+\begin{booknumberedheadings}
+\booknumberedheading{可尝试令 $y=tx$，代入 $F(x,y)=0$，用参数 $t$ 表达 $x$ 和 $y$，再作积分。}
+\begin{bookexample}[example-9-21]
+已知 $x^3=(x+y)y^3$，求 $\displaystyle\int\frac{\mathrm dx}{y^3}$。
+
+\bookrole{解} 令 $y=tx$，则
+$\bookpiecewise{x=\dfrac1{t^3(t+1)},\\[.35em]y=\dfrac1{t^2(t+1)},}$
+于是
+\[
+ \int\frac{\mathrm dx}{y^3}
+ =-\int(3t^2+7t^3+4t^4)\,\mathrm dt
+ =-\left(\frac{y^3}{x^3}+\frac{7y^4}{4x^4}+\frac{4y^5}{5x^5}\right)+C.
+\]
+\end{bookexample}
+
+\booknumberedheading{若 $F(x,y)$ 中含有 $x\pm y$，$\dfrac yx$，$x^2\pm y^2$，$xy$，亦可尝试令其为 $t$。}
+\begin{bookexample}[example-9-22]
+已知 $x=y(x-y)^2$，求 $\displaystyle\int\frac1{x-3y}\,\mathrm dx$。
+
+\bookrole{解} 令 $x-y=t$，则由
+$\bookpiecewise{x=y+t,\\x=y(x-y)^2}$ 可得 $y+t=yt^2$，即 $y(t^2-1)=t$，
+于是 $y=\dfrac t{t^2-1}$，$x=\dfrac{t^3}{t^2-1}$，因此
+\[
+ \int\frac1{x-3y}\,\mathrm dx
+ =\int\frac1{\dfrac{t^3-3t}{t^2-1}}\,\mathrm d\left(\frac{t^3}{t^2-1}\right)
+ =\int\frac{t^2-1}{t^3-3t}\cdot\frac{3t^2(t^2-1)-t^3\cdot2t}{(t^2-1)^2}\,\mathrm dt
+\]
+% p224 continues example 9.22 and the section's booknumberedheadings.

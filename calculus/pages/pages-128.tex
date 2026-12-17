@@ -1,0 +1,72 @@
+% Source page: pages-128. Native printed branch cards with chapter-local arrows.
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{218}
+\begin{scope}[shift={(6,0)},scale=.91,transform shape]
+  \node[guideleaf,minimum width=43mm] (ancestor) at (86,0)
+    {\booknavigationanchor{mvt-map-ancestor}\hyperref[mvt-body-ancestor]{1.4 \SixAncestorTitle}};
+  \SixColumnPrompt{ancestor}
+  \node[guidepanel,text width=110mm,align=center] (desired) at (86,13)
+    {若欲证结论“差辈分”，如 $f''(\xi)=f(\xi)$ 或 $f'(\xi)=\int_0^\xi f(t)\,\mathrm dt$。};
+  \node[guidepanel,densely dashed,align=center] (equal) at (86,32) {补齐辈分，作恒等变形};
+  \node[anchor=north,inner sep=0pt] (partleft) at (42,51)
+    {$\SixPairedUnderCue{f''(\xi)-f'(\xi)}+\SixPairedUnderCue{f'(\xi)-f(\xi)}=0$};
+  \node[anchor=north,inner sep=0pt] (partright) at (126,51)
+    {$\SixPairedUnderCue{f'(\xi)-f(\xi)}+\SixPairedUnderCue{f(\xi)-\int_0^\xi f(t)\,\mathrm dt}=0$};
+  \node[font=\zhangyuSong\fontsize{9.55bp}{12.6bp}\selectfont,inner sep=0pt,anchor=north,align=left,text width=71mm] (makeleft) at (42,77) {%
+    令 $F'(x)=[f''(x)-f'(x)]e^x+[f'(x)-f(x)]e^x$，\\
+    则 $F(x)=[f'(x)-f(x)]e^x$。};
+  \node[font=\zhangyuSong\fontsize{9.55bp}{12.6bp}\selectfont,inner sep=0pt,anchor=north,align=left,text width=82mm] (makeright) at (126,77) {%
+    令 $F'(x)=\{[f'(x)-f(x)]+[f(x)-\int_0^x f(t)\,\mathrm dt]\}e^x$，\\
+    则 $F(x)=[f(x)-\int_0^x f(t)\,\mathrm dt]e^x$。};
+  \draw[guideedge] (ancestor.south)--(desired.north) (desired.south)--(equal.north)
+    (equal.south)--(equal.south |- 0,45) (42,45)--(126,45)
+    (42,45)--(partleft.north) (126,45)--(partright.north)
+    (partleft.south)--(makeleft.north) (partright.south)--(makeright.north);
+  \node[guideleaf,minimum width=51mm] (tricks) at (85,104)
+    {\booknavigationanchor{mvt-map-trick}\hyperref[mvt-body-trick]{1.5 \SixTrickTitle}};
+  \SixColumnPrompt{tricks}
+  \node[guideleaf,minimum width=23mm] (s1) at (17,124) {\hyperref[mvt-trick-simple-body]{1.5.1 简单化}};
+  \node[guideleaf,text width=20mm] (s2) at (45,124) {\hyperref[mvt-trick-level-body]{1.5.2 升辈\\降辈}};
+  \node[guideleaf,minimum width=23mm] (s3) at (72,124) {\hyperref[mvt-trick-shift-body]{1.5.3 平移}};
+  \node[guideleaf,text width=20mm] (s4) at (99,124) {\hyperref[mvt-trick-equivalent-body]{1.5.4 恒等\\变形}};
+  \node[guideleaf,text width=46mm] (s5) at (140,124)
+    {\hyperref[mvt-trick-integral-body]{1.5.5 题设或结论中出现}\\[-.2em]
+    \hyperref[mvt-trick-integral-body]{$\int_a^b f(x)\,\mathrm dx=c,\ \int_a^\xi f(x)\,\mathrm dx$}\\
+    \hyperref[mvt-trick-integral-body]{$\int_\xi^b f(x)\,\mathrm dx$}};
+  \draw[guideedge] (tricks.south)--(tricks.south |- 0,119) (17,119)--(140,119);
+  \foreach \n in {s1,s2,s3,s4,s5}{\draw[guideedge] (\n.north |- 0,119)--(\n.north);}
+  \node[guideleaf,minimum width=25mm] (simple) at (42,149)
+    {\booknavigationanchor{mvt-trick-simple-map}\hyperref[mvt-trick-simple-body]{1.5.1 简单化}};
+  \SixColumnPrompt{simple}
+  \node[guidepanel,densely dashed,text width=82mm] (simpletext) at (42,161)
+    {见到如下简单式子：$2\xi-1\to x^2-x$，$f'(\xi)f(\xi)\to\frac12 f^2(x)$，%
+      $\dfrac{f'(\xi)}{f(\xi)}\to\ln f(x)$，$\dfrac1\xi\to\ln x$，不要想复杂了。};
+  \draw[guideedge] (simple.south)--(simpletext.north);
+  \node[guideleaf,minimum width=28mm] (level) at (42,186)
+    {\booknavigationanchor{mvt-trick-level-map}\hyperref[mvt-trick-level-body]{1.5.2 升辈降辈}};
+  \SixColumnPrompt{level}
+  \node[guidepanel,densely dashed,text width=40mm,align=center] (down) at (22,202)
+    {将 $f(x)$ 写成 $f'(x)$（降辈）};
+  \node[guidepanel,densely dashed,text width=40mm,align=center] (up) at (67,202)
+    {将 $f(x)$ 写成 $\int_0^x f(t)\,\mathrm dt$（升辈）};
+  \node[font=\zhangyuSong\fontsize{9.55bp}{12.6bp}\selectfont,inner sep=0pt,anchor=north,text width=36mm,align=left] (dropexpr) at (22,222) {%
+    如 $[f'(x)e^x]'$\\
+    $=e^x[f''(x)+f'(x)]$。};
+  \node[font=\zhangyuSong\fontsize{9.55bp}{12.6bp}\selectfont,inner sep=0pt,anchor=north,text width=40mm,align=left] (upexpr) at (67,224) {%
+    如 $\left[\int_0^x f(t)\,\mathrm dt\cdot e^x\right]'$\\
+    $=e^x[f(x)+\int_0^x f(t)\,\mathrm dt]$。};
+  \draw[guideedge] (level.south)--(level.south |- 0,197)
+    (22,197)--(67,197) (22,197)--(down.north) (67,197)--(up.north)
+    (down.south)--(dropexpr.north) (up.south)--(upexpr.north);
+  \node[guideleaf,minimum width=23mm] (shift) at (128,164)
+    {\booknavigationanchor{mvt-trick-shift-map}\hyperref[mvt-trick-shift-body]{1.5.3 平移}};
+  \SixColumnPrompt{shift}
+  \node[guidepanel,densely dashed,text width=66mm] (shiftexpr) at (128,178)
+    {\bookmapcircled{1} $\left[f(x)\cdot(x+1)^2\right]'$\\
+    $=(x+1)[f'(x)(x+1)+2f(x)]$。\\[.6em]
+    \bookmapcircled{2} $\left[f(x)\cdot e^{(x-1)^2}\right]'$\\
+    $=e^{(x-1)^2}[f'(x)+2(x-1)f(x)]$。};
+  \draw[guideedge] (shift.south)--(shiftexpr.north);
+\end{scope}
+\end{bookguidedmap}
+\end{booktext}

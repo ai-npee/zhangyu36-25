@@ -1,0 +1,60 @@
+% Original printed 515 / physical 532. Last Part-Two guide detail, then authored body.
+\begin{bookguidedmap}[bookblue!79!cyan]{38}
+\TripleEighteenMapStyles
+\node[t18leaf] (link) at (88,4)
+ {\TripleEighteenMapMark{second-surface-relations}
+  \TripleEighteenGoBody{second-surface-relations}{2.2.5 两类曲面积分的关系}};
+\bookmapdetailprompt{link}
+\node[t18text=144mm,align=center] (body) at (88,26)
+ {$\displaystyle\iint_{\Sigma}P\,\mathrm dy\mathrm dz+Q\,\mathrm dz\mathrm dx+R\,\mathrm dx\mathrm dy
+  =\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,\mathrm dS,$\\[2pt]
+  其中 $(\cos\alpha,\cos\beta,\cos\gamma)$ 为 $\Sigma$ 在点 $(x,y,z)$ 处与 $\Sigma$ 同侧的单位法向量};
+\draw[guideedge] (link.south)--(body.north);
+\end{bookguidedmap}
+
+\TripleEighteenSection{second-line}{第二型曲线积分}
+\TripleEighteenSubsection{second-line-work}{概念——做功}
+第二型曲线积分的被积函数 $\bookvector{F}(x,y)=P(x,y)\bookvector{i}+Q(x,y)\bookvector{j}$
+（或 $\bookvector{F}(x,y,z)=P(x,y,z)\bookvector{i}+Q(x,y,z)\bookvector{j}+R(x,y,z)\bookvector{k}$）
+定义在平面有向曲线 $L$（或空间有向曲线 $\Gamma$）上，其物理背景是变力
+$\bookvector{F}(x,y)$（或 $\bookvector{F}(x,y,z)$）在平面曲线 $L$（或空间曲线 $\Gamma$）上从起点移动到终点所做的总功：
+\[
+ \int_L P(x,y)\,\mathrm dx+Q(x,y)\,\mathrm dy
+ \quad\text{（或 }\int_\Gamma P(x,y,z)\,\mathrm dx+Q(x,y,z)\,\mathrm dy+R(x,y,z)\,\mathrm dz\text{）。}
+\]
+由此可以看出，前面所学的定积分、二重积分、三重积分、第一型曲线积分和第一型曲面积分
+有着完全一致的背景，都是一个{\zhangyuHei 数量函数}在定义区域上计算几何量（面积、体积等），
+但是第二型曲线积分与之不同，它是一个{\zhangyuHei 向量函数}沿有向曲线的积分（无几何量可言），
+所以有些性质和计算方法是不一样的，一定要加以对比，理解它们的区别和联系，不要用错或者习惯用混。
+\[
+ \left\{
+ \begin{aligned}
+   &\text{平面：}\int_L(P,Q)\cdot(\mathrm dx,\mathrm dy)=\int_L P\,\mathrm dx+Q\,\mathrm dy,\\
+   &\text{空间：}\int_\Gamma(P,Q,R)\cdot(\mathrm dx,\mathrm dy,\mathrm dz)
+       =\int_\Gamma P\,\mathrm dx+Q\,\mathrm dy+R\,\mathrm dz.
+ \end{aligned}\right.
+\]
+
+\TripleEighteenSubsection{second-line-compute}{计算}
+\TripleLineType{like}{“类”对称性。}
+设 \(\displaystyle\int_{L'}P(x,y)\,\mathrm dx\)，$L'$ 可分成关于某直线“类”对称的
+$L_1\cup L_2$，且对称点处 $P$ 的绝对值相等，则
+\[
+ \int_{L'}P(x,y)\,\mathrm dx=\begin{cases}
+   2\int_{L_1}P(x,y)\,\mathrm dx,&\text{对称点处 }P(x,y)\,\mathrm dx\text{ 相同},\\
+   0,&\text{对称点处 }P(x,y)\,\mathrm dx\text{ 相反}.
+ \end{cases}
+\]
+\TripleLineSideFig{.74}
+ {其中 $L_1$ 是 $L'$ 在该直线一侧的部分，\(\displaystyle\int_{L'}Q(x,y)\,\mathrm dy\) 类似。
+
+  如，设有向曲线 $L$ 关于 $y$ 轴“类”对称，方向如图所示，则}
+ {\TripleLineUCurve}
+\[
+ \int_L P(x,y)\,\mathrm dx=
+ \begin{cases}
+  2\int_{L_1}P(x,y)\,\mathrm dx,&
+  \TripleLineSymNotes{1}{P(x,y)=P(-x,y)}{对称点处 $P\mathrm dx$}{$P\mathrm dx$},\\[3pt]
+  0,&\TripleLineSymNotes{0}{P(x,y)=-P(-x,y)}{$P\mathrm dx$}{$-P\mathrm dx$},
+ \end{cases}
+\]

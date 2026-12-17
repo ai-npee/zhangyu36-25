@@ -1,0 +1,55 @@
+% Original printed 453 / physical 470. Continues example16.68 and starts example16.69.
+\bookrole{解}记 $u_n(x)=\frac{(-1)^{n-1}x^{2n+1}}{n(2n-1)}$，因为
+\[
+ \lim_{n\to\infty}\left|\frac{u_{n+1}(x)}{u_n(x)}\right|
+ =\lim_{n\to\infty}\left|\frac{x^{2n+3}\cdot n(2n-1)}{(n+1)(2n+1)x^{2n+1}}\right|=x^2,
+\]
+所以当 $x^2<1$，即 $-1<x<1$ 时，原幂级数绝对收敛。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x=\pm1$ 时，幂级数为 $\pm\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}$，显然收敛，
+故原幂级数的收敛域为 $[-1,1]$。
+
+\bookproseparagraph 因
+\[
+ \sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{2n+1}}{n(2n-1)}
+ =2x^2\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{2n-1}}{2n-1}+x\sum_{n=1}^{\infty}\frac{(-x^2)^n}{n},
+\]
+由公式\eqref{series16_power_arctan}得，
+$\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{2n-1}}{2n-1}=\arctan x$，
+又 $\sum_{n=1}^{\infty}\frac{(-x^2)^n}{n}=-\ln(1+x^2)$，从而
+\[
+ S(x)=2x^2\arctan x-x\ln(1+x^2),\quad x\in[-1,1].
+\]
+\end{bookcjkbody}
+\end{bookexample}
+\begin{booknote}
+$\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n-1}}{2n-1}=\arctan x$，$-1\le x\le1$，应当作为基本公式熟记。
+\end{booknote}
+
+\begin{bookexample}[example-16-69]
+求级数 $\sum_{n=0}^{\infty}\frac{(-1)^n(n^2-n+1)}{2^n}$ 的和。
+\bookrole{解}
+\[
+ \sum_{n=0}^{\infty}\frac{(-1)^n(n^2-n+1)}{2^n}
+ =\sum_{n=0}^{\infty}n(n-1)\left(-\frac12\right)^n
+  +\sum_{n=0}^{\infty}\left(-\frac12\right)^n,
+\]
+其中
+\[
+ \sum_{n=0}^{\infty}\left(-\frac12\right)^n=\frac1{1+\frac12}=\frac23.
+\]
+设
+\[
+ S(x)=\sum_{n=2}^{\infty}n(n-1)x^{n-2}
+ =\sum_{n=0}^{\infty}(n^2+3n+2)x^n,\quad x\in(-1,1),
+\]
+由公式\eqref{series16_power_poly}得 $a=0,\ b=1,\ c=3,\ d=2$，所以
+\[
+ \sum_{n=0}^{\infty}n(n-1)x^n
+ =x^2\left[\frac{2x^2}{(1-x)^3}+\frac{4x}{(1-x)^2}+\frac2{1-x}\right]
+ =\frac{2x^2}{(1-x)^3},\quad x\in(-1,1).
+\]
+故
+\[
+ \sum_{n=0}^{\infty}n(n-1)\left(-\frac12\right)^n=\frac4{27},
+\]

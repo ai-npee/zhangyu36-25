@@ -1,0 +1,16 @@
+% source-page: pages-028. Keep all four handwritten-style cues separate from the formula.
+\begin{tikzpicture}[baseline=(A.base),inner sep=0pt,outer sep=0pt,
+ cue/.style={text=pbblue,align=center,font=\kaishu\pbsize{8.0}{10.1}}]
+\node(A){$\pbC_n^{k_1}p_1^{k_1}$};
+\node(B)[anchor=base west]at(A.base east){$\pbC_{n-k_1}^{k_2}p_2^{k_2}$};
+\node(C)[anchor=base west]at(B.base east){$\pbC_{n-k_1-k_2}^{k_3}p_3^{k_3}$};
+\begin{scope}[overlay]
+\node[cue,anchor=north]at([xshift=-53bp,yshift=-6.2bp]A.base){$n$ 次 独\\立 重 复\\试 验 中};
+\foreach \id/\index in {A/1,B/2,C/3}{%
+  \draw[pbblue,line width=.45bp]([xshift=.7bp,yshift=-5bp]\id.base west)--([xshift=-.7bp,yshift=-5bp]\id.base east);
+  \draw[pbblue,line width=.35bp,-{Straight Barb[length=3bp,width=6bp]}]([yshift=-5bp]\id.base)--([yshift=-13.3bp]\id.base);
+  \node[cue,anchor=north]at([xshift=-2.6bp,yshift=-14.4bp]\id.base){$\id$ 出现\\$k_{\index}$ 次};
+}
+\end{scope}
+\path[use as bounding box] (A.base west) rectangle ([yshift=-36bp]C.base east);
+\end{tikzpicture}

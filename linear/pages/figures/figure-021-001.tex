@@ -1,0 +1,6 @@
+% The note names a specific later paragraph, not the start of lecture 3.
+\LArow[5]{\makebox[\linewidth][c]{\begin{tikzpicture}[baseline=(m.base),every node/.style={inner sep=0pt,outer sep=0pt}]
+\node (m) {$\displaystyle \LAA=\LAm\LAO\LAB\LAC\LAO,\quad \LAA^{-1}=\LAcofblockinv,$};
+\node[lanote,anchor=west,overlay] (txt) at ([xshift=19bp,yshift=10bp]m.north){\bookcrossref{matrix_block_inverse_note}{由第3讲“四、2.（6）中的注”知}};
+\draw[latip] ([yshift=5bp]m.center) to[out=90,in=165] ([xshift=-1bp]txt.west);
+\end{tikzpicture}}}

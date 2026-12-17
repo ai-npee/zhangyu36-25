@@ -1,0 +1,13 @@
+% Counterclockwise rotation. Equal-length rays; the centroid angle is theta.
+\begingroup
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=20bp,draw=LAcyan,text=LAcyan,line width=.34bp,>=Stealth,font=\LAsize{8.2}{10},every node/.style={inner sep=1bp,outer sep=0pt}]
+\coordinate(O)at(46,0);\coordinate(P)at($(O)+(24:34)$);\coordinate(Q)at($(O)+(73:34)$);
+\draw[->](18,0)--(96,0)node[below]{$x$};
+\draw[->](46,-31)--(46,38)node[left]{$y$};
+\draw[dashed,dash pattern=on 2bp off 1.6bp](O|-P)--(P)--(P|-O) (O|-Q)--(Q)--(Q|-O);
+\draw[->](O)--(P)node[right]{$P$};
+\draw[->](O)--(Q)node[above right]{$P'$};
+\draw[->]($(O)+(24:12)$)arc[start angle=24,end angle=73,radius=12bp];
+\node at ($(O)+(48:18)$){$\theta$};\node[below left] at (O){$O$};
+\draw[latip](-19,28) to[bend left=10] (29,24);
+\end{tikzpicture}\endgroup%

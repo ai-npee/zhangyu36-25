@@ -1,0 +1,58 @@
+% Print 281 / physical 298. Chapter 11 second part opens with three genuine map/body pairs.
+\providecommand{\BookResearchMapCard}[2]{}
+\bookpartheading{定积分不等式问题}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod[16mm]{三向解题法}
+\begin{bookguidedmap}[bookblue!80!blue]{89}
+ \node[guidehead,guidefilled,minimum width=56mm] (goal) at (86,0) {定积分不等式问题};
+\BookResearchMapCard{c11-integral-inequality}{goal}
+ \bookmapgoalprompt{goal}
+ \node[guideprimary,text width=26mm] (compare) at (29,23)
+  {\IntEqPartTap{compare}{\shortstack{比较定理\\（保号性）}}};
+ \node[guideprimary,text width=24mm] (estimate) at (84,23)
+  {\IntEqPartTap{estimate}{估值定理}};
+ \node[guideprimary,text width=33mm] (absolute) at (138,23)
+  {\IntEqPartTap{absolute}{绝对值不等式}};
+ \coordinate (topbus) at ($(goal.south)!.5!(goal.south |- compare.north)$);
+ \draw[guideedge] (goal.south)--(topbus) (compare.north |- topbus)--(absolute.north |- topbus);
+ \foreach \boxname in {compare,estimate,absolute}{
+   \draw[guideedge] (\boxname.north |- topbus)--(\boxname.north);
+   \bookmapdetailprompt{\boxname}
+ }
+ \node[guidepanel,guidefilled,text width=43mm] (compformula) at (29,48)
+  {\(\displaystyle\IntPhysCompareFirst\)\\[1.4mm]\(\displaystyle\IntPhysCompareSecond\)};
+ \node[guidepanel,guidefilled,text width=46mm] (estformula) at (84,43)
+  {\(\displaystyle\IntPhysEstimateFirst\)\\[1.4mm]\(\displaystyle\IntPhysEstimateSecond\)};
+ \node[guidepanel,guidefilled,text width=48mm,font=\zhangyuSong\fontsize{8.35bp}{11.5bp}\selectfont] (absformula) at (138,43)
+  {\mbox{\(\displaystyle\IntPhysAbsoluteFull\)}};
+ \draw[guideedge] (compare.south)--(compformula.north)
+  (estimate.south)--(estformula.north)
+  (absolute.south)--(absformula.north);
+\end{bookguidedmap}
+
+\IntPhysSection{compare}{比较定理（保号性）}
+\[
+ \IntPhysCompareFull.
+\]
+
+\begin{bookexample}[example-11-26]
+$\displaystyle\lim_{n\to\infty}\int_0^1(n+1)x^n\ln(1+x)\,\mathrm dx={}$\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{$\ln2$}{$1$}{$\mathrm e^2$}{$+\infty$}
+\bookrole{解}应选(A)。
+\[
+\begin{aligned}
+ \int_0^1 (n+1)x^n\ln(1+x)\,\mathrm dx
+  &=\int_0^1\ln(1+x)\,\mathrm d(x^{n+1})
+   =\left.x^{n+1}\ln(1+x)\right|_0^1-\int_0^1\frac{x^{n+1}}{1+x}\,\mathrm dx\\
+  &=\ln2-\int_0^1\frac{x^{n+1}}{1+x}\,\mathrm dx.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于 $\displaystyle\lim_{n\to\infty}\int_0^1\frac{x^{n+1}}{1+x}\,\mathrm dx$，利用放缩法，
+由当 $0\leq x\leq1$ 时有 $0\leq\dfrac{x^{n+1}}{1+x}\leq x^{n+1}$，故
+\[
+ 0\leq\int_0^1\frac{x^{n+1}}{1+x}\,\mathrm dx\leq\int_0^1x^{n+1}\,\mathrm dx=\frac1{n+2},
+\]
+当 $n\to\infty$ 时，由夹逼准则，有 $\displaystyle\lim_{n\to\infty}\int_0^1\frac{x^{n+1}}{1+x}\,\mathrm dx=0$。于是原式 $=\ln2$。
+\end{bookcjkbody}
+\end{bookexample}

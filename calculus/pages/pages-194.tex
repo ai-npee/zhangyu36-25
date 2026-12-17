@@ -1,0 +1,51 @@
+% Source page: pages-194; scan physical page 211.
+由夹逼准则，知
+\[
+\lim_{n\to\infty}\sum_{i=1}^n\frac i{ni+a}\sin\frac in=1-\cos1.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\BookMapSection[变量型（xi/n）][riemann-map-variable][\hypertarget{riemann-body-variable}{}]{\EightNameVariable}{}
+若通项中含 $\dfrac xn i$，则考虑下面的式子：
+\[
+\lim_{n\to\infty}\sum_{i=1}^n f\left(0+\frac{x-0}{n}i\right)\frac{x-0}{n}
+=\int_0^x f(t)\,\mathrm dt.
+\]
+\begin{bookexample}[example-8-5]
+设 $f(x)=\begin{cases}
+\displaystyle\lim_{n\to\infty}\frac1n\left(1+\cos\frac xn+\cos\frac{2x}n+\cdots+\cos\frac{n-1}nx\right), &x>0,\\[1mm]
+a,&x=0,\\
+f(-x),&x<0
+\end{cases}$
+连续，则 $a={}$\bookblank。
+\bookrole{解} 应填 1。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $x>0$ 时，
+\[
+\begin{aligned}
+f(x)&=\lim_{n\to\infty}\frac1n\sum_{i=0}^{n-1}\cos\frac xn i
+=\lim_{n\to\infty}\frac1x\sum_{i=0}^{n-1}\cos\frac xn i\cdot\frac xn\\
+&=\frac1x\int_0^x\cos t\,\mathrm dt=\left.\frac1x\sin t\right|_0^x=\frac{\sin x}{x};
+\end{aligned}
+\]
+\bookproseparagraph 当 $x<0$ 时，$f(x)=f(-x)=\dfrac{\sin(-x)}{-x}=\dfrac{\sin x}{x}$。
+
+\bookproseparagraph 综上所述，$f(x)=\begin{cases}\dfrac{\sin x}{x},&x\ne0,\\a,&x=0.\end{cases}$ 故由 $f(x)$ 连续，得 $a=\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\BookMapSection[\EightPartitionName][riemann-map-other][\hypertarget{riemann-body-other}{}]{\EightPartitionName}{}
+如果表达式中出现以下形式，都可以按照定积分的定义来处理，这是因为分割方法和取高方法不同，结果是一样的。这里对考生提出了较高要求。
+\begin{bookquestions}
+\item \EightChoiceLink{polar}{极坐标系分割型}。
+\begin{bookexample}[example-8-6]
+求极限 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{\pi}{4n}\cos^2\frac{k\pi}{4n}$。
+\bookrole{解}
+\[
+\text{原式}=\lim_{n\to\infty}\sum_{k=1}^n
+\left[\cos^2\left(\frac{\frac{\pi}{4}-0}{n}k\right)\right]\frac{\frac{\pi}{4}-0}{n}
+=\int_0^{\frac{\pi}{4}}\cos^2\theta\,\mathrm d\theta=\frac14+\frac\pi8.
+\]
+\end{bookexample}

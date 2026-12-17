@@ -1,0 +1,35 @@
+% Continues the definition of a matrix from 037.
+\par\needspace{82bp}
+\LAeq[8]{\LAcol{a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}}}
+\LArow[7]{称为一个$m\times n$矩阵，简记为$\LAA$或$(a_{ij})_{m\times n}$．当$m=n$时，称$\LAA$为$n$阶方阵．}
+\end{booktext}
+\input{pages/figures/powerforms.tex}
+\LAtopic[A 为方阵且 r(A)=1]{mat_rankone}{$\LAA$为方阵且$r(\LAA)=1$}
+\begin{booktext}
+若$a_i$，$b_i$（$i=1,2,3$）不全为0，$\LAA=\LAcompact{\LAcol{a_1b_1&a_1b_2&a_1b_3\\a_2b_1&a_2b_2&a_2b_3\\a_3b_1&a_3b_2&a_3b_3}=\LAcol{a_1\\a_2\\a_3}[b_1,b_2,b_3]}\mathrel{\overset{\text{记}}{\scalebox{2.2}[1]{$=$}}}\LAal\LAbe\LAT$，则$r(\LAA)=1$，且
+\LAeq[5]{\begin{aligned}
+\LAA^n&=(\LAal\LAbe\LAT)\,(\LAal\LAbe\LAT)\,\cdots\,(\LAal\LAbe\LAT)=\LAal\,(\LAbe\LAT\LAal)\,(\LAbe\LAT\LAal)\,\cdots\,(\LAbe\LAT\LAal)\,\LAbe\LAT\\[4bp]
+&=\left(\sum_{i=1}^3a_ib_i\right)^{n-1}\LAA=[\operatorname{tr}(\LAA)]^{n-1}\LAA.
+\end{aligned}}
+
+对于$m$（$m>3$）阶方阵，若$r(\LAA)=1$，同样有$\LAA^n=[\operatorname{tr}(\LAA)]^{n-1}\LAA$．
+\end{booktext}
+\begin{bookexample}[ex_mat_rankone]
+设$\LAA=\LAPowRank$，则$\LAA^{10}=$\bookblank[4em]．
+\begin{booksolution}
+应填$-7^9\LAPowRank$．
+\LAfig{038-001}
+\end{booksolution}
+\end{bookexample}
+\LAtopic[试算 A²（或 A³），找规律]{mat_trial}{试算$\LAA^2$（或$\LAA^3$），找规律}
+\begin{booktext}
+\LAPowCase{scalar}{平方为自身的倍数}{scaled}若$\LAA^2=k\LAA$，则$\LAA^n=k^{n-1}\LAA$．（“\bookcrossref{mat_rankone}{二、1.}”是这里的特殊情形．）
+
+\LAPowCase{identity}{平方为单位阵的倍数}{unit}若$\LAA^2=k\LAE$，则$\begin{cases}
+\LAA^{2n}=k^n\LAE\text{（若}k=-1\text{，则}\LAA^4=\LAE\text{），}\\[1bp]
+\LAA^{2n+1}=k^n\LAA.
+\end{cases}$
+
+亦有可能试算$\LAA^3$，如$\LAA^3=k\LAA$，这些次数不会太高．进一步地，还有：
+
+\LAPowCase{triangle}{三阶上三角阵}{upper}若$\LAA=\LAPowTri a b$，则

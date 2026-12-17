@@ -1,0 +1,32 @@
+% Proof of formula 9 continues the same note begun on 067.
+两端取行列式，又由$\LAd{\LAE_n}\LAO{-\LAB}{\lambda\LAE_m}=\lambda^m$，
+$\LAd{\LAE_n}\LAA\LAO{\LAE_m}=1$，
+$\LAd{\LAE_n}\LAO\LAB{\LAE_m}=1$，
+$\LAd{\LAE_n}{-\dfrac{\LAA}{\lambda}}\LAO{\LAE_m}=1$，故
+\LAeq[4]{\LARlambdaDet.}
+\noindent（2）由\bookcrossref{la_rank_lambda_det}{（1）}知$\LAm{\lambda\LAE_n-\LAA\LAB}\LAO\LAO{\LAE_m}$与$\LAm{\lambda\LAE_n}\LAO\LAO{\lambda\LAE_m-\LAB\LAA}$等价，故其秩相等，即$\LARlambdaRank$．
+\end{booknote}
+\LARFormula{10}{乘积秩的下界}设$\LAA$是$m\times n$矩阵，$\LAB$是$n\times s$矩阵，则$\LARproduct$．
+
+\begin{booknote}
+\LAfig{068-001}
+\LArow[5]{故$\LAR{\LAA\LAB}+n=\LAR{\LAm\LAE\LAO\LAO{\LAA\LAB}}=\LAR{\LAm\LAB\LAE\LAO\LAA}\ge\LAR\LAA+\LAR\LAB$．证毕．}
+\LAcycle
+\LArow[4]{\textbf{注意：}\LAcircle{rank_product_zero}当$\LAA\LAB=\LAO$时，有$\LAR\LAA+\LAR\LAB\le n$．}
+\LArow[4]{\LAcircle{rank_product_inv}当$\LAA\LAB$为$n$阶可逆矩阵时，$\LAR{\LAA\LAB}=n$，有$\LAR\LAA+\LAR\LAB\le2n$．}
+\LArow[4]{\LAcircle{rank_product_null}当$\LAB$的列向量均为$\LAA\LAxm=\LAZ$的解，即$\LAA\LAB=\LAO$时，有$\LAR\LAA+\LAR\LAB\le n$．}
+\LArow[4]{\LAcircle{rank_product_dep}当$\LAB\ne\LAO$，且其列向量均为$\LAA\LAxm=\LAZ$的解，即$\LAA\LAB=\LAO$时，有$\LAR\LAA+\LAR\LAB\le n$，$\LAR\LAB\ge1$，$\LAR\LAA\le n-1$，则$\LAA$列不满秩，即$\LAA$的列向量组线性相关．}
+\LArow[5]{\LAcircle{rank_product_orth}记$\LAA=\bookprintedmathcue[annotation-layout=overlay,direction=below-right,mark=none,gap=.6mm,side-gap=5mm,flow=toward-note]{\LAcol{\LAal_1\\\LAal_2\\\vdots\\\LAal_n}}{$\LAal_i$为矩阵$\LAA$的行向量}$，$\LAB=[\LAbe_1,\;\LAbe_2,\;\cdots,\;\LAbe_s]$，当$(\LAal_i,\LAbe_j)=0$，$i=1,2,\cdots,n$；$j=1,2,\cdots,s$，}
+\LArow[7]{即$\LAA$的任一行向量均与$\LAB$的任一列向量正交时，有$\LAA\LAB=
+\LAcompact{\LAcol{
+(\LAal_1,\LAbe_1)&(\LAal_1,\LAbe_2)&\cdots&(\LAal_1,\LAbe_s)\\
+(\LAal_2,\LAbe_1)&(\LAal_2,\LAbe_2)&\cdots&(\LAal_2,\LAbe_s)\\
+\vdots&\vdots&&\vdots\\
+(\LAal_n,\LAbe_1)&(\LAal_n,\LAbe_2)&\cdots&(\LAal_n,\LAbe_s)}}=\LAO$，故$\LAR\LAA+\LAR\LAB\le n$．}
+\LArow[4]{\LAcircle{rank_product_transpose}由$\LAA\LAB=\LAO$，便得$\LAB\LAT\LAA\LAT=\LAO$，可将\LAcircref{rank_product_zero}$\sim$\LAcircref{rank_product_orth}再研究一遍，加深理解．}
+\end{booknote}
+\LARFormula{11}{三矩阵乘积的秩}设$\LAA$是$m\times n$矩阵，$\LAB$是$n\times s$矩阵，$\LAC$是$s\times t$矩阵，则$\LARtriple$．
+\begin{booknote}
+\LAfig{068-002}
+\LArow[5]{故$\LAR{\LAA\LAB\LAC}+\LAR\LAB=\LAR{\LAm{\LAA\LAB\LAC}\LAO\LAO\LAB}=\LAR{\LAm{\LAA\LAB}\LAO\LAB{\LAB\LAC}}\ge\LAR{\LAA\LAB}+\LAR{\LAB\LAC}$．证毕．}
+% The original 注例 on printed 069 belongs to this note box.

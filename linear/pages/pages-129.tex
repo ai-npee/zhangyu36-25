@@ -1,0 +1,39 @@
+% 原印129，物理145；例8.8长注后闭；正交矩阵2.（3）证明见130。
+单位化得 $\LSBEta=\dfrac1{\sqrt3}[1,1,1]\LAT=\dfrac1{\sqrt3}\LSimXi_3$．
+
+从而由实对称矩阵的相关结论（见\bookcrossref{sim_ex8_spectral}{注（2）}）得，
+\LAeq[1]{\LAA^n-\LAE=(3^n-1)\LSBEta\LSBEta\LAT
+ =(3^n-1)\frac1{\sqrt3}\LSimXi_3\times\frac1{\sqrt3}\LSimXi_3\LAT
+ =\frac13(3^n-1)\LSBJ,}
+故
+\LAeq[1]{\LAA^n=\frac13(3^n-1)\LSBJ+\LAE=\LSBPower.}
+\end{booksolution}
+\begin{booknote}
+（1）因为 $\LAA$ 是实对称矩阵，所以不同特征值对应的特征向量正交，且不仅存在可逆矩阵 $\LSimP$，使 $\LSimP^{-1}\LAA\LSimP=\LSimL$，还存在正交矩阵 $\LSimQ$，使
+\LAeq[2]{\LSimQ^{-1}\LAA\LSimQ=\LSimQ\LAT\LAA\LSimQ=\LSimL.}
+\bookcrossref{sim_ex8_method2}{法二}中利用正交矩阵 $\LSimQ$，有 $\LSimQ^{-1}=\LSimQ\LAT$，避免了用初等变换求逆矩阵，较简便．
+
+\phantomsection\label{sim_ex8_spectral}（2）设 $n$ 阶实对称矩阵 $\LAA$ 属于特征值 $\lambda_1,\lambda_2,\ldots,\lambda_n$ 的单位正交特征向量为 $\LSimXi_1,\LSimXi_2,\ldots,\LSimXi_n$，则
+\LAeq[2]{\LAA=\lambda_1\LSimXi_1\LSimXi_1\LAT+\lambda_2\LSimXi_2\LSimXi_2\LAT+\cdots+\lambda_n\LSimXi_n\LSimXi_n\LAT.}
+\textbf{证}\quad 令 $\LSimQ=[\LSimXi_1,\LSimXi_2,\ldots,\LSimXi_n]$，有 $\LSimQ\LAT\LAA\LSimQ=\LSimL$，即
+\LAeq[2]{\begin{aligned}
+ \LAA&=\LSimQ\LSimL\LSimQ\LAT=[\LSimXi_1,\,\LSimXi_2,\,\ldots,\LSimXi_n]\LSimD
+ \begin{bmatrix}\LSimXi_1\LAT\\\LSimXi_2\LAT\\\vdots\\\LSimXi_n\LAT\end{bmatrix}\\
+ &=\lambda_1\LSimXi_1\LSimXi_1\LAT+\lambda_2\LSimXi_2\LSimXi_2\LAT+\cdots+\bookprintedmathcue[annotation-layout=overlay,direction=below-right,mark=none,gap=1mm,side-gap=5mm,width=51mm,size=7.5bp,leading=10bp,flow=toward-note]{\lambda_n\LSimXi_n\LSimXi_n\LAT}{若 $\lambda_1=100$，$0\le\lambda_2,\lambda_3,\ldots,\lambda_n<0.1$，你是否看出 $\LAA$ 的主要成分是 $\lambda_1\LSimXi_1\LSimXi_1\LAT$？}.
+\end{aligned}}
+\nobreak\vspace{19bp}
+\end{booknote}
+\end{bookexample}
+\LAtopic{sim_orthogonal}{正交矩阵的重要结论}
+\LSBcaption{orthogonal_1}{正交矩阵的等价说法}若 $\LAA$ 为正交矩阵，则
+\LAeq[1]{\begin{aligned}
+ \LAA\LAT\LAA=\LAE&\Leftrightarrow\LAA^{-1}=\LAA\LAT\\
+ &\Leftrightarrow\LAA\text{ 由规范正交基组成}\\
+ &\Leftrightarrow\LAA\LAT\text{ 是正交矩阵}\\
+ &\Leftrightarrow\LAA^{-1}\text{ 是正交矩阵}\\
+ &\Leftrightarrow\LAA^*\text{ 是正交矩阵}\\
+ &\Leftrightarrow-\LAA\text{ 是正交矩阵。}
+\end{aligned}}
+\LSBcue{$\longrightarrow$ 即组成 $\LAA$ 的每一行（列）均为两两正交的单位向量}
+\LSBcaption{orthogonal_2}{乘积仍正交}若 $\LAA$、$\LAB$ 为同阶正交矩阵，则 $\LAA\LAB$ 为正交矩阵，但 $\LAA+\LAB$ 不一定为正交矩阵．
+\LSBcaption{orthogonal_3}{正交矩阵的实特征值}若 $\LAA$ 为正交矩阵，则其实特征值的取值范围为 $\{-1,\,1\}$．

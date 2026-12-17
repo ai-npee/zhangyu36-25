@@ -1,0 +1,56 @@
+% 2025 source physical 198, printed 181.
+\BookMapSection[寻找并建立相关变化率等式并求解][app7-map-phys-rate]%
+  [\hypertarget{app7-body-phys-rate}{}\label{app7-label-phys-rate}]%
+  {寻找并建立相关变化率等式并求解}{}
+\begin{bookcircleditems}
+\item 已知质点的运动位移 $x$ 关于时间 $t$ 的函数为 $x=x(t)$，则其速度为
+$v=\dfrac{\mathrm dx}{\mathrm dt}$，其加速度为
+$a=\dfrac{\mathrm dv}{\mathrm dt}
+=\dfrac{\mathrm dv}{\mathrm dx}\cdot\dfrac{\mathrm dx}{\mathrm dt}
+=v\cdot\dfrac{\mathrm dv}{\mathrm dx}$。
+\item 若函数 $y=f(x)$ 由参数方程
+$\bookpiecewise{y=y(t),\\x=x(t)}$ 确定且可导，且 $y$ 对 $t$ 的变化率与 $ax$ 对 $t$ 的变化率成正比，则
+$\dfrac{\mathrm dy}{\mathrm dt}=ka\dfrac{\mathrm dx}{\mathrm dt}$。
+\end{bookcircleditems}
+
+\BookMapSection[根据题设写出物理量微元（微段常量化），建立等式并求解][app7-map-phys-micro]%
+  [\hypertarget{app7-body-phys-micro}{}\label{app7-label-phys-micro}]%
+  {根据题设写出物理量微元（微段常量化），建立等式并求解}{}
+\begin{booktext}
+$A$ 对 $t$ 的变化率与 $B$ 成正比，即 $\dfrac{\mathrm dA}{\mathrm dt}=kB$，建立微分方程并求解。
+\end{booktext}
+
+\begin{bookexample}[example-7-1]
+\booknavigationlink{sem-c07-ex01-pulley-figure}{如图所示}，长度为 $a\,\mathrm m$ 的绳子通过一个定滑轮 $P$ 将 $A$，$B$ 两辆小车连接在一起。滑轮到地面的垂足是 $Q$，$|PQ|=12\,\mathrm m$。在某个时刻 $t_0$，小车 $A$ 在距离 $Q$ 点 $5\,\mathrm m$ 处以 $2\,\mathrm{m/s}$ 的速度远离 $Q$ 点，若此时小车 $B$ 的速度为 $2\,\mathrm{m/s}$，求 $a$ 的值。
+\begin{center}
+\begin{tikzpicture}[x=7mm,y=7mm,line width=.48bp]
+  \coordinate (A) at (-1.15,0);
+  \coordinate (Q) at (0,0);
+  \coordinate (B) at (2.7,0);
+  \coordinate (P) at (0,2.48);
+  \path[overlay] (P) ++(0,.24) node[inner sep=0pt,outer sep=0pt]{\booknavigationanchor{sem-c07-ex01-pulley-figure}};
+  \draw[dashed,dash pattern=on 2.6pt off 2.6pt] (-1.9,0)--(3.4,0) (P)--(Q);
+  \draw (A)--(P)--(B);
+  \foreach \pt/\side in {A/below,Q/below,B/below,P/above right}
+    {\fill (\pt) circle[radius=1.1pt] node[\side,inner sep=1.6pt] {$\pt$};}
+\end{tikzpicture}
+\end{center}
+
+\bookrole{解} 设 $|AQ|=x$，$|AP|=y$，则 $y=\sqrt{x^2+12^2}$，所以
+$\dfrac{\mathrm dy}{\mathrm dt}=\dfrac{x}{\sqrt{x^2+12^2}}\cdot\dfrac{\mathrm dx}{\mathrm dt}$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 再设 $|BQ|=z$，$|BP|=w$，则 $z=\sqrt{w^2-12^2}$，所以
+$\dfrac{\mathrm dz}{\mathrm dt}=\dfrac{w}{\sqrt{w^2-12^2}}\cdot\dfrac{\mathrm dw}{\mathrm dt}$。
+
+\bookproseparagraph 在 $t_0$ 时刻，$x=5$，$\dfrac{\mathrm dx}{\mathrm dt}=2$，所以
+$\dfrac{\mathrm dy}{\mathrm dt}=\dfrac{5}{\sqrt{5^2+12^2}}\times2=\dfrac{10}{13}$，
+从而 $\dfrac{\mathrm dw}{\mathrm dt}=\dfrac{10}{13}$。
+
+\bookproseparagraph 又因为在 $t_0$ 时刻，$w=a-\sqrt{5^2+12^2}=a-13$，所以
+\[
+ \frac{\mathrm dz}{\mathrm dt}=\frac{a-13}{\sqrt{(a-13)^2-12^2}}\cdot\frac{10}{13}=2,
+\]
+即 $13\sqrt{(a-13)^2-12^2}=5(a-13)$，解得 $a=26$（$a=0$，舍去）。
+\end{bookcjkbody}
+\end{bookexample}

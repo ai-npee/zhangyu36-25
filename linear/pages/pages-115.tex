@@ -1,0 +1,26 @@
+% 印115，物理131。正文标题原作“用矩阵方程命题”，图108为“利用矩阵方程命题”。
+\Needspace{42mm}% comparison of the remaining choices
+若$\LAal$，$\LAbe$是属于特征值$\lambda$的线性无关的特征向量，则非零向量$k_1\LAal+k_2\LAbe$仍是属于特征值$\lambda$的特征向量．本题中，$\LAal_2$，$\LAal_3$是属于$\lambda=3$的线性无关的特征向量，故$\LAal_2+\LAal_3$，$\LAal_2-2\LAal_3$仍是属于$\lambda=3$的特征向量，并且$\LAal_2+\LAal_3$，$\LAal_2-2\LAal_3$线性无关，故（B）正确．
+
+关于（C），因为$\LAal_2$，$\LAal_3$均是$\lambda=3$的特征向量，所以$\LAal_2$，$\LAal_3$谁在前谁在后均正确，即（C）正确．
+
+由于$\LAal_1$，$\LAal_2$是不同特征值的特征向量，因此$\LAal_1+\LAal_2$，$\LAal_1-\LAal_2$不再是矩阵$\LAA$的特征向量，故（D）不正确．
+\end{booksolution}
+\end{bookexample}
+\LEsection{equations}{用矩阵方程命题}
+\LETm1{乘积为零矩阵}{$\LAA\LAB=\LAO\Rightarrow\LAA\LETbeta=[\,\LAZ,\,\LAZ,\,\cdots,\,\LAZ\,]$，即$\LAA\LAbe_i=0\LAbe_i$（$i=1,\,2,\,\cdots,\,n$），}
+\noindent 若$\LAbe_i$均为非零列向量，则$\LAbe_i$为$\LAA$的属于$\lambda=0$的特征向量．
+\LETm2{任意非零向量均为解}{若任意$n$维$\LExi\,(\ne\LAZ)$均为$(\LEl)\LEx=\LAZ$的解，则令$\LETee_1=\LAcol{1\\0\\\vdots\\0}$，$\LETee_2=\LAcol{0\\1\\\vdots\\0}$，$\cdots$，$\LETee_n=\LAcol{0\\\vdots\\0\\1}$，且$\LAB=[\LETee_1,\,\LETee_2,\,\cdots,\,\LETee_n]$，于是$(\LEl)\LAB=\LAO$，由于$\LAB$可逆，因此有$\LEl=\LAO$，即$\LAA=\lambda\LAE$．}
+\begingroup\thinmuskip=1mu\medmuskip=1mu\thickmuskip=1mu
+\LETm3{按列分块}{$\LAA\LAB=\LAC\Rightarrow\LAA\LETbeta=\LETgamma\overset{\text{若}}{=}[\,\lambda_1\LAbe_1,\,\lambda_2\LAbe_2,\,\cdots,\,\lambda_n\LAbe_n\,]$，即$\LAA\LAbe_i=\lambda_i\LAbe_i$（$i=1,\,2,\,\cdots,\,n$），其中$\LETga_i=\lambda_i\LAbe_i$，$\LAbe_i$为非零列向量，则$\LAbe_i$为$\LAA$的属于$\lambda_i$的特征向量．}
+\endgroup
+\LETm4{相似矩阵的特征值}{$\LAA\LEp=\LEp\LAB$，$\LEp$可逆$\Rightarrow\LEp^{-1}\LAA\LEp=\LAB\Rightarrow\LAA\sim\LAB\Rightarrow\lambda_{\LAA}=\lambda_{\LAB}$．}
+\LETm5{各行元素之和}{$\LAA$的每行元素之和均为$k\Rightarrow\LAA\LETone=k\LETone\Rightarrow k$是特征值，$\LETone$是$\LAA$的属于$k$的特征向量．}
+\LETm6{逆矩阵的行和}{若$\LAA$可逆，$\LAA$的每行元素之和均为$k$，则$\LAA^{-1}$的每行元素之和均为$\dfrac1k$．}
+\LETm7{矩阵幂的行和}{若$\LAA$的每行元素之和均为$k$，则$\LAA^n$的每行元素之和均为$k^n$．}
+\begin{bookexample}[ex_eigen_5]
+设$\LAA$，$\LEp$均为$3$阶矩阵，$\LEp=\LETG$，其中$\LETg$为$3$维列向量且线性无关，若$\LAA\LETG=\LETGr$，求矩阵$\LAA$的特征值与特征向量．
+\begin{booksolution}
+\begingroup\thinmuskip=1mu\thickmuskip=1mu\setlength{\arraycolsep}{2.2bp}$\LAA\LETG=\LETGr=\LETG\LETrev$，令$\LAB=\LETrev$，则$\LAA\LEp=\LEp\LAB$，得$\LEp^{-1}\LAA\LEp=\LAB$，故$\LAA\sim\LAB$．\par\endgroup
+
+\medskip 对于矩阵$\LAB=\LETrev$，由

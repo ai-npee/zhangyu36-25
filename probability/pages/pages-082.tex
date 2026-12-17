@@ -1,0 +1,43 @@
+% source-page: pages-082
+\pbturn
+\pbsec{pbFConditional}{条件期望与条件方差}
+\pbgap{8}
+\pbBTopic{pbFCondDef}{条件数学期望}
+\begin{booktext}
+在$Y=y$条件下$X$的数学期望称为\pbterm{条件数学期望}．
+\setcounter{pbring}{0}
+\pbRule{pbFCondDisc}$\,(X,Y)\sim p_{ij}$．\par
+$\displaystyle\pbFExy=\sum_i x_iP\{X=x_i\mid Y=y\}$．
+\pbRule{pbFCondCont}$\,(X,Y)\sim f(x,y)$．\par
+$\displaystyle\pbFExy=\pbFMint xf(x\mid y)\mathrm dx.$\par
+同理，可定义$E(Y\mid X=x)$．
+\end{booktext}
+\begin{booknote}[before skip=7bp,after skip=9bp,top=5bp,bottom=5bp,fontupper=\pbFNoteDense]
+\setcounter{pbBtype}{0}\pbBInline$\pbFExy$是$y$的函数，给出不同的$y$值，对应不同的条件期望值．初学时可记$\mathord{g(y)=\pbFExy}$．提示其为$y$的函数．
+\pbBType$\pbFExY$是$Y$的函数，即$g(Y)=\pbFExY$．
+\end{booknote}
+\pbBTopic{pbFAdam}{亚当公式\texorpdfstring{\pbFHint{全集分解思想的又一个重要应用}}{}}
+\begin{booktext}
+设$(X,Y)$是二维随机变量，且$EX$存在，则
+\pbeq{\pbFAd\ .}
+\end{booktext}
+\begin{booknote}[before skip=7bp,after skip=12bp,top=5bp,bottom=5bp,fontupper=\pbFNoteTight,bottomsep at break=6bp]
+\pbFProof\setcounter{pbBtype}{0}\pbBInline 以连续型为例，设$(X,Y)\sim f(x,y)$，$\pbFExy=g(y)$，则
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+ EX&=\pbFMpair xf(x,y)\mathrm dx\mathrm dy\\[2.45bp]
+ &=\pbFMpair x\pbFFxy f_Y(y)\mathrm dx\mathrm dy\\[2.45bp]
+ &=\pbFMint\left(\pbFMint x\pbFFxy\mathrm dx\right)f_Y(y)\mathrm dy\\[2.45bp]
+ &=\pbFMint\pbFExy\cdot f_Y(y)\mathrm dy\\[2.45bp]
+ &=\pbFMint g(y)f_Y(y)\mathrm dy\\[2.45bp]
+ &=E[g(Y)]=E[\pbFExY].
+\end{pbAligned}}
+\noindent 离散型同理可得．
+\pbBType 上述证明表明：
+\par\noindent 连续型下，$\displaystyle EX=\pbFMint\pbFExy f_Y(y)\mathrm dy$；
+\par\noindent 离散型下，$\displaystyle EX=\sum_i E(X\mid Y=y_i)P\{Y=y_i\}$．
+\par\noindent 用好这些公式，可能会对复杂事件下的期望计算带来方便．
+\pbBType 之所以称其为亚当公式，是因为后面还配有一个\ProbLink{pbFEve}{夏娃公式}：
+\pbeq{\pbFEv\ ,}
+\noindent $D$亦写成$\mathrm{Var}$．于是等号右边为$E(V\cdots)+V(E\cdots)$，而 evve 的发音刚好同“夏娃”eve，而此处$\pbFAd$中的“$X\mid Y$”也出现在$\pbFEv$中，像骨架支撑起整个公式．而传说夏娃是由亚当的一根肋骨形成，所以
+\ifpbfolioalign\tcbbreak\fi

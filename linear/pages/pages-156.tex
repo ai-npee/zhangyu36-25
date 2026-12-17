@@ -1,0 +1,30 @@
+% 印156，物理172。特征值分解、白化和普通距离。
+\Needspace{77mm}
+\LAmethod{quad_transforms_3}{分解}
+\begin{booktext}
+事实上，令$\LAA=\LSimP\LQTrr{R_1}{R_2}\LSimP\LAT$，即$\LSimP\LAT\LAA\LSimP=\LQTrr{R_1}{R_2}=\LQL_1$，就是用正交变换$\LSimP$将对称矩阵$\LAA$相似对角化．反解$\LAA=\LSimP\LQL_1\LSimP\LAT$，即称为$\LAA$的特征值分解．
+\end{booktext}
+\LAmethod{quad_transforms_4}{一个实例}
+\begin{booktext}
+现令$\LAA=\LQTS=\LAm{\operatorname{Cov}(X,\,X)}{\operatorname{Cov}(X,\,Y)}{\operatorname{Cov}(Y,\,X)}{\operatorname{Cov}(Y,\,Y)}
+=\LAm{DX}{\rho_{XY}\sqrt{DX}\sqrt{DY}}{\rho_{XY}\sqrt{DX}\sqrt{DY}}{DY}=\LQTcov$，将$\LQTS$作特征值分解，得$\LQTS=\LSimP\LQL_1\LSimP\LAT$，于是$\LQTS^{-1}=(\LSimP\LQL_1\LSimP\LAT)^{-1}=\LSimP\LQL_1^{-1}\LSimP\LAT$，设$n$元数据的分布规律为
+\LArow[4]{$\dfrac1{(2\pi)^{\frac n2}\,|\LQTS|^{\frac12}}\mathrm e^{-\frac12\LQTc\LAT\LQTS^{-1}\LQTc}$，于是}
+\LAeq[5]{\begin{aligned}
+\LQTc\LAT\LQTS^{-1}\LQTc&=\LQTc\LAT\LSimP\LQL_1^{-1}\LSimP\LAT\LQTc\\[4bp]
+&=\LQTc\LAT\LSimP\LQL_1^{-\frac12}\LQL_1^{-\frac12}\LSimP\LAT\LQTc\\[4bp]
+&=[\LQTwhite]\LAT[\LQTwhite]=\LQTZ\LAT\LQTZ,
+\end{aligned}}
+\LArow[6]{令$\LQTZ=\LQTwhite$，则$\LQTX=\LSimP\LQL_1^{\frac12}\LQTZ+\LQTX_0$，从$\LQTX\to\LQTZ$，即$\LQTX\LQTarrow{平移}\LQTX-\LQTX_0\LQTarrow{旋转}\LSimP\LAT\LQTc\LQTarrow{放缩}\LQTwhite$，通过这一系列变换，使多维度下数据“规范化”，如\bookcrossref{quad_fig_whiten}{下图}所示．}
+\end{booktext}
+\LAfig{156-001}
+\LAtopic{quad_distance}{小哑巴猪与不开心}
+\LAmethod{quad_distance_1}{普通距离}
+\begin{booktext}
+对于$\LQTX=(x,\,y)\LAT$，$\LQTu=(u_1,\,u_2)\LAT$，命
+\LAeq[5]{\begin{aligned}
+d&=\sqrt{(x-u_1)^2+(y-u_2)^2}=\sqrt{[x-u_1,\,y-u_2]\LAcol{x-u_1\\y-u_2}}\\[5bp]
+&=\sqrt{\LQTdist\LAT\LQTdist}=\LQTnorm{\LQTX-\LQTu}
+\end{aligned}}
+\LArow[4]{为$\LQTX$与$\LQTu$的普通距离．}
+进一步地，对$n$维数据$\LQTX=(x_1,\,x_2,\,\cdots,\,x_n)\LAT$，$\LQTY=(y_1,\,y_2,\,\cdots,\,y_n)\LAT$，命$d=\LQTnorm{\LQTX-\LQTY}$，即可得普通距离．
+\end{booktext}

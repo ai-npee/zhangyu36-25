@@ -1,0 +1,61 @@
+% Printed p251 = physical PDF p268. Finishes example 10.24 and leaves example 10.26 open.
+故所求面积的表达式为
+\[
+S(x)=\int_0^x\frac{2(1-x^2)}{x}X\,\mathrm dX+
+\int_x^1 2(1-X^2)\,\mathrm dX
+=\frac43-x-\frac13x^3.
+\]
+\bookproseparagraph （2）由\booknavigationlink{sem-c10-ex24-solution-one}{（1）}得，$S_1(t)=\dfrac43-\cos t-\dfrac13\cos^3t$，于是
+\[
+S_1'(t)=\sin t(1+\cos^2t),\quad
+S_1''(t)=\cos t(3\cos^2 t-1),\quad
+S_1'''(t)=\sin t(1-9\cos^2t).
+\]
+\bookproseparagraph 令 $S_1''(t)=0$，得 $\cos^2t_0=\dfrac13$，$\sin^2t_0=\dfrac23$，$S_1'''(t_0)<0$，
+故 $x=\dfrac{\sqrt3}3$，$y=\dfrac43$，即 $\dfrac{\mathrm dS_1}{\mathrm dt}$ 取得最大值时点 $P$ 的坐标为
+$\left(\dfrac{\sqrt3}3,\dfrac43\right)$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-25]
+求曲线 $y^2=(1-x^2)^3$ 所围图形的面积。
+\bookrole{解}\booknavigationlink{sem-c10-ex25-own-figure}{如图所示}，图形关于 $x$ 轴、$y$ 轴均对称，则所求面积为
+\begin{center}\IntGeomNavFigure{sem-c10-ex25-own-figure}{\IntGeomTenLens}\end{center}
+\[
+\begin{aligned}
+S&=4\int_0^1(1-x^2)^{\frac32}\,\mathrm dx
+\booklongequal{x=\sin t}4\int_0^{\frac\pi2}\cos^4t\,\mathrm dt\\
+&=4\cdot\frac34\cdot\frac12\cdot\frac\pi2=\frac34\pi.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-10-26]
+求曲线 $y=x\sqrt{4x-x^2}$ 在区间 $[0,4]$ 上与 $x$ 轴所围图形绕 $y$ 轴旋转一周所得的旋转体的体积。
+\bookrole{解}\textbf{法一}
+\[
+\begin{aligned}
+V_y&=2\pi\int_0^4xy\,\mathrm dx
+=2\pi\int_0^4x^2\sqrt{4x-x^2}\,\mathrm dx
+=2\pi\int_0^4x^2\sqrt{(4-x)x}\,\mathrm dx\\
+&\booklongequal{x=4\sin^2t}2\pi\int_0^{\frac\pi2}16\sin^4t\cdot2\cos t
+  \cdot2\sin t\cdot8\sin t\cdot\cos t\,\mathrm dt\\
+&=2^{10}\pi\int_0^{\frac\pi2}\sin^6t\cdot\cos^2t\,\mathrm dt
+=2^{10}\pi\int_0^{\frac\pi2}(\sin^6t-\sin^8t)\,\mathrm dt\\
+&=2^{10}\pi\left(\frac56\cdot\frac34\cdot\frac12-
+  \frac78\cdot\frac56\cdot\frac34\cdot\frac12\right)\cdot\frac\pi2=20\pi^2.
+\end{aligned}
+\]
+\noindent\textbf{法二}
+\[
+\begin{aligned}
+V_y&=2\pi\int_0^4xy\,\mathrm dx
+=2\pi\int_0^4 x^2\sqrt{4-(x-2)^2}\,\mathrm dx\\
+&\booklongequal{x-2=2\sin t}2\pi\int_{-\frac\pi2}^{\frac\pi2}
+ 4(1+\sin t)^2\cdot2\cos t\cdot2\cos t\,\mathrm dt\\
+&=2^5\pi\int_{-\frac\pi2}^{\frac\pi2}(1+2\sin t+\sin^2t)\cos^2t\,\mathrm dt
+ =2^5\pi\int_{-\frac\pi2}^{\frac\pi2}(1+\sin^2t)\cos^2t\,\mathrm dt\\
+&=2^6\pi\int_0^{\frac\pi2}(1+\sin^2t)(1-\sin^2t)\,\mathrm dt
+ =2^6\pi\int_0^{\frac\pi2}(1-\sin^4t)\,\mathrm dt
+\end{aligned}
+\]

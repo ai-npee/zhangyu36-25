@@ -1,0 +1,54 @@
+% Original physical 393 / printed 376. The actual preceding page leaves ONLY Ex.14.17 open.
+\[
+ {}=\frac{\ln2}{2}
+ \left.\left(\frac1{\sqrt3}\arctan\frac{\tan\theta}{\sqrt3}\right)\right|_0^{\frac\pi3}
+ =\frac{\sqrt3\ln2}{24}\pi.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-14-18]
+设函数 $f(x,y)$ 具有连续偏导数，记 $D_\delta=\{(x,y)\mid\delta^2\le x^2+y^2\le1\}$。
+当 $x^2+y^2=1$ 时，$f(x,y)=0$，$f(0,0)=a$。记 $g(r,\theta)=f(r\cos\theta,r\sin\theta)$。
+\begin{bookquestions}[label=（\arabic*）]
+\item 计算 $r\cdot\dfrac{\partial g(r,\theta)}{\partial r}$；
+\item 计算 $\displaystyle\lim_{\delta\to0^+}\iint\limits_{D_\delta}
+ \frac{x\frac{\partial f(x,y)}{\partial x}+y\frac{\partial f(x,y)}{\partial y}}{x^2+y^2}\,\mathrm dx\,\mathrm dy$。
+\end{bookquestions}
+\bookrole{解}令 $\bookpiecewise{x=r\cos\theta,&\\y=r\sin\theta,&}$ 则
+\par\smallskip\noindent\hspace*{\BookRoleIndent}（1）\quad
+\(\displaystyle\begin{aligned}[t]
+ r\cdot\frac{\partial g(r,\theta)}{\partial r}
+ &=r\cdot\frac{\partial}{\partial r}[f(r\cos\theta,r\sin\theta)]
+  =\DoubleFourteenPolarChainCue\\
+ &=x\frac{\partial f(x,y)}{\partial x}+y\frac{\partial f(x,y)}{\partial y}.
+\end{aligned}\)\par\smallskip
+\noindent\hspace*{\BookRoleIndent}（2）\quad
+\(\displaystyle\begin{aligned}[t]
+ &\iint\limits_{D_\delta}\frac{x\frac{\partial f(x,y)}{\partial x}+y\frac{\partial f(x,y)}{\partial y}}
+ {x^2+y^2}\,\mathrm dx\,\mathrm dy\\
+ &\quad=\int_0^{2\pi}\mathrm d\theta\int_\delta^1
+ \frac{r\frac{\partial g(r,\theta)}{\partial r}}{r^2}\cdot r\,\mathrm dr
+ =\int_0^{2\pi}\mathrm d\theta\int_\delta^1\frac{\partial g(r,\theta)}{\partial r}\,\mathrm dr\\[.5em]
+ &\quad=\int_0^{2\pi}\DoubleFourteenBoundaryDifferenceCue\,\mathrm d\theta\\[.45em]
+ &\quad=\int_0^{2\pi}\left[\DoubleFourteenZeroBoundaryCue-f(\delta\cos\theta,\delta\sin\theta)\right]\,\mathrm d\theta
+ =-\int_0^{2\pi}f(\delta\cos\theta,\delta\sin\theta)\,\mathrm d\theta\\[.9em]
+ &\quad=-2\pi f(\delta\cos\xi,\delta\sin\xi),
+\end{aligned}\)\par
+其中 $0<\xi<2\pi$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为函数 $f(x,y)$ 在 $(0,0)$ 处连续，所以
+\[
+\begin{aligned}
+ &\lim_{\delta\to0^+}\iint\limits_{D_\delta}
+ \frac{x\frac{\partial f(x,y)}{\partial x}+y\frac{\partial f(x,y)}{\partial y}}{x^2+y^2}\,\mathrm dx\,\mathrm dy\\
+ &\qquad=-2\pi\lim_{\delta\to0^+}f(\delta\cos\xi,\delta\sin\xi)
+ =-2\pi f(0,0)=-2\pi a.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\DoubleFourteenSubsection{methods-change}{二重积分的换元法}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 二重积分亦有和定积分一脉相承的换元法，有时很有用，现介绍于此，供参考，若能够用上，可直接使用，不必证明。
+\end{bookcjkbody}

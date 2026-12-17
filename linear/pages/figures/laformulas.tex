@@ -1,0 +1,53 @@
+% Shared mathematical objects: same source in the overview and the exposition.
+\newcommand\LAma[1]{\bookvector{#1}}
+\newcommand\LAcompact[1]{{\setlength{\arraycolsep}{2.1bp}#1}}
+\newcommand\LAA{\LAma A}\newcommand\LAB{\LAma B}\newcommand\LAC{\LAma C}\newcommand\LAD{\LAma D}
+\newcommand\LAE{\LAma E}\newcommand\LAO{\LAma O}
+\newcommand\LAal{\LAma\alpha}\newcommand\LAbe{\LAma\beta}
+\newcommand\LAT{^{\mathrm T}}
+\newcommand\LAZ{\symbf{0}}
+\newcommand\LAcol[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand\LAm[4]{\begin{bmatrix}#1&#2\\#3&#4\end{bmatrix}}
+\newcommand\LAd[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand\LAblock{\LAm\LAA\LAB\LAC\LAD}
+\newcommand\LASchur{\LAD-\LAC\LAA^{-1}\LAB}
+\newcommand\LAswapR{\LAm\LAO{\LAE_{n-r}}{\LAE_r}\LAO}
+\newcommand\LAswapC{\LAm\LAO{\LAE_r}{\LAE_{n-r}}\LAO}
+\newcommand\LAdiagK{\LAm{k_1\LAE_r}\LAO\LAO{k_2\LAE_{n-r}}}
+\newcommand\LAelimR{\LAm{\LAE_r}\LAO{-\LAC\LAA^{-1}}{\LAE_{n-r}}}
+\newcommand\LAelimC{\LAm{\LAE_r}{-\LAA^{-1}\LAB}\LAO{\LAE_{n-r}}}
+\newcommand\LAschurRowSwap{\LAswapR\LAblock=\LAm\LAC\LAD\LAA\LAB.}
+\newcommand\LAschurColSwap{\LAblock\LAswapC=\LAm\LAB\LAA\LAD\LAC.}
+\newcommand\LAschurBothSwap{\LAswapR\LAblock\LAswapC=\LAm\LAD\LAC\LAB\LAA.}
+\newcommand\LAschurRowMul{\LAdiagK\LAblock=\LAm{k_1\LAA}{k_1\LAB}{k_2\LAC}{k_2\LAD}.}
+\newcommand\LAschurColMul{\LAblock\LAdiagK=\LAm{k_1\LAA}{k_2\LAB}{k_1\LAC}{k_2\LAD}.}
+\newcommand\LAschurBothMul{\LAdiagK\LAblock\LAdiagK=\LAm{k_1^2\LAA}{k_1k_2\LAB}{k_1k_2\LAC}{k_2^2\LAD}.}
+\newcommand\LAschurRowAdd{\LAelimR\LAblock=\LAm\LAA\LAB\LAO\LASchur.}
+\newcommand\LAschurColAdd{\LAblock\LAelimC=\LAm\LAA\LAO\LAC\LASchur.}
+\newcommand\LAschurBothAdd{\LAelimR\LAblock\LAelimC=\LAm\LAA\LAO\LAO\LASchur}
+\newcommand\LAvand{\begin{vmatrix}1&1&1&\cdots&1\\x_1&x_2&x_3&\cdots&x_n\\x_1^2&x_2^2&x_3^2&\cdots&x_n^2\\\vdots&\vdots&\vdots&&\vdots\\x_1^{n-1}&x_2^{n-1}&x_3^{n-1}&\cdots&x_n^{n-1}\end{vmatrix}
+=\prod\limits_{1\leq i<j\leq n}(x_j-x_i)}
+\newcommand\LArise{\mathinner{\mkern1mu\raise0pt\hbox{.}\mkern2mu\raise.28em\hbox{.}\mkern2mu\raise.56em\hbox{.}\mkern1mu}}
+\newcommand\LAXeven{\begin{vmatrix}a&&&&&b\\&\ddots&&&\LArise&\\&&a&b&&\\&&b&a&&\\&\LArise&&&\ddots&\\b&&&&&a\end{vmatrix}_{2n}=(a^2-b^2)^n.}
+\newcommand\LAXgeneral{\begin{vmatrix}a_1&&&&&b_1\\&\ddots&&&\LArise&\\&&a_k&b_k&&\\&&b_{k+1}&a_{k+1}&&\\&\LArise&&&\ddots&\\b_{2k}&&&&&a_{2k}\end{vmatrix}_{2k}
+=\prod\limits_{i=1}^k(a_i a_{2k+1-i}-b_i b_{2k+1-i})}
+\newcommand\LAtriDet{\begin{vmatrix}a&b&&\\c&\ddots&\ddots&\\&\ddots&\ddots&b\\&&c&a\end{vmatrix}_n}
+\newcommand\LAtriCases{\left\{\begin{array}{@{}ll@{}}(n+1)\left(\dfrac a2\right)^n,&a^2=4bc,\\[6bp]
+\dfrac{\left(a+\sqrt{a^2-4bc}\right)^{n+1}-\left(a-\sqrt{a^2-4bc}\right)^{n+1}}{2^{n+1}\sqrt{a^2-4bc}},&a^2\ne4bc\end{array}\right.}
+\newcommand\LAsymDet{\begin{vmatrix}a&b&\cdots&b\\c&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&b\\c&\cdots&c&a\end{vmatrix}_n}
+\newcommand\LAsymCases{\left\{\begin{array}{@{}ll@{}}[a+(n-1)b](a-b)^{n-1},& b=c,\\[5bp]
+\dfrac{b(a-c)^n-c(a-b)^n}{b-c},&b\ne c\end{array}\right.}
+\newcommand\LAtriPair{\begin{vmatrix}\alpha+\beta&\alpha\beta&&\\1&\ddots&\ddots&\\&\ddots&\ddots&\alpha\beta\\&&1&\alpha+\beta\end{vmatrix}_n}
+\newcommand\LAtriLong{\begin{vmatrix}a^2+ab&a^2b&0&\cdots&0&0\\1&a+b&ab&\cdots&0&0\\0&1&a+b&\cdots&0&0\\\vdots&\vdots&\vdots&&\vdots&\vdots\\0&0&0&\cdots&a+b&ab\\0&0&0&\cdots&1&a+b\end{vmatrix}_n}
+\newcommand\LAtriShort{\begin{vmatrix}a+b&ab&&&\\1&a+b&ab&&\\&\ddots&\ddots&\ddots&\\&&\ddots&\ddots&ab\\&&&1&a+b\end{vmatrix}_n}
+\newcommand\LAhollow{\begin{vmatrix}0&1&\cdots&1\\1&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&1\\1&\cdots&1&0\end{vmatrix}_n}
+\newcommand\LAones{\LAcol{1\\1\\\vdots\\1}}
+\newcommand\LArank{\left|\LAA+\LAal\LAbe\LAT\right|}
+\newcommand\LArankR{\left|\LAA\right|(1+\LAbe\LAT\LAA^{-1}\LAal)}
+\newcommand\LAprodLeft{\begin{bmatrix}a_1&1\\a_2&1\\\vdots&\vdots\\a_n&1\end{bmatrix}}
+\newcommand\LAprodSum{\begin{bmatrix}a_1+b_1&a_1+b_2&\cdots&a_1+b_n\\a_2+b_1&a_2+b_2&\cdots&a_2+b_n\\\vdots&\vdots&&\vdots\\a_n+b_1&a_n+b_2&\cdots&a_n+b_n\end{bmatrix}=\LAprodLeft\begin{bmatrix}1&1&\cdots&1\\b_1&b_2&\cdots&b_n\end{bmatrix}}
+\newcommand\LAprodAffine{\begin{bmatrix}a_1b_1+1&a_1b_2+2&\cdots&a_1b_n+n\\a_2b_1+1&a_2b_2+2&\cdots&a_2b_n+n\\\vdots&\vdots&&\vdots\\a_nb_1+1&a_nb_2+2&\cdots&a_nb_n+n\end{bmatrix}=\LAprodLeft\begin{bmatrix}b_1&b_2&\cdots&b_n\\1&2&\cdots&n\end{bmatrix}}
+\newcommand\LAprodGram{\begin{bmatrix}a_1^2+1&a_1a_2+1&\cdots&a_1a_n+1\\a_2a_1+1&a_2^2+1&\cdots&a_2a_n+1\\\vdots&\vdots&&\vdots\\a_na_1+1&a_na_2+1&\cdots&a_n^2+1\end{bmatrix}=\LAprodLeft\begin{bmatrix}a_1&a_2&\cdots&a_n\\1&1&\cdots&1\end{bmatrix}}
+\newcommand\LAfracGrid{2&1&1&1&1\\[5bp]1&\frac32&1&1&1\\[5bp]1&1&\frac43&1&1\\[5bp]1&1&1&\frac54&1\\[5bp]1&1&1&1&\frac65}
+\newcommand\LAfracDiag{1&&&&\\[5bp]&\frac12&&&\\[5bp]&&\frac13&&\\[5bp]&&&\frac14&\\[5bp]&&&&\frac15}
+\newcommand\LArowdet[3]{\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\\vdots&\vdots&&\vdots\\#1&#2&\cdots&#3\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}}

@@ -1,0 +1,56 @@
+% Source page: pages-196
+\bookneedspace{204mm}
+\bookpartheading{\ImproperEightConcreteTitle}
+\setcounter{section}{0}\setcounter{subsection}{0}
+\bookmethod[15mm]{三向解题法}
+
+\begin{bookguidedmap}{172}
+\node[guidehead,guidefilled,minimum width=93mm,minimum height=13mm] (goal) at (92,0)
+ {\BookResearchCounterpart{c08-concrete-improper}{\ImproperEightConcreteTitle}};
+\bookmapgoalprompt{goal}
+\node[guideprimary,guidefilled,minimum width=43mm] (transform) at (92,17)
+ {\booknavigationlink{improper8_transform_body}{恒等变形}};
+\bookmapdetailprompt{transform}
+\node[guideprimary,guidefilled,minimum width=58mm] (base) at (92,34)
+ {向 $\displaystyle\int\frac1{x^p}\,\mathrm dx,\ \int\frac{\ln x}{x^p}\,\mathrm dx$ 靠近};
+\draw[guideedge] (goal.south)--(transform.north) (transform.south)--(base.north);
+\node[guidepanel] (split) at (23,61) {\parbox{25mm}{\raggedright
+ \bookmapcircled{1}积分可拆性。\\
+ $\displaystyle\int_a^b f(x)\,\mathrm dx$\\[.28em]
+ $\displaystyle=\int_a^c f(x)\,\mathrm dx+$\\[.28em]
+ $\displaystyle\int_c^b f(x)\,\mathrm dx$}};
+\node[guidepanel] (denom) at (56,61) {\parbox{26mm}{\raggedright
+ \bookmapcircled{2}分母设置法。\\[.25em]
+ 如 $x^p=\dfrac1{x^{-p}}$，\\[.5em]
+ $\ln^q x=\dfrac1{\ln^{-q}x}$}};
+\node[guidepanel] (sub) at (88,61) {\parbox{21mm}{\raggedright
+ \bookmapcircled{3}换元法。\\
+ 如 $1-x=t$，\\
+ $\ln x=t$}};
+\node[guidepanel] (equiv) at (119,61) {\parbox{24mm}{\raggedright
+ \bookmapcircled{5}等价代换。\\
+ 如当 $x\to0$ 时，\\
+ $\ln(1+x)\sim x$，\\
+ $\arctan x\sim x$}};
+\node[guidepanel] (abs) at (150,61) {\parbox{20mm}{\raggedright
+ \bookmapcircled{6}加绝对值，用绝对值判敛法}};
+\node[guidepanel] (parts) at (110,108) {\parbox{85mm}{\raggedright
+ \centering\bookmapcircled{4}分部积分法。\par
+ \raggedright 如 $\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,\mathrm dx
+ =-\left.\frac{\cos x}{x}\right|_1^{+\infty}
+ -\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx
+ =\cos1-\!\!\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx$，\\[.2em]
+ $\displaystyle\ImproperEightAbsBound$，故\\[.2em]
+ $\displaystyle\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx$ 绝对收敛，从而
+ $\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,\mathrm dx$ 收敛}};
+\draw[guideedge] (base.south)--(92,55) (23,55)--(150,55);
+\foreach \n in {split,denom,sub,equiv,abs}{\draw[guideedge] (\n.north)--(\n.north |- 92,55);}
+\draw[guideedge] (103,55)--(103,101)--(110,101)--(parts.north);
+\draw[guideedge] (split.south)--(23,161) (denom.south)--(56,161)
+ (sub.south)--(88,103)--(63,103)--(63,161)
+ (equiv.south)--(119,103)--(157,103)--(157,161)
+ (abs.south)--(150,98)--(162,98)--(162,161)
+ (parts.south)--(110,161) (23,161)--(162,161) (92,161)--(92,165);
+\node[guidedetail] (discard) at (92,165) {抹去无关因式};
+\draw[guideedge] (discard.south)--(92,177);
+\end{bookguidedmap}

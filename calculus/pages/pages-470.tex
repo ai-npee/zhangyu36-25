@@ -1,0 +1,55 @@
+% 原印470（供源物理487），例17.8同一小问与完整弧长推导。
+\item 质点 $B$ 到达质点 $A$ 的时间。
+\end{bookquestions}
+\bookrole{解}\bookanswerstep 气味变化最快的方向，即 $f(x,y,z)$ 的梯度方向，即
+\[
+\MultiPrepGrad f=\left(\MultiPrepPD f x,\MultiPrepPD f y,\MultiPrepPD f z\right)
+ =10^{-4}\mathrm e^{-\frac{x^2+2y^2+z^2}{10^4}}(-2x,-4y,-2z).
+\]
+
+设质点 $B$ 的运动轨迹方程为 $L:\MultiPrepCurveParam$ 则 $L$ 的切向量
+$(x'_t,y'_t,z'_t)\parallel\MultiPrepGrad f$，即
+\[
+\frac{x'_t}{-2x}=\frac{y'_t}{-4y}=\frac{z'_t}{-2z},
+\]
+也即
+\[
+\frac{\mathrm dx}{-2x}=\frac{\mathrm dy}{-4y}=\frac{\mathrm dz}{-2z}.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 对于 $\dfrac{\mathrm dx}{-2x}=\dfrac{\mathrm dy}{-4y}$，有
+$\displaystyle\int\dfrac1x\,\mathrm dx=\int\dfrac1{2y}\,\mathrm dy$，得
+$\ln x+\ln C_1=\ln y^{\frac12}$，即 $y=C_1^2x^2$。
+
+\bookproseparagraph 又当 $x=1$ 时，$y=\dfrac12$，故 $C_1^2=\dfrac12$，于是 $y=\dfrac12x^2$。
+
+\bookproseparagraph 对于 $\dfrac{\mathrm dx}{-2x}=\dfrac{\mathrm dz}{-2z}$，有
+$\displaystyle\int\dfrac1x\,\mathrm dx=\int\dfrac1z\,\mathrm dz$，得
+$\ln x+\ln C_2=\ln z$，即 $z=C_2x$。
+
+\bookproseparagraph 又当 $x=1$ 时，$z=1$，故 $C_2=1$，于是 $z=x$。
+
+\bookproseparagraph 综上所述，$L$ 为
+$\begin{cases}x=x,\\ y=\dfrac12x^2,\\z=x,\end{cases}$ 其中 $0\le x\le1$。
+\end{bookcjkbody}
+
+\bookanswerstep 由\MultiPrepStepRef{1}，曲线 $L$ 的长度为
+\[
+\begin{aligned}
+s
+ &=\int_0^1\sqrt{1+(y'_x)^2+(z'_x)^2}\,\mathrm dx=\int_0^1\sqrt{2+x^2}\,\mathrm dx\\
+ &=\left.x\cdot\sqrt{2+x^2}\right|_0^1-\int_0^1\frac{x^2}{\sqrt{2+x^2}}\,\mathrm dx
+ =\sqrt3-\int_0^1\frac{2+x^2-2}{\sqrt{2+x^2}}\,\mathrm dx\\
+ &=\sqrt3-\int_0^1\sqrt{2+x^2}\,\mathrm dx+2\int_0^1\frac1{\sqrt{2+x^2}}\,\mathrm dx\\
+ &=\sqrt3-\int_0^1\sqrt{2+x^2}\,\mathrm dx+
+ \left.2\ln\big(x+\sqrt{2+x^2}\big)\right|_0^1\\
+ &=\sqrt3-\int_0^1\sqrt{2+x^2}\,\mathrm dx+2\ln(1+\sqrt3)-\ln2,
+\end{aligned}
+\]
+则
+\[
+\int_0^1\sqrt{2+x^2}\,\mathrm dx=\frac{\sqrt3}2+\ln(1+\sqrt3)-\frac12\ln2.
+\]
+故质点 $B$ 到达质点 $A$ 所用的时间为 $\dfrac{\sqrt3}2+\ln(1+\sqrt3)-\dfrac12\ln2\ \mathrm{min}$。
+\end{bookexample}
+

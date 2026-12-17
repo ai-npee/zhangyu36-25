@@ -1,0 +1,32 @@
+% 印133，物理149。例8.12的结论，第三种同时对角化，例8.13续下页。
+\Needspace{62mm}
+\LAeq[5]{\LAma R\LAT\,(\LSimQ\LAT\LAB\LSimQ)\,\LAma R=\LSimD.}
+\par\addvspace{6bp}又$\LAma R\LAT\,(\LSimQ\LAT\LAA\LSimQ)\,\LAma R=\LAE$，故令$\LSimP=\LSimQ\LAma R$，即有$\LSimP\LAT\LAB\LSimP=\LSimD$．
+\LArow[5]{\hspace*{2em}又\hfill$\displaystyle\begin{aligned}[t]
+\LSimP\LAT\,(\lambda\LAA-\LAB)\,\LSimP&=\lambda\LSimP\LAT\LAA\LSimP-\LSimP\LAT\LAB\LSimP\\
+&=\lambda\LAma R\LAT\LSimQ\LAT\LAA\LSimQ\LAma R-\LSimP\LAT\LAB\LSimP\\
+&=\lambda\LAE-\LSimP\LAT\LAB\LSimP\\[4bp]
+&=\LSBDiii{\lambda-\lambda_1}{\ddots}{\lambda-\lambda_n},
+\end{aligned}$\hfill\null}
+\LArow[5]{故$\lambda_i$为$|\lambda\LAA-\LAB|=0$的根，也即$|\LAA||\lambda_i\LAE-\LAA^{-1}\LAB|=0$，由$|\LAA|\ne0$，则$\lambda_i$为$|\lambda\LAE-\LAA^{-1}\LAB|=0$的根，即$\lambda_i$为$\LAA^{-1}\LAB$的特征值．}
+\end{bookproof}
+\end{bookexample}
+\medskip
+\Needspace{4\baselineskip}
+\LSBpoint{both_3}{若$\LinearTinyMathNode{ls-sim133-fa}{f(\LAA)}\LinearTinyMathNode{ls-sim133-gb}{g(\LAB)}=\LAE$，$\LSimA\Rightarrow$存在可逆矩阵$\LSimP$，使得$\LSimP^{-1}\LAA\LSimP$，$\LSimP^{-1}\LAB\LSimP$同时对角化，其中$g(\lambda)\ne0$，}
+\LArow[5]{如$\LAA\LAB=\LAA-\LAB\Rightarrow\LinearTinyMathNode{ls-sim133-ae}{(\LAA+\LAE)}\LinearTinyMathNode{ls-sim133-eb}{(\LAE-\LAB)}=\LAE$．\tikz[remember picture,overlay]{\draw[latip] (ls-sim133-fa.south) to[out=-45,in=145] ([yshift=1.7bp]ls-sim133-ae.north west);\draw[latip] (ls-sim133-gb.south) to[out=-40,in=145] ([yshift=1.7bp]ls-sim133-eb.north west);}}
+\begin{bookexample}[ex_sim_13]
+设$\LAA$，$\LAB$为$n$阶方阵，$\LAA\LAB=\LAA-\LAB$，$\LAA$可相似对角化，证明存在可逆矩阵$\LSimP$，使得$\LSimP^{-1}\LAA\LSimP$，$\LSimP^{-1}\LAB\LSimP$同时对角化．
+\begin{bookproof}
+由$\LAA\LAB=\LAA-\LAB$，有$(\LAA+\LAE)\,(\LAE-\LAB)=\LAE$，且$|\LAA+\LAE|\ne0$，$-1$不是$\LAA$的特征值．
+
+\medskip 由$\LAA$可相似对角化，即存在可逆矩阵$\LSimP$，使$\LSimP^{-1}\LAA\LSimP=\LSimL=\LSimD$，且
+\newcommand\LSFinvdiag[1]{\begin{bmatrix}
+#1\dfrac1{\lambda_1+1}&&&\\[5bp]
+&#1\dfrac1{\lambda_2+1}&&\\[5bp]&&\ddots&\\[4bp]
+&&&#1\dfrac1{\lambda_n+1}\end{bmatrix}}
+\LAeq[8]{\LSimP^{-1}(\LAA+\LAE)^{-1}\LSimP=\LSFinvdiag{},\quad\lambda_i+1\ne0,\ i=1,\,2,\,\cdots,\,n.}
+\par\addvspace{4bp}又$\LAB=\LAE-(\LAA+\LAE)^{-1}$，于是
+\LAeq[2]{\begin{aligned}\LSimP^{-1}\LAB\LSimP&=\LSimP^{-1}[\LAE-(\LAA+\LAE)^{-1}]\LSimP\\
+&=\LAE-\LSimP^{-1}(\LAA+\LAE)^{-1}\LSimP
+\end{aligned}}

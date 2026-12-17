@@ -1,0 +1,40 @@
+% Source page: pages-093
+$f'(x_0)\ne0$，则 $|f(x)|$ 在 $x_0$ 处必不可导。反过来说，反例同（1）。
+
+\bookproseparagraph 现在，试试看，你应该可以清楚回答了：若 $f(x)$ 在 $x_0$ 处可导，且 $f(x_0)\ne0$，则 $|f(x)|$ 在 $x_0$ 处必可导，如图（k），图（l）所示。
+\[
+\DiffMicroPoints{k}{abovewide}\qquad\qquad\DiffMicroPoints{l}{belowwide}
+\]
+
+\bookproseparagraph 提示：对于连续或可导函数，只要 $f(x_0)\mathrel{\substack{>\\(<)}}0$，无论 $f(x_0)$ 与 $0$ 的距离有多小，它旁边相依相偎的 $f(x)$ 一定 $\mathrel{\substack{>\\(<)}}0$，考研中常用这一点。
+\end{booknote}
+\end{bookcjkbody}
+
+\begin{bookexample}[example-3-6]
+设函数 $f(x)$ 处处可导，$f(0)=-1$，$f'(0)=1$，令 $g(x)=|f(x-1)|$，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$g(x)$ 在 $x=0$ 处必可导}{$g(x)$ 在 $x=0$ 处必不可导}
+  {$g(x)$ 在 $x=1$ 处必可导}{$g(x)$ 在 $x=1$ 处必不可导}
+\bookrole{解}应选（C）。
+
+因为 $f(x)$ 处处可导，$g(x)=|f(x-1)|$ 可能不可导的点有且仅有 $f(x-1)=0$ 的点，而当 $x=0$ 时，$f(0-1)$ 的值不得而知，故 $g(x)$ 可能可导也可能不可导；当 $x=1$ 时，$f(1-1)=f(0)\ne0$，所以 $g(x)$ 在 $x=1$ 处必可导。
+\end{bookexample}
+
+\DiffMajorHeading{4}{导函数的性质}{导函数 $f'(x)$ 的性质}
+
+\begin{bookcjkbody}
+\bookproseparagraph 导函数 $f'(x)$ 有一些独有的性质，难于理解，故详细分析于下。
+
+\begin{bookquestions}[series=diffDerivative,bookcjkinlinegrid]
+\item \BookDetailBookmark{c03-derivative-continuity}{（1）导函数极限与连续性}\textbf{如果导函数 $f'(x)$ 存在，当导函数在一点极限存在时，导函数在这一点必连续。}
+
+对比函数就会知道，如果函数在一点极限存在时，并不能得出函数在这一点连续的结论。
+
+导函数之所以有这个特性，而函数没有，归根结底是因为导函数存在，就是说函数可导，是指那些点相依相偎充分靠近，也就是说，导函数如果存在，它天生就是点点相依相偎的，而函数存在，只是说每个点都在那里，也就是在那里而已，它们无牵无挂，所以不要只记住导函数也是函数，更要记住，导函数是性质极强的函数。导函数在这一点存在（事实上函数在这一点连续就够了），就能保证点点相依相偎。那么，如果导函数在一点存在，且它在这一点的极限值也存在时，必等于这一点的导数值，也就是说导函数在这一点必连续。
+
+所以可以继续思考下去，得到微积分里极为重要的一个结论：
+\item \BookDetailBookmark{c03-derivative-first-kind}{（2）导函数与第一类间断点}\textbf{如果导函数在一点存在，则这一点一定不会是导函数的第一类间断点。}
+
+对比函数，函数在一点存在，可以是第一类间断点。
+
+为什么？因为导函数在一点存在，讨论它在这一点是不是第一类间断点，关键是看在导函数左右极%

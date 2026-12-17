@@ -1,0 +1,69 @@
+% Ten exact earlier task counterparts, audited at original scan physical
+% 307/313/316/319/335/345/349/363/397/415 against the original overview.
+% This umbrella-only adapter neither rewrites chapter pages nor invents titles.
+\BookFrontRegisterTarget{research-c12-physical}{book2025-body-research-c12-physical}
+\BookFrontRegisterTarget{research-c12-economic}{book2025-body-research-c12-economic}
+\BookFrontRegisterTarget{research-c13-bivariate-limit}{book2025-body-research-c13-bivariate-limit}
+\BookFrontRegisterTarget{research-c13-bivariate-properties}{book2025-body-research-c13-bivariate-properties}
+\BookFrontRegisterTarget{research-c13-partial-total}{book2025-body-research-c13-partial-total}
+\BookFrontRegisterTarget{research-c13-pde}{book2025-body-research-c13-pde}
+\BookFrontRegisterTarget{research-c13-extrema}{book2025-body-research-c13-extrema}
+\BookFrontRegisterTarget{research-c14-double-integral}{book2025-body-research-c14-double-integral}
+\BookFrontRegisterTarget{research-c15-ode-solution}{book2025-body-research-c15-ode-solution}
+\BookFrontRegisterTarget{research-c15-ode-model}{book2025-body-research-c15-ode-model}
+
+% Give the visible-view landing its own real north-west location. Use the
+% audited existing card renderer for the return hit area, suppressing only
+% its default baseline destination in this local scope.
+\newcommand{\BookEarlierResearchMapCard}[2]{%
+  \begin{scope}[overlay]%
+    \node[inner sep=0,outer sep=0,anchor=west]
+      at ([xshift=1.8bp,yshift=-10bp]#2.north west)
+      {\BookFrontExactNavigationAnchor{book2025-body-research-#1}{book2025-body-research-#1}};%
+  \end{scope}%
+  \begingroup
+    \renewcommand{\BookFrontExactNavigationAnchor}[2]{}%
+    \BookResearchMapCard{#1}{#2}%
+  \endgroup}
+\ExplSyntaxOn
+% The legacy inactive front anchor for this composite task was on the
+% central baseline, hiding the first formula and title line on return.
+% Preserve its visible card and label, but raise this ONE named anchor.
+\cs_new_eq:NN \gaoshu_earlier_saved_exact_anchor:nn \BookFrontExactNavigationAnchor
+\cs_set_protected:Npn \BookFrontExactNavigationAnchor #1#2
+  {
+    \str_if_eq:nnTF {#1}{book2025-overview-research-c13-bivariate-limit}
+      { \raisebox{24bp}[0pt][0pt]{\gaoshu_earlier_saved_exact_anchor:nn {#1}{#2}} }
+      { \gaoshu_earlier_saved_exact_anchor:nn {#1}{#2} }
+  }
+\prop_new:N \g_gaoshu_earlier_research_drawn_prop
+\cs_new_protected:Npn \gaoshu_mark_earlier_research_map:nn #1 #2
+  {
+    \prop_if_in:NnTF \g_gaoshu_earlier_research_drawn_prop {#1}
+      { \PackageError{bookfront}{Duplicate~audited~earlier~map~root~'#1'}{Inspect~the~source~map~boundary.} }
+      {
+        \prop_gput:Nnn \g_gaoshu_earlier_research_drawn_prop {#1}{#2}
+        \BookEarlierResearchMapCard{#1}{#2}
+      }
+  }
+\AddToHook{env/bookguidedmap/end}[bookfront-12-15-native-roots]
+  {
+    \int_case:nn {\g_gaoshu_research_true_source_int}
+      {
+        {290}{\gaoshu_mark_earlier_research_map:nn {c12-physical}{goal}}
+        {296}{\gaoshu_mark_earlier_research_map:nn {c12-economic}{econ-goal}}
+        {299}{\gaoshu_mark_earlier_research_map:nn {c13-bivariate-limit}{lim-goal}}
+        {302}{\gaoshu_mark_earlier_research_map:nn {c13-bivariate-properties}{prop-goal}}
+        {318}{\gaoshu_mark_earlier_research_map:nn {c13-partial-total}{P3goal}}
+        {328}{\gaoshu_mark_earlier_research_map:nn {c13-pde}{goal}}
+        {332}{\gaoshu_mark_earlier_research_map:nn {c13-extrema}{goal}}
+        {346}{\gaoshu_mark_earlier_research_map:nn {c14-double-integral}{goal}}
+        {380}{\gaoshu_mark_earlier_research_map:nn {c15-ode-solution}{o15goal}}
+        {398}{\gaoshu_mark_earlier_research_map:nn {c15-ode-model}{mod-goal}}
+      }
+  }
+\AtEndDocument{
+  \int_compare:nNnF {\prop_count:N \g_gaoshu_earlier_research_drawn_prop} = {10}
+    { \PackageError{bookfront}{Audited~earlier~map~root~not~emitted}{Check~source~page~registration.} }
+}
+\ExplSyntaxOff

@@ -1,0 +1,15 @@
+% Replace neither the printed diagram nor its caption with a screenshot.
+\newcommand{\MultiThirteenSliceCounterexample}{%
+\begin{center}
+\begin{tikzpicture}[x=10.9mm,y=8.5mm,>=stealth,bookblue,line width=.55pt]
+ \draw[->](-1.8,0)--(2.15,0)node[below,inner sep=.6pt]{$x$};
+ \draw[->](0,-1.48)--(0,2.05)node[right,inner sep=.6pt]{$y$};
+ \draw(-1,1)--(1,1);
+ \fill(-1,1)circle(1.15pt)node[left,inner sep=1.8pt]{$(-1,1)$};
+ \fill(1,1)circle(1.15pt)node[right,inner sep=1.8pt]{$(1,1)$};
+ \draw(0,0)rectangle(.072,1.50);
+ \draw[-{Stealth[length=2.1mm]}](0,1)--(-1.19,-1.04);
+\end{tikzpicture}
+\end{center}
+{\color{bookblue}\zhangyuHand\fontsize{9bp}{13bp}\selectfont
+ 点 $(0,1)$ 不在 $D$ 内，固定 $y$，在此线上的拉格朗日中值定理不成立。\par}}

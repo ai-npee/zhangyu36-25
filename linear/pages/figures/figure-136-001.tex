@@ -1,0 +1,50 @@
+% 惯性定理、配方法、正交变换：圈号锁定实际分支。
+\begin{lamap}{170}{1845}{177}
+\node[laleaf](r)at(760,211){\LQMhalf{results}{2}{重要结论}};
+\LQMTip{r}{14}
+\begin{scope}[every node/.append style={font=\LAsize{8.15}{13.1}}]
+\node[laleaf,anchor=north,text width=43mm](a)at(390,278){任何二次型$f=\LQf$均可通过\LQMdetail{forms_results_1}{配方法}（作可逆线性变换$\LQx=\LAC\LQy$）化成标准形$\LQstd k y$或规范形$\LQnorm y$};
+\node[laleaf,anchor=north,text width=36mm](b)at(730,278){任何二次型$f=\LQf$也可以通过\LQMdetail{forms_results_2}{正交变换}$\LQx=\LQQ\LQy$化成标准形$\LQstd\lambda y$};
+\node[laleaf,anchor=north,text width=39mm](c)at(1060,278){（\LQMdetail{forms_results_3}{惯性定理}）无论选取什么样的可逆线性变换，将二次型化成标准形或规范形，其正项个数$p$，负项个数$q$都是不变的，$p$称为正惯性指数，$q$称为负惯性指数};
+\end{scope}
+\LQMRail{r}{256}{a,b,c}
+\setcounter{laMapMain}{2}\setcounter{laMapSub}{0}
+\node[laroot](comp)at(714,572){\LQMHeading{complete}{配方法}{配方法}};
+\LQMGoal{comp}\LQMTip{comp}{14}
+\node[laleaf](s)at(381,671){\LQMSub{square}{含平方项}{含平方项}};
+\node[laleaf](ns)at(714,671){\LQMSub{nosquare}{不含平方项}{不含平方项}};
+\node[laleaf](ml)at(1049,671){\LQMSub{language}{矩阵语言}{矩阵语言}};
+\LQMRail{comp}{628}{s,ns,ml}
+\begin{scope}[every node/.append style={font=\LAsize{8.1}{12.5}}]
+\node[laleaf,anchor=north,text width=36mm](se)at(381,719){将某个变量的平方项及与其有关的混合项合并在一起，配成一个完全平方项．如法炮制，直到配完};
+\node[laleaf,anchor=north,text width=44.7mm](nse)at(714,719){创造平方项，如含有$x_1x_2$项，令\\$\LQnosq$使\mbox{$x_1x_2=y_1^2-y_2^2$}，出现平方项，再按含平方项的方法配方};
+\node[laleaf,anchor=north,text width=35mm](mle)at(1049,719){对实对称矩阵$\LAA$，必存在可逆矩阵$\LAC$，使得$\LAC\LAT\LAA\LAC=\LQL$，其中$\LQL$是对角矩阵};
+\end{scope}
+\LQMdown{s}{se}\LQMdown{ns}{nse}\LQMdown{ml}{mle}
+\setcounter{laMapMain}{3}\setcounter{laMapSub}{0}
+\node[laroot](orth)at(665,1074){\LQMHeading{orth}{正交变换法}{正交变换法}};
+\LQMGoal{orth}
+\node[laleaf](st)at(305,1174){\LQMIndex{steps}{基本步骤}};
+\node[laleaf](rv)at(559,1174){\LQMIndex{reverse}{反求参数，$\LAA$（或$f$）}};
+\node[laleaf](ex)at(802,1174){\LQMIndex{extrema}{最值问题}};
+\node[laleaf](ge)at(1065,1174){\LQMIndex{geometry}{几何应用（仅数学一）}};
+\LQMRail{orth}{1125}{st,rv,ex,ge}
+\node[laleaf](steps)at(627,1265){\LQMItem{steps}{基本步骤}};
+\begin{scope}[every node/.append style={font=\LAsize{8.05}{12.3}}]
+\node[laleaf,anchor=north,text width=25mm](s1)at(316,1353){\LQMSym{steps}1 在确定$\LAA$是实对称矩阵的条件下，求$\LAA$的特征值$\lambda_1$，$\lambda_2$，$\cdots$，$\lambda_n$};
+\node[laleaf,anchor=north,text width=23mm](s2)at(530,1353){\LQMSym{steps}2 求$\LAA$对应于特征值$\lambda_1$，$\lambda_2$，$\cdots$，$\lambda_n$的线性无关的特征向量$\LQxi_1$，$\LQxi_2$，$\cdots$，$\LQxi_n$};
+\node[laleaf,anchor=north,text width=27mm](s3)at(754,1353){\LQMSym{steps}3 将$\LQxi_1$，$\LQxi_2$，$\cdots$，$\LQxi_n$正交化（若需要的话）、单位化为$\LQeta_1$，$\LQeta_2$，$\cdots$，$\LQeta_n$};
+\node[laleaf,anchor=north,text width=44mm](s4)at(1051,1353){\LQMSym{steps}4 令$\LQQ=[\,\LQeta_1,\,\LQeta_2,\,\cdots,\,\LQeta_n\,]$，则$\LQQ$为正交矩阵，且$\LQQ^{-1}\LAA\LQQ=\LQQ\LAT\LAA\LQQ=\LQL$．于是\\[3bp]
+$f=\LQf\booklongequal{\LQx=\LQQ\LQy}(\LQQ\LQy)\LAT\LAA\,(\LQQ\LQy)$\\
+$=\LQy\LAT\LQQ\LAT\LAA\LQQ\LQy=\LQy\LAT\LQL\LQy$};
+\end{scope}
+\LQMRail{steps}{1332}{s1,s2,s3,s4}
+\node[laleaf](rev)at(481,1611){\LQMMathItem{reverse}{反求参数，A（或 f）}{反求参数，$\LAA$（或$f$）}};
+\node[lanote](x95)at(509,1679){\bookcrossref{ex_quad_5}{例9.5}};
+\draw[latip]([xshift=9mm]rev.south)to[bend left=28]([xshift=2bp]x95.east);
+\node[laleaf](ext)at(903,1611){\LQMItem{extrema}{最值问题}};
+\node[laleaf,anchor=north,font=\LAsize{8.3}{14.5}](extd)at(903,1676){若$\LAA$的特征值大小排序为$\lambda_1\le\lambda_2\le\cdots\le\lambda_n$，则\\
+\LQMSym{extrema}1 $\lambda_1\LQx\LAT\LQx\le\LQf\le\lambda_n\LQx\LAT\LQx$；\\
+\LQMSym{extrema}2 若$\LQx\LAT\LQx=1$，则$f_{\min}=\lambda_1$，$f_{\max}=\lambda_n$};
+\LQMdown{ext}{extd}
+\end{lamap}

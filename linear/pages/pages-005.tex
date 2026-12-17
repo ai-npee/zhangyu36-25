@@ -1,0 +1,31 @@
+% pages-005
+\LArow[7]{\LAparen{detsplit}行列式中某行（列）元素均是两个数之和，则可拆成两个行列式之和，即}\nobreak
+\LAeq{\LArowdet{a_{i1}+b_{i1}}{a_{i2}+b_{i2}}{a_{in}+b_{in}}=
+ \LArowdet{a_{i1}}{a_{i2}}{a_{in}}+\LArowdet{b_{i1}}{b_{i2}}{b_{in}}.}
+\LArow[7]{\LAparen{detprop}行列式中的两行（列）元素相等或对应成比例，则行列式为零．}
+\end{booknote}
+\LAmethod{metmat}{矩阵的初等变换法}
+\begin{bookcircleditems}
+\item\label{mrswap}互换矩阵中某两行（列）的位置．
+
+\item\label{mrmul}一个非零常数乘矩阵的某一行（列）．
+
+\item\label{mradd}将矩阵的某一行（列）的$k$倍加到另一行（列）．
+
+\end{bookcircleditems}
+\begin{booktext}
+以上三种变换称为矩阵的初等行（列）变换，且分别称为\textbf{互换、倍乘、倍加}初等行（列）变换．
+\end{booktext}
+\LAmethod{metschur}{分块矩阵的初等变换法（舒尔公式）}
+\begin{booktext}
+\LAcallout{4}{rswap}{\LAschurRowSwap}{90}{6}{将分块矩阵的第一、二行互换}
+\LAcallout{4}{cswap}{\LAschurColSwap}{26}{6}{将分块矩阵的第一、二列互换}
+\LAcallout{4}{bothswap}{\LAschurBothSwap}{137}{6}{综合使用上述\LAcircref{rswap}，\LAcircref{cswap}的手段}
+\LAcallout{4}{rmul}{\LAschurRowMul}{89}{6}{分块矩阵的第一行乘$k_1$倍，第二行乘$k_2$倍}
+\LAcallout{4}{cmul}{\LAschurColMul}{25}{6}{分块矩阵的第一列乘$k_1$倍，第二列乘$k_2$倍}
+\LAcallout{4}{bothmul}{\LAschurBothMul}{173}{9}{综合使用上述\LAcircref{rmul}，\LAcircref{cmul}的手段}
+\LArow[7]{\hspace*{2em}当$\LAA$可逆时，}
+\LAcallout{4}{radd}{\LAschurRowAdd}{106}{7}{将分块矩阵的第一行的$-\LAC\LAA^{-1}$倍\\加至第二行，使$\LAC$处为$\LAO$}
+\LAcallout{4}{cadd}{\LAschurColAdd}{28}{7}{将分块矩阵的第一列的$-\LAA^{-1}\LAB$倍\\加至第二列，使$\LAB$处为$\LAO$}
+\LAcallout{4}{bothadd}{\LAschurBothAdd.}{161}{9}{综合使用上述\LAcircref{radd}，\LAcircref{cadd}的手段}
+\end{booktext}

@@ -1,0 +1,63 @@
+% Source page: pages-044
+\item $1<\dfrac{\tan x}{x}<\dfrac4\pi$，$x\in\left(0,\dfrac\pi4\right)$。
+
+\item $\left(1+\dfrac1x\right)^x<e$，$x>0$。
+
+\item $x\ln x\ge-\dfrac1e$，$x>0$。
+
+\item $\left|\cos x\right|=\left|\sin\left(\dfrac\pi2-x\right)\right|\le\left|x-\dfrac\pi2\right|$。
+\end{bookcircleditems}
+
+\booknumberedheading[map-ineq-property][body-ineq-property][\BookDetailBookmark{c01-ineq-method-4}{（4）函数性态中的不等关系}]{函数性态中的不等关系。}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookcircled{1} 极限保号性中的不等关系。
+
+\bookproseparagraph 若 $\displaystyle\lim_{n\to\infty}x_n=a\ne0$，则 $|x_n|>\dfrac{|a|}{2}$。
+
+\bookproseparagraph 若 $\displaystyle\lim_{x\to\bullet}f(x)=a\ne0$，则 $|f(x)|>\dfrac{|a|}{2}$。
+
+\bookproseparagraph 当 $a=0$ 时，$|x_n|<\dfrac12$，$|f(x)|<\dfrac12$。
+
+\bookcircled{2} 函数单调性中的不等关系。
+
+\begin{bookalphaitems}
+\item 若 $f(x)$ 单调递增，则当 $x>x_0$ 时，$f(x)\ge f(x_0)$。
+
+\item 若 $f(x)$ 单调递增，则 $(x-x_0)[f(x)-f(x_0)]\ge0$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如：$f(x)$ 在 $[a,b]$ 上单调递增 $\Longrightarrow
+\begin{cases}
+\left[f(x)-f\left(\dfrac{a+b}{2}\right)\right]
+\left(x-\dfrac{a+b}{2}\right)\ge0,\\
+\forall c\in[a,b],\ [f(x)-f(c)](x-c)\ge0.
+\end{cases}$
+
+\item $a,b>0$，$a=\ln(a+e^b)\Longrightarrow a>\ln e^b=b$（$\ln x$ 单调）。
+
+\item $0<a,b<\dfrac\pi2$，$\cos a-a=\cos b\Longrightarrow \cos a-\cos b=a>0$（$\cos x$ 单调）$\Longrightarrow b>a$。
+
+\item 若 $f(x)$ 单调递增，$x>0$，则 $
+\frac{xf(x)-\displaystyle\int_0^x f(t)\,\mathrm dt}{x^2}
+=\frac{xf(x)-f(\xi)x}{x^2}
+=\frac{f(x)-f(\xi)}x>0$，$\xi\in(0,x)$。
+
+\item 若 $f(x)$ 单调递减，则 $
+\sum_{k=1}^{n-1}f(k+1)
+\le\sum_{k=1}^{n-1}\int_k^{k+1}f(x)\,\mathrm dx
+\le\sum_{k=1}^{n-1}\int_k^{k+1}f(k)\,\mathrm dx
+=\sum_{k=1}^{n-1}f(k)$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}如：$\sum_{k=1}^{n-1}\frac1{k+1}
+\le\sum_{k=1}^{n-1}\int_k^{k+1}\frac1x\,\mathrm dx
+\le\sum_{k=1}^{n-1}\int_k^{k+1}\frac1k\,\mathrm dx
+=\sum_{k=1}^{n-1}\frac1k$，即
+$\frac12+\cdots+\frac1n\le\int_1^n\frac1x\,\mathrm dx\le1+\frac12+\cdots+\frac1{n-1}$，也即
+$\frac12+\cdots+\frac1n\le\ln n\le1+\frac12+\cdots+\frac1{n-1}$，
+从而 $\ln2>\dfrac12$，$\ln3>\dfrac12+\dfrac13>\dfrac23$，$\ldots$，$\ln n>\dfrac12+\cdots+\dfrac1n>\dfrac{n-1}{n}$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}故 $
+\ln2\cdot\ln3\cdot\cdots\cdot\ln n>
+\frac12\cdot\frac23\cdot\cdots\cdot\frac{n-1}{n}=\frac1n$。
+\end{bookalphaitems}
+\end{bookcjkbody}

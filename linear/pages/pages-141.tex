@@ -1,0 +1,40 @@
+% 原印141，物理157。续配方法2；随即步入正交变换法。
+\input{pages/figures/quadbody.tex}
+\LAeq[2]{\LQnosq}
+使 $x_1x_2=y_1^2-y_2^2$，出现平方项，再按含平方项的方法配方．
+\LAtopic{quad_language}{矩阵语言}
+对实对称矩阵 $\LAA$，必存在可逆矩阵 $\LAma C$，使得 $(\LAma C)\LAT\LAA\LAma C=\LQL$，其中 $\LQL$ 是对角矩阵．
+\begin{booknote}
+$\LQL$（标准形）不唯一，视 $\LAma C$ 而定，且 $\LQL$ 的主对角线元素往往不是 $\LAA$ 的特征值．
+\end{booknote}
+\begin{bookexample}[ex_quad_3]
+二次型 $f(x_1,x_2,x_3)=x_1x_2+x_1x_3-x_2x_3$ 的负惯性指数 $q$ 为\bookblank[5em]．
+\begin{booksolution}
+应填 $1$．
+
+令
+\LAeq[2]{\begin{cases}x_1=y_1+y_2,\\x_2=y_1-y_2,\\x_3=y_3,\end{cases}}
+则
+\LAeq[2]{\begin{aligned}
+ f&=y_1^2-y_2^2+y_1y_3+y_2y_3-y_1y_3+y_2y_3
+  =y_1^2-y_2^2+2y_2y_3\\
+  &=y_1^2-(y_2-y_3)^2+y_3^2.
+\end{aligned}}
+令 $\begin{cases}z_1=y_1,\\z_2=y_2-y_3,\\z_3=y_3,\end{cases}$
+即 $\begin{cases}y_1=z_1,\\y_2=z_2+z_3,\\y_3=z_3,\end{cases}$
+得二次型的规范形为
+\LAeq[2]{f=z_1^2-z_2^2+z_3^2.}
+故负惯性指数 $q$ 为 $1$．
+\end{booksolution}
+\end{bookexample}
+\LQPart{orth}{正交变换法}
+\LAtopic{quad_steps}{基本步骤}
+对于 $f=\LQx\LAT\LAA\LQx$．
+\LAcycle
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_steps_1}在确定 $\LAA$ 是实对称矩阵的条件下，求 $\LAA$ 的特征值 $\lambda_1,\lambda_2,\ldots,\lambda_n$．}
+\begin{booknote}
+若 $\LAA$ 不是实对称矩阵，令 $\LAB=\dfrac12(\LAA+\LAA\LAT)$，即可将其变为实对称矩阵．
+\end{booknote}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_steps_2}求 $\LAA$ 对应于特征值 $\lambda_1,\lambda_2,\ldots,\lambda_n$ 的线性无关的特征向量 $\LQxi_1,\LQxi_2,\ldots,\LQxi_n$．}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_steps_3}将 $\LQxi_1,\LQxi_2,\ldots,\LQxi_n$ 正交化（若需要的话）、单位化为 $\LQeta_1,\LQeta_2,\ldots,\LQeta_n$．}
+\LArow[1]{\hspace*{2em}\LQBmarker{quad_steps_4}令 $\LQQ=[\LQeta_1,\,\LQeta_2,\,\cdots,\,\LQeta_n]$，则 $\LQQ$ 为正交矩阵，且 $\LQQ^{-1}\LAA\LQQ=\LQQ\LAT\LAA\LQQ=\LQL$．}

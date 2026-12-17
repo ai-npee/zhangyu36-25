@@ -1,0 +1,46 @@
+% Source page: pages-090
+\bookproseparagraph 又 $\frac{o(y_n-x_0)}{y_n-x_n}=\frac{o(y_n-x_0)}{y_n-x_0}\cdot\frac{y_n-x_0}{y_n-x_n}\to0\ (n\to\infty)$，其中
+$\left|\frac{y_n-x_0}{y_n-x_n}\right|<1$，为有界量。同理，$\frac{o(x_n-x_0)}{y_n-x_n}\to0\ (n\to\infty)$，所以
+\[
+\begin{aligned}
+\lim_{n\to\infty}\frac{f(y_n)-f(x_n)}{y_n-x_n}
+&=\lim_{n\to\infty}\left[f'(x_0)+\frac{o(y_n-x_0)}{y_n-x_n}-\frac{o(x_n-x_0)}{y_n-x_n}\right]\\
+&=f'(x_0)=c.
+\end{aligned}
+\]
+
+\begin{booknote}
+在一个题目中，当自变量发生微小变化时，想想看，因变量的变化如何表达？分子的 $f(x_n)$，$f(y_n)$ 都可以视为从 $f(x_0)$ 出发的“微小变化”，因此只要用微分去刻画这种变化，相减后就非常自然地得到了所需的结果。此类问题在考研中更多地以选择题的方式呈现，因此更需要快速反应。因变量变化的表达，在微分学中是贯穿始终的，对此思想有透彻地理解，不仅可以触达本质，还可以快速解决问题，避免复杂的计算和变形。
+\end{booknote}
+\end{bookexample}
+
+\end{bookcjkbody}
+
+\DiffMajorHeading{2}{导数：因变量差与自变量差的比值极限}{导数——因变量差与自变量差的比值极限}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 函数 $f(x)$ 在点 $x_0$ 处的导数是
+\begin{equation}
+\tag{*}\label{diff-derivative-formula}
+f'(x_0)=\lim_{\Delta x\to0}\frac{\Delta f}{\Delta x}
+=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}.
+\end{equation}
+\bookproseparagraph 由\eqref{diff-derivative-formula}式知，$f(x_0+\Delta x)-f(x_0)=f'(x_0)\Delta x+o(\Delta x)$，$\Delta x\to0$，$f'(x_0)$ 是一次项的系数，也称微分系数。也就是说，它代表了因变量差和自变量差（一次项）的比值极限，若其存在，则称函数 $f(x)$ 在点 $x_0$ 处可导。
+
+\begin{bookexample}[example-3-5]
+设函数 $f(x)$ 在区间 $(-1,1)$ 内有定义，且在点 $x=0$ 处连续，则下列命题中
+\begin{bookcircleditems}
+\item 当 $\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}=0$ 时，$f(x)$ 在点 $x=0$ 处可导；
+\item 当 $\lim_{x\to0}\frac{f(x)}{x^2}=0$ 时，$f(x)$ 在点 $x=0$ 处可导；
+\item 当 $f(x)$ 在点 $x=0$ 处可导时，$\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}=0$；
+\item 当 $f(x)$ 在点 $x=0$ 处可导时，$\lim_{x\to0}\frac{f(x)}{x^2}=0$。
+\end{bookcircleditems}
+\bookproseparagraph 真命题的个数为\bookchoiceblank。
+\bookchoices[mode=four,label=paren]{1}{2}{3}{4}
+\bookrole{解}应选（A）。
+\begin{bookcircleditems}
+\item 因为 $\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}=0$，所以 $\lim_{x\to0}f(x)=0$，又由于 $f(x)$ 在点 $x=0$ 处连续，因此 $f(0)=0$。故
+\[
+\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{f(x)}x
+=\lim_{x\to0}\frac{f(x)}{\sqrt[3]x}\cdot\frac{\sqrt[3]x}{x},
+\]

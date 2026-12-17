@@ -1,0 +1,63 @@
+% Printed p249 = physical PDF p266. Continues the derivation of example 10.19.
+\[
+\begin{aligned}
+&=-\left.\frac{a\pi}{\ln a}\left(xa^{-\frac{x}{a}}\right)\right|_0^{+\infty}
++\frac{a\pi}{\ln a}\int_0^{+\infty}a^{-\frac{x}{a}}\,\mathrm dx
+=\pi\left(\frac a{\ln a}\right)^2=\pi\mathrm e^2,
+\end{aligned}
+\]
+故 $a=\mathrm e$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-10-20]
+求 $y=3x^2+2x$（$x\geq0$）与 $x=1$，$y=0$ 围成的平面图形绕 $y$ 轴旋转一周所生成的旋转体的体积。
+\bookrole{解}由于
+\[
+x=\frac13(\sqrt{3y+1}-1),\quad 0\leq y\leq5,
+\]
+故所求旋转体的体积为
+\[
+\begin{aligned}
+V&=\pi\int_0^5(1-x^2)\,\mathrm dy
+=5\pi-\frac\pi9\int_0^5(\sqrt{3y+1}-1)^2\,\mathrm dy\\
+&=5\pi-\left.\frac\pi9\left[\frac32 y^2+2y-\frac49(3y+1)^{\frac32}\right]\right|_0^5
+=5\pi-\frac{13\pi}{6}=\frac{17\pi}{6}.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-10-21]
+求曲线 $x^2+y^2=2y\left(y\geq\dfrac12\right)$ 与 $x^2+y^2=1\left(y\leq\dfrac12\right)$ 所围成的平面图形绕 $y$ 轴旋转一周所生成的旋转体的体积。
+\bookrole{解}所围成的平面图形\booknavigationlink{sem-c10-ex21-own-figure}{如图所示}，设由 $x^2+y^2=1\left(y\leq\dfrac12\right)$
+绕 $y$ 轴旋转而成的旋转体体积为 $V_1$，由对称性得，所求体积为
+\begin{center}\IntGeomNavFigure{sem-c10-ex21-own-figure}{\IntGeomTenTwoDiscs}\end{center}
+\[
+V=2V_1=2\pi\int_{-1}^{\frac12}x^2\,\mathrm dy
+=2\pi\int_{-1}^{\frac12}(1-y^2)\,\mathrm dy=\frac94\pi.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-10-22]
+求曲线 $y=3-|x^2-1|$ 与 $x$ 轴所围成的图形绕直线 $y=3$ 旋转一周所生成的旋转体的体积。
+\bookrole{解}\booknavigationlink{sem-c10-ex22-own-figure}{如图所示}，$\overparen{AB}$ 的方程为 $y=x^2+2$（$0\leq x\leq1$），
+$\overparen{BC}$ 的方程为 $y=4-x^2$（$1\leq x\leq2$）。
+\begin{center}\IntGeomNavFigure{sem-c10-ex22-own-figure}{\IntGeomTenWasherPlot}\end{center}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设旋转体在区间 $[0,1]$ 上的体积为 $V_1$，在区间 $[1,2]$ 上的体积为 $V_2$，则它们的体积元分别为
+\[
+\begin{aligned}
+\mathrm d V_1&=\pi\{3^2-[3-(x^2+2)]^2\}\,\mathrm dx=\pi(8+2x^2-x^4)\,\mathrm dx,\\
+\mathrm d V_2&=\pi\{3^2-[3-(4-x^2)]^2\}\,\mathrm dx=\pi(8+2x^2-x^4)\,\mathrm dx.
+\end{aligned}
+\]
+\bookproseparagraph 由对称性，得
+\[
+\begin{aligned}
+V&=2(V_1+V_2)=2\pi\int_0^1(8+2x^2-x^4)\,\mathrm dx+
+  2\pi\int_1^2(8+2x^2-x^4)\,\mathrm dx\\
+ &=2\pi\int_0^2(8+2x^2-x^4)\,\mathrm dx=\frac{448}{15}\pi.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}

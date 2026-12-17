@@ -1,0 +1,60 @@
+% source-page: pages-068
+\pbturn
+\pbEDeriv
+\par\noindent\hspace*{26mm}%
+$\displaystyle P\{U\leqslant0\}=P\{X>Y\}=\frac12\ ,\quad P\{X\leqslant t\}=\int_0^t\mathrm dx\int_{x^2}^{\sqrt{x}}3\mathrm dy=2t^{\frac32}-t^3\ .$\pbEPlot{0}{0}{068-001}\par
+由于$P\{U\leqslant0,X\leqslant t\}\ne P\{U\leqslant0\}P\{X\leqslant t\}$，因此\mbox{\tikz[baseline=(c.base)]{
+ \node[inner sep=0pt,outer sep=0pt](c){$U$与$X$不相互独立};
+ \begin{scope}[overlay]\draw[probink]([yshift=-.5mm]c.south west)--([yshift=-.5mm]c.south east);
+ \node[probtxt,anchor=north west]at([xshift=-9mm,yshift=-1.5mm]c.south east){$U,X$不独立，故以\\下不用全概率公式，\\而用等价事件};
+ \end{scope}}}．
+\setcounter{pbring}{0}
+\pbAnswer{pbEHqC}\pbId{pbEHzA}当$z<0$时，$F_Z(z)=0$；
+\pbEp{pbEHzB}当$0\leqslant\pbEArrow{z<1}{\draw[probarr]([yshift=-.5mm]target.south) to[out=-63,in=195]([xshift=26mm,yshift=-10.5mm]target.south);}$时，%
+$\begin{pbAligned}[t]
+ F_Z(z)&=P\{Z\leqslant z\}=P\{U+X\leqslant z\}\\[6bp]
+ &=P\{\pbEArrow{U=0}{},X\leqslant z\}=P\{X>Y,X\leqslant z\}=\frac32z^2-z^3\ ;
+\end{pbAligned}$
+\pbgap{5}
+\noindent\hspace*{1em}\pbEsmall{$U$的取值范围是$\{0,1\}$，$X\in(0,1)\Rightarrow Z=U+X\in(0,2)$，}\par
+\noindent\hspace*{1em}\pbEsmall{故当$0\leqslant z<1$时，$\{U+X\leqslant z\}$等价于$\{U=0,X\leqslant z\}$．}
+\pbgap{4}
+\pbEp{pbEHzC}当$1\leqslant z<2$时，%
+$\begin{pbAligned}[t]
+ F_Z(z)&=P\{U+X\leqslant z\}=P\{U=0,X\leqslant z\}+P\{U=1,X\leqslant z-1\}\\[3bp]
+ &=P\{X>Y,X\leqslant z\}+P\{X\leqslant Y,X\leqslant z-1\}\\[4bp]
+ &=\int_0^1\mathrm dx\int_{x^2}^x3\mathrm dy+\int_0^{z-1}\mathrm dx\int_x^{\sqrt{x}}3\mathrm dy\text{\pbEPlot{-2}{0}{068-002}}\\[11bp]
+ &=\frac12+2(z-1)^{\frac32}-\frac32(z-1)^2\ ;
+\end{pbAligned}$
+\pbEp{pbEHzD}当$z\geqslant2$时，$F_Z(z)=P\{U+X\leqslant z\}=1$．
+\pbgap{24}
+\pbELead{\hspace*{2em}所以}{F_Z(z)=\pbBCase{0,&z<0,\\[2bp]
+ \dfrac32z^2-z^3,&0\leqslant z<1,\\[3bp]
+ \dfrac12+2(z-1)^{\frac32}-\dfrac32(z-1)^2,&1\leqslant z<2,\\[2bp]
+ 1,&z\geqslant2.}}
+\end{booksolution}
+\end{bookexample}
+\pbgap{6}
+\pbsec{pbEOneMany}{\texorpdfstring{一维$\to$多维}{一维→多维}}
+\pbgap{7}
+\pbBTopic{pbEOneDD}{\texorpdfstring{离散型$\to$（离散型，离散型）}{离散型→（离散型，离散型）}}
+\begin{booktext}
+\pbeq{X\sim p_i\ ,\quad\pbEU{g(X)}{h(X)}\Rightarrow(U,V)\sim q_{ij}\ .\text{\pbEPlot{0}{0}{068-003}}}
+\end{booktext}
+\pbgap{8}
+\pbBTopic{pbEOneCD}{\texorpdfstring{连续型$\to$（离散型，离散型）}{连续型→（离散型，离散型）}}
+\begin{booktext}
+\pbeq{X\sim f(x)\ ,\quad\pbEU{g(X)}{h(X)}\Rightarrow(U,V)\sim p_{ij}\ .}
+\end{booktext}
+\pbgap{12}
+\pbsec{pbEManyMany}{\texorpdfstring{多维$\to$多维}{多维→多维}}
+\pbgap{7}
+\pbBTopic{pbEMultiDD}{\texorpdfstring{（离散型，离散型）$\to$（离散型，离散型）}{（离散型，离散型）→（离散型，离散型）}}
+\begin{booktext}
+\pbeq{(X,Y)\sim p_{ij}\ ,\quad \pbEUV\Rightarrow(U,V)\sim q_{ij}\ .}
+\end{booktext}
+\pbgap{8}
+\pbBTopic{pbEMultiCC}{\texorpdfstring{（连续型，连续型）$\to$（离散型，离散型）或（连续型，连续型）}{（连续型，连续型）→（离散型，离散型）或（连续型，连续型）}}
+\begin{booktext}
+\pbeq{(X,Y)\sim f(x,y)\ ,\quad \pbEUV\Rightarrow(U,V)\sim p_{ij}\text{或}\, f(u,v).}
+\end{booktext}

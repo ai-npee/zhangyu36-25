@@ -1,0 +1,28 @@
+% pages-041. Close the projection example opened on pages-040.
+\LArow[9]{故$\LAA^9=(\LAA^2)^4\LAA=\LAA^4\LAA=(\LAA^2)^2\LAA=\LAA^2\LAA=\LAA^2=\LAA=\LAprojThird$．}
+\end{booksolution}
+\begin{booknote}
+在\bookcrossref{la_similar}{第8讲}会知道，满足$\LAA^2=\LAA$的实矩阵$\LAA$可相似对角化．
+\end{booknote}
+\end{bookexample}
+\input{pages/figures/matrixproof.tex}
+\begin{bookexample}[ex_mat_rotation]
+设$\LAA=\LARotF$，则$\LAA^{-11}=$\bookblank[4em]．
+\begin{booksolution}
+应填$\LARotF$．
+\LArow[9]{\hspace*{2em}事实上，$\LAA=\LAcol{\cos\dfrac\pi3&-\sin\dfrac\pi3\\[5bp]\sin\dfrac\pi3&\cos\dfrac\pi3}$，其中$\LARotT$为正交矩阵，其几何意义为，当$\LARotT$作用于向量$\overrightarrow{OP}$时，有$\overrightarrow{OP}$绕原点逆时针旋转$\theta$．\LAfig{041-001}}
+\LArow[8]{\hspace*{2em}如$\LAA=\LARotF$，$\theta=\dfrac\pi3$．于是$\LAA^3=\LAm{-1}00{-1}$，$\LAA^6=\LAm1001$，$\LAA^{-1}=\LARotB$（顺时针旋转$\dfrac\pi3$），}
+\LArow[8]{故$\LAA^{11}=\LAA^{12}\cdot\LAA^{-1}=\LAA^{-1}$，$\LAA^{-11}=(\LAA^{11})^{-1}=(\LAA^{-1})^{-1}=\LAA$．}
+\end{booksolution}
+\begin{booknote}
+考生习惯求$\LAA^n$，若考题命制$\LAA^{-n}$，则写$\LAA^{-n}=\big(\LAA^n\big)^{-1}$即可．
+\end{booknote}
+\end{bookexample}
+\LAtopic[A 分解为 B+C]{mat_decomp}{$\LAA\booklongequal{\text{分解}}\LAB+\LAC$}
+\begin{booktext}
+若$\LAA=\LAB+\LAC$，$\LAB\LAC=\LAC\LAB$，则
+\LAeq[8]{\LAA^n=(\LAB+\LAC)^n=\LAB^n+n\LAB^{n-1}\LAC+\frac{n(n-1)}2\LAB^{n-2}\LAC^2+\cdots+\LAC^n.}
+\setcounter{laSmall}{0}
+\LAproofpoint{9}{mat_decomp_unit}{若$\LAB=\LAE$，则$\displaystyle\LAA^n=\LAE+n\LAC+\frac{n(n-1)}2\LAC^2+\cdots+\LAC^n$．}
+\LAproofpoint{6}{mat_decomp_zero}{若$\LAB\LAC=\LAC\LAB=\LAO$，则$\LAA^n=\LAB^n+\LAC^n$．}
+\end{booktext}

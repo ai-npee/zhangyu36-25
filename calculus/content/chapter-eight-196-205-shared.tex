@@ -1,0 +1,61 @@
+% Printed 196--205: one data source for the editable map and the body.
+\providecommand{\ImproperEightConcreteTitle}{判断具体型反常积分的敛散性}
+\providecommand{\ImproperEightAbstractTitle}{判断抽象型反常积分的敛散性}
+\providecommand{\ImproperEightBasicTitle}{基本结论}
+\providecommand{\ImproperEightRangeTitle}{含参反常积分敛散性结论大观}
+\providecommand{\ImproperEightLimitTitle}{见到 \texorpdfstring{$\displaystyle\lim_{x\to+\infty} f(x)=b$}{lim f(x)=b}}
+\providecommand{\ImproperEightFunctionTitle}{见到 \texorpdfstring{$\displaystyle\int_a^x f(t)\,\mathrm dt$}{变上限积分}}
+\newcommand{\ImproperEightOutcome}[1]{\left\{\begin{array}{@{}l@{\quad}l@{}}#1\end{array}\right.}
+\newcommand{\ImproperEightSmall}[1]{\ImproperEightOutcome{\text{收敛，}&0<#1<1,\\\text{发散，}& #1\ge1}}
+\newcommand{\ImproperEightInfinity}[1]{\ImproperEightOutcome{\text{收敛，}&#1>1,\\\text{发散，}&#1\le1}}
+\newcommand{\ImproperEightMixed}{\ImproperEightOutcome{%
+\text{收敛，}&p>1,\ q\text{任意},\\
+\text{发散，}&p<1,\ q\text{任意},\\
+\text{收敛，}&p=1,\ q>1,\\
+\text{发散，}&p=1,\ q\le1}}
+\newcommand{\ImproperEightBase}[1]{\ifcase#1\relax\or
+\int_0^1\frac1{x^p}\,\mathrm dx\,\ImproperEightSmall p
+\or \int_0^1\frac{\ln x}{x^p}\,\mathrm dx\,\ImproperEightSmall p
+\or \int_1^{+\infty}\frac1{x^p}\,\mathrm dx\,\ImproperEightInfinity p
+\or \int_1^{+\infty}\frac{\ln x}{x^p}\,\mathrm dx\,\ImproperEightInfinity p
+\fi}
+\newcommand{\ImproperEightLead}[1]{\ifcase#1\relax\or
+ \int_1^2\frac1{x\ln^p x}\,\mathrm dx
+\or \int_2^{+\infty}\frac1{x\ln^p x}\,\mathrm dx
+\or \int_1^{+\infty}\frac1{x\ln^p x}\,\mathrm dx
+\or \int_A^{+\infty}e^{-ax}\cdot f(x)\,\mathrm dx
+\or \int_1^2\frac1{x^p\ln^q x}\,\mathrm dx
+\or \int_2^{+\infty}\frac1{x^p\ln^q x}\,\mathrm dx
+\or \int_0^1\frac1{|\ln x|^p}\,\mathrm dx
+\or \int_1^2\frac1{|\ln x|^p}\,\mathrm dx
+\or \int_0^2\frac1{|\ln x|^p}\,\mathrm dx
+\or \int_2^{+\infty}\frac1{|\ln x|^p}\,\mathrm dx
+\fi}
+\newcommand{\ImproperEightState}[1]{\ifcase#1\relax\or \ImproperEightSmall p
+\or \ImproperEightInfinity p
+\or \text{必发散}
+\or \ImproperEightOutcome{\text{收敛，}&a>0,\\\text{发散，}&a<0}
+\or \ImproperEightSmall q
+\or \ImproperEightMixed
+\or \ImproperEightSmall p
+\or \ImproperEightSmall p
+\or \ImproperEightSmall p
+\or \text{必发散}
+\fi}
+\newcommand{\ImproperEightMapEntry}[1]{\bookmapcircled{#1}$\displaystyle\ImproperEightLead{#1}\,\ImproperEightState{#1}$}
+\newcommand{\ImproperEightIBP}{%
+\int_1^{+\infty}\frac{\sin x}{x}\,\mathrm dx
+=-\left.\frac{\cos x}{x}\right|_1^{+\infty}
+-\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx
+=\cos1-\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx}
+\newcommand{\ImproperEightAbsBound}{%
+\int_1^{+\infty}\left|\frac{\cos x}{x^2}\right|\,\mathrm dx
+\le\int_1^{+\infty}\frac1{x^2}\,\mathrm dx=1}
+\newcommand{\ImproperEightSplit}{\int_a^b f(x)\,\mathrm dx=\int_a^c f(x)\,\mathrm dx+\int_c^b f(x)\,\mathrm dx}
+\newcommand{\ImproperEightVariableSplit}{\int_a^x f(t)\,\mathrm dt=\int_a^{x_0}f(t)\,\mathrm dt+\int_{x_0}^x f(t)\,\mathrm dt}
+\newcommand{\ImproperEightDefineF}{F(x)=\int_a^x f(t)\,\mathrm dt}
+\newcommand{\ImproperEightByParts}{\int_a^x f(t)\,\mathrm dt=\left.tf(t)\right|_a^x-\int_a^x t f'(t)\,\mathrm dt}
+\newcommand{\ImproperEightSinPower}[2]{\int_{#1}^{#2}\frac{\sin x}{x^p}\,\mathrm dx}
+\newcommand{\ImproperEightAtanPower}[2]{\int_{#1}^{#2}\frac{\arctan x}{x^p}\,\mathrm dx}
+\newcommand{\ImproperEightPolyRoot}{\frac1{x^{\frac13}(x-2)^{\frac23}(x-4)^{\frac13}}}
+\providecommand{\ImproperEightNextMapTitle}[2]{#2}

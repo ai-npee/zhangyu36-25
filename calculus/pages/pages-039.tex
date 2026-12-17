@@ -1,0 +1,70 @@
+% Source page: pages-039
+\booklistcontinuation 其中 $\varphi$ 为向量 $\left(\dfrac b2,\dfrac{c-a}{2}\right)$ 的方向角。
+
+\item $\displaystyle\tan\left(\frac\pi4-\alpha\right)=\frac{1-\tan\alpha}{1+\tan\alpha}$。
+\end{bookcircleditems}
+
+\booknumberedheading[map-eq-3112][body-eq-3112][\BookDetailBookmark{c01-eq-method-12}{（12）共轭法}]{共轭法。}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph $A$ 与 $B$ 互为共轭式，可理解为 $A$，$B$ 具有函数形式上的相似性，且其代数运算结果简单，当题中出现 $A$ 时，可考虑 $B$，并与 $A$ 作运算。
+
+\begin{bookcircleditems}
+\item 由于 $\sqrt a-\sqrt b=\dfrac{a-b}{\sqrt a+\sqrt b}$，故见到 $\sqrt a-\sqrt b$，可考虑其共轭式 $\sqrt a+\sqrt b$。
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}当然，更为广泛地，$a+b$ 与 $a-b$ 亦互为共轭式。
+
+\item 由于 $\sin^2x+\cos^2x=1$ 或 $2\sin x\cos x=\sin2x$，则 $\sin x$ 与 $\cos x$ 互为共轭式。
+
+\item 由于
+\[
+(a\sin x+b\cos x)^2=a^2\sin^2x+b^2\cos^2x+2ab\sin x\cos x,
+\]
+\[
+(b\sin x-a\cos x)^2=b^2\sin^2x+a^2\cos^2x-2ab\sin x\cos x,
+\]
+\booklistcontinuation 故
+\[
+(a\sin x+b\cos x)^2+(b\sin x-a\cos x)^2=a^2+b^2.
+\]
+
+\booklistcontinuation\hspace*{\BookCJKProseIndent}所以见到 $a\sin x+b\cos x$，可考虑其共轭式 $b\sin x-a\cos x$。
+
+\item 由于
+\[
+\cos ax\cos bx+\sin ax\sin bx=\cos(a-b)x,
+\]
+\[
+\cos ax\cos bx-\sin ax\sin bx=\cos(a+b)x,
+\]
+\booklistcontinuation 故见到 $\cos ax\cos bx$，可考虑其共轭式 $\sin ax\sin bx$。
+\end{bookcircleditems}
+\end{bookcjkbody}
+
+\begin{bookexample}[example-1-46]已知 $f(x)=\cos ax\cos bx$，则 $f^{(n)}(x)=\bookblank[7em]$。
+\bookrole{解}应填 $
+\frac{(a+b)^n}{2}\cos\left[(a+b)x+\frac{n\pi}{2}\right]
++\frac{(a-b)^n}{2}\cos\left[(a-b)x+\frac{n\pi}{2}\right]$。
+
+\textbf{法一}　积化和差。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 先将函数变形为 $f(x)=\frac12[\cos((a+b)x)+\cos((a-b)x)]$，
+再利用高阶导数的莱布尼茨公式得
+\[
+f^{(n)}(x)=\frac{(a+b)^n}{2}\cos\left[(a+b)x+\frac{n\pi}{2}\right]
++\frac{(a-b)^n}{2}\cos\left[(a-b)x+\frac{n\pi}{2}\right].
+\]
+
+\end{bookcjkbody}
+\textbf{法二}　直接使用莱布尼茨公式。
+\[
+\begin{aligned}
+f^{(n)}(x)
+&=\sum_{k=0}^{n}C_n^k a^k\cos\left(ax+\frac{k\pi}{2}\right)
+\cdot b^{n-k}\cos\left[bx+\frac{(n-k)\pi}{2}\right]\\
+&=\sum_{k=0}^{n}C_n^k a^k b^{n-k}
+\cos\left(ax+\frac{k\pi}{2}\right)
+\cos\left[bx+\frac{(n-k)\pi}{2}\right].
+\end{aligned}
+\]
+\end{bookexample}

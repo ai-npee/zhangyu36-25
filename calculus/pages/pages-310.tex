@@ -1,0 +1,74 @@
+% 2025 scan physical p327, printed p310. Continues 13.18 and begins 13.20.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为
+\[
+f'_x(x,y)=\bookpiecewise{
+y\dfrac{x^2-y^2}{x^2+y^2}+xy\,\dfrac{4xy^2}{(x^2+y^2)^2},&x^2+y^2\ne0,\\
+0,&x^2+y^2=0,}
+\]
+\[
+f'_y(x,y)=\bookpiecewise{
+x\dfrac{x^2-y^2}{x^2+y^2}-xy\,\dfrac{4x^2y}{(x^2+y^2)^2},&x^2+y^2\ne0,\\
+0,&x^2+y^2=0,}
+\]
+所以
+\[
+f''_{xy}(0,0)=\lim_{\Delta y\to0}\frac{f'_x(0,0+\Delta y)-f'_x(0,0)}{\Delta y}
+=\lim_{\Delta y\to0}\frac{-\Delta y-0}{\Delta y}=-1,
+\]
+\[
+f''_{yx}(0,0)=\lim_{\Delta x\to0}\frac{f'_y(0+\Delta x,0)-f'_y(0,0)}{\Delta x}
+=\lim_{\Delta x\to0}\frac{\Delta x-0}{\Delta x}=1.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-19]
+已知函数 $f(x,y)$ 在点 $(0,0)$ 处连续，且极限
+$\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)}{x^2+y^2}$ 存在，
+证明：$f(x,y)$ 在点 $(0,0)$ 处可微。
+\bookrole{证}记 $\displaystyle\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)}{x^2+y^2}=A$。
+因为 $f(x,y)$ 在点 $(0,0)$ 处连续，所以
+\[
+f(0,0)=\lim_{\substack{x\to0\\y\to0}}f(x,y)
+=\lim_{\substack{x\to0\\y\to0}}\frac{f(x,y)}{x^2+y^2}(x^2+y^2)=A\cdot0=0,
+\]
+从而
+\[
+f'_x(0,0)=\lim_{x\to0}\frac{f(x,0)-f(0,0)}{x}
+=\lim_{x\to0}\frac{f(x,0)}{x}=\lim_{x\to0}\frac{f(x,0)}{x^2}\cdot x=A\cdot0=0,
+\]
+\[
+f'_y(0,0)=\lim_{y\to0}\frac{f(0,y)-f(0,0)}{y}
+=\lim_{y\to0}\frac{f(0,y)}{y}=\lim_{y\to0}\frac{f(0,y)}{y^2}\cdot y=A\cdot0=0.
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 因为
+$\displaystyle\lim_{\substack{x\to0\\y\to0}}
+ \dfrac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}
+=\lim_{\substack{x\to0\\y\to0}}\dfrac{f(x,y)}{x^2+y^2}\cdot\sqrt{x^2+y^2}=A\cdot0=0$，所以
+\[
+\Delta f(0,0)=o(\sqrt{x^2+y^2}).
+\]
+\bookproseparagraph 又因为 $f'_x(0,0)$，$f'_y(0,0)=0$，所以
+\[
+\Delta f(0,0)=f'_x(0,0)\,\mathrm dx+f'_y(0,0)\,\mathrm dy+o(\sqrt{x^2+y^2}),
+\]
+故函数 $f(x,y)$ 在点 $(0,0)$ 处可微。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-20]
+设函数 $f(x,y)$ 在点 $(0,0)$ 处具有连续偏导数，且 $f'_x(0,0)=1$，$f'_y(0,0)=2$，求
+\[
+\lim_{h\to0}\frac{f(h,h)-f(0,0)}{h}.
+\]
+\bookrole{解}\textbf{法一}
+\[
+\begin{aligned}
+\lim_{h\to0}\frac{f(h,h)-f(0,0)}h
+ &=\lim_{h\to0}\dfrac{f(h,h)-f(0,h)+f(0,h)-f(0,0)}h\\
+ &=\lim_{h\to0}\left[\frac{\partial f(\alpha h,h)}{\partial x}
+  +\frac{\partial f(0,\beta h)}{\partial y}\right],
+\end{aligned}
+\]

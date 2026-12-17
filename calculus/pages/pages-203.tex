@@ -1,0 +1,60 @@
+% Source page: pages-203
+\item 对于 $\displaystyle\int_0^{\frac\pi2}\ln\sin x\,\mathrm dx$，瑕点 $x=0$，因为
+$\displaystyle\lim_{x\to0^+}x^{\frac12}\ln\sin x=0$，所以 $\displaystyle\int_0^{\frac\pi2}\ln\sin x\,\mathrm dx$ 收敛；
+
+对于 $\displaystyle\int_0^{\frac\pi2}\frac1{\ln\sin x}\,\mathrm dx$，瑕点 $x=\dfrac\pi2$，因为
+$\displaystyle\lim_{x\to(\frac\pi2)^-}\frac{x-\frac\pi2}{\ln\sin x}=+\infty$，所以 $\displaystyle\int_0^{\frac\pi2}\frac1{\ln\sin x}\,\mathrm dx$ 发散。
+
+综上可知，$\displaystyle\int_0^{\frac\pi2}\left(\ln\sin x+\frac1{\ln\sin x}\right)\,\mathrm dx$ 发散。
+\item $\displaystyle\int_0^{+\infty}\frac1{\sqrt[3]{x(x-2)^2(x-4)}}\,\mathrm dx
+=\int_0^{+\infty}\ImproperEightPolyRoot\,\mathrm dx$，
+$x=0$，$x=2$，$x=4$ 是其瑕点，反常积分
+\[
+\begin{gathered}
+\int_0^1\ImproperEightPolyRoot\,\mathrm dx,\quad
+\int_1^2\ImproperEightPolyRoot\,\mathrm dx,\\[.28em]
+\int_2^3\ImproperEightPolyRoot\,\mathrm dx,\quad
+\int_3^4\ImproperEightPolyRoot\,\mathrm dx,\quad
+\int_4^5\ImproperEightPolyRoot\,\mathrm dx
+\end{gathered}
+\]
+均收敛。又因为
+$\displaystyle\lim_{x\to+\infty}x^{\frac43}\ImproperEightPolyRoot=1$，所以
+$\displaystyle\int_5^{+\infty}\frac1{\sqrt[3]{x(x-2)^2(x-4)}}\,\mathrm dx$ 收敛。
+
+故 $\displaystyle\int_0^{+\infty}\frac1{\sqrt[3]{x(x-2)^2(x-4)}}\,\mathrm dx$ 收敛。
+\end{bookquestions}
+\end{bookexample}
+
+\begin{bookexample}[example-8-12]
+\begin{bookquestions}
+\item 证明 $\displaystyle\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx$ 绝对收敛；
+\item 证明 $\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,\mathrm dx$ 收敛。
+\end{bookquestions}
+\bookrole{证}
+\begin{bookquestions}
+\item 因为 $\dfrac{|\cos x|}{|x^2|}\le\dfrac1{x^2}$，且
+$\displaystyle\int_1^{+\infty}\frac1{x^2}\,\mathrm dx$ 收敛，所以
+$\displaystyle\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx$ 绝对收敛。
+\item
+\[
+\ImproperEightIBP,
+\]
+且 $\displaystyle\int_1^{+\infty}\frac{\cos x}{x^2}\,\mathrm dx$ 绝对收敛，所以
+$\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,\mathrm dx$ 收敛。
+\end{bookquestions}
+\end{bookexample}
+
+\begin{booknote}
+反常积分中有几个著名的例子，列于此，供考生在做选择题时参考（这里有些证明方法不要求考生掌握）。
+\begin{bookquestions}
+\item $\displaystyle\int_0^{+\infty}\frac{\sin ax}{x}\,\mathrm dx
+=\frac\pi2\operatorname{sgn}(a)
+=\ImproperEightOutcome{\dfrac\pi2,&a>0,\\-\dfrac\pi2,&a<0}$，
+如 $\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,\mathrm dx=\frac\pi2$。
+\item
+\begin{bookcircleditems}
+\item $\displaystyle\ImproperEightSinPower01\,\ImproperEightOutcome{\text{收敛，}&0<p<2,\\\text{发散，}&p\ge2}$。
+\item $\displaystyle\ImproperEightSinPower1{+\infty}\,
+ \ImproperEightOutcome{\text{绝对收敛，}&p>1,\\\text{条件收敛，}&0<p\le1,\\\text{发散，}&p\le0}$。
+% p204 continues the first blue note, question 2 and its circled list.

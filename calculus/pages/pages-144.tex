@@ -1,0 +1,46 @@
+% Source page: pages-144 (printed)
+根据极限的保号性知，
+
+在点 $x=a$ 的某个右邻域内，$\dfrac{F(x)-F(a)}{x-a}<0$，即 $F(x)<F(a)$；
+
+在点 $x=b$ 的某个左邻域内，$\dfrac{F(x)-F(b)}{x-b}>0$，即 $F(x)<F(b)$。
+
+故 $F(a)$ 和 $F(b)$ 均不是函数 $F(x)$ 在 $[a,b]$ 上的最小值，又因为 $F(x)$ 一定可以取得最小值，则其最小值必在 $(a,b)$ 内取到，设函数 $F(x)$ 在 $(a,b)$ 内的最小值点是 $\xi$，根据费马定理，得 $F'(\xi)=0$，即 $f'(\xi)=\mu$。
+\item 由泰勒公式，有
+\[
+\begin{aligned}
+f(a)&=f(c)+f'(c)(a-c)+\frac12f''(x_1)(a-c)^2,\\
+f(b)&=f(c)+f'(c)(b-c)+\frac12f''(x_2)(b-c)^2,
+\end{aligned}
+\]
+其中 $a<x_1<c<x_2<b$，故
+\[
+\begin{aligned}
+&\frac{f(a)}{(a-b)(a-c)}+\frac{f(b)}{(b-a)(b-c)}+\frac{f(c)}{(c-a)(c-b)}\\
+&=f(c)\left[\frac1{(a-b)(a-c)}+\frac1{(b-a)(b-c)}+\frac1{(c-a)(c-b)}\right]\\
+&\quad+f'(c)\left(\frac1{a-b}+\frac1{b-a}\right)
++\frac12\left[\frac{c-a}{b-a}f''(x_1)+\frac{b-c}{b-a}f''(x_2)\right]\\
+&=\frac12\left[\frac{c-a}{b-a}f''(x_1)+\frac{b-c}{b-a}f''(x_2)\right]
+\booklongequal{\booknavigationanchor{sem-c06-taylor-mean-star}(*)}\frac12f''(\xi),\quad \xi\in(a,b).
+\end{aligned}
+\]
+\end{bookquestions}
+\end{bookexample}
+
+\begin{booknote}
+\booknavigationlink{sem-c06-taylor-mean-star}{（*）}处来自二阶导函数 $f''(x)$ 的介值性，第（1）问中让考生证明的同时，也是一种提示。
+\end{booknote}
+
+\BookMapSection[证明含高阶导数的等式或不等式在ξ点成立][mvt-map-derivative-equalities][\label{mvt-body-derivative-equalities}]{\texorpdfstring{证明含 $f^{(n)}(x)$（$n=1,2,\ldots$）的等式或不等式在 $\xi$ 点成立}{证明含高阶导数的等式或不等式在ξ点成立}}{}
+\BookMapSubsection[用极限、导数研究函数性态][mvt-map-derivative-behavior][\label{mvt-body-derivative-behavior}]{用极限、导数研究函数性态}{}
+\begin{bookquestions}
+\item\label{mvt-behavior-limits-body} \booknavigationlink{mvt-behavior-limits-map}{用极限}；
+\item\label{mvt-behavior-derivative-body} \booknavigationlink{mvt-behavior-derivative-map}{用导数}。
+\end{bookquestions}
+
+\begin{bookexample}[example-6-13]设函数 $f(x)$ 在 $[0,1]$ 上可导，$f(0)=0$，$f(1)=1$，且 $f(x)\ne x$，证明：存在 $\xi\in(0,1)$，使 $f'(\xi)>1$。
+
+\bookrole{证}令 $g(x)=f(x)-x$，则 $g(x)$ 在 $[0,1]$ 上可导，且
+\[
+g(0)=f(0)-0=0,\quad g(1)=f(1)-1=0.
+\]

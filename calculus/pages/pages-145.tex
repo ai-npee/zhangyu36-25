@@ -1,0 +1,46 @@
+% Source page: pages-145 (printed)
+若对任意 $x\in(0,1)$，有 $f'(x)\leq1$，则 $g'(x)=f'(x)-1\leq0$。于是当 $x\in(0,1)$ 时，$g(1)\leq g(x)\leq g(0)$，得 $g(x)\equiv0$。
+
+因为 $f(x)$ 不恒为 $x$，所以 $g(x)$ 不恒为零，矛盾。故存在 $\xi\in(0,1)$，使 $f'(\xi)>1$。
+\end{bookexample}
+
+\begin{bookexample}[example-6-14]已知函数 $f(x)$ 在 $[x_0,x_0+\delta)$ 上连续，在 $(x_0,x_0+\delta)$ 内可导，$\delta>0$，证明：若 $\displaystyle\lim_{x\to x_0^+}f'(x)=A$，则 $f'_+(x_0)=A$。
+
+\bookrole{证}
+\[
+f'_+(x_0)=\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}
+=\lim_{x\to x_0^+}\frac{f'(\xi)(x-x_0)}{x-x_0}=A,
+\]
+其中 $\xi\in(x_0,x)$。
+\end{bookexample}
+
+\begin{booknote}
+\begin{bookquestions}
+\item 对于函数 $f(x)=|x|$，讨论 $\displaystyle\lim_{x\to0^+}f'(x)$ 与 $f'_+(0)$ 的关系。
+
+\bookprinciple{解}由 $f(x)=|x|=\bookpiecewise{x,&x\geq0,\\-x,&x<0,}$，则有
+\[
+f'_+(0)=\lim_{x\to0^+}\frac{x-0}{x-0}=1.
+\]
+又当 $x>0$ 时，$f'(x)=1$，则有 $\displaystyle\lim_{x\to0^+}f'(x)=1$。故
+$\displaystyle\lim_{x\to0^+}f'(x)=f'_+(0)=1$。
+\item 对于函数 $f(x)=x^3\sin\dfrac1x$，讨论 $\displaystyle\lim_{x\to0}f'(x)$ 与 $f'(0)$ 的关系。
+
+\bookprinciple{解}由 $f(x)=x^3\sin\dfrac1x$ 易知 $f(x)$ 的定义域为 $\{x\mid x\ne0\}$。因此有 $f'(0)$ 不存在。又
+\[
+f'(x)=3x^2\sin\frac1x-x\cos\frac1x\quad(x\ne0),
+\]
+所以有 $\displaystyle\lim_{x\to0}f'(x)=0$。故 $\displaystyle\lim_{x\to0}f'(x)\ne f'(0)$。
+\item 对于函数 $f(x)=\bookpiecewise{x^2\sin\dfrac1x,&x\ne0,\\0,&x=0,}$，讨论 $\displaystyle\lim_{x\to0}f'(x)$ 与 $f'(0)$ 的关系。
+
+\bookprinciple{解}由题设可知，当 $x\ne0$ 时，
+\[
+f'(x)=2x\sin\frac1x-\cos\frac1x.
+\]
+当 $x=0$ 时，
+\[
+f'(0)=\lim_{x\to0}\frac{f(x)-0}{x-0}=\lim_{x\to0}x\sin\frac1x=0.
+\]
+又 $\displaystyle\lim_{x\to0}f'(x)=\lim_{x\to0}\left(2x\sin\dfrac1x-\cos\dfrac1x\right)$ 不存在，所以 $\displaystyle\lim_{x\to0}f'(x)\ne f'(0)$。
+\end{bookquestions}
+\end{booknote}

@@ -1,0 +1,54 @@
+% source-page: pages-012
+\pbturn
+\noindent 即$P_k=\dfrac12-\dfrac16 P_{k-1},k=2,3,\cdots$，即$P_k+\dfrac16P_{k-1}=\dfrac12$．\pbRecurrenceCue 解此方程，有$P_{\text{齐}}=C\cdot\left(-\dfrac16\right)^{k-1}$．设$P^*=A$，有$A+\dfrac16 A=\dfrac12$，解得$A=\dfrac37$，故$P_n=\dfrac37+C\left(-\dfrac16\right)^{n-1}$，因为$P_1=\dfrac12$，所以$C=\dfrac12-\dfrac37=\dfrac1{14}$，\par
+\noindent 故$P_n=\dfrac37+\dfrac1{14}\left(-\dfrac16\right)^{n-1}$，$n=1,2,\cdots$．
+\end{probsolution}
+\end{probexample}
+\pbgap{21}
+\pbtopic{pbMonotone}{用单调性处理}
+\begin{probknowledge}
+\pbRule{pbBasicBound}$\,0\leqslant P(A)\leqslant 1$．
+\pbRule{pbSubset}若$A\subseteq B$，则$P(A)\leqslant P(B)$．
+\pbRule{pbSandwich}由于$AB\subseteq A\subseteq A+B$，故$P(AB)\leqslant P(A)\leqslant P(A+B)$．
+\end{probknowledge}
+\pbgap{3}
+\begin{probexample}{probexAAM}
+设$A,B,C$为随机事件，且$P(A)=a$，$P(B)=2a$，$P(C)=3a$，$P(AB)=P(AC)=P(BC)=b$，则（\hspace{2em}）．
+\pbgap{10}
+\bookchoices[mode=two,label=cnparen]
+ {$\dfrac14\leqslant a<1,\ \dfrac14\leqslant b<1$}
+ {$\dfrac14\leqslant a<1,\ b\leqslant\dfrac14$}
+ {$a\leqslant\dfrac14,\ \dfrac14\leqslant b<1$}
+ {$a\leqslant\dfrac14,\ b\leqslant\dfrac14$}
+\begin{probsolution}
+应选（D）．\par
+由\ProbLink{pbMonotone}{单调性}，得$b=P(AB)\leqslant P(A)=a$，又
+\pbgap{8}
+\pbeq{1\geqslant P(B\cup C)=P(B)+P(C)-P(BC)=5a-b\geqslant 4a,}
+\pbgap{6}
+\noindent 故$a\leqslant\dfrac14$，又$b\leqslant a$，则$b\leqslant\dfrac14$．故选（D）．
+\end{probsolution}
+\end{probexample}
+\pbgap{6}
+\begin{probexample}{probexAAN}
+设$P(A)=a,P(B)=1-b$，证明$\dfrac{a-b}{1-b}\leqslant P(A\mid B)\leqslant\dfrac a{1-b}$．
+\pbgap{4}
+\begin{probproof}
+由\ProbLink{pbMonotone}{单调性}，有$P(A\mid B)=\dfrac{P(AB)}{P(B)}\leqslant\dfrac{P(A)}{P(B)}=\dfrac a{1-b}$，又
+\pbgap{7}
+\pbeq{P(A\mid B)=\frac{P(AB)}{P(B)}=\frac{P(A)+P(B)-P(A\cup B)}{P(B)}\geqslant\frac{P(A)+P(B)-1}{P(B)}=\frac{a-b}{1-b},}
+\pbgap{7}
+\noindent 故$\dfrac{a-b}{1-b}\leqslant P(A\mid B)\leqslant\dfrac a{1-b}$．
+\end{probproof}
+\end{probexample}
+\pbgap{3}
+\begin{probexample}{probexAAO}
+设$X,Y$为随机变量，则（\hspace{2em}）．
+\pbgap{6}
+\bookchoices[mode=vertical,label=cnparen]
+ {$P\{X+Y\geqslant a\}\leqslant P\left\{X\geqslant\dfrac a2\right\}+P\left\{Y\leqslant\dfrac a2\right\}$}
+ {$P\{X+Y\geqslant a\}\leqslant P\left\{X\leqslant\dfrac a2\right\}+P\left\{Y\geqslant\dfrac a2\right\}$}
+ {$P\{|X+Y|\geqslant a\}\leqslant P\left\{|X|\geqslant\dfrac a2\right\}+P\left\{|Y|\geqslant\dfrac a2\right\}$}
+ {$P\{|X+Y|\geqslant a\}\leqslant P\left\{|X|\geqslant\dfrac a2\right\}+P\left\{|Y|\leqslant\dfrac a2\right\}$}
+\begin{probsolution}
+应选（C）．

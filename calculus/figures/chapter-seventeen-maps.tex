@@ -1,0 +1,77 @@
+% Native topology on p463–465; separate editable map components, no reproduction of QR overlays.
+\newcommand{\MultiPrepCard}[2]{\MultiPrepMapMark{#1}\MultiPrepToBody{#1}{#2}}
+\newcommand{\MultiPrepOverviewMap}{%
+\begin{bookguidedmap}[bookblue!81!blue]{126}
+ \tikzset{m17eq/.style={guideleaf,inner sep=1.5mm,
+  font=\zhangyuSong\fontsize{9.5bp}{13bp}\selectfont}}
+ \node[guidehead,minimum width=85mm] (m17goal) at (85,0) {继续研究多元函数在一点的性质};
+ \bookmapgoalprompt{m17goal}
+ \node[guideprimary] (m17d) at (40,22) {\MultiPrepToBody{dir}{1.\MultiPrepDirTitle}};
+ \node[guideprimary] (m17g) at (59,44) {\MultiPrepToBody{grad}{2.\MultiPrepGradTitle}};
+ \node[guideprimary,minimum width=35mm] (m17t) at (81,22) {\MultiPrepToBody{taylor}{\shortstack{3.多元函数的\\泰勒多项式}}};
+ \node[guideprimary,minimum width=36mm] (m17c) at (105,44) {\MultiPrepToBody{curve}{\shortstack{4.空间曲线的切\\线与法平面}}};
+ \node[guideprimary,minimum width=35mm] (m17s) at (129,22) {\MultiPrepToBody{surface}{\shortstack{5.空间曲面的\\切平面与法线}}};
+ \draw[guideedge] (m17goal.south)--(85,17) (40,17)--(129,17);
+ \foreach \mnode in {m17d,m17g,m17t,m17c,m17s}{\draw[guideedge] (\mnode.north)--(\mnode.north |- 85,17);}
+ \node[guideprimary] (m17dh) at (82,79) {\MultiPrepCard{dir}{1.\MultiPrepDirTitle}};
+ \bookmapdetailprompt{m17dh}
+ \node[guideleaf] (m17df) at (47,101) {\MultiPrepCard{dir-def}{概念}};
+ \node[guideleaf] (m17dc) at (116,101) {\MultiPrepCard{dir-compute}{计算}};
+ \draw[guideedge] (m17dh.south)--(82,96) (m17df.north)--(47,96)--(116,96)--(m17dc.north);
+ \node[m17eq,minimum width=62mm] (m17dfm) at (47,114) {$\displaystyle\MultiPrepDirLimit$};
+ \node[m17eq,minimum width=67mm] (m17dcm) at (116,114) {$\displaystyle\MultiPrepDirCompute$};
+ \draw[guideedge] (m17df.south)--(m17dfm.north) (m17dc.south)--(m17dcm.north);
+ \node[guidehint,anchor=south west] at (103,112.2) {前提是\quad 可微};
+\end{bookguidedmap}}
+\newcommand{\MultiPrepCentralMap}{%
+\begin{bookguidedmap}[bookblue!81!blue]{213}
+ \tikzset{m17panel/.style={guideleaf,inner sep=2mm,align=left,
+   font=\zhangyuSong\fontsize{9.5bp}{14.5bp}\selectfont}}
+ \node[guideprimary] (m17grad) at (88,0) {\MultiPrepCard{grad}{2.\MultiPrepGradTitle}};
+ \bookmapdetailprompt{m17grad}
+ \node[guidedetail] (m17gd) at (64,18) {定义法};
+ \node[guidedetail] (m17gf) at (112,18) {公式法};
+ \draw[guideedge] (m17grad.south)--(88,14) (m17gd.north)--(64,14)--(112,14)--(m17gf.north);
+ \node[m17panel,minimum width=39mm] (m17gda) at (64,31) {$\displaystyle\MultiPrepGradMax$};
+ \node[m17panel,minimum width=35mm] (m17gfa) at (112,31) {$\displaystyle\MultiPrepGradFormula$};
+ \draw[guideedge] (m17gd.south)--(m17gda.north) (m17gf.south)--(m17gfa.north);
+ \node[guidehint,anchor=south west] at (113,30) {前提是可微};
+
+ \node[guideprimary] (m17ta) at (80,50) {\MultiPrepCard{taylor}{3.\MultiPrepTaylorTitle}};
+ \bookmapdetailprompt{m17ta}
+ \node[m17panel,text width=112mm] (m17tb) at (86,64) {%
+ $f(x,y)$ 的一阶泰勒多项式：$\displaystyle f(x_0,y_0)+(f'_x,f'_y)|_{(x_0,y_0)}
+ \begin{pmatrix}x-x_0\\y-y_0\end{pmatrix}$。\\[1.2em]
+ $f(x,y)$ 的二阶泰勒多项式：$\displaystyle f(x_0,y_0)+(f'_x,f'_y)|_{(x_0,y_0)}
+ \begin{pmatrix}x-x_0\\y-y_0\end{pmatrix}+{}$\\[.7em]
+ \hfill$\displaystyle\frac1{2!}(x-x_0,y-y_0)
+ \left.\begin{pmatrix}f''_{xx}&f''_{xy}\\f''_{yx}&f''_{yy}\end{pmatrix}\right|_{(x_0,y_0)}
+ \begin{pmatrix}x-x_0\\y-y_0\end{pmatrix}$};
+ \draw[guideedge] (m17ta.south)--(m17ta.south |- m17tb.north);
+
+ \node[guideprimary] (m17ca) at (83,111) {\MultiPrepCard{curve}{4.\MultiPrepCurveTitle}};
+ \bookmapdetailprompt{m17ca}
+ \node[m17panel,text width=95mm] (m17cb) at (84,125) {%
+  \bookcircled{1}$\MultiPrepCurveParam M_0$ 对应 $t=t_0\Rightarrow
+   \MultiPrepV{\tau}=(x'_t,y'_t,z'_t)$。\\[.8em]
+  \MultiPrepMapMark{curve-compute}\MultiPrepToBody{curve-compute}{切线方程}：$\displaystyle\MultiPrepCurveTangent$；\\[.8em]
+  \MultiPrepToBody{curve-compute}{法平面方程}：$\begin{gathered}\MultiPrepCurveNormal{\\{}}\end{gathered}$。\\[.8em]
+  \bookcircled{2}$\begin{cases}x=x,\\y=y(x),\\z=z(x)\end{cases}\Rightarrow\MultiPrepV{\tau}=(1,y'_x,z'_x)$。\\[.8em]
+  \bookcircled{3}$\begin{cases}z=f(x,y),\\y=b,\end{cases}$ 点 $(a,b,f(a,b))\Rightarrow
+  \MultiPrepV{\tau}=\left(1,0,\dfrac{\partial f(a,b)}{\partial x}\right)$};
+ \draw[guideedge] (m17ca.south)--(m17ca.south |- m17cb.north);
+\end{bookguidedmap}}
+\newcommand{\MultiPrepSurfaceMap}{%
+\begin{bookguidedmap}[bookblue!81!blue]{56}
+ \tikzset{m17panel/.style={guideleaf,inner sep=2mm,align=left,
+   font=\zhangyuSong\fontsize{9.5bp}{15bp}\selectfont}}
+ \node[guideprimary] (m17sh) at (85,0) {\MultiPrepCard{surface}{5.\MultiPrepSurfaceTitle}};
+ \bookmapdetailprompt{m17sh}
+ \node[m17panel,text width=93mm] (m17sw) at (89,16) {%
+  \bookcircled{1}$F(x,y,z)=0$，点 $(a,b,c)\Rightarrow\MultiPrepV n=(F'_x,F'_y,F'_z)$。\\[.75em]
+  \MultiPrepMapMark{surface-compute}\MultiPrepToBody{surface-compute}{切平面方程}：$\begin{gathered}\MultiPrepSurfaceTangent{\\{}}\end{gathered}$；\\[.75em]
+  \MultiPrepToBody{surface-compute}{法线方程}：$\displaystyle\MultiPrepSurfaceNormal$。\\[.75em]
+  \bookcircled{2}$z=f(x,y)\Rightarrow\MultiPrepV n=(-f'_x,-f'_y,1)$};
+ \draw[guideedge] (m17sh.south)--(m17sh.south |- m17sw.north);
+\end{bookguidedmap}}
+

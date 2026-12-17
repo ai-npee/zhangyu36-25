@@ -1,0 +1,102 @@
+% Publisher's author letter, physical scan 006. The four project-local TrueType
+% subsets are Unicode quadratic paths; repeated handwriting is NOT normalized.
+% Negative y is down. Measured design grid 1375 x 1974; no image or text overlay.
+\clearpage\thispagestyle{empty}\null
+\begingroup
+\definecolor{GYLetterSky}{RGB}{178,225,243}
+\definecolor{GYLetterHigh}{RGB}{158,218,240}
+\definecolor{GYLetterBody}{RGB}{111,208,232}
+\definecolor{GYLetterDeepBody}{RGB}{111,210,234}
+\definecolor{GYLetterLower}{RGB}{149,217,238}
+\definecolor{GYLetterTurn}{RGB}{169,221,240}
+\definecolor{GYLetterRollBlue}{RGB}{45,171,215}
+\definecolor{GYLetterRollMid}{RGB}{42,166,210}
+\definecolor{GYLetterRollDeep}{RGB}{22,137,194}
+\definecolor{GYLetterRim}{RGB}{12,116,181}
+\font\GYLetterA="[../../shared/letter/assets/GaoshuLetter2025A.ttf]" at .07272727\paperwidth
+\font\GYLetterB="[../../shared/letter/assets/GaoshuLetter2025B.ttf]" at .07272727\paperwidth
+\font\GYLetterC="[../../shared/letter/assets/GaoshuLetter2025C.ttf]" at .07272727\paperwidth
+\font\GYLetterD="[../../shared/letter/assets/GaoshuLetter2025D.ttf]" at .07272727\paperwidth
+% All shadings are local axial/radial fills, not sampled page graphics.
+
+% Non-ink swatches from the photographed original determine the relative
+% gradients; no photographed pixel, shadow, band or handset frame is retained.
+\pgfdeclareverticalshading{gyLetterBodyShading}{100bp}{%
+ color(0bp)=(GYLetterTurn); color(25bp)=(GYLetterTurn);
+ color(34bp)=(GYLetterLower);color(44bp)=(GYLetterDeepBody);
+ color(55bp)=(GYLetterBody);color(62bp)=(GYLetterHigh);
+ color(71bp)=(GYLetterSky);color(100bp)=(GYLetterSky)}
+\pgfdeclarehorizontalshading{gyLetterTop}{100bp}{%
+ color(0bp)=(GYLetterHigh);color(25bp)=(GYLetterHigh);
+ color(34bp)=(GYLetterRollBlue);color(57bp)=(GYLetterRollMid);
+ color(72bp)=(GYLetterRim);color(100bp)=(GYLetterRim)}
+\pgfdeclarehorizontalshading{gyLetterCurl}{100bp}{%
+ color(0bp)=(GYLetterRollDeep);color(25bp)=(GYLetterRollDeep);
+ color(42bp)=(GYLetterRollBlue);color(62bp)=(GYLetterHigh);
+ color(74bp)=(GYLetterTurn);color(100bp)=(GYLetterTurn)}
+\pgfdeclarehorizontalshading{gyLetterTail}{100bp}{%
+ color(0bp)=(GYLetterRollMid);color(25bp)=(GYLetterRollMid);
+ color(50bp)=(GYLetterRollBlue);color(75bp)=(GYLetterRollDeep);
+ color(100bp)=(GYLetterRollDeep)}
+\begin{tikzpicture}[remember picture,overlay,x=\dimexpr\paperwidth/1375\relax,y=\dimexpr-\paperheight/1974\relax]
+\begin{scope}[shift={(current page.north west)}]
+\node[anchor=base west,inner sep=0pt,outer sep=0pt] at (0,0) {\pdfbookmark[0]{手写信}{book2025AuthorLetter}};
+% From surviving non-ink blue: the paper is lighter than the folded faces,
+% and the top outer rim is cooler than the left wash. Keep a low contrast wash;
+% white-clipped scan pixels cannot establish the original stock's saturation.
+
+\clip (0,0) rectangle (1375,1974);
+% The sheet, not the outside page, is blue. The photograph recovers the
+% cropped-off upper silhouette; its left/lower path is supported by the scan.
+\shade[shading=gyLetterBodyShading]
+ (85,445) .. controls (84,306) and (167,154) .. (343,117)
+ .. controls (527,100) and (914,108) .. (1188,108)
+ .. controls (1101,107) and (1041,171) .. (1020,240)
+ .. controls (1004,280) and (992,324) .. (997,354)
+ .. controls (991,438) and (1005,553) .. (1038,747)
+ .. controls (1067,930) and (1114,1219) .. (1156,1490)
+ .. controls (1180,1710) and (1133,1821) .. (1031,1861)
+ .. controls (673,1855) and (474,1851) .. (229,1844)
+ .. controls (197,1675) and (179,1539) .. (162,1420)
+ .. controls (143,932) and (92,659) .. (85,445) -- cycle;
+% Keep existing scan-based edges for the turned curl.
+\shade[shading=gyLetterCurl]
+ (1020,240) .. controls (1007,274) and (1000,319) .. (997,354)
+ .. controls (1081,341) and (1107,337) .. (1187,346)
+ -- (1223,246) -- cycle;
+\shade[shading=gyLetterTop]
+ (1020,240) .. controls (1041,171) and (1101,107) .. (1188,108)
+ .. controls (1254,105) and (1316,171) .. (1313,245)
+ .. controls (1310,302) and (1276,353) .. (1240,352)
+ .. controls (1180,351) and (1178,260) .. (1223,246) -- cycle;
+
+% Narrow inner fold reads lighter than the roll, with the rear flap visible.
+\shade[left color=GYLetterRollBlue,right color=GYLetterRollDeep]
+ (965,1630)--(1034,1630) .. controls (1066,1631) and (1081,1651) .. (1076,1707)
+ -- (962,1703) -- cycle;
+\shade[shading=gyLetterTail]
+ (216,1624) .. controls (452,1624) and (843,1628) .. (1036,1630)
+ .. controls (986,1652) and (963,1707) .. (988,1778)
+ .. controls (999,1814) and (1014,1845) .. (1031,1861)
+ .. controls (673,1855) and (474,1851) .. (229,1844) -- cycle;
+% Selectable handwritten text. No invisible duplicate. Disable CJK glue only
+% inside the line boxes, to preserve the author's own advances and joins.
+\def\GYLetterLine#1#2#3#4{%
+ \node[inner sep=0pt,outer sep=0pt,anchor=base west,text=black] at (#1,#2)
+  {\hbox{\XeTeXinterchartokenstate=0\relax#3#4}};}
+\GYLetterLine{243}{266}{\GYLetterA}{副主编}
+\GYLetterLine{361}{368}{\GYLetterA}{你好！}
+\GYLetterLine{361}{493}{\GYLetterA}{见字如面。本书由}
+\GYLetterLine{235}{603}{\GYLetterB}{你我共同编著，{\GYLetterA 我}已}
+\GYLetterLine{224}{729}{\GYLetterC}{完成我的工作，接下来}
+\GYLetterLine{234}{849}{\GYLetterC}{要交予你了。}
+\GYLetterLine{327}{967}{\GYLetterA}{只要牢{\GYLetterB 牢}抓住事物}
+\GYLetterLine{234}{1082}{\GYLetterB}{本身的客观规律和}
+\GYLetterLine{244}{1203}{\GYLetterA}{人们认知的客观规律，}
+\GYLetterLine{250}{1320}{\GYLetterD}{相信我们一定能够写好}
+\GYLetterLine{257}{1440}{\GYLetterB}{此书。}
+\GYLetterLine{648}{1476}{\GYLetterA}{张宇}
+\GYLetterLine{539}{1575}{\GYLetterA}{甲辰年·四月廿七}
+\end{scope}
+\end{tikzpicture}\par\clearpage
+\endgroup

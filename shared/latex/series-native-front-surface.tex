@@ -1,0 +1,82 @@
+% Shared 2025 vector foreground / CIP rules. This file contains no book-specific texts.
+\newcommand\SeriesNativeFrontPalette{
+\definecolor{FrontTitlePlateBlue}{RGB}{0,61,235}
+\definecolor{FrontTitleCurlUpper}{RGB}{209,255,248}
+\definecolor{FrontTitleCurlLower}{RGB}{0,223,250}
+\definecolor{FrontTitleCurlDark}{RGB}{0,87,216}
+}
+\newcommand\SeriesNativeInnerPlate{
+\draw[FrontTitlePlateBlue,line width=2.05bp] (578.9,56.6) rectangle (814.4,694.5);
+  \draw[FrontTitlePlateBlue,line width=.53bp] (584.0,61.0) rectangle (808.5,690.6);
+}
+\newcommand{\SeriesFrontRollBands}[8]{%
+   \begin{scope}\clip #8;
+   \foreach \FMRollI in {0,...,79}{%
+    \pgfmathsetmacro{\FMRollPct}{100-100*\FMRollI/79}%
+    \ifnum#1=0\relax
+     \pgfmathsetmacro{\FMRollA}{#4+(#6-#4)/80*\FMRollI}%
+     \pgfmathsetmacro{\FMRollB}{\FMRollA+(#6-#4)/80+.32}%
+     \path[fill=#2!\FMRollPct!#3] (\FMRollA,#5) rectangle (\FMRollB,#7);
+    \else
+     \pgfmathsetmacro{\FMRollA}{#5+(#7-#5)/80*\FMRollI}%
+     \pgfmathsetmacro{\FMRollB}{\FMRollA+(#7-#5)/80+.32}%
+     \path[fill=#2!\FMRollPct!#3] (#4,\FMRollA) rectangle (#6,\FMRollB);
+    \fi}
+   \end{scope}}
+  
+\newcommand\SeriesNativeEditorialRoll[3]{
+% Rolled editorial slip: top curl, continuous leaf, then rolled bottom.
+  \SeriesFrontRollBands{0}{FrontTitleCurlLower}{FrontTitleCurlDark}{324}{565}{393}{605}{%
+    (331,576) .. controls (340,570) and (353,570) .. (367,572)
+    .. controls (383,573) and (392,580) .. (390,589)
+    .. controls (389,594) and (381,598) .. (369,598)
+    .. controls (359,596) and (343,600) .. (326,600)--cycle}
+  \SeriesFrontRollBands{1}{FrontTitleCurlUpper}{FrontTitleCurlLower}{140}{565}{368}{797}{%
+    (204,572) .. controls (174,572) and (153,588) .. (149,612)
+    .. controls (145,635) and (154,655) .. (157,675)
+    .. controls (160,695) and (161,708) .. (161,726)
+    --(160,761) .. controls (154,775) and (166,783) .. (184,786)
+    .. controls (217,791) and (284,789) .. (330,790)
+    .. controls (350,791) and (363,779) .. (361,761)
+    .. controls (355,739) and (349,711) .. (345,692)
+    .. controls (337,664) and (330,637) .. (328,609)
+    .. controls (326,592) and (338,576) .. (356,572)
+    .. controls (308,572) and (256,571) .. (204,572)--cycle}
+  \SeriesFrontRollBands{0}{FrontTitleCurlUpper}{FrontTitleCurlDark}{136}{756}{350}{797}{%
+    (163,763) .. controls (211,762) and (300,764) .. (330,762)
+    .. controls (343,761) and (348,767) .. (339,770)
+    .. controls (317,770) and (325,784) .. (338,790)
+    .. controls (293,794) and (210,790) .. (171,790)
+    .. controls (133,789) and (132,770) .. (163,763)--cycle}
+  \draw[FrontTitlePlateBlue!62!cyan,line width=.46bp] (159,634.7)--(315.2,634.7);
+  \draw[FrontTitlePlateBlue!66!cyan,line width=.36bp,dash pattern=on 2.1pt off 2.7pt]
+    (172,681.3)--(330,681.3) (174,752.5)--(346,752.5);
+  \node[inner sep=0pt,anchor=base,font=\zhangyuSong\fontsize{16.7bp}{18bp}\selectfont]
+    at (237.5,620.3) {#1};
+  \node[inner sep=0pt,anchor=base,font=\zhangyuSong\fontsize{14.55bp}{17bp}\selectfont]
+    at (243,664) {#2};
+  \node[inner sep=0pt,anchor=base,font=\zhangyuSong\fontsize{14.25bp}{17bp}\selectfont]
+    at (255,713.8) {#3};
+}
+\newcommand\SeriesNativeCIPStart[1]{
+\clearpage\thispagestyle{empty}#1\null
+\begin{tikzpicture}[remember picture,overlay,x=\dimexpr\paperwidth/1000\relax,y=\dimexpr-\paperheight/1000\relax]
+\begin{scope}[shift={(current page.north west)},
+  ciproy/.style={font=\zhangyuHei\fontsize{9.35bp}{12bp}\selectfont},
+  ciptit/.style={font=\zhangyuHei\fontsize{11.05bp}{13bp}\selectfont},
+  ciptop/.style={font=\zhangyuSong\fontsize{11.1bp}{14bp}\selectfont},
+  ciprow/.style={font=\zhangyuSong\fontsize{9.5bp}{12bp}\selectfont},
+  ciplabel/.style={font=\zhangyuHei\fontsize{9.6bp}{12bp}\selectfont}]
+  \tikzset{every node/.style={inner sep=0pt,outer sep=0pt,anchor=base west}}
+  % The scan leans on the horizontal axis by up to 1.0bp; use the verified
+  % median height of each rule and give the table true horizontal rules.
+  \draw[black,line width=.54bp] (102.5,94.8)--(909.5,94.8);
+  \draw[black,line width=.48bp] (102.5,309.6)--(909.5,309.6);
+  \draw[black,line width=.48bp] (101,527)--(906.7,527);
+  \draw[black,line width=.48bp] (100.5,589.9)--(906.7,589.9);
+  \draw[black,line width=.48bp] (99.8,747.2)--(906.7,747.2);
+  \draw[black,line width=.63bp] (98.4,896.7)--(906.7,896.7);
+
+  }
+\newcommand\SeriesNativeCIPFinish{\end{scope}
+\end{tikzpicture}\par\clearpage}

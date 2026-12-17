@@ -1,0 +1,48 @@
+% Source page: pages-119 (printed); example 5.6 continues from 118.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 根据极限的保号性及导数定义，有
+\[
+f'(x)=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}\geq0.
+\]
+\bookproseparagraph 若 $f'(x)=0$ 在 $[a,b]$ 的某子区间上成立，则函数 $f(x)$ 在此子区间上恒为常数。这与条件矛盾。得证。
+
+\bookproseparagraph 充分性。由 $f'(x)\geq0$ 知函数 $f(x)$ 在 $[a,b]$ 上单调不减。若存在 $x_1<x_2$，使得 $f(x_1)=f(x_2)$，则函数 $f(x)$ 在子区间 $[x_1,x_2]$ 上恒为常数，从而 $f'(x)$ 在此子区间上恒为零。这与条件矛盾。得证。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-5-7]
+设
+\[
+f(x)=a|\cos x|+b|\sin x|
+\]
+在 $x=-\dfrac\pi3$ 处取得极小值，并且 $\displaystyle\int_{-\frac\pi2}^{\frac\pi2}[f(x)]^2\,\mathrm dx=2$。求常数 $a,b$ 的值。
+
+\bookrole{解}因为 $f(x)$ 是偶函数，所以 $[f(x)]^2$ 也是偶函数。从而
+\[
+2=\int_{-\frac\pi2}^{\frac\pi2}[f(x)]^2\,\mathrm dx=2\int_0^{\frac\pi2}[f(x)]^2\,\mathrm dx=2\int_0^{\frac\pi2}(a\cos x+b\sin x)^2\,\mathrm dx,
+\]
+即
+\[
+1=\int_0^{\frac\pi2}(a\cos x+b\sin x)^2\,\mathrm dx=(a^2+b^2)\frac\pi4+ab.\tag*{\booknavigationanchor{sem-c05-p119-formula-one}\bookcircled{1}}
+\]
+\par 又当 $-\dfrac\pi2<x<0$ 时，$f(x)=a\cos x-b\sin x$，从而
+\begin{gather*}
+f'(x)=-a\sin x-b\cos x,\\
+f''(x)=-a\cos x+b\sin x.
+\end{gather*}
+\par 又因为 $x=-\dfrac\pi3$ 是极小值点，所以 $f'\left(-\dfrac\pi3\right)=0$，$f''\left(-\dfrac\pi3\right)\geq0$。由此得
+\begin{gather*}
+-a\sin\left(-\frac\pi3\right)-b\cos\left(-\frac\pi3\right)=0,\ \text{即 }b=\sqrt3a;\tag*{\booknavigationanchor{sem-c05-p119-formula-two}\bookcircled{2}}\\
+-a\cos\left(-\frac\pi3\right)+b\sin\left(-\frac\pi3\right)\geq0,\ \text{即 }a+\sqrt3b\leq0.\tag*{\booknavigationanchor{sem-c05-p119-formula-three}\bookcircled{3}}
+\end{gather*}
+\par 联立\booknavigationlink{sem-c05-p119-formula-one}{\bookcircled{1}}，\booknavigationlink{sem-c05-p119-formula-two}{\bookcircled{2}}式，解得 $a^2=\dfrac1{\sqrt3+\pi}$。由\booknavigationlink{sem-c05-p119-formula-two}{\bookcircled{2}}，\booknavigationlink{sem-c05-p119-formula-three}{\bookcircled{3}}式可知 $a\leq0$，$b\leq0$，因此
+\[
+a=-\sqrt{\frac1{\sqrt3+\pi}},\ b=-\sqrt{\frac3{\sqrt3+\pi}}.
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-5-8]
+已知函数 $y=y(x)$ 由方程 $x^3+y^3-3x+3y-2=0$ 确定，求 $y(x)$ 的极值。
+
+\bookrole{解}方程 $x^3+y^3-3x+3y-2=0$ 两边同时关于 $x$ 求一阶、二阶导数，分别为
+% Same example continues on printed page 120.

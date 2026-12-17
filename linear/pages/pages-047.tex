@@ -1,0 +1,36 @@
+% pages-047.
+\LAeq[7]{\begin{vmatrix}\LAxsignfour\end{vmatrix}=-16x_1x_2x_3x_4,}
+\LArow[6]{于是}
+\LAeq[6]{r(\LAA)\geqslant r\left(\LAcol{\LAxsignfour}\right)-r\left(\LAxvecfour\right)=3\,.}
+
+于是选（D）．
+\end{booksolution}
+\end{bookexample}
+\LAtopic[A⁻¹]{mat_inv}{$\LAA^{-1}$}
+\LAmethod{mat_invdef}{定义}
+\begin{booktext}
+对于方阵$\LAA$，$\LAB$，若$\LAA\LAB=\LAE$，则$\LAA$，$\LAB$互为逆矩阵，且$\LAA^{-1}=\LAB$，$\LAB^{-1}=\LAA$，$\LAA\LAB=\LAB\LAA$．
+\end{booktext}
+\LAmethod{mat_invrules}{性质}
+\begin{booktext}
+\LAproofcircle[5]{body_invinv}{$(\LAA^{-1})^{-1}=\LAA$．}
+\LAproofcircle[5]{body_invproduct}{$(\LAA\LAB)^{-1}=\LAB^{-1}\LAA^{-1}$（穿脱原则）．}
+\LAproofcircle[7]{body_invscale}{$k\ne0$，$(k\LAA)^{-1}=\dfrac1k\LAA^{-1}$．}
+\LAproofcircle[7]{body_invtrans}{$(\LAA\LAT)^{-1}=(\LAA^{-1})\LAT$．}
+\LAproofcircle[7]{body_invdet}{$|\LAA^{-1}|=\dfrac1{|\LAA|}$．}
+\end{booktext}
+\LAmethod{mat_findinv}{\texorpdfstring{求$\LAA^{-1}$}{求 A⁻¹}}
+\begin{booktext}
+\LApointinv{mat_inv_concrete}{具体型}{map_mat_inv_concrete}
+\addvspace{6bp}
+\LAproofsub{mat_inv_formula}{用伴随矩阵}{$\LAA^{-1}=\dfrac1{|\LAA|}\LAA^*$．}
+\addvspace{6bp}
+\LAproofsub{mat_inv_rowops}{初等行变换}{$[\,\LAA\ \vdots\ \LAE\,]\ \xrightarrow{\quad\text{初等行变换}\quad}\ [\,\LAE\ \vdots\ \LAA^{-1}\,]$．}
+\addvspace{6bp}
+\LApointinv{mat_inv_abstract}{抽象型}{map_mat_inv_abstract}
+\LAproofsub{mat_inv_create}{创造 AB = E}{由题设式子恒等变形，创造$\LAA\LAB=\LAE$，则$\LAA^{-1}=\LAB$．}
+\LAproofsub{mat_inv_factors}{创造 A = BC}{由题设式子恒等变形，创造$\LAA=\LAB\LAC$，若$\LAB$，$\LAC$均可逆，则$\LAA^{-1}=\LAC^{-1}\LAB^{-1}$．}
+\end{booktext}
+\begin{booktext}
+\LAequivinv
+\LAfig{047-001}

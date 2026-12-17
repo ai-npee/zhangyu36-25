@@ -1,0 +1,17 @@
+% 第9讲中段的可编辑矩阵；沿用原共享类与章节接口。
+\newcommand\LQBQ{\begin{bmatrix}
+ -\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\
+ \frac1{\sqrt3}&\frac1{\sqrt2}&-\frac1{\sqrt6}\\
+ \frac1{\sqrt3}&0&\frac2{\sqrt6}
+\end{bmatrix}}
+\newcommand\LQBQt{\begin{bmatrix}
+ -\frac1{\sqrt3}&\frac1{\sqrt3}&\frac1{\sqrt3}\\
+ \frac1{\sqrt2}&\frac1{\sqrt2}&0\\
+ \frac1{\sqrt6}&-\frac1{\sqrt6}&\frac2{\sqrt6}
+\end{bmatrix}}
+\newcommand\LQBcaption[2]{\par\noindent\hspace*{2em}\LAstep{laMethod}{quad_#1}\LAmark{3}{（\arabic{laMethod}）#2}%
+\bookcrossref{map_quad_#1}{\textbf{（\arabic{laMethod}）}}\nobreak\hspace{.15em}\ignorespaces}
+\newcommand\LQBmarker[1]{\LAstep{laCircle}{#1}\bookcrossref{map_#1}{\LAdigit{\value{laCircle}}}}
+\newcommand\LQBpoint[2]{\par\addvspace{3bp}\noindent\hspace*{2em}\LAstep{laTopic}{quad_#1}%
+\bookcrossref{map_quad_#1}{\textbf{\arabic{laTopic}.}}\,#2\par}
+\newcommand\LQBcue[1]{\LArow[0]{\hfill{\color{LAcyan}\LAnoteface\LAsize{7.4}{11}#1}\hspace*{1em}}}

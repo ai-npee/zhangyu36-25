@@ -1,0 +1,45 @@
+% Continue the rank equivalence proof in the box opened on 084.
+\LAeq[4]{\begin{aligned}
+\LSzero\text{ 与 }\LAB\LSx=\LAZ\text{ 同解}
+&\Longleftrightarrow \text{（I）}\ \LSxiList t\text{ 与（II） }\LSeta_1,\LSeta_2,\cdots,\LSeta_t\text{ 等价}\\[4bp]
+&\Longleftrightarrow r(\mathrm I)=r(\mathrm{II})\text{，且（I）可由（II）线性表示}\\[4bp]
+&\Longleftrightarrow r(\mathrm I)=r(\mathrm{II})=r([\mathrm I\;\vdots\;\mathrm{II}])\\[4bp]
+&\Longleftrightarrow r(\LAA)=r(\LAB)\text{，且 }\LSzero\text{ 的解均为 }\LAB\LSx=\LAZ\text{ 的解}\\[4bp]
+&\Longleftrightarrow r(\LAA)=r(\LAB)=\LReport.
+\end{aligned}}
+\end{booknote}
+\LSBLine{equiv_rows}{方程组$\LSsm$与$\LSsn$同解的充要条件是$\LAA$的行向量组与$\LAB$的行向量组等价．}
+\begin{booknote}
+显然由\LAcircref{sys_equiv_rank}的证明过程即可获得此结论．
+\end{booknote}
+\LSBLine{equiv_factor}{设矩阵$\LAA_{m\times n}$，$\LAB_{s\times n}$，$\LSzero$与$\LAB\LSx=\LAZ$同解的充要条件是存在矩阵$\LAP$，$\LAQm$，使得$\LAB=\LAP\LAA$，$\LAA=\LAQm\LAB$．}
+\begin{booknote}
+\textbf{分析}\quad 设$\LSzero$与$\LAB\LSx=\LAZ$的通解分别为$\LSx_A$，$\LSx_B$，先证$\LSx_A$可由$\LSx_B$线性表示的充要条件是存在$s\times m$矩阵$\LAP$，使得$\LAP\LAA=\LAB$．
+
+若$\LAP\LAA=\LAB$，设$\LSx_A$是$\LSzero$的解，则$\LAA\LSx_A=\LAZ$，于是$\LAP\LAA\LSx_A=\LAB\LSx_A=\LAZ$，即$\LSx_A$为$\LAB\LSx=\LAZ$的解，$\LSx_A$可由$\LSx_B$线性表示．
+
+反过来，若$\LSzero$的解均为$\LAB\LSx=\LAZ$的解，则$\LSzero$与$\LSstack\LSx=\LAZ$同解，即$\LSx_A$可由$\LSx_B$线性表示，从而$\LReport=r(\LAA)$，即$\LAB$的行向量可由$\LAA$的行向量组线性表示．故存在$s\times m$矩阵$\LAP$，使得$\LAP\LAA=\LAB$．
+
+同理可证$\LAA=\LAQm\LAB$．
+\end{booknote}
+\par\needspace{140bp}
+\begin{bookexample}[ex_sys_same_param]
+若齐次线性方程组
+\LAeq[4]{\phantomsection\label{ex_sys_same_I}\text{（I）}
+ \begin{cases}
+ x_1+2x_2+3x_3=0,\\
+ 2x_1+3x_2+5x_3=0,\\
+ x_1+x_2+ax_3=0
+ \end{cases}}
+\LArow[3]{和}
+\LAeq[4]{\phantomsection\label{ex_sys_same_II}\text{（II）}
+ \begin{cases}
+ x_1+bx_2+2x_3=0,\\
+ 2x_1+b^2 x_2+3x_3=0
+ \end{cases}}
+同解，则\bookchoiceblank{}．
+\bookchoices[mode=two,label=paren]{$a=1,\ b=2$}{$a=2,\ b=1$}{$a=-1,\ b=2$}{$a=2,\ b=-1$}
+\begin{booksolution}
+应选（B）．
+
+上述两个方程组的系数矩阵分别记为$\LAA$和$\LAB$，则$\LSzero$与$\LAB\LSx=\LAZ$同解，故

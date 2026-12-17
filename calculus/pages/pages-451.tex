@@ -1,0 +1,55 @@
+% Original printed 451 / physical 468. Completes factorial formula list and examples16.64–65.
+\vspace{2.8mm}
+\item
+\begin{SeriesSixteenFormula}{series16_power_cos_sin}
+ \sum_{n=0}^{\infty}(-1)^n
+ \frac{\SeriesSixteenExactCue{2}{n+1}{\frac12(2n+1+1)}}{(2n+1)!}x^{2n+1}
+ =\frac12(x\cos x+\sin x),
+\end{SeriesSixteenFormula}
+\item
+\begin{SeriesSixteenFormula}{series16_power_sin_diff}
+ \sum_{n=1}^{\infty}(-1)^{n-1}\cdot\frac{2n+1}{(2n-1)!}x^{2n}
+ =(x^2\sin x)'=2x\sin x+x^2\cos x.
+\end{SeriesSixteenFormula}
+\end{bookcircleditems}
+于是可以解决 $\sum_{n=0}^{\infty}\frac{cn^2+dn+e}{(an+b)!}x^n$ 的和函数问题。
+
+\begin{bookexample}[example-16-64]
+求幂级数 $\sum_{n=0}^{\infty}\frac{(n+1)^2}{n!}x^n$ 的收敛域及和函数 $S(x)$。
+\bookrole{解}由
+$\lim_{n\to\infty}\left|\frac{(n+2)^2x^{n+1}}{(n+1)!}\cdot\frac{n!}{(n+1)^2x^n}\right|=0$，
+所以原幂级数的收敛域为 $(-\infty,+\infty)$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由 $S(x)=\sum_{n=0}^{\infty}\frac{(n+1)^2}{n!}x^n
+=\sum_{n=0}^{\infty}\frac{n^2+2n+1}{n!}x^n$，又由公式\eqref{series16_power_n_exp}和\eqref{series16_power_nsq_exp}得
+\[
+ S(x)=(x^2+3x+1)\mathrm e^x,\quad -\infty<x<+\infty.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-16-65]
+求幂级数 $\sum_{n=0}^{\infty}\frac{(-4)^n+1}{4^n(2n+1)}x^{2n}$ 的收敛域及和函数 $S(x)$。
+\bookrole{解}因为
+$\lim_{n\to\infty}\sqrt[n]{\left|\frac{(-4)^n+1}{4^n(2n+1)}\right|x^{2n}}=x^2$，
+所以当 $|x|<1$ 时，幂级数绝对收敛；当 $|x|>1$ 时，幂级数的通项是无穷大量，幂级数发散。因此收敛半径为 $R=1$。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 又因为级数 $\sum_{n=0}^{\infty}\left[\frac{(-1)^n}{2n+1}+\frac1{4^n(2n+1)}\right]$ 收敛，
+所以幂级数在 $|x|=1$ 处收敛。综上，幂级数的收敛域为 $[-1,1]$。
+
+\bookproseparagraph 记
+\[
+ S_1(x)=\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}x^{2n+1},\qquad
+ S_2(x)=\sum_{n=0}^{\infty}\frac1{4^n(2n+1)}x^{2n+1},
+\]
+由公式\eqref{series16_power_artanh}和\eqref{series16_power_arctan}得，$S_1(x)=\arctan x$，$S_2(x)=\ln\frac{2+x}{2-x}$。
+
+\bookproseparagraph 综上，
+\[
+ S(x)=\begin{cases}
+ \frac{\arctan x}{x}+\frac1x\ln\frac{2+x}{2-x},&0<|x|\le1,\\
+ 2,&x=0 .
+ \end{cases}
+\]
+\end{bookcjkbody}
+\end{bookexample}

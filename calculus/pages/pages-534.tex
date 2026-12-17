@@ -1,0 +1,59 @@
+% Printed 534 / physical 551.
+\[
+ I=-2\pi\mathrm e+4\pi\mathrm e^2-2\pi(\mathrm e^2-\mathrm e)=2\pi\mathrm e^2.
+\]
+\end{bookexample}
+\SecondSurfaceMethod{switch}{转换投影法。}
+\begin{booktext}
+\booknavigationanchor{sem-c18-project-normal}\label{sem-c18-label-project-normal}%
+\bookcircled{1}{\zhangyuHei 转换投影法中有向曲面正向单位法向量的求法。}\par
+
+设 $\Sigma:z=z(x,y)$，其中 $z$ 有一阶连续偏导数，则
+\[
+ \symbfit{n}=\text{“}\pm\text{”}\frac1{\sqrt{1+\left(\dfrac{\partial z}{\partial x}\right)^2+
+                \left(\dfrac{\partial z}{\partial y}\right)^2}}
+  \left(-\frac{\partial z}{\partial x},-\frac{\partial z}{\partial y},1\right),
+\]
+当上侧为正时，取“$+$”；下侧为正时，取“$-$”。（上正下负）
+\end{booktext}
+\begin{booknote}
+同理，设 $\Sigma:y=y(x,z)$，其中 $y$ 有一阶连续偏导数，则
+\[
+ \symbfit{n}=\text{“}\pm\text{”}\frac1{\sqrt{1+\left(\dfrac{\partial y}{\partial x}\right)^2+
+                 \left(\dfrac{\partial y}{\partial z}\right)^2}}
+   \left(-\frac{\partial y}{\partial x},1,-\frac{\partial y}{\partial z}\right),
+\]
+当右侧为正时，取“$+$”；左侧为正时，取“$-$”。（右正左负）
+
+设 $\Sigma:x=x(y,z)$，其中 $x$ 有一阶连续偏导数，则
+\[
+ \symbfit{n}=\text{“}\pm\text{”}\frac1{\sqrt{1+\left(\dfrac{\partial x}{\partial y}\right)^2+
+                 \left(\dfrac{\partial x}{\partial z}\right)^2}}
+   \left(1,-\frac{\partial x}{\partial y},-\frac{\partial x}{\partial z}\right),
+\]
+当前侧为正时，取“$+$”；后侧为正时，取“$-$”。（前正后负）
+\end{booknote}
+\begin{bookexample}[example-18-47]
+已知曲面 $\Sigma:z=\sqrt{x^2+y^2}$，下侧为正，求其正向单位法向量。
+\bookrole{解}因为 $\dfrac{\partial z}{\partial x}=\dfrac{x}{\sqrt{x^2+y^2}}$，
+$\dfrac{\partial z}{\partial y}=\dfrac{y}{\sqrt{x^2+y^2}}$，且下侧为正，所以其正向单位法向量为
+\[
+ \symbfit{n}=-\frac1{\sqrt{1+\left(\dfrac{\partial z}{\partial x}\right)^2+
+                   \left(\dfrac{\partial z}{\partial y}\right)^2}}
+  \left(-\frac{\partial z}{\partial x},-\frac{\partial z}{\partial y},1\right)
+  =\frac{\sqrt2}{2}\left(\frac{x}{\sqrt{x^2+y^2}},\frac{y}{\sqrt{x^2+y^2}},-1\right).
+\]
+\end{bookexample}
+\begin{bookexample}[example-18-48]
+若柱面 $\Sigma:x^2+y^2=1$ 的外侧为正，求其后半柱面正向单位法向量。
+\bookrole{解}后半柱面，后侧为正，
+$x=-\sqrt{1-y^2}$，$\symbfit{n}=-\sqrt{1-y^2}\left(1,-\dfrac{y}{\sqrt{1-y^2}},0\right)$。
+\end{bookexample}
+\begin{booktext}
+\bookcircled{2}{\zhangyuHei 转换投影定理。}\par
+
+设曲面 $\Sigma:z=z(x,y)$，$z$ 有一阶连续偏导数，且 $P(x,y,z),Q(x,y,z),R(x,y,z)$ 在 $\Sigma$ 上连续，则
+\[
+ \iint_\Sigma P(x,y,z)\,\mathrm dy\,\mathrm dz+Q(x,y,z)\,\mathrm dz\,\mathrm dx+R(x,y,z)\,\mathrm dx\,\mathrm dy
+\]
+% Only booktext remains open. Discrete display closed; printed p535 begins original equality sign.

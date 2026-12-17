@@ -1,0 +1,56 @@
+% Printed 533 / physical 550.
+\begin{booknote}
+必须注意，上式等号左边是第二型曲面积分，$\displaystyle\iint_\Sigma$ 表明了这件事，
+其中 $\mathrm dx\,\mathrm dy$ 为有向曲面微元在 $xOy$ 平面上的投影分量；
+等式右边是 $xOy$ 平面上的二重积分，$\displaystyle\iint_{D_{xy}}$ 表明了这件事，
+其中 $\mathrm dx\,\mathrm dy$ 为二重积分的面积微元，$R$ 中的 $z$ 已用 $\Sigma$ 的方程 $z=z(x,y)$ 代入了，
+它是 $x,y$ 的函数，两个 $\mathrm dx\,\mathrm dy$ 虽然写法一样，但其意义不一样。
+
+对于其他两个第二型曲面积分的计算类似，请考生参照“\bookcircled{2}、\bookcircled{3}”两条自行写出。
+\end{booknote}
+\begin{booktext}
+\bookcircled{4}计算已转化成的二重积分。
+\end{booktext}
+\begin{bookexample}[example-18-46]
+设直线 $L$ 过点 $A(-1,0,1)$ 与 $B(0,0,0)$，$L$ 绕 $z$ 轴旋转一周得曲面 $\Sigma_0$，
+计算 $I=\displaystyle\oiint_\Sigma\dfrac{\mathrm e^z}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy$，
+其中 $\Sigma$ 是由 $\Sigma_0$、$z=1$、$z=2$ 所围有界区域的边界曲面，取外侧。
+\bookrole{解}直线 $L$ 的两点式方程为
+\[
+ \frac{x+1}{1}=\frac y0=\frac{z-1}{-1},
+\]
+\SurfaceSecondSide{可得其参数方程为
+ \[
+  \begin{cases}x=-1+t,\\y=0,\\z=1-t,\end{cases}
+ \]
+ 即 $\begin{cases}x=-z,\\y=0.\end{cases}$ 故 $\Sigma_0$ 的方程为 $x^2+y^2=z^2+0=z^2$。
+}{frustum-flux}{\SurfaceSecondFrustumFigure}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \SurfaceSecondFigRef{frustum-flux}{如图所示}，记 $\Sigma=\Sigma_1+\Sigma_2+\Sigma_3$，
+其中 $\Sigma_1:z=1,\ x^2+y^2\le1$；$\Sigma_2:z=2,\ x^2+y^2\le4$；
+$\Sigma_3:z=\sqrt{x^2+y^2},\ 1\le z\le2$，则
+\[
+\begin{aligned}
+ I=\oiint_\Sigma\frac{\mathrm e^z}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy
+ &=\iint_{\Sigma_1}\frac{\mathrm e^z}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy
+  +\iint_{\Sigma_2}\frac{\mathrm e^z}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy\\
+ &\quad+\iint_{\Sigma_3}\frac{\mathrm e^z}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy,
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ \iint_{\Sigma_1}\frac{\mathrm e^z}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy
+  &=-\iint_{D_1}\frac{\mathrm e^1}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy
+   =-\mathrm e\int_0^{2\pi}\mathrm d\theta\int_0^1\frac1r\,r\,\mathrm dr=-2\pi\mathrm e,\\
+ \iint_{\Sigma_2}\frac{\mathrm e^z}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy
+  &=\iint_{D_2}\frac{\mathrm e^2}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy
+   =\mathrm e^2\int_0^{2\pi}\mathrm d\theta\int_0^2\frac1r\,r\,\mathrm dr=4\pi\mathrm e^2,\\
+ \iint_{\Sigma_3}\frac{\mathrm e^z}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy
+  &=-\iint_{D_3}\frac{\mathrm e^{\sqrt{x^2+y^2}}}{\sqrt{x^2+y^2}}\,\mathrm dx\,\mathrm dy
+   =-\int_0^{2\pi}\mathrm d\theta\int_1^2\frac{\mathrm e^r}{r}\,r\,\mathrm dr=-2\pi(\mathrm e^2-\mathrm e),
+\end{aligned}
+\]
+其中 $D_1=\{(x,y)\mid x^2+y^2\le1\}$，$D_2=\{(x,y)\mid x^2+y^2\le4\}$，
+$D_3=\{(x,y)\mid 1\le x^2+y^2\le4\}$，故
+\end{bookcjkbody}
+% Only Example 18.46 open; true 534 begins its final displayed sum.

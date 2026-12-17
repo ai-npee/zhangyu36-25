@@ -1,0 +1,60 @@
+% Source page: pages-016
+达式难于处理，我们可称此类研究对象为综合运算型。虽然此关难过，但如果集中起来，仔细研究，反复演练，此关必过。
+
+\begin{bookexample}设 $f(x)=\dfrac{\ln|x|}{2x^2-\ln|x|}$，则 $f'(-1)=\bookblank[3em]$。
+\bookrole{解}应填 $-\dfrac12$。
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $f(x)$ 是偶函数，故 $f'(x)$ 是奇函数，即
+\[
+f'(-1)=-f'(1)
+=-\lim_{x\to1}\frac{\dfrac{\ln x}{2x^2-\ln x}-0}{x-1}
+=-\lim_{x\to1}\frac{\ln x}{(2x^2-\ln x)(x-1)}
+=-\frac12.
+\]
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}设函数 $f(x)=x-[x]$，其中 $[x]$ 表示不超过 $x$ 的最大整数，求 $\displaystyle\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm dt$。
+\bookrole{解}当 $x\in[0,1)$ 时，$f(x)=x-[x]=x$，又由于
+\[
+f(x+1)=x+1-[x+1]=x+1-([x]+1)=x-[x]=f(x),
+\]
+故 $f(x)$ 是周期为 1 的周期函数，其图像如图所示。
+
+\begin{center}
+\BookFractionalPartPlot
+\end{center}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 当 $n\le x<n+1$ 时，$\dfrac n2=\int_0^n f(t)\,\mathrm dt
+\le\int_0^x f(t)\,\mathrm dt
+<\int_0^{n+1}f(t)\,\mathrm dt=\dfrac{n+1}{2}$，于是
+\[
+\frac{n}{2(n+1)}
+=\frac1{n+1}\int_0^n f(t)\,\mathrm dt
+<\frac1x\int_0^x f(t)\,\mathrm dt
+<\frac1n\int_0^{n+1}f(t)\,\mathrm dt
+=\frac{n+1}{2n},
+\]
+当 $x\to+\infty$ 时，$n\to\infty$，由夹逼准则，有
+$\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm dt=\frac12$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{booknote}
+本题考查了取整函数的两个重要公式：
+
+\bookcircled{1} $[x+n]=[x]+n$，其中 $n$ 为正整数。
+
+\bookcircled{2} $x-1<[x]\le x$。
+
+考生要熟悉它们。
+\end{booknote}
+
+\begin{bookexample}设函数 $f(x)=\sqrt{\dfrac{1+x}{1-x}}$ 在 $x=0$ 处的 2 次泰勒多项式为 $a+bx+cx^2$，则\bookchoiceblank{}。
+\bookchoices[mode=two,label=paren]
+  {$a=1,\ b=1,\ c=1$}
+  {$a=1,\ b=1,\ c=\dfrac12$}
+  {$a=0,\ b=-1,\ c=\dfrac12$}
+  {$a=0,\ b=-1,\ c=1$}

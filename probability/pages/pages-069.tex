@@ -1,0 +1,44 @@
+% source-page: pages-069
+\pbturn
+\pbBTopic{pbEMultiDC}{\texorpdfstring{（离散型，连续型）$\to$（离散型，离散型）}{（离散型，连续型）→（离散型，离散型）}}
+\begin{booktext}
+\pbeq{X\sim p_i\ ,\quad Y\sim f_Y(y)\ ,\quad\pbEUV\Rightarrow(U,V)\sim q_{ij}\ .}
+\end{booktext}
+\pbEThin
+\begin{bookexample}[probexEAI]
+\pbECompact
+已知随机变量$X$与$Y$相互独立，$X\sim\pbEPair01{\dfrac14}{\dfrac34}$，$Y$服从\bookcrossref{pbBExponential}{\tikz[baseline=(s.base)]{
+ \node[inner sep=0pt,outer sep=0pt](s){参数为$1$的指数分布};
+ \draw[overlay,probink]([yshift=-.75mm]s.south west)--([yshift=-.75mm]s.south east);}}，记
+\pbeq{U=\pbBCase{0,& X<Y,\\[2bp]1,& X\geqslant Y,}\quad
+ V=\pbBCase{0,&X<2Y,\\[2bp]1,&X\geqslant2Y,}\text{\pbEPlot{0}{0}{069-001}}}
+\noindent 求$(U,V)$的分布律．
+\begin{booksolution}
+\pbESol{probexEAI}$(U,V)$是离散型随机变量，$X$是离散型的，$Y$是连续型的，$X$与$Y$相互独立，故由\bookcrossref{pbTotal}{全概率公式}得$U$，$V$的分布，
+\pbeq{\begin{pbAligned}
+ P\{U=0\}&=P\{X<Y\}=P\{X<Y,X=0\}+P\{X<Y,X=1\}\\[4bp]
+ &=P\{Y>0,X=0\}+P\{Y>1,X=1\}\\[4bp]
+ &=P\{X=0\}\pbEProbOne+P\{X=1\}P\{Y>1\}\\[9bp]
+ &=\frac14+\frac34\int_1^{+\infty}\mathrm e^{-y}\mathrm dy=\frac14+\frac34\mathrm e^{-1}\ ,
+\end{pbAligned}}
+\pbgap{5}
+\pbeq{P\{U=1\}=1-P\{U=0\}=\frac34-\frac34\mathrm e^{-1}\ ,}
+\pbgap{4}
+\pbeq{\begin{pbAligned}
+ P\{V=0\}&=P\{X<2Y\}=P\{X<2Y,X=0\}+P\{X<2Y,X=1\}\\[5bp]
+ &=P\{Y>0,X=0\}+P\left\{Y>\frac12,X=1\right\}\\[5bp]
+ &=P\{X=0\}\pbEProbOne+P\{X=1\}P\left\{Y>\frac12\right\}\\[7bp]
+ &=\frac14+\frac34\int_{\frac12}^{+\infty}\mathrm e^{-y}\mathrm dy=\frac14+\frac34\mathrm e^{-\frac12}\ ,
+\end{pbAligned}}
+\pbgap{4}
+\pbeq{P\{V=1\}=1-P\{V=0\}=\frac34-\frac34\mathrm e^{-\frac12}\ .}
+又$P\{U=0,V=1\}=P\{X<Y,X\geqslant2Y\}=0$，所以$(U,V)$的分布律为
+\pbgap{5}
+\par\noindent\makebox[\linewidth][c]{\input{pages/figures/figure-069-002}\unskip}\par
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[probexEAJ]
+\pbECompact
+设随机变量$X_1$，$X_2$独立同分布于\mbox{\bookcrossref{pbBNormal}{$N(0,1)$}}，记$U=\max\{X_1,X_2\}$，$V=\min\{X_1,X_2\}$，求$(U,V)$的联合概率密度$f_{U,V}(u,v)$．
+\begin{booksolution}
+\pbESol{probexEAJ}命$A=\{U\leqslant u\}$，$B=\{V\leqslant v\}$，则

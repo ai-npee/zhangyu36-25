@@ -1,0 +1,44 @@
+% Shared maths for the actual map/text pair of Lecture 5.
+\newcommand\LSx{\LAma x}
+\newcommand\LSb{\LAma b}
+\newcommand\LSa{\LAma a}
+\newcommand\LSxi{\LAma\xi}
+\newcommand\LSeta{\LAma\eta}
+\newcommand\LSga{\LAma\gamma}
+\newcommand\LSzero{\LAA\LSx=\LAZ}
+\newcommand\LSfull{\LAA\LSx=\LSb}
+\newcommand\LSadj[2]{[#1\;\vdots\;#2]}
+\newcommand\LSaug{\LSadj\LAA\LSb}
+\newcommand\LSzi[1]{a_{#11}x_1+a_{#12}x_2+\cdots+a_{#1n}x_n=0}
+\newcommand\LSzs{\left\{\begin{array}{@{}c@{}}\LSzi1,\\[1bp]\LSzi2,\\[1bp]\cdots\cdots\\[1bp]\LSzi m\end{array}\right.}
+\newcommand\LSbeta{\LAbe=[\,b_1,\,b_2,\,\cdots,\,b_n\,]\LAT}
+\newcommand\LSalpha{\LAal_i=[\,a_{i1},\,a_{i2},\,\cdots,\,a_{in}\,]}
+\newcommand\LSim{(i=1,\,2,\,\cdots,\,m)}
+\newcommand\LSdot{a_{i1}b_1+a_{i2}b_2+\cdots+a_{in}b_n=0\ \LSim}
+\newcommand\LSspan[1]{k_1\LSxi_1+k_2\LSxi_2+\cdots+k_{#1}\LSxi_{#1}}
+\newcommand\LSxiList[1]{\LSxi_1,\,\LSxi_2,\,\cdots,\,\LSxi_{#1}}
+\newcommand\LSxiAll{\LSxiList{n-r}}
+\newcommand\LSkg{k_1,\,k_2,\,\cdots,\,k_{n-r}}
+\newcommand\LSra{r\,(\LAA)}
+\newcommand\LSrs{r\,(\LSaug)}
+\newcommand\LScg{\LAal_1,\,\LAal_2,\,\cdots,\,\LAal_n}
+\newcommand\LSaa{k_1\LAal_1+k_2\LAal_2+\cdots+k_n\LAal_n}
+\newcommand\LSas{\sum_{i=1}^n k_i}
+\newcommand\LSaff{\LSeta^*,\,\LSeta^*+\LSxi_1,\,\cdots,\,\LSeta^*+\LSxi_{n-r}}
+\newcommand\LSlift{\LAA_{m\times n}\LSx=\LSb(\LSb\ne\LAZ)}
+\newcommand\LSsm{\LAA_{m\times n}\LSx=\LAZ}
+\newcommand\LSsn{\LAB_{s\times n}\LSx=\LAZ}
+\newcommand\LSstack{\LAcol{\LAA\\\LAB}}
+\newcommand\LSaugstack{\left[\begin{array}{@{}c@{\;\vdots\;}c@{}}\LAA&\LAbe\\\LAB&\LSga\end{array}\right]}
+\newcommand\LScmb{\LSspan{m_1}-l_1\LSeta_1-l_2\LSeta_2-\cdots-l_{m_2}\LSeta_{m_2}=\LAZ}
+\newcommand\LSsmall[2]{\par\addvspace{#1bp}\noindent\hspace*{2em}#2\par}
+\newcommand\LSitem[2]{\LSsmall{0}{\LAcircle{#1}#2}}
+\newcommand\LSsub[4]{\LSsmall{#1}{\LAstep{laAlpha}{#2}\LAmark{5}{\alph{laAlpha}. #3}\alph{laAlpha}.\,#4}}
+\newcommand\LSsublink[1]{\hyperref[#1]{\ref*{#1}.}}
+\newcommand\LSalphaStart{\LAalphaStart\renewcommand\thelaAlpha{\alph{laAlpha}}}
+\newcommand\LSsection[2]{\par\addvspace{8bp}\noindent\hspace*{2em}\LAstep{laPart}{la_sys_#1}\LAmark{1}{\thelaPart、#2}%
+ {\color{LAcyan}\bfseries\LAsize{14.2}{19.5}\LinearTaskReturn{la_sys_#1}\bookcrossref{detail_sys_#1}{\thelaPart、#2}}\par\nobreak\smallskip}
+\newcommand\LStopic[3]{\par\addvspace{5bp}\noindent\hspace*{2em}\LAstep{laTopic}{sys_#1}\LAmark{2}{\arabic{laTopic}. #2}%
+ \bookcrossref{map_sys_#1}{\textbf{\arabic{laTopic}.\,}#3}\par\nobreak}
+\newcommand\LScstar{\bookcrossref{sys_ind_star}{（$*$）}}
+

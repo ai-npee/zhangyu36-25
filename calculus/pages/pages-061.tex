@@ -1,0 +1,78 @@
+% Source page: pages-061
+\[
+\begin{aligned}
+&\booklongequal{\text{令}\,\dfrac1{x-1}=t}
+\lim_{t\to0}\left[\left(\frac1t+1\right)\ln(e+t)-\left(\frac1t+1\right)\right]
+=\lim_{t\to0}\frac{(1+t)\ln(e+t)-(t+1)}{t}\\
+&=\lim_{t\to0}\frac{\ln(e+t)+(1+t)\cdot\dfrac1{e+t}-1}{1}
+=\ln e+\frac1e-1=\frac1e.
+\end{aligned}
+\]
+\end{bookexample}
+\end{booktext}
+\begin{booktext}
+\begin{bookexample}[example-1-57]
+求 $\displaystyle\lim_{x\to+\infty}[\ln(1+e^x)-x]$。
+
+\bookrole{解} 原式
+$\displaystyle
+=\lim_{x\to+\infty}\bigl[\ln(1+e^x)-\ln e^x\bigr]
+=\lim_{x\to+\infty}\ln\frac{1+e^x}{e^x}
+=\lim_{x\to+\infty}\ln\frac{e^x}{e^x}=0$。
+% The last equal sign is between limits, not equality of their finite-x arguments.
+\end{bookexample}
+
+\begin{bookexample}[example-1-58]
+求 $\displaystyle\lim_{x\to+\infty}\left[\frac{(1+x)^{\frac32}}{\sqrt{x}}-x\right]$。
+
+\bookrole{解} 原式
+\[
+\begin{aligned}
+&=\lim_{x\to+\infty}\frac{(1+x)^{\frac32}-x^{\frac32}}{\sqrt x}
+=\lim_{x\to+\infty}\frac{x^{\frac32}\left[\left(1+\dfrac1x\right)^{\frac32}-1\right]}{\sqrt x}\\
+&=\lim_{x\to+\infty}x\cdot\left(\frac32\cdot\frac1x\right)=\frac32.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-1-59]
+求 $\displaystyle\lim_{x\to+\infty}\left[(x-1)e^{\frac\pi2+\arctan x}-e^\pi x\right]$。
+
+\bookrole{解} 原式
+\[
+\begin{aligned}
+&=\lim_{x\to+\infty}\left(xe^{\frac\pi2+\arctan x}-e^\pi x\right)-e^\pi\\
+&=\lim_{x\to+\infty}xe^\pi\left(e^{\arctan x-\frac\pi2}-1\right)-e^\pi\text{，}
+\end{aligned}
+\]
+\noindent 其中
+\[
+\begin{aligned}
+&\lim_{x\to+\infty}xe^\pi\left(e^{\arctan x-\frac\pi2}-1\right)
+=\lim_{x\to+\infty}xe^\pi\left(\arctan x-\frac\pi2\right)\\
+&=\lim_{x\to+\infty}e^\pi\cdot\frac{\arctan x-\frac\pi2}{\frac1x}
+=\lim_{x\to+\infty}e^\pi\frac{\frac{1}{1+x^2}}{-\frac{1}{x^2}}=-e^\pi.
+\end{aligned}
+\]
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 故原式 $=-e^\pi-e^\pi=-2e^\pi$。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-1-60]
+求 $\displaystyle\lim_{x\to+\infty}\left[\frac{x^{1+x}}{(1+x)^x}-\frac{x}{e}\right]$。
+
+\bookrole{解} 原式
+\[
+\begin{aligned}
+&=\lim_{x\to+\infty}\frac{x}{e}\left[e\left(\frac{x}{1+x}\right)^x-1\right]
+=\lim_{x\to+\infty}\frac{x}{e}\left(e^{x\ln\frac{x}{1+x}+1}-1\right)\\
+&=\lim_{x\to+\infty}\frac{x}{e}\left(x\ln\frac{x}{x+1}+1\right)
+\booklongequal{t=\frac1x}
+\lim_{t\to0^+}\frac1e\cdot\frac{-\ln(1+t)+t}{t^2}\\
+&=\lim_{t\to0^+}\frac1e\cdot\frac{\frac12t^2}{t^2}=\frac1{2e}.
+\end{aligned}
+\]
+\end{bookexample}
+\end{booktext}

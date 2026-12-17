@@ -1,0 +1,46 @@
+% Original physical 394 / printed 377. Finishes the printed substitution-method explanation.
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 先回顾一元函数积分换元法，见“（1）”，再看二重积分换元法，见“（2）”。
+
+\bookproseparagraph \textbf{（1）}$\displaystyle\DoubleFourteenCompareChange$。
+\begin{bookcircleditems}
+ \item $f(x)\to f[\varphi(t)]$。
+ \item $\displaystyle\int_a^b\to\int_\alpha^\beta$。
+ \item $\mathrm dx\to\varphi'(t)\,\mathrm dt$。
+\end{bookcircleditems}
+\bookproseparagraph 注意：$x=\varphi(t)$ 单调，存在一阶连续导数。
+
+\bookproseparagraph \textbf{（2）}$\displaystyle\DoubleFourteenChange$。
+\begin{bookcircleditems}
+ \item $f(x,y)\to f[x(u,v),y(u,v)]$。
+ \item $\displaystyle\iint\limits_{D_{xy}}\to\iint\limits_{D_{uv}}$。
+ \item $\mathrm dx\,\mathrm dy\to
+  \displaystyle\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\,\mathrm du\,\mathrm dv$。
+\end{bookcircleditems}
+\bookproseparagraph 注意：其中 $\bookpiecewise{x=x(u,v),&\\y=y(u,v)&}$
+是 $(x,y)$ 面到 $(u,v)$ 面的一对一映射，$x=x(u,v)$，$y=y(u,v)$ 存在一阶连续偏导数，
+$\displaystyle\frac{\partial(x,y)}{\partial(u,v)}
+ =\begin{vmatrix}
+ \frac{\partial x}{\partial u}&\frac{\partial x}{\partial v}\\[.4em]
+ \frac{\partial y}{\partial u}&\frac{\partial y}{\partial v}
+ \end{vmatrix}\ne0$。
+
+\bookproseparagraph 另外，令 $\bookpiecewise{x=r\cos\theta,&\\y=r\sin\theta,&}$ 则
+\[
+\begin{aligned}
+ &\iint\limits_{D_{xy}}f(x,y)\,\mathrm dx\,\mathrm dy\\
+ &\quad=\iint\limits_{D_{r\theta}} f(r\cos\theta,r\sin\theta)
+ \left|\begin{matrix}
+ \frac{\partial x}{\partial r}&\frac{\partial x}{\partial\theta}\\[.4em]
+ \frac{\partial y}{\partial r}&\frac{\partial y}{\partial\theta}
+ \end{matrix}\right|\,\mathrm dr\,\mathrm d\theta\\
+ &\quad=\iint\limits_{D_{r\theta}} f(r\cos\theta,r\sin\theta)
+ \left|\begin{matrix}
+ \cos\theta&-r\sin\theta\\
+ \sin\theta&r\cos\theta
+ \end{matrix}\right|\,\mathrm dr\,\mathrm d\theta
+ =\iint\limits_{D_{r\theta}} f(r\cos\theta,r\sin\theta)\,r\,\mathrm dr\,\mathrm d\theta.
+\end{aligned}
+\]
+\bookproseparagraph 这就是直角坐标系到极坐标系的换元过程。
+\end{bookcjkbody}

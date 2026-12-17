@@ -1,0 +1,22 @@
+\LAeq[4]{r(\LAA)=r(\LAB)=\LReport.}
+\LArow[4]{\hspace*{2em}注意到$\LAA$中有2阶子式$\LAd1223\ne0$，于是$r(\LAA)\ge2$．而$\LAB$只有两行，则$r(\LAB)\le2$，故}
+\LAeq[4]{r(\LAA)=r(\LAB)=\LReport=2.}
+
+因为$r(\LAA)=2$，所以$|\LAA|=0$，即
+\LAeq[4]{\begin{vmatrix}1&2&3\\2&3&5\\1&1&a\end{vmatrix}=2-a=0,}
+故$a=2$．又$\LReport=2$，对$\LSstack$作初等行变换，有
+\LAfig{086-001}
+故$\begin{cases}b-2=-1,\\b^2-4=-3,\end{cases}$解得$b=1$．故选（B）．
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_sys_stable_nilpotent]
+设$\LAA$为$n$阶方阵，证明：
+\begin{bookquestions}
+\item\label{ex_sys_nilpotent_ind} 若$\LAA^{k-1}\LAal\ne\LAZ$，但是$\LAA^k\LAal=\LAZ$，则$\LAal$，$\LAA\LAal$，$\cdots$，$\LAA^{k-1}\LAal$（$k$为正整数）线性无关；
+\item\label{ex_sys_nilpotent_stable} $r(\LAA^{n+1})=r(\LAA^n)$．
+\end{bookquestions}
+\begin{bookproof}
+\bookcrossref{ex_sys_nilpotent_ind}{\bookanswerstep}设存在一组数$l_0$，$l_1$，$\cdots$，$l_{k-1}$，使得
+\LAeq[4]{l_0\LAal+l_1\LAA\LAal+\cdots+l_{k-1}\LAA^{k-1}\LAal=\LAZ.}
+在上式两端左边乘$\LAA^{k-1}$，得$l_0\LAA^{k-1}\LAal+l_1\LAA^k\LAal+\cdots+l_{k-1}\LAA^{2(k-1)}\LAal=\LAZ$．由$\LAA^k\LAal=\LAZ$，得$l_0\LAA^{k-1}\LAal=\LAZ$．又$\LAA^{k-1}\LAal\ne\LAZ$，于是$l_0=0$．如法炮制，得$l_1=\cdots=l_{k-1}=0$．故$\LAal$，$\LAA\LAal$，$\cdots$，$\LAA^{k-1}\LAal$线性无关．
+\LSBStep{ex_sys_nilpotent_stable}设$\LSeta$为$\LAA^n\LSx=\LAZ$的任一解，则$\LAA^n\LSeta=\LAZ$，于是$\LAA^{n+1}\LSeta=\LAZ$，即$\LAA^n\LSx=\LAZ$的解均是$\LAA^{n+1}\LSx=\LAZ$的解．设$\LSga$为$\LAA^{n+1}\LSx=\LAZ$的任一解，即$\LAA^{n+1}\LSga=\LAZ$．若$\LAA^n\LSga\ne\LAZ$，则由\bookcrossref{ex_sys_nilpotent_ind}{（1）}知，$\LSga$，$\LAA\LSga$，$\cdots$，$\LAA^n\LSga$线性无关．又由于

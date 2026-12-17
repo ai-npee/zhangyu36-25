@@ -1,0 +1,24 @@
+% A single trunk. Shared chapter motifs and actual rank lettering, with live formulas.
+\begin{lamap}{190}{1813}{580}
+\node  (SeriesChapterBrush) at (708,315){\bookcrossref{toc}{\LAink{ranktitle}{54.0mm}}};
+\SeriesNumberedChapterCloudsBehind{linear}{\value{booklecture}}{SeriesChapterBrush}
+\node[font=\bfseries\LAsize{15.8}{18},text=LAcyan] at (695,546){\phantomsection\label{la_rank_mindmap}\LAmark{1}{三向解题法}三向解题法};
+\node[laroot,font=\bfseries\LAsize{12.8}{15},minimum height=7.6mm] (target) at (702,623){\bookcrossref{la_front_task_la_rank}{求矩阵的秩}};
+\LAtarget{609}{623}
+\node[laroot](a) at (414,720){\phantomsection\label{map_la_rank_def}\LAmark{2}{1. 定义}\bookcrossref{la_rank_def}{1. 定义}};
+\node[laroot](b) at (977,720){\phantomsection\label{map_la_rank_formulas}\LAmark{2}{2. 公式}\bookcrossref{la_rank_formulas}{2. 公式}};
+\draw[laedge] (target.south)--(702,675) (a.north)--(414,675)--(977,675)--(b.north);
+\LAhint{466}{720}\LAhint{1030}{720}
+\draw[laedge] (a.south)--(414,769) (b.south)--(977,898);
+\LAbox{262}{769}{574}{854}{}
+\node[anchor=west,align=left,font=\LAsize{8.0}{13.2}] at (275,813){$\LAA$中最大的非零子式的阶数\\称为矩阵$\LAA$的秩};
+\LAbox{231}{898}{1250}{1786}{}
+\begin{scope}[every node/.append style={font=\LAsize{8.0}{11.2}}]
+\foreach \n/\y in {1/923,2/966,3/1001,4/1036,5/1141,6/1182,7/1223,8/1257,9/1292,10/1326,11/1369,12/1408,13/1476,14/1548,15/1588,16/1630,17/1691,18/1733,19/1767}{
+ \node[anchor=west] at (251,\y){\ifnum\n=9 \resizebox{978\LAunit}{!}{\LARMap{\n}\LARf{\n}}\else
+   \LARMap{\n}\ifnum\n=13 {\LAsize{7.6}{10}\LARf{\n}}\else\LARf{\n}\fi\fi};}
+\node[anchor=west] at (251,1071){\LARFullCol};
+\node[anchor=west] at (251,1106){\LARFullRow};
+
+\end{scope}
+\end{lamap}

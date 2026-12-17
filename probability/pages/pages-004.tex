@@ -1,0 +1,55 @@
+% source-page: pages-004
+\pbturn
+\begin{probtable}
+\phantomsection\label{pbTableOccupancy}%
+\pbPairs{16.4}{分配方式}{不同分法的总数}
+\pbRow{17.3}{每盒容纳任意多个质点}{$N^n$\pbSup{pbBoxAny}}
+\pbRow{23.2}{每盒容纳至多一个质点}{$\pbP_N^n=N(N-1)\cdot\,\cdots\,\cdot\,(N-n+1)$\pbSup{pbBoxOne}}
+\end{tabular}
+\end{probtable}
+\pbgap{5}
+\begin{probexplain}
+\setcounter{pbring}{0}
+\pbItem{pbBoxAny}每个质点均可放到$N$个盒子中的任何一个，即有$N$种放法，于是$n$个可辨质点放到$N$个盒子中共有$N^n$种不同放法．
+\pbItem{pbBoxOne}质点可辨，且一个盒子至多容纳一个质点，故$n$个质点放到$N(N\geqslant n)$个盒子中的所有不同放法即从$N$个元素中选取$n$个元素的排列数$\pbP_N^n$，当$n=N$时，$\pbP_n^n=n!$，称全排列．
+\end{probexplain}
+\pbgap{8}
+\begin{probexample}{probexAAA}
+袋中有$10$个球，$4$个白球，$6$个黑球．
+\pbQuestion{pbAAqA}先后有放回取$3$个球，求第$3$次取到白球的概率；
+\pbQuestion{pbAAqB}先后无放回取$3$个球，求第$3$次取到白球的概率．
+\pbgap{6}
+\begin{probsolution}
+\pbQ{pbAAqA}$p_1=\dfrac4{10}=\dfrac25$（有放回取球，每次抽取的样本空间没有变化，故每次取到白球的概率始终为$\dfrac25$）．
+\pbAnswer{pbAAqB}看作随机占位问题．设有$10$个盒子，每个盒子中放$1$个球，则要求第$3$个盒子中放入白球即可．故$p_2=\dfrac{\pbC_4^1\cdot 9!}{10!}=\dfrac4{10}=\dfrac25$．
+\end{probsolution}
+\pbgap{8}
+\begin{probnote}
+$p_2=p_1$．\pbE{probexAAA}\pbQ{pbAAqB}是抓阄模型，即使无放回，每次取到白球的概率也不会变，可理解成“依概率摸球”．类比的例子：\par
+\setcounter{pbring}{0}
+\noindent\pbId{pbGrey}设有$100$个灰球，白的成分$\colon$黑的成分$=40$$\colon$$60$，每次取到球中白的成分是$40\%$；\par
+\noindent\pbId{pbSugar}设有糖水，糖的成分$\colon$水的成分$=40$$\colon$$60$，每次取一勺糖水取到糖的成分是$40\%$．
+\end{probnote}
+\end{probexample}
+\pbgap{10}
+\pbtopic{pbSample}{简单随机抽样}
+\begin{probtext}
+设$\Omega=\{\omega_1,\omega_2,\cdots,\omega_N\}$含$N$个元素，称$\Omega$为\pbterm{总体}．如果各元素被抽到的可能性相同，则总体$\Omega$的抽样称作\pbterm{简单随机抽样}．\par
+简单随机抽样分为先后有放回、先后无放回及任取这三种不同的方式．\ProbLink{pbTableSample}{下表}是自含$N$个元素的总体$\Omega$中$n$次简单随机抽样，在每种抽样方式下各种不同抽取方法（基本事件）的总数如\ProbLink{pbTableSample}{表}所示．
+\end{probtext}
+\pbgap{5}
+\begin{probtable}
+\phantomsection\label{pbTableSample}%
+\pbPairs{14.4}{抽样方式}{抽取法总数}
+\pbRow{14.4}{先后有放回取$n$次}{$N^n$\pbSup{pbSampleWith}}
+\pbRow{23.2}{先后无放回取$n$次}{$\pbP_N^n=N(N-1)\cdot\,\cdots\,\cdot\,(N-n+1)$\pbSup{pbSampleWithout}}
+\pbRow{15.6}{任取$n$个}{$\pbC_N^n$\pbSup{pbSampleAny}}
+\end{tabular}
+\end{probtable}
+\pbgap{4}
+\begin{probexplain}
+\setcounter{pbring}{0}
+\pbItem{pbSampleWith}既考虑抽到何元素，又考虑各元素出现的顺序，每次从$\Omega$中随意抽取一个元素，并在抽取下一元素前将其放回$\Omega$，于是每次都有$N$个元素可被抽取，即有$N$种抽取方法，抽取$n$次，即$N^n$．
+\pbItem{pbSampleWithout}既考虑抽到何元素，又考虑各元素出现的顺序，凡是抽出的元素均不再放回$\Omega$，于是每次抽取时都比上一次少了一个元素，抽$n(n\leqslant N)$次，即
+\pbeq{\pbP_N^n=N(N-1)\cdot\,\cdots\,\cdot\,(N-n+1)\ .}
+\pbItem{pbSampleAny}任取$n(n\leqslant N)$个是指一次性取$n$个元素，相当于将$n$个元素无序且无放回地取走，其抽取法总数为

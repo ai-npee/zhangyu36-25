@@ -1,0 +1,56 @@
+% Source page: pages-136 (printed)
+% Printed p135 leaves the booktext and bookcircleditems open.
+\SixLastProducts
+\end{bookcircleditems}
+
+\begin{booknote}
+\bookcircled{4}本质上是一阶齐次线性微分方程的求解方法。
+\end{booknote}
+\end{booktext}
+
+\begin{bookexample}[example-6-1]已知函数 $f(x)$ 在 $[a,b]$ 上具有二阶导数，$f(a)=f(b)=0$，证明：
+\begin{bookquestions}
+\item 存在 $\zeta\in(a,b)$，使得 $f(\zeta)+f'(\zeta)=0$；
+\item 当 $f'(a)f'(b)>0$ 时，存在 $\xi,\eta\in(a,b)$，使得
+\[
+f''(\xi)=0,\quad f''(\eta)+2f'(\eta)+f(\eta)=0.
+\]
+\end{bookquestions}
+\begin{bookquestions}
+\item \bookrolelabel{证}\quad 令 $g(x)=f(x)e^x$，则函数 $g(x)$ 在 $[a,b]$ 上可导，且
+\[
+g(a)=g(b)=0,
+\]
+所以存在 $\zeta\in(a,b)$，使得
+\[
+g'(\zeta)=[f(\zeta)+f'(\zeta)]e^\zeta=0.
+\]
+所以存在 $\zeta\in(a,b)$，使得 $f(\zeta)+f'(\zeta)=0$。
+\item 不妨设 $f'(a)>0$，$f'(b)>0$，由
+\[
+f'(a)=\lim_{x\to a^+}\frac{f(x)-f(a)}{x-a}>0
+\]
+知，存在 $x_1\in(a,b)$，使得 $f(x_1)>f(a)=0$。
+
+由
+\[
+f'(b)=\lim_{x\to b^-}\frac{f(x)-f(b)}{x-b}>0
+\]
+知，存在 $x_2\in(a,b)$，使得 $f(x_2)<f(b)=0$。
+
+因为 $f(x)$ 在 $[a,b]$ 上连续，所以存在 $c\in(a,b)$，使得 $f(c)=0$。
+
+对函数 $f(x)$ 连续两次运用罗尔定理，可知存在 $\xi\in(a,b)$，使得 $f''(\xi)=0$。
+
+对函数 $g(x)=f(x)e^x$ 连续两次运用罗尔定理，可知存在 $\eta\in(a,b)$，使得
+\[
+g''(\eta)=[f''(\eta)+2f'(\eta)+f(\eta)]e^\eta=0.
+\]
+所以存在 $\eta\in(a,b)$，使得 $f''(\eta)+2f'(\eta)+f(\eta)=0$。
+\end{bookquestions}
+\end{bookexample}
+
+\BookMapSubsection[\SixProductSecondTitle][mvt-map-product-second][\label{mvt-body-product-second}]{\SixProductSecondTitle}{}
+\[
+\SixProductSecondRule.
+\]

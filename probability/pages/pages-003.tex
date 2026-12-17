@@ -1,0 +1,51 @@
+% source-page: pages-003
+\pbturn
+\begin{probmap}{111}{160}{1178}
+\pbRail{150}{165}{1307}
+\draw[pbwire](730,218)--(730,261) (341,325)--(341,261)--(935,261)--(935,325)
+ (341,383)--(341,425) (935,383)--(935,425);
+\pbMapHeader{742}{189}{420}{pbMapIndependent}{pbIndependent}{用独立、有利或抑止处理}
+\node[pbsmall,pbframe,minimum width=16mm,minimum height=7.65mm]at(341,354){定义};
+\node[pbsmall,pbframe,minimum width=26mm,minimum height=7.65mm]at(935,354){重要结论};
+\path[pbframe](166,425)rectangle(515,737);
+\node[pbcard,font=\pbsize{9.1}{15.8}]at(190,455){%
+ \pbDot 若 $P(AB)=P(A)P(B)$，\\则称事件$A$与$B$相互独立\\[3bp]
+ \pbDot 若 $P(AB)>P(A)P(B)$，\\则称事件$A$与$B$相互有利\\[3bp]
+ \pbDot 若 $P(AB)<P(A)P(B)$，\\则称事件$A$与$B$相互抑止};
+\path[pbframe](542,425)rectangle(1231,1337);
+\setcounter{pbmapring}{0}
+\setcounter{pbalpha}{0}
+\node[pbcard,font=\pbsize{8.57}{16.5}]at(557,459){%
+ \pbDot$\,P(A_1 A_2\cdots A_n)=P(A_1)P(A_2)\cdots P(A_n)$，其中$A_1,\cdots,A_n$相互\\
+ 独立\\[6bp]
+ \pbDot$\displaystyle\,P\left(\bigcup_{i=1}^n A_i\right)=1-\prod_{i=1}^n[1-P(A_i)]$，其中$A_1,\cdots,A_n(n>3)$相互独立\\[6bp]
+ \pbDot$\,A$与$B$相互独立$\Leftrightarrow A$与$\bar B$相互独立$\Leftrightarrow\bar A$与$B$相互独立\\
+ $\Leftrightarrow\bar A$与$\bar B$相互独立\\
+ \pbDot$\,A$与$B$相互有利$\Leftrightarrow A$与$\bar B$相互抑止$\Leftrightarrow\bar A$与$B$相互抑止\\
+ $\Leftrightarrow\bar A$与$\bar B$相互有利\\
+ \pbDot 对独立事件组不含相同事件作运算，得到的新事件组仍\\
+ 独立\\[3bp]
+ \pbDot 若$P(A)>0$，则$A$与$B$相互独立$\Leftrightarrow P(B\mid A)=P(B)$\\
+ \pbDot\ \pbLetter\ 若$P(A)>0$，则$A$与$B$相互有利$\Leftrightarrow P(B\mid A)>P(B)$\\
+ \pbLetter\ 若$P(B)>0$，则$A$与$B$相互有利$\Leftrightarrow P(A\mid B)>P(A)$\\[3bp]
+ \pbDot 若$0<P(A)<1$，则$A$与$B$相互独立$\Leftrightarrow P(B\mid\bar A)=P(B\mid A)$\\
+ $\Leftrightarrow P(B\mid A)+P(\bar B\mid\bar A)=1$\\[2bp]
+ \pbDot 若$0<P(A)<1$，则$A$与$B$相互有利$\Leftrightarrow P(B\mid A)>P(B\mid\bar A)$\\
+ \pbDot 若$P(A)=0$或$P(A)=1$，则$A$与任意事件$B$相互独立\\
+ \pbDot 若$0<P(A)<1$，$0<P(B)<1$，且$A$与$B$互斥或存在包\\
+ 含关系，则$A$与$B$一定不独立};
+\end{probmap}
+\pbgap{36}
+\pbsec{pbClassical}{古典概型求概率}
+\begin{probtext}
+\pbgap{4}
+称随机试验$E$的每一个可能结果为\pbterm{样本点}，记为$\omega$．样本点的全体结果组成的集合称为\pbterm{样本空间}，记为$\Omega$，即$\Omega=\{\omega\}$．\par
+若$\Omega$中有有限个、等可能的样本点，称为\pbterm{古典概型}，设$A$为$\Omega$的一个子集，则
+\pbgap{4}
+\pbeq{P(A)=\frac{A\text{中样本点个数}}{\Omega\text{中样本点个数}}\ .}
+\end{probtext}
+\pbgap{2}
+\pbtopic{pbOccupancy}{随机占位}
+\begin{probtext}
+将$n$个可辨质点随机地分配到$N$个盒子中，区分每盒可以容纳任意多个质点和最多可以容纳一个质点，不同分法的总数列表如\ProbLink{pbTableOccupancy}{表}所示．
+\end{probtext}

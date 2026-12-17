@@ -1,0 +1,13 @@
+% source-page: pages-045; physical 61; folio visually checked.
+\pbturn
+\begin{booknote}[before skip=0bp,after skip=14bp,top=10bp,bottom=9bp]
+\pbterm{证}\quad $\displaystyle\begin{pbAligned}[t]
+ F_Y(y)&=P\{Y\leqslant y\}=P\{g(X)\leqslant y\}=P\left\{\ln\frac1{1-F_X(X)}\leqslant\ln\mathrm e^y\right\}=P\left\{\frac1{1-F_X(X)}\leqslant\mathrm e^y\right\},\\[5bp]
+ &=P\{F_X(X)\leqslant1-\mathrm e^{-y}\},
+\end{pbAligned}$
+\pbgap{6}
+\noindent 又由于$F_X(X)\sim U(0,1)$，故$F_Y(y)=\pbBCase{1-\mathrm e^{-y},&y>0,\\0,&y\leqslant0,}$ 即$Y\sim E(1)$．
+\end{booknote}
+\begin{booktext}
+同\ProbLink{pbCToUniform}{\ref*{pbCToUniform}}所述，当建立了关系$y_i=\ln\dfrac1{1-F_X(x_i)}$后，可将随机值$x_i$转化为$E(1)$下的随机值$y_i$，而指数分布的无记忆性在可靠性分析、金融保险等研究中，对历史数据进行处理更方便．
+\end{booktext}

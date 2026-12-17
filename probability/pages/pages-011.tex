@@ -1,0 +1,45 @@
+% source-page: pages-011
+\pbturn
+\pbQuestion{pbAKqA}产生了甲类细菌但没有产生乙类细菌的概率；
+\pbQuestion{pbAKqB}在已经产生了细菌而且没有甲类细菌的条件下，有$2$个乙类细菌的概率．
+\pbgap{6}
+\begin{probsolution}
+\pbQ{pbAKqA}设$X$为产生细菌的个数，则$X\sim P(\lambda)$，$P\{X=k\}=\dfrac{\lambda^k}{k!}\mathrm e^{-\lambda}$，记$A_k=\{X=k\}$，$B_{\text{甲}}=\{$产生甲类细菌且未产生乙类细菌$\}$，则$P(A_k)=P\{X=k\}=\dfrac{\lambda^k}{k!}\mathrm e^{-\lambda},k=0,1,2,\cdots$．\par
+因为产生甲、乙两类细菌的机会相等，所以
+\pbgap{5}
+\pbeq{P(B_{\text{甲}}\mid A_k)=\left(\frac12\right)^k,\quad P(A_kB_{\text{甲}})=P(A_k)P(B_{\text{甲}}\!\mid\! A_k)=\frac{\lambda^k}{k!}\mathrm e^{-\lambda}\cdot\left(\frac12\right)^k,}
+\noindent 且$A_1B_{\text{甲}},A_2B_{\text{甲}},\cdots,A_kB_{\text{甲}},\cdots$均互斥，故
+\pbgap{5}
+\pbeq{\begin{pbAligned}
+ P(B_{\text{甲}})&=P\left(\bigcup_{k=1}^\infty A_kB_{\text{甲}}\right)=\sum_{k=1}^\infty P(A_kB_{\text{甲}})=\sum_{k=1}^\infty\frac{\lambda^k}{k!}\mathrm e^{-\lambda}\left(\frac12\right)^k\\[3bp]
+ &=\mathrm e^{-\lambda}\sum_{k=1}^\infty\frac{\left(\dfrac{\lambda}2\right)^k}{k!}=\mathrm e^{-\lambda}\left(\mathrm e^{\frac{\lambda}2}-1\right).
+\end{pbAligned}}
+\pbAnswer{pbAKqB}记$B_{\text{乙}}=\{$产生乙类细菌且未产生甲类细菌$\}$，$C=\{$产生$2$个乙类细菌$\}$，因为产生甲、乙两类细菌的机会相等，故
+\pbgap{4}
+\pbeq{P(B_{\text{乙}})=P(B_{\text{甲}})=\mathrm e^{-\lambda}\left(\mathrm e^{\frac{\lambda}2}-1\right).}
+\pbgap{5}
+\noindent\makebox[0pt][l]{\hspace*{2em}于是}\makebox[\linewidth][c]{$\displaystyle\begin{pbAligned}[t]
+ P(C\mid B_{\text{乙}})&=\frac{P(B_{\text{乙}}C)}{P(B_{\text{乙}})}=\frac{P(C)}{P(B_{\text{乙}})}=\frac{P(A_2C)}{P(B_{\text{乙}})}\\[3bp]
+ &=\frac{P(A_2)P(C\mid A_2)}{P(B_{\text{乙}})}
+ =\frac{\dfrac{\lambda^2}{2!}\mathrm e^{-\lambda}\left(\dfrac12\right)^2}{\mathrm e^{-\lambda}(\mathrm e^{\frac{\lambda}2}-1)}
+ =\frac{\lambda^2}{8(\mathrm e^{\frac{\lambda}2}-1)}.
+\end{pbAligned}$}\par
+\end{probsolution}
+\pbgap{8}
+\begin{probnote}
+此种带有实际背景的试题，在复习过程中可有效训练考生的做题能力，并提高综合应用数学工具解决实际问题的能力．
+\end{probnote}
+\end{probexample}
+\pbgap{10}
+\begin{probexample}{probexAAL}
+连续做某项试验，每次试验只有成功和失败两种结果．已知当第$k$次试验成功时，第$k+1$次试验成功的概率为$\dfrac13$，当第$k$次试验失败时，第$k+1$次试验成功的概率为$\dfrac12$，如果第一次试验成功和失败的概率均为$\dfrac12$，则第$n$次试验成功的概率为\pbblank．
+\begin{probsolution}
+应填$\dfrac37+\dfrac1{14}\left(-\dfrac16\right)^{n-1},n=1,2,\cdots$．\par
+令$A_k=\{$第$k$次试验成功$\}$，$P(A_k)=P_k$，$k=1,2,\cdots$．由\ProbLink{pbTotal}{全概率公式}，有
+\pbgap{6}
+\pbeq{\begin{pbAligned}
+ P(A_k)&=P(A_{k-1})P(A_k\mid A_{k-1})+P(\bar A_{k-1})P(A_k\mid\bar A_{k-1})\\[3bp]
+ &=\frac13 P(A_{k-1})+\frac12 P(\bar A_{k-1})\\[3bp]
+ &=\frac13 P(A_{k-1})+\frac12 [1-P(A_{k-1})]\\[3bp]
+ &=\frac12-\frac16 P(A_{k-1}),
+\end{pbAligned}}

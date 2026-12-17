@@ -1,0 +1,92 @@
+\makeatletter
+% Print opening of linear algebra. Semantic counters and print roles.
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\RequirePackage{pifont}
+\RequirePackage{bookmark}
+\RequirePackage{graphicx}
+\newCJKfontfamily\LAnoteface{KaiTi}
+\newCJKfontfamily\LAheadingface{SimHei}
+\newcommand\LAsize[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand\LAblue[1]{{\color{LAcyan}\LAnoteface #1}}
+\newcommand\LAink[2]{\includegraphics[width=#2]{pages/figures/ink-#1.pdf}}
+\newcommand\LAconditional[2]{\ifcsname r@#1\endcsname\hyperref[#1]{#2}\else#2\fi}
+\newcommand\LAheadodd{\hfill\LAconditional{la_det}{\raisebox{6bp}[13bp][0bp]{\LAink{dethead}{24mm}}}\hspace{9mm}}
+\newcommand\LAheadeven{\hspace{10mm}\raisebox{6bp}[16bp][0bp]{\LAink{bookhead}{31.7mm}}\hfill}
+\newcommand\LAfootodd{\hfill{\sffamily\LAsize{10.5}{12}\thepage}\hspace{11mm}}
+\newcommand\LAfooteven{\hspace{11mm}{\sffamily\LAsize{10.5}{12}\thepage}\hfill}
+\newcommand\ps@ladeterminants{\let\@oddhead\LAheadodd\let\@evenhead\LAheadeven\let\@oddfoot\LAfootodd\let\@evenfoot\LAfooteven}
+\newcommand\ps@laopener{\ps@ladeterminants\let\@oddhead\@empty\let\@evenhead\@empty}
+\newcommand\LAbeginlecture{%
+  \pagestyle{ladeterminants}\thispagestyle{laopener}%
+  \raggedbottom\setlength{\parindent}{2em}\setlength{\parskip}{0pt}%
+  \linespread{1}\LAsize{9.5}{17.5}\setlength{\arraycolsep}{3.4bp}%
+  \renewcommand{\arraystretch}{.79}%
+  \setlength{\abovedisplayskip}{8bp}\setlength{\belowdisplayskip}{8bp}%
+  \setlength{\abovedisplayshortskip}{8bp}\setlength{\belowdisplayshortskip}{8bp}%
+  \setlength{\jot}{5bp}\setlength{\lineskip}{1bp}\setlength{\lineskiplimit}{0bp}%
+  \thinmuskip=2mu\medmuskip=3mu\thickmuskip=3mu}
+\newcounter{laPart}[booklecture]
+\newcounter{laTopic}[laPart]
+\newcounter{laMethod}[laTopic]
+\newcounter{laEx}[booklecture]
+\newcounter{laCircle}
+\newcounter{laSmall}
+\newcounter{laRoman}
+\newcounter{laAlpha}
+\newcounter{laMapMain}
+\newcounter{laMapSub}[laMapMain]
+\renewcommand\thelaPart{\chinese{laPart}}
+\renewcommand\thelaEx{\arabic{booklecture}.\arabic{laEx}}
+\renewcommand\thelaMapSub{\arabic{laMapMain}.\arabic{laMapSub}}
+\newcounter{laItemKey}
+\newcommand\LAunique[1]{\expandafter\def\csname theH#1\endcsname{\arabic{booklecture}.\arabic{laItemKey}.\arabic{#1}}}
+\LAunique{laCircle}\LAunique{laRoman}\LAunique{laSmall}\LAunique{laAlpha}
+\newcommand\LAstep[2]{\leavevmode \stepcounter{laItemKey}\refstepcounter{#1}\label{#2}}
+\newcommand\LAmark[2]{\bookmark[level=#1,dest=\@currentHref]{#2}}
+\newcommand\LAref[1]{\ref{#1}}
+\newcommand\LAalphaStart{\setcounter{laAlpha}{0}}
+\newcommand\LAalpha{\stepcounter{laAlpha}\alph{laAlpha}.\,}
+\newcommand\LAcycle{\setcounter{laCircle}{0}}
+\newcommand\LAdigit[1]{\ding{\numexpr171+#1\relax}}
+\newcommand\LAcircle[1]{\LAstep{laCircle}{#1}\LAdigit{\value{laCircle}}}
+\newcommand\LAcircref[1]{\ifcsname r@#1\endcsname\hyperref[#1]{\LAdigit{\getrefnumber{#1}}}\else\textbf{?}\fi}
+\newcommand\LArt[1]{\LAstep{laRoman}{#1}（\roman{laRoman}）}
+\newcommand\LArr[1]{\ifcsname r@#1\endcsname\hyperref[#1]{（\romannumeral\getrefnumber{#1}）}\else(?)\fi}
+\newcommand\LAparen[1]{\LAstep{laSmall}{#1}（\arabic{laSmall}）}
+\newcommand\LApart[3]{\par\addvspace{7bp}\refstepcounter{laPart}\label{#1}%
+  \LAmark{1}{\thelaPart、#2}%
+  \noindent\hspace*{2em}{\LAsize{14.2}{19.5}\color{LAcyan}\LinearTaskReturn{#1}\LAconditional{overview}{\thelaPart、#2}#3}\par\nobreak\smallskip}
+\newcommand\LAtopic[3][]{\par\addvspace{5bp}\refstepcounter{laTopic}\label{#2}%
+  \if\relax\detokenize{#1}\relax\LAmark{2}{\arabic{laTopic}. #3}\else\LAmark{2}{\arabic{laTopic}. #1}\fi
+  \noindent\hspace*{2em}{\LAsize{10.4}{17.5}\LAconditional{map_#2}{\arabic{laTopic}.\,#3}}\par\nobreak}
+\newcommand\LAmethod[2]{\par\refstepcounter{laMethod}\label{#1}%
+  \LAmark{3}{（\arabic{laMethod}）#2}%
+  \noindent\hspace*{2em}{\bfseries\LAconditional{map_#1}{（\arabic{laMethod}）#2．}}\par\nobreak\LAcycle}
+\newcommand\LAbadge{\tikz[baseline=(label.base),x=1bp,y=1bp]{
+  \fill[LAcyan,rounded corners=5bp] (4,-3) rectangle (46,10);
+  \draw[LAcyan,fill=white,line width=.4bp] (7,3.5) circle (7);
+  \fill[LAcyan] (4.1,4.2) circle(1.45) (6.4,5) circle(2.2) (8.7,4.6) circle(1.5);
+  \draw[LAcyan,line width=.6bp] (9,3.2) .. controls (16,3.3) and (5,2.7) .. (8,.7) --(13,.7);
+  \node[inner sep=0pt,text=white,font=\bfseries\LAsize{9.3}{10}] (label) at (28.3,3.5) {例\,\thelaEx};
+}}
+\newenvironment{laexample}[1]{\par\addvspace{10bp}\refstepcounter{laEx}\label{#1}%
+  \LAmark{3}{例 \thelaEx}\noindent\hspace*{2em}\LAbadge\kern1bp\ignorespaces}{\par}
+\newenvironment{lasolution}{\par\addvspace{8bp}\noindent\hspace*{2em}{\bfseries\color{LAcyan}【解】}\ignorespaces}{\par}
+\newenvironment{laprose}{\par\ignorespaces}{\par}
+\newcommand\LArow[2][8]{\par\addvspace{#1bp}\noindent#2\par}
+\newcommand\LAeq[2][8]{\LArow[#1]{\makebox[\linewidth][c]{$\displaystyle #2$}}}
+\newtcolorbox{lanotebox}[1][]{enhanced,breakable,arc=1.7mm,boxrule=.39bp,colback=LAcyan!4!white,colframe=LAcyan,boxsep=0pt,top=5bp,bottom=5bp,left=4bp,right=4bp,before skip=8bp,after skip=7bp,before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\LAsize{9.5}{17.5}\renewcommand{\arraystretch}{.79}\lineskip=2bp\lineskiplimit=0bp},#1}
+\newenvironment{lanote}{\setcounter{laSmall}{0}\begin{lanotebox}\noindent{\bfseries\color{LAcyan}【注】}\ignorespaces}{\end{lanotebox}}
+\newcommand\LAfrom[2]{\hyperref[#2]{\ref*{#1}、\ref*{#2}.}}
+\newcommand\LAfromsub[3]{\hyperref[#3]{\ref*{#1}、\ref*{#2}.（\ref*{#3}）}}
+% Topics/exercises beyond this partial build print their source labels without a dummy link.
+\newcommand\LAfutureEx[2]{\ifcsname r@#1\endcsname\hyperref[#1]{例\ref*{#1}}\else 例\arabic{booklecture}.\number\numexpr#2\relax\fi}
+\newcommand\LAfutureTopic[2]{\ifcsname r@#1\endcsname\ref{#1}\else\number\numexpr#2\relax\fi}
+\renewcommand{\LAconditional}[2]{\bookcrossref{#1}{#2}}
+\renewcommand{\LAdigit}[1]{\bookcircled{\number\numexpr #1\relax}}
+\input{pages/figures/laformulas.tex}
+\input{pages/figures/lamaps.tex}
+\makeatother

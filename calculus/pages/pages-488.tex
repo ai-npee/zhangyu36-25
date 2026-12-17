@@ -1,0 +1,59 @@
+% Original printed 488 / physical 505. Symmetry continuation; Example 18.4 flows to 489.
+\noindent\begin{minipage}[c]{.73\linewidth}
+\[
+ \begin{aligned}
+ \iiint_\Omega z\,\mathrm dv
+ &=\int_0^1 z\,\mathrm dz\iint_{D(z)}\mathrm dx\mathrm dy
+ =\int_0^1\frac12(1-z)^2z\,\mathrm dz\\
+ &=\int_0^1\frac12(z-2z^2+z^3)\,\mathrm dz\\
+ &=\frac12\left(\frac12z^2-\frac23z^3+\frac14z^4\right)\Big|_0^1
+ =\frac1{24}.
+ \end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.23\linewidth}\centering\TripleEighteenTrianglePicture\end{minipage}\par
+
+因此 $I=6\times\frac1{24}=\frac14$。这样计算此积分就容易多了。
+
+再例如，欲计算 \(\displaystyle\iiint_\Omega(x^2+y^2)\,\mathrm dv,\ 
+\Omega\colon x^2+y^2+z^2\le1\)，则立即考虑到
+\[
+ \iiint_\Omega x^2\,\mathrm dv=\iiint_\Omega y^2\,\mathrm dv=\iiint_\Omega z^2\,\mathrm dv,
+\]
+于是
+\[
+ \iiint_\Omega(x^2+y^2)\,\mathrm dv
+ =\frac23\iiint_\Omega(x^2+y^2+z^2)\,\mathrm dv
+ =\frac23\int_0^{2\pi}\mathrm d\theta\int_0^\pi\mathrm d\varphi
+    \int_0^1r^4\sin\varphi\,\mathrm dr =\frac{8\pi}{15}.
+\]
+
+\begin{bookexample}[example-18-4]
+设区域 $\Omega_1=\{(x,y,z)\mid x^2+y^2+z^2\le1,\ z\ge0\}$，
+$\Omega_2=\{(x,y,z)\mid x^2+y^2+z^2\le1,\ x\ge0,\ y\ge0,\ z\ge0\}$，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+ {\(\displaystyle\iiint_{\Omega_1}x\,\mathrm dv=4\iiint_{\Omega_2}x\,\mathrm dv\)}
+ {\(\displaystyle\iiint_{\Omega_1}y\,\mathrm dv=4\iiint_{\Omega_2}y\,\mathrm dv\)}
+ {\(\displaystyle\iiint_{\Omega_1}z\,\mathrm dv=4\iiint_{\Omega_2}z\,\mathrm dv\)}
+ {\(\displaystyle\iiint_{\Omega_1}xyz\,\mathrm dv=4\iiint_{\Omega_2}xyz\,\mathrm dv\)}
+\bookrole{解} 应选（C）。
+
+因为区域 $\Omega_1$ 关于 $xOz$ 坐标面对称，且函数 $f(x,y,z)=y$ 和 $g(x,y,z)=xyz$ 均满足
+\[
+ f(x,-y,z)=-f(x,y,z),\quad g(x,-y,z)=-g(x,y,z),
+\]
+所以 \(\displaystyle\iiint_{\Omega_1}y\,\mathrm dv=0,\ \iiint_{\Omega_1}xyz\,\mathrm dv=0\)。
+
+又因为区域 $\Omega_1$ 关于 $yOz$ 坐标面也对称，且函数 $h(x,y,z)=x$ 满足
+\[
+ h(-x,y,z)=-h(x,y,z),
+\]
+所以 \(\displaystyle\iiint_{\Omega_1}x\,\mathrm dv=0\)。
+
+函数 $f(x,y,z)=y,\ g(x,y,z)=xyz,\ h(x,y,z)=x$ 在区域 $\Omega_2$ 上非负连续，且不恒为零，所以
+\[
+ \iiint_{\Omega_2}y\,\mathrm dv>0,\quad
+ \iiint_{\Omega_2}xyz\,\mathrm dv>0,\quad
+ \iiint_{\Omega_2}x\,\mathrm dv>0.
+\]
+综上可知，选项（A）、（B）、（D）都不正确。

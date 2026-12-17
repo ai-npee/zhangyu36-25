@@ -1,0 +1,40 @@
+% 原印104，物理120；6.8闭，6.9解手续至105。
+\begin{booksolution}
+应填 $\begin{bmatrix}1&0&1\\2&2&0\\0&3&3\end{bmatrix}$．
+
+按\bookcrossref{vec_transition}{过渡矩阵的定义}，即求
+$[\LAal_1+\LAal_2,\,\LAal_2+\LAal_3,\,\LAal_3+\LAal_1]
+=\bigl[\LAal_1,\,\tfrac12\LAal_2,\,\tfrac13\LAal_3\bigr]\LVEp$ 中的矩阵 $\LVEp$．由于
+\LAeq[3]{[\LAal_1+\LAal_2,\,\LAal_2+\LAal_3,\,\LAal_3+\LAal_1]
+=\bigl[\LAal_1,\,\tfrac12\LAal_2,\,\tfrac13\LAal_3\bigr]
+\begin{bmatrix}1&0&1\\2&2&0\\0&3&3\end{bmatrix},}
+故过渡矩阵为
+\LAeq[2]{\begin{bmatrix}1&0&1\\2&2&0\\0&3&3\end{bmatrix}.}
+\end{booksolution}
+\end{bookexample}
+\begin{bookexample}[ex_vec_same_coordinate]
+设向量组 $\LAal_1,\,\LAal_2,\,\LAal_3$ 为 $\mathbb R^3$ 的一个基，且
+\LAeq[3]{\LAbe_1=2\LAal_1+2a\LAal_3,\qquad \LAbe_2=2\LAal_2,\qquad
+ \LAbe_3=\LAal_1+(a+1)\LAal_3.}
+\begin{bookquestions}
+\item\label{vec_same_coordinate_basis} 证明：向量组 $\LAbe_1,\,\LAbe_2,\,\LAbe_3$ 为 $\mathbb R^3$ 的一个基；
+\item\label{vec_same_coordinate_find} 当 $a$ 为何值时，存在非零向量 $\LVEu$ 在基 $\LAal_1,\,\LAal_2,\,\LAal_3$ 与基 $\LAbe_1,\,\LAbe_2,\,\LAbe_3$ 下的坐标相同，并求出所有的 $\LVEu$．
+\end{bookquestions}
+\begin{booktext}
+\indent\bookcrossref{vec_same_coordinate_basis}{\bookanswerstep}\bookitemrole{证}由于
+\LAeq[2]{[\LAbe_1,\,\LAbe_2,\,\LAbe_3]=[\,2\LAal_1+2a\LAal_3,\,2\LAal_2,\,\LAal_1+(a+1)\LAal_3\,]
+=[\LAal_1,\,\LAal_2,\,\LAal_3]\LVEp,}
+其中
+\LAeq[2]{\LVEp=\begin{bmatrix}2&0&1\\0&2&0\\2a&0&a+1\end{bmatrix},}
+且 $|\LVEp|=4\ne0$，所以 $\LAbe_1,\,\LAbe_2,\,\LAbe_3$ 为 $\mathbb R^3$ 的一个基．
+
+\indent\bookcrossref{vec_same_coordinate_find}{\bookanswerstep}\bookitemrole{解}设 $\LVEu$ 在基 $\LAal_1,\,\LAal_2,\,\LAal_3$ 与基 $\LAbe_1,\,\LAbe_2,\,\LAbe_3$ 下的坐标向量为 $\LVx=\LVcol{x_1}{x_2}{x_3}$，则
+\LAeq[2]{\LVEu=[\LAal_1,\,\LAal_2,\,\LAal_3]\LVx
+=[\LAbe_1,\,\LAbe_2,\,\LAbe_3]\LVx=[\LAal_1,\,\LAal_2,\,\LAal_3]\LVEp\LVx,}
+即
+\LAeq[3]{(\LVEp-\LAE)\LVx=\LAZ.}
+因为
+\LAeq[3]{\LVEp-\LAE=\begin{bmatrix}1&0&1\\0&1&0\\2a&0&a\end{bmatrix}
+ \xrightarrow{\color{LAcyan}(-2a)}\begin{bmatrix}1&0&1\\0&1&0\\0&0&-a\end{bmatrix},}
+故当 $a=0$ 时，方程组 $(\LVEp-\LAE)\LVx=\LAZ$ 有非零解，且所有非零解为
+\LAeq[2]{\LVx=k\LVcol10{-1},\qquad k\text{ 为任意非零常数}.}

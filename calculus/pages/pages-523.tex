@@ -1,0 +1,56 @@
+% Original printed 523 / physical 540. Green's closure and first four equivalent conditions.
+\bookcircled{4}{\zhangyuHei 非封闭曲线 $\frac{\partial Q}{\partial x}\ne\frac{\partial P}{\partial y}$，
+可补线使其封闭（加线减线）。}\par
+如果不是封闭曲线的曲线积分，可以考虑补一条线 $C_{BA}$，使 $L_{AB}+C_{BA}$
+构成一封闭曲线，并且使其包围的区域为一单连通区域 $D$，
+在 $D$ 上 $P(x,y)$ 和 $Q(x,y)$ 具有一阶连续偏导数，则有
+\[
+ \begin{aligned}
+ \int_{L_{AB}}\TripleLinePD
+ &=\int_{L_{AB}}\TripleLinePD+\int_{C_{BA}}\TripleLinePD-\int_{C_{BA}}\TripleLinePD\\
+ &=\oint_L\TripleLinePD-\int_{C_{BA}}\TripleLinePD\\
+ &=\pm\iint_D\left(\TripleLineGreen\right)\mathrm d\sigma
+    +\int_{C_{AB}}\TripleLinePD ,
+ \end{aligned}
+\]
+其中 $L=L_{AB}+C_{BA}$，公式中的“$\pm$”号由 $L$ 的方向而定。若 $L$ 为正向则取正号；
+若 $L$ 为负向则取负号。
+$C_{AB}$ 为 $C_{BA}$ 的反向弧，如果上式右边的二重积分和 $\int_{C_{AB}}$ 容易计算的话，
+那么就可利用上述转换方法计算原积分 $\int_{L_{AB}}$。
+
+\begin{bookexample}[example-18-37]
+已知 $L$ 是第一象限中从点 $(0,0)$ 沿圆周 $x^2+y^2=2x$ 到点 $(2,0)$，
+再沿圆周 $x^2+y^2=4$ 到点 $(0,2)$ 的曲线段，计算曲线积分
+\(\displaystyle I=\int_L3x^2y\,\mathrm dx+(x^3+x-2y)\,\mathrm dy\)。
+\bookrole{解} 取有向线段 $L_1\colon x=0$，起点对应 $y=2$，终点对应 $y=0$。
+由 $L$ 与 $L_1$ 围成的平面区域记为 $D$。
+\[
+ \begin{aligned}
+ I&=\int_L3x^2y\,\mathrm dx+(x^3+x-2y)\,\mathrm dy\\
+ &=\oint_{L+L_1}3x^2y\,\mathrm dx+(x^3+x-2y)\,\mathrm dy
+   -\int_{L_1}3x^2y\,\mathrm dx+(x^3+x-2y)\,\mathrm dy.
+ \end{aligned}
+\]
+根据格林公式，得
+\[
+ \begin{aligned}
+ \oint_{L+L_1}3x^2y\,\mathrm dx+(x^3+x-2y)\,\mathrm dy
+  &=\iint_D\left[\frac{\partial}{\partial x}(x^3+x-2y)-\frac{\partial}{\partial y}(3x^2y)\right]
+     \mathrm dx\mathrm dy\\
+  &=\iint_D1\,\mathrm dx\mathrm dy=\frac\pi2.
+ \end{aligned}
+\]
+又因为
+\[
+ \int_{L_1}3x^2y\,\mathrm dx+(x^3+x-2y)\,\mathrm dy=\int_2^0(-2y)\,\mathrm dy=4,
+\]
+所以 $I=\frac\pi2-4$。
+\end{bookexample}
+
+\bookcircled{5}{\zhangyuHei 积分与路径无关问题。}\par
+设在单连通区域 $D$ 内，$P,Q$ 具有一阶连续偏导数，则下述 $6$ 个命题等价。
+\begin{enumerate}[label=\alph*.,leftmargin=2em,itemsep=.4em]
+ \item \(\displaystyle\int_{L_{AB}}P(x,y)\,\mathrm dx+Q(x,y)\,\mathrm dy\) 在 $D$ 内与路径无关。
+ \item 沿 $D$ 内任意分段光滑闭曲线 $L$ 都有 \(\displaystyle\oint_L\TripleLinePD=0\)。
+ \item $\TripleLinePD$ 为某二元函数 $u(x,y)$ 的全微分。
+ \item $\TripleLinePD=0$ 为全微分方程。

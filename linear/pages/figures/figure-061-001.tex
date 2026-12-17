@@ -1,0 +1,21 @@
+\LArow[6]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node(e) {$\LAMxy{\LAB\LAA}{\LAB\LAT\LAB\LAA}$};
+\node[anchor=base west](f) at (e.base east){$\;\to\;\LAMxy{\LAB\LAA}{\LAO}$，};
+\node[lanote](c) at ([xshift=.4bp,yshift=13bp]e.north){猫};
+\draw[latip](c.south)--([xshift=.4bp,yshift=.6bp]e.north);
+\node[lanote](c) at ([xshift=6bp,yshift=13bp]f.north){猫};
+\draw[latip](c.south)--([xshift=6bp,yshift=.6bp]f.north);
+\node[lanote](a) at ([xshift=-10bp,yshift=-14bp]e.south){狗};
+\node[lanote](b) at ([xshift=3bp,yshift=-14bp]e.south){猫};
+\draw[latip](a.north)--([xshift=-10bp,yshift=-2bp]e.south);
+\draw[latip](b.north)--([xshift=3bp,yshift=-2bp]e.south);
+\draw[LAcyan,line width=.32bp] ([xshift=-4bp,yshift=-.7bp]e.south)--([xshift=10bp,yshift=-.7bp]e.south);
+\end{tikzpicture}}}
+\LAeq[6]{\LAMxy{\LAA\LAB\LAC}{\LAB\LAC}\to\LAMxy\LAO{\LAB\LAC},}
+\LArow[8]{\makebox[\linewidth][c]{\begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+\node(n){$\LAMxy{\LAA\LAT\LAA}{\LAB\LAT\LAA}\to\LAMxy{\LAA}{\LAB\LAT\LAA}\to\LAMxy\LAA\LAO$．};
+\node[lanote,anchor=west,overlay](cue) at ([xshift=63bp,yshift=20bp]n.north){$\LAA\LAT\LAA$的行向量组与$\LAA$的行向量组等价};
+\draw[latip]([xshift=-25bp,yshift=3bp]n.base) .. controls +(0bp,20bp) and +(-58bp,-2bp) .. (cue.west);
+\end{tikzpicture}}}
+\LArow[8]{如\hfill$\LAMxy{\LAA\LAB}\LAB\to\LAMxy\LAO\LAB$，\hfill\null}
+故$r\left(\LAMxy{\LAA\LAB}\LAB\right)=r(\LAB)$．若$r(\LAA\LAB)=r(\LAB)$，则有$r(\LAA\LAB)=r(\LAB)=r\left(\LAMxy{\LAA\LAB}\LAB\right)$，故$r(\LAA\LAB)=r(\LAB)$为$\LAA\LAB\LAxm=\LAZ$与$\LAB\LAxm=\LAZ$同解的充分必要条件．

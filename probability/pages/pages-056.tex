@@ -1,0 +1,53 @@
+% source-page: pages-056
+\pbturn
+\pbeq{f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}=\pbBCase{\dfrac1{2x},&|y|<x\leqslant1,\\[3bp]0,&\text{其他}.}}
+\pbgap{6}
+由于$f_X(x)f_Y(y)\ne f(x,y)$，故$X$与$Y$不独立．
+\pbgap{7}
+\noindent\pbDMargin{-25}{figure-056-001}\hspace*{2em}\bookanswerstep\ $\begin{pbAligned}[t]
+ P\left\{X>\frac12\middle|Y>0\right\}&=
+ \frac{P\left\{X>\dfrac12,Y>0\right\}}{P\{Y>0\}}=
+ \frac{\displaystyle\iint\limits_{x>\frac12,y>0} f(x,y)\mathrm dx\mathrm dy}{\displaystyle\iint\limits_{y>0}f(x,y)\mathrm dx\mathrm dy}\\[7bp]
+ &=\frac{\displaystyle\int_{\frac12}^1\mathrm dx\int_0^x\mathrm dy}{\displaystyle\int_0^1\mathrm dx\int_0^x\mathrm dy}
+ =\frac{\displaystyle\int_{\frac12}^1x\mathrm dx}{\displaystyle\int_0^1x\mathrm dx}
+ =\frac{\dfrac38}{\dfrac12}=\frac34\ .
+\end{pbAligned}$
+\pbgap{8}
+\noindent\pbDZero{\raisebox{-4bp}{\input{pages/figures/figure-056-002.tex}}}%
+\hspace*{11.8em}$\displaystyle P\left\{X>\frac12\middle|Y=\frac14\right\}
+ =\int_{\frac12}^{+\infty}f_{X\mid Y}\left(x\middle|y=\frac14\right)\mathrm dx
+ =\int_{\frac12}^1\frac1{1-\dfrac14}\mathrm dx=\frac23\ .$
+\pbgap{9}
+\end{booksolution}
+\begin{booknote}[before skip=7bp,after skip=5bp]
+由于$f(x,y)=$常数，因此可以利用面积计算概率．
+\end{booknote}
+\end{bookexample}
+\pbBTopic{pbDConditional}{求条件分布}
+\begin{booktext}
+\setcounter{pbring}{0}
+\pbRule{pbDCondDiscreteF}求$F(x\mid y_j),F(y\mid x_i).$
+\pbeq{\begin{pbAligned} F(x\mid y_j)&=\sum_{x_i\leqslant x}\pbCDXgivenY,\\[5bp]
+ F(y\mid x_i)&=\sum_{y_j\leqslant y}\pbCDYgivenX.\end{pbAligned}}
+\pbgap{4}
+\pbRule{pbDCondContinuousF}求$F(x\mid y),F(y\mid x).$
+\pbgap{5}
+\pbeq{\begin{pbAligned}
+ F(x\mid y)&=\int_{-\infty}^x f(u\mid y)\mathrm du=\int_{-\infty}^x\frac{f(u,y)}{f_Y(y)}\mathrm du,\\[5bp]
+ F(y\mid x)&=\int_{-\infty}^y f(v\mid x)\mathrm dv=\int_{-\infty}^y\frac{f(x,v)}{f_X(x)}\mathrm dv.\end{pbAligned}}
+\pbgap{5}
+\pbRule{pbDCondDiscreteP}求$\pbCDYgivenX$，$\pbCDXgivenY$．
+\pbgap{5}
+\pbeq{\begin{pbAligned}
+ \pbCDYgivenX&=\frac{\pbCDXY}{P\{X=x_i\}}=\frac{p_{ij}}{p_{i\cdot}}\ ,\\[7bp]
+ \pbCDXgivenY&=\frac{\pbCDXY}{P\{Y=y_j\}}=\frac{p_{ij}}{p_{\cdot j}}\ .\end{pbAligned}}
+\pbgap{5}
+\pbRule{pbDCondDensity}求$f_{Y\mid X}(y\mid x)$，$f_{X\mid Y}(x\mid y)$．
+\pbgap{7}
+\noindent\makebox[\linewidth][c]{\input{pages/figures/figure-056-003.tex}．}\par
+\pbgap{7}
+\end{booktext}
+\begin{booknote}[before skip=5bp,after skip=6bp]
+\setcounter{pbBtype}{0}\pbBInline 联合$=$边缘$\times$条件，亦常考．如$f(x,y)=f_{Y\mid X}(y\mid x)f_X(x)$．
+\pbBType 以上式子，所有分母均不为零．
+\end{booknote}

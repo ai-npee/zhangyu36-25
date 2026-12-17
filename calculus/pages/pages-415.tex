@@ -1,0 +1,53 @@
+% Original printed 415. Includes two true blue pointers, opens only Example 16.11 at end.
+\begin{bookexample}[example-16-5]
+判别级数 $\sum_{n=1}^{\infty}\frac1{\ln(\mathrm e^n+n)}$ 的敛散性。
+\bookrole{解}由于
+$\frac1{\ln(\mathrm e^n+n)}=\frac1{\ln[\mathrm e^n(1+\frac n{\mathrm e^n})]}
+ \sim\frac1{\ln\mathrm e^n}=\frac1n\ (n\to\infty)$，
+故级数 $\sum_{n=1}^{\infty}\frac1{\ln(\mathrm e^n+n)}$ 发散。
+\end{bookexample}
+
+\begin{bookexample}[example-16-6]
+判别级数 $\sum_{n=2}^{\infty}\frac1{\ln(n!)}$ 的敛散性。
+\bookrole{解}由于
+$\bookprintedmathcue[direction=below-right,flow=toward-note,annotation-layout=overlay,width=33mm,gap=.75mm]
+ {\frac1{\ln(n!)}}{$\ln(n!)<\ln n^n=n\ln n$}$\vadjust{\kern 1.8mm}%
+ $>\frac1{n\ln n}\ (n\ge2)$，故级数 $\sum_{n=2}^{\infty}\frac1{\ln(n!)}$ 发散。
+\end{bookexample}
+
+\SeriesSixteenCase{见到“$f(n)$”或“$f(n)\pm g(n)$”，且 $f(n),g(n)$ 为基本展开型函数
+（注意 $\mathrm e^{f(n)}$），\newline
+\mbox{作泰勒展开，与
+$\bookprintedmathcue[direction=below-left,flow=toward-note,annotation-layout=overlay,width=19mm,gap=.65mm]{\frac1{n^p}}{$=\mathrm e^{-p\ln n}$}$ 比阶。}%
+\vadjust{\kern 2.0mm} 若更综合些，在题设引导下，推导出 $f(n)$ 与 $\frac1{n^p}$ 的关系，亦可作判定。}
+
+\begin{bookexample}[example-16-7]
+判别级数 $\sum_{n=1}^{\infty}\sin\frac1n$ 的敛散性。
+\bookrole{解}当 $n\to\infty$，$\sin\frac1n\sim\frac1n$，故级数 $\sum_{n=1}^{\infty}\sin\frac1n$ 发散。
+\end{bookexample}
+
+\begin{bookexample}[example-16-8]
+判别级数 $\sum_{n=1}^{\infty}\ln\left(1+\frac1{n^2}\right)$ 的敛散性。
+\bookrole{解}当 $n\to\infty$，$\ln\left(1+\frac1{n^2}\right)\sim\frac1{n^2}$，
+故级数 $\sum_{n=1}^{\infty}\ln\left(1+\frac1{n^2}\right)$ 收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-16-9]
+判别级数 $\sum_{n=1}^{\infty}\left(1-\cos\frac an\right)$（$a$ 为非零常数）的敛散性。
+\bookrole{解}当 $n\to\infty$，$1-\cos\frac an\sim\frac{a^2}{2}\cdot\frac1{n^2}$，
+故级数 $\sum_{n=1}^{\infty}\left(1-\cos\frac an\right)$ 收敛。
+\end{bookexample}
+
+\begin{bookexample}[example-16-10]
+设常数 $a>0$，判别级数 $\sum_{n=1}^{\infty}\frac1{a^{\ln n}}$ 的敛散性。
+\bookrole{解}由于
+\[
+ \frac1{a^{\ln n}}=\frac1{\mathrm e^{\ln n\cdot\ln a}}
+  =\frac1{(\mathrm e^{\ln n})^{\ln a}}=\frac1{n^{\ln a}},
+\]
+因此当 $\ln a>1$，即 $a>\mathrm e$ 时，原级数收敛；当 $\ln a\le1$，即 $0<a\le\mathrm e$ 时，原级数发散。
+\end{bookexample}
+
+\begin{bookexample}[example-16-11]
+判别级数 $\sum_{n=4}^{\infty}\frac1{(\ln n)^{\ln n}}$ 的敛散性。
+\bookrole{解}当 $n\to\infty$ 时，

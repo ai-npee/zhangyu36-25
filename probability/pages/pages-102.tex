@@ -1,0 +1,54 @@
+% source-page: pages-102
+\pbturn
+于是$Y$的分布函数为$F_Y(y)=\pbBCase{1-\mathrm e^{-\frac y2},&y\geqslant0,\\[3bp]0,&\text{其他},}$ $Y$的概率密度为$f_Y(y)=\pbBCase{\dfrac12\mathrm e^{-\frac y2},&y>0,\\[3bp]0,&\text{其他}.}$
+\pbgap{7}
+故$2|X|\sim E\left(\dfrac12\right)$，即$2|X_i|\sim E\left(\dfrac12\right)$，所以$2|X_i|\sim\chi^2(2)$\pbGnote{-8}{-2.3}{\draw[probarr](0,0)to[bend right=19](5.6,-3.2);\pbGCue{6,-2.4}{\bookcrossref{pbBExponential}{见第\,2\,讲“二、2（2）注中（4）”}}}，又由于$|X_1|$与$|X_2|$是相互独立的，因此
+\pbgap{5}
+\noindent $\left|\dfrac{X_1}{X_2}\right|=\dfrac{2|X_1|/2}{2|X_2|/2}\sim F(2,2)$．故选（C）．
+\end{booksolution}
+\end{bookexample}
+\pbgap{19}
+\pbBTopic{pbHtDist}{\texorpdfstring{$t$分布}{t分布}}
+\pbBHeading{pbHtDef}{概念}
+\begin{booktext}
+\pbBDense
+设随机变量$X\sim N(0,1)$，$Y\sim\chi^2(n)$，$X$与$Y$相互独立，则随机变量$t=\dfrac X{\sqrt{Y/n}}$服从自由度为$n$的$t$分布，记为$t\sim t(n)$．
+\end{booktext}
+\pbBHeading{pbHtAlpha}{\pbHAlphaTitle}
+\begin{booktext}
+\pbBDense
+对给定的$\alpha(0<\alpha<1)$，称满足
+\pbgap{4}
+\pbeq{P\{t>t_\alpha(n)\}=\alpha}
+\noindent 的$t_\alpha(n)$为$t(n)$分布的上$\alpha$分位数（见\bookcrossref{pbHtPlotA}{图（a）}）．
+\end{booktext}
+\pbBHeading{pbHtProp}{性质}
+\begin{booktext}
+\pbBDense
+\setcounter{pbring}{0}
+\pbRule{pbHtSym}$t$分布概率密度$f(x)$的图形关于$x=0$对称（见\bookcrossref{pbHtPlotB}{图（b）}），因此
+\pbeq{Et=0(n\geqslant2)\ .}
+\end{booktext}
+\begin{booknote}[top=7bp,bottom=7bp]
+当$n=1$时，即若$X\sim N(0,1)$，$Y\sim\chi^2(1)$，则$\dfrac X{\sqrt Y}\sim f(x)=\dfrac1{\pi(1+x^2)}$．
+\end{booknote}
+\pbgap{4}
+\begin{booktext}
+\pbBDense
+\pbRule{pbHtRecip}由$t$分布概率密度$f(x)$图形的对称性，知$P\{t>-t_\alpha(n)\}=P\{t>t_{1-\alpha}(n)\}$，故$t_{1-\alpha}(n)=-t_\alpha(n)$．\par
+当$\alpha$值在表中没有时，可用此式求得上$\alpha$分位数．
+\end{booktext}
+\pbgap{5}
+\noindent\makebox[\linewidth][c]{\pbHtailfig{102-001}}\par
+\pbgap{5}
+\pbBTopic{pbHFDist}{\texorpdfstring{$F$分布}{F分布}}
+\pbBHeading{pbHFDef}{概念}
+\begin{booktext}
+\pbBDense
+\pbSide{-51}{figure-102-002}
+\hspace*{2em}\hangindent=-39mm\hangafter=0 设随机变量$X\sim\chi^2(n_1)$，$Y\sim\chi^2(n_2)$，且$X$与$Y$相互独立，则$F=\dfrac{X/n_1}{Y/n_2}$服从自由度为$(n_1,n_2)$的$F$分布，记为$F\sim\pbHFAB$，其中$n_1$称为第一自由度，$n_2$称为第二自由度．$F$分布的概率密度$f(x)$的图形如\bookcrossref{pbHFPlot}{图}示．\par
+\end{booktext}
+\pbBHeading{pbHFAlpha}{\pbHAlphaTitle}
+\begin{booktext}
+\pbBDense
+对给定的$\alpha(0<\alpha<1)$，称满足

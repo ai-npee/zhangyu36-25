@@ -1,0 +1,52 @@
+% Printed 529 / physical 546. The first answer continues from p528.
+以 $x$ 为参数，则 $L$ 的参数方程为
+$\begin{cases}x=x,\\y=\sqrt{1-x^2},\\z=2x+4,\end{cases}$
+起点对应 $x=0$，终点对应 $x=1$，所以
+\[
+\begin{aligned}
+ I&=\int_L y\,\mathrm dx-(x^2+y^2+z^2)\,\mathrm dz\\
+  &=\int_0^1\left\{\sqrt{1-x^2}-[1+(2x+4)^2]\cdot2\right\}\,\mathrm dx\\
+  &=\frac\pi4-2\int_0^1(4x^2+16x+17)\,\mathrm dx=\frac\pi4-\frac{158}{3}.
+\end{aligned}
+\]
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph \bookprinciple{法二}\quad 将空间曲线与平面曲线联系起来。
+
+\bookproseparagraph 设 $L$ 的参数方程为
+$\begin{cases}x=\cos\theta,\\y=\sin\theta,\\z=2\cos\theta+4,\end{cases}$
+起点对应 $\theta=\dfrac\pi2$，终点对应 $\theta=0$，所以
+\[
+\begin{aligned}
+ I&=\int_L y\,\mathrm dx-(x^2+y^2+z^2)\,\mathrm dz\\
+  &=\int_{\pi/2}^{0}\{\sin\theta(-\sin\theta)-[1+(2\cos\theta+4)^2](-2\sin\theta)\}\,\mathrm d\theta\\
+  &=\int_0^{\pi/2}\sin^2\theta\,\mathrm d\theta
+   -2\int_0^{\pi/2}(4\cos^2\theta+16\cos\theta+17)(\sin\theta)\,\mathrm d\theta\\
+  &=\frac{\pi}{4}-\frac{158}{3}.
+\end{aligned}
+\]
+\end{bookcjkbody}
+\end{bookexample}
+\begin{bookexample}[example-18-42]
+设 $C$ 是平面 $x-y+z=2$ 与柱面 $x^2+y^2=a$ 交线，从 $z$ 轴正方向看去，$C$ 为顺时针方向，
+若 $\displaystyle\oint_C(z-y)\,\mathrm dx+(x-z)\,\mathrm dy+(x-y)\,\mathrm dz=-2\pi$，则 $a=$\bookblank[4em]。
+\bookrole{解}应填1。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 设 $\Sigma$ 是平面 $x-y+z=2$ 上以 $C$ 为边界的椭圆盘，下侧为正，则 $\Sigma$ 的正向单位法向量为
+$\symbfit{n}=\left(\dfrac{-1}{\sqrt3},\dfrac1{\sqrt3},\dfrac{-1}{\sqrt3}\right)$。
+
+\bookproseparagraph 根据斯托克斯公式，得
+\[
+\begin{aligned}
+ I&=\oint_C(z-y)\,\mathrm dx+(x-z)\,\mathrm dy+(x-y)\,\mathrm dz
+ =\iint_\Sigma
+ \begin{vmatrix}
+  \mathrm dy\,\mathrm dz&\mathrm dz\,\mathrm dx&\mathrm dx\,\mathrm dy\\[.27em]
+  \dfrac\partial{\partial x}&\dfrac\partial{\partial y}&\dfrac\partial{\partial z}\\[.27em]
+  z-y&x-z&x-y
+ \end{vmatrix}\\
+ &=\iint_\Sigma 2\,\mathrm dx\,\mathrm dy
+ =-2\iint_{x^2+y^2\le a}\mathrm dx\,\mathrm dy=-2\pi a=-2\pi,
+\end{aligned}
+\]
+\end{bookcjkbody}
+% Example 18.42 is the only open environment; printed 530 begins its conclusion.

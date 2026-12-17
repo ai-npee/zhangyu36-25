@@ -1,0 +1,22 @@
+% Source page: pages-092
+\[
+\DiffMicroPoints{d}{reflected}\quad\text{或}\quad\DiffMicroPoints{e}{above}\quad\text{或}\quad\DiffMicroPoints{f}{valley}
+\]
+\bookproseparagraph 点点相依相偎的图（a）～图（c），加上绝对值后依然相依相偎成为图（d）～图（f），故成立（无论是 \DiffTinyPoints{down}，\DiffTinyPoints{up} 还是 \DiffTinyPoints{valley}，只要相依相偎即可）。为什么反过来不对？很简单，你看 $|f(x)|$ 相依相偎，连续［见图（h）］，可 $f(x)$ 却相距甚远，自然不连续［见图（g）］。
+\[
+\DiffMicroPoints{g}{jumpabs}\qquad \Rightarrow \qquad\DiffMicroPoints{h}{flatabs}
+\]
+
+\bookanswerstep $f(x)$ 在 $x_0$ 处可导 $\mathrel{\substack{\nRightarrow\\[-.5ex]\nLeftarrow}}$ $|f(x)|$ 在 $x_0$ 处可导。
+
+\bookproseparagraph 比如，$f(x)$ 在 $x_0$ 点处的微观性态图如图（i）所示（放大足够多倍），其在 $x_0$ 处可导，则 $|f(x)|$ 如图（j）所示。
+\[
+\DiffMicroPoints{i}{line}\qquad\qquad\DiffMicroPoints{j}{corner}
+\]
+\bookproseparagraph 如果说连续，$f(x)$ 在 $x_0$ 处连续 $\Rightarrow |f(x)|$ 在 $x_0$ 处连续，没问题。点与点不就是相依相偎在一起吗？
+对的，正如（1）所述。但说可导，不仅要相依相偎，而且要 $\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$ 存在（唯一的数），也就是 $f(x)$ 相依相偎到 $f(x_0)$ 的速度要不比 $x\to x_0$ 的速度慢。（\bookcircled{1} 若快，则 $\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=0$；\bookcircled{2} 若同阶，则 $\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=A\ne0$。）
+
+\bookproseparagraph 请看图（i）和图（j），对于 $|f(x)|$，
+$\lim_{x\to x_0^-}\frac{|f(x)|-|f(x_0)|}{x-x_0}<0$（\DiffTinyPoints{down}），而
+$\lim_{x\to x_0^+}\frac{|f(x)|-|f(x_0)|}{x-x_0}>0$（\DiffTinyPoints{up}），故
+$\lim_{x\to x_0}\frac{|f(x)|-|f(x_0)|}{x-x_0}$ 不存在，$|f(x)|$ 在 $x_0$ 处不可导，即若 $f(x)$ 在 $x_0$ 处可导，$f(x_0)=0$，

@@ -1,0 +1,47 @@
+% pages-014
+\LArow[11]{则\,{\setlength{\arraycolsep}{1.95bp}%
+$\LAA=\LAcol{x_1\\x_2\\\vdots\\x_n}[1,1,\cdots,1]+
+\begin{bmatrix}-x_1&x_2&\cdots&x_n\\x_1&-x_2&\cdots&x_n\\\vdots&\vdots&&\vdots\\x_1&x_2&\cdots&-x_n\end{bmatrix}$\,或\newline
+$\LAA=\begin{bmatrix}x_1&1\\x_2&1\\\vdots&\vdots\\x_n&1\end{bmatrix}
+\begin{bmatrix}1&1&\cdots&1\\x_1&x_2&\cdots&x_n\end{bmatrix}-
+\begin{bmatrix}2x_1&&&\\&2x_2&&\\&&\ddots&\\&&&2x_n\end{bmatrix}=\LAB_1\LAB_2+\LAA_1$．}}
+\LArow[11]{\hspace*{2em}于是$\displaystyle|\LAA|=|\LAA_1|\left|\LAE+\LAB_2\LAA_1^{-1}\LAB_1\right|
+=(-2)^n\prod_{i=1}^nx_i\left|\LAm1001-\dfrac12
+\begin{bmatrix}
+n&\displaystyle\sum_{i=1}^n\dfrac1{x_i}\\[4bp]
+\displaystyle\sum_{i=1}^nx_i&n
+\end{bmatrix}\right|$}
+\LArow[11]{\hspace*{5em}$\displaystyle=(-2)^n\prod_{i=1}^nx_i
+\left[\left(1-\dfrac n2\right)^2-\dfrac14\sum_{i=1}^n\dfrac1{x_i}\cdot\sum_{i=1}^nx_i\right].$}
+\end{booktext}
+\LAtopic[|λE−AB|型行列式]{toplambda}{$|\lambda\LAE-\LAA\LAB|$型行列式}
+\begin{booktext}
+设$\LAA_{n\times m}$，$\LAB_{m\times n}$，则$\lambda^n|\lambda\LAE_m-\LAB\LAA|=\lambda^m|\lambda\LAE_n-\LAA\LAB|$．
+\end{booktext}
+\begin{booknote}
+{\bfseries 证}\hfill$\LAm{\LAE_n}\LAO{-\LAB}{\LAE_m}
+\LAm{\lambda\LAE_n}\LAA{\lambda\LAB}{\lambda\LAE_m}
+=\LAm{\lambda\LAE_n}\LAA\LAO{\lambda\LAE_m-\LAB\LAA}$，\hfill\null
+\LAeq[10]{\LAm{\lambda\LAE_n}\LAA{\lambda\LAB}{\lambda\LAE_m}
+\LAm{\LAE_n}\LAO{-\LAB}{\LAE_m}
+=\LAm{\lambda\LAE_n-\LAA\LAB}\LAA\LAO{\lambda\LAE_m}.}
+\LArow[10]{则\hfill$\lambda^n|\lambda\LAE_m-\LAB\LAA|=\lambda^m|\lambda\LAE_n-\LAA\LAB|$．\hfill\null}
+\begin{bookcircleditems}
+\item 令$\lambda=1$，则$|\LAE_m-\LAB\LAA|=|\LAE_n-\LAA\LAB|$．
+\item 若$n=3$，$m=4$，则$|\lambda\LAE_4-\LAB\LAA|=\lambda|\lambda\LAE_3-\LAA\LAB|$．
+\end{bookcircleditems}
+\end{booknote}
+\begin{bookexample}[ex_trace_rect]
+设$\LAA$为$3\times4$矩阵，$\LAB$为$4\times3$矩阵，若$\operatorname{tr}(\LAA\LAB)=6$，$\LAA\LAB$的每行元素之和均为1，$\LAB\LAA-2\LAE$不可逆，求$|\LAB\LAA+2\LAE|$．
+\bookrole{解}因为$\LAA\LAB$的每行元素之和均为1，所以$\LAA\LAB$有特征值1．
+
+由“\hyperref[toplambda]{\thelaPart、\ref*{toplambda}.}”知，$|2\LAE-\LAB\LAA|=2|2\LAE-\LAA\LAB|$，又因为$\LAB\LAA-2\LAE$不可逆，则有$|2\LAE-\LAB\LAA|=|\LAB\LAA-2\LAE|=0$，所以$|2\LAE-\LAA\LAB|=0$，故$\LAA\LAB$有特征值2．
+
+由题设知$\operatorname{tr}(\LAA\LAB)=6$，则$\LAA\LAB$有特征值1，2，3．故
+\LAeq[8]{\begin{aligned}
+|\LAB\LAA+2\LAE|&\overset{\text{令}\lambda=-2}{=\!=\!=\!=}|-(2\LAE+\LAB\LAA)|=(-2)|-2\LAE-\LAA\LAB|\\[5bp]
+&=(-2)\times(-1)^3|2\LAE+\LAA\LAB|\\[5bp]
+&=2\times3\times4\times5\\[5bp]
+&=120.
+\end{aligned}}
+\end{bookexample}

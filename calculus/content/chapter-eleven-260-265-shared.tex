@@ -1,0 +1,37 @@
+% Chapter 11 map-to-body contract, scoped to reconstructed printed p260–265.
+\RequirePackage{book-map-cases}
+\newcommand{\IntEqWholeGeneration}{\int_a^x f(t)\,\mathrm dt,\ f(x),\ f'(x)}
+\newcommand{\IntEqToBodyOrCard}[2]{%
+  \IfRefUndefinedExpandable{inteq-label-#1}{%
+    \IfRefUndefinedExpandable{inteq-label-map-#1}{#2}{\hyperlink{inteq-map-#1}{#2}}%
+  }{\hyperlink{inteq-body-#1}{#2}}}
+\newcommand{\IntEqMapCard}[2]{%
+  \booknavigationanchor{inteq-map-#1}\label{inteq-label-map-#1}%
+  \IfRefUndefinedExpandable{inteq-label-#1}{#2}{\hyperlink{inteq-body-#1}{#2}}}
+\newcommand{\IntEqBodySection}[3]{%
+  \BookMapSection[#2][][\booknavigationanchor{inteq-body-#1}\label{inteq-label-#1}]{%
+   \IfRefUndefinedExpandable{inteq-label-map-#1}{#3}{\hyperlink{inteq-map-#1}{#3}}}{}}
+\newcommand{\IntEqDetails}[2][14]{%
+  \draw[guideink,line width=.51bp,-{Stealth[length=3.2mm,width=1.8mm]}]
+   ([xshift=#1mm]#2.east)--(#2.east)
+   node[guidehint,midway,above=.7mm,align=center]{细节\\处理};}
+% The duplicated source statements are single-sourced across map and main text.
+\newcommand{\IntEqLetter}{\int_a^b f(x)\,\mathrm dx=\int_a^b f(y)\,\mathrm dy}
+\newcommand{\IntEqLinear}{\int_a^b[k_1f_1(x)+k_2f_2(x)]\,\mathrm dx
+  =k_1\int_a^b f_1(x)\,\mathrm dx+k_2\int_a^b f_2(x)\,\mathrm dx}
+\newcommand{\IntEqOriented}{\int_a^b f(x)\,\mathrm dx=-\int_b^a f(x)\,\mathrm dx}
+\newcommand{\IntEqAdditive}{\int_a^b f(x)\,\mathrm dx=\int_a^c f(x)\,\mathrm dx+\int_c^b f(x)\,\mathrm dx}
+\newcommand{\IntEqParityOne}{若 $f(x)$ 为可导的奇函数，则 $f'(x)$ 为偶函数。}
+\newcommand{\IntEqParityTwo}{若 $f(x)$ 为可导的偶函数，则 $f'(x)$ 为奇函数。}
+\newcommand{\IntEqParityThree}{若 $f(x)$ 为可积的奇函数，则 $\displaystyle\int_0^x f(t)\,\mathrm dt$ 为偶函数。}
+\newcommand{\IntEqParityFour}{若 $f(x)$ 为可积的偶函数，则 $\displaystyle\int_0^x f(t)\,\mathrm dt$ 为奇函数。}
+\newcommand{\IntEqPeriodOne}{若 $f(x)$ 是可导的且以 $T$ 为周期的周期函数，则 $f'(x)$ 是以 $T$ 为周期的周期函数。}
+\newcommand{\IntEqPeriodTwo}{若 $f(x)$ 是可积的且以 $T$ 为周期的周期函数，则
+ $\displaystyle\int_0^x f(t)\,\mathrm dt$ 是以 $T$ 为周期的周期函数
+ $\Longleftrightarrow\displaystyle\int_0^T f(x)\,\mathrm dx=0$。}
+\newcommand{\IntEqPeriodThree}{若 $f(x)$ 是可积的且以 $T$ 为周期的周期函数，则
+ $\displaystyle\int_0^T f(x)\,\mathrm dx=\int_a^{a+T}f(x)\,\mathrm dx$，$a$ 为任意常数。}
+\newcommand{\IntEqPeriodGeneral}{更一般地，有 $\displaystyle\int_a^{a+nT} f(x)\,\mathrm dx=n\int_0^T f(x)\,\mathrm dx$。}
+\newcommand{\IntEqParityExamples}{如，$f(x)=\dfrac1{1+\mathrm e^x}$，
+ $\dfrac1{1+\mathrm e^{\frac1x}}$，$\dfrac1{1+\mathrm e^{-x}}$，$\dfrac{\mathrm e^x+1}{\mathrm e^x-1}$ 等。}
+\newcommand{\IntEqParitySum}{\frac12\int_{-a}^a[f(x)+f(-x)]\,\mathrm dx=\int_0^a[f(x)+f(-x)]\,\mathrm dx}

@@ -1,0 +1,110 @@
+% Source page: pages-117 (printed); continuation of Definition 1.
+则称 $y=f(x)$ 在 $I$ 上的\textbf{图形是凹的}，如\booknavigationlink{sem-c05-definition-concave-panel-a}{图（a）}所示；如果恒有
+\[
+f\left(\frac{x_1+x_2}{2}\right)>\frac{f(x_1)+f(x_2)}2,
+\]
+则称 $y=f(x)$ 在 $I$ 上的\textbf{图形是凸的}，如\booknavigationlink{sem-c05-definition-convex-panel-b}{图（b）}所示。
+
+\begin{center}\noindent
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}[x=10mm,y=8mm,line width=.48bp,>=Stealth,every node/.style={font=\small}]
+ \draw[->](-.38,0)--(4.6,0) node[below]{$x$};
+ \draw[->](0,-.32)--(0,4.02) node[left]{$y$};
+ \node[below left] at (0,0){$O$};
+ \draw[domain=.77:3.85,smooth,samples=80] plot(\x,{2+.365*(\x-1.60)^2});
+ \draw (1.2,2.0584)--(3.65,3.534);
+ \foreach \ax/\ay in {1.2/2.0584,2.425/2.7962,3.65/3.534}{\draw[dashed](\ax,0)--(\ax,\ay);}
+ \fill(2.425,2.7962)circle[radius=.065]; \fill(2.425,2.2484)circle[radius=.065];
+ \node[below]at(1.2,0){$x_1$}; \node[below]at(3.65,0){$x_2$};
+ \node[below]at(2.425,0){$\dfrac{x_1+x_2}2$};
+ \node[above]at(2.35,2.93){$\dfrac{f(x_1)+f(x_2)}2$};
+ \node[fill=white,inner sep=1pt,anchor=north west]at(2.10,2.02){$f\!\left(\dfrac{x_1+x_2}2\right)$};
+ \node[overlay,inner sep=0pt] at (current bounding box.north) {\booknavigationanchor{sem-c05-definition-concave-panel-a}};
+\end{tikzpicture}\par
+图形上任意弧段位于弦的下方\par
+$\displaystyle\frac{f(x_1)+f(x_2)}2>f\left(\frac{x_1+x_2}2\right)$\par
+（a）
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+\begin{tikzpicture}[x=10mm,y=8mm,line width=.48bp,>=Stealth,every node/.style={font=\small}]
+ \draw[->](-.38,0)--(4.6,0) node[below]{$x$};
+ \draw[->](0,-.32)--(0,4.02) node[left]{$y$};
+ \node[below left] at (0,0){$O$};
+ \draw[domain=.72:3.88,smooth,samples=80] plot(\x,{3.6-.51*(\x-2.82)^2});
+ \draw (1.0,1.9107)--(3.65,3.2487);
+ \foreach \ax/\ay in {1/1.9107,2.325/3.475,3.65/3.2487}{\draw[dashed](\ax,0)--(\ax,\ay);}
+ \fill(2.325,3.475)circle[radius=.065]; \fill(2.325,2.5797)circle[radius=.065];
+ \node[below]at(1,0){$x_1$}; \node[below]at(3.65,0){$x_2$};
+ \node[below]at(2.325,0){$\dfrac{x_1+x_2}2$};
+ \node[above]at(2.05,3.48){$f\!\left(\dfrac{x_1+x_2}2\right)$};
+ \node[fill=white,inner sep=1pt,anchor=north west]at(1.59,2.54){$\dfrac{f(x_1)+f(x_2)}2$};
+ \node[overlay,inner sep=0pt] at (current bounding box.north) {\booknavigationanchor{sem-c05-definition-convex-panel-b}};
+\end{tikzpicture}\par
+图形上任意弧段位于弦的上方\par
+$\displaystyle\frac{f(x_1)+f(x_2)}2<f\left(\frac{x_1+x_2}2\right)$\par
+（b）
+\end{minipage}
+\end{center}
+
+\textbf{定义 2}\quad 设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，若对 $(a,b)$ 内的任意 $x$ 及 $x_0$（$x\ne x_0$），均有
+\[
+f(x_0)+f'(x_0)(x-x_0)\mathrel{\substack{<\\(>)}} f(x),
+\]
+则称 $f(x)$ 在 $[a,b]$ 上是 $\substack{\text{凹}\\\text{（凸）}}$ 的。
+\end{booktext}
+
+\BookMapSubsection[拐点的定义][geom-map-2-4][\hypertarget{geom-body-2-4}{}\label{geom-label-2-4}]{拐点的定义}{}
+\begin{booktext}
+连续曲线的凹弧与凸弧的分界点称为该曲线的\textbf{拐点}。
+\end{booktext}
+
+\BookMapSubsection[重要结论][geom-map-2-5][\hypertarget{geom-body-2-5}{}\label{geom-label-2-5}]{重要结论}{}
+\begin{booktext}
+\begin{booknumberedheadings}
+\booknumberedheading{设 $f(x)$ 可导，$\left\{\begin{aligned}
+&\text{有极值点}\;\substack{\rightarrow\\[-.55ex]\nleftarrow}\; f'(x)\text{有零点，}\\
+&\text{无极值点}\Rightarrow f(x)\text{的单调性不变，} f'(x)
+ \begin{cases}\ge0,\\ \le0.\end{cases}
+\end{aligned}\right.$}
+\booknumberedheading{设 $f(x)$ 二阶可导，$\left\{\begin{aligned}
+&\text{有拐点}\;\substack{\rightarrow\\[-.55ex]\nleftarrow}\; f''(x)\text{有零点，}\\
+&\text{无拐点}\Rightarrow f'(x)\text{的单调性不变，} f''(x)
+ \begin{cases}\ge0,\\ \le0.\end{cases}
+\end{aligned}\right.$}
+\noindent\begin{minipage}[c]{.72\linewidth}
+% Keep the original layout: the third numbered fact and its right inset share a band.
+\booknumberedheading{（仅数学一、数学二）若 $f(x)$ 在点 $P_0(x_0,y_0)$ 处的曲率圆方程为 $(x-a)^2+(y-b)^2=r^2$，对 $x$ 求导可得 $y'_x$，再对 $x$ 求导可得 $y''_{xx}$，则 $\left.y'_x\right|_{x=x_0}=f'(x_0)$，$\left.y''_{xx}\right|_{x=x_0}=f''(x_0)$。}
+\end{minipage}\hfill
+\begin{minipage}[c]{.27\linewidth}\centering
+\begin{tikzpicture}[x=8.6mm,y=8.6mm,color=bookblue,line width=.55bp,
+                    every node/.style={font=\small,inner sep=1.25pt}]
+  % At P0, both cubics use the same tangent t=(.74,-sqrt(1-.74^2)).
+  % For control offsets ±h*t, ±2h*t+(3*h*h/(2*R))*n, the
+  % shared endpoint curvature is 1/R, so this is an actual osculating circle.
+  \pgfmathsetmacro{\tx}{.74}
+  \pgfmathsetmacro{\ty}{-sqrt(1-\tx*\tx)}
+  \pgfmathsetmacro{\rad}{.97}
+  \pgfmathsetmacro{\h}{.49}
+  \pgfmathsetmacro{\nv}{3*\h*\h/(2*\rad)}
+  \coordinate (p) at (0,0);
+  \coordinate (ca) at ({-2*\h*\tx-\nv*\ty},{-2*\h*\ty+\nv*\tx});
+  \coordinate (cb) at ({-\h*\tx},{-\h*\ty});
+  \coordinate (cc) at ({\h*\tx},{\h*\ty});
+  \coordinate (cd) at ({2*\h*\tx-\nv*\ty},{2*\h*\ty+\nv*\tx});
+  \coordinate (ce) at ({-\rad*\ty},{\rad*\tx});
+  \draw (-.95,1.56) ..controls (ca) and (cb).. (p)
+       ..controls (cc) and (cd).. (2.83,-.83);
+  % Coordinate units are isotropic; TikZ radius is expressed in physical units.
+  \pgfmathsetlengthmacro{\physicalr}{\rad*8.6mm}
+  \draw (ce) circle[radius=\physicalr];
+  \fill (ce) circle[radius=.55pt];
+  \node[anchor=north east] at ([yshift=-.35mm]p) {$P_0$};
+  \node[anchor=west] at (2.82,-.86) {$f(x)$};
+\end{tikzpicture}
+\end{minipage}\par
+\end{booknumberedheadings}
+\end{booktext}
+
+\begin{bookexample}[example-5-4]
+设函数 $f(x)=(x^2+a)\mathrm e^x$，若 $f(x)$ 没有极值点，但曲线 $y=f(x)$ 有拐点，则 $a$ 的取值范围
+% Same problem continues on printed page 118.

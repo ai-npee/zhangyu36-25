@@ -1,0 +1,45 @@
+% 原印472（供源物理489），空间曲线方程蓝注及例17.10题。
+\MultiPrepSubsection{curve-compute}{切线方程与法平面方程的求法}
+设曲线 $L$ 的方程为 $\MultiPrepCurveParam$ $t\in[\alpha,\beta]$，点 $M_0$ 对应参数 $t=t_0$。又设曲线 $L$ 光滑，即 $x(t),y(t),z(t)$ 在 $[\alpha,\beta]$ 上一阶偏导数连续，且 $[x'(t)]^2+[y'(t)]^2+[z'(t)]^2\ne0$。曲线 $L$ 在点 $M_0$ 处的切向量为
+\[
+\MultiPrepV{\tau}=(x'(t_0),y'(t_0),z'(t_0)),
+\]
+切线方程为
+\[
+\MultiPrepCurveTangent,
+\]
+法平面方程为
+\[
+\MultiPrepCurveNormal{}.
+\]
+
+\begin{booknote}
+\setcounter{bookanswerstep}{0}%
+\bookanswerstep 切向量 $\MultiPrepV{\tau}=(x'(t_0),y'(t_0),z'(t_0))$ 的方向是由小参数指向大参数。
+
+\bookanswerstep 当曲线 $L$ 的方程是 $\begin{cases}y=y(x),\\z=z(x)\end{cases}$ 时，可写成
+$\begin{cases}x=x,\\y=y(x),\\z=z(x),\end{cases}$ 在点 $(x_0,y(x_0),z(x_0))$ 处的切向量为
+$\MultiPrepV{\tau}=(1,y'(x_0),z'(x_0))$。（$L$ 是两个特殊柱面的交线）
+
+{\raggedright\bookanswerstep $\dfrac{\partial f(a,b)}{\partial x}$ 是曲线 $\begin{cases}z=f(x,y),\\y=b\end{cases}$
+在点 $(a,b,f(a,b))$ 处的切线关于 $x$ 轴的斜率，即对于
+$\begin{cases}x=x,\\y=b,\\z=f(x,y),\end{cases}$ 切线的方向向量为\par}
+\[
+\MultiPrepV{\tau}=\left(1,0,\MultiPrepPD{f(a,b)}x\right).
+\]
+
+$\dfrac{\partial f(a,b)}{\partial y}$ 是曲线 $\begin{cases}z=f(x,y),\\x=a\end{cases}$
+在点 $(a,b,f(a,b))$ 处的切线关于 $y$ 轴的斜率，即对
+$\begin{cases}x=a,\\y=y,\\z=f(x,y),\end{cases}$ 切线的方向向量为
+\[
+\MultiPrepV{\tau}=\left(0,1,\MultiPrepPD{f(a,b)}y\right).
+\]
+\end{booknote}
+
+\begin{bookexample}[example-17-10]
+求下列曲线在指定点处的切线与法平面。
+\begin{bookquestions}
+\item $x=\cos t+\sin^2t$，$y=\sin t(1-\cos t)$，$z=\cos t$，在 $t=\dfrac\pi2$ 的对应点；
+\item $x=y^2$，$z=x^2$，点 $(1,1,1)$。
+\end{bookquestions}
+

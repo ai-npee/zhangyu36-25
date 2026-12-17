@@ -1,0 +1,53 @@
+% 2025 source physical 291, printed 274. Continue the same example 11.13.
+\par\indent\bookanswerstep
+$\displaystyle\int_0^2 x(x-1)(x-2)\,\mathrm dx
+ \booklongequal{\scriptstyle\text{令 }x-1=t}\int_{-1}^1(t+1)t(t-1)\,\mathrm dt
+ =\int_{-1}^1(t^2-1)t\,\mathrm dt=0$。
+
+\begin{booknote}
+与（1）的命题手法相同，增加的难度在于被积函数不是“线性函数” $y=x-1$，而是“非线性函数” $y=x(x-1)(x-2)$。
+
+$\displaystyle\int_0^2x(x-1)(x-2)\,\mathrm dx$ 的几何背景如\IntEqSymmetryMention{cubic-x}{图（a）}所示；
+
+$\displaystyle\int_{-1}^1(t+1)t(t-1)\,\mathrm dt$ 的几何背景如\IntEqSymmetryMention{cubic-t}{图（b）}所示。
+
+\IntEqSymmetryPair{cubic}
+
+\IntEqSymmetryMentionRepeat{cubic-x}{图（a）}中，曲线 $y=x(x-1)(x-2)$ 在 $[0,2]$ 上关于点 $(1,0)$ 对称，它是由 $[-1,1]$ 上关于点 $(0,0)$ 对称的（也叫奇函数）曲线 $y=(t+1)t(t-1)$ 平移得到的。
+\end{booknote}
+
+\par\indent\bookanswerstep
+\[
+\begin{aligned}
+ &\int_0^{2n}x(x-1)(x-2)\cdots(x-n)\cdots[x-(2n-1)](x-2n)\,\mathrm dx\\
+ &\booklongequal{\scriptstyle\text{令 }x-n=t}
+ \int_{-n}^n(t+n)(t+n-1)\cdots t\cdots[t-(n-1)](t-n)\,\mathrm dt\\
+ &=\int_{-n}^n (t^2-n^2)[t^2-(n-1)^2]\cdots(t^2-1)\cdot t\,\mathrm dt=0 .
+\end{aligned}
+\]
+\begin{booknote}
+\begin{bookcircleditems}
+\item 有了（1）、（2）由浅入深的分析，考生便不难理解（3）的解题过程与背后的数学道理了。
+\item 如命制成填空题 $\displaystyle\int_0^{10}x(x-1)(x-2)\cdots(x-5)\cdots(x-9)(x-10)\,\mathrm dx$ 等，均可直接写答案 0。
+\end{bookcircleditems}
+\end{booknote}
+\end{bookexample}
+
+\begin{bookexample}[example-11-14]
+计算下列积分。
+\begin{bookquestions}
+\item $\displaystyle\int_0^4x\sqrt{4x-x^2}\,\mathrm dx$；
+\item $\displaystyle\int_0^2(2x+1)\sqrt{2x-x^2}\,\mathrm dx$。
+\end{bookquestions}
+
+\bookrole{解}\bookanswerstep 原式
+\[
+\begin{aligned}
+ &=\int_0^4(x-2+2)\sqrt{2^2-(x-2)^2}\,\mathrm dx
+   \booklongequal{\scriptstyle\text{令 }x-2=t}\int_{-2}^2(t+2)\sqrt{2^2-t^2}\,\mathrm dt\\
+ &=\int_{-2}^2t\sqrt{2^2-t^2}\,\mathrm dt
+   +2\int_{-2}^2\sqrt{2^2-t^2}\,\mathrm dt
+   =0+2\int_{-2}^2\sqrt{2^2-t^2}\,\mathrm dt
+\end{aligned}
+\]
+% Example 11.14 is still open for the evaluation and the second item in p275.

@@ -1,0 +1,40 @@
+% source-page: pages-064
+\ifpbfolioalign\tcbbreak\pbBDense\fi
+\noindent 故$f(u,v)=f_X\left(\dfrac{u-bv}a\right)f_Y(v)\cdot\dfrac1{|a|}$，则$f(u)=\pbEall f_X\left(\dfrac{u-bv}a\right)f_Y(v)\cdot\dfrac1{|a|}\mathrm dv$，将$u$换为$z$，$f(z)$便为$Z=aX+bY$的概率密度．
+\pbBType 常用卷积公式．（$X,Y$相互独立条件下）
+\setcounter{pbring}{0}
+\par\noindent\pbId{pbEConvSum}$\,Z=X+Y$．
+\pbEConv{f_Z(z)=\pbEall f_X(u-v)f_Y(v)\mathrm dv=\pbEall f_X(z-y)f_Y(y)\mathrm dy}{x+y}
+\par\noindent\pbId{pbEConvProduct}$\,Z=XY$．
+\pbEConv{f_Z(z)=\pbEall f_X\left(\frac uv\right)\cdot f_Y(v)\cdot\frac1{|v|}\mathrm dv
+ =\pbEall f_X\left(\frac zy\right)f_Y(y)\frac1{|y|}\mathrm dy.}{xy}
+\par\noindent\pbId{pbEConvRatio}$\,Z=\dfrac XY$．
+\pbEConv{f_Z(z)=\pbEall f_X(uv)f_Y(v)\cdot|v|\,\mathrm dv=\pbEall f_X(yz)f_Y(y)\cdot|y|\,\mathrm dy.}{\dfrac xy}
+\end{booknote}
+\end{bookexample}
+\begin{bookexample}[probexEAC]
+\pbBDense 设$(X,Y)\sim f(x,y)=\pbBCase{8xy,&0<x<y<1,\\0,&\text{其他}.}$记$Z=\dfrac XY$．
+\setcounter{pbq}{0}
+\pbQuestion{pbECqA}求$Z$的概率密度$f_Z(z)$；
+\pbQuestion{pbECqB}求$P\left\{Y<\dfrac23\middle| X=\dfrac12\right\}$．
+\begin{booksolution}
+\pbESol{probexEAC}\pbQ{pbECqA}令$\pbBSystem{u=\dfrac xy,\\v=y,}$即有$\pbBSystem{x=uv,\\y=v.}\
+J=\pbEDet vu01=v$．于是$f_{U,V}(u,v)=\pbBCase{8uv\cdot v\cdot v,&\pbEArrow{0{<}uv{<}v{<}1,}{\input{pages/figures/figure-064-001}}\\0,&\text{其他}.}$\par
+\pbgap{11}
+故$f(u)=\pbEall f_{U,V}(u,v)\mathrm dv=\pbBCase{8u\int_0^1v^3\mathrm dv,&0<u<1,\\0,&\text{其他}}
+ =\pbBCase{2u,&0<u<1,\\0,&\text{其他}.}$\par
+\pbgap{5}
+即$f_Z(z)=\pbBCase{2z,&0<z<1,\\0,&\text{其他}.}$
+\pbgap{11}
+\pbAnswer{pbECqB}由于$P\left\{X=\dfrac12\right\}=0$，故不能直接用条件概率公式，
+\pbSide{-54}{figure-064-002}
+\makebox[\linewidth][c]{$f_X(x)=\pbBCase{\int_x^1 8xy\mathrm dy,&0<x<1,\\0,&\text{其他}}
+ =\pbBCase{4x\cdot(1-x^2),&0<x<1,\\0,&\text{其他}.}$}\par
+\pbgap{11}
+\pbELead{\hspace*{2em}故}{f_{Y\mid X}\left(y\middle|\frac12\right)
+ =\frac{f\left(\dfrac12,y\right)}{f_X\left(\dfrac12\right)}
+ =4y\cdot\frac23=\frac83y,\frac12<y<1\ ,}
+\pbgap{7}
+\noindent 于是$P\left\{Y<\dfrac23\middle| X=\dfrac12\right\}=\int_{\frac12}^{\frac23}\dfrac83y\mathrm dy=\dfrac83\cdot\dfrac12\left(\dfrac49-\dfrac14\right)=\dfrac7{27}$．
+\end{booksolution}
+\end{bookexample}

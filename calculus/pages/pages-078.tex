@@ -1,0 +1,50 @@
+% Source page: pages-078
+\par 设 $\displaystyle\lim_{n\to\infty}x_n=a$，则有 $(1-a)a\geq\dfrac14$，又 $(1-a)a\leq\dfrac14$，故 $(1-a)a=\dfrac14$，解得 $a=\dfrac12$，即 $\displaystyle\lim_{n\to\infty}x_n=\dfrac12$。
+\end{bookexample}
+
+\SeqMappedSection{4}{初值对递推数列敛散性的影响}{初值 $x_1$ 对 $x_{n+1}=f(x_n)$ 的敛散性的影响}
+对于 $x_{n+1}=f(x_n)$，初始值 $x_1$ 的不同，可能使 $\{x_n\}$ 收敛，也有可能出现“单边发散”与“循环发散”两种情形。
+
+\begin{bookexample}[example-2-18]设函数 $f(x)$ 连续，对任意的 $a_1$，$a_{n+1}=f(a_n)$，$n=1,2,\ldots$。关于下列两个结论：
+\begin{bookcircleditems}
+\item\label{sem-c02-ex18-condition-one} 若 $f(x)$ 严格单调增加且有上界，则 $\displaystyle\lim_{x\to+\infty}f(x)$ 存在，$\displaystyle\lim_{n\to\infty}a_n$ 也存在；
+\item\label{sem-c02-ex18-condition-two} 若 $f(x)$ 严格单调减少且有下界，则 $\displaystyle\lim_{x\to+\infty}f(x)$ 不一定存在，$\displaystyle\lim_{n\to\infty}a_n$ 一定存在。
+\end{bookcircleditems}
+正确的选项是\bookchoiceblank。
+\bookchoices[mode=two,label=paren]{仅\bookcircled{1}正确}{仅\bookcircled{2}正确}{\bookcircled{1}\bookcircled{2}都正确}{\bookcircled{1}\bookcircled{2}都错误}
+
+\bookrole{解}应选(D)。
+
+对于\bookcrossref{sem-c02-ex18-condition-one}{\bookcircled{1}}，取 $f(x)=\bookpiecewise{\arctan x,&x\geq0,\\ 2x,&x<0,}$ 满足条件。显然 $\displaystyle\lim_{x\to+\infty}f(x)=\dfrac\pi2$。
+
+令 $a_1=-1$，则 $a_2=-2,\ldots,a_n=-2^{n-1}$，$\displaystyle\lim_{n\to\infty}a_n=-\infty$，数列 $\{a_n\}$ 不收敛，\bookcircled{1}错误。
+
+对于\bookcrossref{sem-c02-ex18-condition-two}{\bookcircled{2}}，取 $f(x)=-\dfrac4\pi\arctan x$，满足条件。显然 $\displaystyle\lim_{x\to+\infty}f(x)=-2$。
+
+令 $a_1=1$，则 $a_2=-1,\ldots,a_n=(-1)^{n-1}$，$\displaystyle\lim_{n\to\infty}a_n$ 不存在，数列 $\{a_n\}$ 不收敛，\bookcircled{2}错误。
+\end{bookexample}
+
+\begin{booknote}
+\begin{bookquestions}
+\item 解析中所取的两个反例说明了两种 $\{a_n\}$ 发散的情形：
+
+\bookcircled{1}$\displaystyle\lim_{n\to\infty}a_n=-\infty$，如图（a）所示，由递推式，$a_n$ 在每次迭代后，都变为原来的 2 倍，最终趋于负无穷大，发散，这是\SeqBodyMark{div-single}\hyperlink{seq-map-div-single}{单边发散}问题。
+\begin{center}
+\begin{tikzpicture}[x=4.2mm,y=2.35mm,>=Stealth,line width=.45bp]
+\draw[->] (-5.2,0)--(3.4,0) node[right] {$x$};
+\draw[->] (0,-8.3)--(0,3.45) node[above right] {$f(x)$};
+\draw[dashed] (-4.7,-4.7)--(3.0,3.0);
+\draw[dashed] (0,1.5708)--(3.1,1.5708);
+\draw (-4.2,-8.4)--(0,0);
+\draw[domain=0:3.1,samples=56] plot (\x,{rad(atan(\x))});
+\foreach \a in {-4,-2,-1}{\draw (\a,-.15)--(\a,.15) node[above] {\(\a\)};}
+\node[above right] at (0,0) {$O$};
+\draw[->] (-1,-1)--(-1,-2);
+\draw[->] (-1,-2)--(-2,-2);
+\draw[->] (-2,-2)--(-2,-4);
+\draw[->] (-2,-4)--(-4,-4);
+\draw[->] (-4,-4)--(-4,-8);
+\end{tikzpicture}\par
+（a）
+\end{center}
+\bookcircled{2}$\displaystyle\lim_{n\to\infty}a_n$ 不存在，如\booknavigationlink{sem-c02-div-example-b}{图（b）}所示，由递推式，$a_n$ 在每次迭代后，都实现循环，其值在 $1$ 与 $-1$ 之间往复出现，发散，这是\SeqBodyMark{div-cycle}\hyperlink{seq-map-div-cycle}{循环发散}问题。

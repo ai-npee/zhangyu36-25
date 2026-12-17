@@ -1,0 +1,38 @@
+% source-page: pages-096
+\pbturn
+\pbeq{\pbGmoi=\pbGnorm{-\frac{t^2}2}\ .}
+\end{booktext}
+\begin{booknote}[top=6bp,bottom=6bp]
+\pbFNoteTight
+\setcounter{pbBtype}{0}\pbBInline 如果记$X_i\sim B(1,p)(0<p<1)$，即$X_i\sim\pbEPair10p{1-p}$且相互独立，则
+\pbeq{Y_n=\pbGsum X_i\sim B(n,p)\ ,}
+\noindent 由\bookcrossref{pbGLevy}{列维 - 林德伯格定理}推出\bookcrossref{pbGMoivre}{棣莫弗 - 拉普拉斯定理}．
+\pbBType\phantomsection\label{pbGBinomialWays}\pbmark{3}{二项分布概率计算的三种方法}\bookcrossref{pbBBinomial}{二项分布}概率计算的三种方法．\par
+\noindent 设$X\sim B(n,p)$．
+\setcounter{pbring}{0}
+\par\noindent\pbId{pbGDirect}\pbmark{4}{直接计算}当$n$不太大时$(n\leqslant 10)$，直接计算
+\pbeq{P\{X=k\}=\pbC_n^kp^k(1-p)^{n-k}\ ,\quad k=0,1,\cdots,n;}
+\noindent\pbId{pbGPoissonApprox}\pbmark{4}{泊松近似}当$n$较大且$p$较小时$(n>10,p<0.1)$，$\lambda=np$适中，根据\bookcrossref{pbBPoissonTheorem}{泊松定理}有近似公式
+\pbeq{P\{X=k\}=\pbC_n^kp^k(1-p)^{n-k}\approx\frac{\lambda^k}{k!}\mathrm e^{-\lambda}\ ,\quad k=0,1,\cdots,n;}
+\noindent\pbId{pbGNormalApprox}\pbmark{4}{正态近似}当$n$较大而$p$不太大时$(0.1<p<0.9,np\geqslant10)$，根据\bookcrossref{pbGclt}{中心极限定理}，有近似公式
+\pbeq{P\{a<X<b\}\approx\Phi\left(\frac{b-np}{\sqrt{np(1-p)}}\right)-\Phi\left(\frac{a-np}{\sqrt{np(1-p)}}\right)\ .}
+\end{booknote}
+\pbgap{6}
+\pbBTopic{pbGcltResult}{考结论}
+\begin{booktext}
+\pbECompact
+设$X_i$独立同分布于某一分布，期望、方差均存在，则当$n\to\infty$时，$\pbGsum X_i$服从正态分布，即不论$X_i\overset{iid}{\sim}F(\mu,\sigma^2)$，$\mu=EX_i$，$\sigma^2=DX_i$都有$\pbGsum X_i\overset{n\to\infty}{\sim}N(n\mu,n\sigma^2)$，$\pbGstd\overset{n\to\infty}{\sim}N(0,1)$，即
+\pbeq{\pbGlev=\Phi(x)\ .}
+\end{booktext}
+\begin{bookexample}[probexGAC]
+\pbECompact
+某保险公司接受了$10\,000$辆汽车的保险，每辆每年的保费为$1.2$万元．若汽车丢失，则车主获得赔偿$100$万元．设汽车的丢失率为$0.006$，对于此项业务，利用\bookcrossref{pbGclt}{中心极限定理}，则保险公司一年所获利润不少于$6\,000$万元的概率为\bookblank[4em]．
+\begin{booksolution}
+\pbESol{probexGAC}应填$0.5$．\par
+设$X$为“需要赔偿的车主人数”，则需要赔偿的金额为$Y=100X$（万元），保费总收入$C=12\,000$万元．易见，随机变量$X$服从参数为$(n,p)$的\bookcrossref{pbBBinomial}{二项分布}，其中$n=10\,000$，$p=0.006$，且
+\pbeq{EX=np=60\ ,\quad DX=np(1-p)=59.64\ .}
+由\bookcrossref{pbGMoivre}{棣莫弗 - 拉普拉斯定理}知，随机变量$X$近似服从正态分布$N(60,59.64)$，则随机变量$Y$近似服从正态分布$N(6\,000,596\,400)$．\par
+保险公司一年所获利润不少于$6\,000$万元的概率为
+\pbeq{P\{12\,000-Y\geqslant6\,000\}=P\{Y\leqslant6\,000\}=P\left\{\frac{Y-6\,000}{\sqrt{596\,400}}\leqslant0\right\}\approx\Phi(0)=0.5\ .}
+\end{booksolution}
+\end{bookexample}

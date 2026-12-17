@@ -1,0 +1,62 @@
+% source-page: pages-074; physical 90; folio visually checked.
+\pbturn
+\begin{probmap}{126}{155}{1685}
+\begin{scope}[x=.156mm,y=-.156mm]
+\pbRail{151}{143}{1532}
+\pbMenu{610}{167}{364}{pbFConditional}{条件期望与条件方差}{\pbTip{875}{764}{164}}
+\draw[pbwire](608,201)--(608,220) (302,410)--(302,220)--(954,220)--(954,250)
+ (440,220)--(440,250) (595,220)--(595,410) (745,220)--(745,250);
+\path[pbframe](163,410)rectangle(434,703) (341,250)rectangle(540,363)
+ (456,410)rectangle(1057,787) (628,250)rectangle(841,379) (856,250)rectangle(1056,379);
+\setcounter{pbmapring}{0}
+\node[pbcard,font=\pbsize{8.5}{15.2}]at(176,420){
+ \pbFMdot{pbFCondDef}条件数学期望\\[6bp]
+ $\qquad\quad(X,Y)\sim p_{ij},$\\
+ $\qquad\quad E(X\mid Y=y)$\\[3bp]
+ $\displaystyle\quad=\sum_i x_iP\{X=x_i\mid Y=y\}$\\[5bp]
+ $\qquad (X,Y)\sim f(x,y),$\\[4bp]
+ $\displaystyle E(X\mid Y=y)\pbFMint xf(x\mid y)\mathrm dx$};
+\node[pbcard,font=\pbsize{9}{16}]at(358,265){
+ \pbFMdot{pbFAdam}亚当公式\\[3bp]
+ $EX=E[E(X\mid Y)]$};
+\node[pbcard,font=\pbsize{8.85}{16.9}]at(471,423){
+ \pbFMdot{pbFCondProp}条件数学期望性质\\[3bp]
+ $E(a\mid Y)=a\ ,\ a$ 为常数\\
+ $E[(aX_1+bX_2)\mid Y]=aE(X_1\mid Y)+bE(X_2\mid Y)$\\
+ $E[g(Y)\mid Y]=g(Y)$\\
+ $X,Y$ 独立时，$E(X\mid Y)=EX$\\
+ $EX=E[E(X\mid Y)]$（\ProbLink{pbFAdam}{亚当公式}）\\
+ $E[g(Y)\cdot X\mid Y]=g(Y)E(X\mid Y)$\\
+ $E[g(Y)\cdot X]=E[g(Y)\cdot E(X\mid Y)]$\\
+ $E[X-E(X\mid Y)]^2\leqslant E[X-g(Y)]^2$ ，其中 $g(y)$ 取遍所有函数};
+\node[pbcard,font=\pbsize{8.85}{15.4}]at(640,263){
+ \pbFMdot{pbFCondVar}条件方差\\[3bp]
+ $D(X\mid Y)=E(X^2\mid Y)$\\
+ $-[E(X\mid Y)]^2$};
+\node[pbcard,font=\pbsize{8.85}{15.4}]at(869,263){
+ \pbFMdot{pbFEve}夏娃公式\\[3bp]
+ $DX=E[D(X\mid Y)]$\\
+ $+D[E(X\mid Y)]$};
+\pbMenu{590}{887}{542}{pbFCov}{协方差$\pbFMcov$与相关系数$\pbFMrho$}{\pbTip{934}{820}{884}}
+\draw[pbwire](574,921)--(574,990) (353,990)--(353,954)--(833,954)--(833,990);
+\pbLeaf{353}{1020}{205}{72}{map:pbFCovDef}{$\pbFMcov$}
+\pbLeaf{574}{1020}{204}{72}{map:pbFRhoDef}{$\pbFMrho$ 定义}
+\pbLeaf{833}{1020}{161}{72}{map:pbFCovProp}{性质}
+\setcounter{pbminor}{0}
+\pbFMhdr{604}{1139}{171}{pbFCovDef}{$\pbFMcov$}
+\draw[pbwire](604,1169)--(604,1197) (283,1230)--(283,1197)--(916,1197)--(916,1230)
+ (667,1197)--(667,1230) (283,1284)--(283,1313) (667,1284)--(667,1313) (916,1284)--(916,1313);
+\pbBLabel{283}{1257}{97}{65}{pbFCovDef}{定义}
+\pbBLabel{667}{1257}{132}{65}{pbFCovMethod}{定义法}
+\pbBLabel{916}{1257}{134}{65}{pbFCovFormula}{公式法}
+\path[pbframe](168,1313)rectangle(395,1409) (405,1313)rectangle(792,1531)
+ (802,1313)rectangle(1055,1377);
+\node[pbcard,font=\pbsize{8.45}{15.2}]at(178,1332){$\quad\pbFMcov$\\$=E[(X-EX)(Y-EY)]$};
+\node[pbsmall,font=\pbsize{8.35}{15}]at(598,1422){
+ $(X,Y)\sim p_{ij}\Rightarrow\pbFMcov$\\[3bp]
+ $\displaystyle=\sum_i\sum_j(x_i-EX)(y_j-EY)p_{ij}$\\[5bp]
+ $(X,Y)\sim f(x,y)\Rightarrow\pbFMcov$\\[4bp]
+ $\displaystyle=\pbFMpair (x-EX)(y-EY)f(x,y)\mathrm dx\mathrm dy$};
+\node[pbsmall,font=\pbsize{8.35}{14}]at(928,1345){$\pbFMcov=E(XY)-EXEY$};
+\end{scope}
+\end{probmap}

@@ -1,0 +1,31 @@
+$n+1$个$n$维向量必线性相关，矛盾，故$\LAA^n\LSga=\LAZ$，即$\LAA^{n+1}\LSx=\LAZ$的解均是$\LAA^n\LSx=\LAZ$的解．两方程组同解，故$r(\LAA^{n+1})=r(\LAA^n)$．
+\end{bookproof}
+\end{bookexample}
+\LSBmethod{equiv_inhom}{非齐次线性方程组}\textbf{非齐次线性方程组．}
+
+设\phantomsection\label{sys_equal_first}\bookcrossref{map_sys_equal_first}{（I）}$\LSBAf$与\phantomsection\label{sys_equal_second}\bookcrossref{map_sys_equal_second}{（II）}$\LSBCommon$均有解，则
+\LAcycle
+\LArow[4]{\hspace*{2em}\LSBCirc{equal_cond}{（I）与（II）同解}$\Longleftrightarrow$
+ \LSBCirc{equal_common}{$\LSsm$与$\LSsn$同解且（I）与（II）有公共解}}
+\LArow[4]{\hspace*{10em}$\Longleftrightarrow$\LSBCirc{equal_rank}{$\LSBAugR=\LReport=r(\LAA)=r(\LAB)$}}
+\LArow[4]{\hspace*{10em}$\Longleftrightarrow$\LSBCirc{equal_rows}{$\LSadj\LAA\LAbe$与$\LSadj\LAB\LSga$的行向量组等价．}}
+\begin{booknote}
+\textbf{证}\quad\LAcircref{sys_equal_cond}$\Rightarrow$\LAcircref{sys_equal_common}：当（I）与（II）同解时，设$\LSeta^*$为其任一解，即$\LAA\LSeta^*=\LAbe$，$\LAB\LSeta^*=\LSga$．又设$\LSxi$为$\LSzero$的任一解，即$\LAA\LSxi=\LAZ$，于是$\LAA(\LSeta^*+\LSxi)=\LAbe$，且$\LAB(\LSeta^*+\LSxi)=\LSga$，从而$\LAB\LSxi=\LAZ$，即$\LSxi$也为$\LAB\LSx=\LAZ$的解．反过来，同理可证，若$\LSga$为$\LAB\LSx=\LAZ$的任一解，则$\LSga$也为$\LSzero$的解，故$\LSzero$与$\LAB\LSx=\LAZ$同解．又因（I）、（II）同解，知（I）、（II）有公共解．\LAcircref{sys_equal_common}成立．
+
+\noindent\LAcircref{sys_equal_common}$\Rightarrow$\LAcircref{sys_equal_rank}：因$\LSzero$与$\LAB\LSx=\LAZ$同解，则有$r(\LAA)=r(\LAB)=\LReport$．又$\begin{cases}\LSBAf,\\\LSBCommon\end{cases}$有解，则$\LReport=\LSBAugR$，\LAcircref{sys_equal_rank}成立．
+
+\noindent\LAcircref{sys_equal_rank}$\Rightarrow$\LAcircref{sys_equal_rows}：由于（I）、（II）均有解，故$\LAR{\LSadj\LAA\LAbe}=r(\LAA)$，$\LAR{\LSadj\LAB\LSga}=r(\LAB)$，于是$\LAR{\LSadj\LAA\LAbe}=\LSBAugR$，$\LAR{\LSadj\LAB\LSga}=\LSBAugR$．故$\LSadj\LAA\LAbe$与$\LSadj\LAB\LSga$的行向量组等价．\LAcircref{sys_equal_rows}成立．
+
+\noindent\LAcircref{sys_equal_rows}$\Rightarrow$\LAcircref{sys_equal_cond}：由\LAcircref{sys_equal_rows}，存在矩阵$\LAP$，使得$\LAP[\LAA,\LAbe]=[\LAB,\LSga]$，即$\LAP\LAA=\LAB$，$\LAP\LAbe=\LSga$；存在矩阵$\LAQm$，使得$\LAQm[\LAB,\LSga]=[\LAA,\LAbe]$，即$\LAQm\LAB=\LAA$，$\LAQm\LSga=\LAbe$．
+
+现设$\LSeta^*$为（I）的任一解，即$\LAA\LSeta^*=\LAbe$，则$\LAB\LSeta^*=\LAP\LAA\LSeta^*=\LAP\LAbe=\LSga$，即$\LSeta^*$也为（II）的任一解．
+
+反过来，亦可证明（II）的任一解亦是（I）的任一解．\LAcircref{sys_equal_cond}成立．
+
+证明对\LAcircref{sys_equal_cond}$\sim$\LAcircref{sys_equal_rows}循环封闭，故\LAcircref{sys_equal_cond}$\sim$\LAcircref{sys_equal_rows}为等价命题．
+\end{booknote}
+\begin{bookexample}[ex_sys_orthogonal]
+设$\LAA$为$m\times n$矩阵，证明：非齐次线性方程组$\LSBAj$有解的充要条件是，对齐次线性方程组$\LAA\LAT\LAma y=\LAZ$的任何解向量$\LAal$，均有$\LAal\LAT\LAbe=0$．
+\begin{bookproof}
+必要性．把$\LAA$按列分块为$\LAA=[\LAal_1,\;\LAal_2,\;\cdots,\;\LAal_n]$，其中$\LAal_j$（$j=1,2,\cdots,n$）都是$m$维列向量．由于方程组$\LSBAj$有解，所以存在向量$[k_1,\;k_2,\;\cdots,\;k_n]\LAT$，使得
+\LAeq[4]{\LAbe=\LSaa.}

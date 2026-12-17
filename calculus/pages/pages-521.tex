@@ -1,0 +1,66 @@
+% Original printed 521 / physical 538. Closes p520 proof-note; Example 18.35.
+\TripleLineSideFig{.77}
+ {\[
+  \begin{aligned}
+  \oint_L\TripleLinePD
+    &=\oint_{L+L_1^-}\TripleLinePD-\oint_{L_1^-}\TripleLinePD\\
+    &=\iint_{D'}\left(\TripleLineGreen\right)\mathrm d\sigma
+       +\oint_{L_1}\TripleLinePD\\
+    &=\oint_{L_1}\TripleLinePD .
+  \end{aligned}
+ \]}
+ {\TripleLineAnnulus}
+\end{booknote}
+
+\begin{bookexample}[example-18-35]
+设 $D=\{(x,y)\mid x^2+y^2\le4\}$，$\partial D$ 为 $D$ 的正向边界，则
+\[
+ \oint_{\partial D}\frac{(x\mathrm e^{x^2+4y^2}+y)\,\mathrm dx
+              +(4y\mathrm e^{x^2+4y^2}-x)\,\mathrm dy}{x^2+4y^2}
+  =\underline{\hspace{12mm}}.
+\]
+\bookrole{解} 应填 $-\pi$。
+
+经计算有
+\[
+ \begin{aligned}
+ \frac{\partial}{\partial x}\!\left(\frac{4y\mathrm e^{x^2+4y^2}-x}{x^2+4y^2}\right)
+ &=\frac{8xy(x^2+4y^2-1)\mathrm e^{x^2+4y^2}+x^2-4y^2}{(x^2+4y^2)^2}\\
+ &=\frac{\partial}{\partial y}\!\left(\frac{x\mathrm e^{x^2+4y^2}+y}{x^2+4y^2}\right),
+ \end{aligned}
+\]
+但是这里不能用格林公式，因为在 $D$ 内的点 $O(0,0)$ 处，$P,Q$ 均不连续。
+故在 $D$ 内作一曲线 $L\colon x^2+4y^2=1$，取逆时针方向，从而
+\[
+ \begin{aligned}
+ \oint_{\partial D}\frac{(x\mathrm e^{x^2+4y^2}+y)\,\mathrm dx
+              +(4y\mathrm e^{x^2+4y^2}-x)\,\mathrm dy}{x^2+4y^2}
+ &=\oint_L\frac{(x\mathrm e^{x^2+4y^2}+y)\,\mathrm dx
+              +(4y\mathrm e^{x^2+4y^2}-x)\,\mathrm dy}{x^2+4y^2}\\
+ &=\oint_L(\mathrm e x+y)\,\mathrm dx+(4\mathrm e y-x)\,\mathrm dy\\
+ &=\iint_{x^2+4y^2\le1}(-2)\,\mathrm dx\mathrm dy=-\pi.
+ \end{aligned}
+\]
+\end{bookexample}
+
+\booknavigationanchor{triple18-green-open-case}\bookcircled{3}{\zhangyuHei 非封闭曲线且 $\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$，则换路径。}
+（换简单路径，路径的起点和终点需与原路径重合。）
+
+如果不是封闭曲线的曲线积分 \(\displaystyle\int_{L_1}\TripleLinePD\)
+（其中 $L_1$：一条从 $A$ 到 $B$ 的路径），可以检验 $P,Q$ 是否满足
+“在某单连通区域内具有一阶连续偏导数并且
+$\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$”。
+若是，则可在该连通区域内另取一条从 $A$ 到 $B$ 的路径（例如边与坐标轴平行的折线），
+使得该积分容易计算以代替原路径而计算之，即
+\booknavigationanchor{triple18-green-open-star}%
+\(\displaystyle\int_{L_1}\overset{(*)}{=}\int_{L_2}\)。
+
+\begin{booknote}
+\booknavigationlink{triple18-green-open-star}{（*）}处是这样的：由于
+ $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$，
+\TripleLineSideFig{.76}
+ {则在 $D$ 内（见图）沿任意分段光滑闭曲线 $L$ 都有 \(\displaystyle\oint_L\TripleLinePD=0\)，故
+ \(\displaystyle\oint_{L_1+L_0}=0,\ \oint_{L_2+L_0}=0\)，
+ 于是 \(\displaystyle\int_{L_1}=\int_{L_2}\)。}
+ {\TripleLinePathPair}
+\end{booknote}

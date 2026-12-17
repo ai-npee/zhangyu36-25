@@ -1,0 +1,50 @@
+% • Two inverse pairs; elementary operations, matrices and equivalence.
+\begin{lamap}{186}{1840}{190}
+\node[lacard](inv) at (677,220){\LAmatDesc{invtwo}{两个重要的逆矩阵}};
+\LAmatHint{inv}
+\draw[laedge](inv.south)--(677,266) (464,286)--(464,266)--(928,266)--(928,286);
+\LAbox{272}{286}{653}{719}{}\LAbox{685}{286}{1248}{849}{}
+\LAcycle
+\LAmatform{282}{395}{337}{\LAMitem{invsimple}{$\LAA^{-1}=\LAMsuper1$与}}
+\LAmatform{281}{607}{353}{$\LAA=\LAMtri$互为逆矩阵}
+\LAmatform{695}{395}{337}{\LAMitem{invparam}{$\LAA^{-1}=\LAMsuper a$与}}
+\LAmatform{695}{672}{538}{$\LAA=\LAMgeom$（$a\ne0$）互为逆矩阵}
+\setcounter{laMapMain}{3}\setcounter{laMapSub}{3}\setcounter{matMapPoint}{0}
+\node[lacard] (el) at (677,976){\LAmatSection{elementary}{初等矩阵}{初等矩阵}};
+\begin{scope}[every node/.append style={font=\LAsize{9.4}{12.2}}]
+\node[lacard](ed) at (330,1066){\LAmatPoint{elementary_one}{定义}{定义}};
+\LAmatWayMark{op}{初等变换}\LAmatWayMark{basis}{初等矩阵}\LAmatWayMark{equiv}{矩阵等价}
+\node[lacard](ep) at (482,1066){\LAmatPoint{elementary_two}{性质}{性质}};
+\node[lacard](et) at (688,1066){\LAmatPoint{elementary_three}{左行右列定理}{左行右列定理}};
+\node[lacard](ea) at (884,1066){\LAmatPoint{elementary_four}{应用}{应用}};
+\node[lacard](eu) at (1111,1066){\LAmatPoint{elementary_five}{初等变换使用大观}{初等变换使用大观}};
+\LAMatFan{el}{1022}{ed,ep,et,ea,eu}
+\end{scope}
+\node[lacard](def) at (837,1190){\LAmatDesc{elementary_one}{定义}};\LAmatHint{def}
+\setcounter{matMapPoint}{1}\setcounter{matMapWay}{0}
+\node[lacard](act) at (458,1280){\LAMchild{op}{初等变换}{初等变换}};
+\node[lacard](basis) at (836,1280){\LAMchild{basis}{初等矩阵}{初等矩阵}};
+\node[lacard](equiv) at (1132,1280){\LAMchild{equiv}{矩阵等价}{矩阵等价}};
+\LAMatFan{def}{1235}{act,basis,equiv}
+\draw[laedge](act.south)--(458,1325) (292,1345)--(292,1325)--(620,1325)--(620,1345) (458,1325)--(458,1345)
+ (basis.south)--(836,1339) (equiv.south)--(1132,1345);
+\LAbox{208}{1345}{363}{1458}{}\LAbox{372}{1345}{533}{1458}{}\LAbox{543}{1345}{697}{1495}{}
+\LAbox{724}{1339}{952}{1451}{}\LAbox{976}{1345}{1257}{1502}{}
+\LAcycle
+\LAmatrows{214}{1402}{12.5}{\LAMitem{swap}{互换矩阵中}\\某两行（列）\\的位置}
+\LAmatrows{380}{1402}{12.5}{\LAMitem{scale}{一个非零常}\\数乘矩阵的某\\一行（列）}
+\LAmatrows{550}{1420}{12.5}{\LAMitem{add}{将矩阵的某}\\一行（列）的\\$k$倍加到另一\\行（列）}
+\LAmatrows{735}{1395}{12.5}{由单位矩阵经过一次\\初等变换得到的矩阵\\称为初等矩阵}
+\LAmatrows{985}{1423}{12.5}{$\LAA$，$\LAB$均为$m\times n$矩阵，若\\存在可逆矩阵$\LAP_{m\times m}$，$\LAQm_{n\times n}$，\\使得$\LAP\LAA\LAQm=\LAB$，则称$\LAA$，$\LAB$\\是等价矩阵，记作$\LAA\cong\LAB$}
+\draw[laedge] (836,1451)--(836,1515) (469,1535)--(469,1515)--(874,1515)--(874,1535) (675,1515)--(675,1535)
+ (1112,1502)--(1112,1542) (1003,1562)--(1003,1542)--(1180,1542)--(1180,1562);
+\LAbox{380}{1535}{557}{1615}{}\LAbox{584}{1535}{762}{1615}{}\LAbox{787}{1535}{965}{1615}{}
+\LAbox{978}{1562}{1076}{1645}{}\LAbox{1086}{1562}{1255}{1684}{}
+\LAcycle
+\LAmatrows{386}{1575}{12.5}{\LAMitem{scale_E}{倍乘初等矩阵}\\$\LAE_i(k)$（$k\ne0$）}
+\LAmatrows{589}{1575}{12.5}{\LAMitem{swap_E}{互换初等矩阵}\\$\LAE_{ij}$}
+\LAmatrows{792}{1575}{12.5}{\LAMitem{add_E}{倍加初等矩阵}\\$\LAE_{ij}(k)$}
+\LAcycle
+\LAmatrows{985}{1603}{12.5}{\LAMitem{equiv_pair}{等价}\\$\LAP\LAA\LAQm=\LAB$}
+\LAmatrows{1092}{1623}{12.5}{\LAMitem{equiv_rank}{等价标准形}\\$\LAP\LAA\LAQm=\LAMeq$}
+\end{lamap}

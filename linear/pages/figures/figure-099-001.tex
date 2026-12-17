@@ -1,0 +1,25 @@
+% Each multiplier matches the indicated source and target row of the printed reduction.
+\begin{LVrows}{114}
+\LVmatrix{a}{132}{28}{\LVfourcol{1&5&1&-2\\1&3&3&2\\0&2&-1&-3}}
+\LVmatrix{b}{218}{28}{\LVfourcol{1&5&1&-2\\0&-2&2&4\\0&2&-1&-3}}
+\LVmatrix{c}{326}{28}{\LVfourcol{1&5&1&-2\\0&1&-1&-2\\0&2&-1&-3}}
+\LVnext{a}{b}
+\draw[latip]([xshift=1bp,yshift=14bp]a.west)to[bend right=45]([xshift=1bp]a.west);
+\node[lvcue,anchor=east]at([xshift=-5bp,yshift=14bp]a.west){（$-1$）倍加至};
+\node[lvcue](minus)at([xshift=14bp,yshift=16bp]b.east){$\times\Bigl(-\dfrac12\Bigr)$};
+\draw[latip](minus.south west)--([xshift=-4bp,yshift=2bp]b.east);
+\node at($(b.east)!.5!(c.west)$){$\longrightarrow$};
+\draw[latip](c.west)to[bend right=43]([yshift=-14bp]c.west);
+\node[lvcue,anchor=north east]at([xshift=1bp,yshift=-15bp]c.west){（$-2$）倍\\加至};
+\draw[latip](c.east)to[bend right=44]([yshift=14bp]c.east);
+\node[lvcue,anchor=west]at([xshift=4bp,yshift=12bp]c.east){（$-5$）倍加至};
+\LVmatrix{d}{214}{86}{\LVfourcol{1&0&6&8\\0&1&-1&-2\\0&0&1&1}}
+\LVmatrix{e}{323}{86}{\LVfourcol{1&0&0&2\\0&1&0&-1\\0&0&1&1}}
+\node[anchor=east]at([xshift=-3bp]d.west){$\to$};
+\draw[latip]([yshift=-14bp]d.west)to[bend left=44](d.west);
+\node[lvcue,anchor=east]at([xshift=-5bp,yshift=-15bp]d.west){1倍加至};
+\draw[latip]([yshift=-14bp]d.east)to[bend right=33]([yshift=14bp]d.east);
+\node[lvcue,anchor=north west]at([xshift=3bp,yshift=-11bp]d.east){（$-6$）倍\\加至};
+\node at($(d.east)!.5!(e.west)$){$\to$};
+\node[anchor=west]at(e.east){，};
+\end{LVrows}

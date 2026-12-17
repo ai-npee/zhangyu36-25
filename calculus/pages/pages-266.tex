@@ -1,0 +1,63 @@
+% 2025 source physical 283, printed 266. Continue only bookexample[example-11-5].
+\par\indent\bookanswerstep
+设 $I=\displaystyle\int_a^{a+\frac{k\pi}{2}}\sqrt{1-\sin^2x}\,\mathrm dx$，
+$k$ 为正整数，$a$ 为任意实数，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {$I$ 只与 $a$ 有关}{$I$ 只与 $k$ 有关}{$I$ 与 $a,k$ 均有关}{$I$ 与 $a,k$ 均无关}
+
+\setcounter{bookanswerstep}{0}
+\bookrole{解}\bookanswerstep 应选（D）。
+\[
+I=\int_a^{a+\pi}|\sin nx|\,\mathrm dx
+ =\int_0^\pi|\sin nx|\,\mathrm dx
+ \booklongequal{\scriptstyle nx=t}\int_0^{n\pi}|\sin t|\cdot\frac1n\,\mathrm dt=2,
+\]
+故 $I$ 与 $a,n$ 均无关。
+
+\bookanswerstep 应选（C）。
+
+$\sqrt{1-\sin^2x}=|\cos x|$，其以 $\pi$ 为周期，题中积分区间为 $\left[a,a+\dfrac{k}{2}\pi\right]$，区间长度为 $\dfrac{k}{2}\pi$，当 $k$ 取正偶数时，$I$ 只与 $k$ 有关；当 $k$ 取正奇数时，区间长度不是 $\pi$ 的正整数倍，$I$ 与 $a$ 有关，故选（C）。
+\end{bookexample}
+
+\begin{bookexample}[example-11-6]
+设一阶齐次线性微分方程 $y'+p(x)y=0$ 的系数 $p(x)$ 是以 $T$ 为周期的连续函数，
+则“该方程的非零解以 $T$ 为周期”是“$\displaystyle\int_0^T p(x)\,\mathrm dx=0$”的\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+  {充分非必要条件}{必要非充分条件}{充分必要条件}{既非充分也非必要条件}
+
+\bookrole{解}应选（C）。
+
+$y'+p(x)y=0$ 的非零解为 $y=Ce^{-\int p(x)\,\mathrm dx}=Ce^{-\int_0^x p(t)\,\mathrm dt}$，
+其中 $C$ 是任意非零常数，于是
+\[
+\begin{aligned}
+ y\text{ 以 }T\text{ 为周期}&\iff Ce^{-\int_0^x p(t)\,\mathrm dt}\text{ 以 }T\text{ 为周期}\\
+ &\iff \int_0^x p(t)\,\mathrm dt\text{ 以 }T\text{ 为周期}
+ \iff \bookprintedmathcue[direction=below-right,flow=toward-note,annotation-layout=overlay,
+                         width=37mm,side-gap=4.2mm,gap=1.5mm]
+       {\displaystyle\int_0^T p(x)\,\mathrm dx=0}{\IntEqPeriodCue} .
+\end{aligned}
+\]
+\end{bookexample}
+
+\Needspace{37mm}
+\IntEqLocalBodySection{07}{区间再现下的积分公式}
+\begin{bookcircleditems}
+\item $\displaystyle\int_a^b f(x)\,\mathrm dx=\int_a^b f(a+b-x)\,\mathrm dx$。
+\item $\displaystyle\int_a^b f(x)\,\mathrm dx=\frac12\int_a^b[f(x)+f(a+b-x)]\,\mathrm dx$。
+
+如：
+\[
+\begin{aligned}
+ \int_0^{\pi/2}\sqrt{\cot x}\,\mathrm dx
+ &=\frac12\int_0^{\pi/2}(\sqrt{\cot x}+\sqrt{\tan x})\,\mathrm dx
+  =\frac12\int_0^{\pi/2}\frac{1+\tan x}{\sqrt{\tan x}}\,\mathrm dx\\
+ &\booklongequal[\scriptstyle x=\arctan t^2]{\scriptstyle\tan x=t^2}
+     \frac12\int_0^{+\infty}\frac{1+t^2}{t}\cdot\frac{2t}{1+t^4}\,\mathrm dt
+  =\int_0^{+\infty}\frac{1+t^2}{1+t^4}\,\mathrm dt\\
+ &=\int_0^{+\infty}\frac{\frac1{t^2}+1}{\frac1{t^2}+t^2}\,\mathrm dt
+  =\int_0^{+\infty}\frac{\mathrm d(t-\frac1t)}
+      {(t-\frac1t)^2+(\sqrt2)^2}
+\end{aligned}
+\]
+% p267 begins with the evaluation of the same example and then continues ③–⑦.

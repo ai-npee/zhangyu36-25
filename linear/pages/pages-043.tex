@@ -1,0 +1,31 @@
+% pages-043.
+\LAtopic[用相似理论求 A 的 n 次幂]{mat_similar}{用相似理论求$\LAA^n$}
+\begin{booktext}
+\setcounter{laSmall}{0}
+\LAproofpoint{1}{mat_similar_general}{若$\LAA\sim\LAB$，即$\LAP^{-1}\LAA\LAP=\LAB$，则$\LAA=\LAP\LAB\LAP^{-1}$，$\LAA^n=\LAP\LAB^n\LAP^{-1}$．}
+\LAproofpoint{1}{mat_similar_diagonal}{若$\LAA\sim\LALambda$，即$\LAP^{-1}\LAA\LAP=\LALambda$，则$\LAA=\LAP\LALambda\LAP^{-1}$，$\LAA^n=\LAP\LALambda^n\LAP^{-1}$．}
+\end{booktext}
+\begin{bookexample}[ex_mat_similarpow]
+设$\LAA$，$\LAB$，$\LAC$均是3阶矩阵，且满足$\LAA\LAB=\LAB^2-\LAB\LAC$，其中$\LAB=\LAcarry$，$\LAC=\LAcol{0&1&1\\0&0&1\\0&0&1}$，
+\LArow[8]{则$\LAA^{99}=$\bookblank[4em]．}
+\begin{booksolution}
+应填$\LAselectpow$．
+\LArow[10]{\hspace*{2em}由$|\LAB|=\begin{vmatrix}1&1&1\\0&1&1\\0&0&1\end{vmatrix}=1\ne0$，知$\LAB$可逆，且由$\LAA\LAB=\LAB^2-\LAB\LAC=\LAB\,(\LAB-\LAC)$，得$\LAA=\LAB\,(\LAB-\LAC)\,\LAB^{-1}$．于是}
+\LAeq[7]{\LAA^{99}=\LAB\,(\LAB-\LAC)\,\LAB^{-1}\LAB\,(\LAB-\LAC)\,\LAB^{-1}\cdots\LAB\,(\LAB-\LAC)\,\LAB^{-1}=\LAB\,(\LAB-\LAC)^{99}\LAB^{-1}.}
+\LAproselead[10]{\hspace*{2em}又易知}{\LAB^{-1}=\LAcarryinv,\quad\LAB-\LAC=\LAseldiag,}
+\LAproselead[9]{故}{\LAA^{99}=\LAcarry\LAseldiag^{99}\LAcarryinv=\LAcarry\LAseldiag\LAcarryinv}
+\LArow[9]{\hspace*{8em}$=\LAcarry\LAcol{1&-1&0\\0&1&-1\\0&0&0}=\LAselectpow$．}
+\end{booksolution}
+\end{bookexample}
+\LAmBodyTitle{inverse}{\texorpdfstring{$\LAA^*$，$\LAA^{-1}$与初等矩阵的计算}{A*，A⁻¹ 与初等矩阵的计算}}
+\LAtopic[A*]{mat_adj}{$\LAA^*$}
+\LAmethod{mat_adj_def}{定义}
+\begin{booktext}
+\LAeq[8]{\LAA^*=\LAadjn,}
+\LArow[7]{其中$A_{ij}$是$a_{ij}$的代数余子式，$\LAA^*$叫作$\LAA$的伴随矩阵．}
+\end{booktext}
+\LAmethod{mat_adj_formula}{公式}
+\label{la_mat_adjugate}
+\begin{booktext}
+设$\LAA$，$\LAB$为$n$（$n\geqslant2$）阶矩阵，其中\LAcircref{body_adj_by_det}，\LAcircref{body_adj_by_inv}，\LAcircref{body_adj_inv}要求$\LAA$可逆，则
+\LAproofcircle[0]{body_adj_ident}{$\LAA\LAA^*=\LAA^*\LAA=|\LAA|\LAE$．}

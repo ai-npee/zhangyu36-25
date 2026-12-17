@@ -1,0 +1,12 @@
+% source-page: pages-100  Upper tail of the standard normal distribution.
+\phantomsection\label{pbHNormalPlot}%
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.41bp,every node/.style={inner sep=0pt,font=\pbsize{7.45}{8.3}}]
+ \fill[black!10] (6.4,0)--plot[domain=6.4:13.2,samples=48] (\x,{9.3*exp(-(\x*\x)/40)})--(13.2,0)--cycle;
+ \fill[pattern=dots,pattern color=black!54] (6.4,0)--plot[domain=6.4:13.2,samples=48] (\x,{9.3*exp(-(\x*\x)/40)})--(13.2,0)--cycle;
+ \draw[-{Stealth[length=3.7bp]}](-14.7,0)--(16.2,0)node[below=.7mm]{$x$};
+ \draw[-{Stealth[length=3.7bp]}](0,-3.1)--(0,12.7)node[right=.65mm]{$f(x)$};
+ \draw plot[domain=-13.2:13.2,samples=85](\x,{9.3*exp(-(\x*\x)/40)});
+ \draw[densely dotted](6.4,3.34)--(6.4,0)node[below=.85mm]{$\mu_\alpha$};
+ \draw[-{Stealth[length=2.6bp]}](11,4.4)node[above=.45mm]{$\alpha$}--(8.1,1.1);
+ \node[below left=.55mm]at(0,0){$O$};
+\end{tikzpicture}

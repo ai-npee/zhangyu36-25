@@ -1,0 +1,53 @@
+% 原印510（物527）：续18.23；例18.24、18.25的两张真原图。
+\[
+\SurfaceEighteenShiftCue
+\]
+\end{bookexample}
+
+\bookneedspace{46mm}
+\begin{bookexample}[example-18-24]
+求 $x^2+y^2=R^2$ 与 $x^2+z^2=R^2$ 所围区域的表面积。
+\SurfaceEighteenFigureRow{two-cylinders}{%
+\bookrole{解}令 $\Sigma:z=\sqrt{R^2-x^2}$，$(x,y)\in D=\{(x,y)\mid x^2+y^2\le R^2,\allowbreak\ x\ge0,\allowbreak\ y\ge0\}$，
+\SurfaceEighteenFigRef{two-cylinders}{如图所示}。
+
+则所求的表面积为}{\SurfaceEighteenCylinderPair}
+\[
+\begin{aligned}
+S&=16\SurfaceEighteenI{D}\sqrt{1+(z'_x)^2+(z'_y)^2}\SurfaceEighteenDxy
+ =16\SurfaceEighteenI{D}\sqrt{1+\frac{x^2}{R^2-x^2}}\SurfaceEighteenDxy\\[.25em]
+ &=16\SurfaceEighteenI{D}\frac{R}{\sqrt{R^2-x^2}}\SurfaceEighteenDxy\\
+ &=16\int_0^{\frac\pi2}\mathrm d\theta\int_0^R
+       \frac{R}{\sqrt{R^2-r^2\cos^2\theta}}r\,\mathrm dr\\
+ &=16R\int_0^{\frac\pi2}
+ \left(\frac1{-\cos^2\theta}\left.\sqrt{R^2-r^2\cos^2\theta}\right|_{r=0}^{r=R}\right)\mathrm d\theta
+ =16R^2\int_0^{\frac\pi2}\frac{1-\sin\theta}{\cos^2\theta}\,\mathrm d\theta\\
+ &=16R^2\left.\frac{\sin\theta-1}{\cos\theta}\right|_0^{\frac\pi2}
+ =16R^2\left(1+\lim_{\theta\to\frac\pi2}\frac{\sin\theta-1}{\cos\theta}\right)
+ =16R^2.
+\end{aligned}
+\]
+\end{bookexample}
+
+\begin{bookexample}[example-18-25]
+设锥面 $z^2=x^2+y^2$，柱面 $x^2+y^2=2x$，计算：
+\begin{bookquestions}
+\item 柱面介于锥面之间的面积 $S_1$；
+\item 锥面在柱面内的面积 $S_2$。
+\end{bookquestions}
+
+\SurfaceEighteenFigureRow{cone-cylinder}{%
+\bookrole{解}\bookanswerstep \SurfaceEighteenFigRef{cone-cylinder}{如图所示}，设曲线 $L$ 的方程为
+$\begin{cases}x^2+y^2=2x,\\z=0,\end{cases}$ 根据曲线积分的几何意义，得
+\[
+S_1=2\oint_L\sqrt{x^2+y^2}\SurfaceEighteenDSmall=2\oint_L\sqrt{2x}\SurfaceEighteenDSmall.
+\]}{\SurfaceEighteenConeCylinder}
+曲线 $L$ 的参数方程为
+$\begin{cases}x=1+\cos\theta,\\y=\sin\theta,\end{cases}$ $0\le\theta\le2\pi$，所以
+\[
+S_1=2\sqrt2\int_0^{2\pi}\sqrt{1+\cos\theta}\,\mathrm d\theta
+=4\int_0^{2\pi}\left|\cos\frac{\theta}{2}\right|\,\mathrm d\theta=16.
+\]
+
+\bookanswerstep 令 $\Sigma_2:z=\sqrt{x^2+y^2}$，$(x,y)\in D_2=\{(x,y)\mid x^2+y^2\le2x\}$，则
+

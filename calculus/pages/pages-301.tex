@@ -1,0 +1,60 @@
+% Physical 318 / print 301. The last computation and two further limit sections.
+\begin{bookexample}[example-13-6]
+\MultiThirteenReturn{limit-onevar}{求 $\displaystyle\MultiThirteenDLim\infty a
+  \left(1+\frac1x\right)^{\frac{x^2}{x+y}}$}。
+\bookrole{解}
+\[
+ \MultiThirteenDLim\infty a\left(1+\frac1x\right)^{\frac{x^2}{x+y}}
+   =\MultiThirteenDLim\infty a\left[\left(1+\frac1x\right)^x\right]^{
+    \bookprintedmathcue[direction=above-right,flow=toward-note,annotation-layout=overlay,
+     width=34mm,gap=2.5mm,side-gap=10mm]{\frac{x}{x+y}}{实际上是一元极限}}
+   =\mathrm e.
+\]
+\end{bookexample}
+
+\MultiThirteenSection{limit-iterated}{判别累次极限是否存在}
+\begin{booktext}
+对于 $\displaystyle\MultiThirteenLimX\MultiThirteenLimY f(x,y)$，先固定 $x$（视为常数），
+计算 $\displaystyle\MultiThirteenLimY f(x,y)$，若不存在，则累次不存在；若存在，
+再计算 $\displaystyle\MultiThirteenLimX\bigl[\MultiThirteenLimY f(x,y)\bigr]$，
+若不存在，则累次不存在，若存在，则累次存在。
+\end{booktext}
+
+\begin{bookexample}[example-13-7]
+设 $f(x,y)=x\sin\dfrac1y+y\sin\dfrac1x$，
+$I_1=\displaystyle\MultiThirteenDLim00 f(x,y)$，
+$I_2=\displaystyle\lim_{y\to0}\left[\lim_{x\to0}f(x,y)\right]$，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+ {$I_1$，$I_2$均存在}{$I_1$存在，$I_2$不存在}
+ {$I_1$不存在，$I_2$存在}{$I_1$，$I_2$均不存在}
+\bookrole{解} 应选(B)。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 由于 $0\leq\left|x\sin\dfrac1y+y\sin\dfrac1x\right|\leq|x|+|y|$，
+故 $I_1=0$；又 $\displaystyle\lim_{x\to0}f(x,y)$ 不存在，故 $I_2$ 不存在。选(B)。
+\end{bookcjkbody}
+\end{bookexample}
+
+\begin{bookexample}[example-13-8]
+设 $f(x,y)=\dfrac{xy}{x^2+y^2}$，
+$I_1=\displaystyle\MultiThirteenDLim00 f(x,y)$，
+$I_2=\displaystyle\lim_{y\to0}\left[\lim_{x\to0}f(x,y)\right]$，则\bookchoiceblank。
+\bookchoices[mode=two,label=paren]
+ {$I_1$，$I_2$均存在}{$I_1$存在，$I_2$不存在}
+ {$I_1$不存在，$I_2$存在}{$I_1$，$I_2$均不存在}
+\bookrole{解} 应选(C)。
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 取 $y=kx$，$I_1=\displaystyle\lim_{\substack{x\to0\\y=kx}}\frac{xy}{x^2+y^2}
+=\frac{k}{1+k^2}$，故 $I_1$ 不存在。
+
+\bookproseparagraph 但 $\displaystyle\lim_{x\to0}f(x,y)=\lim_{x\to0}\frac{xy}{x^2+y^2}=0$，
+$I_2=0$。故选(C)。
+\end{bookcjkbody}
+\end{bookexample}
+
+\MultiThirteenSection{limit-relation}{二重极限与累次极限的关系}
+\begin{bookcircleditems}
+\item 二重极限存在，累次极限未必存在；累次极限存在，二重极限未必存在；
+\item 若二重极限存在，且累次极限存在，则二者必相等；
+\item 若 $\displaystyle\lim_{x\to0}\left[\lim_{y\to0}f(x,y)\right]$，
+ $\displaystyle\lim_{y\to0}\left[\lim_{x\to0}f(x,y)\right]$ 均存在但不相等，则二重极限不存在。
+\end{bookcircleditems}

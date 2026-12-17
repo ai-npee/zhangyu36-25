@@ -1,0 +1,19 @@
+% Running chrome only for the original narrow probability paper.
+\usepackage{series-running-heads}
+\makeatletter
+\SeriesRunningSetEvenHead{probtoc}{\BookInkSlot{prob-left}{张宇概率论与数理统计9讲}}
+\renewcommand\qianghua@oddtitle{%
+ \ifdefstring{\pbheadright}{probHeadAppendix}{%
+   \SeriesRunningVerifiedLink{probappendix}{\BookInkSlot{prob-app-right}{附录}}%
+ }{%
+   \ifnum\value{pblecture}>0\relax
+     \edef\SeriesProbChapterLabel{problecture\Alph{pblecture}}%
+     \expandafter\SeriesRunningVerifiedLink\expandafter{\SeriesProbChapterLabel}{%
+       \BookInkSlot{\ProbInkOddId}{\includegraphics{assets/\pbheadright.pdf}}}%
+   \fi}}
+\renewcommand\ps@pbbase{%
+ \def\@oddfoot{\qianghua@oddfoot\hfil}%
+ \def\@evenfoot{\qianghua@evenfoot\hfil}%
+ \def\@oddhead{\qianghua@oddhead\hfil}%
+ \def\@evenhead{\SeriesRunningRenderEvenHead\hfil}}
+\makeatother

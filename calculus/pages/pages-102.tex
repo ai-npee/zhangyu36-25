@@ -1,0 +1,48 @@
+% Source page: pages-102 (2025 edition)
+
+\begin{booktext}
+\begin{bookguidedmap}[bookblue!80!blue]{191.2}
+  \tikzset{calcpanel/.style={guidepanel,inner sep=1.5mm,font=\zhangyuSong\fontsize{9.45bp}{14bp}\selectfont}}
+  \node[guideprimary,minimum width=32mm] (m3) at (50,0) {\bookcrossref{calc-label-3}{3.求导转化法}};
+  \node[guideprimary,text width=27mm] (m4) at (126,0) {\bookcrossref{calc-label-4}{4.特殊点的高阶导数}};
+  \node[guideprimary,text width=39mm] (m5) at (49,63) {\bookcrossref{calc-label-5}{5.奇偶、周期函数的高阶导数}};
+  \node[guideprimary,text width=27mm] (m6) at (125,63) {\bookcrossref{calc-label-6}{6.隐函数的二阶导}};
+  \node[guideprimary,text width=28mm] (m7) at (47,130) {\bookcrossref{calc-label-7}{7.参数方程的二阶导}};
+  \node[guideprimary,text width=28mm] (m8) at (122,130) {\bookcrossref{calc-label-8}{8.反函数的二阶导}};
+  \foreach \child in {m3,m4,m5,m6,m7,m8}{\bookmapdetailprompt{\child}}
+  \node[calcpanel,text width=79mm] (d3) at (50,22) {%
+    \bookmapcircled{1}\CalcTransformOpening\\
+    \CalcTransformExample\\[1.5mm]
+    \bookmapcircled{2}\CalcTransformMemory};
+  \node[calcpanel,text width=40mm] (d4) at (126,22) {%
+    （1）$f(x)=\begin{bookmapcases}[.74em][1.18]\dfrac{\sin x}{x},&x\ne0,\\[5bp]1,&x=0.\end{bookmapcases}$\\[1.5mm]
+    （2）分段函数的分段点。\\
+    （3）带绝对值的函数};
+  \node[calcpanel,text width=67mm] (d5) at (49,86) {%
+    $f(x)$ 为奇函数 $\Rightarrow \begin{bookmapgroup}
+      f^{(2n)}(x)\text{ 为奇函数},\\
+      f^{(2n+1)}(x)\text{ 为偶函数}.
+    \end{bookmapgroup}$\\[2mm]
+    $f(x)$ 为偶函数 $\Rightarrow \begin{bookmapgroup}
+      f^{(2n)}(x)\text{ 为偶函数},\\
+      f^{(2n+1)}(x)\text{ 为奇函数}.
+    \end{bookmapgroup}$\\[2mm]
+    $f(x)$ 为周期函数 $\Rightarrow f^{(n)}(x)$ 为周期函数};
+  \node[calcpanel,text width=65mm] (d6) at (125,86) {%
+    $F[x,y(x)]=0\Rightarrow$ 在 $F[x,y(x)]=0$ 两边对 $x$ 求导，得 $G[x,y(x),y'(x)]=0\Rightarrow y'(x)$；
+    再对 $G[x,y(x),y'(x)]=0$ 求导，得 $y''(x)$};
+  \node[calcpanel,text width=68mm] (d7) at (47,154) {%
+    $\begin{bookmapgroup}x=x(t),\\y=y(t)\end{bookmapgroup}\Rightarrow
+    \dfrac{\mathrm dy}{\mathrm dx}
+    =\dfrac{\dfrac{\mathrm dy}{\mathrm dt}}{\dfrac{\mathrm dx}{\mathrm dt}}
+    =\dfrac{y'(t)}{x'(t)}\overset{\text{记为}}{=}\varphi(t)$，\\[2mm]
+    则 $\dfrac{\mathrm d^2 y}{\mathrm dx^2}
+    =\dfrac{\dfrac{\mathrm d}{\mathrm dt}\left(\dfrac{\mathrm dy}{\mathrm dx}\right)}
+           {\dfrac{\mathrm dx}{\mathrm dt}}
+    =\dfrac{\varphi'(t)}{x'(t)}$};
+  \node[calcpanel,text width=68mm] (d8) at (122,154) {%
+    $y=f(x)$ 单调，二阶可导，若 $f'(x)\ne0$，则存在反函数 $x=\varphi(y)$，记 $f'(x)=y'_x$，$\varphi'(y)=x'_y$，则\\[1mm]
+    $y''_{xx}=-\dfrac{x''_{yy}}{(x'_y)^3}$，$x''_{yy}=\dfrac{-y''_{xx}}{(y'_x)^3}$};
+  \foreach \n in {3,4,5,6,7,8}{\draw[guideedge] (m\n.south)--(d\n.north);}
+\end{bookguidedmap}
+\end{booktext}

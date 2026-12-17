@@ -1,0 +1,70 @@
+% Source page: pages-052
+$=e^{\lim\limits_{n\to\infty}n\cdot\ln\left(1+\frac1{ne}\right)}=e^{\frac1e}$。
+\end{bookcircleditems}
+\end{booktext}
+\begin{booktext}
+\bookmapheading{limit_12}
+
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 如：
+\[
+\lim_{n\to\infty}\frac{1+x}{1+nx^{2n}}=
+\begin{cases}
+0,&x=\pm1,\\
+1+x,&|x|<1,\\
+0,&|x|>1.
+\end{cases}
+\]
+
+\bookproseparagraph 这里的关键是对 $nx^{2n}$ 这段局部表达式的未定式判定。常见的局部表达式及其极限值总结如下：
+\end{bookcjkbody}
+\begin{bookcircleditems}
+\item $\displaystyle\ChapterOneLocalLimit{1}$
+\item $\displaystyle\ChapterOneLocalLimit{2}$
+\item $\displaystyle\ChapterOneLocalLimit{3}$
+\begin{booknote}
+\providecommand{\ChOnePrintedBlueReviewOn}{1}
+当 $|x|<1$ 时，有
+\[
+\lim_{n\to\infty}n\left(\frac{1}{x^{-2}}\right)^n
+\longrightarrow\lim_{t\to+\infty}t\cdot
+\mathord{\text{\tikz[baseline=(local-limit-denom.base)]{%
+  \node[inner sep=0pt,outer sep=0pt] (local-limit-denom) {$\frac1{a^t}$};
+  \ifnum\ChOnePrintedBlueReviewOn=1\relax
+  \begin{scope}[overlay]
+    \node[anchor=base west,inner sep=0pt,
+      font=\color{bookblue}\zhangyuHand\fontsize{8.7bp}{11.4bp}\selectfont]
+      (local-limit-note) at ([xshift=4mm,yshift=8mm]local-limit-denom.base east)
+      {$a=\frac1{x^2}>1$};
+    \draw[bookblue,line width=.55pt,-{Stealth[length=1.3mm]}]
+      ([yshift=.7mm]local-limit-denom.north) to[out=55,in=188]
+      ([xshift=-.7mm]local-limit-note.west);
+  \end{scope}
+  \fi%
+}}}
+=\lim_{t\to+\infty}\frac{t}{a^t}
+=\lim_{t\to+\infty}\frac1{a^t\ln a}=0\quad(a>1).
+\]
+\end{booknote}
+\item $\displaystyle\ChapterOneLocalLimit{4}$
+\item $\displaystyle\ChapterOneLocalLimit{5}$
+\end{bookcircleditems}
+\begin{bookcjkbody}[prose_indent=2\BookCJKBodyUnit]
+\bookproseparagraph 抓住这些关键点，即可解决形如 $\lim_{n\to\infty}f(n,x)$ 的问题。值得一提的是，有时 $n\to\infty$ 写成 $t\to+\infty$，有时 $x$ 写成 $t$，要能够识别这些形式上的改变。
+
+\end{bookcjkbody}
+\begin{bookexample}[example-1-47]
+求 $\displaystyle
+f(x)=\begin{cases}
+\displaystyle\lim_{t\to x}\left(\frac{x-1}{t-1}\right)^{\frac{t}{x-t}},&x\ne1,\\
+0,&x=1
+\end{cases}$
+的函数表达式，并判断 $f(x)$ 在 $x=1$ 处的连续性。
+
+\bookrole{解} 当 $x\ne1$ 时，
+\[
+\lim_{t\to x}\left(\frac{x-1}{t-1}\right)^{\frac{t}{x-t}}
+=e^{\displaystyle\lim_{t\to x}\frac{t}{x-t}\left(\frac{x-1}{t-1}-1\right)}
+=e^{\displaystyle\lim_{t\to x}\frac{t}{t-1}}
+=e^{\frac{x}{x-1}}.
+\]
