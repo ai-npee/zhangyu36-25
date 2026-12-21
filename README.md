@@ -1,31 +1,31 @@
-# 张宇 2025 三册 LaTeX 源码（原版式）
+# 张宇强化36讲（2025）三册 LaTeX 源码
 
-直接用 [高数 584 页](dist/高等数学18讲.pdf)、[线代 177 页](dist/线性代数9讲.pdf)、[概率 142 页](dist/概率论与数理统计9讲.pdf)。高数、线代、概率的入口分别是 calculus/main.tex、linear/main.tex、probability/main.tex。各册按原印页拆分 pages/；前页、图和卷内样式随各册，公共类与字库在 shared/。附录与正文连续排版，不拷贝原扫描或历史工程。
+高等数学、线性代数、概率论与数理统计三册沿用原刊版式。LaTeX 正文按原印页组织，各册自带前置页、图和卷内样式，公共样式和字体在 `shared/`。原扫描、旧工程与未发布的校样不在此项目内。
 
-## 编译
+## PDF 下载
 
-本包可移动，不依赖旧 E 盘项目或 general-book。保留原印版所需的本机系统字体（Windows 的华文行楷等）及 XeLaTeX。PowerShell 从本目录执行：
+在 [v2025.0.1 Release](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.1) 下载六册与 SHA-256 校验清单。[旧版 v2025.0.0](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.0) 保持不变。每册新增一页不带正文页码的「开源信息与交流」，既有内容、页码和目录不重新排版。
 
-    .\build.ps1 -Book calculus
-    .\build.ps1 -Book linear
-    .\build.ps1 -Book all
+| 分册 | 普通版 | 做题本 |
+| --- | --- | --- |
+| 高等数学 | [585 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/book-calculus.pdf) | [790 题 · 417 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/workbook-calculus.pdf) |
+| 线性代数 | [178 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/book-linear-algebra.pdf) | [151 题 · 76 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/workbook-linear-algebra.pdf) |
+| 概率论与数理统计 | [143 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/book-probability.pdf) | [138 题 · 74 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/workbook-probability.pdf) |
 
--Book 接受 calculus、linear、probability 或 all。启动器仅设置相对 TEXINPUTS，并直接运行 XeLaTeX 三遍；可照启动器给出的各册工作目录直接执行本机 XeLaTeX，或让 latexmk 调用 XeLaTeX，不需要 Python。输出到新建的 编译输出，不覆盖 dist；高数的编译结果名为 高等数学18讲.pdf。
+本机产物使用 `张宇强化36讲 XXX分册.pdf`；题本同名加 `[做题本] ` 前缀。Release 使用相同的中文显示名称，下载链接中的技术文件名为 ASCII。`PDF-SHA256.txt` 记录中文本机名称；[SHA256SUMS.txt](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/SHA256SUMS.txt) 按 Release 下载名校验。
 
-## 编译做题本
+## 一键编译
 
-    .\build.ps1 -Book calculus -Mode workbook
-    .\build.ps1 -Book all -Mode workbook
+需要 XeLaTeX、PowerShell，以及各册原版式使用的字体（Windows 的华文行楷等）。`calculus/main.tex`、`linear/main.tex`、`probability/main.tex` 为各册普通版入口，相应的 `workbook.tex` 为做题本入口。
 
-省略 -Mode 时照常编译普通版。做题本保留原封面、原版式的章节目录、讲标题与例题题标，只收录题干、选项和必要题图，不含答案、解析或提示。正文留白供手写，通常短题每页三道、常规题每页两道；长题、必要续题及章末可例外。不加答题横线，也不另印题目索引，题号可用 PDF 书签查找。
+```powershell
+.\build.ps1 -Mode book -Book all
+.\build.ps1 -Mode workbook -Book all
+```
 
-可直接阅读三个题本：[高等数学18讲-做题本（790 题，416 页）](dist/高等数学18讲-做题本.pdf)、[线性代数9讲-做题本（151 题，75 页）](dist/线性代数9讲-做题本.pdf)、[概率论与数理统计9讲-做题本（138 题，73 页）](dist/概率论与数理统计9讲-做题本.pdf)。批量编译会在三册都成功后才提交该次做题本输出，普通 PDF 不作覆盖。
+`-Book` 可改为 `calculus`、`linear` 或 `probability`。省略 `-Mode` 默认为 `book`。启动器设置相对 `TEXINPUTS`、独立运行三遍 XeLaTeX，在 `编译输出/` 中新建一批产物，不覆盖 `dist/`，无需 Python 或原项目路径。公共 `shared/latex/zy36-book-info.sty` 管理信息页和本仓链接，二维码是内置矢量图，不需要联网生成。
 
-也可阅读 [ExBookie](https://github.com/ExBook/ExBookie) 作做题本排版参考；本包不依赖 ExBookie，不承诺接口互通。
-
-## 核验
-
-三册都从本包单独编译三遍。903 页的画面（108 dpi）、文字、纸幅、书签和命名目的地与迁移前冻结版无差，线代和概率成品字节保持原签。高数在印 233 页源将真实图引分为两个可点片段，修掉它跨页时串到页码和页眉的链接；纯 XeLaTeX 即生效，不需 PDF 后处理。第 243 物理页不再有跳错的页码按钮，两个真图引和目录回链都保留。整套没有引向外部文件的 PDF 链接。完整编译历史和签名旧本保留在原项目。
+做题本沿用普通版封面、目录、讲标题和例题题标，仅收录题干、选项与必要题图，不含答案、解析或提示。短题通常每页三题，常规题两题，长题和章末可例外。不加答题横线，也不另印题目索引，题目由 PDF 书签查找。题本版式可参考 [ExBookie](https://github.com/ExBook/ExBookie)，但本项目不依赖它。
 
 ## 许可证
 

@@ -31,6 +31,7 @@
 \newcommand\LinearWorkbookChapterRow[3]{%
   \FMTOCRow{#1}{#2}{#3}{\ifcsname r@zywb:#1\endcsname\pageref*{zywb:#1}\else\textemdash\fi}}
 \input{\LinearWorkbookLeafRoot/workbook-visual.tex}
+\usepackage{zy36-book-info}
 \begin{document}
 \pagenumbering{Roman}\hypersetup{pageanchor=false}
 \SeriesCoverRender{linear}{\pdfbookmark[0]{封面}{linear-question-workbook-cover}}
@@ -40,4 +41,5 @@
 \clearpage\hypersetup{pageanchor=true}
 \pagenumbering{arabic}\pagestyle{plain}\raggedbottom
 \input{\LinearWorkbookLeafRoot/question-leaves.tex}
+\ZYBookInfoPage
 \end{document}

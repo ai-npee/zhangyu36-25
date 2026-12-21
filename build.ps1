@@ -6,26 +6,26 @@ param(
 $ErrorActionPreference = 'Stop'
 $Books = @{
     calculus = @{
-        Dir = 'calculus/layout'; Tex = '../main.tex'; Pdf = '高等数学18讲.pdf'; Inputs = '.;..;../../shared/latex;../../shared/latex/proofs;../../shared/latex/fonts;'
+        Dir = 'calculus/layout'; Tex = '../main.tex'; Pdf = '张宇强化36讲 高等数学分册.pdf'; Inputs = '.;..;../../shared/latex;../../shared/latex/proofs;../../shared/latex/fonts;'
     }
     linear = @{
-        Dir = 'linear'; Tex = 'main.tex'; Pdf = 'main.pdf'; Inputs = 'series-final-overrides;numbered-clouds-overrides;.;../shared/latex;../shared/latex/proofs;../shared/latex/fonts;'
+        Dir = 'linear'; Tex = 'main.tex'; Pdf = '张宇强化36讲 线性代数分册.pdf'; Inputs = 'series-final-overrides;numbered-clouds-overrides;.;../shared/latex;../shared/latex/proofs;../shared/latex/fonts;'
     }
     probability = @{
-        Dir = 'probability'; Tex = 'main.tex'; Pdf = 'main.pdf'; Inputs = 'series-final-overrides;shared-cover-overrides;numbered-clouds-overrides;.;assets-original;../shared/latex;../shared/latex/proofs;../shared/latex/fonts;'
+        Dir = 'probability'; Tex = 'main.tex'; Pdf = '张宇强化36讲 概率论与数理统计分册.pdf'; Inputs = 'series-final-overrides;shared-cover-overrides;numbered-clouds-overrides;.;assets-original;../shared/latex;../shared/latex/proofs;../shared/latex/fonts;'
     }
 }
 $Workbooks = @{
     calculus = @{
-        Dir = 'calculus/layout'; Tex = '../workbook.tex'; Pdf = '高等数学18讲-做题本.pdf'
+        Dir = 'calculus/layout'; Tex = '../workbook.tex'; Pdf = '[做题本] 张宇强化36讲 高等数学分册.pdf'
         Inputs = '../workbook;.;..;../../shared/latex;../../shared/latex/proofs;../../shared/latex/fonts;'
     }
     linear = @{
-        Dir = 'linear'; Tex = 'workbook.tex'; Pdf = '线性代数9讲-做题本.pdf'
+        Dir = 'linear'; Tex = 'workbook.tex'; Pdf = '[做题本] 张宇强化36讲 线性代数分册.pdf'
         Inputs = 'series-final-overrides;numbered-clouds-overrides;.;../shared/latex;../shared/latex/proofs;../shared/latex/fonts;'
     }
     probability = @{
-        Dir = 'probability'; Tex = 'workbook.tex'; Pdf = '概率论与数理统计9讲-做题本.pdf'
+        Dir = 'probability'; Tex = 'workbook.tex'; Pdf = '[做题本] 张宇强化36讲 概率论与数理统计分册.pdf'
         Inputs = 'series-final-overrides;shared-cover-overrides;numbered-clouds-overrides;.;assets-original;../shared/latex;../shared/latex/proofs;../shared/latex/fonts;'
     }
 }

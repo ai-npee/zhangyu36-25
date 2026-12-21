@@ -1,0 +1,4 @@
+# Binary drawing and font assets must not undergo Windows CRLF conversion.
+*.pdf binary
+*.ttf binary
+*.otf binary

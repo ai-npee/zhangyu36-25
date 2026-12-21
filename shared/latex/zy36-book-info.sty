@@ -1,0 +1,58 @@
+% Shared end matter for the six ordinary/workbook builds.
+% Page composition follows the approved V4 centered information page.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{zy36-book-info}[2026/12/20 Shared project and group information]
+\newcommand*\ZYInfoRepoURL{https://github.com/ai-npee/zhangyu36-25}
+\newcommand*\ZYInfoJoinURL{https://qm.qq.com/q/aqbX3nQoWA}
+\newcommand*\ZYInfoQQGroup{496182293}
+\IfFontExistsTF{SimSun}
+  {\newCJKfontfamily\ZYInfoSong{SimSun}}
+  {\newCJKfontfamily\ZYInfoSong{FandolSong-Regular.otf}}
+\IfFontExistsTF{SimHei}
+  {\newCJKfontfamily\ZYInfoHeading{SimHei}}
+  {\newCJKfontfamily\ZYInfoHeading{FandolHei-Regular.otf}}
+\IfFontExistsTF{Times New Roman}
+  {\newfontfamily\ZYInfoLatin{Times New Roman}}
+  {\newfontfamily\ZYInfoLatin{TeX Gyre Termes}}
+\newfontfamily\ZYInfoMono{Latin Modern Mono}
+\definecolor{ZYInfoInk}{HTML}{243039}
+\definecolor{ZYInfoMuted}{HTML}{515C66}
+\definecolor{ZYInfoLink}{HTML}{1B5777}
+\newsavebox{\ZYInfoRepoBlock}
+\newcommand*\ZYInfoBareURL[1]{%
+  \edef\ZYInfoRenderURL{\noexpand\nolinkurl{#1}}\ZYInfoRenderURL}
+\newcommand*\ZYInfoURLLink[1]{%
+  \edef\ZYInfoRenderURL{\noexpand\href{#1}{\noexpand\nolinkurl{#1}}}\ZYInfoRenderURL}
+% The released six titles have no back cover; invoke after the last real page.
+% Geometry applies only to this end leaf and never changes the book's paper dimensions.
+\newcommand*\ZYBookInfoPage{%
+  \clearpage
+  \newgeometry{left=23mm,right=23mm,top=68mm,bottom=24mm,ignoreheadfoot}%
+  \thispagestyle{empty}%
+  \thispdfpagelabel{开源信息与交流}%
+  \begingroup
+    \centering\normalfont\ZYInfoLatin\ZYInfoSong
+    \linespread{1}\fontsize{10bp}{12bp}\selectfont
+    \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+    \def\UrlFont{\ZYInfoMono}%
+    \pdfbookmark[0]{开源信息与交流}{zy36-series-project-info}%
+    {\color{ZYInfoInk}\ZYInfoHeading\fontsize{21bp}{26bp}\selectfont 开源信息与交流\par}%
+    \vspace{10.0mm}%
+    \begin{lrbox}{\ZYInfoRepoBlock}%
+      \begin{minipage}[t]{.99\linewidth}%
+        \centering
+        {\color{ZYInfoMuted}\ZYInfoHeading\fontsize{13.0bp}{17bp}\selectfont GitHub 源码\par}%
+        \vspace{1.1mm}%
+        {\color{ZYInfoLink}\fontsize{10.5bp}{14bp}\selectfont\ZYInfoBareURL{\ZYInfoRepoURL}\par}%
+      \end{minipage}%
+    \end{lrbox}%
+    \href{\ZYInfoRepoURL}{\XeTeXLinkBox{\usebox{\ZYInfoRepoBlock}}}\par
+    \vspace{10.0mm}%
+    \href{\ZYInfoJoinURL}{\XeTeXLinkBox{\input{zy36-book-info-qq-vector.tex}}}\par
+    \vspace{2.6mm}%
+    {\color{ZYInfoInk}\fontsize{12bp}{16bp}\selectfont QQ群号：\ZYInfoQQGroup\par}%
+    \vspace{1.4mm}%
+    {\color{ZYInfoLink}\fontsize{10.5bp}{14bp}\selectfont\ZYInfoURLLink{\ZYInfoJoinURL}\par}%
+  \endgroup
+  \clearpage
+}
