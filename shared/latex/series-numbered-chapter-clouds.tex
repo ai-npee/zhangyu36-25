@@ -7,9 +7,9 @@
     \global\expandafter\let\csname SeriesCloudOnce@\SeriesChapterCloudKey\endcsname\empty
     \typeout{SERIES-CHAPTER-CLOUD: \SeriesChapterCloudKey\space page \thepage}%
     \node[anchor=center,inner sep=0pt,outer sep=0pt] at #3
-      {\includegraphics[width=#5,height=#6]{assets/chapter-title-clouds/native-cloud-left-quiet.pdf}};%
+      {\includegraphics[width=#5,height=#6]{\SeriesHeadingCloudAsset{left}}};%
     \node[anchor=center,inner sep=0pt,outer sep=0pt] at #4
-      {\includegraphics[width=#7,height=#8]{assets/chapter-title-clouds/native-cloud-right-quiet.pdf}};%
+      {\includegraphics[width=#7,height=#8]{\SeriesHeadingCloudAsset{right}}};%
   }{\PackageError{series-chapter-clouds}{Duplicate numbered lecture pair \SeriesChapterCloudKey}{Only one original title-node call is allowed.}}}
 \makeatother
 \newcommand\SeriesNumberedChapterCloudsBehind[3]{%

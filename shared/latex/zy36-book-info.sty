@@ -1,7 +1,7 @@
 % Shared end matter for the six ordinary/workbook builds.
 % Page composition follows the approved V4 centered information page.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{zy36-book-info}[2026/12/20 Shared project and group information]
+\ProvidesPackage{zy36-book-info}[2026/12/20 Shared front-of-book project and group information]
 \newcommand*\ZYInfoRepoURL{https://github.com/ai-npee/zhangyu36-25}
 \newcommand*\ZYInfoJoinURL{https://qm.qq.com/q/aqbX3nQoWA}
 \newcommand*\ZYInfoQQGroup{496182293}
@@ -23,14 +23,21 @@
   \edef\ZYInfoRenderURL{\noexpand\nolinkurl{#1}}\ZYInfoRenderURL}
 \newcommand*\ZYInfoURLLink[1]{%
   \edef\ZYInfoRenderURL{\noexpand\href{#1}{\noexpand\nolinkurl{#1}}}\ZYInfoRenderURL}
-% The released six titles have no back cover; invoke after the last real page.
-% Geometry applies only to this end leaf and never changes the book's paper dimensions.
+% One unnumbered leaf immediately after the genuine outer cover.
+% Preserve the following original page's logical number, parity and geometry.
+\newcounter{zy36InfoOriginalPage}
+\newif\ifZYBookInfoPlaced
 \newcommand*\ZYBookInfoPage{%
+  \ifZYBookInfoPlaced\else
+  \global\ZYBookInfoPlacedtrue
   \clearpage
+  \setcounter{zy36InfoOriginalPage}{\value{page}}%
+  \savegeometry{zy36InfoOriginal}%
   \newgeometry{left=23mm,right=23mm,top=68mm,bottom=24mm,ignoreheadfoot}%
-  \thispagestyle{empty}%
-  \thispdfpagelabel{开源信息与交流}%
   \begingroup
+    \Hy@pageanchorfalse
+    \thispagestyle{empty}%
+    \thispdfpagelabel{开源信息与交流}%
     \centering\normalfont\ZYInfoLatin\ZYInfoSong
     \linespread{1}\fontsize{10bp}{12bp}\selectfont
     \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
@@ -53,6 +60,14 @@
     {\color{ZYInfoInk}\fontsize{12bp}{16bp}\selectfont QQ群号：\ZYInfoQQGroup\par}%
     \vspace{1.4mm}%
     {\color{ZYInfoLink}\fontsize{10.5bp}{14bp}\selectfont\ZYInfoURLLink{\ZYInfoJoinURL}\par}%
+    \clearpage
   \endgroup
-  \clearpage
+  \loadgeometry{zy36InfoOriginal}%
+  \setcounter{page}{\value{zy36InfoOriginalPage}}%
+  \fi
+}
+\NewCommandCopy\ZYBookInfoNativeCover\SeriesCoverRender
+\RenewDocumentCommand\SeriesCoverRender{O{}mm}{%
+  \ZYBookInfoNativeCover[#1]{#2}{#3}%
+  \ZYBookInfoPage
 }

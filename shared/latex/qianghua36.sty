@@ -512,6 +512,8 @@
     {\IfFileExists{../assets/chapter-cloud-left.pdf}
       {\newcommand{\QianghuaAssetPath}{../assets/}}
       {\newcommand{\QianghuaAssetPath}{../latex/assets/}}}}
+% One original, opaque preface cloud pair for the numbered and appendix headings.
+\newcommand*\SeriesHeadingCloudAsset[1]{\QianghuaAssetPath chapter-cloud-#1.pdf}
 % Running matter is positioned against the trim, independent of the body grid.
 \definecolor{qianghuaHeadRule}{HTML}{33A2CB}
 \definecolor{qianghuaHeadInk}{HTML}{33A2CB}
@@ -701,10 +703,10 @@
   \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
     \node[anchor=center,inner sep=0] at
       ([xshift=\dimexpr\qianghua@chapterleft-2.3mm\relax,yshift=-48mm]current page.north west)
-      {\includegraphics[width=32.5mm,height=17.9mm]{\QianghuaAssetPath chapter-motif-left.pdf}};
+      {\includegraphics[width=32.5mm,height=17.9mm]{\SeriesHeadingCloudAsset{left}}};
     \node[anchor=center,inner sep=0] at
       ([xshift=\dimexpr\qianghua@chapterleft+\BookOpeningCloudOffset\relax,yshift=-36.4mm]current page.north west)
-      {\includegraphics[width=29.5mm,height=19.5mm]{\QianghuaAssetPath chapter-motif-right.pdf}};
+      {\includegraphics[width=29.5mm,height=19.5mm]{\SeriesHeadingCloudAsset{right}}};
     \node[anchor=west,inner sep=0,text=bookblack,
       font=\fontsize{37bp}{40bp}\selectfont\zhangyuBrush]
       at ([xshift=\dimexpr\qianghua@chapterleft+\BookOpeningNumberOffset\relax,yshift=-32.5mm]current page.north west) {#1};

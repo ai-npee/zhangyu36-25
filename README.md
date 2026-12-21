@@ -4,15 +4,15 @@
 
 ## PDF 下载
 
-在 [v2025.0.1 Release](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.1) 下载六册与 SHA-256 校验清单。[旧版 v2025.0.0](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.0) 保持不变。每册新增一页不带正文页码的「开源信息与交流」，既有内容、页码和目录不重新排版。
+在 [v2025.0.2 Release](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.2) 下载六册与 SHA-256 校验清单。[v2025.0.1](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.1) 与 [v2025.0.0](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.0) 的历史发布均保留。「开源信息与交流」位于各册真实外封之后（物理第 2 页），在原内封、目录或献词之前。相对上一版只移动这一页，并让编号讲标题（以及使用同类云纹的线代附录标题）共用代前言的蓝色矢量云纹；原文字、纸幅、逻辑页码、目录与跳转语义不变。
 
 | 分册 | 普通版 | 做题本 |
 | --- | --- | --- |
-| 高等数学 | [585 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/book-calculus.pdf) | [790 题 · 417 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/workbook-calculus.pdf) |
-| 线性代数 | [178 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/book-linear-algebra.pdf) | [151 题 · 76 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/workbook-linear-algebra.pdf) |
-| 概率论与数理统计 | [143 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/book-probability.pdf) | [138 题 · 74 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/workbook-probability.pdf) |
+| 高等数学 | [585 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/book-calculus.pdf) | [790 题 · 417 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/workbook-calculus.pdf) |
+| 线性代数 | [178 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/book-linear-algebra.pdf) | [151 题 · 76 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/workbook-linear-algebra.pdf) |
+| 概率论与数理统计 | [143 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/book-probability.pdf) | [138 题 · 74 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/workbook-probability.pdf) |
 
-本机产物使用 `张宇强化36讲 XXX分册.pdf`；题本同名加 `[做题本] ` 前缀。Release 使用相同的中文显示名称，下载链接中的技术文件名为 ASCII。`PDF-SHA256.txt` 记录中文本机名称；[SHA256SUMS.txt](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.1/SHA256SUMS.txt) 按 Release 下载名校验。
+本机产物使用 `张宇强化36讲 XXX分册.pdf`；题本同名加 `[做题本] ` 前缀。Release 使用相同的中文显示名称，下载链接中的技术文件名为 ASCII。`PDF-SHA256.txt` 记录中文本机名称；[SHA256SUMS.txt](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/SHA256SUMS.txt) 按 Release 下载名校验。
 
 ## 一键编译
 
