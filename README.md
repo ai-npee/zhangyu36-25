@@ -1,18 +1,20 @@
 # 张宇强化36讲（2025）三册 LaTeX 源码
 
+> **最新修正版 [v2025.0.3](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.3)**：已更正信息页 QQ 群邀请链接及二维码，其他内容保持原样。旧 Release 保留。
+
 高等数学、线性代数、概率论与数理统计三册沿用原刊版式。LaTeX 正文按原印页组织，各册自带前置页、图和卷内样式，公共样式和字体在 `shared/`。原扫描、旧工程与未发布的校样不在此项目内。
 
 ## PDF 下载
 
-在 [v2025.0.2 Release](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.2) 下载六册与 SHA-256 校验清单。[v2025.0.1](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.1) 与 [v2025.0.0](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.0) 的历史发布均保留。「开源信息与交流」位于各册真实外封之后（物理第 2 页），在原内封、目录或献词之前。相对上一版只移动这一页，并让编号讲标题（以及使用同类云纹的线代附录标题）共用代前言的蓝色矢量云纹；原文字、纸幅、逻辑页码、目录与跳转语义不变。
+在 [v2025.0.3 Release](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.3) 下载六册与 SHA-256 校验清单。[v2025.0.1](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.1) 与 [v2025.0.0](https://github.com/ai-npee/zhangyu36-25/releases/tag/v2025.0.0) 的历史发布均保留。「开源信息与交流」位于各册真实外封之后（物理第 2 页），在原内封、目录或献词之前。相对上一版只移动这一页，并让编号讲标题（以及使用同类云纹的线代附录标题）共用代前言的蓝色矢量云纹；原文字、纸幅、逻辑页码、目录与跳转语义不变。
 
 | 分册 | 普通版 | 做题本 |
 | --- | --- | --- |
-| 高等数学 | [585 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/book-calculus.pdf) | [790 题 · 417 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/workbook-calculus.pdf) |
-| 线性代数 | [178 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/book-linear-algebra.pdf) | [151 题 · 76 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/workbook-linear-algebra.pdf) |
-| 概率论与数理统计 | [143 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/book-probability.pdf) | [138 题 · 74 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/workbook-probability.pdf) |
+| 高等数学 | [585 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.3/book-calculus.pdf) | [790 题 · 417 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.3/workbook-calculus.pdf) |
+| 线性代数 | [178 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.3/book-linear-algebra.pdf) | [151 题 · 76 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.3/workbook-linear-algebra.pdf) |
+| 概率论与数理统计 | [143 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.3/book-probability.pdf) | [138 题 · 74 页](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.3/workbook-probability.pdf) |
 
-本机产物使用 `张宇强化36讲 XXX分册.pdf`；题本同名加 `[做题本] ` 前缀。Release 使用相同的中文显示名称，下载链接中的技术文件名为 ASCII。`PDF-SHA256.txt` 记录中文本机名称；[SHA256SUMS.txt](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.2/SHA256SUMS.txt) 按 Release 下载名校验。
+本机产物使用 `张宇强化36讲 XXX分册.pdf`；题本同名加 `[做题本] ` 前缀。Release 使用相同的中文显示名称，下载链接中的技术文件名为 ASCII。`PDF-SHA256.txt` 记录中文本机名称；[SHA256SUMS.txt](https://github.com/ai-npee/zhangyu36-25/releases/download/v2025.0.3/SHA256SUMS.txt) 按 Release 下载名校验。
 
 ## 一键编译
 
